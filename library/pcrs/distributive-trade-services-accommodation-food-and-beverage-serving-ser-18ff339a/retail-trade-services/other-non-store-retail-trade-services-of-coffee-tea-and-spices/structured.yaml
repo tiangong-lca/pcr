@@ -1,10 +1,1367 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "62427"
-  title: "Other non-store retail trade services, of coffee, tea and spices"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.other-non-store-retail-trade-services-of-coffee-tea-and-spices"
+  classification_refs: "CPC 3.0 62427; narrower"
+  covered_products: "Factory-packed dried oxidized Camellia sinensis black tea in infusion filter bags, in an intact original retail package, sold face-to-face to final consumers at a temporary market stall. All brands, origins, blends of black tea, bag counts, nominal net weights and filter/outer packaging constructions are admitted. Each actual configuration g records tea identity/origins, bag count, tea net content, filter/string/tag/envelope/outer-pack composition, supplier, lot and declared storage condition; calculate separately for each g. No single size, brand or SKU defines eligibility."
+  excluded_products: "Exclude loose unpackaged tea, green/white/oolong/herbal tea, flavoured mixtures, decaffeinated tea, soluble extracts, ready-to-drink beverages, onsite brewing/tasting, repacking/blending, refrigeration, wholesale, fixed-shop and online/mail-order/vending/door-to-door routes. These have different composition, conversion, processing or service boundaries. Factory-packed filter-bag configuration establishes a countable hygienic handling object with embedded packaging; pure ordinary black tea fixes the upstream processing class without arbitrary grade restrictions. Observed excluded activity requires an extended reviewed method; never delete its burden. Consumer travel, brewing and ordinary disposal after finally retained handover are outside this retail service."
+  representative_product: "Factory-packed pure black tea bags across brands and packaging configurations."
+  production_route: "Tea cultivation -> withering/rolling/oxidation/drying and blending -> filter-bag filling and retail packing -> supplier dispatch -> road carriage and dry custody -> stall display and intact package handover -> original-cohort claim/return closure."
+  market_state: "Dried finished tea in intact original retail packaging at actual custody and handover state."
+functional_unit:
+  what: "Market-stall retail supply of one complete factory-packed pure black tea bag retail package"
+  how_much: "One finally retained complete retail package of g."
+  how_well: "Identity/integrity/storage/expiry meet declared acceptance; unknown is not accepted."
+  how_long_or_cycle: "Original package cohort through all responsible claims closure."
+  reference_flow_link: "retail_service"
+system_boundary:
+  rules:
+    - rule_id: scope_gate
+      applies_to: "retail"
+      rule: "Factory-packed dried oxidized Camellia sinensis black tea in infusion filter bags, in an intact original retail package, sold face-to-face to final consumers at a temporary market stall. All brands, origins, blends of black tea, bag counts, nominal net weights and filter/outer packaging constructions are admitted. Each actual configuration g records tea identity/origins, bag count, tea net content, filter/string/tag/envelope/outer-pack composition, supplier, lot and declared storage condition; calculate separately for each g. No single size, brand or SKU defines eligibility. Exclude loose unpackaged tea, green/white/oolong/herbal tea, flavoured mixtures, decaffeinated tea, soluble extracts, ready-to-drink beverages, onsite brewing/tasting, repacking/blending, refrigeration, wholesale, fixed-shop and online/mail-order/vending/door-to-door routes. These have different composition, conversion, processing or service boundaries. Factory-packed filter-bag configuration establishes a countable hygienic handling object with embedded packaging; pure ordinary black tea fixes the upstream processing class without arbitrary grade restrictions. Observed excluded activity requires an extended reviewed method; never delete its burden. Consumer travel, brewing and ordinary disposal after finally retained handover are outside this retail service."
+      source_ids:
+        - un-route
+        - un-leaf
+        - twinings
+        - yorkshire
+    - rule_id: reference_gate
+      applies_to: "retail_service"
+      rule: "One Item(s) means one complete original retail package of declared g, with all its tea filter bags and primary packaging, finally retained after accepted handover; it never means one infusion bag, carton of multiple retail packs, payment, kg or cup. Q is a count of unique finally retained packages, not gross dispatches or revenue. Declare bag count and actual/verified labelled tea content as configuration metadata, not mass-to-count conversion. Compare results only for identical g and gates, or explicitly change the functional basis with separately measured contents; do not claim nutritional or beverage equivalence."
+      source_ids: []
+    - rule_id: gates
+      applies_to: "goods; road; custody; handling"
+      rule: "Goods source includes cultivation and agricultural inputs/emissions, actual tea manufacture/blending, filter bags/string/tags/envelopes and outer retail packaging, packing energy, production rejects, infrastructure and transport through supplier dispatch. Retail begins at that dispatch and includes road tours, dry custody, stall occupation, handling, sale/payment, returns, loss and responsible treatment. Goods are not zero-burden. Imported opening stock carries its original upstream and accumulated retail vector. Supplier sources and retail sources must share an exact no-overlap dispatch handoff."
+      source_ids: []
+    - rule_id: source_gate
+      applies_to: "all source-linked inputs"
+      rule: "For each actual provider/configuration/stage retain contract, source model hash, native service output D>0 and complete matching resource vector B for the same sites/periods, with B/D native factors. Include consumed energy/water/materials, required staff and instrument activity, capital manufacture/maintenance/lifetime/disposal, actual emissions and waste treatment. Expand owned services with the same records as contracted services. Maintain component-level ownership and all-beneficiary denominators. Price, a provider title, a generic Item(s) or an invoice alone cannot supply a physical factor. Missing resource coverage is incomplete, not zero. For road/payment, c_component_target, c_transport and c_payment_resources require actual target pre-transfer vectors and matching independently observed native A_road/N_auth; provider-wide B/D is not a target source. Their explicit zero-native positive-resource absolute path creates no fictitious activity. Custody/stall/handling use the same exact-target X_shared/A path under c_shared_resources, including its zero-native absolute path."
+      source_ids: []
+    - rule_id: custody_gate
+      applies_to: "goods; custody; stall; discard"
+      rule: "Use manufacturer lot-specific dry storage and acceptance instructions; no universal moisture, temperature or shelf-life number is prescribed. At receipt and every dispatch/return inspect identity, count, package integrity, contamination, odour, expiry and custody history. Record temperature/RH, incidents and time at each custody segment; unknown/failed acceptance is segregated and excluded from Q. For package-atmosphere exchanges use c_exchange validated species-and-direction coefficients matched to actual package, tea, condition and exposure duration. Stable mass or no observed event never establishes zero opposing exchange. This method does not invent a mandatory laboratory experiment or admit unmatched raw net-mass drift as a coefficient. If a contracted test is actually used to establish bounds, retain its specific method/configuration/run count, full personnel/instrument/space/energy/water/reagent/courier/residue resources under source_gate, and segregated destructive-sample fate; source measurement alone is not a free test."
+      source_ids:
+        - yorkshire
+    - rule_id: ownership
+      applies_to: "road; custody; stall; handling; payment; paper; treat"
+      rule: "Road owns vehicle/driver/fuel/maintenance and transport packaging it supplies. Custody owns off-stall storage space, storage assets, energy, scheduled cleaning and package-atmosphere exchange during its time gate. Stall owns actual stall area, shelter/display assets, energy, housekeeping and exchange during stall custody. Handling owns recorded operative time and separately owned handling equipment, excluding road drivers and space/energy already in custody/stall. Payment owns only its explicitly typed payment-network operation. Each resource component has one owner; same clock time for independently owned staff and space is not duplication. Merchant-added paper bags and waste treatment are separate only when absent from service B. Original filter/retail packaging stays embedded in goods; do not add it again."
+      source_ids: []
+    - rule_id: return_boundary
+      applies_to: "goods; opening; retail_service; carry; supplier_return; transfer"
+      rule: "Customer dispatches G and returns R are events internal to this closed original-cohort model, not separate external product-input/output exchanges. Only finally retained service Q is the customer boundary output. Maintain physical G/R counts and original vectors in c_stock, including damaged returns. Cross-model supplier or intersite transfers instead use explicit outward/inward cards, exact matching handoff and original vector receipt; damaged materials must be classified by actual state and fate, never admitted as intact stock."
+      source_ids: []
+    - rule_id: tea_source_allocation
+      applies_to: "goods"
+      rule: "First isolate actual independent cultivation/manufacturing routes and directly attributable operations. A joint stage producing only usable dry-tea grades, including saleable tea dust, retains c_tea_source measured dry-tea mass allocation; fresh leaf is neither dry tea nor retail Q. An actual useful non-tea co-output first requires complete subdivision of its separable responsibility and measured shared services. For the inseparable residual stage pool where mechanism/records establish that physical relationships cannot provide a usable allocation basis, tea_non_tea_economic fixes allocation across ALL useful outputs, including tea. Never insert non-tea output in the tea dry-mass denominator, deduct only post-treatment or accept a supplier method choice. An additional physical mechanism first uses a_causal_source/c_causal_source if usable; q_joint_mechanism distinguishes intrinsically unusable attribution requiring fixed whole-pool economics from temporary missing physical evidence. Add actual filter/pack configuration resources after upstream allocation."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: tea_non_tea_economic
+      applies_to: "goods"
+      rule: "After subdivision and the applicable fixed physical methods, this branch is mandatory for the entire named residual joint pool when q_joint_mechanism establishes physical_allocation_unusable: physical relationships alone cannot be established OR USED as an allocation basis. This includes a documented nonlinear interaction or physically constrained joint output ratio for which no usable output-specific physical contribution can be determined, even though the total production mechanism is known. Nonlinearity alone is insufficient if a usable validated physical basis exists. No proprietary method choice or new mechanism-specific PCR development is required for this already fixed fallback. Ordinary missing meter/output/stock records, obtainable coefficients or validation for an otherwise usable basis are missing_field_evidence, not this gate; neither convenience nor a lower result permits switching. The signed source decision records the actual mechanism/constraint, attempted applicable physical bases and why those bases cannot represent contributions, separately from records still to be collected. Check significant brand-only premiums, constrained-supply and related-party price effects under the source hierarchy; use evidenced common-gate physical-grade-equivalent values without such effects, retaining actual third-party comparisons and any downstream-cost deductions. Arbitrary price corrections are forbidden; absent reliable gate valuation remains incomplete evidence, not a zero value. This PCR fixes economic allocation for that entire residual pool, including its target product and ALL other useful outputs; do not keep a physical target share and append an economic coproduct share. Use each output actual net quantity q_j and its same-stage-gate pre-further-processing unit value p_j, with common currency/base date and matched 12-month production-year quantity-weighted gate prices; calculate v_j=q_j*p_j, R=B_gross-sum_all D_j and X_j=D_j+R*v_j/sum_all v. D_j comprises disjoint separately measured product-specific operations; those operations do not remove the product from the remaining joint-production beneficiaries. Already residual R is not subtracted again, and already attributed X is used unchanged. Entire useful output production, including allocated finished stock, participates; stock keeps its exact vector for later release, with no repeat allocation. Separate unresolved work-in-progress and inherited opening stock with their actual vectors before closure; losses/waste receive no product value or credit, and their responsible production/treatment resources stay once in B. All useful outputs remain in the complete output set with evidenced nonnegative gate values. An independently verified genuinely zero gate-value useful output retains v_j=0 and zero economic weight when the overall value denominator is positive; never invent a positive price or drop the output. An unclassified zero, negative, missing or unreliable value requires physical classification/valuation evidence and remains incomplete, never clamped or treated as a verified zero. Disposal fees are not product values. R=0 needs no division; positive R with nonpositive/missing total value retains absolute responsibility and is incomplete; negative R or quantities require correction. X_target is the vector of the entire allocated production output, not a dispatch vector. Preserve unit/lot lineage: inherited opening-stock vectors and this period production vectors reconcile to the disjoint vectors actually released/dispatched, carried as closing stock and exported by other transfers. Allocate homogeneous new-output splits by their actual share of that produced output, or retain directly traced item/lot vectors; stock releases retain their original already-allocated vectors without reallocation. Production losses/waste and their treatment are already retained in the responsible useful-output X once; later stock losses keep their original vector with the responsible fulfilment/loss cohort, never an inventory-export credit or an extra production-loss term. Bind the dispatch factor only as V_actual_dispatch/actual_target_dispatch; never divide the full period X_target by the smaller dispatched quantity. Carry only that exact released vector once to the retail cohort. Require all-output/component reconciliation sum X=B, supplier/receiver transfer IDs and price-period sensitivity (each annual observed minimum/maximum gate unit price); sensitivity cannot replace this fixed base branch. No substitution credit."
+      source_ids:
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Goods source runs from tea cultivation through supplier dispatch; retail collection starts at that dispatch."
+  starting_condition_role: "Goods-inclusive retail service source handoff."
+  product_classification_scope: "CPC3.0 62427; narrower"
+  recursive_input_rule: "Same-package returns/transfers carry original vectors without new recursive retail service."
+  upstream_dataset_requirement: "Actual g, exact gates and complete B/D/hash, without duplicate components."
+  disclosure: "Complete scope, presence/absence evidence and quantity/source/identity gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Market-stall retail supply of one complete factory-packed pure black tea bag retail package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "g/tea identity and origins/filter-bag count/verified contents/package composition/provider/lot"
+    - "original IDs/entitlements"
+    - "gates/source B/D and hashes"
+    - "sites/owners/periods"
+    - "acceptance/returns/final fate"
+    - "uncertainty and unverified identities."
+reference_flows:
+  []
+measurement_rules:
+  - id: m_ref
+    applies_to: "retail_service"
+    required_property_ref:
+      name: "Number of complete retail packages supplied"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Reference 1 Item(s); Q under c_count; counts are not converted from mass and all native activities/stocks are independently collected."
+  - id: m_units
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: ""
+      uuid: ""
+    required_unit: ""
+    rule: "Preserve native card units and divide by Q once; 1000kg=1t and 3600s=1h. No universal package weight, bag count, contents or volume/density conversion."
+process_map:
+  - id: retail
+    name: "Goods-inclusive market-stall retail of factory-packed pure black tea bags"
+    inclusion: "required"
+    inclusion_condition: "Actual scope_gate fulfilled"
+    role: "foreground"
+    quantitative_reference: "retail_service"
+process_inventory:
+  - id: retail
+    label: "Goods-inclusive market-stall retail of factory-packed pure black tea bags"
+    inputs:
+      product:
+        - row_id: goods
+          role: "Factory-packed pure black tea filter-bag retail package"
+          name: "Factory-packed pure black tea filter-bag retail package"
+          flow_type: "product"
+          property_unit: "Number of complete retail packages / Item(s)"
+          description: "New complete packages purchased at supplier-dispatch gate, count P by g. Includes every declared primary packaging component in goods source; not bulk tea mass. Physical count is P/Q, but final service burden follows vector rule, so exported/closing stock vectors are not charged again."
+          amount:
+            expression: "P / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: c_stock
+              source_ids: []
+            ranges: []
+        - row_id: opening
+          role: "Carried-in factory-packed pure black tea retail package"
+          name: "Carried-in factory-packed pure black tea retail package"
+          flow_type: "product"
+          property_unit: "Number of complete retail packages / Item(s)"
+          description: "Opening and inward-transfer packages carrying original vectors, not new manufacturing. Separate S0 and Tin with handoff evidence."
+          amount:
+            expression: "(S0 + Tin) / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: c_stock
+              source_ids: []
+            ranges: []
+        - row_id: road
+          role: "Closed-tour road freight carriage"
+          name: "Closed-tour road freight carriage"
+          flow_type: "product"
+          property_unit: "Mass-distance / tkm"
+          description: "Actual gross loaded tonne-kilometres attributable to this cohort, including every return leg with load; native complete-tour factor includes empty legs and all vehicle/driver resources under shared. Compute X_road through the mutually exclusive gross/residual/already-allocated paths in c_transport. Zero tkm never erases directly evidenced positive tour resources."
+          amount:
+            expression: "A_road / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: c_road
+              source_ids: []
+            ranges: []
+        - row_id: custody
+          role: "Dry packaged-tea off-stall storage occupation"
+          name: "Dry packaged-tea off-stall storage occupation"
+          flow_type: "product"
+          property_unit: "Area-time / m2*h"
+          description: "Actual occupied off-stall area-time; bounded source covers complete dry storage service and package exchange under custody_gate, excluding stall time."
+          amount:
+            expression: "A_custody / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: c_space
+              source_ids: []
+            ranges: []
+        - row_id: stall
+          role: "Temporary dry-goods market-stall occupation"
+          name: "Temporary dry-goods market-stall occupation"
+          flow_type: "product"
+          property_unit: "Area-time / m2*h"
+          description: "Actual stall occupied area-time including setup/closing and attributable idle periods; source contains space, shelter/display assets and utilities under ownership."
+          amount:
+            expression: "A_stall / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: c_space
+              source_ids: []
+            ranges: []
+        - row_id: handling
+          role: "Packaged-tea retail operative work"
+          name: "Packaged-tea retail operative work"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Timed receipt/counting/display/handover/return work; one matched operative-hour service, including actual handling equipment not owned elsewhere. Source discloses paid work/travel boundary and no unexplained human-food factor."
+          amount:
+            expression: "A_handling / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: c_work
+              source_ids: []
+            ranges: []
+        - row_id: payment
+          role: "Electronic payment authorization-attempt lifecycle"
+          name: "Electronic payment authorization-attempt lifecycle"
+          flow_type: "product"
+          property_unit: "Number of authorization-attempt lifecycles / Item(s)"
+          description: "Conditional electronic sale: one Item(s) is one original authorization-attempt lifecycle of the declared provider/configuration, including failure and all actually linked capture/refund/settlement events through claims closure. c_payment_resources fixes actual target component vectors and F_payment=X_payment/N_auth for positive independently observed N_auth, with no provider-wide count averaging. It is not a fee or one arbitrary network event."
+          amount:
+            expression: "N_auth / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: c_payment
+              source_ids: []
+            ranges: []
+        - row_id: paper
+          role: "Uncoated kraft paper carrier bag"
+          name: "Uncoated kraft paper carrier bag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional separately merchant-added uncoated kraft carrier bag, measured dry supplied mass; no bag is required. Other observed carrier material requires its own atomic card/source, not this name. Exclude bags already in service sources."
+          amount:
+            expression: "A_paper / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: c_material
+              source_ids: []
+            ranges: []
+        - row_id: treat
+          role: "Treatment of discarded packaged black tea"
+          name: "Treatment of discarded packaged black tea"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One bounded contracted whole-package black-tea waste-treatment chain, with exact accepted feed composition and route. A_treat is measured accepted kg-events at the chain inlet, with returned and re-admitted lots separately identified; it is not W generated or a sum of internal stage throughputs. c_treatment records every stage acceptance A_s and actual resource X_s, including failed/partial stages and repeated work with unique IDs. Source contains only owned collection/transport/treatment components; separately merchant-controlled road legs belong to road. If inlet acceptance is zero, incurred attributable X_s still enters B_retained/Q directly; never invent accepted kg or a zero factor."
+          amount:
+            expression: "A_treat / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: c_waste
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: retail_service
+          role: "Market-stall retail supply of one complete factory-packed pure black tea bag retail package"
+          name: "Market-stall retail supply of one complete factory-packed pure black tea bag retail package"
+          flow_type: "product"
+          property_unit: "Number of complete retail packages supplied / Item(s)"
+          description: "Qualified finally retained retail supply including its goods and assigned losses/services. Gross physical dispatch G is separately logged and reconciled; Q is not used in the physical balance as G."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: c_stock
+              source_ids: []
+            ranges: []
+        - row_id: carry
+          role: "Closing-stock intact black tea retail package"
+          name: "Closing-stock intact black tea retail package"
+          flow_type: "product"
+          property_unit: "Number of complete retail packages / Item(s)"
+          description: "Closing stock carries its exact original and accrued vector; incomplete sale is not output Q."
+          amount:
+            expression: "S1 / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: c_stock
+              source_ids: []
+            ranges: []
+        - row_id: supplier_return
+          role: "Supplier-returned black tea retail package"
+          name: "Supplier-returned black tea retail package"
+          flow_type: "product"
+          property_unit: "Number of complete retail packages / Item(s)"
+          description: "Physical supplier return with accountable acceptance and vector transfer; monetary refund is separate and not an avoided product."
+          amount:
+            expression: "V / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: c_stock
+              source_ids: []
+            ranges: []
+        - row_id: transfer
+          role: "Outward-transferred intact black tea retail package"
+          name: "Outward-transferred intact black tea retail package"
+          flow_type: "product"
+          property_unit: "Number of complete retail packages / Item(s)"
+          description: "Physical internal/intersite transfer to a named beneficiary with exact vector receipt, not another consumer retail service."
+          amount:
+            expression: "Tout / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: c_stock
+              source_ids: []
+            ranges: []
+      waste:
+        - row_id: discard
+          role: "Discarded factory-packed black tea"
+          name: "Discarded factory-packed black tea"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual generated whole-package discarded black tea W kg with original package count L and verified tea/filter/outer-pack bill of materials. W is generation, not treatment acceptance. Keep generated stock, stage receipts, rejected/returned waste, residuals and terminal fate under c_treatment; no double treatment burden on this physical transfer. A recipient contract must accept the actual whole-package feed. Destructive tests create altered residues that cannot be named whole-package waste: L retains original-package destruction count, while the test provider owns altered-residue identities, amounts and treatment in its complete source. Such residue mass is excluded from W and is reconciled separately."
+          amount:
+            expression: "W / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: c_waste
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: cohort
+    applies_to: "all inventory rows"
+    rule: "Close one original-package cohort of one g through all retailer-responsible claims. Balance physical counts S0+P+R+Tin=G+Tout+V+L+S1, where G is every gross outward customer dispatch and R is actual customer returns, including repeated dispatch of the same returned pack. Track unique IDs or audited lot-level entitlements. Q counts only the last accepted handovers still finally retained; rejects, returned items, loss, internal moves, tests and stock are not Q. Reopen on a late claim. Q>0 is required. No coproduct or avoided-product credit is assumed."
+    source_ids: []
+  - rule_id: vector
+    applies_to: "goods; opening; carry; supplier_return; transfer; retail_service"
+    rule: "Each package carries its original acquisition burden plus accrued attributable services by event. On internal transfer, closing stock or supplier return, transfer that exact vector and matching physical object; a credit, refund or changed mass cannot reset it. Retained output receives its own vector plus cohort-responsible rejects/loss/return handling not transferred to another accountable beneficiary. Physical output carry/return cards are ledger transfers, not additional avoided-burden credits. Reconcile total source vectors = retained-service vectors + exported vectors, with losses/treatment assigned once. Do not charge all purchases to current Q and also carry their burden to stock."
+    source_ids: []
+  - rule_id: shared
+    applies_to: "road; custody; stall; handling; payment; paper; treat"
+    rule: "Separate directly attributable components first. Custody/stall use measured occupied area-time, labour/equipment use timed actual jobs, and other genuinely shared residuals use the fixed matching physical driver with all actual beneficiaries, including failed/lost work. Road and payment instead require c_component_target and their component-specific rules below: full direct coverage removes only the same component's fully covered physical demand, partial coverage removes only its matched demand, and remaining demand stays in that residual denominator. An event or consignment with direct work can still use other shared components. Payment uses actual physical component attribution of each original authorization-attempt lifecycle under c_payment_resources, never provider/configuration count averaging. Road retains each whole dispatch-to-return tour including empty/deadhead resources and unrelated cargo; c_transport fixes matched residual load-distance while the independently collected native tkm remains unchanged. Already attributed vectors receive no second share. For custody, stall and handling, apply c_component_target and c_shared_resources to each actual component: a fully direct vector and its matching complete demand leave together; partial direct coverage removes only its evidenced covered demand, with the remaining beneficiary retained. Native area-time/person-hours remain independent observations, never inferred from resource shares."
+    source_ids: []
+  - rule_id: capital_life
+    applies_to: "all source-linked inputs"
+    rule: "Capital manufacture, replacements, maintenance and end-of-life belong to a unique asset/component ID. Use actual or documented expected lifetime productive driver D_life and matching full lifetime resource vector B_asset. For production assets use all attributable usable-output dry mass or packaging operating time as applicable; for service assets use all beneficiary occupied area-hours, operating hours or full-tour load-distance matching the asset function. Include all users and retain idle/standby/deadhead resource burdens in the numerator, with independently measured idle energy added once. The target receives B_asset*d_target/D_life; require D_life>0 and documented life assumptions/sensitivity. Already included asset or parts cannot be added again. If lifetime evidence is absent the source remains incomplete, not amortized over current Q. For payment, c_payment_resources fixes each actual component's reserved/active native lifetime driver and c_component_target fixes direct/residual responsibility; no lifecycle/event count amortizes a physical asset."
+    source_ids: []
+  - rule_id: a_causal_source
+    applies_to: "goods"
+    rule: "After the expressly fixed product/stage methods and independent subdivision, use c_causal_source when primary mechanistic equations or controlled evidence establish a usable physical allocation basis: each actual beneficiary j has nonnegative same-component native demand d_total_kj determined from measured production inputs/outputs and the applicable operating state. An identifiable additive law d_total_kj=a_kj*q_j is one admitted form, with a_kj in component-native resource units/output-native unit; it is not a universal model or the only usable physical relationship. A nonlinear native-demand function is also usable when primary equations uniquely determine each beneficiary demand without an extra modeller-selected interaction/base split. A total nonlinear production law alone does not establish those individual demands. Independently measured U_k must reconcile to sum_all d_total_kj within the validated metering/model uncertainty, with all users, stocks and failures represented and no hidden interaction/base component. Coefficients or functions require identified primary equations, units, applicable conditions and independent validation; regression fit alone is insufficient. For additive coefficients not uniquely fixed by primary conservation, controlled independent variation must identify them; physically fixed-ratio outputs do not become identifiable through invented independent observations. Shared standby/setup/capital components use existing matching service/capacity rules where applicable. q_j is causal production demand with identifiable failures assigned to their responsible beneficiary, never waste as an extra product or the dispatch denominator. The tea-only grade allocation (tea_source_allocation/c_tea_source), product-specific subdivision and actual packaging attribution in tea_source_allocation, and existing shared-resource/capital rules (shared/capital_life) retain precedence wherever applicable. Distinguish intrinsically unusable physical attribution from missing measurements using q_joint_mechanism; a known production mechanism does not itself forbid the fixed economic fallback."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: c_stock
+      process_id: "retail"
+      flow_role: "goods; opening; retail_service; carry; supplier_return; transfer"
+      record_type: "Raw measurement and source-ownership ledger"
+      raw_fields: "g; lot; original ID; entitlement; bag count; verified net contents; seal/acceptance; S0; P; R; Tin; G; Tout; V; L; S1; last handover; claim closure; original vector; source hash; owner"
+      collection_method: "Responsible stock custodian scans/counts every physical pack at receipt, each move, handover, return and closing; reconcile purchase/delivery/claims documents and count by g. Retain labelled/verified contents and whole-package configuration, but never convert kg to Item(s). Signed opening/closing inventory and duplicate-ID check establish Q through c_count and c_balance. Reject damaged/unknown packs; preserve them in loss or return fate."
+      unit: "Item(s)"
+      frequency: "Every event and cohort close"
+      temporal_coverage: "Complete closed cohort and all associated responsible periods"
+      site_scope: "All supplier dispatch, custody, stall, return and transfer gates"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw records/calibration/sources/contracts/reconciliation and uncertainty"
+    - protocol_id: c_road
+      process_id: "retail"
+      flow_role: "road"
+      record_type: "Raw measurement and source-ownership ledger"
+      raw_fields: "tour ID; start/end depot; vehicle; leg; load beneficiaries; calibrated gross kg per leg; km; empty legs; driver hours; fuel; capital; maintenance; B; D; contract; hash; owner; source_mode; B_gross; Direct_all; Direct_target; B_residual; B_allocated_target; positive_resource_zero_activity; component_ID; component_source_version; I_k; F_k; J_k; Full_ik; partial_D_ik; source_mode; gross_B_k; residual_R_k; covered_physical_demand; remaining_demand; target_membership; pre_transfer_X; removed_component_demand_receipts; zero_activity_owner; all_user_denominator; original_cohort; source_corrections; d_original_j; d_covered_ik; d_remaining_ik; independently_observed_A_road"
+      collection_method: "Carrier records every loaded and empty leg from departure until return to depot with calibrated actual gross loads/manifests, odometer/GPS route records and complete source_gate coverage. Independently collect each beneficiary d_original and native target A_road in tkm without deducting directly covered demand from that observed native activity. For EACH resource component record its full beneficiaries I_k, complete-direct F_k, partial-direct J_k vectors, exact covered leg/load demand and remaining demand under c_component_target/c_transport. Reconcile each full source vector and its direct-demand removals; raw whole-tour and unrelated-cargo records remain complete even when some matching demand is excluded from one residual denominator. Component direct work does not delete demand for another pool. Missing matched covered-demand evidence blocks allocation; no resource-amount ratio infers tkm removal."
+      unit: "kg; km; tkm (independently observed native freight activity); h; actual component-driver units; component-native resource units"
+      frequency: "Every tour/leg; close matching source period"
+      temporal_coverage: "Complete closed cohort and all associated responsible periods"
+      site_scope: "Actual dispatch-to-return road tour"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw records/calibration/sources/contracts/reconciliation and uncertainty"
+    - protocol_id: c_space
+      process_id: "retail"
+      flow_role: "custody; stall"
+      record_type: "Raw measurement and source-ownership ledger"
+      raw_fields: "segment ID; g; area m2; timestamps h; temperature/RH; seal/incident; all occupants; actual assets/lifetime; utilities; cleaning; package exchanges/bounds; B; D; provider; contract; ownership; source hash; package_count_by_segment; H_pack; species; direction; air_compartment; coefficient_lower_upper_kg_per_package_h; validated_condition_envelope; maximum_duration; detection_limit; correlation; coefficient_source_hash; component_ID; component_source_version; I_k; F_k; J_k; Full_ik; partial_D_ik; gross_B_k; residual_R_k; source_mode; matched_total_covered_remaining_native_demand; target_membership; zero_activity_owner; pre_transfer_X_shared; independently_observed_A; all_component_closure"
+      collection_method: "Custodian measures occupied floor/shelf footprint consistently, timestamps custody and stall segments including accountable idle time; survey all beneficiaries and classify direct/shared components. Record site meter/service records, asset lives, maintenance and package-condition exchange coverage under custody_gate. Complete source B/D uses all matching segment area-hours; temperature/RH instruments require calibration. Distinct custody and stall segments cannot own the same component twice. For exchange bounds record nonoverlapping original-package occupancy intervals and number present, compute H_pack for each condition/segment, and retain the original validation study, species/direction/compartment, coefficient units, lower/upper bounds, uncertainty, detection limits, temperature/RH and package-composition envelope and supported duration. Map each actual segment to that envelope; extrapolation outside it remains incomplete. Source owners record resulting exchanges once, separately from goods mass and packaging inventory. Collect complete/partial direct vectors and their independently measured same-component total/covered/remaining demand and beneficiary receipts for c_component_target/c_shared_resources. Retain actual full native activity separately, and reconcile all component X to B before target factor X/A; zero activity never removes positive owned resources."
+      unit: "m2; h; m2*h; s; actual component-driver units; component-native resource units"
+      frequency: "Every location/time change; continuous environmental logging; source-period close"
+      temporal_coverage: "Complete closed cohort and all associated responsible periods"
+      site_scope: "Actual off-stall custody and temporary stall"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw records/calibration/sources/contracts/reconciliation and uncertainty"
+    - protocol_id: c_work
+      process_id: "retail"
+      flow_role: "handling"
+      record_type: "Raw measurement and source-ownership ledger"
+      raw_fields: "job ID; pack/cohort; operative; start/end; direct/shared job; all beneficiaries; equipment ID/life/maintenance; staff coverage; B; D; source hash; component_ID; component_source_version; I_k; F_k; J_k; Full_ik; partial_D_ik; gross_B_k; residual_R_k; source_mode; matched_total_covered_remaining_native_demand; target_membership; zero_activity_owner; pre_transfer_X_shared; independently_observed_A; all_component_closure"
+      collection_method: "Supervisor records job start/finish and worker/equipment identity for receiving, display, sale and returns; reconcile timesheets, attendance and equipment logs. Shared job time is split by observed target handling seconds over all job beneficiaries. Source includes actual labour-service and equipment resources, with road driver work and previously owned equipment excluded by component IDs. Collect complete/partial direct vectors and their independently measured same-component total/covered/remaining demand and beneficiary receipts for c_component_target/c_shared_resources. Retain actual full native activity separately, and reconcile all component X to B before target factor X/A; zero activity never removes positive owned resources."
+      unit: "h; s; actual component-driver units; component-native resource units"
+      frequency: "Every job; reconcile period"
+      temporal_coverage: "Complete closed cohort and all associated responsible periods"
+      site_scope: "Merchant handling workplaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw records/calibration/sources/contracts/reconciliation and uncertainty"
+    - protocol_id: c_payment
+      process_id: "retail"
+      flow_role: "payment"
+      record_type: "Raw measurement and source-ownership ledger"
+      raw_fields: "original checkout attempt ID; provider; operation/configuration; authorization outcome; linked capture/refund/settlement events; counts; period; network devices/energy/infrastructure; B; D; source hash; owner; component_ID; component_source_version; I_k; F_k; J_k; Full_ik; partial_D_ik; source_mode; gross_B_k; residual_R_k; covered_physical_demand; remaining_demand; target_membership; pre_transfer_X; removed_component_demand_receipts; zero_activity_owner; all_user_denominator; original_cohort; source_corrections; target_attempt_T_auth; observed_N_auth; linked_actual_event_task_IDs; active_terminal_seconds; reserved_device_seconds; active_CPU_core_seconds; reserved_core_seconds; transferred_bytes; occupied_reserved_byte_hours; reserved_port_Mbps_seconds; active_staff_seconds; room_area_time; idle_capacity_owner; all_user_lifetime_history; remaining_life_model; X_payment; F_payment"
+      collection_method: "Payment operator exports immutable original checkout-attempt records and every linked actual capture/refund/settlement event through original-cohort claims closure, including failures; each linked subtask has one lifecycle owner. One native service unit remains one original authorization-attempt lifecycle, not each linked event. Record target attempt membership T_auth, independently observed N_auth, all-user/non-event component membership and the exact full/partial direct-resource and matched physical-demand evidence required by c_component_target. Collect c_payment_resources's terminal/CPU/network/storage/staff/space native drivers, idle-owner coverage, full hardware/BOM and all-user lifetime/period records. Reconstruct actual target components and X_payment, then for positive N_auth retain only F_payment=X_payment/N_auth; same provider/configuration never licenses whole-lifecycle count averaging. At zero N_auth retain actual positive owned vectors by the absolute path, not invented attempts. Late refunds/resources and corrections stay with the original lifecycle/cohort. Only complete whole-cohort tender, till and processor records showing exclusively cash transactions and no electronic attempts prove absence of electronic-payment activity; missing electronic records do not. Cash administration remains once in handling."
+      unit: "Item(s) (native authorization-attempt lifecycle); device*s; CPU-core*s; byte; byte*h; Mbps*s; person*s; m2*h; component-native resource units"
+      frequency: "Every original attempt and linked subsequent event"
+      temporal_coverage: "Complete closed cohort and all associated responsible periods"
+      site_scope: "Merchant terminal and contracted network boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw records/calibration/sources/contracts/reconciliation and uncertainty"
+    - protocol_id: c_material
+      process_id: "retail"
+      flow_role: "paper"
+      record_type: "Raw measurement and source-ownership ledger"
+      raw_fields: "material identity; composition; bag lot; scale tare; gross/net kg; issue/return; waste; procurement; source hash; included-service flag"
+      collection_method: "Merchant weighs issued and returned bag stock on a calibrated scale, net of containers; record actual uncoated kraft composition and supplier cradle-to-delivery source. Reconcile material inventory and issue records. Deduct only physical unused returns, never used/discarded bags. No universal bag mass. If no additional bags, document observations plus issue/purchase/stock reconciliation."
+      unit: "kg"
+      frequency: "Each material issue/return and cohort close"
+      temporal_coverage: "Complete closed cohort and all associated responsible periods"
+      site_scope: "Merchant bag issue gate"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw records/calibration/sources/contracts/reconciliation and uncertainty"
+    - protocol_id: c_waste
+      process_id: "retail"
+      flow_role: "discard; treat"
+      record_type: "Raw measurement and source-ownership ledger"
+      raw_fields: "original package IDs; L; waste lot; composition/condition; tare; gross/net W kg; destination; carrier; treatment route; weighbridge; transfer receipt; B; D; source hash; owner; W_open; W_gen; W_external_in; W_stock_end; W_inlet_return; A_treat; stage_ID; all_received; return_in; sent_next; reject_return_out; A_s; stage_rejected; stage_returned; stage_stock; residue; measured_transformation; X_s; owner_component_ID; merchant_reverse_road; terminal_receipt; altered_test_residue"
+      collection_method: "Responsible waste custodian records original lost package count L and weighs actual whole-package discarded stream W separately using calibrated tare/gross measurements; retain tea/filter/outer-pack composition and damage state. Match signed transfer and terminal treatment receipts with one complete kg-based source. Never convert loss count to W using a nominal pack mass, or credit scrap revenue. Any destructive sample belongs to L and its original goods/testing/treatment vector once. Distinguish whole-package W_gen, opening stock, external inward waste, chain inlet acceptance and inlet returns; weigh every handoff and require receiving contract/BOM match. For every chain stage retain accepted kg A_s, rejected/returned kg, stage stock, residue/transformation evidence, partial/failed/completed status, actual resource vector X_s and unique event/component owner. Preserve positive resources even when acceptance is zero. Match reverse-road ownership and repeated-stage IDs; do not count a completed stage twice. Segregate altered test residues into the test source with independent mass/identity/fate ledger; they are not W."
+      unit: "Item(s); kg"
+      frequency: "Every discard/handoff and final treatment reconciliation"
+      temporal_coverage: "Complete closed cohort and all associated responsible periods"
+      site_scope: "Merchant waste gate through terminal treatment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw records/calibration/sources/contracts/reconciliation and uncertainty"
+    - protocol_id: c_source
+      process_id: "retail"
+      flow_role: "goods; road; custody; stall; handling; payment; paper; treat"
+      record_type: "Raw measurement and source-ownership ledger"
+      raw_fields: "provider; g; stage; source_gate; source_mode; model_hash; period; all_beneficiaries; B_gross; Direct_j; B_residual; native_D; dry_output_grade; m_as_received; measured_water_fraction_w; fresh_leaf_input; actual_yield; package_components; asset_ID; asset_components; B_asset; D_life; d_target; idle_resources; already_included_components; original_grade_lot; opening_WIP_vectors; produced_vectors; released_tea_quantity_vector; packed_g_vector; actual_dispatch_count; V_dispatch; closing_vectors; other_transfer_vectors; responsible_stock_loss_vectors; donor_receiver_IDs"
+      collection_method: "Source owner obtains inspectable primary production/service records and matching gate/resource models for each provider/configuration/period. For tea record every usable grade and its actual as-received mass/water fraction measurement method, calibration and period, rejects and separately measured fresh-leaf throughput/yields. Record all direct/shared beneficiaries and apply c_tea_source. For every capital component document actual life or justified expected life and sensitivity, all beneficiary lifetime drivers, maintenance/replacements and idle resources; apply c_asset and mark already embedded components. Reconcile B/D with exactly the native activity unit used by the linked card; no fee, title or borrowed unrelated source substitutes for this evidence. Record original stage/lot quantities and vectors from production/WIP through tea release, packing and actual complete-package dispatch; reconcile opening/closing/other transfers/loss responsibility under c_tea_source before building the dispatch-native factor."
+      unit: "kg; h; m2*h; tkm; Item(s)"
+      frequency: "Every provider/gate/configuration change and matching source period"
+      temporal_coverage: "Complete closed cohort and all associated responsible periods"
+      site_scope: "Actual upstream production and each owned/contracted source site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw records/calibration/sources/contracts/reconciliation and uncertainty"
+    - protocol_id: c_joint_source
+      process_id: "retail"
+      flow_role: "goods"
+      record_type: "Non-tea joint source responsibility/valuation record"
+      raw_fields: "stage_pool_ID; mechanism_output_function_matrix; rejected_physical_basis_and_supplier_unavailability_evidence; allocation_branch_status; intrinsic_constraint_or_interaction_evidence; temporary_missing_field_owner; gate_value_brand_supply_related_party_check; source_mode; gross_B; disjoint_product_specific_D; residual_R; all_useful_outputs; q_j_native_unit; p_j_currency_per_native_unit; gate_price_month_quantity; currency_base_date; price_year; finished_stock_vector; opening_WIP_vector; losses_waste_owner; donor_receiver_transfer_ID; all_output_component_balance; annual_price_min_max_sensitivity"
+      collection_method: "Supplier producer provides complete raw inventory, output functions/mechanisms and failed physical-basis evidence at each actual joint stage/period; collect each measured net output/native unit, pre-further-processing exit-gate price and 12 months actual transaction quantities/prices, currency conversion, every direct operation and finished/WIP stock vector. Source owner and receivers reconcile every output/component; merchant verifies inherited tea vector and unique original-pack resources. Apply tea_non_tea_economic annual value/full-vector reconciliation and sensitivity, retaining unknown absolute responsibility; no retail price or tea-bag count imputes a non-tea value."
+      unit: "kg; actual coproduct native unit; currency/native unit; component-native units"
+      frequency: "Each joint-stage/output/value change and annual closure"
+      temporal_coverage: "Complete production cohort and matched 12-month year"
+      site_scope: "Exact tea-production joint stage gate and receivers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw weighing, signed mechanism and quantity/price/component/stock reconciliation"
+    - protocol_id: cp_causal_source
+      process_id: "retail"
+      flow_role: "goods"
+      record_type: "Physical-source measurements and allocation-route evidence record"
+      raw_fields: "row_id; source_process_ID; source_version_hash; component_ID; gate_period; all_output_ID_function_state_destination; q_j_unit; U_k_unit; a_kj_unit; primary_mechanism_equation_locator; identifiability_derivation; controlled_independent_variation_rank; independent_validation_data; predeclared_uncertainty_envelope; zero_intercept_interaction_test; source_mode; Full_kj; D_kj; d_covered_kj; d_remaining_kj; all_beneficiary_balance; stock_dispatch_vector_IDs; missing_equation_or_evidence_ID; allocation_branch_status; intrinsic_constraint_or_interaction_evidence; temporary_missing_field_owner; gate_value_brand_supply_related_party_check; accountable_process_engineer; data_author_closure_decision"
+      collection_method: "The named supplier process engineer provides the actual process/component diagram, primary physical equations and demand derivation with units, complete original input/output/meter data and calibration over the applicable operating envelope. Establish actual output-specific demand by mechanistic conservation and independent validation; where using the additive coefficient form, require unique mechanism identification or controlled identifying variation, not observational correlation alone. Record intrinsic joint-output/interaction constraints separately from merely missing measurements; route according to q_joint_mechanism. Source owner records every beneficiary and matched direct/covered demand, independent U_k, uncertainty fixed before acceptance, resource/stock vectors and sum X=B. Dataset author checks a_causal_source/c_causal_source with exact evidence hashes and records pass or the specific q_joint_mechanism failure for each row/source/component. Collect by actual run/configuration and reconcile the whole source period, all useful outputs, stock and failures. For an economic route the responsible finance/source custodian supplies all-output common-gate twelve-month quantities/prices, paired stock/transfer vectors and actual physical-grade third-party value comparisons, identifying any brand, supply constraint, related-party and documented downstream-cost adjustment. The dataset author checks reliable matched valuation and all-pool reconciliation under the fixed economic rule. No synthetic coefficient, default demand, arbitrary regression normalization or supplier-selected allocation factor."
+      unit: "component-native resource unit; output-native unit; resource-unit/output-unit; declared uncertainty units"
+      frequency: "Each actual run/configuration change and source-period closure"
+      temporal_coverage: "Complete original source period, controlled runs and independent validation"
+      site_scope: "Exact original production-stage component and all actual recipients"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Primary mechanism, identifiability derivation, raw interventions/independent validation, calibration and all-component reconciliation"
+  calculation_rules:
+    - id: c_count
+      applies_to: "retail_service"
+      rule: "Q=count unique original packages of g whose last accepted customer handover is finally retained after claims closure. Require Q>0; no returned, rejected, discarded, sampled or unsold pack is included."
+      inputs:
+        - "original IDs"
+        - g
+        - "accepted last handovers"
+        - returns
+        - "claim closure"
+        - c_stock
+      output: "Q"
+      source_ids: []
+    - id: c_balance
+      applies_to: "goods; opening; carry; supplier_return; transfer; discard"
+      rule: "Residual=S0+P+R+Tin-G-Tout-V-L-S1; require zero count residual after investigations. G counts gross outward dispatches, R all actual inward returns including damaged ones; Q is separately computed. Physical destroyed samples belong to L."
+      inputs:
+        - S0
+        - P
+        - R
+        - Tin
+        - G
+        - Tout
+        - V
+        - L
+        - S1
+        - c_stock
+        - c_waste
+      output: "count balance residual"
+      source_ids: []
+    - id: c_transport
+      applies_to: "road"
+      rule: "Independently measure d_original,j=sum_legs(gross_kg_j/1000*km) for each beneficiary over the full closed tour, including each actual laden return; native A_road=sum_target d_original,j is unchanged by resource allocation. For every exact resource component k use c_component_target's exclusive gross, already-residual or already-target-attributed mode. Full directly covered k-responsibility and its complete load-distance demand leave the residual set together; partial D_ik requires evidenced matching covered load-distance d_covered,ik. Fix d_remaining,ik=d_original,ik-d_covered,ik for that component/covered interval, using actual leg/load records, not a resource-value ratio. Full coverage has zero remaining demand for that k; direct work in another component removes none of this k's actual demand. Allocate only R_k by these nonnegative all-beneficiary remaining gross load-distance demands, add direct components once, then sum actual target components as X_road. An independently separable subtask has its own component/pool; it cannot be used to exclude an entire cargo beneficiary from unrelated residual components. Whole tour fuel, vehicle/driver/assets, empty/deadhead and idle burdens remain once in their owned component pools with exact coverage receipts. Missing direct-demand pairing, unrelated cargo, source scope, denominator or causal evidence leaves allocation incomplete. For A_road>0, factor=X_road/A_road reproduces X_road only, with no further tkm share; c_vectors uses X_road once and not both representations. A_road=0 with X_road>0 retains exact attributable absolute components with their original causal owner in c_vectors and no fictitious tkm activity/factor. Zero residual needs no division; positive residual with zero remaining demand stays absolute/incomplete; negative resources/demand require reconciliation, never truncation."
+      inputs:
+        - "leg gross kg by beneficiary"
+        - "leg km"
+        - source_mode
+        - B_gross
+        - Direct_all
+        - Direct_target
+        - B_residual
+        - B_allocated_target
+        - "all beneficiary d_j"
+        - c_road
+        - c_component_target
+        - component_ID
+        - component_source_version
+        - I_k
+        - F_k
+        - J_k
+        - Full_ik
+        - partial_D_ik
+        - source_mode
+        - gross_B_k
+        - residual_R_k
+        - covered_physical_demand
+        - remaining_demand
+        - target_membership
+        - pre_transfer_X
+        - removed_component_demand_receipts
+        - zero_activity_owner
+        - all_user_denominator
+        - original_cohort
+        - source_corrections
+        - d_original_j
+        - d_covered_ik
+        - d_remaining_ik
+      output: "A_road; X_road; matched source factor"
+      source_ids: []
+    - id: c_component_target
+      applies_to: "road; payment; custody; stall; handling"
+      rule: "For road, payment, custody, stall and handling, fix each exact component k, source version, period/gates, complete actual beneficiary set I_k and target membership before allocation; quantities retain their own native units. All X in this rule are current owned resource vectors BEFORE the original-ID stock/resource transfers in c_vectors, never already normalized by Q. F_k contains only beneficiaries whose complete k-vector Full_ik and matching full k-demand are evidenced and removed together from the same component; J_k=I_k minus F_k retains every partially direct beneficiary. D_ik is only a disjoint partial direct vector for i in J_k. Gross mode: R_k=B_k-sum_F Full_ik-sum_J D_ik. Residual mode: use evidenced already-subtracted R_k unchanged with the same complete/direct vectors and removal receipts, never subtract again. For i in J_k, d_remaining,ik is that SAME residual component's actual remaining physical demand after removing exactly the demand covered by D_ik; X_ik=D_ik+R_k*d_remaining,ik/sum_J d_remaining,jk. For i in F_k, X_ik=Full_ik, with no residual share. Fix physical drivers in c_transport, c_payment_resources or c_shared_resources, never by future modeller choice. A direct resource in another component does not reduce this component's demand; retain directly served events/cargo when they still use its residual resources. R_k=0 uses direct vectors without division. Positive R_k with zero/unknown remaining demand retains named absolute causal responsibility and incomplete attribution, not equal shares or a later-cohort charge. Already-allocated mode admits only an evidenced complete pre-transfer X_target,k for this exact target/gate/version with no direct addition or further share; a source already net of exports must be reconstructed to this pre-transfer basis from exact receipts or remains incomplete. Require nonnegative resources/demand, same-component direct-resource/demand pairing, and sum_all X_ik equal the full owned B_k. Sum actual target component vectors once as X_road, X_payment or the owning X_shared; c_vectors then applies each actual exported original-ID vector once after assembly, not to each component and again to the whole. Raw native tkm, lifecycle counts, area-time and person-hours are independently observed and are never replaced by d_remaining or a resource vector."
+      inputs:
+        - component_ID
+        - component_source_version
+        - I_k
+        - F_k
+        - J_k
+        - Full_ik
+        - partial_D_ik
+        - source_mode
+        - gross_B_k
+        - residual_R_k
+        - covered_physical_demand
+        - remaining_demand
+        - target_membership
+        - pre_transfer_X
+        - removed_component_demand_receipts
+        - zero_activity_owner
+        - all_user_denominator
+        - original_cohort
+        - source_corrections
+      output: "X_road; X_payment; complete_component_reconciliation; X_shared"
+      source_ids: []
+    - id: c_payment_resources
+      applies_to: "payment"
+      rule: "One native Item(s) remains ONE original authorization-attempt lifecycle, including its actual failed authorization and linked capture/refund/settlement operations through the responsible claim window. Keep each event/subtask ID linked to exactly one original attempt and original package/cohort; retries inside that same attempt do not create another native lifecycle, while a genuinely distinct original attempt keeps its own ID. Enumerate target attempt set T_auth and independently count N_auth=count(T_auth), as in c_activity. For each terminal/remote/provider component apply c_component_target across all actual users/tasks and idle-capacity owners, including nonpayment/non-target work, before summing only tasks belonging to T_auth. Fix operational drivers: directly metered exclusive task energy first; residual terminal processing uses measured active terminal-seconds, compute uses active CPU core-seconds, network dynamic work uses transferred bytes, retention/storage uses actual occupied byte-hours, staff uses active person-seconds and room resources use occupied/reserved m2*h. Keep each driver in its own physical component pool; no unlike-unit sums. Terminal hardware and standing/base resources use all-user reserved device-seconds; server hardware/base use reserved core-seconds of the same actual server configuration including integrated memory, separate storage hardware/base only when excluded from whole-server coverage uses reserved byte-hours, network hardware/base uses reserved port Mbps*seconds, and facility hardware/base uses reserved area-time. Unreserved idle capacity has a documented owner; no hidden user or omitted base load. Use these same component-native lifetime service drivers for payment capital under capital_life, with documented all-user actual history and remaining-life model/corrections; missing causal applicability, telemetry or lifetime evidence is incomplete. Hardware/BOM, separate energy, maintenance and actual disposal components must not overlap. Sum the actual target lifecycle components once as X_payment, retaining different failure/capture/refund histories rather than averaging them. For N_auth>0, F_payment=X_payment/N_auth and N_auth*F_payment=X_payment before c_vectors's once-only original-ID carry and final /Q. A full-provider lifecycle B/D is diagnostic only, even for identical provider/configuration; no event-count mean or second lifecycle fraction replaces actual target X_payment. A positive vector at N_auth=0 stays with its original causal cohort outside all rate numerators, enters c_vectors once as an absolute component vector and needs no fictitious attempt. Late refunds/resources correct their original lifecycle/cohort source version and affected earlier result, never a later cohort. Missing owner or final Q=0 remains absolute/incomplete."
+      inputs:
+        - component_ID
+        - component_source_version
+        - I_k
+        - F_k
+        - J_k
+        - Full_ik
+        - partial_D_ik
+        - source_mode
+        - gross_B_k
+        - residual_R_k
+        - covered_physical_demand
+        - remaining_demand
+        - target_membership
+        - pre_transfer_X
+        - removed_component_demand_receipts
+        - zero_activity_owner
+        - all_user_denominator
+        - original_cohort
+        - source_corrections
+        - target_attempt_T_auth
+        - observed_N_auth
+        - linked_actual_event_task_IDs
+        - active_terminal_seconds
+        - reserved_device_seconds
+        - active_CPU_core_seconds
+        - reserved_core_seconds
+        - transferred_bytes
+        - occupied_reserved_byte_hours
+        - reserved_port_Mbps_seconds
+        - active_staff_seconds
+        - room_area_time
+        - idle_capacity_owner
+        - all_user_lifetime_history
+        - remaining_life_model
+        - X_payment
+        - F_payment
+        - c_payment
+        - capital_life
+        - c_component_target
+      output: "N_auth; X_payment; F_payment; absolute_owned_resources"
+      source_ids: []
+    - id: c_shared_resources
+      applies_to: "custody; stall; handling"
+      rule: "Apply c_component_target to each actual space/labour/equipment component. Custody/stall shared space, shelter, display and associated base resources use independently measured occupied/reserved m2*h for all beneficiaries; handling labour uses actual task person-seconds, separately owned equipment operating resources use actual equipment operating seconds. Equipment standing/capital components retain the matching all-user productive lifetime driver under capital_life, not person-time unless that is the evidenced actual asset driver. Unreserved idle/setup resources retain their named causal owner or existing matching capacity pool. Remove only same-component complete/partial direct covered demand; no cross-unit sum or resource-ratio demand removal. Sum target pre-transfer components as X_shared for each owning source; native A_custody/A_stall/A_handling stay independently observed under c_activity. With A>0 the exclusive native factor is X_shared/A, not provider B/D; c_vectors includes X_shared once and applies original-ID exports later once. At A=0 retain any positive causal absolute X_shared, without fictitious area-time/hours. Zero residual needs no division; positive residual with zero/unknown remaining demand is absolute/incomplete, never equal shares."
+      inputs:
+        - component_ID
+        - component_source_version
+        - I_k
+        - F_k
+        - J_k
+        - Full_ik
+        - partial_D_ik
+        - gross_B_k
+        - residual_R_k
+        - source_mode
+        - matched_total_covered_remaining_native_demand
+        - target_membership
+        - zero_activity_owner
+        - pre_transfer_X_shared
+        - independently_observed_A
+        - all_component_closure
+        - c_space
+        - c_work
+        - c_component_target
+        - capital_life
+      output: "X_shared; target_native_factor; absolute_owned_resources"
+      source_ids:
+        - ghg-product-2011
+    - id: c_activity
+      applies_to: "custody; stall; handling; paper; payment; discard"
+      rule: "A_custody and A_stall=sum occupied m2*segment h for their distinct gates; allocate genuinely shared residual components by shared. A_handling=sum attributable job seconds/3600. A_paper=issued-unused_returned kg. N_auth=count original authorization-attempt lifecycles. W=sum actual net discarded-package kg. Keep all numerators independently collected; no value is inferred from Q."
+      inputs:
+        - "occupied m2"
+        - "segment h"
+        - "timed jobs"
+        - "issued/unused-returned paper kg"
+        - "original authorization attempts"
+        - "measured W"
+        - c_space
+        - c_work
+        - c_material
+        - c_payment
+        - c_waste
+      output: "A_custody; A_stall; A_handling; A_paper; N_auth; W"
+      source_ids: []
+    - id: c_vectors
+      applies_to: "all inventory rows"
+      rule: "B_total=sum new goods original vectors + carried-in vectors + actual native activities*(matching B/D), excluding duplicate internal returns and nested components. B_retained=B_total-B_carry-B_supplier_return-B_transfer using exact exported historical vectors. Retained service receives attributable lost-goods and handling/treatment vectors once. Match source consumption and all exported/retained beneficiaries; do not subtract sale value or kg-derived replacement vectors. For road, payment and treatment include actual pre-transfer X_road, X_payment and X_treat exactly once in B_total, excluding those components from the generic activity*(B/D) sum. Their target-factor representation is an exclusive equivalent, never another exchange. Keep actual positive absolute components even at zero native activity. Payment/road X is assembled before the existing exact original-ID B_carry/B_supplier_return/B_transfer deductions; apply these once here and not earlier to partial components. Late original lifecycle resources update their original source vectors and the same original exported/retained beneficiaries, never a later cohort. Waste stocks also carry their retained historic and accrued vectors until responsible fate closure; do not declare complete service while its responsible terminal treatment is unresolved. Custody/stall/handling likewise use their actual pre-transfer X_shared from c_shared_resources exactly once, excluding them from the generic activity*(B/D) sum. Their X_shared/A factor is an exclusive equivalent, not an extra resource or extra native share; positive zero-A resources remain absolute."
+      inputs:
+        - "original goods vectors"
+        - "opening/transfer vectors"
+        - "native activities"
+        - "matching source B/D"
+        - "exported vectors"
+        - "loss ownership"
+        - c_stock
+        - c_road
+        - c_space
+        - c_work
+        - c_payment
+        - c_material
+        - c_waste
+        - X_road
+        - X_treat
+        - positive_resource_zero_activity
+        - X_payment
+        - c_payment_resources
+        - c_component_target
+        - pre_transfer_component_ownership
+        - X_shared
+        - c_shared_resources
+      output: "B_retained"
+      source_ids: []
+    - id: c_normalize
+      applies_to: "all inventory rows"
+      rule: "Divide each independently collected physical numerator shown on its card by Q once. Reference product output=1 Item(s). Final goods-inclusive service vector=B_retained/Q; stock/return outputs are transferred vectors, not new burden credits. Matching source B/D has a native service denominator D, not Q, and must not already contain the final Q normalization."
+      inputs:
+        - Q
+        - P
+        - S0
+        - Tin
+        - R
+        - S1
+        - V
+        - Tout
+        - A_road
+        - A_custody
+        - A_stall
+        - A_handling
+        - N_auth
+        - A_paper
+        - W
+        - B_retained
+        - A_treat
+      output: "per-reference physical exchanges; B_retained/Q"
+      source_ids: []
+    - id: c_exchange
+      applies_to: "custody; stall"
+      rule: "For every species k and direction d separately, H_pack,j=N_packages,j*hours_j for a constant-occupancy condition interval; split on every count/condition/owner change. Validated coefficients l_kdj and u_kdj have units kg/(package*h), 0<=l<=u, and must bound the full actual package/tea/temperature/RH/time envelope. Exchange interval E_kd=[sum(l_kdj*H_pack,j),sum(u_kdj*H_pack,j)] kg. Sum only nonoverlapping intervals, including damaged packages only with their own validated coefficients. Use interval arithmetic for measurement/occupancy uncertainty; retain covariance or conservatively add correlated bounds, disclose detection-limit upper bounds, never set unknown l/u to zero. Preserve separate incoming/outgoing species and air compartments; do not infer CO2 from package loss or cancel opposing transfers. Owners include these species exchanges in their custody/stall source exactly once; Q normalization occurs only after the source vector is composed. No validated coefficient for an actual condition means incomplete coverage."
+      inputs:
+        - package_count_by_segment
+        - segment_hours
+        - species
+        - direction
+        - air_compartment
+        - coefficient_lower_upper_kg_per_package_h
+        - validated_condition_envelope
+        - uncertainty
+        - detection_limit
+        - correlation
+        - c_space
+      output: "H_pack; species_direction_exchange_lower_kg; species_direction_exchange_upper_kg; uncertainty"
+      source_ids: []
+    - id: c_treatment
+      applies_to: "discard; treat"
+      rule: "W=W_gen measured whole-package generation; merchant waste balance W_open+W_gen+W_external_in+W_inlet_return=A_treat+W_stock_end+other_documented_outward, with rejects remaining in stock or an explicitly measured outward fate. Each stage reconciles opening+all_received+return_in=sent_next+reject_return_out+closing+residue+measured_transformation, respecting state/composition. A_s is only the accepted subset of all_received; receipt-rejected material is never counted again as accepted. Unexplained mass is incomplete. A_s is stage accepted kg, not assumed equal to W or another stage. X_treat=sum uniquely owned actual X_s including partial/failed/zero-acceptance work and contracted reverse transport, excluding merchant road and already included completed components. A_treat is the chain inlet native basis, not sum A_s; if A_treat>0 factor=X_treat/A_treat. If A_treat=0 and X_treat>0 retain direct X_treat in c_vectors and divide by Q once, without fictitious accepted waste. Terminal treatment is complete only with matched final fate receipts; generated and staged inventories carry their exact accumulated original vectors. Altered test residues are accounted by the test source and not this whole-package chain."
+      inputs:
+        - W_open
+        - W_gen
+        - W_external_in
+        - W_inlet_return
+        - W_stock_end
+        - A_treat
+        - A_s
+        - all_received
+        - return_in
+        - sent_next
+        - reject_return_out
+        - other_documented_outward
+        - stage_rejected
+        - stage_returned
+        - stage_stock
+        - residue
+        - measured_transformation
+        - X_s
+        - stage_ID
+        - owner_component_ID
+        - c_waste
+        - c_road
+      output: "waste balance residuals; A_treat; X_treat; treatment source factor"
+      source_ids: []
+    - id: c_tea_source
+      applies_to: "goods"
+      rule: "For same-gate usable dry-tea output j, m_dry_j=m_as_received_j*(1-w_j), w_j in kg water/kg as-received output with 0<=w_j<1 from matched measured evidence. R_tea=B_gross-sum_all(Direct_j); share_j=m_dry_j/sum_all(m_dry); allocated_j=Direct_j+R_tea*share_j, with positive denominator, all usable tea grades included and no repeated share on already allocated sources. Investigate negative residuals. Link independently measured fresh-leaf inputs through actual processing yields, then add unique actual filter/pack production and packing resources for g to its allocated tea vector. No universal fresh/dry yield, moisture or bags-per-pack factor is allowed. Preserve separate inherited opening/WIP vectors before stage closure and allocate only completed useful production at its actual stage gate; post-separation direct work does not remove a tea grade from the still-joint production pool. Reconcile each original grade/lot production vector to actual releases, finished closing stock, later stock losses and other transfers. A homogeneous lot carries its allocated vector by its measured quantity share; a traced lot keeps its original vector. Build each packed g only from its actual released tea quantity/vector plus its unique actual packaging resources. At the supplier dispatch gate use only the actual complete-pack dispatch vector V_dispatch and matching actual dispatched package count D_dispatch, never the whole production vector divided by a smaller dispatch count. Opening stock release carries its already allocated original vector; production loss is retained once in responsible output, later stock loss in its responsible cohort, never an export credit or a repeated production-loss charge. Require V_produced plus inherited vectors equal the disjoint actual dispatched/closing/other-transfer/responsible-loss vectors by component before the goods source is complete."
+      inputs:
+        - B_gross
+        - Direct_j
+        - m_as_received
+        - measured_water_fraction_w
+        - all_usable_tea_grades
+        - fresh_leaf_input
+        - actual_yield
+        - package_components
+        - c_source
+        - original_grade_lot
+        - opening_WIP_vectors
+        - produced_vectors
+        - released_tea_quantity_vector
+        - packed_g_vector
+        - actual_dispatch_count
+        - V_dispatch
+        - closing_vectors
+        - other_transfer_vectors
+        - responsible_stock_loss_vectors
+        - donor_receiver_IDs
+      output: "m_dry_j; tea_share_j; allocated_upstream_tea_vector; package_g_original_vector; actual_dispatch_vector; dispatch_native_factor"
+      source_ids:
+        - ghg-product-2011
+    - id: c_non_tea_source
+      applies_to: "goods"
+      rule: "Verify tea_source_allocation branch conditions first: tea-only grades use c_tea_source; the entire qualifying non-tea unlike-function joint pool uses tea_non_tea_economic v_j, R and X_j. Include finished stock and all actual useful outputs, then add only unique filter/pack vectors to original package g. Inadequate metering/sales records cannot set non-tea output to zero; preserve absolute production vectors and stock responsibility."
+      inputs:
+        - stage_pool_ID
+        - mechanism_output_function_matrix
+        - rejected_physical_basis_and_supplier_unavailability_evidence
+        - allocation_branch_status
+        - intrinsic_constraint_or_interaction_evidence
+        - temporary_missing_field_owner
+        - gate_value_brand_supply_related_party_check
+        - source_mode
+        - gross_B
+        - disjoint_product_specific_D
+        - residual_R
+        - all_useful_outputs
+        - q_j_native_unit
+        - p_j_currency_per_native_unit
+        - gate_price_month_quantity
+        - currency_base_date
+        - price_year
+        - finished_stock_vector
+        - opening_WIP_vector
+        - losses_waste_owner
+        - donor_receiver_transfer_ID
+        - all_output_component_balance
+        - annual_price_min_max_sensitivity
+        - c_joint_source
+        - c_source
+      output: "allocated_upstream_tea_vector; package_g_original_vector"
+      source_ids:
+        - ghg-product-2011
+    - id: c_causal_source
+      applies_to: "goods"
+      rule: "For each admitted k and source mode, keep complete-direct vectors Full_kj and partial-direct D_kj distinct. Gross mode R_k=B_k-sum_all Full_kj-sum_all D_kj; already-residual mode uses recorded R_k unchanged, while retaining the original same-component gross/direct receipts and reconstructing original B_k=R_k+sum_all original Full_kj+sum_all original D_kj with their original all-beneficiary coverage and matched covered native demands. Missing original complete coverage cannot establish full-vector closure from R_k alone; retain R_k and its responsibility but keep the dependent source incomplete, without subtracting those direct terms again; already-attributed mode uses X_kj unchanged and bypasses all sharing. B_k, Full_kj, D_kj, U_k and every d_kj must cover the same physical resource component, meter/process boundary, period and all users. A D_kj burden amount, money value or its fraction of B_k cannot establish covered native demand. Remove only directly measured or mechanistically evidenced same-component covered demand from d_total_kj: d_remaining_kj=d_total_kj-d_covered_kj. Fully covered responsibility has no residual demand; direct work on another component removes none. For remaining beneficiaries J, X_kj=D_kj+R_k*d_remaining_kj/sum_J d_remaining_kj; fully covered beneficiaries receive Full_kj only. Require nonnegative coefficients, quantities, demand and residual, complete all-beneficiary coverage and componentwise sum_all X_kj=B_k. R_k=0 needs no division; positive R_k with zero/unknown remaining demand retains absolute ownership and is incomplete. Never add incompatible driver units across components or use one component coefficient for all other inventory flows. Stocks and dispatch carry their actually assigned vectors under the existing source/stock rules; only the actual dispatch vector divides its matching native dispatch quantity. Parameter uncertainty is propagated through attribution, not replaced with a freely chosen share. Failure to establish usable physical demand goes to q_joint_mechanism: intrinsic allocation unusability takes the fixed economic branch; temporary missing measurements remain incomplete. Do not manufacture a physical share from an arbitrary nonlinear decomposition."
+      inputs:
+        - row_id
+        - source_process_ID
+        - source_version_hash
+        - component_ID
+        - gate_period
+        - all_output_ID_function_state_destination
+        - q_j_unit
+        - U_k_unit
+        - a_kj_unit
+        - primary_mechanism_equation_locator
+        - identifiability_derivation
+        - controlled_independent_variation_rank
+        - independent_validation_data
+        - predeclared_uncertainty_envelope
+        - zero_intercept_interaction_test
+        - source_mode
+        - Full_kj
+        - D_kj
+        - d_covered_kj
+        - d_remaining_kj
+        - all_beneficiary_balance
+        - stock_dispatch_vector_IDs
+        - missing_equation_or_evidence_ID
+        - allocation_branch_status
+        - intrinsic_constraint_or_interaction_evidence
+        - temporary_missing_field_owner
+        - gate_value_brand_supply_related_party_check
+        - accountable_process_engineer
+        - data_author_closure_decision
+        - cp_causal_source
+      output: "component_target_vectors; actual_dispatch_vector"
+      source_ids:
+        - ghg-product-2011
+    - id: c_asset
+      applies_to: "goods; road; custody; stall; handling; payment; treat"
+      rule: "For each uniquely owned asset component X_asset_target=B_asset*d_target/D_life with D_life>0 and matching lifetime driver basis under capital_life. Sum target service/production driver over the assessment period without excluding attributable idle burden from B_asset; add measured operational idle energy only if absent from B_asset/other sources. Preserve all beneficiary lifetime use and assumptions/uncertainty. Incorporate this allocation in the owning source once, not as another finished-equipment/parts input on top of it and never by dividing lifetime manufacture directly by retail Q."
+      inputs:
+        - asset_ID
+        - B_asset
+        - D_life
+        - d_target
+        - all_beneficiary_lifetime_drivers
+        - idle_resources
+        - already_included_components
+        - c_source
+      output: "X_asset_target; unique_component_ownership"
+      source_ids: []
+  data_quality_requirements:
+    - id: q_component_targets
+      applies_to: "road; payment; custody; stall; handling"
+      requirement: "Require c_component_target's complete component I/F/J membership, exact complete/partial direct-resource and matched remaining-demand records, all-user and idle ownership, source modes and conservation. Native A_road and N_auth stay independently observed. Reject provider/configuration lifecycle averaging, reusing original road demand already fully/partly covered in that same component, double source representation or duplicate c_vectors carry. Verify actual target X, original late-resource corrections and zero-activity absolute ownership; missing evidence remains incomplete. Apply the same matched-demand and target-vector checks to c_shared_resources; also require c_tea_source original production/stock/packing/dispatch closure for tea-only grades, not only the economic branch."
+      evidence: "Component/source/period ledgers; covered-leg/task evidence; target IDs; independent native logs; pre-transfer vector and once-only export receipts"
+    - id: q_identity
+      applies_to: "all inventory rows"
+      requirement: "Every concrete displayed flow is unverified and UUID-unbound. Reference count property/unit group use personally inspected retained official records and matching integrity receipt; they do not identify the concrete service or assert fresh remote status. Before instance completion obtain actual official direct-read responses/receipts with matching hashes, status, object/type, property/unit and compartment, and confirm real g/route applicability; approximate names or another author receipt do not bind this object."
+      evidence: "Per-instance originals/signed ledgers/complete sources/calibration/semantic and projection checks"
+    - id: q_complete
+      applies_to: "retail"
+      requirement: "Named owners sign raw records and reconciliation; retain full period, geography, calibration, source hashes, uncertainty and presence/absence evidence. Missing quantity, provider/resource scope, acceptance, identity or unresolved residual blocks a complete dataset. No observed event and stable package mass alone do not establish zero exchange. Newly observed material/waste/emission must be represented atomically in its owning source or by an added explicit foreground card before completion; this candidate does not authorize unsupported zero defaults."
+      evidence: "Per-instance originals/signed ledgers/complete sources/calibration/semantic and projection checks"
+    - id: q_alignment
+      applies_to: "all inventory rows"
+      requirement: "Preserve all EN/ZH row IDs, native units, quantities, negations, gates, allocations and completion conditions; independently inspect every supported projected field after two byte-stable syncs. Passing finite measurement check is methodological consistency only, not scientific, identity or translation-review approval."
+      evidence: "Per-instance originals/signed ledgers/complete sources/calibration/semantic and projection checks"
+    - id: q_joint_mechanism
+      applies_to: "goods"
+      requirement: "For each row_id goods/source version/component/gate-period record all output identities/functions/quantities/native units/destinations, absolute B/direct/stock/loss vectors and the applicable fixed physical rule. Supplier process engineer provides the actual mechanistic constraint and primary equation/validation evidence; source custodian provides raw meter/output/stock/price and donor/receiver records; dataset author applies this PCR hierarchy and signs one evidence-bound decision. Use physical_basis_usable when a named fixed method or a_causal_source determines actual contributions; missing inputs for that basis are missing_field_evidence, with exact field/owner/collection requirement and no discretionary economic switch. Use physical_allocation_unusable when documented joint interaction, fixed co-production constraints or incompatible functions make a representative output-specific physical basis unavailable, rather than merely unmeasured. Then execute tea_non_tea_economic for ALL useful outputs of the entire residual pool with its fixed gate values, direct-component, stock/dispatch and denominator rules; knowledge of a total physical mechanism does not block this route. No additional PCR-method amendment is required for this case. If the evidence cannot distinguish unusability from temporary missing data, record allocation_basis_unresolved and the exact missing engineer/custodian evidence; retain absolute vectors and incomplete dependent results until the existing branch decision is evidenced. Completion requires recorded route/evidence hashes, all-beneficiary/vector reconciliation, reliable prices when economic, original gross reconstruction for residual sources and dispatch-stock lineage. A supplier explanation without raw records, or an arbitrary nonlinear interaction coefficient, cannot pass."
+      evidence: "cp_causal_source; ghg-product-2011"
+validation_rules:
+  - rule_id: v_complete
+    applies_to: "retail"
+    rule: "Before dataset completion verify all scope/reference/source/quality obligations, exact card identities/units/formulas and native stock/source reconciliation. Missing cards, sources, identities or denominator remain incomplete; do not infer approval from passing schema. Enforce q_component_targets and its actual target vectors, native counts/tkm, matched residual demands and once-only original-ID transfers; aggregate conservation alone cannot establish beneficiary correctness."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Downstream modelling for matching actual g and stall route."
+  allowed_use: "Same-boundary use after all identity/source/measurement/fate obligations are complete."
+  excluded_use: "Not whole-leaf average, brand compliance, nutrition equivalence or zero-burden goods."
+  required_metadata: "Complete qualifiers, Q, native activity, source gates/hashes and ownership."
+  required_quality_disclosure: "Coverage, unknowns, absence evidence, uncertainty and candidate identity state."
+  update_trigger: "Changed tea/pack configuration/route/treatment/site/material/source/contract/method or late event."
+data_sources:
+  - id: "un-route"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/624"
+    used_for: "CPC3.0 route definition explicitly admits market stalls; not proof of an actual tea sale."
+  - id: "un-leaf"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62427"
+    used_for: "Coffee, tea and spices leaf; this tea-bag stall class is narrower."
+  - id: "twinings"
+    type: "handbook"
+    reference: "https://twinings.co.uk/products/english-breakfast-80-tea-bags"
+    used_for: "Manufacturer original: black tea filter-bag product and actual filter/carton/wrap construction, class case only; no adopted bag count, weight, brew recipe or brand eligibility."
+  - id: "yorkshire"
+    type: "handbook"
+    reference: "https://www.yorkshiretea.co.uk/our-teas"
+    used_for: "Independent manufacturer tea range shows multiple tea-bag package sizes, dry storage and different filter sealing materials; class existence/configuration evidence only, no numerical factors."
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), chapter 9 requirements, printed p. 63; Figure 9.2, printed p. 66; sections 9.3.3–9.3.4, printed pp. 69–70; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Physical-factor causality and fixed economic fallback when physical relationships alone cannot be established OR USED as an allocation basis (chapter9 requirements, printed63; guidance9.3.3–9.3.4), common-process exit values and representative prices; the source concerns GHG accounting. Usable-demand admission and the intrinsic-unusability versus temporary-missing-data gate are this PCR operationalization of the source hierarchy, not a universal nonlinear model supplied by the source. Applying the stated shares to the complete joint inventory vector is this candidate PCR policy, not a source mandate for all environmental flows or an approval of this PCR."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f1c6c5250e8ed21c7fda15b0a9d554ac4cbdb8e3c80bdf54ef95f795797110d9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4354"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4354
+          line: 52
+          column: 1
+        end:
+          offset: 17349
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Goods source runs from tea cultivation through supplier dispatch; retail collection starts at that dispatch. |\n| starting_condition_role | Goods-inclusive retail service source handoff. |\n| product_classification_scope | CPC3.0 62427; narrower |\n| recursive_input_rule | Same-package returns/transfers carry original vectors without new recursive retail service. |\n| upstream_dataset_requirement | Actual g, exact gates and complete B/D/hash, without duplicate components. |\n| disclosure | Complete scope, presence/absence evidence and quantity/source/identity gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| scope_gate | retail | Factory-packed dried oxidized Camellia sinensis black tea in infusion filter bags, in an intact original retail package, sold face-to-face to final consumers at a temporary market stall. All brands, origins, blends of black tea, bag counts, nominal net weights and filter/outer packaging constructions are admitted. Each actual configuration g records tea identity/origins, bag count, tea net content, filter/string/tag/envelope/outer-pack composition, supplier, lot and declared storage condition; calculate separately for each g. No single size, brand or SKU defines eligibility. Exclude loose unpackaged tea, green/white/oolong/herbal tea, flavoured mixtures, decaffeinated tea, soluble extracts, ready-to-drink beverages, onsite brewing/tasting, repacking/blending, refrigeration, wholesale, fixed-shop and online/mail-order/vending/door-to-door routes. These have different composition, conversion, processing or service boundaries. Factory-packed filter-bag configuration establishes a countable hygienic handling object with embedded packaging; pure ordinary black tea fixes the upstream processing class without arbitrary grade restrictions. Observed excluded activity requires an extended reviewed method; never delete its burden. Consumer travel, brewing and ordinary disposal after finally retained handover are outside this retail service. | un-route; un-leaf; twinings; yorkshire |\n| reference_gate | retail_service | One Item(s) means one complete original retail package of declared g, with all its tea filter bags and primary packaging, finally retained after accepted handover; it never means one infusion bag, carton of multiple retail packs, payment, kg or cup. Q is a count of unique finally retained packages, not gross dispatches or revenue. Declare bag count and actual/verified labelled tea content as configuration metadata, not mass-to-count conversion. Compare results only for identical g and gates, or explicitly change the functional basis with separately measured contents; do not claim nutritional or beverage equivalence. |  |\n| gates | goods; road; custody; handling | Goods source includes cultivation and agricultural inputs/emissions, actual tea manufacture/blending, filter bags/string/tags/envelopes and outer retail packaging, packing energy, production rejects, infrastructure and transport through supplier dispatch. Retail begins at that dispatch and includes road tours, dry custody, stall occupation, handling, sale/payment, returns, loss and responsible treatment. Goods are not zero-burden. Imported opening stock carries its original upstream and accumulated retail vector. Supplier sources and retail sources must share an exact no-overlap dispatch handoff. |  |\n| source_gate | all source-linked inputs | For each actual provider/configuration/stage retain contract, source model hash, native service output D>0 and complete matching resource vector B for the same sites/periods, with B/D native factors. Include consumed energy/water/materials, required staff and instrument activity, capital manufacture/maintenance/lifetime/disposal, actual emissions and waste treatment. Expand owned services with the same records as contracted services. Maintain component-level ownership and all-beneficiary denominators. Price, a provider title, a generic Item(s) or an invoice alone cannot supply a physical factor. Missing resource coverage is incomplete, not zero. For road/payment, c_component_target, c_transport and c_payment_resources require actual target pre-transfer vectors and matching independently observed native A_road/N_auth; provider-wide B/D is not a target source. Their explicit zero-native positive-resource absolute path creates no fictitious activity. Custody/stall/handling use the same exact-target X_shared/A path under c_shared_resources, including its zero-native absolute path. |  |\n| custody_gate | goods; custody; stall; discard | Use manufacturer lot-specific dry storage and acceptance instructions; no universal moisture, temperature or shelf-life number is prescribed. At receipt and every dispatch/return inspect identity, count, package integrity, contamination, odour, expiry and custody history. Record temperature/RH, incidents and time at each custody segment; unknown/failed acceptance is segregated and excluded from Q. For package-atmosphere exchanges use c_exchange validated species-and-direction coefficients matched to actual package, tea, condition and exposure duration. Stable mass or no observed event never establishes zero opposing exchange. This method does not invent a mandatory laboratory experiment or admit unmatched raw net-mass drift as a coefficient. If a contracted test is actually used to establish bounds, retain its specific method/configuration/run count, full personnel/instrument/space/energy/water/reagent/courier/residue resources under source_gate, and segregated destructive-sample fate; source measurement alone is not a free test. | yorkshire |\n| ownership | road; custody; stall; handling; payment; paper; treat | Road owns vehicle/driver/fuel/maintenance and transport packaging it supplies. Custody owns off-stall storage space, storage assets, energy, scheduled cleaning and package-atmosphere exchange during its time gate. Stall owns actual stall area, shelter/display assets, energy, housekeeping and exchange during stall custody. Handling owns recorded operative time and separately owned handling equipment, excluding road drivers and space/energy already in custody/stall. Payment owns only its explicitly typed payment-network operation. Each resource component has one owner; same clock time for independently owned staff and space is not duplication. Merchant-added paper bags and waste treatment are separate only when absent from service B. Original filter/retail packaging stays embedded in goods; do not add it again. |  |\n| return_boundary | goods; opening; retail_service; carry; supplier_return; transfer | Customer dispatches G and returns R are events internal to this closed original-cohort model, not separate external product-input/output exchanges. Only finally retained service Q is the customer boundary output. Maintain physical G/R counts and original vectors in c_stock, including damaged returns. Cross-model supplier or intersite transfers instead use explicit outward/inward cards, exact matching handoff and original vector receipt; damaged materials must be classified by actual state and fate, never admitted as intact stock. |  |\n| tea_source_allocation | goods | First isolate actual independent cultivation/manufacturing routes and directly attributable operations. A joint stage producing only usable dry-tea grades, including saleable tea dust, retains c_tea_source measured dry-tea mass allocation; fresh leaf is neither dry tea nor retail Q. An actual useful non-tea co-output first requires complete subdivision of its separable responsibility and measured shared services. For the inseparable residual stage pool where mechanism/records establish that physical relationships cannot provide a usable allocation basis, tea_non_tea_economic fixes allocation across ALL useful outputs, including tea. Never insert non-tea output in the tea dry-mass denominator, deduct only post-treatment or accept a supplier method choice. An additional physical mechanism first uses a_causal_source/c_causal_source if usable; q_joint_mechanism distinguishes intrinsically unusable attribution requiring fixed whole-pool economics from temporary missing physical evidence. Add actual filter/pack configuration resources after upstream allocation. | ghg-product-2011 |\n| tea_non_tea_economic | goods | After subdivision and the applicable fixed physical methods, this branch is mandatory for the entire named residual joint pool when q_joint_mechanism establishes physical_allocation_unusable: physical relationships alone cannot be established OR USED as an allocation basis. This includes a documented nonlinear interaction or physically constrained joint output ratio for which no usable output-specific physical contribution can be determined, even though the total production mechanism is known. Nonlinearity alone is insufficient if a usable validated physical basis exists. No proprietary method choice or new mechanism-specific PCR development is required for this already fixed fallback. Ordinary missing meter/output/stock records, obtainable coefficients or validation for an otherwise usable basis are missing_field_evidence, not this gate; neither convenience nor a lower result permits switching. The signed source decision records the actual mechanism/constraint, attempted applicable physical bases and why those bases cannot represent contributions, separately from records still to be collected. Check significant brand-only premiums, constrained-supply and related-party price effects under the source hierarchy; use evidenced common-gate physical-grade-equivalent values without such effects, retaining actual third-party comparisons and any downstream-cost deductions. Arbitrary price corrections are forbidden; absent reliable gate valuation remains incomplete evidence, not a zero value. This PCR fixes economic allocation for that entire residual pool, including its target product and ALL other useful outputs; do not keep a physical target share and append an economic coproduct share. Use each output actual net quantity q_j and its same-stage-gate pre-further-processing unit value p_j, with common currency/base date and matched 12-month production-year quantity-weighted gate prices; calculate v_j=q_j*p_j, R=B_gross-sum_all D_j and X_j=D_j+R*v_j/sum_all v. D_j comprises disjoint separately measured product-specific operations; those operations do not remove the product from the remaining joint-production beneficiaries. Already residual R is not subtracted again, and already attributed X is used unchanged. Entire useful output production, including allocated finished stock, participates; stock keeps its exact vector for later release, with no repeat allocation. Separate unresolved work-in-progress and inherited opening stock with their actual vectors before closure; losses/waste receive no product value or credit, and their responsible production/treatment resources stay once in B. All useful outputs remain in the complete output set with evidenced nonnegative gate values. An independently verified genuinely zero gate-value useful output retains v_j=0 and zero economic weight when the overall value denominator is positive; never invent a positive price or drop the output. An unclassified zero, negative, missing or unreliable value requires physical classification/valuation evidence and remains incomplete, never clamped or treated as a verified zero. Disposal fees are not product values. R=0 needs no division; positive R with nonpositive/missing total value retains absolute responsibility and is incomplete; negative R or quantities require correction. X_target is the vector of the entire allocated production output, not a dispatch vector. Preserve unit/lot lineage: inherited opening-stock vectors and this period production vectors reconcile to the disjoint vectors actually released/dispatched, carried as closing stock and exported by other transfers. Allocate homogeneous new-output splits by their actual share of that produced output, or retain directly traced item/lot vectors; stock releases retain their original already-allocated vectors without reallocation. Production losses/waste and their treatment are already retained in the responsible useful-output X once; later stock losses keep their original vector with the responsible fulfilment/loss cohort, never an inventory-export credit or an extra production-loss term. Bind the dispatch factor only as V_actual_dispatch/actual_target_dispatch; never divide the full period X_target by the smaller dispatched quantity. Carry only that exact released vector once to the retail cohort. Require all-output/component reconciliation sum X=B, supplier/receiver transfer IDs and price-period sensitivity (each annual observed minimum/maximum gate unit price); sensitivity cannot replace this fixed base branch. No substitution credit. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 8
+              column: 1
+            end:
+              offset: 320
+              line: 8
+              column: 76
+          text: "# Goods-inclusive market-stall retail of factory-packed pure black tea bags"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4354
+              line: 52
+              column: 1
+            end:
+              offset: 4375
+              line: 52
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27700"
+      family: "allocation"
+      span:
+        start:
+          offset: 27700
+          line: 299
+          column: 1
+        end:
+          offset: 34028
+          line: 309
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| cohort | all inventory rows | Close one original-package cohort of one g through all retailer-responsible claims. Balance physical counts S0+P+R+Tin=G+Tout+V+L+S1, where G is every gross outward customer dispatch and R is actual customer returns, including repeated dispatch of the same returned pack. Track unique IDs or audited lot-level entitlements. Q counts only the last accepted handovers still finally retained; rejects, returned items, loss, internal moves, tests and stock are not Q. Reopen on a late claim. Q>0 is required. No coproduct or avoided-product credit is assumed. |  |\n| vector | goods; opening; carry; supplier_return; transfer; retail_service | Each package carries its original acquisition burden plus accrued attributable services by event. On internal transfer, closing stock or supplier return, transfer that exact vector and matching physical object; a credit, refund or changed mass cannot reset it. Retained output receives its own vector plus cohort-responsible rejects/loss/return handling not transferred to another accountable beneficiary. Physical output carry/return cards are ledger transfers, not additional avoided-burden credits. Reconcile total source vectors = retained-service vectors + exported vectors, with losses/treatment assigned once. Do not charge all purchases to current Q and also carry their burden to stock. |  |\n| shared | road; custody; stall; handling; payment; paper; treat | Separate directly attributable components first. Custody/stall use measured occupied area-time, labour/equipment use timed actual jobs, and other genuinely shared residuals use the fixed matching physical driver with all actual beneficiaries, including failed/lost work. Road and payment instead require c_component_target and their component-specific rules below: full direct coverage removes only the same component's fully covered physical demand, partial coverage removes only its matched demand, and remaining demand stays in that residual denominator. An event or consignment with direct work can still use other shared components. Payment uses actual physical component attribution of each original authorization-attempt lifecycle under c_payment_resources, never provider/configuration count averaging. Road retains each whole dispatch-to-return tour including empty/deadhead resources and unrelated cargo; c_transport fixes matched residual load-distance while the independently collected native tkm remains unchanged. Already attributed vectors receive no second share. For custody, stall and handling, apply c_component_target and c_shared_resources to each actual component: a fully direct vector and its matching complete demand leave together; partial direct coverage removes only its evidenced covered demand, with the remaining beneficiary retained. Native area-time/person-hours remain independent observations, never inferred from resource shares. |  |\n| capital_life | all source-linked inputs | Capital manufacture, replacements, maintenance and end-of-life belong to a unique asset/component ID. Use actual or documented expected lifetime productive driver D_life and matching full lifetime resource vector B_asset. For production assets use all attributable usable-output dry mass or packaging operating time as applicable; for service assets use all beneficiary occupied area-hours, operating hours or full-tour load-distance matching the asset function. Include all users and retain idle/standby/deadhead resource burdens in the numerator, with independently measured idle energy added once. The target receives B_asset*d_target/D_life; require D_life>0 and documented life assumptions/sensitivity. Already included asset or parts cannot be added again. If lifetime evidence is absent the source remains incomplete, not amortized over current Q. For payment, c_payment_resources fixes each actual component's reserved/active native lifetime driver and c_component_target fixes direct/residual responsibility; no lifecycle/event count amortizes a physical asset. |  |\n| a_causal_source | goods | After the expressly fixed product/stage methods and independent subdivision, use c_causal_source when primary mechanistic equations or controlled evidence establish a usable physical allocation basis: each actual beneficiary j has nonnegative same-component native demand d_total_kj determined from measured production inputs/outputs and the applicable operating state. An identifiable additive law d_total_kj=a_kj*q_j is one admitted form, with a_kj in component-native resource units/output-native unit; it is not a universal model or the only usable physical relationship. A nonlinear native-demand function is also usable when primary equations uniquely determine each beneficiary demand without an extra modeller-selected interaction/base split. A total nonlinear production law alone does not establish those individual demands. Independently measured U_k must reconcile to sum_all d_total_kj within the validated metering/model uncertainty, with all users, stocks and failures represented and no hidden interaction/base component. Coefficients or functions require identified primary equations, units, applicable conditions and independent validation; regression fit alone is insufficient. For additive coefficients not uniquely fixed by primary conservation, controlled independent variation must identify them; physically fixed-ratio outputs do not become identifiable through invented independent observations. Shared standby/setup/capital components use existing matching service/capacity rules where applicable. q_j is causal production demand with identifiable failures assigned to their responsible beneficiary, never waste as an extra product or the dispatch denominator. The tea-only grade allocation (tea_source_allocation/c_tea_source), product-specific subdivision and actual packaging attribution in tea_source_allocation, and existing shared-resource/capital rules (shared/capital_life) retain precedence wherever applicable. Distinguish intrinsically unusable physical attribution from missing measurements using q_joint_mechanism; a known production mechanism does not itself forbid the fixed economic fallback. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 8
+              column: 1
+            end:
+              offset: 320
+              line: 8
+              column: 76
+          text: "# Goods-inclusive market-stall retail of factory-packed pure black tea bags"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27700
+              line: 299
+              column: 1
+            end:
+              offset: 27740
+              line: 299
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_83864"
+      family: "validation"
+      span:
+        start:
+          offset: 83864
+          line: 356
+          column: 1
+        end:
+          offset: 84470
+          line: 362
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_complete | retail | Before dataset completion verify all scope/reference/source/quality obligations, exact card identities/units/formulas and native stock/source reconciliation. Missing cards, sources, identities or denominator remain incomplete; do not infer approval from passing schema. Enforce q_component_targets and its actual target vectors, native counts/tkm, matched residual demands and once-only original-ID transfers; aggregate conservation alone cannot establish beneficiary correctness. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 8
+              column: 1
+            end:
+              offset: 320
+              line: 8
+              column: 76
+          text: "# Goods-inclusive market-stall retail of factory-packed pure black tea bags"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 83864
+              line: 356
+              column: 1
+            end:
+              offset: 83886
+              line: 356
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "scope_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_4354"
+      source_span:
+        start:
+          offset: 5108
+          line: 67
+          column: 1
+        end:
+          offset: 6526
+          line: 67
+          column: 1419
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "reference_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_4354"
+      source_span:
+        start:
+          offset: 6527
+          line: 68
+          column: 1
+        end:
+          offset: 7191
+          line: 68
+          column: 665
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "gates"
+      identity_kind: "explicit"
+      unit_id: "normative_4354"
+      source_span:
+        start:
+          offset: 7192
+          line: 69
+          column: 1
+        end:
+          offset: 7843
+          line: 69
+          column: 652
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "source_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_4354"
+      source_span:
+        start:
+          offset: 7844
+          line: 70
+          column: 1
+        end:
+          offset: 8985
+          line: 70
+          column: 1142
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "custody_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_4354"
+      source_span:
+        start:
+          offset: 8986
+          line: 71
+          column: 1
+        end:
+          offset: 10095
+          line: 71
+          column: 1110
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "ownership"
+      identity_kind: "explicit"
+      unit_id: "normative_4354"
+      source_span:
+        start:
+          offset: 10096
+          line: 72
+          column: 1
+        end:
+          offset: 10991
+          line: 72
+          column: 896
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "return_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_4354"
+      source_span:
+        start:
+          offset: 10992
+          line: 73
+          column: 1
+        end:
+          offset: 11619
+          line: 73
+          column: 628
+    - pointer: "/system_boundary/rules/7"
+      rule_id: "tea_source_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_4354"
+      source_span:
+        start:
+          offset: 11620
+          line: 74
+          column: 1
+        end:
+          offset: 12746
+          line: 74
+          column: 1127
+    - pointer: "/system_boundary/rules/8"
+      rule_id: "tea_non_tea_economic"
+      identity_kind: "explicit"
+      unit_id: "normative_4354"
+      source_span:
+        start:
+          offset: 12747
+          line: 75
+          column: 1
+        end:
+          offset: 17347
+          line: 75
+          column: 4601
+    - pointer: "/allocation_rules/0"
+      rule_id: "cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_27700"
+      source_span:
+        start:
+          offset: 27813
+          line: 303
+          column: 1
+        end:
+          offset: 28405
+          line: 303
+          column: 593
+    - pointer: "/allocation_rules/1"
+      rule_id: "vector"
+      identity_kind: "explicit"
+      unit_id: "normative_27700"
+      source_span:
+        start:
+          offset: 28406
+          line: 304
+          column: 1
+        end:
+          offset: 29184
+          line: 304
+          column: 779
+    - pointer: "/allocation_rules/2"
+      rule_id: "shared"
+      identity_kind: "explicit"
+      unit_id: "normative_27700"
+      source_span:
+        start:
+          offset: 29185
+          line: 305
+          column: 1
+        end:
+          offset: 30722
+          line: 305
+          column: 1538
+    - pointer: "/allocation_rules/3"
+      rule_id: "capital_life"
+      identity_kind: "explicit"
+      unit_id: "normative_27700"
+      source_span:
+        start:
+          offset: 30723
+          line: 306
+          column: 1
+        end:
+          offset: 31842
+          line: 306
+          column: 1120
+    - pointer: "/allocation_rules/4"
+      rule_id: "a_causal_source"
+      identity_kind: "explicit"
+      unit_id: "normative_27700"
+      source_span:
+        start:
+          offset: 31843
+          line: 307
+          column: 1
+        end:
+          offset: 34026
+          line: 307
+          column: 2184
+    - pointer: "/validation_rules/0"
+      rule_id: "v_complete"
+      identity_kind: "explicit"
+      unit_id: "normative_83864"
+      source_span:
+        start:
+          offset: 83959
+          line: 360
+          column: 1
+        end:
+          offset: 84468
+          line: 360
+          column: 510
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4354"
+      source_span:
+        start:
+          offset: 4354
+          line: 52
+          column: 1
+        end:
+          offset: 4375
+          line: 52
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4354"
+      source_span:
+        start:
+          offset: 4403
+          line: 56
+          column: 1
+        end:
+          offset: 5035
+          line: 63
+          column: 94
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27700"
+      source_span:
+        start:
+          offset: 27700
+          line: 299
+          column: 1
+        end:
+          offset: 27740
+          line: 299
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_83864"
+      source_span:
+        start:
+          offset: 83864
+          line: 356
+          column: 1
+        end:
+          offset: 83886
+          line: 356
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f1c6c5250e8ed21c7fda15b0a9d554ac4cbdb8e3c80bdf54ef95f795797110d9"
+  generated_content_sha256: "sha256:b6132f9f6df93b543cb03ed451c153ff3bcd9b7dac25179382f3defb9f546aa2"

@@ -1,10 +1,1928 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "62163"
-  title: "Non-specialized store retail trade services, of wallpaper and floor coverings"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-wallpaper-and-floor-coverings"
+  classification_refs: "CPC3.0 62163; narrower proposal; classifications/mappings/cpc-3.0-to-pcr.yaml and its accepted ADRs govern actual mapping, not this manifest."
+  covered_products: "Original sealed single-continuous-roll, flexible printed self-adhesive vinyl wallpaper counter service, across manufacturers, with release liner/core/wrap and actual eligible mixed-store route"
+  excluded_products: "Paper-only/paste-activated wallcoverings; textile/foam composites; murals/decals/flooring; multiple-physical-roll packs/samples/cut lengths; opened/used or modified goods as qualifying sealed sales; specialist/online/delivery, conditioned/wet/combustion routes and installation/downstream use"
+  representative_product: "Examples only: Tempaper Moire Dots MD10642 and RoomMates Dream Big Script RMK9005WP; actual manufacturer/model/BOM/lot and eligible route must be evidenced for every dataset"
+  production_route: "Receipt → upright original-roll storage/display → seal/lot inspection → counter/payment → final qualified handover; separate failures, returns, support and waste"
+  market_state: "Original sealed dry-to-handle single roll; uninstalled, uncut, unused"
+functional_unit:
+  what: "Qualified counter retail handover of the defined complete sealed single roll"
+  how_much: "1 final-valid original-roll service, counted Item(s)"
+  how_well: "Actual same manufacturer/model/SKU/colour/BOM/lot specification, original seal intact and customer acceptance valid; no implied installed area or safety approval"
+  how_long_or_cycle: "One prospective declared store/SKU/configuration reporting pool including failures, idle and later corrections"
+  reference_flow_link: "service"
+system_boundary:
+  rules:
+    - rule_id: class_gate
+      applies_to: "all"
+      rule: "Apply only decorative interior-wallcovering service for one original sealed continuous roll of flexible printed/embossed vinyl facing with factory-applied removable pressure-sensitive adhesive, release liner, original core and wrapping. The function is qualified counter handover, not installed m2 or service life. One means one physical continuous roll; merchandising “single/double” equivalent-length terminology is not a physical count gate. A factory long roll is admitted only as its own actual dimension/BOM stratum with physical_roll_count=1, original seal and the same manual route; a two-roll pack is excluded. No conversion by advertised equivalent rolls or nominal area is permitted. Admit different manufacturers, colours and measured dimensions under the same construction and dry route; each dataset fixes actual manufacturer/model/SKU, polymer/formulation, BOM/version, adhesive/liner/core/wrap, dimensions/lot, supplier, store and prospective pool. Exclude paper-only/paste-activated materials, textile-reinforced/foam composites, murals/decals/flooring, multiple-physical-roll packs/samples/cut lengths and opened/used/modified goods as qualified sealed sales. Only actual non-specialized mixed-store ambient receipt, upright sealed storage/display, inspection/payment and counter handover with manual handling/natural ventilation, no serving refrigerant/combustion plant or purchased heat are admitted. Specialist/online/delivery, cutting/pasting/wet conversion, conditioned routes, installation and downstream use require separate supported methodology. Obtain actual assortment, equipment/utility and seal evidence; an unknown gate blocks completeness."
+      source_ids:
+        - un-cpc62163
+        - un-plastic-wallcoverings
+        - tempaper-moire
+        - roommates-dream
+    - rule_id: material_gate
+      applies_to: "all"
+      rule: "Cases Tempaper MD10642 and RoomMates RMK9005WP establish examples of single-roll removable self-adhesive vinyl wallpaper only. Neither case supplies another member’s BOM/LCI or proves actual store eligibility. Use actual measured facing/ink/coating, adhesive, liner, core and wrap composition and native quantities from each supplier/version; do not infer PVC, mass, density, installed area, VOC absence, hazard class or compliance thresholds from “vinyl”, certifications or marketing. Fix separate manufacturer/model/BOM/dimension/lot strata; no direct equal-roll impact comparison across unlike dimensions or construction. All share the same source-responsibility, stock, support and one-Q methods; retain their own measured amounts and backgrounds. Supplier-component divergence follows component_gate; incompatible material/route is excluded rather than averaged into a class default."
+      source_ids:
+        - un-cpc62163
+        - un-plastic-wallcoverings
+        - tempaper-moire
+        - roommates-dream
+    - rule_id: scope_gate
+      applies_to: "all"
+      rule: "Apply class_gate and material_gate in full, with the original sealed single-roll route. Any opened/part-used customer return is a distinct actual state, never a qualifying sealed sale. Quarantine it by original ID, measured whole-carrier kg, remaining face/liner/core/wrap quantities and recipient; complete its state-specific card/provider before dataset completeness. A full original package remains one exchange while all of its components share the same final source responsibility."
+      source_ids:
+        - un-cpc62163
+        - tempaper-moire
+    - rule_id: service_gate
+      applies_to: "service"
+      rule: "Q is the count of distinct original roll IDs with final valid acceptance in the prospective same-store/SKU/configuration pool. Customer retention without qualified acceptance, refusal, repeat attempts, refund alone, internal transfer and lost stock are not extra service. Revocation removes the original ID from Q even without movement; a financial adjustment with valid acceptance leaves Q unchanged. Count each final-valid ID once; do not subtract revocations again. A later resale of the same roll corrects that original history, not another manufactured roll."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: goods_responsibility
+      applies_to: "failed_original; service"
+      rule: "At the same store receiving gate retain each original supplier vector V_s including complete facing/adhesive/liner/core/original wrap and upstream transport, with received quantity q_s in its native unit. Partition original responsibility S/F/T/O, sum fractions1 per original source: S final-valid customer goods; F irreversible retail failure including confirmed loss or retained external unaccepted goods; T named continuing supplier/internal custodian; O open stock. The incremental retail service excludes S production/inbound vector. failed_original includes F once; T/O carry the unassigned same source to their named future owner, never a zero or deleted burden. A downstream GOODS system may add S once separately. Receiving all goods is raw custody QA, not a second purchase input beside F."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: component_gate
+      applies_to: "failed_original"
+      rule: "A normal complete original roll remains one product. U_whole contains only original sources whose complete facing/adhesive/liner/core/wrap share one final S/F/T/O responsibility. If an opened pack has divergent component owners, remove its affected original source entirely from U_whole and failed_original, obtain supplier original component quantities/native units and component inventory vectors, and create each real component/state input card. That component card owns N_F_c_s=q_c_s*f_F_c_s in its own native unit and B_F_c_s=N_F_c_s*V_c_s; its amount N_F_c_s/Q links only B_F_c_s/Q, never a whole-roll identity. Original vectors and S/F/T/O must reconcile across all components; mass/count fractions cannot split an environmental vector. Without complete supplier vectors, concrete cards, protocols and bilingual sync the component mode is blocked."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: custody_gate
+      applies_to: "supplier_return; external_damaged; roll_waste"
+      rule: "Use goods-only stock: opening+receipts+all physical customer returns+internal receipts+documented recovery_to_goods = closing goods+all gross customer handovers+physical supplier handoffs+internal exits+condemnation+confirmed missing+signed unresolved residual. Every physical event ID appears in one term; gross handovers already include never-accepted events. Revocation without movement only reclassifies an existing event. Condemnation moves goods internally to held-waste stock; waste dispatch removes held waste later, not goods twice. Reconcile held waste separately. Background T is not a physical transfer. supplier_return and external_damaged are named non-characterized physical custody satellites only; never exclude failed_original with them. External retained damage names recipient/state and its F or continuing T source, not automatic retailer waste."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: support_gate
+      applies_to: "trade; custody; residual; capital; support"
+      rule: "Cover all actual necessary premises, rack/trolley, lighting/fan, checkout/printer/payment, router/CCTV/admin computer, cleaning and off-site network/payment/admin service using the named cards and source ledger. Every complete lifecycle product package needs actual homogeneous model/BOM, installation, repair and terminal treatment inventories plus signed provider scope. It excludes operational electricity and other listed assets; actual included independent asset transport is removed from the separate transport module. Unknown model, boundary, quantity or package content blocks completion; no package may stand for unrelated summed repair masses. Additional actual model/formulation/waste state needs its own atomic card, protocol and aligned bilingual sync before completeness."
+      source_ids:
+        - jrc-retail-2013
+        - ghg-product-2011
+    - rule_id: power_gate
+      applies_to: "electricity"
+      rule: "Use at-point-of-use AC/MJ with actual provider voltage/geography/year/mix/loss gate. Sum direct disjoint meters and attributed shared source pools only. A submeter is subtracted only from a parent meter demonstrably containing it, once; an independent disjoint meter is never subtracted. Exclude contractor electricity only where the cleaning/provider package demonstrably includes the same measured activity; retain zero-sale/idle/closed consumption. No fuel/heat/refrigerant default is inferred from this identity."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: consumables_gate
+      applies_to: "receipt_paper; carry_bag; paper_waste; film_waste"
+      rule: "Record actual coated receipt-paper net kg excluding core and separate wrapping; coating remains paper. Fix one actual thermal-paper grade and one actual LDPE carry-bag configuration per pool. First use or irreversible unused condemnation/confirmed loss owns manufacturing and upstream transport once; never-used opening/purchased/closing/transfer/return stock carries its unassigned source. Already-used paper/WIP and reused bags carry original source-ID/version responsibility, not repeated manufacture or inbound. Supplier shipping cartons/film removed from S rolls during retail become separate source components only with supplier inventory vectors, or remain within an accepted complete mixed carrier whose treatment covers them. Do not charge full F pack and its source components again."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: carrier_gate
+      applies_to: "roll_waste; paper_waste; film_waste"
+      rule: "Waste cards are directly weighed consignment net kg at actual external dispatch, with distinct source/held-stock/event IDs. Do not adjust dispatch again by opening/closing stock. roll_waste is a whole condemned original vinyl-wallpaper roll carrier containing its actual remaining adhesive/liner/core/wrap; signed receiver acceptance must name actual constituents/state and compatible complete treatment. A photo/license alone is insufficient. Separately removed paper or film is disjoint; no constituent subtraction from direct whole-carrier net weighing. No default hazardous class, recycling credit, treatment yield or emission factor. Unknown waste, stock residual or provider coverage remains unresolved, never zero. Original-seal storage does not prove zero merchandise emissions: retain supplier packaging/barrier and site incident evidence; any actual escape/capture needs its specific species/state/path atomic card and original source responsibility before completeness, without nominal ventilation/VOC factors."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: transport_gate
+      applies_to: "trade; custody; residual; capital; support; split_support"
+      rule: "Counter handover excludes customer travel/home delivery/installation; original-goods inbound stays in its S/F/T/O receiving vector. Independent asset/repair/retirement transport belongs to its asset source then all historical fractions/version replacements. This PCR fixes capacity_unit=kg for allocation of unallocated shared trips ONLY when the actual contract, rated payload and dispatch loading evidence show mass-reserved payload capacity is the binding resource; use measured reserved gross payload kg including actual packaging. Volume-, pallet-position- or floor-space-constrained trips cannot substitute kg or choose another unit: complete a supported route extension with its own fixed capacity rule and atomic cards first. Already provider-attributed consignment quantities retain their actual native unit and allocation, with segment data only QA, not a new capacity fraction. Empty and stationary-idle reservations follow calc_transport. Additional replenishment/return/waste transport outside provider packages needs its actual atomic transport card before completeness. Compare constituent/event/time/asset/stage to exclude overlaps; different provider IDs alone prove nothing."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: split_exchange_identity
+      applies_to: "all inventory rows"
+      rule: "Each card has exactly one concrete exchange identity and one reference measurement property/unit; a unit group is not a second property, and auxiliary measurements are conversion evidence only. Labour cards no longer carry bundled materials/energy/equipment/wastes. Retained complete homogeneous assets, original packaged goods and real mixed waste carriers require matching actual whole-scope background/receiver treatment and full composition; heterogeneous collections or selectors are prohibited. An original exchange enters one core card or one split source only; reverse all old package characterization when replacing it and combine only disjoint raw quantities with identical identity/property/unit. Every other actual substance, part, fuel, refrigerant, emission and treatment gap requires a named bilingual card and process protocol; unknown is never zero or complete."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "Supplier original sealed rolls at actual store receiving gate; supplier manufacturing/inbound source retained per original"
+  starting_condition_role: "Foreground custody gate; incremental service excludes successful-goods S background, includes irreversible F"
+  product_classification_scope: "Narrower vinyl-wallcovering subset of62163, not carpets/paper/floor coverings or all channels"
+  recursive_input_rule: "Only failed_original/verified component replacements carry F supply background; named physical satellites do not recursively purchase goods. Internal transfers preserve source once."
+  upstream_dataset_requirement: "Actual SKU/BOM whole/component vectors including receiving transport; utilities/first-use consumables, complete asset packages, bounded off-site services and compatible waste treatment; deduplicate actual stages"
+  disclosure: "All module/provider boundaries, raw denominators/pools/versions, S/F/T/O owners, no installed-area function, remaining identity/quantity/coverage gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Counter retail service for one original sealed single-roll self-adhesive vinyl wallpaper package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "actual non-specialized assortment/store/channel"
+    - "manufacturer/model/SKU/colour/BOM/lot and measured sealed one-physical-roll configuration"
+    - "actual physical_roll_count and commercial_length_descriptor"
+    - "supplier complete facing/adhesive/liner/core/wrap BOM and source vector"
+    - "actual receiving quantities and transport gate"
+    - "Q and original acceptance/return IDs"
+    - "prospective pool dates"
+    - "S/F/T/O ledger and component mode"
+    - "actual meter/driver/provider scope"
+    - "all asset models/lifetime versions"
+    - "support contracts/raw denominators"
+    - "actual waste receiver/constituents/treatment"
+    - "absence or extension of cutting/wet/HVAC/combustion routes"
+    - "unresolved identities and range evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "service; failed_original; supplier_return"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Q counts actual original complete single-roll service; N_F_whole and supplier handoffs are independent ledgers, never nominal roll area conversions."
+  - id: power_conversion
+    applies_to: "electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "1kWh=3.6MJ; use actual attributable K_trade before final/Q."
+  - id: mass_carriers
+    applies_to: "receipt_paper; carry_bag; external_damaged; roll_waste; paper_waste; film_waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Direct calibrated net kg; record moisture/state and measured density/temperature only if converting actual volume; do not infer kg from nominal length/area."
+  - id: clean_area
+    applies_to: "floor_cleaning"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Measure floor_cleaning by signed actual purchased labour h only, excluding materials, equipment, travel and treatment; cleaned area-events are attribution drivers, never a direct area/order-count conversion to labour h. Measure physical exchanges independently, never multiply them by labour h again."
+  - id: selected_energy_identity
+    applies_to: "split_support_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "kWh"
+    rule: "The selected AC identity has one reference energy property. Keep actual attributed quantities in the row unit;1kWh=3.6MJ in its unit group. Convert once before combining with a source expressed in another energy unit or supplying the reference-MJ exchange; never convert the same numerator twice or infer a supplier mix."
+process_map:
+  - id: trade
+    name: "Receipt, display and counter transaction"
+    inclusion: "required"
+    inclusion_condition: "Actual presence; conditional rows require evidence-backed absence or completed extension"
+    role: "Disjoint source and custody responsibility"
+    quantitative_reference: "1 Item(s)"
+  - id: custody
+    name: "Physical custody satellites"
+    inclusion: "required"
+    inclusion_condition: "Actual presence; conditional rows require evidence-backed absence or completed extension"
+    role: "Disjoint source and custody responsibility"
+    quantitative_reference: "1 Item(s)"
+  - id: residual
+    name: "External residual carriers"
+    inclusion: "required"
+    inclusion_condition: "Actual presence; conditional rows require evidence-backed absence or completed extension"
+    role: "Disjoint source and custody responsibility"
+    quantitative_reference: "1 Item(s)"
+  - id: capital
+    name: "Whole-asset lifecycle responsibility"
+    inclusion: "required"
+    inclusion_condition: "Actual presence; conditional rows require evidence-backed absence or completed extension"
+    role: "Disjoint source and custody responsibility"
+    quantitative_reference: "1 Item(s)"
+  - id: support
+    name: "Bounded contracted support services"
+    inclusion: "required"
+    inclusion_condition: "Actual presence; conditional rows require evidence-backed absence or completed extension"
+    role: "Disjoint source and custody responsibility"
+    quantitative_reference: "1 Item(s)"
+  - id: split_support
+    name: "Separate physical exchanges of cleaning or maintenance"
+    inclusion: "conditional"
+    inclusion_condition: "Actual occurrence; prove presence or absence for each exchange"
+    role: "Disjoint resources, equipment and waste"
+    quantitative_reference: "service"
+process_inventory:
+  - id: trade
+    label: "Receipt, display and counter transaction"
+    inputs:
+      product:
+        - row_id: failed_original
+          role: "Original sealed single-roll self-adhesive vinyl wallpaper retail package"
+          name: "Original sealed single-roll self-adhesive vinyl wallpaper retail package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Only U_whole homogeneous whole-original-source F packages use N_F_whole; B_F_whole contains no component-split background. Bind the complete actual supplier inventory and receiving transport vector to each original package ID. Component-divergent portions are excluded and replaced under component_gate. This is a background source-equivalent product input, not a second physical receipt."
+          amount:
+            expression: "N_F_whole / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_goods
+              source_ids:
+                - tempaper-moire
+                - ghg-product-2011
+            ranges: []
+        - row_id: electricity
+          role: "Alternating current 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "At-use customer-side alternating-current consumption for receipt/display/counter and the named support devices. K_trade is attributed kWh from calc_shared after meter containment reconciliation; it never implies a generation mix."
+          amount:
+            expression: "3.6 * K_trade / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - jrc-retail-2013
+            ranges: []
+        - row_id: receipt_paper
+          role: "Coated thermal receipt paper, actual fixed grade"
+          name: "Coated thermal receipt paper, actual fixed grade"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Net actual first-used paper including coating, excluding separately weighed core and wrapping; retain roll/print job IDs and printed unused WIP source versions. No meter of paper becomes kg from a catalog grammage."
+          amount:
+            expression: "(M_paper_first + M_paper_failed_unused) / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_consumables
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: carry_bag
+          role: "Finished LDPE wallpaper carry bag, actual fixed configuration"
+          name: "Finished LDPE wallpaper carry bag, actual fixed configuration"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual retail-added LDPE bag only. Weigh complete bag including actual integral handles/print; verify formulation/provider. No bag handover means documented absence, not an assumed mandatory bag. Supplier original wrap is outside this row."
+          amount:
+            expression: "(M_bag_first + M_bag_failed_unused) / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_consumables
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: service
+          role: "Counter retail service for one original sealed single-roll self-adhesive vinyl wallpaper package"
+          name: "Counter retail service for one original sealed single-roll self-adhesive vinyl wallpaper package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Exactly one final-valid original sealed roll counter service; physical wallpaper production is not the service output vector. Apply service_gate and return_replacement."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_goods
+              source_ids:
+                - tempaper-moire
+                - un-cpc62163
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: custody
+    label: "Physical custody satellites"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: supplier_return
+          role: "Original sealed single-roll self-adhesive vinyl wallpaper package physically handed back to supplier"
+          name: "Original sealed single-roll self-adhesive vinyl wallpaper package physically handed back to supplier"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Non-characterized physical custody satellite only. Actual signed supplier handoff and continuing T/F source responsibility are separate; T cannot generate this movement. Opened returns need a state-specific extension."
+          amount:
+            expression: "N_supplier_handoff / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_custody
+              source_ids:
+                - tempaper-moire
+            ranges: []
+        - row_id: external_damaged
+          role: "Damaged unaccepted single-roll self-adhesive vinyl wallpaper carrier retained by named external recipient"
+          name: "Damaged unaccepted single-roll self-adhesive vinyl wallpaper carrier retained by named external recipient"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Actual remaining whole roll carrier at external recipient, documented state and full remaining constituent quantities; not qualified service, not automatically waste dispatch. Bind its original F/T vector and recipient obligation; opened/part-used state requires its separate real card before completeness."
+          amount:
+            expression: "M_external / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_custody
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: residual
+    label: "External residual carriers"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: roll_waste
+          role: "Whole condemned vinyl-wallpaper roll carrier for external treatment"
+          name: "Whole condemned vinyl-wallpaper roll carrier for external treatment"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Actual whole net dispatched condemned original roll, including only its remaining adhesive/liner/core/wrap. Receiver must sign actual mixture acceptance and full treatment scope; no separately dispatched constituent counted here. F source input is distinct from this physical disposal."
+          amount:
+            expression: "W_roll / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: paper_waste
+          role: "Discarded coated thermal receipt paper for external treatment"
+          name: "Discarded coated thermal receipt paper for external treatment"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Separate actual offcuts/failed receipts and retained printed stock condemned to this carrier, directly weighed at dispatch; coating compatibility and receiving treatment verified. No supplier core, clean board or roll liner silently included."
+          amount:
+            expression: "W_paper / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: film_waste
+          role: "Discarded LDPE carry-bag film for external treatment"
+          name: "Discarded LDPE carry-bag film for external treatment"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Actual separately collected bags/film from carry_bag only; independently weighed and treatment bound. Different original wrapping resin or mixed carrier requires another actual card, not this selector."
+          amount:
+            expression: "W_film / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      elementary:
+        []
+  - id: capital
+    label: "Whole-asset lifecycle responsibility"
+    inputs:
+      product:
+        - row_id: building
+          role: "Whole as-built naturally ventilated retail building"
+          name: "Whole as-built naturally ventilated retail building"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One actual homogeneous model/BOM per card. F_building=sum_j f_j_h for matching physical instances only, using floor-area-hours under asset_allocation. Provider V_j covers manufacture/installation/actual repair and terminal treatment of this complete object, excluding operating electricity, other listed assets and independent transport added separately. Signed complete package inventory is required, not inferred from a purchase invoice. Building excludes all listed fixtures/electronics; the fixture cards exclude building. Actual absence of fan/trolley etc needs inspection evidence."
+          amount:
+            expression: "F_building / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - jrc-retail-2013
+                - ghg-product-2011
+            ranges: []
+        - row_id: rack
+          role: "Upright wallpaper-roll display rack"
+          name: "Upright wallpaper-roll display rack"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One actual homogeneous model/BOM per card. F_rack=sum_j f_j_h for matching physical instances only, using floor-area-hours under asset_allocation. Provider V_j covers manufacture/installation/actual repair and terminal treatment of this complete object, excluding operating electricity, other listed assets and independent transport added separately. Signed complete package inventory is required, not inferred from a purchase invoice. Building excludes all listed fixtures/electronics; the fixture cards exclude building. Actual absence of fan/trolley etc needs inspection evidence."
+          amount:
+            expression: "F_rack / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - jrc-retail-2013
+                - ghg-product-2011
+            ranges: []
+        - row_id: trolley
+          role: "Manual roll-handling trolley"
+          name: "Manual roll-handling trolley"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One actual homogeneous model/BOM per card. F_trolley=sum_j f_j_h for matching physical instances only, using measured rated-payload-capacity-hours in kg*h under asset_allocation. Provider V_j covers manufacture/installation/actual repair and terminal treatment of this complete object, excluding operating electricity, other listed assets and independent transport added separately. Signed complete package inventory is required, not inferred from a purchase invoice. Building excludes all listed fixtures/electronics; the fixture cards exclude building. Actual absence of fan/trolley etc needs inspection evidence."
+          amount:
+            expression: "F_trolley / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - jrc-retail-2013
+                - ghg-product-2011
+            ranges: []
+        - row_id: luminaire
+          role: "Complete retail lighting luminaire"
+          name: "Complete retail lighting luminaire"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One actual homogeneous model/BOM per card. F_luminaire=sum_j f_j_h for matching physical instances only, using floor-area-hours under asset_allocation. Provider V_j covers manufacture/installation/actual repair and terminal treatment of this complete object, excluding operating electricity, other listed assets and independent transport added separately. Signed complete package inventory is required, not inferred from a purchase invoice. Building excludes all listed fixtures/electronics; the fixture cards exclude building. Actual absence of fan/trolley etc needs inspection evidence."
+          amount:
+            expression: "F_luminaire / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - jrc-retail-2013
+                - ghg-product-2011
+            ranges: []
+        - row_id: fan
+          role: "Complete electric ventilation fan"
+          name: "Complete electric ventilation fan"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One actual homogeneous model/BOM per card. F_fan=sum_j f_j_h for matching physical instances only, using floor-area-hours under asset_allocation. Provider V_j covers manufacture/installation/actual repair and terminal treatment of this complete object, excluding operating electricity, other listed assets and independent transport added separately. Signed complete package inventory is required, not inferred from a purchase invoice. Building excludes all listed fixtures/electronics; the fixture cards exclude building. Actual absence of fan/trolley etc needs inspection evidence."
+          amount:
+            expression: "F_fan / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - jrc-retail-2013
+                - ghg-product-2011
+            ranges: []
+        - row_id: checkout
+          role: "Complete checkout computer terminal"
+          name: "Complete checkout computer terminal"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One actual homogeneous model/BOM per card. F_checkout=sum_j f_j_h for matching physical instances only, using full busy plus disjoint reserved idle/closed device-seconds under asset_allocation. Provider V_j covers manufacture/installation/actual repair and terminal treatment of this complete object, excluding operating electricity, other listed assets and independent transport added separately. Signed complete package inventory is required, not inferred from a purchase invoice. Building excludes all listed fixtures/electronics; the fixture cards exclude building. Actual absence of fan/trolley etc needs inspection evidence."
+          amount:
+            expression: "F_checkout / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - jrc-retail-2013
+                - ghg-product-2011
+            ranges: []
+        - row_id: printer
+          role: "Complete thermal receipt printer"
+          name: "Complete thermal receipt printer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One actual homogeneous model/BOM per card. F_printer=sum_j f_j_h for matching physical instances only, using full busy plus disjoint reserved idle/closed device-seconds under asset_allocation. Provider V_j covers manufacture/installation/actual repair and terminal treatment of this complete object, excluding operating electricity, other listed assets and independent transport added separately. Signed complete package inventory is required, not inferred from a purchase invoice. Building excludes all listed fixtures/electronics; the fixture cards exclude building. Actual absence of fan/trolley etc needs inspection evidence."
+          amount:
+            expression: "F_printer / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - jrc-retail-2013
+                - ghg-product-2011
+            ranges: []
+        - row_id: payment_terminal
+          role: "Complete electronic payment terminal"
+          name: "Complete electronic payment terminal"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One actual homogeneous model/BOM per card. F_payment_terminal=sum_j f_j_h for matching physical instances only, using full busy plus disjoint reserved idle/closed device-seconds under asset_allocation. Provider V_j covers manufacture/installation/actual repair and terminal treatment of this complete object, excluding operating electricity, other listed assets and independent transport added separately. Signed complete package inventory is required, not inferred from a purchase invoice. Building excludes all listed fixtures/electronics; the fixture cards exclude building. Actual absence of fan/trolley etc needs inspection evidence."
+          amount:
+            expression: "F_payment_terminal / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - jrc-retail-2013
+                - ghg-product-2011
+            ranges: []
+        - row_id: router
+          role: "Complete network router"
+          name: "Complete network router"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One actual homogeneous model/BOM per card. F_router=sum_j f_j_h for matching physical instances only, using workstation-hours under asset_allocation. Provider V_j covers manufacture/installation/actual repair and terminal treatment of this complete object, excluding operating electricity, other listed assets and independent transport added separately. Signed complete package inventory is required, not inferred from a purchase invoice. Building excludes all listed fixtures/electronics; the fixture cards exclude building. Actual absence of fan/trolley etc needs inspection evidence."
+          amount:
+            expression: "F_router / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - jrc-retail-2013
+                - ghg-product-2011
+            ranges: []
+        - row_id: camera
+          role: "Complete CCTV security camera"
+          name: "Complete CCTV security camera"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One actual homogeneous model/BOM per card. F_camera=sum_j f_j_h for matching physical instances only, using workstation-hours under asset_allocation. Provider V_j covers manufacture/installation/actual repair and terminal treatment of this complete object, excluding operating electricity, other listed assets and independent transport added separately. Signed complete package inventory is required, not inferred from a purchase invoice. Building excludes all listed fixtures/electronics; the fixture cards exclude building. Actual absence of fan/trolley etc needs inspection evidence."
+          amount:
+            expression: "F_camera / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - jrc-retail-2013
+                - ghg-product-2011
+            ranges: []
+        - row_id: admin_computer
+          role: "Complete retail administration computer"
+          name: "Complete retail administration computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One actual homogeneous model/BOM per card. F_admin_computer=sum_j f_j_h for matching physical instances only, using workstation-hours under asset_allocation. Provider V_j covers manufacture/installation/actual repair and terminal treatment of this complete object, excluding operating electricity, other listed assets and independent transport added separately. Signed complete package inventory is required, not inferred from a purchase invoice. Building excludes all listed fixtures/electronics; the fixture cards exclude building. Actual absence of fan/trolley etc needs inspection evidence."
+          amount:
+            expression: "F_admin_computer / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - jrc-retail-2013
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Bounded contracted support services"
+    inputs:
+      product:
+        - row_id: floor_cleaning
+          role: "Dry floor-sweeping labour only"
+          name: "Dry floor-sweeping labour only"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Actual purchased labour hours only; excludes materials, equipment lifecycle, electricity, travel, wastes and treatment. For in-house work retain hours as QA but do not invent a purchased service exchange. Record physical exchanges independently in split_support or named extensions, deduplicating existing cards."
+          amount:
+            expression: "Measured exclusive or once-attributed purchased labour h / Q; cp_split_labour_support."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_split_labour_support
+              source_ids: []
+            ranges: []
+        - row_id: network_service
+          role: "Contracted off-site network connectivity service"
+          name: "Contracted off-site network connectivity service"
+          flow_type: "product"
+          property_unit: "Duration / h"
+          description: "One bounded actual provider service, contract/time/task IDs and complete server/office/energy/capital inventories at the declared external gate. Excludes store-side devices/energy in capital/electricity. Signed service quantity and source scope required; a fee or provider name is not an LCI. Attribute this card service quantity by the corresponding calc_support connection/attempt/task formula across every basket beneficiary; use its matching beneficiary-specific provider vector, preserving any existing provider attribution once. Provider shared/idle source pools follow calc_support, never price."
+          amount:
+            expression: "H_network_h / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - jrc-retail-2013
+                - ghg-product-2011
+            ranges: []
+        - row_id: payment_service
+          role: "Contracted off-site electronic payment processing service"
+          name: "Contracted off-site electronic payment processing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One bounded actual provider service, contract/time/task IDs and complete server/office/energy/capital inventories at the declared external gate. Excludes store-side devices/energy in capital/electricity. Signed service quantity and source scope required; a fee or provider name is not an LCI. Attribute this card service quantity by the corresponding calc_support connection/attempt/task formula across every basket beneficiary; use its matching beneficiary-specific provider vector, preserving any existing provider attribution once. Provider shared/idle source pools follow calc_support, never price."
+          amount:
+            expression: "N_payment_h / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - jrc-retail-2013
+                - ghg-product-2011
+            ranges: []
+        - row_id: admin_service
+          role: "Contracted off-site retail administration service"
+          name: "Contracted off-site retail administration service"
+          flow_type: "product"
+          property_unit: "Duration / h"
+          description: "One bounded actual provider service, contract/time/task IDs and complete server/office/energy/capital inventories at the declared external gate. Excludes store-side devices/energy in capital/electricity. Signed service quantity and source scope required; a fee or provider name is not an LCI. Attribute this card service quantity by the corresponding calc_support connection/attempt/task formula across every basket beneficiary; use its matching beneficiary-specific provider vector, preserving any existing provider attribution once. Provider shared/idle source pools follow calc_support, never price."
+          amount:
+            expression: "H_admin_h / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - jrc-retail-2013
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: split_support
+    label: "Separate physical exchanges of cleaning or maintenance"
+    inputs:
+      product:
+        - row_id: split_cleaning_wipe
+          role: "Dry unimpregnated cellulose cleaning wipe"
+          name: "Dry unimpregnated cellulose cleaning wipe"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual first-used dry wipes of this composition; do not infer consumption from floor area or count wet used-wipe mass as supply. Only actual identified physical exchanges are active. A candidate here does not establish occurrence, chemical composition, supplier scope or UUID. Before completeness, inspect the actual work order, purchases, equipment and dispatch records; prove absence or bind this exact identity and add a separate bilingual card for every other actual substance, component, fuel, refrigerant, carrier or emission. Never replace an unknown exchange with an aggregate label."
+          amount:
+            expression: "Measured exclusive or once-attributed raw quantity of this exact exchange / Q; cp_split_support."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_split_support
+              source_ids: []
+            ranges: []
+        - row_id: split_cleaning_broom
+          role: "Complete manual polypropylene-bristle floor broom"
+          name: "Complete manual polypropylene-bristle floor broom"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One homogeneous complete broom model, excluding replaceable consumables and operating energy; use its persistent lifetime beneficiary fraction once. Repairs are separate event exchanges. Manufacture/initial installation only; excludes operation, maintenance and terminal treatment. Only actual identified physical exchanges are active. A candidate here does not establish occurrence, chemical composition, supplier scope or UUID. Before completeness, inspect the actual work order, purchases, equipment and dispatch records; prove absence or bind this exact identity and add a separate bilingual card for every other actual substance, component, fuel, refrigerant, carrier or emission. Never replace an unknown exchange with an aggregate label."
+          amount:
+            expression: "Measured homogeneous complete-model count times its persistent lifetime beneficiary fraction once / Q; cp_split_support."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_split_support
+              source_ids: []
+            ranges: []
+        - row_id: split_support_electricity
+          role: "Alternating-current electricity for the identified support work"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Only measured support electricity not already characterized in any store/asset/provider row. Allocate a containing meter to disjoint intervals/sources; the same kWh cannot be added again. Record voltage/provider; no grid mix inferred. Only actual identified physical exchanges are active. A candidate here does not establish occurrence, chemical composition, supplier scope or UUID. Before completeness, inspect the actual work order, purchases, equipment and dispatch records; prove absence or bind this exact identity and add a separate bilingual card for every other actual substance, component, fuel, refrigerant, carrier or emission. Never replace an unknown exchange with an aggregate label. The selected flow uses the single Net calorific value energy property. The inventory keeps its stated measured energy unit; Units of energy supports1kWh=3.6MJ. Apply this conversion once when expressing a kWh record in reference MJ, including compatible-source aggregation; retain the original kWh meter numerator and source attribution, without adding another electricity demand."
+          amount:
+            expression: "Measured exclusive or once-attributed raw quantity of this exact exchange / Q; cp_split_support."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_split_support
+              source_ids: []
+            ranges: []
+        - row_id: split_support_travel
+          role: "Diesel light-commercial-vehicle operation for the identified support visit"
+          name: "Diesel light-commercial-vehicle operation for the identified support visit"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle*km"
+          description: "Conditional candidate for actual documented diesel light-commercial vehicle visits only, measured vehicle-km including actual empty repositioning. Match complete vehicle-operation background and all beneficiaries; other propulsion/vehicle modes require distinct cards. Do not also add included fuel or movement from an existing transport/asset provider. Stationary idle energy absent from this provider needs its own named exchange. Only actual identified physical exchanges are active. A candidate here does not establish occurrence, chemical composition, supplier scope or UUID. Before completeness, inspect the actual work order, purchases, equipment and dispatch records; prove absence or bind this exact identity and add a separate bilingual card for every other actual substance, component, fuel, refrigerant, carrier or emission. Never replace an unknown exchange with an aggregate label."
+          amount:
+            expression: "Measured exclusive or once-attributed raw quantity of this exact exchange / Q; cp_split_support."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_split_support
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: split_used_wipe
+          role: "Used cellulose cleaning wipe with retained retail-floor soil"
+          name: "Used cellulose cleaning wipe with retained retail-floor soil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure the actual dispatched whole carrier, including retained liquid/soil; document state and recipient acceptance. Exclude free liquid dispatched separately. Only actual identified physical exchanges are active. A candidate here does not establish occurrence, chemical composition, supplier scope or UUID. Before completeness, inspect the actual work order, purchases, equipment and dispatch records; prove absence or bind this exact identity and add a separate bilingual card for every other actual substance, component, fuel, refrigerant, carrier or emission. Never replace an unknown exchange with an aggregate label."
+          amount:
+            expression: "Measured exclusive or once-attributed raw quantity of this exact exchange / Q; cp_split_support."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_split_support
+              source_ids: []
+            ranges: []
+        - row_id: split_sweepings
+          role: "Dry retail-floor sweepings at the actual waste handoff"
+          name: "Dry retail-floor sweepings at the actual waste handoff"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "One physically collected mixed solid carrier with recorded constituents and compatible treatment; not a sum of separate waste categories. Exclude independently dispatched wipes and retired tools. Only actual identified physical exchanges are active. A candidate here does not establish occurrence, chemical composition, supplier scope or UUID. Before completeness, inspect the actual work order, purchases, equipment and dispatch records; prove absence or bind this exact identity and add a separate bilingual card for every other actual substance, component, fuel, refrigerant, carrier or emission. Never replace an unknown exchange with an aggregate label."
+          amount:
+            expression: "Measured exclusive or once-attributed raw quantity of this exact exchange / Q; cp_split_support."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_split_support
+              source_ids: []
+            ranges: []
+        - row_id: split_broom_waste
+          role: "Retired complete manual polypropylene-bristle floor broom"
+          name: "Retired complete manual polypropylene-bristle floor broom"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Whole residual broom after prior removed parts; measured terminal net mass uses the same persistent lifetime beneficiary history as its acquisition. No duplicate constituent wastes. Only actual identified physical exchanges are active. A candidate here does not establish occurrence, chemical composition, supplier scope or UUID. Before completeness, inspect the actual work order, purchases, equipment and dispatch records; prove absence or bind this exact identity and add a separate bilingual card for every other actual substance, component, fuel, refrigerant, carrier or emission. Never replace an unknown exchange with an aggregate label."
+          amount:
+            expression: "Measured exclusive or once-attributed raw quantity of this exact exchange / Q; cp_split_support."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_split_support
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: native_source_basis
+    applies_to: "all"
+    rule: "Retain each original source g in its native identity/state/property/unit, numerator A_g_r, original denominator D_g, pool/version and actual boundary. Only an evidenced finite positive D_g permits normalized-source restoration. Positive source with zero output retains its measured raw A_g_r and blocks normalized package use until an actual compatible source quantity or a separately evidenced availability-service identity exists; unknown denominators are never inferred from final Q_h. If provided as a_g_r=A_g_r/D_g, restore A_g_r=a_g_r*D_g once; already raw A_g_r is never restored again. Record actual conversion evidence before combining identical exchanges. Keep component X_g_c_r in its own native property/unit and actual component vector, mutually exclusive with the replaced complete-object source; environmental vectors are never split by a mass/count proxy. For each disjoint active/idle/fixed source class k, N_h_r=sum_g_k A_g_k_r*d_g_k_h/sum_all_h d_g_k_h; exclusive or already-attributed sources retain their original attribution without another share. h includes every actual merchandise/service stratum, failed/zero-sale cohort and closed reservation benefiting from g. Reconcile sum_all_h N_h_r to each original A_g_k_r. Positive source with unknown/zero total driver remains a blocked raw source, not zero. Restore provider source pools before any beneficiary vector or quantity link; never multiply a package vector by a different service share. After deduplicating source/event/stage and complete-object/component choices, I_h_r=N_h_r/Q_h once. Source g and beneficiary h are not assumed the same pool."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: incurred_service
+    applies_to: "all"
+    rule: "Actual receiving/inspection, handling, payment attempts, support, transport, repair and waste-treatment activities already performed remain their measured source numerators and all-beneficiary attribution when goods are refused, returned, re-entered, resold or written off. A financial reversal, Q revocation or S/F/T/O reassignment does not negate incurred activity. Correct errors by replacing the exact erroneous source version; newly repeated work creates a new measured event, not a duplicate of old work. Separate the goods-only ledger from K_J held-waste stock: K_J_open+generation+physical_waste_returns=K_J_close+external_dispatch+documented_recovery_to_goods+confirmed_missing+signed_residual. Recovery debits held waste once and credits goods once with the same original/component source ID and responsibility; verify actual state and requalification, never create a new manufacture source. Already incurred collection/dispatch/treatment stays; do not infer undoing treatment from a refund. Each event is in one physical stock term. Signed unresolved residual or unknown destination blocks completeness. Direct dispatch kg is not stock-adjusted a second time."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: pool_allocation
+    applies_to: "all"
+    rule: "Declare the same-store/SKU/configuration reporting pool and all beneficiaries prospectively. Keep failure/zero-sale/closed periods. For each source k split active/idle/fixed X_k_c in the SAME source unit, reconcile their sum to the parent, and allocate each class separately. Counter/printer/payment active sources use measured beneficiary processing seconds. Their idle sources use reserved idle device-seconds and fixed sources reserved all-state device-seconds, never zero transaction seconds. Before each interval i map actual dedicated/reserved selling-and-storage floor area A_h_i in m2 to every beneficiary, including failed/zero-sale cohorts and reserved empty slots; sum_h A_h_i covers all eligible dedicated/reserved area. Common aisles follow these same shares. Reserved idle/all-state device seconds R_k_c_h=sum_i device_seconds_k_c_i*A_h_i/sum_g A_g_i; include closed stationary intervals and require positive known area totals. This map cannot be retrospectively changed to erase failures. Rack/display/lighting/building idle/fixed sources use measured occupied/reserved floor-area-hours. Router/CCTV/admin sources use reserved supported workstation-hours. Dedicated direct sources retain measured attribution. Never add unlike driver dimensions; reconcile all beneficiaries back to every original X_k_c. Positive source with zero/unknown required driver total blocks completion."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: asset_allocation
+    applies_to: "capital"
+    rule: "For each physical homogeneous asset j, f_j_h=e_j_h/L_j in the SAME exposure unit across all past/future beneficiaries. Building/rack/luminaire/fan use occupied/reserved floor-area-hours. Checkout/printer/payment use full lifecycle device-seconds: e_j_h=busy_device_s_j_h+reserved_idle_device_s_j_h over disjoint busy versus idle/closed intervals; busy seconds use actual per-beneficiary processing shares, idle/closed seconds use the prospective A_h_i area map in pool_allocation. Include zero-transaction reserved time; never sum overlapping fixed and active exposure. Router/CCTV/admin computer use reserved supported workstation-hours. Trolley uses rated payload-capacity-hours in kg*h: for each measured job i assign its actual rated C_j_kg*duration_i_h by each beneficiary actual loaded gross kg share; the same job reservation follows its empty return. Idle/closed capacity C_j_kg*idle_duration_i_h uses the prospective A_h_i shares. Require actual trolley rating, weighed complete loads and all interval reservations; no floor-area-hour proxy for its handling exposure. L_j is expected total lifetime exposure in the corresponding same unit. Keep sum f<=1 and unassigned exposure explicit. Lifetime/BOM/provider revision replaces EVERY historical numerator by f_new_j_h*V_new_j-f_old_j_h*V_old_j. At actual retirement E_j=sum_all_h e_actual_j_h and f_final_j_h=e_actual_j_h/E_j; replace all historical allocations. Residual1-sum_old_f is QA only. Manufacture never restarts; terminal carrier and asset-owned independent transport follow the same f once."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: return_replacement
+    applies_to: "all"
+    rule: "Late returns/revocations replace the ORIGINAL pool Q, all original operational/capital/transport numerators and S/F/T/O ownership versions, using actual event dates, retaining every already-incurred measured activity under incurred_service. Retract the old normalized version before installing the corrected one. Goods returning and resold keep one original supply vector. Retain zero-output pools as unnormalizable raw inventories and carry them in the prospectively fixed same-configuration reporting pool; entirely zero-output pools cannot publish a normalized1-service inventory. No economic credit or allocation by selling price."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: completion_allocation
+    applies_to: "all"
+    rule: "calc_completion is mandatory: restore every external normalized module to its evidenced raw original denominator/pool/version; compare actual constituent/event/time/asset/lifecycle stage and source-ID to remove only proven overlaps. Add compatible identical exchange/property/unit raw core numerators (including failed_original whole source plus separately completed component cards and AC) and disjoint external raw numerators row by row, then divide common Q once. Never add kg to MJ, raw to normalized quantities, S merchandise background to this service, or F twice. Until every necessary actual module has atomic bilingual cards, protocols, identity/provider evidence and compatible raw reconstruction, disclose partial incremental inventory and reject complete-retail-service use."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: split_attribution
+    applies_to: "floor_cleaning; split_cleaning_wipe; split_cleaning_broom; split_used_wipe; split_sweepings; split_broom_waste; split_support_electricity; split_support_travel"
+    rule: "For split_support_travel, direct exclusive visits keep actual whole visit vehicle-km including empty return; unallocated shared visits follow transport_gate/calc_transport mass-constrained reservations and all beneficiaries, not cleaned area. Staff/volume/position-constrained shared visits require a supported separate route extension with fixed driver and source cards before completeness. Other shared cleaning physical resources use actual cleaned area-events. Prefer exclusive direct measurements. For shared cleaning events other than travel attribute each raw physical quantity by actual cleaned area-events across all beneficiaries; for maintenance use the repaired asset physical driver over all beneficiaries of the actual supported work-order cycle. Retain idle, failed, closed and zero-driver loads and their original carryover rules, never discard them using sales. New tool manufacture/retirement uses persistent lifetime ledgers and historical revision deltas; installed replacement parts are charged once to their actual maintenance event, not again as an original whole-asset acquisition. Do not reapply a share to an already-attributed source or charge terminal tools only to the retirement period. Remove any contained quantity from its old background or replace the entire package with this split; never characterize both. For each actual broom j use cumulative cleaned area-events e_broom_j_h in m2*event over every beneficiary of its supported cleaning cycles, including failed/zero-sale and closed-period cleaning; L_broom_j is expected total lifetime cleaned area-events in the same unit. f_broom_j_h=e_broom_j_h/L_broom_j; require finite positive L, sum_all_h f<=1 and explicit unassigned exposure. At actual retirement E_broom_j=sum_all_h e_actual_broom_j_h must be known and positive; f_final_broom_j_h=e_actual_broom_j_h/E_broom_j replaces every historical fraction. Acquisition quantity N_broom_j and actual retired net carrier kg W_broom_j are each multiplied by the same lifetime fraction once before final Q; do not apply another current cleaning-event share to either lifetime-attributed quantity. Replace every historical numerator by q_native_j*(f_new_broom_j_h-f_old_broom_j_h), also replacing the actual source vector if it changed; a positive source with unknown/zero lifetime exposure remains blocked raw inventory."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_goods
+      process_id: "trade"
+      flow_role: "failed_original; service"
+      record_type: "Original goods and acceptance ledger"
+      raw_fields: "original_id; SKU; lot; seal/state; nominal_spec; actual_length_m; actual_width_m; recovery_to_goods; reinspection_event; rework_event; measured_gross_kg; facing_adhesive_liner_core_wrap_kg; supplier_BOM; q_s; V_s; source_id; source_version; receiving_gate; inbound_vector; q_c_s; V_c_s; f_F_s; f_F_c_s; source_component_id; source_fraction_S_F_T_O; S_F_T_O_owner; N_F_whole; gross_handover_id; return_id; valid_acceptance; revocation_date; pool_id; Q; U_whole; B_F_whole; component_native_unit; N_F_c_s; B_F_c_s; A_g_r; D_g; a_g_r; X_g_c_r; source_g; beneficiary_h; source_unit; source_property; all_beneficiaries; active_idle_fixed; attribution_status; conversion_evidence; incurred_event_id; K_J_open; K_J_close; manufacturer; model; polymer_formulation; printing_embossing; factory_adhesive; release_liner; core; original_wrap; route_evidence; class_stratum_id; physical_roll_count; commercial_length_descriptor"
+      collection_method: "Barcode and original-ID scan at receiving/every movement; supplier lot-specific measured BOM and background boundary; calibrated scale/length instrument checks on received lots without counting destructively opened QA samples as sealed output; signed counter acceptance and dated replacement versions. service_gate; goods_responsibility; component_gate; calc_goods; one final Q; Verify native_source_basis and incurred_service for this process only; retain native numerator/denominator, all beneficiaries and actual stock/re-entry/correction evidence. No already-incurred work is cancelled by returns."
+      unit: "Item(s); kg; m"
+      frequency: "Every event; stock close each period"
+      temporal_coverage: "Complete prospective reporting period and historical corrections"
+      site_scope: "Actual store; one homogeneous SKU/BOM pool"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier signed full component vector; calibrated instrument IDs; duplicate-free event trace and S/F/T/O conservation"
+    - protocol_id: cp_custody
+      process_id: "custody"
+      flow_role: "supplier_return; external_damaged"
+      record_type: "Physical custody and continuing responsibility"
+      raw_fields: "event_id; original_id; sender; recipient; timestamp; seal/opened/used_state; N_supplier_handoff; M_external; actual_remaining_component_kg; recovery_to_goods; reinspection_event; rework_event; S_F_T_O_owner; opening; receipts; customer_returns; gross_handovers; closing; condemnation; held_waste; confirmed_missing; signed_residual; A_g_r; D_g; a_g_r; X_g_c_r; source_g; beneficiary_h; source_unit; source_property; all_beneficiaries; source_version; active_idle_fixed; attribution_status; conversion_evidence; incurred_event_id; K_J_open; K_J_close"
+      collection_method: "Scan each physical handoff; signed receiving evidence; scale-weigh actual remaining whole carrier; reconcile goods-only and held-waste ledgers independently. No movement is invented for acceptance revocation. custody_gate; raw stock balance is independent from corrected Q; Verify native_source_basis and incurred_service for this process only; retain native numerator/denominator, all beneficiaries and actual stock/re-entry/correction evidence. No already-incurred work is cancelled by returns."
+      unit: "Item(s); kg"
+      frequency: "Every handoff; period-end and later corrections"
+      temporal_coverage: "Complete prospective reporting period and historical corrections"
+      site_scope: "Actual sending and receiving custody gates"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Recipient/state signatures; original IDs; confirmed missing versus unresolved residual"
+    - protocol_id: cp_power
+      process_id: "trade"
+      flow_role: "electricity"
+      record_type: "AC meter and allocation source"
+      raw_fields: "meter_id; source_id; start_end_kWh; containing_parent; submeter_id; provider_gate; voltage; geography; year; X_k_c; driver_unit; d_k_c_h; all_beneficiaries; zero_idle_closed; directly_measured_trade_kWh; K_trade; processing_s_k_h; device_seconds_k_c_i; A_h_i; A_g_i; R_k_idle_h; R_k_all_h; prospective_area_map_id; interval_state; A_g_r; D_g; a_g_r; X_g_c_r; source_g; beneficiary_h; source_unit; source_property; source_version; active_idle_fixed; attribution_status; conversion_evidence; incurred_event_id; K_J_open; K_J_close; recovery_to_goods"
+      collection_method: "Calibrated interval meter readings at receipt/display/counter/device circuits and documented parent diagram; time logs and mapped occupied floor/workstation records; retain failures and closed intervals. power_gate; calc_shared gives K_trade; then3.6*K_trade/Q once; Verify native_source_basis and incurred_service for this process only; retain native numerator/denominator, all beneficiaries and actual stock/re-entry/correction evidence. No already-incurred work is cancelled by returns."
+      unit: "kWh; s; m2; m2*h; device*s; workstation*h"
+      frequency: "Every meter interval; reconcile each reporting period"
+      temporal_coverage: "Complete prospective reporting period and historical corrections"
+      site_scope: "All measured store circuits and all source beneficiaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration certificates; parent containment; source and driver totals"
+    - protocol_id: cp_consumables
+      process_id: "trade"
+      flow_role: "receipt_paper; carry_bag"
+      record_type: "First-use consumables ledger"
+      raw_fields: "source_id; grade; resin; complete_BOM; roll_id; batch; received_net_kg; core_kg; wrap_kg; never_used_opening; purchases; never_used_closing; never_used_transfer_return; first_use_id; printed_WIP; customer_handover; used_stock; dispatch; prior_vector_version; M_paper_first; M_bag_first; M_paper_failed_unused; M_bag_failed_unused; first_use_net_kg; never_used_condemned_kg; never_used_confirmed_missing_kg; A_g_r; D_g; a_g_r; X_g_c_r; source_g; beneficiary_h; source_unit; source_property; all_beneficiaries; source_version; active_idle_fixed; attribution_status; conversion_evidence; incurred_event_id; K_J_open; K_J_close; recovery_to_goods"
+      collection_method: "Calibrated tare-corrected net scale measurements and stock scans per grade; match print jobs/bags to initial source; supplier manufacture/inbound vector checked. Separate never-used stock from used/printed stock. calc_consumables; originals carried through reused/WIP versions without repeat background; Verify native_source_basis and incurred_service for this process only; retain native numerator/denominator, all beneficiaries and actual stock/re-entry/correction evidence. No already-incurred work is cancelled by returns."
+      unit: "kg"
+      frequency: "Every receipt/first use/dispatch; period close"
+      temporal_coverage: "Complete prospective reporting period and historical corrections"
+      site_scope: "Declared grade/configuration at actual site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier grade/BOM; tare calibration; first-use and destination reconciliation"
+    - protocol_id: cp_waste
+      process_id: "residual"
+      flow_role: "roll_waste; paper_waste; film_waste"
+      record_type: "Actual dispatched waste carriers"
+      raw_fields: "consignment_id; source_id; original_id; constituent_state; gross_kg; tare_kg; W_roll; W_paper; W_film; held_opening; generation; held_closing; confirmed_missing; signed_residual; receiver; acceptance; treatment_vector; treatment_transport_scope; A_g_r; D_g; a_g_r; X_g_c_r; source_g; beneficiary_h; source_unit; source_property; all_beneficiaries; source_version; active_idle_fixed; attribution_status; conversion_evidence; incurred_event_id; K_J_open; K_J_close; recovery_to_goods"
+      collection_method: "Calibrated whole-consignment weighing at external handover, tare separately verified; receiver signs actual materials/state and compatible treatment boundary. Whole direct carrier weighing excludes independently removed components already. W=actual gross-tare; divide Q once; held-stock balance is QA only; Verify native_source_basis and incurred_service for this process only; retain native numerator/denominator, all beneficiaries and actual stock/re-entry/correction evidence. No already-incurred work is cancelled by returns."
+      unit: "kg"
+      frequency: "Every dispatch and held-stock close"
+      temporal_coverage: "Complete prospective reporting period and historical corrections"
+      site_scope: "Actual store collection point and external receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weigh tickets; signed constituent acceptance; disjoint source/events; treatment and transport inventory"
+    - protocol_id: cp_assets
+      process_id: "capital"
+      flow_role: "building; rack; trolley; luminaire; fan; checkout; printer; payment_terminal; router; camera; admin_computer"
+      record_type: "Whole-asset lifetime and version ledger"
+      raw_fields: "asset_j; model; serial; actual_BOM; package_scope; N_j; V_old_j; V_new_j; old_version; new_version; installation; repair_event_id; terminal_carrier_kg; removed_parts; independent_transport; provider_inclusions; beneficiary_h; e_old_j_h; e_new_j_h; L_old_j; L_new_j; f_old_j_h; f_new_j_h; actual_retirement; E_j; prior_pool_Q; delta_j_h; e_actual_j_h; capacity_unit; trip_t; segment_s; X_t_s; moving_source; idle_source; reserved_capacity; segment_km; idle_hours; d_t_s_h; provider_original_allocation; transport_event_id; F_building; F_rack; F_trolley; F_luminaire; F_fan; F_checkout; F_printer; F_payment_terminal; F_router; F_camera; F_admin_computer; busy_device_s_j_h; reserved_idle_device_s_j_h; A_h_i; A_g_i; prospective_area_map_id; trolley_capacity_kg; trolley_job_gross_kg_h; trolley_job_duration_h; trolley_empty_return_reservation; trolley_idle_duration_h; capacity_unit_kg; mass_constraint_evidence; reserved_gross_payload_kg_t_s_h; segment_km_t_s; idle_hours_t_s; originating_job_reservation; A_g_r; D_g; a_g_r; X_g_c_r; source_g; source_unit; source_property; all_beneficiaries; source_version; active_idle_fixed; attribution_status; conversion_evidence; incurred_event_id; K_J_open; K_J_close; recovery_to_goods"
+      collection_method: "Inventory each physical asset/model and signed complete provider lifecycle vector; measured floor/workstation reservation, disjoint busy and idle/closed device-seconds, actual trolley payload rating, per-job gross load and reserved duration assigned by asset_allocation; measured terminal whole net kg or verified BOM reconstruction exclusively. Inspect replacements/repairs and all historical beneficiary exposures; never reuse a nominal lifespan default. calc_assets; final e/E replaces all e/L versions; transport follows same fractions once; Verify native_source_basis and incurred_service for this process only; retain native numerator/denominator, all beneficiaries and actual stock/re-entry/correction evidence. No already-incurred work is cancelled by returns."
+      unit: "Item(s); kg; m2*h; device*s; workstation*h; kg*h"
+      frequency: "Every acquisition/repair/revision/retirement; every beneficiary-period"
+      temporal_coverage: "Complete prospective reporting period and historical corrections"
+      site_scope: "All actual historical/future asset beneficiaries and original sources"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed BOM/scope, complete lifecycle inventories, calibration, prior allocation register and full historical correction receipts"
+    - protocol_id: cp_support
+      process_id: "support"
+      flow_role: "network_service; payment_service; admin_service"
+      record_type: "Contract-defined bounded support service"
+      raw_fields: "contract_id; provider; boundary; actual_model_inventory; constituents; source_id; original_denominator; pool_version; X_k_c; d_k_c_h; all_beneficiaries; included_energy; included_capital; included_waste_treatment; exclusions; overlap_event; route_absence; processing_s; reserved_terminal_h; supported_workstation_h; reserved_connection_h; admin_task_h; A_h_i; A_g_i; prospective_area_map_id; H_connection_p; R_port_p_h; R_port_p_g; processing_s_a_h; processing_s_a_g; b_a_h; task_active_h_t; task_seconds_t_h; task_seconds_t_g; admin_reserved_idle_h; reserved_workstation_s_h; reserved_workstation_s_g; reserved_terminal_s_h; already_attributed_quantity_h; already_attributed_vector_h; H_network_h; N_payment_h; H_admin_h; A_g_r; D_g; a_g_r; X_g_c_r; source_g; beneficiary_h; source_unit; source_property; source_version; active_idle_fixed; attribution_status; conversion_evidence; incurred_event_id; K_J_open; K_J_close; recovery_to_goods"
+      collection_method: "Signed actual network reserved connection hours; distinct actual processing-attempt IDs including failed/reversed requests; actual admin task hours. Obtain provider original source totals and active/idle/fixed split, complete upstream/capital/waste scope and device/utility exclusions; contract price never substitutes quantity. calc_support and calc_completion; no duplicated store energy/capital; Verify native_source_basis and incurred_service for this process only; retain native numerator/denominator, all beneficiaries and actual stock/re-entry/correction evidence. No already-incurred work is cancelled by returns."
+      unit: "h; Item(s); s; port*s; terminal*s; workstation*s"
+      frequency: "Every task/period, including idle and failed work"
+      temporal_coverage: "Complete prospective reporting period and historical corrections"
+      site_scope: "Actual store and declared external provider control volume"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed service acceptance; original inventories/denominators; full beneficiary driver ledger; scope and overlap proof"
+    - protocol_id: cp_split_labour_support
+      process_id: "support"
+      flow_role: "floor_cleaning"
+      record_type: "Purchased dry-sweeping labour ledger"
+      raw_fields: "event_id; source_id; work_order_id; contract_id; purchased_or_in_house; occurrence_or_absence_evidence; labour_start; labour_end; breaks; measured_purchased_labour_h; accepted_clean_area_each_pass; beneficiary_cleaned_area_each_pass; cleaning_event_id; original_denominator; all_beneficiary_area_event_total; direct_or_already_attributed_status; old_package_reversal; overlapping_sources; A_g_r; D_g; a_g_r; X_g_c_r; source_g; beneficiary_h; source_unit; source_property; all_beneficiaries; source_version; active_idle_fixed; attribution_status; conversion_evidence; incurred_event_id"
+      collection_method: "At each actual purchased dry-sweeping event verify the signed contract/work order excludes materials, equipment, electricity, travel, wastes and treatment. Collect signed start/end and break time, sum actual worker-hours in h, and measure accepted cleaned m2 for each pass and every beneficiary. Exclusive or already-attributed labour keeps its actual h; shared labour is attributed once by beneficiary cleaned area-events divided by the positive known all-beneficiary area-event total under split_attribution. Retain failed/zero-sale/closed cleaning events; a positive labour source with zero/unknown driver remains blocked raw inventory. In-house time is QA only, not a purchased service. Restore normalized labour with the evidenced original denominator under native_source_basis, retain incurred work under incurred_service, remove proven package overlaps, then apply c_split_quantity and final Q once. Physical exchanges belong to cp_split_support and never to this labour card."
+      unit: "h; m2*event"
+      frequency: "Every event and source revision"
+      temporal_coverage: "Original full source cycle and all beneficiary history"
+      site_scope: "Actual work order and disjoint site/provider gate"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed purchased-labour scope and timesheets; full all-beneficiary area-event map; source/version and overlap reconciliation"
+    - protocol_id: cp_split_support
+      process_id: "split_support"
+      flow_role: "split_cleaning_wipe; split_cleaning_broom; split_used_wipe; split_sweepings; split_broom_waste; split_support_electricity; split_support_travel"
+      record_type: "Separate raw-exchange ledger"
+      raw_fields: "event_id; source_id; occurrence/absence evidence; exact substance/model; actual composition/SDS; reference property; unit; raw quantity; original denominator; work_order_start_end; meter interval/containment; density/temperature; whole-carrier net mass; receiver/treatment scope; tool asset_ID; original/replacement part; lifetime/all historical beneficiaries; historical revision delta; all-beneficiary driver; direct/already-attributed status; old-package reversal; overlapping sources; A_g_r; D_g; a_g_r; X_g_c_r; source_g; beneficiary_h; source_unit; source_property; all_beneficiaries; source_version; active_idle_fixed; attribution_status; conversion_evidence; incurred_event_id; K_J_open; K_J_close; recovery_to_goods; mass_constraint_evidence; reserved_gross_payload_kg_t_s_h; segment_km_t_s; idle_hours_t_s; originating_job_reservation; cleaning_event_id; beneficiary_cleaned_area_m2_each_pass; all_beneficiary_cleaned_area_m2_each_pass; broom_j; N_broom_j; W_broom_j; e_broom_j_h; L_broom_j; E_broom_j; e_actual_broom_j_h; f_old_broom_j_h; f_new_broom_j_h; old_broom_source_vector; new_broom_source_vector;"
+      collection_method: "Verify actual supply and dispatch per event; use signed work-order times as timing QA only, measured material/waste weights, disjoint electricity meters and actual vehicle-route km. Resolve original denominator, composition, background, receiver/treatment and every beneficiary; apply split_attribution and c_split_quantity. A different actual formulation/model or additional emission requires an exact new card; never default to these candidates.; Verify native_source_basis and incurred_service for this process only; retain native numerator/denominator, all beneficiaries and actual stock/re-entry/correction evidence. No already-incurred work is cancelled by returns. For broom acquisition and terminal carrier retain actual full lifetime cleaned area-event histories in m2*event and expected L/revised E, source counts/net kg and every historical fraction replacement under split_attribution; do not add a current-event area share after the lifetime share."
+      unit: "One property/unit per card"
+      frequency: "Every event and source revision"
+      temporal_coverage: "Original full source cycle and all beneficiary history"
+      site_scope: "Actual work order and disjoint site/provider gate"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed time, calibration, composition, deduplication and receipt evidence"
+  calculation_rules:
+    - id: native_source
+      applies_to: "all inventory rows"
+      rule: "Retain each original source g in its native identity/state/property/unit, numerator A_g_r, original denominator D_g, pool/version and actual boundary. Only an evidenced finite positive D_g permits normalized-source restoration. Positive source with zero output retains its measured raw A_g_r and blocks normalized package use until an actual compatible source quantity or a separately evidenced availability-service identity exists; unknown denominators are never inferred from final Q_h. If provided as a_g_r=A_g_r/D_g, restore A_g_r=a_g_r*D_g once; already raw A_g_r is never restored again. Record actual conversion evidence before combining identical exchanges. Keep component X_g_c_r in its own native property/unit and actual component vector, mutually exclusive with the replaced complete-object source; environmental vectors are never split by a mass/count proxy. For each disjoint active/idle/fixed source class k, N_h_r=sum_g_k A_g_k_r*d_g_k_h/sum_all_h d_g_k_h; exclusive or already-attributed sources retain their original attribution without another share. h includes every actual merchandise/service stratum, failed/zero-sale cohort and closed reservation benefiting from g. Reconcile sum_all_h N_h_r to each original A_g_k_r. Positive source with unknown/zero total driver remains a blocked raw source, not zero. Restore provider source pools before any beneficiary vector or quantity link; never multiply a package vector by a different service share. After deduplicating source/event/stage and complete-object/component choices, I_h_r=N_h_r/Q_h once. Source g and beneficiary h are not assumed the same pool."
+      inputs:
+        - A_g_r
+        - D_g
+        - a_g_r
+        - X_g_c_r
+        - A_g_k_r
+        - d_g_k_h
+        - N_h_r
+        - Q_h
+        - source_g
+        - beneficiary_h
+        - source_version
+        - actual_unit_conversion
+        - all_beneficiaries
+      output: "I_h_r"
+      source_ids:
+        - ghg-product-2011
+    - id: waste_stock
+      applies_to: "roll_waste; paper_waste; film_waste; supplier_return; external_damaged"
+      rule: "Actual receiving/inspection, handling, payment attempts, support, transport, repair and waste-treatment activities already performed remain their measured source numerators and all-beneficiary attribution when goods are refused, returned, re-entered, resold or written off. A financial reversal, Q revocation or S/F/T/O reassignment does not negate incurred activity. Correct errors by replacing the exact erroneous source version; newly repeated work creates a new measured event, not a duplicate of old work. Separate the goods-only ledger from K_J held-waste stock: K_J_open+generation+physical_waste_returns=K_J_close+external_dispatch+documented_recovery_to_goods+confirmed_missing+signed_residual. Recovery debits held waste once and credits goods once with the same original/component source ID and responsibility; verify actual state and requalification, never create a new manufacture source. Already incurred collection/dispatch/treatment stays; do not infer undoing treatment from a refund. Each event is in one physical stock term. Signed unresolved residual or unknown destination blocks completeness. Direct dispatch kg is not stock-adjusted a second time."
+      inputs:
+        - K_J_open
+        - waste_generation
+        - physical_waste_returns
+        - K_J_close
+        - external_dispatch
+        - recovery_to_goods
+        - confirmed_missing
+        - signed_residual
+        - original_id
+        - original_component_id
+        - source_version
+        - Q
+      output: "separate_goods_and_K_J_balances"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_goods
+      applies_to: "service; failed_original"
+      rule: "Q=count(distinct final-valid original_id). For s in U_whole only, N_F_whole=sum_s q_s*f_F_s in Item(s) and B_F_whole=sum_s q_s*f_F_s*V_s; failed_original=N_F_whole/Q links ONLY B_F_whole/Q. Each divergent original source is excluded from U_whole, never partly retained on that whole-roll row. Each actual new component/state card separately owns N_F_c_s=q_c_s*f_F_c_s in q_c_s native unit and B_F_c_s=N_F_c_s*V_c_s, amount N_F_c_s/Q. Component background vectors enter calc_completion only through those component cards, not failed_original. Preserve sum_owner f_owner_s=1 for S/F/T/O and each original/component vector; T/O retain the same unassigned source. Missing component source or card blocks completion."
+      inputs:
+        - original_id
+        - valid_acceptance
+        - revocation_date
+        - U_whole
+        - q_s
+        - f_F_s
+        - V_s
+        - q_c_s
+        - component_native_unit
+        - f_F_c_s
+        - V_c_s
+        - N_F_whole
+        - B_F_whole
+        - N_F_c_s
+        - B_F_c_s
+        - S_F_T_O_owner
+        - Q
+      output: "Q; N_F_whole/Q; B_F_whole/Q; component_card_N_F_c_s/Q; component_card_B_F_c_s/Q"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_shared
+      applies_to: "electricity"
+      rule: "For each active/idle/fixed source class use its fixed driver from pool_allocation: d_k_active_h=measured processing seconds for counter/printer/payment; d_k_idle_h=R_k_idle_h and d_k_fixed_h=R_k_all_h for their reserved device seconds. R_k_c_h=sum_i device_seconds_k_c_i*A_h_i/sum_g A_g_i. Other source classes use the explicitly listed same-unit driver. K_trade=sum_k_c X_k_c*d_k_c_trade/sum_all_h d_k_c_h plus disjoint directly measured trade kWh; sum_c X_k_c equals parent kWh and all beneficiary allocations reproduce each X_k_c. Never add class drivers. Convert MJ=3.6*K_trade; final electricity=MJ/Q."
+      inputs:
+        - X_k_c
+        - processing_s_k_h
+        - device_seconds_k_c_i
+        - A_h_i
+        - A_g_i
+        - R_k_idle_h
+        - R_k_all_h
+        - d_k_c_trade
+        - d_k_c_h
+        - all_beneficiaries
+        - directly_measured_trade_kWh
+        - containing_parent
+        - submeter_id
+        - K_trade
+        - Q
+      output: "K_trade; MJ/Q"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_consumables
+      applies_to: "receipt_paper; carry_bag"
+      rule: "M_first=sum first_use_net_kg by distinct original source; M_failed_unused=sum never_used_condemned_kg+never_used_confirmed_missing_kg. Reconcile never_used_opening+purchases=never_used_closing+never_used_transfer_return+M_first+M_failed_unused+signed_residual; any unresolved residual blocks completion. Reconcile first-used source kg to customer handover+used stock+actual discard+confirmed missing+signed residual. Printed WIP retains original paper and actual printing-energy source numerator/version; withdrawal replaces its original ownership version, never charges source twice. Final rows (M_paper_first+M_paper_failed_unused)/Q and (M_bag_first+M_bag_failed_unused)/Q."
+      inputs:
+        - never_used_opening
+        - purchases
+        - never_used_closing
+        - never_used_transfer_return
+        - confirmed_missing
+        - signed_residual
+        - customer_handover
+        - used_stock
+        - actual_discard
+        - printed_WIP
+        - prior_vector_version
+        - M_paper_first
+        - M_bag_first
+        - M_paper_failed_unused
+        - M_bag_failed_unused
+        - first_use_net_kg
+        - never_used_condemned_kg
+        - never_used_confirmed_missing_kg
+        - Q
+      output: "(M_paper_first+M_paper_failed_unused)/Q; (M_bag_first+M_bag_failed_unused)/Q"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_assets
+      applies_to: "capital"
+      rule: "For checkout/printer/payment e_j_h is busy plus disjoint reserved idle/closed device-seconds; for trolley it is measured rated-payload-capacity-hours in kg*h under asset_allocation; other asset units stay as specified there. For every asset j and historical pool h, f_j_h=e_j_h/L_j; F_row=sum matching_j f_j_h. At actual retirement E_j=sum_all_h e_actual_j_h and f_final_j_h=e_actual_j_h/E_j. For every historical h replace old numerator: delta_j_h=f_new_j_h*V_new_j-f_old_j_h*V_old_j, including asset-owned independent transport. No residual shortcut. Record old and new Q_h and replace normalized version only after complete raw numerator correction. Final physical product package quantity=F_row/Q; terminal carrier source amount in V_j multiplied by same f once."
+      inputs:
+        - e_j_h
+        - L_j
+        - e_actual_j_h
+        - E_j
+        - f_old_j_h
+        - f_new_j_h
+        - V_old_j
+        - V_new_j
+        - independent_transport
+        - old_version
+        - new_version
+        - Q_h
+        - Q
+        - F_row
+        - busy_device_s_j_h
+        - reserved_idle_device_s_j_h
+        - A_h_i
+        - A_g_i
+        - trolley_capacity_kg
+        - trolley_job_gross_kg_h
+        - trolley_job_duration_h
+        - trolley_empty_return_reservation
+        - trolley_idle_duration_h
+      output: "F_row/Q; historical_corrected_numerator"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_support
+      applies_to: "support"
+      rule: "H_clean is actual purchased labour h attributed once using the all-beneficiary cleaned area-event driver under cp_split_labour_support and c_split_quantity; A_clean remains a driver only. For each shared connection-period p, H_network_h=sum_p H_connection_p*R_port_p_h/sum_g R_port_p_g, where R_port_p_h is reserved supported device-port-seconds assigned across beneficiaries by measured busy time plus prospective idle/closed area shares; one physical port second is partitioned once. For each actual processing attempt a, b_a_h=processing_s_a_h/sum_g processing_s_a_g; N_payment_h=sum_a b_a_h, including failed/reversed attempts once. Shared basket overhead is assigned to lines in the same measured processing-second shares; sum_h b_a_h=1 and sum_h N_payment_h equals actual distinct attempts, never one full attempt per SKU pool. For each administration task t, active task hours are split by actual task-seconds_h/sum_g task-seconds_g; shared idle/closed reserved administration hours split by reserved supported workstation-seconds_h/sum_g reserved supported workstation-seconds_g from the prospective area map. H_admin_h sums those disjoint active and reserved-idle service hours; never give full office hours to every SKU. Preserve already provider-attributed beneficiary quantities and source vectors without another fraction; these equations apply only to unallocated shared service quantities. Restore provider active/idle/fixed source numerators separately: network active/idle/fixed uses reserved port-seconds, payment active uses processing seconds and idle/fixed reserved terminal-seconds, admin active task-seconds and idle/fixed reserved workstation-seconds. Reconstruct a matching beneficiary-specific provider vector from those raw attributed source numerators before linking the attributed service quantity; do not multiply a common whole-contract vector by a different share. A positive provider numerator with zero attributed service output remains a raw zero-output module in the prospective same-configuration pool and blocks normalized package use until actual compatible service quantity exists or a separately evidenced availability-service card is completed; never discard it. Divide each attributed service quantity by common Q once."
+      inputs:
+        - accepted_clean_area_each_pass
+        - A_h_i
+        - A_g_i
+        - H_connection_p
+        - R_port_p_h
+        - R_port_p_g
+        - processing_s_a_h
+        - processing_s_a_g
+        - b_a_h
+        - payment_attempt_ID
+        - failed_attempts
+        - reversed_attempts
+        - task_active_h_t
+        - task_seconds_t_h
+        - task_seconds_t_g
+        - admin_reserved_idle_h
+        - reserved_workstation_s_h
+        - reserved_workstation_s_g
+        - already_attributed_quantity_h
+        - already_attributed_vector_h
+        - X_k_c
+        - d_k_c_h
+        - reserved_terminal_s_h
+        - all_beneficiaries
+        - Q
+        - measured_purchased_labour_h
+        - cp_split_labour_support
+      output: "H_clean/Q; H_network_h/Q; N_payment_h/Q; H_admin_h/Q"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_transport
+      applies_to: "trade; custody; residual; capital; support; split_support"
+      rule: "For an unallocated shared trip first verify the mass-constrained gate in transport_gate; capacity_unit is kg, never selected later from alternatives. For trip t segment s split measured same-unit source X_t_s into moving/idle pools. Moving driver=reserved_gross_payload_kg_t_s_h*segment_km_t_s; idle driver=reserved_gross_payload_kg_t_s_h*idle_hours_t_s. Empty returns preserve the originating signed job reservation to beneficiaries despite zero actual payload t*km; stationary idle uses actual duration. Sum_all_h allocations reproduce each source and positive sources require positive known total drivers. Actual volume/position-constrained routes require the separate supported extension before this method is usable. Provider already-attributed quantity keeps its native unit and original allocation; never multiply another reservation fraction. Asset transport first attaches to V_j then historical calc_assets f; original-goods inbound to S/F/T/O. Bind actual specific transport cards before completeness."
+      inputs:
+        - trip_t
+        - segment_s
+        - X_t_s
+        - moving_source
+        - idle_source
+        - capacity_unit_kg
+        - mass_constraint_evidence
+        - reserved_gross_payload_kg_t_s_h
+        - segment_km_t_s
+        - idle_hours_t_s
+        - originating_job_reservation
+        - all_beneficiaries
+        - provider_original_allocation
+        - asset_j
+        - V_j
+        - f_j_h
+        - S_F_T_O_owner
+        - Q
+      output: "transport_raw_numerator; original_source_attachment"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_completion
+      applies_to: "all"
+      rule: "For each actual core or added module m and identical exchange/property/unit x, restore N_m_x=normalized_m_x*D_original_m from the verified original pool/version. If already raw use it directly, never multiply twice. N_complete_x=N_core_x+sum_m N_disjoint_m_x after proven source/event/stage overlap removal. I_x=N_complete_x/Q. N_core includes B_F_whole through failed_original, each B_F_c_s through its own completed component card, and AC once; exclude merchandise S. Add and bind missing actual atomic cards/protocols/provider vectors in both languages, including component-divergent source, off-site/repair/transport or new actual wastes. A name list alone cannot complete the system."
+      inputs:
+        - normalized_m_x
+        - D_original_m
+        - original_pool
+        - original_version
+        - N_core_x
+        - B_F_whole
+        - B_F_c_s
+        - AC
+        - N_disjoint_m_x
+        - source_id
+        - overlap_event
+        - lifecycle_stage
+        - Q
+      output: "I_x=N_complete_x/Q"
+      source_ids:
+        - ghg-product-2011
+    - id: c_split_quantity
+      applies_to: "floor_cleaning; split_cleaning_wipe; split_cleaning_broom; split_used_wipe; split_sweepings; split_broom_waste; split_support_electricity; split_support_travel"
+      rule: "For each exact identity r in its single unit, restore normalized source q_source with its original denominator D_source as x_raw=q_source*D_source; already-raw quantities are not restored again. Apply only missing attribution once under split_attribution, deduplicate source/event/version and reverse old package and historical versions. Sum disjoint raw quantities as X_r; q_r=X_r/Q, dividing by the final reference denominator once. Labour uses measured purchased h only, never old order counts/area; in-house hours are QA only. Calculate asset counts, material kg, electricity kWh, vehicle*km and waste-carrier kg separately; never add across properties or multiply already-measured physical quantities by labour hours. Unknown quantity/identity/background blocks completeness. For broom manufacture and terminal waste, q_native_j is respectively actual complete-model count N_broom_j or actual dispatched net kg W_broom_j; X_r=sum_j q_native_j*f_broom_j_h after all historical replacement corrections under split_attribution, without a second event-area allocation."
+      inputs:
+        - X_r
+        - D_source
+        - q_source
+        - Q
+        - cp_split_labour_support
+        - cp_split_support
+        - N_broom_j
+        - W_broom_j
+        - f_broom_j_h
+        - f_old_broom_j_h
+        - f_new_broom_j_h
+      output: "q_r"
+      source_ids: []
+  data_quality_requirements:
+    - id: class_native_evidence
+      applies_to: "all"
+      requirement: "All class_gate/material_gate inclusion and exclusion facts, homogeneous strata, native A/D/X source restoration, complete-object/component exclusivity, all-g-to-all-h conservation, goods/K_J stock reconciliation, incurred activity retention and one final Q must be demonstrated with actual manufacturer, field and provider evidence; missing actual identity/quantity is a named blocker, not an undecided method."
+      evidence: "Actual BOM/route, calibrated native sources, complete beneficiary/version and two-stock event ledgers"
+    - id: identity
+      applies_to: "all"
+      requirement: "Every row has either verified actual flow/type/property/unit/provider scope or explicit unresolved identity and completion condition; no generic collection selector."
+      evidence: "Direct native identity records and matching property/unit chains; supplier signed inventories"
+    - id: collection
+      applies_to: "all"
+      requirement: "Calibrated instruments, complete period/event coverage including zero/failure/idle; unknown is not zero; important amounts have actual records rather than invented ranges."
+      evidence: "Calibration and source totals; failures and residual register"
+    - id: package
+      applies_to: "capital; support"
+      requirement: "Complete asset or bounded service package is permitted only with signed constituent/stage inventory, real quantity denominator and explicit exclusions; unknown package contents prevent completeness."
+      evidence: "Actual models/contracts, original provider vectors/denominators and overlap matrix"
+    - id: stock
+      applies_to: "all"
+      requirement: "Separate never-used and used/WIP stocks, goods-only balance and held waste, physical handover and acceptance ledger; every original source conserves S/F/T/O."
+      evidence: "Original IDs, signed owners and version replacement history"
+validation_rules:
+  - rule_id: validate_native_stock
+    applies_to: "all"
+    rule: "All class_gate/material_gate inclusion and exclusion facts, homogeneous strata, native A/D/X source restoration, complete-object/component exclusivity, all-g-to-all-h conservation, goods/K_J stock reconciliation, incurred activity retention and one final Q must be demonstrated with actual manufacturer, field and provider evidence; missing actual identity/quantity is a named blocker, not an undecided method."
+    source_ids:
+      - ghg-product-2011
+      - tempaper-moire
+      - roommates-dream
+  - rule_id: validate_scope
+    applies_to: "all"
+    rule: "Require class_gate/material_gate and actual channel/assortment, manufacturer/model and sealed SKU/lot/BOM and no unreviewed cut/opened/wet/heat/refrigerant route. All required qualifiers are mandatory dataset fields. Manufacturer/retailer specifications establish product feasibility only, not field quantity, supply LCI, safe-use approval or whole-leaf coverage."
+    source_ids:
+      - tempaper-moire
+      - target-moire
+      - un-cpc62163
+  - rule_id: validate_source
+    applies_to: "all"
+    rule: "Check each original and component vector conservation, physical satellite scope, F actual product input, S excluded once, T/O named continuing owner; late versions replace complete original numerators and Q. Require actual final-valid ID count and independent gross physical stock balance."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_quantity
+    applies_to: "all"
+    rule: "Reject missing/unknown numerator, nonpositive Q, orphan protocol/process/card, contradictory basis, mixed-unit addition or repeated allocation/composition fractions. Q=0 remains unnormalizable raw inventory. Every final card has reference_flow basis. No nominal installed coverage, shipping weight, density, lifetime, loss rate or treatment factor can replace measurement."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_complete
+    applies_to: "all"
+    rule: "Verify complete support packages and actual necessary model/module coverage, source-specific active/idle/fixed driver totals, all historical e/L→e/E corrections, independent transport attachment, actual receiver mixture acceptance and calc_completion raw restoration. Unknown identity/provider/range evidence remains disclosed and blocks affected use; method candidate status is not scientific approval. Do not claim complete service while any actual required module/card/source remains unfinished."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: split_completeness
+    applies_to: "all inventory rows"
+    rule: "Check every exact identity and single reference property, all actual work-order constituents, disjoint measurements, old-package reversal, no duplicated source/asset terminal scope, all-beneficiary historical attribution and one final normalization. Unverified sources, uncarded actual exchanges, unknown quantities or a mere claim of contract inclusion are incomplete."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "Incremental counter-service input for this exact store/SKU/channel/configuration only after completion gates"
+  allowed_use: "Disclosed actual complete incremental service; partial modules only with calc_completion and explicit incompleteness"
+  excluded_use: "Installed wall-area function, all62163, specialist/cut-to-length route, successful-goods S manufacture, unbound complete-business claims"
+  required_metadata: "Required qualifiers; original supplier and asset vectors; measured raw denominators/pools/versions; source/event deduplication; Q and channel evidence"
+  required_quality_disclosure: "Identity/provider and empirical-range gaps; temporal/geographic representativeness; actual measured uncertainty; no default numeric ranges in this candidate"
+  update_trigger: "manufacturer/model/SKU/BOM/lot/dimensions/channel/route/provider changes; new sources; final acceptance returns; asset lifetime/retirement revisions"
+data_sources:
+  - id: "un-cpc62163"
+    type: "official_guidance"
+    reference: "United Nations, CPC3.0, EN/2100/62163; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62163"
+    used_for: "Classification includes272,32194,3691; only narrower actual self-adhesive vinyl-wallcovering retail subset across manufacturers."
+  - id: "tempaper-moire"
+    type: "handbook"
+    reference: "Tempaper, Moire Dots Peel and Stick Wallpaper; https://tempaper.com/products/moire-dots-peel-stick-wallpaper"
+    used_for: "Primary manufacturer product/roll variants, vinyl/self-adhesive/lot distinctions; no complete BOM, quantified LCI or field amount. No installation waste factor adopted."
+  - id: "target-moire"
+    type: "handbook"
+    reference: "Target, Tempaper Moire Dots Black/White, UPC651784106428; https://www.target.com/p/-/A-92367713"
+    used_for: "Primary retail specification corroboration; mixed-retailer product listing, not proof of particular physical store availability or eligible route."
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard(2011), chapters6 and9, PDFpp29–32,64–65; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Unit of analysis/reference flow and allocation hierarchy. The source does not mandate this PCR’s counter-service scope, causal drivers, S/F/T/O or lifetime equations; these are explicit candidate method choices with collection duties, no full-standard conformity claim."
+  - id: "jrc-retail-2013"
+    type: "official_guidance"
+    reference: "European Commission JRC, Best Environmental Management Practice in the Retail Trade Sector(2013), EUR25998EN, PDFpp18–19; https://susproc.jrc.ec.europa.eu/activities/emas/documents/RetailTradeSector.pdf"
+    used_for: "Retail energy, water/chemicals, waste, transport, packaging, lighting and value-chain process identification only; no numerical defaults or benchmark limits."
+  - id: "un-plastic-wallcoverings"
+    type: "official_guidance"
+    reference: "United Nations CPC3.0 class3691; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/3691"
+    used_for: "Plastic wall/ceiling coverings goods class linked by62163; semantic classification only, no composition or LCI default."
+  - id: "roommates-dream"
+    type: "handbook"
+    reference: "RoomMates, Dream Big Script Peel and Stick Wallpaper RMK9005WP, official WallPops product page; https://www.wallpops.com/products/dream-big-script-peel-and-stick-wallpaper"
+    used_for: "Separate official brand/product-owner case of printed removable/repositionable vinyl wallpaper and single-roll configuration; actual factory/OEM identity is not established; no actual site, full BOM, background, nominal size/area/weight or safety default adopted."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:5c400f9f714918381bf3fa55778431b91d6ecdf7e02ba9dfdff17bfb30ce1952"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8599"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8599
+          line: 60
+          column: 1
+        end:
+          offset: 22114
+          line: 89
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Supplier original sealed rolls at actual store receiving gate; supplier manufacturing/inbound source retained per original |\n| starting_condition_role | Foreground custody gate; incremental service excludes successful-goods S background, includes irreversible F |\n| product_classification_scope | Narrower vinyl-wallcovering subset of62163, not carpets/paper/floor coverings or all channels |\n| recursive_input_rule | Only failed_original/verified component replacements carry F supply background; named physical satellites do not recursively purchase goods. Internal transfers preserve source once. |\n| upstream_dataset_requirement | Actual SKU/BOM whole/component vectors including receiving transport; utilities/first-use consumables, complete asset packages, bounded off-site services and compatible waste treatment; deduplicate actual stages |\n| disclosure | All module/provider boundaries, raw denominators/pools/versions, S/F/T/O owners, no installed-area function, remaining identity/quantity/coverage gaps |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| class_gate | all | Apply only decorative interior-wallcovering service for one original sealed continuous roll of flexible printed/embossed vinyl facing with factory-applied removable pressure-sensitive adhesive, release liner, original core and wrapping. The function is qualified counter handover, not installed m2 or service life. One means one physical continuous roll; merchandising “single/double” equivalent-length terminology is not a physical count gate. A factory long roll is admitted only as its own actual dimension/BOM stratum with physical_roll_count=1, original seal and the same manual route; a two-roll pack is excluded. No conversion by advertised equivalent rolls or nominal area is permitted. Admit different manufacturers, colours and measured dimensions under the same construction and dry route; each dataset fixes actual manufacturer/model/SKU, polymer/formulation, BOM/version, adhesive/liner/core/wrap, dimensions/lot, supplier, store and prospective pool. Exclude paper-only/paste-activated materials, textile-reinforced/foam composites, murals/decals/flooring, multiple-physical-roll packs/samples/cut lengths and opened/used/modified goods as qualified sealed sales. Only actual non-specialized mixed-store ambient receipt, upright sealed storage/display, inspection/payment and counter handover with manual handling/natural ventilation, no serving refrigerant/combustion plant or purchased heat are admitted. Specialist/online/delivery, cutting/pasting/wet conversion, conditioned routes, installation and downstream use require separate supported methodology. Obtain actual assortment, equipment/utility and seal evidence; an unknown gate blocks completeness. | un-cpc62163; un-plastic-wallcoverings; tempaper-moire; roommates-dream |\n| material_gate | all | Cases Tempaper MD10642 and RoomMates RMK9005WP establish examples of single-roll removable self-adhesive vinyl wallpaper only. Neither case supplies another member’s BOM/LCI or proves actual store eligibility. Use actual measured facing/ink/coating, adhesive, liner, core and wrap composition and native quantities from each supplier/version; do not infer PVC, mass, density, installed area, VOC absence, hazard class or compliance thresholds from “vinyl”, certifications or marketing. Fix separate manufacturer/model/BOM/dimension/lot strata; no direct equal-roll impact comparison across unlike dimensions or construction. All share the same source-responsibility, stock, support and one-Q methods; retain their own measured amounts and backgrounds. Supplier-component divergence follows component_gate; incompatible material/route is excluded rather than averaged into a class default. | un-cpc62163; un-plastic-wallcoverings; tempaper-moire; roommates-dream |\n| scope_gate | all | Apply class_gate and material_gate in full, with the original sealed single-roll route. Any opened/part-used customer return is a distinct actual state, never a qualifying sealed sale. Quarantine it by original ID, measured whole-carrier kg, remaining face/liner/core/wrap quantities and recipient; complete its state-specific card/provider before dataset completeness. A full original package remains one exchange while all of its components share the same final source responsibility. | un-cpc62163; tempaper-moire |\n| service_gate | service | Q is the count of distinct original roll IDs with final valid acceptance in the prospective same-store/SKU/configuration pool. Customer retention without qualified acceptance, refusal, repeat attempts, refund alone, internal transfer and lost stock are not extra service. Revocation removes the original ID from Q even without movement; a financial adjustment with valid acceptance leaves Q unchanged. Count each final-valid ID once; do not subtract revocations again. A later resale of the same roll corrects that original history, not another manufactured roll. | ghg-product-2011 |\n| goods_responsibility | failed_original; service | At the same store receiving gate retain each original supplier vector V_s including complete facing/adhesive/liner/core/original wrap and upstream transport, with received quantity q_s in its native unit. Partition original responsibility S/F/T/O, sum fractions1 per original source: S final-valid customer goods; F irreversible retail failure including confirmed loss or retained external unaccepted goods; T named continuing supplier/internal custodian; O open stock. The incremental retail service excludes S production/inbound vector. failed_original includes F once; T/O carry the unassigned same source to their named future owner, never a zero or deleted burden. A downstream GOODS system may add S once separately. Receiving all goods is raw custody QA, not a second purchase input beside F. | ghg-product-2011 |\n| component_gate | failed_original | A normal complete original roll remains one product. U_whole contains only original sources whose complete facing/adhesive/liner/core/wrap share one final S/F/T/O responsibility. If an opened pack has divergent component owners, remove its affected original source entirely from U_whole and failed_original, obtain supplier original component quantities/native units and component inventory vectors, and create each real component/state input card. That component card owns N_F_c_s=q_c_s*f_F_c_s in its own native unit and B_F_c_s=N_F_c_s*V_c_s; its amount N_F_c_s/Q links only B_F_c_s/Q, never a whole-roll identity. Original vectors and S/F/T/O must reconcile across all components; mass/count fractions cannot split an environmental vector. Without complete supplier vectors, concrete cards, protocols and bilingual sync the component mode is blocked. | ghg-product-2011 |\n| custody_gate | supplier_return; external_damaged; roll_waste | Use goods-only stock: opening+receipts+all physical customer returns+internal receipts+documented recovery_to_goods = closing goods+all gross customer handovers+physical supplier handoffs+internal exits+condemnation+confirmed missing+signed unresolved residual. Every physical event ID appears in one term; gross handovers already include never-accepted events. Revocation without movement only reclassifies an existing event. Condemnation moves goods internally to held-waste stock; waste dispatch removes held waste later, not goods twice. Reconcile held waste separately. Background T is not a physical transfer. supplier_return and external_damaged are named non-characterized physical custody satellites only; never exclude failed_original with them. External retained damage names recipient/state and its F or continuing T source, not automatic retailer waste. | ghg-product-2011 |\n| support_gate | trade; custody; residual; capital; support | Cover all actual necessary premises, rack/trolley, lighting/fan, checkout/printer/payment, router/CCTV/admin computer, cleaning and off-site network/payment/admin service using the named cards and source ledger. Every complete lifecycle product package needs actual homogeneous model/BOM, installation, repair and terminal treatment inventories plus signed provider scope. It excludes operational electricity and other listed assets; actual included independent asset transport is removed from the separate transport module. Unknown model, boundary, quantity or package content blocks completion; no package may stand for unrelated summed repair masses. Additional actual model/formulation/waste state needs its own atomic card, protocol and aligned bilingual sync before completeness. | jrc-retail-2013; ghg-product-2011 |\n| power_gate | electricity | Use at-point-of-use AC/MJ with actual provider voltage/geography/year/mix/loss gate. Sum direct disjoint meters and attributed shared source pools only. A submeter is subtracted only from a parent meter demonstrably containing it, once; an independent disjoint meter is never subtracted. Exclude contractor electricity only where the cleaning/provider package demonstrably includes the same measured activity; retain zero-sale/idle/closed consumption. No fuel/heat/refrigerant default is inferred from this identity. | ghg-product-2011 |\n| consumables_gate | receipt_paper; carry_bag; paper_waste; film_waste | Record actual coated receipt-paper net kg excluding core and separate wrapping; coating remains paper. Fix one actual thermal-paper grade and one actual LDPE carry-bag configuration per pool. First use or irreversible unused condemnation/confirmed loss owns manufacturing and upstream transport once; never-used opening/purchased/closing/transfer/return stock carries its unassigned source. Already-used paper/WIP and reused bags carry original source-ID/version responsibility, not repeated manufacture or inbound. Supplier shipping cartons/film removed from S rolls during retail become separate source components only with supplier inventory vectors, or remain within an accepted complete mixed carrier whose treatment covers them. Do not charge full F pack and its source components again. | ghg-product-2011 |\n| carrier_gate | roll_waste; paper_waste; film_waste | Waste cards are directly weighed consignment net kg at actual external dispatch, with distinct source/held-stock/event IDs. Do not adjust dispatch again by opening/closing stock. roll_waste is a whole condemned original vinyl-wallpaper roll carrier containing its actual remaining adhesive/liner/core/wrap; signed receiver acceptance must name actual constituents/state and compatible complete treatment. A photo/license alone is insufficient. Separately removed paper or film is disjoint; no constituent subtraction from direct whole-carrier net weighing. No default hazardous class, recycling credit, treatment yield or emission factor. Unknown waste, stock residual or provider coverage remains unresolved, never zero. Original-seal storage does not prove zero merchandise emissions: retain supplier packaging/barrier and site incident evidence; any actual escape/capture needs its specific species/state/path atomic card and original source responsibility before completeness, without nominal ventilation/VOC factors. | ghg-product-2011 |\n| transport_gate | trade; custody; residual; capital; support; split_support | Counter handover excludes customer travel/home delivery/installation; original-goods inbound stays in its S/F/T/O receiving vector. Independent asset/repair/retirement transport belongs to its asset source then all historical fractions/version replacements. This PCR fixes capacity_unit=kg for allocation of unallocated shared trips ONLY when the actual contract, rated payload and dispatch loading evidence show mass-reserved payload capacity is the binding resource; use measured reserved gross payload kg including actual packaging. Volume-, pallet-position- or floor-space-constrained trips cannot substitute kg or choose another unit: complete a supported route extension with its own fixed capacity rule and atomic cards first. Already provider-attributed consignment quantities retain their actual native unit and allocation, with segment data only QA, not a new capacity fraction. Empty and stationary-idle reservations follow calc_transport. Additional replenishment/return/waste transport outside provider packages needs its actual atomic transport card before completeness. Compare constituent/event/time/asset/stage to exclude overlaps; different provider IDs alone prove nothing. | ghg-product-2011 |\n| split_exchange_identity | all inventory rows | Each card has exactly one concrete exchange identity and one reference measurement property/unit; a unit group is not a second property, and auxiliary measurements are conversion evidence only. Labour cards no longer carry bundled materials/energy/equipment/wastes. Retained complete homogeneous assets, original packaged goods and real mixed waste carriers require matching actual whole-scope background/receiver treatment and full composition; heterogeneous collections or selectors are prohibited. An original exchange enters one core card or one split source only; reverse all old package characterization when replacing it and combine only disjoint raw quantities with identical identity/property/unit. Every other actual substance, part, fuel, refrigerant, emission and treatment gap requires a named bilingual card and process protocol; unknown is never zero or complete. | |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 328
+              line: 10
+              column: 1
+            end:
+              offset: 421
+              line: 10
+              column: 94
+          text: "# Mixed-store counter retail service for sealed single rolls of self-adhesive vinyl wallpaper"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8599
+              line: 60
+              column: 1
+            end:
+              offset: 8620
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_58132"
+      family: "allocation"
+      span:
+        start:
+          offset: 58132
+          line: 630
+          column: 1
+        end:
+          offset: 68263
+          line: 642
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| native_source_basis | all | Retain each original source g in its native identity/state/property/unit, numerator A_g_r, original denominator D_g, pool/version and actual boundary. Only an evidenced finite positive D_g permits normalized-source restoration. Positive source with zero output retains its measured raw A_g_r and blocks normalized package use until an actual compatible source quantity or a separately evidenced availability-service identity exists; unknown denominators are never inferred from final Q_h. If provided as a_g_r=A_g_r/D_g, restore A_g_r=a_g_r*D_g once; already raw A_g_r is never restored again. Record actual conversion evidence before combining identical exchanges. Keep component X_g_c_r in its own native property/unit and actual component vector, mutually exclusive with the replaced complete-object source; environmental vectors are never split by a mass/count proxy. For each disjoint active/idle/fixed source class k, N_h_r=sum_g_k A_g_k_r*d_g_k_h/sum_all_h d_g_k_h; exclusive or already-attributed sources retain their original attribution without another share. h includes every actual merchandise/service stratum, failed/zero-sale cohort and closed reservation benefiting from g. Reconcile sum_all_h N_h_r to each original A_g_k_r. Positive source with unknown/zero total driver remains a blocked raw source, not zero. Restore provider source pools before any beneficiary vector or quantity link; never multiply a package vector by a different service share. After deduplicating source/event/stage and complete-object/component choices, I_h_r=N_h_r/Q_h once. Source g and beneficiary h are not assumed the same pool. | ghg-product-2011 |\n| incurred_service | all | Actual receiving/inspection, handling, payment attempts, support, transport, repair and waste-treatment activities already performed remain their measured source numerators and all-beneficiary attribution when goods are refused, returned, re-entered, resold or written off. A financial reversal, Q revocation or S/F/T/O reassignment does not negate incurred activity. Correct errors by replacing the exact erroneous source version; newly repeated work creates a new measured event, not a duplicate of old work. Separate the goods-only ledger from K_J held-waste stock: K_J_open+generation+physical_waste_returns=K_J_close+external_dispatch+documented_recovery_to_goods+confirmed_missing+signed_residual. Recovery debits held waste once and credits goods once with the same original/component source ID and responsibility; verify actual state and requalification, never create a new manufacture source. Already incurred collection/dispatch/treatment stays; do not infer undoing treatment from a refund. Each event is in one physical stock term. Signed unresolved residual or unknown destination blocks completeness. Direct dispatch kg is not stock-adjusted a second time. | ghg-product-2011 |\n| pool_allocation | all | Declare the same-store/SKU/configuration reporting pool and all beneficiaries prospectively. Keep failure/zero-sale/closed periods. For each source k split active/idle/fixed X_k_c in the SAME source unit, reconcile their sum to the parent, and allocate each class separately. Counter/printer/payment active sources use measured beneficiary processing seconds. Their idle sources use reserved idle device-seconds and fixed sources reserved all-state device-seconds, never zero transaction seconds. Before each interval i map actual dedicated/reserved selling-and-storage floor area A_h_i in m2 to every beneficiary, including failed/zero-sale cohorts and reserved empty slots; sum_h A_h_i covers all eligible dedicated/reserved area. Common aisles follow these same shares. Reserved idle/all-state device seconds R_k_c_h=sum_i device_seconds_k_c_i*A_h_i/sum_g A_g_i; include closed stationary intervals and require positive known area totals. This map cannot be retrospectively changed to erase failures. Rack/display/lighting/building idle/fixed sources use measured occupied/reserved floor-area-hours. Router/CCTV/admin sources use reserved supported workstation-hours. Dedicated direct sources retain measured attribution. Never add unlike driver dimensions; reconcile all beneficiaries back to every original X_k_c. Positive source with zero/unknown required driver total blocks completion. | ghg-product-2011 |\n| asset_allocation | capital | For each physical homogeneous asset j, f_j_h=e_j_h/L_j in the SAME exposure unit across all past/future beneficiaries. Building/rack/luminaire/fan use occupied/reserved floor-area-hours. Checkout/printer/payment use full lifecycle device-seconds: e_j_h=busy_device_s_j_h+reserved_idle_device_s_j_h over disjoint busy versus idle/closed intervals; busy seconds use actual per-beneficiary processing shares, idle/closed seconds use the prospective A_h_i area map in pool_allocation. Include zero-transaction reserved time; never sum overlapping fixed and active exposure. Router/CCTV/admin computer use reserved supported workstation-hours. Trolley uses rated payload-capacity-hours in kg*h: for each measured job i assign its actual rated C_j_kg*duration_i_h by each beneficiary actual loaded gross kg share; the same job reservation follows its empty return. Idle/closed capacity C_j_kg*idle_duration_i_h uses the prospective A_h_i shares. Require actual trolley rating, weighed complete loads and all interval reservations; no floor-area-hour proxy for its handling exposure. L_j is expected total lifetime exposure in the corresponding same unit. Keep sum f<=1 and unassigned exposure explicit. Lifetime/BOM/provider revision replaces EVERY historical numerator by f_new_j_h*V_new_j-f_old_j_h*V_old_j. At actual retirement E_j=sum_all_h e_actual_j_h and f_final_j_h=e_actual_j_h/E_j; replace all historical allocations. Residual1-sum_old_f is QA only. Manufacture never restarts; terminal carrier and asset-owned independent transport follow the same f once. | ghg-product-2011 |\n| return_replacement | all | Late returns/revocations replace the ORIGINAL pool Q, all original operational/capital/transport numerators and S/F/T/O ownership versions, using actual event dates, retaining every already-incurred measured activity under incurred_service. Retract the old normalized version before installing the corrected one. Goods returning and resold keep one original supply vector. Retain zero-output pools as unnormalizable raw inventories and carry them in the prospectively fixed same-configuration reporting pool; entirely zero-output pools cannot publish a normalized1-service inventory. No economic credit or allocation by selling price. | ghg-product-2011 |\n| completion_allocation | all | calc_completion is mandatory: restore every external normalized module to its evidenced raw original denominator/pool/version; compare actual constituent/event/time/asset/lifecycle stage and source-ID to remove only proven overlaps. Add compatible identical exchange/property/unit raw core numerators (including failed_original whole source plus separately completed component cards and AC) and disjoint external raw numerators row by row, then divide common Q once. Never add kg to MJ, raw to normalized quantities, S merchandise background to this service, or F twice. Until every necessary actual module has atomic bilingual cards, protocols, identity/provider evidence and compatible raw reconstruction, disclose partial incremental inventory and reject complete-retail-service use. | ghg-product-2011 |\n| split_attribution | floor_cleaning; split_cleaning_wipe; split_cleaning_broom; split_used_wipe; split_sweepings; split_broom_waste; split_support_electricity; split_support_travel | For split_support_travel, direct exclusive visits keep actual whole visit vehicle-km including empty return; unallocated shared visits follow transport_gate/calc_transport mass-constrained reservations and all beneficiaries, not cleaned area. Staff/volume/position-constrained shared visits require a supported separate route extension with fixed driver and source cards before completeness. Other shared cleaning physical resources use actual cleaned area-events. Prefer exclusive direct measurements. For shared cleaning events other than travel attribute each raw physical quantity by actual cleaned area-events across all beneficiaries; for maintenance use the repaired asset physical driver over all beneficiaries of the actual supported work-order cycle. Retain idle, failed, closed and zero-driver loads and their original carryover rules, never discard them using sales. New tool manufacture/retirement uses persistent lifetime ledgers and historical revision deltas; installed replacement parts are charged once to their actual maintenance event, not again as an original whole-asset acquisition. Do not reapply a share to an already-attributed source or charge terminal tools only to the retirement period. Remove any contained quantity from its old background or replace the entire package with this split; never characterize both. For each actual broom j use cumulative cleaned area-events e_broom_j_h in m2*event over every beneficiary of its supported cleaning cycles, including failed/zero-sale and closed-period cleaning; L_broom_j is expected total lifetime cleaned area-events in the same unit. f_broom_j_h=e_broom_j_h/L_broom_j; require finite positive L, sum_all_h f<=1 and explicit unassigned exposure. At actual retirement E_broom_j=sum_all_h e_actual_broom_j_h must be known and positive; f_final_broom_j_h=e_actual_broom_j_h/E_broom_j replaces every historical fraction. Acquisition quantity N_broom_j and actual retired net carrier kg W_broom_j are each multiplied by the same lifetime fraction once before final Q; do not apply another current cleaning-event share to either lifetime-attributed quantity. Replace every historical numerator by q_native_j*(f_new_broom_j_h-f_old_broom_j_h), also replacing the actual source vector if it changed; a positive source with unknown/zero lifetime exposure remains blocked raw inventory.| |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 328
+              line: 10
+              column: 1
+            end:
+              offset: 421
+              line: 10
+              column: 94
+          text: "# Mixed-store counter retail service for sealed single rolls of self-adhesive vinyl wallpaper"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 58132
+              line: 630
+              column: 1
+            end:
+              offset: 58172
+              line: 630
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_101655"
+      family: "validation"
+      span:
+        start:
+          offset: 101655
+          line: 683
+          column: 1
+        end:
+          offset: 104408
+          line: 694
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_native_stock | all | All class_gate/material_gate inclusion and exclusion facts, homogeneous strata, native A/D/X source restoration, complete-object/component exclusivity, all-g-to-all-h conservation, goods/K_J stock reconciliation, incurred activity retention and one final Q must be demonstrated with actual manufacturer, field and provider evidence; missing actual identity/quantity is a named blocker, not an undecided method. | ghg-product-2011; tempaper-moire; roommates-dream |\n| validate_scope | all | Require class_gate/material_gate and actual channel/assortment, manufacturer/model and sealed SKU/lot/BOM and no unreviewed cut/opened/wet/heat/refrigerant route. All required qualifiers are mandatory dataset fields. Manufacturer/retailer specifications establish product feasibility only, not field quantity, supply LCI, safe-use approval or whole-leaf coverage. | tempaper-moire; target-moire; un-cpc62163 |\n| validate_source | all | Check each original and component vector conservation, physical satellite scope, F actual product input, S excluded once, T/O named continuing owner; late versions replace complete original numerators and Q. Require actual final-valid ID count and independent gross physical stock balance. | ghg-product-2011 |\n| validate_quantity | all | Reject missing/unknown numerator, nonpositive Q, orphan protocol/process/card, contradictory basis, mixed-unit addition or repeated allocation/composition fractions. Q=0 remains unnormalizable raw inventory. Every final card has reference_flow basis. No nominal installed coverage, shipping weight, density, lifetime, loss rate or treatment factor can replace measurement. | ghg-product-2011 |\n| validate_complete | all | Verify complete support packages and actual necessary model/module coverage, source-specific active/idle/fixed driver totals, all historical e/L→e/E corrections, independent transport attachment, actual receiver mixture acceptance and calc_completion raw restoration. Unknown identity/provider/range evidence remains disclosed and blocks affected use; method candidate status is not scientific approval. Do not claim complete service while any actual required module/card/source remains unfinished. | ghg-product-2011 |\n| split_completeness | all inventory rows | Check every exact identity and single reference property, all actual work-order constituents, disjoint measurements, old-package reversal, no duplicated source/asset terminal scope, all-beneficiary historical attribution and one final normalization. Unverified sources, uncarded actual exchanges, unknown quantities or a mere claim of contract inclusion are incomplete. | |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 328
+              line: 10
+              column: 1
+            end:
+              offset: 421
+              line: 10
+              column: 94
+          text: "# Mixed-store counter retail service for sealed single rolls of self-adhesive vinyl wallpaper"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 101655
+              line: 683
+              column: 1
+            end:
+              offset: 101677
+              line: 683
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "class_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 9801
+          line: 75
+          column: 1
+        end:
+          offset: 11569
+          line: 75
+          column: 1769
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "material_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 11570
+          line: 76
+          column: 1
+        end:
+          offset: 12557
+          line: 76
+          column: 988
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "scope_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 12558
+          line: 77
+          column: 1
+        end:
+          offset: 13097
+          line: 77
+          column: 540
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "service_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 13098
+          line: 78
+          column: 1
+        end:
+          offset: 13709
+          line: 78
+          column: 612
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "goods_responsibility"
+      identity_kind: "explicit"
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 13710
+          line: 79
+          column: 1
+        end:
+          offset: 14582
+          line: 79
+          column: 873
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "component_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 14583
+          line: 80
+          column: 1
+        end:
+          offset: 15495
+          line: 80
+          column: 913
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "custody_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 15496
+          line: 81
+          column: 1
+        end:
+          offset: 16448
+          line: 81
+          column: 953
+    - pointer: "/system_boundary/rules/7"
+      rule_id: "support_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 16449
+          line: 82
+          column: 1
+        end:
+          offset: 17334
+          line: 82
+          column: 886
+    - pointer: "/system_boundary/rules/8"
+      rule_id: "power_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 17335
+          line: 83
+          column: 1
+        end:
+          offset: 17901
+          line: 83
+          column: 567
+    - pointer: "/system_boundary/rules/9"
+      rule_id: "consumables_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 17902
+          line: 84
+          column: 1
+        end:
+          offset: 18789
+          line: 84
+          column: 888
+    - pointer: "/system_boundary/rules/10"
+      rule_id: "carrier_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 18790
+          line: 85
+          column: 1
+        end:
+          offset: 19887
+          line: 85
+          column: 1098
+    - pointer: "/system_boundary/rules/11"
+      rule_id: "transport_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 19888
+          line: 86
+          column: 1
+        end:
+          offset: 21180
+          line: 86
+          column: 1293
+    - pointer: "/system_boundary/rules/12"
+      rule_id: "split_exchange_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 21181
+          line: 87
+          column: 1
+        end:
+          offset: 22112
+          line: 87
+          column: 932
+    - pointer: "/allocation_rules/0"
+      rule_id: "native_source_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_58132"
+      source_span:
+        start:
+          offset: 58245
+          line: 634
+          column: 1
+        end:
+          offset: 59921
+          line: 634
+          column: 1677
+    - pointer: "/allocation_rules/1"
+      rule_id: "incurred_service"
+      identity_kind: "explicit"
+      unit_id: "normative_58132"
+      source_span:
+        start:
+          offset: 59922
+          line: 635
+          column: 1
+        end:
+          offset: 61140
+          line: 635
+          column: 1219
+    - pointer: "/allocation_rules/2"
+      rule_id: "pool_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_58132"
+      source_span:
+        start:
+          offset: 61141
+          line: 636
+          column: 1
+        end:
+          offset: 62581
+          line: 636
+          column: 1441
+    - pointer: "/allocation_rules/3"
+      rule_id: "asset_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_58132"
+      source_span:
+        start:
+          offset: 62582
+          line: 637
+          column: 1
+        end:
+          offset: 64194
+          line: 637
+          column: 1613
+    - pointer: "/allocation_rules/4"
+      rule_id: "return_replacement"
+      identity_kind: "explicit"
+      unit_id: "normative_58132"
+      source_span:
+        start:
+          offset: 64195
+          line: 638
+          column: 1
+        end:
+          offset: 64879
+          line: 638
+          column: 685
+    - pointer: "/allocation_rules/5"
+      rule_id: "completion_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_58132"
+      source_span:
+        start:
+          offset: 64880
+          line: 639
+          column: 1
+        end:
+          offset: 65719
+          line: 639
+          column: 840
+    - pointer: "/allocation_rules/6"
+      rule_id: "split_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_58132"
+      source_span:
+        start:
+          offset: 65720
+          line: 640
+          column: 1
+        end:
+          offset: 68261
+          line: 640
+          column: 2542
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_native_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_101655"
+      source_span:
+        start:
+          offset: 101750
+          line: 687
+          column: 1
+        end:
+          offset: 102246
+          line: 687
+          column: 497
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_101655"
+      source_span:
+        start:
+          offset: 102247
+          line: 688
+          column: 1
+        end:
+          offset: 102681
+          line: 688
+          column: 435
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_source"
+      identity_kind: "explicit"
+      unit_id: "normative_101655"
+      source_span:
+        start:
+          offset: 102682
+          line: 689
+          column: 1
+        end:
+          offset: 103018
+          line: 689
+          column: 337
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_quantity"
+      identity_kind: "explicit"
+      unit_id: "normative_101655"
+      source_span:
+        start:
+          offset: 103019
+          line: 690
+          column: 1
+        end:
+          offset: 103440
+          line: 690
+          column: 422
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_complete"
+      identity_kind: "explicit"
+      unit_id: "normative_101655"
+      source_span:
+        start:
+          offset: 103441
+          line: 691
+          column: 1
+        end:
+          offset: 103988
+          line: 691
+          column: 548
+    - pointer: "/validation_rules/5"
+      rule_id: "split_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_101655"
+      source_span:
+        start:
+          offset: 103989
+          line: 692
+          column: 1
+        end:
+          offset: 104406
+          line: 692
+          column: 418
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 8599
+          line: 60
+          column: 1
+        end:
+          offset: 8620
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8599"
+      source_span:
+        start:
+          offset: 8648
+          line: 64
+          column: 1
+        end:
+          offset: 9728
+          line: 71
+          column: 168
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_58132"
+      source_span:
+        start:
+          offset: 58132
+          line: 630
+          column: 1
+        end:
+          offset: 58172
+          line: 630
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_101655"
+      source_span:
+        start:
+          offset: 101655
+          line: 683
+          column: 1
+        end:
+          offset: 101677
+          line: 683
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:5c400f9f714918381bf3fa55778431b91d6ecdf7e02ba9dfdff17bfb30ce1952"
+  generated_content_sha256: "sha256:92564f0ba9e12e2f588bf75807928ae92ec4df08e4ada175feed608765d744f6"

@@ -1,10 +1,1993 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "62372"
-  title: "Mail order or Internet retail trade services, of fertilizers and agrochemical products"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.mail-order-or-internet-retail-trade-services-of-fertilizers-and-agrochemical-products"
+  classification_refs: "CPC3.0:62372; narrower"
+  covered_products: "Goods-inclusive Internet/mail-order retail of new original sealed packs of solid crystalline or granular ammonium sulfate fertilizer, CAS7783-20-2, with any real anti-caking formulation fully identified. Brands, suppliers, nominal pack sizes, impurity/moisture levels and primary-pack constructions are traceable strata, not sole eligibility gates or interchangeable functional equivalents. This is a common-method product class, not all fertilizer or pesticide trade."
+  excluded_products: "Exclude urea/ammonium nitrate/NPK or pesticide formulations, intentional multi-active fertilizer blends, liquid/solution/loose repacking, retailer granulation/blending/dilution, wholesale/store-counter pickup, crop application, nutrient efficacy and normal customer use or downstream package disposal. Opened/damaged/partly consumed responsible returns remain in the original history and actual return/waste routes; they cannot become a new sealed reference output. New product/pack/process constructions outside b_pack require an authored extension before a complete result."
+  representative_product: "Greenway solid Ammonium Sulfate21-0-0, multiple actual size configurations as cases only; no brand eligibility gate."
+  production_route: "Actual Internet/mail order, source-to-retailer receipt, intact ambient custody, parcel preparation, actual carrier delivery, qualified physical release and linked returns/claims closure."
+  market_state: "Actual solid crystalline/granular ammonium sulfate formulation in complete original sealed configuration; actual moisture/additive/pack/source differences retained."
+functional_unit:
+  what: "Internet retail of factory-sealed solid ammonium sulfate fertilizer"
+  how_much: "One final retained complete sealed-pack entitlement service; actual pack-member configuration declared."
+  how_well: "Correct actual agreed new sealed formulation/quantity/configuration and conforming physical handover with final entitlement resolution under b_gates."
+  how_long_or_cycle: "Receiving through qualified physical release; entitlement observation separately closes under b_clock and late corrections."
+  reference_flow_link: "retail_service"
+system_boundary:
+  rules:
+    - rule_id: b_class
+      applies_to: "all inventory rows"
+      rule: "Goods-inclusive Internet/mail-order retail of new original sealed packs of solid crystalline or granular ammonium sulfate fertilizer, CAS7783-20-2, with any real anti-caking formulation fully identified. Brands, suppliers, nominal pack sizes, impurity/moisture levels and primary-pack constructions are traceable strata, not sole eligibility gates or interchangeable functional equivalents. This is a common-method product class, not all fertilizer or pesticide trade."
+      source_ids:
+        - gw-product
+        - gw-sds
+        - un-cpc62372
+    - rule_id: b_exclude
+      applies_to: "all inventory rows"
+      rule: "Exclude urea/ammonium nitrate/NPK or pesticide formulations, intentional multi-active fertilizer blends, liquid/solution/loose repacking, retailer granulation/blending/dilution, wholesale/store-counter pickup, crop application, nutrient efficacy and normal customer use or downstream package disposal. Opened/damaged/partly consumed responsible returns remain in the original history and actual return/waste routes; they cannot become a new sealed reference output. New product/pack/process constructions outside b_pack require an authored extension before a complete result."
+      source_ids: []
+    - rule_id: b_gates
+      applies_to: "retail_service; goods"
+      rule: "Fix the intended final entitlement h/configuration separately from every actual predecessor/replacement original g, source s and lot. The physical foreground starts at actual supplier-to-retailer receiving; include attributable manufacture/inbound supply once and all causally linked digital/manual preparation even when earlier than this physical gate. Inspect original seal, identity, formulation, expiry where declared, moisture damage, actual quantity and whole configuration at receiving, dispatch and arrival. Qualified physical release to the recipient ends retail physical custody; an accepted unattended delivery requires its actual contractual proof and inspection/claim resolution. Final reference fulfilment requires that new complete sealed configuration was conformingly handed over and the entitlement is finally retained/resolved; later ordinary opening is not automatically failure. The later policy clock observes entitlement, not consumer inventory. Include unsuccessful delivery, rework, cancellation, returns, repeated replacement, investigation and responsible preparation once."
+      source_ids:
+        - gw-terms
+        - gw-shipping
+        - gw-returns
+    - rule_id: b_clock
+      applies_to: "retail_service"
+      rule: "Before observing a cohort freeze all actual applicable accepted policy versions and rights, trigger event for each clause, duration and unit, business-day calendar/holidays, timezone, time-of-day and product/geographic exceptions. Compute each applicable cutoff from its own trigger; use the latest applicable cutoff AND close every known linked claim/return/replacement and source liability. A missing duration/trigger/claim resolution is open, not an assumed30/90days. Greenway case notification is90days from delivery and opened returns are allowed; it is not a class default or a legal conclusion. Retain an event at actual time; a later relevant event revises the original cohort/version and dependent results, never becomes a fresh successful output."
+      source_ids:
+        - gw-returns
+        - gw-terms
+    - rule_id: b_manufacture
+      applies_to: "goods"
+      rule: "Require each actual original source model to include raw ammonia/acid or real byproduct origin, actual feed impurities/additives/water, crystallization/separation/drying or actual alternative, recovered mother liquor, losses, screening, anticaking/granulation when real, original container/closure/liner/print, plant utilities/emissions/waste treatment, operation/maintenance/capital and actual co-products. AP42 establishes route differences, not this lot origin or factors. Instantiate every distinct material, fuel, refrigerant and emission/medium separately inside that exact audited source; do not replace a proprietary additive with pure ammonium sulfate. Already included components, utilities, treatment and inbound logistics are not counted again. Missing original composition or source scope prevents complete quantitative adoption, although a prospective candidate method remains usable for collection."
+      source_ids:
+        - epa-as
+        - gw-sds
+    - rule_id: b_route
+      applies_to: "road; rail; air; sea"
+      rule: "For every supplier/outbound/reverse/redelivery/treatment leg retain actual origin/destination, carrier/provider contract, vehicle/ship/aircraft/rail configuration, mode, consignment, content/waste status, packed and payload mass, distance, loading and empty repositioning. Product SDS case says not regulated for named transport regimes; merchant shipping warns some products need ground. Neither proves legal classification, this consignment acceptance or mode. Verify actual formulation/state/route-specific current shipping documents and carrier acceptance independently; no universal safe/nonhazardous/ground-only claim, default mode, load, factor or compliance limit follows from these cases. Source original inbound and explicit logistics legs have exclusive gates."
+      source_ids:
+        - gw-sds
+        - gw-shipping
+    - rule_id: b_pack
+      applies_to: "carton; tape; label; slip"
+      rule: "Admitted incremental parcel preparations are a corrugated paperboard carton, a complete polypropylene-backed pressure-sensitive adhesive tape, a finished direct-thermal paper self-adhesive label assembly with a silicone-coated paper release liner, and an optional finished direct-thermal paper slip. Each is its own measured source object; prove actual construction before admission, otherwise require an authored specific extension, never force another construction into these identities. The original sealed product packaging remains inside goods and may vary only with a complete source BOM. Wet-activated tape, loose retailer product repacking and deliberate retail printing with other technologies are outside this configuration. Each admitted printed material includes actual paper/coatings/adhesive/liner and all printing resources to its finished acceptance gate. New own printing after that gate is a separate actual production instance with substrate/energy/printer/capital/reject scope, never a free print. Customer return preparation is included when it is an actual responsible linked activity."
+      source_ids: []
+    - rule_id: b_examples
+      applies_to: "all inventory rows"
+      rule: "Greenway 21-0-0 with24%S is a real illustrative offer with multiple nominal pack sizes and possibly two bags for one advertised50lb configuration. The2026 SDS reports proprietary anticaking and a solid state. These are not class-wide assay, BOM, pack-count, measured moisture/density, transport acceptance, performance, manufacturing-origin or compliance defaults. Count actual constituents of the final agreed configuration; one nominal sale unit can contain several original bags, so it cannot silently become one bag or one original source."
+      source_ids:
+        - gw-product
+        - gw-sds
+boundary_abstraction:
+  declared_starting_condition: "Actual original sealed solid fertilizer configuration at retailer receiving, with exact original manufacturing and supplier-to-receipt source scope included once."
+  starting_condition_role: "Goods-inclusive upstream-product interface"
+  product_classification_scope: "CPC3.0:62372 narrower"
+  recursive_input_rule: "No recursive retail service. Goods source contains actual original contents/packing and exclusive upstream scopes; explicit logistics and new packing cover only disjoint missing scopes."
+  upstream_dataset_requirement: "Exact source-native U/D and complete disjoint goods/provider/printing/transport/receiver subinventories under b_manufacture/cr_source."
+  disclosure: "Goods-inclusive candidate methodology; actual lot/source/formulation/route/provider quantities and unbound identities remain conditions, no completed field result, regulatory approval or publication."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Goods-inclusive Internet retail fulfilment for sealed solid ammonium sulfate fertilizer"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "final entitlement h and original source g/member/lot IDs"
+    - "actual ammonium-sulfate formulation and anticaking identity"
+    - "wet/dry assay and actual pack masses"
+    - "nominal net quantity and complete original configuration"
+    - "source manufacturing/co-product route and original pack BOM"
+    - "actual supplier and source gate/D"
+    - "online channel and accepted contract/version"
+    - "dispatch/seal/quantity/arrival/qualified physical release evidence"
+    - "actual carrier modes/dangerous-goods acceptance and leg history"
+    - "applicable policy triggers/durations/calendar/timezone and cutoff/claim closure"
+    - "all beneficiaries and native A/resource X/source U/D"
+    - "return/refund/replacement and member fates"
+    - "goods-inclusive scope and unresolved conditions"
+reference_flows:
+  []
+measurement_rules:
+  - id: m_native
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: ""
+      uuid: ""
+    required_unit: ""
+    rule: "Every row preserves native quantity and exactly one final reference-flow normalization under cr_final; source D, native A and source X remain independent."
+  - id: m_chem
+    applies_to: "goods; waste_fert; waste_original; dust"
+    required_property_ref:
+      name: ""
+      uuid: ""
+    required_unit: ""
+    rule: "Actual paired wet/dry/assay/volume/gas conversions follow cr_chem/cr_emissions; nominal weights, SDS density and fertilizer analysis are not observed quantity or emission."
+process_map:
+  - id: retail
+    name: "Online order custody preparation and fulfilment"
+    inclusion: "required"
+    inclusion_condition: "Every actual applicable source/component included; absence proved from complete records; unknown is open."
+    role: "foreground"
+    quantitative_reference: "retail_service"
+  - id: logistics
+    name: "Actual supply delivery reverse and treatment transport"
+    inclusion: "conditional"
+    inclusion_condition: "Every actual applicable source/component included; absence proved from complete records; unknown is open."
+    role: "support"
+    quantitative_reference: "Actual native source D; cr_source"
+  - id: treatment
+    name: "Actual receiver treatment stages"
+    inclusion: "conditional"
+    inclusion_condition: "Every actual applicable source/component included; absence proved from complete records; unknown is open."
+    role: "support"
+    quantitative_reference: "Actual native source D; cr_source"
+process_inventory:
+  - id: retail
+    label: "Online order custody preparation and fulfilment"
+    inputs:
+      product:
+        - row_id: goods
+          role: "Factory-sealed original pack of solid ammonium sulfate fertilizer"
+          name: "Factory-sealed original pack of solid ammonium sulfate fertilizer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One actual original configuration source, including exact contents and original primary package, before final entitlement normalization; each different formulation/pack/source is a separate instance."
+          amount:
+            expression: "A_goods / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_goods
+              source_ids:
+                - gw-product
+                - gw-sds
+                - epa-as
+            ranges: []
+        - row_id: custody
+          role: "Ambient marked pallet-bay custody hour"
+          name: "Ambient marked pallet-bay custody hour"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "One actual bounded bay/configuration hour including occupied and reserved idle scope; own operation or actual contracted service, with complete independent source resource model."
+          amount:
+            expression: "A_custody / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_custody
+              source_ids: []
+            ranges: []
+        - row_id: handling
+          role: "Manual online-order handling person-hour"
+          name: "Manual online-order handling person-hour"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Actual receiving, order support, inspection, pick/pack, claims and return preparation work; distinct responsible person/time/source; no wage proxy or concealed server count."
+          amount:
+            expression: "A_handling / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_handling
+              source_ids: []
+            ranges: []
+        - row_id: web
+          role: "HTTPS storefront response processing event"
+          name: "HTTPS storefront response processing event"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One actual response event under same provider/configuration source, including failed/retried/page/order/status work, distinct from manual handling and payment events."
+          amount:
+            expression: "A_web / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_web
+              source_ids:
+                - gw-terms
+            ranges: []
+        - row_id: auth
+          role: "Card payment authorisation attempt"
+          name: "Card payment authorisation attempt"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One actual uniquely identified same-operation provider action; success, failure and retries retain their actual operation identities and complete independently measured resources."
+          amount:
+            expression: "A_auth / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_auth
+              source_ids:
+                - gw-terms
+                - gw-returns
+            ranges: []
+        - row_id: capture
+          role: "Card payment capture attempt"
+          name: "Card payment capture attempt"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One actual uniquely identified same-operation provider action; success, failure and retries retain their actual operation identities and complete independently measured resources."
+          amount:
+            expression: "A_capture / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capture
+              source_ids:
+                - gw-terms
+                - gw-returns
+            ranges: []
+        - row_id: settle
+          role: "Card payment settlement action"
+          name: "Card payment settlement action"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One actual uniquely identified same-operation provider action; success, failure and retries retain their actual operation identities and complete independently measured resources."
+          amount:
+            expression: "A_settle / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_settle
+              source_ids:
+                - gw-terms
+                - gw-returns
+            ranges: []
+        - row_id: cancel
+          role: "Card payment cancellation action"
+          name: "Card payment cancellation action"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One actual uniquely identified same-operation provider action; success, failure and retries retain their actual operation identities and complete independently measured resources."
+          amount:
+            expression: "A_cancel / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cancel
+              source_ids:
+                - gw-terms
+                - gw-returns
+            ranges: []
+        - row_id: reverse
+          role: "Card payment reversal action"
+          name: "Card payment reversal action"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One actual uniquely identified same-operation provider action; success, failure and retries retain their actual operation identities and complete independently measured resources."
+          amount:
+            expression: "A_reverse / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reverse
+              source_ids:
+                - gw-terms
+                - gw-returns
+            ranges: []
+        - row_id: refund
+          role: "Card payment refund action"
+          name: "Card payment refund action"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One actual uniquely identified same-operation provider action; success, failure and retries retain their actual operation identities and complete independently measured resources."
+          amount:
+            expression: "A_refund / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_refund
+              source_ids:
+                - gw-terms
+                - gw-returns
+            ranges: []
+        - row_id: dispute
+          role: "Card payment dispute-case action"
+          name: "Card payment dispute-case action"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One actual uniquely identified same-operation provider action; success, failure and retries retain their actual operation identities and complete independently measured resources."
+          amount:
+            expression: "A_dispute / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_dispute
+              source_ids:
+                - gw-terms
+                - gw-returns
+            ranges: []
+        - row_id: carton
+          role: "Corrugated paperboard shipping carton"
+          name: "Corrugated paperboard shipping carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One complete actual as-supplied construction in b_pack; supply manufacture scope differs from carried and waste state. Identity/material/coating/print source must be proved; nominal merchant packing is not construction evidence."
+          amount:
+            expression: "A_carton / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_carton
+              source_ids: []
+            ranges: []
+        - row_id: tape
+          role: "Polypropylene-backed pressure-sensitive adhesive packing tape"
+          name: "Polypropylene-backed pressure-sensitive adhesive packing tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One complete actual as-supplied construction in b_pack; supply manufacture scope differs from carried and waste state. Identity/material/coating/print source must be proved; nominal merchant packing is not construction evidence."
+          amount:
+            expression: "A_tape / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tape
+              source_ids: []
+            ranges: []
+        - row_id: label
+          role: "Printed direct-thermal paper self-adhesive label assembly with release liner"
+          name: "Printed direct-thermal paper self-adhesive label assembly with release liner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One complete actual as-supplied construction in b_pack; supply manufacture scope differs from carried and waste state. Identity/material/coating/print source must be proved; nominal merchant packing is not construction evidence."
+          amount:
+            expression: "A_label / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_label
+              source_ids: []
+            ranges: []
+        - row_id: slip
+          role: "Printed direct-thermal paper packing slip"
+          name: "Printed direct-thermal paper packing slip"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One complete actual as-supplied construction in b_pack; supply manufacture scope differs from carried and waste state. Identity/material/coating/print source must be proved; nominal merchant packing is not construction evidence."
+          amount:
+            expression: "A_slip / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_slip
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: retail_service
+          role: "Goods-inclusive Internet retail fulfilment for sealed solid ammonium sulfate fertilizer"
+          name: "Goods-inclusive Internet retail fulfilment for sealed solid ammonium sulfate fertilizer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One finally valid retained entitlement h for its complete actual agreed sealed-pack configuration; not a parcel dispatch or independent replacement count."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retail_service
+              source_ids:
+                - gw-returns
+                - gw-terms
+            ranges: []
+      waste:
+        - row_id: waste_fert
+          role: "Rejected solid ammonium sulfate fertilizer residue"
+          name: "Rejected solid ammonium sulfate fertilizer residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual separately collected solid formulation, including its anticaking agent and actual moisture; not pure salt or attached residue counted twice."
+          amount:
+            expression: "A_waste_fert / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_fert
+              source_ids:
+                - gw-returns
+                - gw-sds
+            ranges: []
+        - row_id: waste_original
+          role: "Complete original fertilizer container with attached residual solid formulation"
+          name: "Complete original fertilizer container with attached residual solid formulation"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "One actual composite original carrier and attached contents, with actual BOM and separate unbound source instance for each material/state; do not add its included residue again."
+          amount:
+            expression: "A_waste_original / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_original
+              source_ids:
+                - gw-returns
+                - gw-sds
+            ranges: []
+        - row_id: waste_carton
+          role: "Discarded corrugated paperboard carton"
+          name: "Discarded corrugated paperboard carton"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual carton carrier and actual attached tape/label if present, all membership measured; removed children are excluded before their own rows."
+          amount:
+            expression: "A_waste_carton / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_carton
+              source_ids:
+                - gw-returns
+                - gw-sds
+            ranges: []
+        - row_id: waste_tape
+          role: "Separated polypropylene-backed adhesive tape waste"
+          name: "Separated polypropylene-backed adhesive tape waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual separately removed complete tape; no duplicate when still attached to carton."
+          amount:
+            expression: "A_waste_tape / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_tape
+              source_ids:
+                - gw-returns
+                - gw-sds
+            ranges: []
+        - row_id: waste_liner
+          role: "Separated silicone-coated paper release liner"
+          name: "Separated silicone-coated paper release liner"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual peeled paper liner not carried with parcel, composition/state separately proved."
+          amount:
+            expression: "A_waste_liner / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_liner
+              source_ids:
+                - gw-returns
+                - gw-sds
+            ranges: []
+        - row_id: waste_label
+          role: "Removed used printed direct-thermal paper adhesive label"
+          name: "Removed used printed direct-thermal paper adhesive label"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual removed face/adhesive object without liner, not attached carton membership."
+          amount:
+            expression: "A_waste_label / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_label
+              source_ids:
+                - gw-returns
+                - gw-sds
+            ranges: []
+        - row_id: waste_assembly
+          role: "Unused rejected direct-thermal adhesive label assembly with liner"
+          name: "Unused rejected direct-thermal adhesive label assembly with liner"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Whole unused rejected assembly; no simultaneous liner and label-child waste."
+          amount:
+            expression: "A_waste_assembly / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_assembly
+              source_ids:
+                - gw-returns
+                - gw-sds
+            ranges: []
+        - row_id: waste_slip
+          role: "Discarded printed direct-thermal paper slip"
+          name: "Discarded printed direct-thermal paper slip"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual separate printed slip waste, including real coating/ink composition."
+          amount:
+            expression: "A_waste_slip / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_slip
+              source_ids:
+                - gw-returns
+                - gw-sds
+            ranges: []
+      elementary:
+        - row_id: dust
+          role: "Ammonium sulfate particulate emission to urban air"
+          name: "Ammonium sulfate particulate emission to urban air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only actually established airborne ammonium sulfate particulate at the retail spill/recovery gate; sampled composition/fraction/compartment required, actual other emissions need separately authored specific rows."
+          amount:
+            expression: "A_dust / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_dust
+              source_ids:
+                - gw-sds
+                - epa-as
+            ranges: []
+  - id: logistics
+    label: "Actual supply delivery reverse and treatment transport"
+    inputs:
+      product:
+        - row_id: road
+          role: "Road motor-vehicle parcel transport"
+          name: "Road motor-vehicle parcel transport"
+          flow_type: "product"
+          property_unit: "Mass*distance / t*km"
+          description: "Actual mode-specific attributable loaded cargo mass times physical leg distance; directions and source configurations are independently instantiated, including responsible failed/reverse legs. This admitted parcel route uses carrier collection at the agreed address for customer returns; customer self-driving/public-transit drop-off or carried air travel needs a separately authored passenger/purpose-allocation extension and retains existing history open, never zero."
+          amount:
+            expression: "A_road / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_road
+              source_ids:
+                - gw-shipping
+                - gw-sds
+            ranges: []
+        - row_id: rail
+          role: "Rail freight transport"
+          name: "Rail freight transport"
+          flow_type: "product"
+          property_unit: "Mass*distance / t*km"
+          description: "Actual mode-specific attributable loaded cargo mass times physical leg distance; directions and source configurations are independently instantiated, including responsible failed/reverse legs. This admitted parcel route uses carrier collection at the agreed address for customer returns; customer self-driving/public-transit drop-off or carried air travel needs a separately authored passenger/purpose-allocation extension and retains existing history open, never zero."
+          amount:
+            expression: "A_rail / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_rail
+              source_ids:
+                - gw-shipping
+                - gw-sds
+            ranges: []
+        - row_id: air
+          role: "Aircraft freight transport"
+          name: "Aircraft freight transport"
+          flow_type: "product"
+          property_unit: "Mass*distance / t*km"
+          description: "Actual mode-specific attributable loaded cargo mass times physical leg distance; directions and source configurations are independently instantiated, including responsible failed/reverse legs. This admitted parcel route uses carrier collection at the agreed address for customer returns; customer self-driving/public-transit drop-off or carried air travel needs a separately authored passenger/purpose-allocation extension and retains existing history open, never zero."
+          amount:
+            expression: "A_air / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - gw-shipping
+                - gw-sds
+            ranges: []
+        - row_id: sea
+          role: "Marine vessel freight transport"
+          name: "Marine vessel freight transport"
+          flow_type: "product"
+          property_unit: "Mass*distance / t*km"
+          description: "Actual mode-specific attributable loaded cargo mass times physical leg distance; directions and source configurations are independently instantiated, including responsible failed/reverse legs. This admitted parcel route uses carrier collection at the agreed address for customer returns; customer self-driving/public-transit drop-off or carried air travel needs a separately authored passenger/purpose-allocation extension and retains existing history open, never zero."
+          amount:
+            expression: "A_sea / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_sea
+              source_ids:
+                - gw-shipping
+                - gw-sds
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: treatment
+    label: "Actual receiver treatment stages"
+    inputs:
+      product:
+        - row_id: treat_fert
+          role: "Actual treatment-stage service for Rejected solid ammonium sulfate fertilizer residue"
+          name: "Actual treatment-stage service for Rejected solid ammonium sulfate fertilizer residue"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actually processed kg of this exact carrier/state at one receiver technology stage; accepted but still held waste is not yet processed."
+          amount:
+            expression: "A_treat_fert / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treat_fert
+              source_ids:
+                - gw-sds
+            ranges: []
+        - row_id: treat_original
+          role: "Actual treatment-stage service for Complete original fertilizer container with attached residual solid formulation"
+          name: "Actual treatment-stage service for Complete original fertilizer container with attached residual solid formulation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actually processed kg of this exact carrier/state at one receiver technology stage; accepted but still held waste is not yet processed."
+          amount:
+            expression: "A_treat_original / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treat_original
+              source_ids:
+                - gw-sds
+            ranges: []
+        - row_id: treat_carton
+          role: "Actual treatment-stage service for Discarded corrugated paperboard carton"
+          name: "Actual treatment-stage service for Discarded corrugated paperboard carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actually processed kg of this exact carrier/state at one receiver technology stage; accepted but still held waste is not yet processed."
+          amount:
+            expression: "A_treat_carton / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treat_carton
+              source_ids:
+                - gw-sds
+            ranges: []
+        - row_id: treat_tape
+          role: "Actual treatment-stage service for Separated polypropylene-backed adhesive tape waste"
+          name: "Actual treatment-stage service for Separated polypropylene-backed adhesive tape waste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actually processed kg of this exact carrier/state at one receiver technology stage; accepted but still held waste is not yet processed."
+          amount:
+            expression: "A_treat_tape / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treat_tape
+              source_ids:
+                - gw-sds
+            ranges: []
+        - row_id: treat_liner
+          role: "Actual treatment-stage service for Separated silicone-coated paper release liner"
+          name: "Actual treatment-stage service for Separated silicone-coated paper release liner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actually processed kg of this exact carrier/state at one receiver technology stage; accepted but still held waste is not yet processed."
+          amount:
+            expression: "A_treat_liner / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treat_liner
+              source_ids:
+                - gw-sds
+            ranges: []
+        - row_id: treat_label
+          role: "Actual treatment-stage service for Removed used printed direct-thermal paper adhesive label"
+          name: "Actual treatment-stage service for Removed used printed direct-thermal paper adhesive label"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actually processed kg of this exact carrier/state at one receiver technology stage; accepted but still held waste is not yet processed."
+          amount:
+            expression: "A_treat_label / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treat_label
+              source_ids:
+                - gw-sds
+            ranges: []
+        - row_id: treat_assembly
+          role: "Actual treatment-stage service for Unused rejected direct-thermal adhesive label assembly with liner"
+          name: "Actual treatment-stage service for Unused rejected direct-thermal adhesive label assembly with liner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actually processed kg of this exact carrier/state at one receiver technology stage; accepted but still held waste is not yet processed."
+          amount:
+            expression: "A_treat_assembly / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treat_assembly
+              source_ids:
+                - gw-sds
+            ranges: []
+        - row_id: treat_slip
+          role: "Actual treatment-stage service for Discarded printed direct-thermal paper slip"
+          name: "Actual treatment-stage service for Discarded printed direct-thermal paper slip"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actually processed kg of this exact carrier/state at one receiver technology stage; accepted but still held waste is not yet processed."
+          amount:
+            expression: "A_treat_slip / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treat_slip
+              source_ids:
+                - gw-sds
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_layers
+    applies_to: "all inventory rows"
+    rule: "At EACH source/provider/component layer keep original total U and denominator D with native unit, source gate/configuration/time, gross_total versus verified_residual versus already_target status and all beneficiaries. Assign disjoint measured direct components d_b once. From gross subtract ALL beneficiaries direct components to obtain residual R=U-sum(d_b); from a proved residual do not subtract again. Allocate R by the fixed physical driver w_b/sum(w_all), including other products, failed/zero-output work and idle responsibility. Already-target components are neither deducted nor allocated again. Negative residual, unknown beneficiary/driver or zero driver denominator with positive R is unresolved; never zero, fee share or final Q substitution. Reconcile sum assignments plus explicitly retained open liabilities to U."
+    source_ids: []
+  - rule_id: a_goods
+    applies_to: "goods"
+    rule: "The goods-inclusive system retains manufacture of every attributable new original g once, including original factory packing and failed predecessors, independently of final h configuration. Use an additive member source vector only where actual separate member source coefficients and joint-scope ownership establish additivity; count indicators and native kg/kWh/h vectors are distinct. An unopened complete return keeps its original uncharged source liability until final assignment or terminal fate; a responsibility transfer uses paired IDs and transfers the existing liability, not new manufacture. An opened/partial original cannot become new goods: keep its full original source burden with its responsible history, record actual residual members and eventual receiver. Do not split joint original conversion/capital burden by remaining fertilizer fraction or rename failed g as replacement g. Positive unresolved joint responsibility blocks completeness. Aggregate original numerators over the declared connected cohort including zero-output histories."
+    source_ids: []
+  - rule_id: a_capital
+    applies_to: "custody; handling; web; auth; capture; settle; cancel; reverse; refund; dispute; road; rail; air; sea; treatment"
+    rule: "Apply cr_drivers independently to native activity A and resource components X. Operating inputs use actual use or reserved/occupied exposure, not lifetime fractions. Whole asset capital uses actual asset/component mass or whole-asset source and dimensionless exposure/(actual mapped capacity*available whole-life time), with explicit parentheses, real commissioning/retirement/life evidence and full beneficiaries/idle. Do not use warranty as life or invent equipment mass. Whole device includes original components; separately dated actual replacement scope is additional once, never duplicate included printhead/rack/battery/building. Maintenance uses measured intervention quantities and causal operating exposure for its own beneficiaries; no second capital fraction on one operating component."
+    source_ids: []
+  - rule_id: a_pack
+    applies_to: "carton; tape; label; slip"
+    rule: "Direct packing is assigned directly. For common mixed-parcel packing first measure each beneficiary contents plus its directly assigned carried packaging m_b; allocate common packing only by m_b/sum(m_all), excluding common packing from its own driver. Separate as-supplied manufacturing kg from actual transported/waste kg: peeled liner is not parcel payload. Full label assembly manufacture includes liner; unused assembly, peeled liner, removed used label and label still attached to carton have exclusive member paths. Subtract a removed child from its parent before separate waste; attached adhesive remains with actual carrier. Finished printing source includes all same-source beneficiaries substrate/printing/energy/capital/reject/treatment up to acceptance; export their direct components before gross allocation. Positive real printing resources with zero accepted output remain an open liability. Reused packaging has no new manufacture; allocate its original manufacture by actual containment-capacity*time over actual available containment-capacity*whole-life time and retain life/idle ledger."
+    source_ids: []
+  - rule_id: a_coproduct
+    applies_to: "goods; treatment"
+    rule: "Avoid allocation by actual submeter/subdivision first. At real joint ammonium-sulfate recovery or other joint source gate, assign independently measurable causal additions/recovery first, then allocate only the inseparable residual to ALL actual co-products by their dry product mass at that gate, supported by matched wet/dry assay; report this PCR mass-allocation choice and sensitivity, not asserted chemical causality or AP42 authority. No arbitrary zero burden for byproduct, avoided-burden/system-expansion credit or fee allocation. Apply an evidenced cut-off for external secondary material after its real waste/secondary transfer gate: previous manufacturing burdens stay with previous owner, new collection/transport/preparation/treatment belong once to their actual owner. Internal recycle is neither new external product nor negative waste."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_goods
+      process_id: "retail"
+      flow_role: "goods"
+      record_type: "foreground_record"
+      raw_fields: "g/member/source/lot/configuration; formulation and anticaking; wet net/gross/tare kg; moisture w; assay a and basis; source U/D; original count; opening/receipt/reentry/transfer/closing; h/history"
+      collection_method: "At each receiving, dispatch, physical handover and real return inspect source/lot/seal/complete members; weigh calibrated gross/tare or traceable same-lot original net records; obtain same-lot supplier/independent laboratory records using sealed representative lot composites, matrix-validated volumetric Karl Fischer water determination with blanks/spike recovery and calibrated ion chromatography of ammonium/sulfate with standard recovery and impurity balance. Record extraction/dilution/temperature, raw response/calibration, dry/wet basis, sampling locations/time and uncertainty; salt identity cannot be inferred from one ion alone. Any matrix interference or unresolved additive balance blocks this conversion, not a free alternative method. Sacrificial samples remain included at their actual source gate. Reconcile counts and independent component vectors under cr_stock/cr_chem/a_goods; public nominal weight and assay are not lot data. Derive A_goods under cr_goods/cr_source/cr_drivers/a_layers and normalize once A_goods/Q under cr_final; output is1 Item(s)."
+      unit: "Item(s)"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_custody
+      process_id: "retail"
+      flow_role: "custody"
+      record_type: "foreground_record"
+      raw_fields: "bay/site/configuration; half-open custody/reservation intervals; goods/waste members; capacity m3; h; all beneficiaries; utilities/materials/emission/capital/maintenance X; source U/D"
+      collection_method: "Use receiving/dispatch/return scans and mapped site cells per event, union overlapping reservation/occupation before sum; meter full serving source resources independently each interval. Allocate bay-native h and each X by cr_drivers; record real storage controls and absence/presence of combustion/HVAC/refrigerant equipment from complete register and meters. Derive A_custody under cr_source/cr_drivers/a_layers and normalize once A_custody/Q under cr_final; output is1 Item(s)."
+      unit: "h"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_handling
+      process_id: "retail"
+      flow_role: "handling"
+      record_type: "foreground_record"
+      raw_fields: "person/task/event/owner/h; h/g links; raw start/end; workplace area/time; device/asset mapping; materials/utilities/X; all beneficiaries; U/D"
+      collection_method: "Record actual task start/end per person and event; union overlapping paid-reserved and task intervals once, reconcile shift and idle responsibility. Match workplace/device mapped exposure rather than equating person-hours to machine-hours; independently collect complete component X. Derive A_handling under cr_source/cr_drivers/a_layers and normalize once A_handling/Q under cr_final; output is1 Item(s)."
+      unit: "h"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_web
+      process_id: "retail"
+      flow_role: "web"
+      record_type: "foreground_record"
+      raw_fields: "request/event/source/configuration/status/time; response count; CPU core*s; storage byte*h; network bytes/reserved bandwidth*time; all beneficiaries; operation/standing/life X; U/D"
+      collection_method: "Retain deduplicated actual provider request logs and merchant order/status reconciliation, not one response per sale. Independently obtain complete compute/storage/network resource profile at actual source boundaries under cr_digital/cr_drivers; actual Shopify case is no resource factor. Derive A_web under cr_digital/cr_source/cr_drivers/a_layers and normalize once A_web/Q under cr_final; output is1 Item(s)."
+      unit: "Item(s)"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_auth
+      process_id: "retail"
+      flow_role: "auth"
+      record_type: "foreground_record"
+      raw_fields: "operation ID/type/provider/contract/configuration/status/time; parent/child attempts; original h; operation count A; compute/storage/network/worker native fields; independent X and source U/D; all beneficiaries"
+      collection_method: "Read actual processor logs/statements/webhooks and merchant reconciliation per operation; distinguish auth/capture/settle/cancel/reverse/refund/dispute and never infer one per sale. Prove absence with complete ledger/feature set. Independent full operation source follows cr_digital; all manual case handling belongs once to handling unless explicitly included and exported from that source. Derive A_auth under cr_digital/cr_source/cr_drivers/a_layers and normalize once A_auth/Q under cr_final; output is1 Item(s)."
+      unit: "Item(s)"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_capture
+      process_id: "retail"
+      flow_role: "capture"
+      record_type: "foreground_record"
+      raw_fields: "operation ID/type/provider/contract/configuration/status/time; parent/child attempts; original h; operation count A; compute/storage/network/worker native fields; independent X and source U/D; all beneficiaries"
+      collection_method: "Read actual processor logs/statements/webhooks and merchant reconciliation per operation; distinguish auth/capture/settle/cancel/reverse/refund/dispute and never infer one per sale. Prove absence with complete ledger/feature set. Independent full operation source follows cr_digital; all manual case handling belongs once to handling unless explicitly included and exported from that source. Derive A_capture under cr_digital/cr_source/cr_drivers/a_layers and normalize once A_capture/Q under cr_final; output is1 Item(s)."
+      unit: "Item(s)"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_settle
+      process_id: "retail"
+      flow_role: "settle"
+      record_type: "foreground_record"
+      raw_fields: "operation ID/type/provider/contract/configuration/status/time; parent/child attempts; original h; operation count A; compute/storage/network/worker native fields; independent X and source U/D; all beneficiaries"
+      collection_method: "Read actual processor logs/statements/webhooks and merchant reconciliation per operation; distinguish auth/capture/settle/cancel/reverse/refund/dispute and never infer one per sale. Prove absence with complete ledger/feature set. Independent full operation source follows cr_digital; all manual case handling belongs once to handling unless explicitly included and exported from that source. Derive A_settle under cr_digital/cr_source/cr_drivers/a_layers and normalize once A_settle/Q under cr_final; output is1 Item(s)."
+      unit: "Item(s)"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_cancel
+      process_id: "retail"
+      flow_role: "cancel"
+      record_type: "foreground_record"
+      raw_fields: "operation ID/type/provider/contract/configuration/status/time; parent/child attempts; original h; operation count A; compute/storage/network/worker native fields; independent X and source U/D; all beneficiaries"
+      collection_method: "Read actual processor logs/statements/webhooks and merchant reconciliation per operation; distinguish auth/capture/settle/cancel/reverse/refund/dispute and never infer one per sale. Prove absence with complete ledger/feature set. Independent full operation source follows cr_digital; all manual case handling belongs once to handling unless explicitly included and exported from that source. Derive A_cancel under cr_digital/cr_source/cr_drivers/a_layers and normalize once A_cancel/Q under cr_final; output is1 Item(s)."
+      unit: "Item(s)"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_reverse
+      process_id: "retail"
+      flow_role: "reverse"
+      record_type: "foreground_record"
+      raw_fields: "operation ID/type/provider/contract/configuration/status/time; parent/child attempts; original h; operation count A; compute/storage/network/worker native fields; independent X and source U/D; all beneficiaries"
+      collection_method: "Read actual processor logs/statements/webhooks and merchant reconciliation per operation; distinguish auth/capture/settle/cancel/reverse/refund/dispute and never infer one per sale. Prove absence with complete ledger/feature set. Independent full operation source follows cr_digital; all manual case handling belongs once to handling unless explicitly included and exported from that source. Derive A_reverse under cr_digital/cr_source/cr_drivers/a_layers and normalize once A_reverse/Q under cr_final; output is1 Item(s)."
+      unit: "Item(s)"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_refund
+      process_id: "retail"
+      flow_role: "refund"
+      record_type: "foreground_record"
+      raw_fields: "operation ID/type/provider/contract/configuration/status/time; parent/child attempts; original h; operation count A; compute/storage/network/worker native fields; independent X and source U/D; all beneficiaries"
+      collection_method: "Read actual processor logs/statements/webhooks and merchant reconciliation per operation; distinguish auth/capture/settle/cancel/reverse/refund/dispute and never infer one per sale. Prove absence with complete ledger/feature set. Independent full operation source follows cr_digital; all manual case handling belongs once to handling unless explicitly included and exported from that source. Derive A_refund under cr_digital/cr_source/cr_drivers/a_layers and normalize once A_refund/Q under cr_final; output is1 Item(s)."
+      unit: "Item(s)"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_dispute
+      process_id: "retail"
+      flow_role: "dispute"
+      record_type: "foreground_record"
+      raw_fields: "operation ID/type/provider/contract/configuration/status/time; parent/child attempts; original h; operation count A; compute/storage/network/worker native fields; independent X and source U/D; all beneficiaries"
+      collection_method: "Read actual processor logs/statements/webhooks and merchant reconciliation per operation; distinguish auth/capture/settle/cancel/reverse/refund/dispute and never infer one per sale. Prove absence with complete ledger/feature set. Independent full operation source follows cr_digital; all manual case handling belongs once to handling unless explicitly included and exported from that source. Derive A_dispute under cr_digital/cr_source/cr_drivers/a_layers and normalize once A_dispute/Q under cr_final; output is1 Item(s)."
+      unit: "Item(s)"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_road
+      process_id: "logistics"
+      flow_role: "road"
+      record_type: "foreground_record"
+      raw_fields: "leg/paired movement/consignment; provider/contract/configuration/mode; origin/destination; measured carried t and km; m3; actual capacity; actual loading; empty reposition; cargo/waste/DG acceptance; native A; independent fuel/energy/capital/maintenance X; all loads"
+      collection_method: "Collect actual waybill/tracking and carrier leg/trip/load evidence for every movement. Weigh parcel after removed liner, record actual distance/mode and every load; preserve empty travel resources even if native loaded A=0. Allocate native t*km independently of X using cr_transport and cr_drivers; no fee/advertised shipping-time proxy. Derive A_road under cr_transport/cr_source/cr_drivers/a_layers and normalize once A_road/Q under cr_final; output is1 Item(s)."
+      unit: "t*km"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_rail
+      process_id: "logistics"
+      flow_role: "rail"
+      record_type: "foreground_record"
+      raw_fields: "leg/paired movement/consignment; provider/contract/configuration/mode; origin/destination; measured carried t and km; m3; actual capacity; actual loading; empty reposition; cargo/waste/DG acceptance; native A; independent fuel/energy/capital/maintenance X; all loads"
+      collection_method: "Collect actual waybill/tracking and carrier leg/trip/load evidence for every movement. Weigh parcel after removed liner, record actual distance/mode and every load; preserve empty travel resources even if native loaded A=0. Allocate native t*km independently of X using cr_transport and cr_drivers; no fee/advertised shipping-time proxy. Derive A_rail under cr_transport/cr_source/cr_drivers/a_layers and normalize once A_rail/Q under cr_final; output is1 Item(s)."
+      unit: "t*km"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_air
+      process_id: "logistics"
+      flow_role: "air"
+      record_type: "foreground_record"
+      raw_fields: "leg/paired movement/consignment; provider/contract/configuration/mode; origin/destination; measured carried t and km; m3; actual capacity; actual loading; empty reposition; cargo/waste/DG acceptance; native A; independent fuel/energy/capital/maintenance X; all loads"
+      collection_method: "Collect actual waybill/tracking and carrier leg/trip/load evidence for every movement. Weigh parcel after removed liner, record actual distance/mode and every load; preserve empty travel resources even if native loaded A=0. Allocate native t*km independently of X using cr_transport and cr_drivers; no fee/advertised shipping-time proxy. Derive A_air under cr_transport/cr_source/cr_drivers/a_layers and normalize once A_air/Q under cr_final; output is1 Item(s)."
+      unit: "t*km"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_sea
+      process_id: "logistics"
+      flow_role: "sea"
+      record_type: "foreground_record"
+      raw_fields: "leg/paired movement/consignment; provider/contract/configuration/mode; origin/destination; measured carried t and km; m3; actual capacity; actual loading; empty reposition; cargo/waste/DG acceptance; native A; independent fuel/energy/capital/maintenance X; all loads"
+      collection_method: "Collect actual waybill/tracking and carrier leg/trip/load evidence for every movement. Weigh parcel after removed liner, record actual distance/mode and every load; preserve empty travel resources even if native loaded A=0. Allocate native t*km independently of X using cr_transport and cr_drivers; no fee/advertised shipping-time proxy. Derive A_sea under cr_transport/cr_source/cr_drivers/a_layers and normalize once A_sea/Q under cr_final; output is1 Item(s)."
+      unit: "t*km"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_carton
+      process_id: "retail"
+      flow_role: "carton"
+      record_type: "foreground_record"
+      raw_fields: "source/assembly/member and actual composition; supplier and finished acceptance gate; as-supplied kg; carried kg; liner/attached child kg; receipt/use/reject/reentry/transfer/stocks; direct/common beneficiaries; printing resource model U/D"
+      collection_method: "At finished acceptance and every preparation/reprint/return event weigh same-state material and each separated member on calibrated scale; reconcile stocks and full pre/post-acceptance printing/reject ownership under a_pack/cr_packing. Unknown construction or own printing source is open, never zero or an invented complete material. Derive A_carton under cr_packing/cr_source/cr_drivers/a_layers and normalize once A_carton/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_tape
+      process_id: "retail"
+      flow_role: "tape"
+      record_type: "foreground_record"
+      raw_fields: "source/assembly/member and actual composition; supplier and finished acceptance gate; as-supplied kg; carried kg; liner/attached child kg; receipt/use/reject/reentry/transfer/stocks; direct/common beneficiaries; printing resource model U/D"
+      collection_method: "At finished acceptance and every preparation/reprint/return event weigh same-state material and each separated member on calibrated scale; reconcile stocks and full pre/post-acceptance printing/reject ownership under a_pack/cr_packing. Unknown construction or own printing source is open, never zero or an invented complete material. Derive A_tape under cr_packing/cr_source/cr_drivers/a_layers and normalize once A_tape/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_label
+      process_id: "retail"
+      flow_role: "label"
+      record_type: "foreground_record"
+      raw_fields: "source/assembly/member and actual composition; supplier and finished acceptance gate; as-supplied kg; carried kg; liner/attached child kg; receipt/use/reject/reentry/transfer/stocks; direct/common beneficiaries; printing resource model U/D"
+      collection_method: "At finished acceptance and every preparation/reprint/return event weigh same-state material and each separated member on calibrated scale; reconcile stocks and full pre/post-acceptance printing/reject ownership under a_pack/cr_packing. Unknown construction or own printing source is open, never zero or an invented complete material. Derive A_label under cr_packing/cr_source/cr_drivers/a_layers and normalize once A_label/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_slip
+      process_id: "retail"
+      flow_role: "slip"
+      record_type: "foreground_record"
+      raw_fields: "source/assembly/member and actual composition; supplier and finished acceptance gate; as-supplied kg; carried kg; liner/attached child kg; receipt/use/reject/reentry/transfer/stocks; direct/common beneficiaries; printing resource model U/D"
+      collection_method: "At finished acceptance and every preparation/reprint/return event weigh same-state material and each separated member on calibrated scale; reconcile stocks and full pre/post-acceptance printing/reject ownership under a_pack/cr_packing. Unknown construction or own printing source is open, never zero or an invented complete material. Derive A_slip under cr_packing/cr_source/cr_drivers/a_layers and normalize once A_slip/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_waste_fert
+      process_id: "retail"
+      flow_role: "waste_fert"
+      record_type: "foreground_record"
+      raw_fields: "origin/g/source/member/carrier; actual composition/wet kg/water; new generation G; external reentry E; opening O; closing C; handoff H; receiver return R; paired transfers; actual destination"
+      collection_method: "Weigh actual exclusive physical carrier/members at generation, holding, handoff and real return; retain actual custody and matched receiving evidence. Apply cr_waste and cr_chem; no disposal inferred from refund or negative waste on reentry. Derive A_waste_fert under cr_waste/cr_source/cr_drivers/a_layers and normalize once A_waste_fert/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_treat_fert
+      process_id: "treatment"
+      flow_role: "treat_fert"
+      record_type: "foreground_record"
+      raw_fields: "receiver/stage/technology/permit scope; original carrier/member ID; net accepted kg; held inventories; actual processed P kg; rejects/returns; operation time/capacity; all independent resource/capital/maintenance/emission X; all beneficiaries; U/D"
+      collection_method: "Obtain actual stage intake/return/stock/run/processed records and independently verified full resource source by carrier composition/technology; reconcile cr_waste and fixed cr_drivers. Each stage and its transport has one exclusive owner; no generic treatment fee factor, unprocessed acceptance or second treatment after same-stage returned waste. Derive A_treat_fert under cr_treatment/cr_source/cr_drivers/a_layers and normalize once A_treat_fert/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_waste_original
+      process_id: "retail"
+      flow_role: "waste_original"
+      record_type: "foreground_record"
+      raw_fields: "origin/g/source/member/carrier; actual composition/wet kg/water; new generation G; external reentry E; opening O; closing C; handoff H; receiver return R; paired transfers; actual destination"
+      collection_method: "Weigh actual exclusive physical carrier/members at generation, holding, handoff and real return; retain actual custody and matched receiving evidence. Apply cr_waste and cr_chem; no disposal inferred from refund or negative waste on reentry. Derive A_waste_original under cr_waste/cr_source/cr_drivers/a_layers and normalize once A_waste_original/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_treat_original
+      process_id: "treatment"
+      flow_role: "treat_original"
+      record_type: "foreground_record"
+      raw_fields: "receiver/stage/technology/permit scope; original carrier/member ID; net accepted kg; held inventories; actual processed P kg; rejects/returns; operation time/capacity; all independent resource/capital/maintenance/emission X; all beneficiaries; U/D"
+      collection_method: "Obtain actual stage intake/return/stock/run/processed records and independently verified full resource source by carrier composition/technology; reconcile cr_waste and fixed cr_drivers. Each stage and its transport has one exclusive owner; no generic treatment fee factor, unprocessed acceptance or second treatment after same-stage returned waste. Derive A_treat_original under cr_treatment/cr_source/cr_drivers/a_layers and normalize once A_treat_original/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_waste_carton
+      process_id: "retail"
+      flow_role: "waste_carton"
+      record_type: "foreground_record"
+      raw_fields: "origin/g/source/member/carrier; actual composition/wet kg/water; new generation G; external reentry E; opening O; closing C; handoff H; receiver return R; paired transfers; actual destination"
+      collection_method: "Weigh actual exclusive physical carrier/members at generation, holding, handoff and real return; retain actual custody and matched receiving evidence. Apply cr_waste and cr_chem; no disposal inferred from refund or negative waste on reentry. Derive A_waste_carton under cr_waste/cr_source/cr_drivers/a_layers and normalize once A_waste_carton/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_treat_carton
+      process_id: "treatment"
+      flow_role: "treat_carton"
+      record_type: "foreground_record"
+      raw_fields: "receiver/stage/technology/permit scope; original carrier/member ID; net accepted kg; held inventories; actual processed P kg; rejects/returns; operation time/capacity; all independent resource/capital/maintenance/emission X; all beneficiaries; U/D"
+      collection_method: "Obtain actual stage intake/return/stock/run/processed records and independently verified full resource source by carrier composition/technology; reconcile cr_waste and fixed cr_drivers. Each stage and its transport has one exclusive owner; no generic treatment fee factor, unprocessed acceptance or second treatment after same-stage returned waste. Derive A_treat_carton under cr_treatment/cr_source/cr_drivers/a_layers and normalize once A_treat_carton/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_waste_tape
+      process_id: "retail"
+      flow_role: "waste_tape"
+      record_type: "foreground_record"
+      raw_fields: "origin/g/source/member/carrier; actual composition/wet kg/water; new generation G; external reentry E; opening O; closing C; handoff H; receiver return R; paired transfers; actual destination"
+      collection_method: "Weigh actual exclusive physical carrier/members at generation, holding, handoff and real return; retain actual custody and matched receiving evidence. Apply cr_waste and cr_chem; no disposal inferred from refund or negative waste on reentry. Derive A_waste_tape under cr_waste/cr_source/cr_drivers/a_layers and normalize once A_waste_tape/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_treat_tape
+      process_id: "treatment"
+      flow_role: "treat_tape"
+      record_type: "foreground_record"
+      raw_fields: "receiver/stage/technology/permit scope; original carrier/member ID; net accepted kg; held inventories; actual processed P kg; rejects/returns; operation time/capacity; all independent resource/capital/maintenance/emission X; all beneficiaries; U/D"
+      collection_method: "Obtain actual stage intake/return/stock/run/processed records and independently verified full resource source by carrier composition/technology; reconcile cr_waste and fixed cr_drivers. Each stage and its transport has one exclusive owner; no generic treatment fee factor, unprocessed acceptance or second treatment after same-stage returned waste. Derive A_treat_tape under cr_treatment/cr_source/cr_drivers/a_layers and normalize once A_treat_tape/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_waste_liner
+      process_id: "retail"
+      flow_role: "waste_liner"
+      record_type: "foreground_record"
+      raw_fields: "origin/g/source/member/carrier; actual composition/wet kg/water; new generation G; external reentry E; opening O; closing C; handoff H; receiver return R; paired transfers; actual destination"
+      collection_method: "Weigh actual exclusive physical carrier/members at generation, holding, handoff and real return; retain actual custody and matched receiving evidence. Apply cr_waste and cr_chem; no disposal inferred from refund or negative waste on reentry. Derive A_waste_liner under cr_waste/cr_source/cr_drivers/a_layers and normalize once A_waste_liner/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_treat_liner
+      process_id: "treatment"
+      flow_role: "treat_liner"
+      record_type: "foreground_record"
+      raw_fields: "receiver/stage/technology/permit scope; original carrier/member ID; net accepted kg; held inventories; actual processed P kg; rejects/returns; operation time/capacity; all independent resource/capital/maintenance/emission X; all beneficiaries; U/D"
+      collection_method: "Obtain actual stage intake/return/stock/run/processed records and independently verified full resource source by carrier composition/technology; reconcile cr_waste and fixed cr_drivers. Each stage and its transport has one exclusive owner; no generic treatment fee factor, unprocessed acceptance or second treatment after same-stage returned waste. Derive A_treat_liner under cr_treatment/cr_source/cr_drivers/a_layers and normalize once A_treat_liner/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_waste_label
+      process_id: "retail"
+      flow_role: "waste_label"
+      record_type: "foreground_record"
+      raw_fields: "origin/g/source/member/carrier; actual composition/wet kg/water; new generation G; external reentry E; opening O; closing C; handoff H; receiver return R; paired transfers; actual destination"
+      collection_method: "Weigh actual exclusive physical carrier/members at generation, holding, handoff and real return; retain actual custody and matched receiving evidence. Apply cr_waste and cr_chem; no disposal inferred from refund or negative waste on reentry. Derive A_waste_label under cr_waste/cr_source/cr_drivers/a_layers and normalize once A_waste_label/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_treat_label
+      process_id: "treatment"
+      flow_role: "treat_label"
+      record_type: "foreground_record"
+      raw_fields: "receiver/stage/technology/permit scope; original carrier/member ID; net accepted kg; held inventories; actual processed P kg; rejects/returns; operation time/capacity; all independent resource/capital/maintenance/emission X; all beneficiaries; U/D"
+      collection_method: "Obtain actual stage intake/return/stock/run/processed records and independently verified full resource source by carrier composition/technology; reconcile cr_waste and fixed cr_drivers. Each stage and its transport has one exclusive owner; no generic treatment fee factor, unprocessed acceptance or second treatment after same-stage returned waste. Derive A_treat_label under cr_treatment/cr_source/cr_drivers/a_layers and normalize once A_treat_label/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_waste_assembly
+      process_id: "retail"
+      flow_role: "waste_assembly"
+      record_type: "foreground_record"
+      raw_fields: "origin/g/source/member/carrier; actual composition/wet kg/water; new generation G; external reentry E; opening O; closing C; handoff H; receiver return R; paired transfers; actual destination"
+      collection_method: "Weigh actual exclusive physical carrier/members at generation, holding, handoff and real return; retain actual custody and matched receiving evidence. Apply cr_waste and cr_chem; no disposal inferred from refund or negative waste on reentry. Derive A_waste_assembly under cr_waste/cr_source/cr_drivers/a_layers and normalize once A_waste_assembly/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_treat_assembly
+      process_id: "treatment"
+      flow_role: "treat_assembly"
+      record_type: "foreground_record"
+      raw_fields: "receiver/stage/technology/permit scope; original carrier/member ID; net accepted kg; held inventories; actual processed P kg; rejects/returns; operation time/capacity; all independent resource/capital/maintenance/emission X; all beneficiaries; U/D"
+      collection_method: "Obtain actual stage intake/return/stock/run/processed records and independently verified full resource source by carrier composition/technology; reconcile cr_waste and fixed cr_drivers. Each stage and its transport has one exclusive owner; no generic treatment fee factor, unprocessed acceptance or second treatment after same-stage returned waste. Derive A_treat_assembly under cr_treatment/cr_source/cr_drivers/a_layers and normalize once A_treat_assembly/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_waste_slip
+      process_id: "retail"
+      flow_role: "waste_slip"
+      record_type: "foreground_record"
+      raw_fields: "origin/g/source/member/carrier; actual composition/wet kg/water; new generation G; external reentry E; opening O; closing C; handoff H; receiver return R; paired transfers; actual destination"
+      collection_method: "Weigh actual exclusive physical carrier/members at generation, holding, handoff and real return; retain actual custody and matched receiving evidence. Apply cr_waste and cr_chem; no disposal inferred from refund or negative waste on reentry. Derive A_waste_slip under cr_waste/cr_source/cr_drivers/a_layers and normalize once A_waste_slip/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_treat_slip
+      process_id: "treatment"
+      flow_role: "treat_slip"
+      record_type: "foreground_record"
+      raw_fields: "receiver/stage/technology/permit scope; original carrier/member ID; net accepted kg; held inventories; actual processed P kg; rejects/returns; operation time/capacity; all independent resource/capital/maintenance/emission X; all beneficiaries; U/D"
+      collection_method: "Obtain actual stage intake/return/stock/run/processed records and independently verified full resource source by carrier composition/technology; reconcile cr_waste and fixed cr_drivers. Each stage and its transport has one exclusive owner; no generic treatment fee factor, unprocessed acceptance or second treatment after same-stage returned waste. Derive A_treat_slip under cr_treatment/cr_source/cr_drivers/a_layers and normalize once A_treat_slip/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_dust
+      process_id: "retail"
+      flow_role: "dust"
+      record_type: "foreground_record"
+      raw_fields: "spill/sample/source/lot/time; enclosure/compartment; sampled air volume/temperature/pressure; particulate concentration/composition/size; capture mass; background; dry/wet basis"
+      collection_method: "Quantify real release using calibrated air sampling or validated spill/capture/material balance with composition and uncertainty; distinguish collected solid residue from environmental air release. Closed intact route requires complete spill/incident and capture records to support absence. No SDS hazard statement or AP42 dryer factor proves retail release. Derive A_dust under cr_emissions/cr_source/cr_drivers/a_layers and normalize once A_dust/Q under cr_final; output is1 Item(s)."
+      unit: "kg"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+    - protocol_id: cp_retail_service
+      process_id: "retail"
+      flow_role: "retail_service"
+      record_type: "foreground_record"
+      raw_fields: "h/final configuration; original g/member IDs; physical release/conformity; accepted policy versions/clocks/timezone; claim/refund/replacement closure; Q; late version history"
+      collection_method: "Join order, actual handover/conformity and all linked history at b_clock closure; count h once only when fulfilled under b_gates. Retain all other resource-bearing histories including Q=0; refund alone establishes neither physical fate nor automatic disqualification. Derive A_retail_service under cr_final/cr_source/cr_drivers/a_layers and normalize once A_retail_service/Q under cr_final; output is1 Item(s)."
+      unit: "Item(s)"
+      frequency: "Each actual event/interval/lot/source and every applicable stage; meter interval retained."
+      temporal_coverage: "Full prospectively fixed cohort with late original-history corrections under b_clock."
+      site_scope: "Actual responsible sites/providers/household return tasks and all beneficiaries at every source layer."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original source/version/hash; calibrated meters/scale and uncertainty; complete raw log/stock/beneficiary evidence; prove occurrence or absence, never missing-as-zero."
+  calculation_rules:
+    - id: cr_final
+      applies_to: "all inventory rows"
+      rule: "For each source-stratum and native exchange let A be attributable native activity, X_k its independently derived source component, and Q the count of final fulfilled h. Keep original source f_s[k]=U_s[k]/D_s, n=A/Q and target exchange q=A/Q; X_k is the final target-attributed resource component, not a second unallocated source total. Its exact matched coefficient is X_k/A and component result is (X_k/A)*(A/Q) only when A>0 and same native scope, exactly once. Original upstream U_s/D_s is applied only to its actual native component quantity inside this X_k; do not multiply X_k again by a whole-provider factor or add a parallel complete-source result. A is not reduced by a capital/lifetime/resource fraction. For Q=0 do not divide: carry every positive original numerator into canonical cohort sum(original attributable numerators)/sum(Q), including zero-Q strata. Positive-resource A=0 cannot be removed by the displayed ratio: retain direct X_k/Q separately with its causal standing/empty history. Q-total=0 has no unit result. Portfolio diagnostics must disclose composition and never imply different capacities/assays/entitlements functionally equivalent. Reference output is exactly1 Item(s) per reference flow; other rows use A/Q."
+      inputs:
+        - A
+        - X_k
+        - U_s
+        - D_s
+        - Q
+        - cp_retail_service
+      output: "native exchange per final reference flow and separate source vector result"
+      source_ids: []
+    - id: cr_source
+      applies_to: "all inventory rows"
+      rule: "Before cr_final derive each exact source-native A from raw records using a_layers and fixed drivers; obtain matching actual source model original U and independently observed native denominator D, same configuration/state/gate/period/unit. A full source includes its explicit operation/standing/capital/maintenance/reject/treatment scopes, inventory of atomic subexchanges and complete all-beneficiary evidence. Own operations need real responsible owner/source model; contracted services require actual same-contract service/native meter scope. A bounded service card is not permission to omit its source subinventory or choose a method later. Do not substitute a generic event/fee/hour for unmatched source D. Record scopes already included by another row, export them once and exclude duplicate components. D<=0 with positive source burden is unresolved, never zero factor."
+      inputs:
+        - "all collection protocols"
+        - "source U"
+        - "source D"
+        - a_layers
+        - cr_drivers
+      output: "exact native A and complete same-source independent resource model"
+      source_ids: []
+    - id: cr_drivers
+      applies_to: "all inventory rows"
+      rule: "Fix each component driver before collection. Custody native bay h uses actual half-open occupied/reserved cell intervals; common bay capacity resources use mapped m3*h. Person native h uses unique person task/reservation unions; workplace operating resources use actual serving m2*h, device use its mapped operating h. Digital operation uses measured physical-core*s, actual storage byte*h and transferred bytes; standing resources use respectively reserved mapped physical-core*h, reserved storage byte*h and reserved bandwidth*time. Obtain real virtual-to-physical mappings, not1vCPU=1core. Transport native loaded t*km is independent; operating X uses actual leg vehicle energy/km/time then all-beneficiary occupied capacity share r_b=max(m_b/M_capacity,v_b/V_capacity), then w_b=r_b/sum(r_all), real capacity/load and empty-tour causal beneficiaries, never invented load. Waste treatment native A is actual processed kg; operating X uses measured run/throughput then actual same-technology processed dry-mass shares; standing capacity uses reserved kg/h*time. Asset capital uses actual mapped capacity*time and a_capital. Union overlapping reservations and occupied subsets, add only unreserved occupancy; retain idle ownership. Never sum task+reserved+idle twice or use storage byte*h for compute/network or all assets."
+      inputs:
+        - "actual intervals"
+        - "component-native meters"
+        - mappings
+        - capacities
+        - beneficiaries
+        - a_layers
+        - a_capital
+      output: "independent native activity A and component X with dimensional closure"
+      source_ids: []
+    - id: cr_stock
+      applies_to: "goods; retail_service"
+      rule: "At each exclusive custody gate reconcile original counts O+new receipts+external reentry+internal transfers in = physical releases+supplier/secondary/waste transfers out+internal transfers out+C. Paired internal movements cancel at cohort level; external reentry occurs only at a real outer gate and is not new manufacture. Keep warehouse/carrier/provisional-recipient custody exclusive; qualified release ends stock without demanding later normal consumption/disposal records. Separately reconcile EACH native source component vector V_open+V_new+V_transferred_in = V_attributed_to_h+V_terminal_transfer+V_remaining+V_open_liability. An intact-original count ledger admits only an actual complete original; a returned partial/open member enters its separate physical member/mass ledger, not one new intact original. Original count indicators never add kg/kWh vectors; partial returned member/lot/source histories retain their original nature. Physical member fractions alone do not divide joint original burdens. Real replacement may fulfil h once; repeated dispatch is no new entitlement."
+      inputs:
+        - cp_goods
+        - cp_retail_service
+        - "original and member ledgers"
+        - "source vectors"
+      output: "separate signed count/member and native-vector balances"
+      source_ids: []
+    - id: cr_chem
+      applies_to: "goods; waste_fert; waste_original; dust"
+      rule: "Measure actual net as-received fertilizer m_wet=whole gross minus same-state tare. With matched representative sample moisture mass fraction w, m_dry=m_wet*(1-w). Dry-basis component assay a_dry gives m_component=m_dry*a_dry; as-received assay a_wet gives m_component=m_wet*a_wet, NEVER both. Record sample method/temperature/time and all composition sums/uncertainties. Separate moisture gain/loss and absorbed water from product loss/transfer. Bulk density depends on particle packing and is not true density; no volume-to-mass conversion from SDS example. A solution/wash at a receiver records solution mass and measured solute mass fraction at actual temperature separately, m_solute=m_solution*c; supplied solution factor and solute factor are alternative source-native matching paths, never duplicate. Fertilizer N/S analysis describes nutrient content, not a second physical output or measured emissions. Unknown moisture/additive/concentration is not zero; compound-specific conversion needs actual stoichiometry and assay, never multiply a whole-mixture profile by its chemical fractions again."
+      inputs:
+        - cp_goods
+        - cp_waste_fert
+        - cp_waste_original
+        - cp_dust
+        - "matched laboratory assay"
+        - tare
+        - moisture
+      output: "same-state wet/dry/component native quantities and source matching"
+      source_ids:
+        - gw-sds
+    - id: cr_goods
+      applies_to: "goods"
+      rule: "A_goods is actual whole original configuration count drawn from each original source g, retaining original contents and packaging coefficients; it is not Q or kg of a resource vector. Match actual whole-original D or convert an actual per-wet/dry-kg ingredient source using cr_chem and original material coefficients, original packing by its actual complete source, and common conversion scope by a_coproduct/a_goods. No assumed half-pack factor and no second raw-salt/primary-pack burden outside a complete whole source. Track failed, held, transferred and open source liabilities before final Q."
+      inputs:
+        - cp_goods
+        - cr_chem
+        - cr_stock
+        - "original source coefficients"
+      output: "original count-native A and separately matched resource vectors"
+      source_ids: []
+    - id: cr_digital
+      applies_to: "web; auth; capture; settle; cancel; reverse; refund; dispute"
+      rule: "Count deduplicated raw native operation events for each actual action/source/configuration/status including all failures/retries/cancellations; assign events directly by h or allocate only independently proved common operation residual by complete actual operation counts under a_layers. Do not capital-adjust A. Independently derive compute/storage/network operation and standing X with cr_drivers; same-provider different operation/contract must not reuse a generic factor. Retain zero-event reserved standing resources and worker/site support in their own dimensions; any manual work already included by provider is exported from handling to prevent duplicate scope. A positive X with zero-event A remains directly attributable standing liability, not nonexistent activity or an invented event."
+      inputs:
+        - cp_web
+        - cp_auth
+        - cp_capture
+        - cp_settle
+        - cp_cancel
+        - cp_reverse
+        - cp_refund
+        - cp_dispute
+        - "actual complete provider profile"
+      output: "operation-native A independent of complete digital component X"
+      source_ids: []
+    - id: cr_transport
+      applies_to: "road; rail; air; sea"
+      rule: "For each actual loaded leg A=sum(attributable measured cargo kg/1000*actual km), carrying only members physically on that leg. Native A retains mode/configuration and no lifetime fraction. Independent operation/standing/empty-trip/capital/maintenance X uses cr_drivers, matched source U/D and all loads. For common parcel packaging apply a_pack before cargo weights; peeled liner stays at origin and actual wet carried matter is included. Whole vehicle source includes its own fuel/upstream/emission/maintenance/capital where declared; explicit leg model fills missing scope once. Empty or unsuccessful trips with no loaded t*km remain resource numerators in cr_final, never fabricated t*km or dropped. Paired outward/return movement and original supplier source transportation must not overlap."
+      inputs:
+        - cp_road
+        - cp_rail
+        - cp_air
+        - cp_sea
+        - "actual leg mass and distance"
+        - cr_drivers
+      output: "native loaded t*km A and independent source X"
+      source_ids: []
+    - id: cr_packing
+      applies_to: "carton; tape; label; slip"
+      rule: "A_material is attributable actual as-supplied kg drawn/consumed including rejected and failed preparations, derived from opening+receipts+real reentry+transfers_in-closing-transfers_out, with retained unused source liabilities separate. Apply a_pack direct/common attribution and complete original U/D/printing gate. Reuse changes manufacture responsibility, not physical carried mass; measured moisture/state governs source conversion. No full assembly plus constituent manufacture duplication. Own finished printing submodels use actual substrate/coating/printing resources and preacceptance rejects/treatment; later foreground waste is separate only after dated finished acceptance."
+      inputs:
+        - cp_carton
+        - cp_tape
+        - cp_label
+        - cp_slip
+        - "signed material stocks"
+        - a_pack
+      output: "as-supplied native A separate from carried/waste states"
+      source_ids: []
+    - id: cr_waste
+      applies_to: "all inventory rows"
+      rule: "For EACH exact origin/member/carrier/state stream retail custody satisfies O+new generation G+external reentry E+transfers_in = C+gross handoff H-receiver return R+transfers_out, using matched time and wet/dry basis. E excludes the receiver returns already represented by R; each receiver return appears only as R, never again as E or G. Other actual outer-gate reentry is E. Internal transfers cancel, held stocks are not G or handoff. For each waste output row A_waste is the attributable net outward mass H-R across its declared outer custody gate after a_layers, not new generation G or held stock C; preserve signed return corrections against the original history and do not create a new negative-disposal credit. Positive held waste retains its original goods and holding-resource liabilities and prevents terminal closure until a real fate is known. Net accepted H-R is not processed P. At receiver stage O_r+net intake+transfers_in = C_r+actually processed P+onward untreated/rejected transfers_out, with processed outputs/residuals separately reconciled; same-stage R cannot be processed again, genuinely later new stage requires a separate gate. Preserve every original physical source and custody ID. Whole contaminated carrier includes attached residue; subtract removed child before separate rows. New cleaning/rinsewater creates its actual chemically specific liquid/water exchanges inside receiver model, never zero resource or another solid-residue quantity. No inferred fate from financial events or generic recovery credit."
+      inputs:
+        - "all waste and treatment protocols"
+        - O
+        - G
+        - E
+        - C
+        - H
+        - R
+        - P
+        - "paired transfers"
+      output: "signed actual carrier/member balances and stage-specific processed mass"
+      source_ids: []
+    - id: cr_treatment
+      applies_to: "all inventory rows"
+      rule: "Treatment A is actual processed kg P of the exact received carrier/formulation/state, not gross dispatched kg, accepted kg or generated kg. Derive component X independently by actual run/throughput, technology dry-mass shares, standing and capital drivers in cr_drivers, with actual receiver resources/water/emissions/secondary products/residuals and all beneficiaries. A known hazardous/wet/chemical state change requires its own exact receiver source and atomic subexchanges, no substitution of ordinary clean packaging. Unknown actual treatment remains open, never modeled as avoided disposal, generic incineration or second processing on reentry. Normalize once under cr_final."
+      inputs:
+        - "actual treatment protocols"
+        - P
+        - "full receiver U/D"
+        - cr_drivers
+        - cr_waste
+      output: "actual processed native A and independent receiver component X"
+      source_ids: []
+    - id: cr_emissions
+      applies_to: "dust"
+      rule: "Use measured concentration times same-state sampled gas volume minus matched background, with actual sampling recovery and particulate chemical/species fraction applied once, or independently reconciled loss-minus-captured balance when that method is validated for the incident. Apply gas temperature/pressure/moisture correction only to the declared measured basis, not a second correction. Fertilizer lost kg is not all airborne ammonium sulfate; particulate fraction, actual chemical fraction and compartment must be established. Captured solid belongs once to waste, environmental emission once to its actual medium; no simultaneous whole-loss and component emission. SDS hazards/limits, nutrient content or historical dryer/control factor is not observed retail emission."
+      inputs:
+        - cp_dust
+        - "gas/sample basis"
+        - "chemical analysis"
+        - "spill and captured balance"
+      output: "actual medium-specific particulate kg"
+      source_ids:
+        - epa-as
+        - gw-sds
+  data_quality_requirements:
+    - id: dq_identity
+      applies_to: "all inventory rows"
+      requirement: "Every concrete row/instance is unbound until exact official direct response AND receipt/hash identity evidence confirms official EN/ZH names, status/type, state/configuration, property/unit and compartment. Preserve per-instance source g even when final h changes; Count property/unit-group support binds no concrete flow. Keep all unresolved manifest names/directions/units/protocols synchronized."
+      evidence: "Actual official dataset response AND receipt, hash audit and same-object comparison per source instance"
+    - id: dq_complete
+      applies_to: "all inventory rows"
+      requirement: "Collect all prescribed raw fields/methods at actual gates and frequency; calibrate weighing/meters and retain laboratory uncertainty, all-beneficiary closure, native A versus X, full original manufacturing/packaging and provider profile, stock/waste/physical-fate evidence. Unknown quantity, source gate, formulation, process occurrence or receiver is not zero. Prove absence from complete asset/configuration/log/incident coverage; positive missing components remain open and prevent a complete numerical dataset. The method and ownership are fixed here; future actual values and parties may be collected later."
+      evidence: "Complete raw protocols, calibration/laboratory records, provider resource ledger, paired movement/receiver records and uncertainty/coverage table"
+    - id: dq_sources
+      applies_to: "all inventory rows"
+      requirement: "Use exact source edition/URL/gate/state/configuration and actual full U/D; primary product/SDS/policy cases establish only their stated facts, not industry assay, carrier acceptance, chemical completeness, measured mass, source LCI or legal/safety certification. AP42 historical process/factors do not identify actual route or measured release. Declare mass-allocation/cutoff choice and sensitivity, all unbound/source gaps and candidate maturity honestly."
+      evidence: "Primary originals/version/hash, same-scope comparison, source component boundary and disclosed limits"
+    - id: dq_projection
+      applies_to: "all inventory rows"
+      requirement: "Normally generated structured and official guidance must preserve every supported boundary/allocation/inventory/protocol/calculation/quality/source duty and inherited context. Parse BOTH actual Markdown sources; verify full rule/inputs/output, requirement/evidence, source type/reference/used_for cells nonempty and equal their actual source cells. Compare bilingual objects, AND conditions, must/only-if/negations, units/formulas, gates/exclusions and all card/protocol IDs; IDs/count/hash alone establish neither translation nor business completeness."
+      evidence: "Both actual source parses, normal projection and official-core guidance complete-field comparison"
+validation_rules:
+  - rule_id: v_qualifiers
+    applies_to: "all inventory rows"
+    rule: "Every required qualifier in section3 must appear explicitly in dataset metadata/process/reference-flow/product-description fields. b_class/b_exclude/b_gates/b_clock/b_manufacture/b_route/b_pack/b_examples, cr_final and the supported profile carry all substantive identity/function requirements into machine guidance. An omitted qualifier or source instance is incomplete."
+    source_ids: []
+  - rule_id: v_balance
+    applies_to: "all inventory rows"
+    rule: "Require complete finite measurement and all signed original-count/member/source-vector/waste-stage balances, full source/beneficiary/idle/lifetime closure and one final Q normalization. Reject unknown-as-zero, source/component or attached-content duplication, native A lifetime scaling, omitted failed/zero-Q/empty/standing burdens and changed original identity. Every actual process and source scope must be included or evidenced absent; unhandled state/configuration requires an extension, not a complete result."
+    source_ids: []
+  - rule_id: v_status
+    applies_to: "all inventory rows"
+    rule: "Check full bilingual source/projection/guidance duties, actual primary applicability and per-instance unbound completion. Candidate authored methodology and aligned translation record author work only, not independent scientific/translation review, compliance or publication. A pcr:check pass is finite consistency evidence, never methodology approval."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Goods-inclusive foreground retail methodology"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Only completed same-class/configuration/route datasets with all source/identity/quantity and final-entitlement conditions satisfied."
+  excluded_use: "Exclude urea/ammonium nitrate/NPK or pesticide formulations, intentional multi-active fertilizer blends, liquid/solution/loose repacking, retailer granulation/blending/dilution, wholesale/store-counter pickup, crop application, nutrient efficacy and normal customer use or downstream package disposal. Opened/damaged/partly consumed responsible returns remain in the original history and actual return/waste routes; they cannot become a new sealed reference output. New product/pack/process constructions outside b_pack require an authored extension before a complete result."
+  required_metadata: "final entitlement h and original source g/member/lot IDs; actual ammonium-sulfate formulation and anticaking identity; wet/dry assay and actual pack masses; nominal net quantity and complete original configuration; source manufacturing/co-product route and original pack BOM; actual supplier and source gate/D; online channel and accepted contract/version; dispatch/seal/quantity/arrival/qualified physical release evidence; actual carrier modes/dangerous-goods acceptance and leg history; applicable policy triggers/durations/calendar/timezone and cutoff/claim closure; all beneficiaries and native A/resource X/source U/D; return/refund/replacement and member fates; goods-inclusive scope and unresolved conditions"
+  required_quality_disclosure: "Candidate scope, actual source/profile completeness and U/D, all unbound exchange instances, original g/final h relationship, zero-output histories, policy cutoffs/late version, assay/moisture/uncertainty, actual carrier and receiver, fixed allocations/cutoff and sensitivity; no compliance or functional-equivalence claim."
+  update_trigger: "Changed formulation/source/state/pack/route/provider/policy, new responsible event, failed identity/source/stock check or revised evidence requires original-history update and extension where outside scope."
+data_sources:
+  - id: "un-cpc62372"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62372"
+    used_for: "Hierarchy6/62/623/6237/62372 and group346 goods support narrower fertilizer Internet retail, not complete leaf coverage."
+  - id: "gw-product"
+    type: "standard"
+    reference: "https://www.greenwaybiotech.com/products/ammonium-sulfate-21-0-0-fertilizer"
+    used_for: "Real multi-size solid fertilizer offer, case nutrient analysis, two-bag possibility and anticaking disclosure limitation; no class numeric defaults."
+  - id: "gw-sds"
+    type: "handbook"
+    reference: "https://cdn.shopify.com/s/files/1/0850/0900/files/Ammonium_Sulfate_21-0-0_SDS_Greenway_Biotech.pdf?v=1770091516"
+    used_for: "February2 2026 v2 solid CAS/formulation/hygroscopic/handling/transport case; no pure-salt inference, lot assay or universal compliance."
+  - id: "gw-shipping"
+    type: "standard"
+    reference: "https://www.greenwaybiotech.com/policies/shipping-policy"
+    used_for: "Actual merchant fulfilment/tracking/damaged/lost-item and mode-restriction case; actual leg/acceptance evidence still required."
+  - id: "gw-returns"
+    type: "standard"
+    reference: "https://www.greenwaybiotech.com/policies/refund-policy"
+    used_for: "Actual merchant90day notification, opened/partial/no-return refunds, returns shipping and replacements/cancellations; case only."
+  - id: "gw-terms"
+    type: "standard"
+    reference: "https://www.greenwaybiotech.com/policies/terms-of-service"
+    used_for: "September22 2026 merchant online-store/Shopify/order/accepted policy contract; no transaction or digital-resource proof."
+  - id: "epa-as"
+    type: "official_guidance"
+    reference: "https://www.epa.gov/sites/default/files/2020-09/documents/8.4_ammonium_sulfate.pdf"
+    used_for: "AP42 section8.4 7/93 reformatted1/95 pages1-3: real route/crystallization/drying/recirculation/emission distinctions only; no historical factor or moisture/anticaking percentage adoption."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:56ae88788e15560845ea54cc1893ffc2e2e3d0fbfd696b916425819010eaf593"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5734"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5734
+          line: 56
+          column: 1
+        end:
+          offset: 13500
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual original sealed solid fertilizer configuration at retailer receiving, with exact original manufacturing and supplier-to-receipt source scope included once. |\n| starting_condition_role | Goods-inclusive upstream-product interface |\n| product_classification_scope | CPC3.0:62372 narrower |\n| recursive_input_rule | No recursive retail service. Goods source contains actual original contents/packing and exclusive upstream scopes; explicit logistics and new packing cover only disjoint missing scopes. |\n| upstream_dataset_requirement | Exact source-native U/D and complete disjoint goods/provider/printing/transport/receiver subinventories under b_manufacture/cr_source. |\n| disclosure | Goods-inclusive candidate methodology; actual lot/source/formulation/route/provider quantities and unbound identities remain conditions, no completed field result, regulatory approval or publication. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_class | all inventory rows | Goods-inclusive Internet/mail-order retail of new original sealed packs of solid crystalline or granular ammonium sulfate fertilizer, CAS7783-20-2, with any real anti-caking formulation fully identified. Brands, suppliers, nominal pack sizes, impurity/moisture levels and primary-pack constructions are traceable strata, not sole eligibility gates or interchangeable functional equivalents. This is a common-method product class, not all fertilizer or pesticide trade. | gw-product; gw-sds; un-cpc62372 |\n| b_exclude | all inventory rows | Exclude urea/ammonium nitrate/NPK or pesticide formulations, intentional multi-active fertilizer blends, liquid/solution/loose repacking, retailer granulation/blending/dilution, wholesale/store-counter pickup, crop application, nutrient efficacy and normal customer use or downstream package disposal. Opened/damaged/partly consumed responsible returns remain in the original history and actual return/waste routes; they cannot become a new sealed reference output. New product/pack/process constructions outside b_pack require an authored extension before a complete result. |  |\n| b_gates | retail_service; goods | Fix the intended final entitlement h/configuration separately from every actual predecessor/replacement original g, source s and lot. The physical foreground starts at actual supplier-to-retailer receiving; include attributable manufacture/inbound supply once and all causally linked digital/manual preparation even when earlier than this physical gate. Inspect original seal, identity, formulation, expiry where declared, moisture damage, actual quantity and whole configuration at receiving, dispatch and arrival. Qualified physical release to the recipient ends retail physical custody; an accepted unattended delivery requires its actual contractual proof and inspection/claim resolution. Final reference fulfilment requires that new complete sealed configuration was conformingly handed over and the entitlement is finally retained/resolved; later ordinary opening is not automatically failure. The later policy clock observes entitlement, not consumer inventory. Include unsuccessful delivery, rework, cancellation, returns, repeated replacement, investigation and responsible preparation once. | gw-terms; gw-shipping; gw-returns |\n| b_clock | retail_service | Before observing a cohort freeze all actual applicable accepted policy versions and rights, trigger event for each clause, duration and unit, business-day calendar/holidays, timezone, time-of-day and product/geographic exceptions. Compute each applicable cutoff from its own trigger; use the latest applicable cutoff AND close every known linked claim/return/replacement and source liability. A missing duration/trigger/claim resolution is open, not an assumed30/90days. Greenway case notification is90days from delivery and opened returns are allowed; it is not a class default or a legal conclusion. Retain an event at actual time; a later relevant event revises the original cohort/version and dependent results, never becomes a fresh successful output. | gw-returns; gw-terms |\n| b_manufacture | goods | Require each actual original source model to include raw ammonia/acid or real byproduct origin, actual feed impurities/additives/water, crystallization/separation/drying or actual alternative, recovered mother liquor, losses, screening, anticaking/granulation when real, original container/closure/liner/print, plant utilities/emissions/waste treatment, operation/maintenance/capital and actual co-products. AP42 establishes route differences, not this lot origin or factors. Instantiate every distinct material, fuel, refrigerant and emission/medium separately inside that exact audited source; do not replace a proprietary additive with pure ammonium sulfate. Already included components, utilities, treatment and inbound logistics are not counted again. Missing original composition or source scope prevents complete quantitative adoption, although a prospective candidate method remains usable for collection. | epa-as; gw-sds |\n| b_route | road; rail; air; sea | For every supplier/outbound/reverse/redelivery/treatment leg retain actual origin/destination, carrier/provider contract, vehicle/ship/aircraft/rail configuration, mode, consignment, content/waste status, packed and payload mass, distance, loading and empty repositioning. Product SDS case says not regulated for named transport regimes; merchant shipping warns some products need ground. Neither proves legal classification, this consignment acceptance or mode. Verify actual formulation/state/route-specific current shipping documents and carrier acceptance independently; no universal safe/nonhazardous/ground-only claim, default mode, load, factor or compliance limit follows from these cases. Source original inbound and explicit logistics legs have exclusive gates. | gw-sds; gw-shipping |\n| b_pack | carton; tape; label; slip | Admitted incremental parcel preparations are a corrugated paperboard carton, a complete polypropylene-backed pressure-sensitive adhesive tape, a finished direct-thermal paper self-adhesive label assembly with a silicone-coated paper release liner, and an optional finished direct-thermal paper slip. Each is its own measured source object; prove actual construction before admission, otherwise require an authored specific extension, never force another construction into these identities. The original sealed product packaging remains inside goods and may vary only with a complete source BOM. Wet-activated tape, loose retailer product repacking and deliberate retail printing with other technologies are outside this configuration. Each admitted printed material includes actual paper/coatings/adhesive/liner and all printing resources to its finished acceptance gate. New own printing after that gate is a separate actual production instance with substrate/energy/printer/capital/reject scope, never a free print. Customer return preparation is included when it is an actual responsible linked activity. |  |\n| b_examples | all inventory rows | Greenway 21-0-0 with24%S is a real illustrative offer with multiple nominal pack sizes and possibly two bags for one advertised50lb configuration. The2026 SDS reports proprietary anticaking and a solid state. These are not class-wide assay, BOM, pack-count, measured moisture/density, transport acceptance, performance, manufacturing-origin or compliance defaults. Count actual constituents of the final agreed configuration; one nominal sale unit can contain several original bags, so it cannot silently become one bag or one original source. | gw-product; gw-sds |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 337
+              line: 10
+              column: 1
+            end:
+              offset: 406
+              line: 10
+              column: 70
+          text: "# Internet retail of factory-sealed solid ammonium sulfate fertilizer"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5734
+              line: 56
+              column: 1
+            end:
+              offset: 5755
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_42019"
+      family: "allocation"
+      span:
+        start:
+          offset: 42019
+          line: 669
+          column: 1
+        end:
+          offset: 47065
+          line: 679
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_layers | all inventory rows | At EACH source/provider/component layer keep original total U and denominator D with native unit, source gate/configuration/time, gross_total versus verified_residual versus already_target status and all beneficiaries. Assign disjoint measured direct components d_b once. From gross subtract ALL beneficiaries direct components to obtain residual R=U-sum(d_b); from a proved residual do not subtract again. Allocate R by the fixed physical driver w_b/sum(w_all), including other products, failed/zero-output work and idle responsibility. Already-target components are neither deducted nor allocated again. Negative residual, unknown beneficiary/driver or zero driver denominator with positive R is unresolved; never zero, fee share or final Q substitution. Reconcile sum assignments plus explicitly retained open liabilities to U. |  |\n| a_goods | goods | The goods-inclusive system retains manufacture of every attributable new original g once, including original factory packing and failed predecessors, independently of final h configuration. Use an additive member source vector only where actual separate member source coefficients and joint-scope ownership establish additivity; count indicators and native kg/kWh/h vectors are distinct. An unopened complete return keeps its original uncharged source liability until final assignment or terminal fate; a responsibility transfer uses paired IDs and transfers the existing liability, not new manufacture. An opened/partial original cannot become new goods: keep its full original source burden with its responsible history, record actual residual members and eventual receiver. Do not split joint original conversion/capital burden by remaining fertilizer fraction or rename failed g as replacement g. Positive unresolved joint responsibility blocks completeness. Aggregate original numerators over the declared connected cohort including zero-output histories. |  |\n| a_capital | custody; handling; web; auth; capture; settle; cancel; reverse; refund; dispute; road; rail; air; sea; treatment | Apply cr_drivers independently to native activity A and resource components X. Operating inputs use actual use or reserved/occupied exposure, not lifetime fractions. Whole asset capital uses actual asset/component mass or whole-asset source and dimensionless exposure/(actual mapped capacity*available whole-life time), with explicit parentheses, real commissioning/retirement/life evidence and full beneficiaries/idle. Do not use warranty as life or invent equipment mass. Whole device includes original components; separately dated actual replacement scope is additional once, never duplicate included printhead/rack/battery/building. Maintenance uses measured intervention quantities and causal operating exposure for its own beneficiaries; no second capital fraction on one operating component. |  |\n| a_pack | carton; tape; label; slip | Direct packing is assigned directly. For common mixed-parcel packing first measure each beneficiary contents plus its directly assigned carried packaging m_b; allocate common packing only by m_b/sum(m_all), excluding common packing from its own driver. Separate as-supplied manufacturing kg from actual transported/waste kg: peeled liner is not parcel payload. Full label assembly manufacture includes liner; unused assembly, peeled liner, removed used label and label still attached to carton have exclusive member paths. Subtract a removed child from its parent before separate waste; attached adhesive remains with actual carrier. Finished printing source includes all same-source beneficiaries substrate/printing/energy/capital/reject/treatment up to acceptance; export their direct components before gross allocation. Positive real printing resources with zero accepted output remain an open liability. Reused packaging has no new manufacture; allocate its original manufacture by actual containment-capacity*time over actual available containment-capacity*whole-life time and retain life/idle ledger. |  |\n| a_coproduct | goods; treatment | Avoid allocation by actual submeter/subdivision first. At real joint ammonium-sulfate recovery or other joint source gate, assign independently measurable causal additions/recovery first, then allocate only the inseparable residual to ALL actual co-products by their dry product mass at that gate, supported by matched wet/dry assay; report this PCR mass-allocation choice and sensitivity, not asserted chemical causality or AP42 authority. No arbitrary zero burden for byproduct, avoided-burden/system-expansion credit or fee allocation. Apply an evidenced cut-off for external secondary material after its real waste/secondary transfer gate: previous manufacturing burdens stay with previous owner, new collection/transport/preparation/treatment belong once to their actual owner. Internal recycle is neither new external product nor negative waste. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 337
+              line: 10
+              column: 1
+            end:
+              offset: 406
+              line: 10
+              column: 70
+          text: "# Internet retail of factory-sealed solid ammonium sulfate fertilizer"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 42019
+              line: 669
+              column: 1
+            end:
+              offset: 42059
+              line: 669
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_109897"
+      family: "validation"
+      span:
+        start:
+          offset: 109897
+          line: 749
+          column: 1
+        end:
+          offset: 111355
+          line: 757
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_qualifiers | all inventory rows | Every required qualifier in section3 must appear explicitly in dataset metadata/process/reference-flow/product-description fields. b_class/b_exclude/b_gates/b_clock/b_manufacture/b_route/b_pack/b_examples, cr_final and the supported profile carry all substantive identity/function requirements into machine guidance. An omitted qualifier or source instance is incomplete. |  |\n| v_balance | all inventory rows | Require complete finite measurement and all signed original-count/member/source-vector/waste-stage balances, full source/beneficiary/idle/lifetime closure and one final Q normalization. Reject unknown-as-zero, source/component or attached-content duplication, native A lifetime scaling, omitted failed/zero-Q/empty/standing burdens and changed original identity. Every actual process and source scope must be included or evidenced absent; unhandled state/configuration requires an extension, not a complete result. |  |\n| v_status | all inventory rows | Check full bilingual source/projection/guidance duties, actual primary applicability and per-instance unbound completion. Candidate authored methodology and aligned translation record author work only, not independent scientific/translation review, compliance or publication. A pcr:check pass is finite consistency evidence, never methodology approval. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 337
+              line: 10
+              column: 1
+            end:
+              offset: 406
+              line: 10
+              column: 70
+          text: "# Internet retail of factory-sealed solid ammonium sulfate fertilizer"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 109897
+              line: 749
+              column: 1
+            end:
+              offset: 109919
+              line: 749
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_class"
+      identity_kind: "explicit"
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 6814
+          line: 71
+          column: 1
+        end:
+          offset: 7351
+          line: 71
+          column: 538
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_exclude"
+      identity_kind: "explicit"
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 7352
+          line: 72
+          column: 1
+        end:
+          offset: 7967
+          line: 72
+          column: 616
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_gates"
+      identity_kind: "explicit"
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 7968
+          line: 73
+          column: 1
+        end:
+          offset: 9142
+          line: 73
+          column: 1175
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_clock"
+      identity_kind: "explicit"
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 9143
+          line: 74
+          column: 1
+        end:
+          offset: 9953
+          line: 74
+          column: 811
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_manufacture"
+      identity_kind: "explicit"
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 9954
+          line: 75
+          column: 1
+        end:
+          offset: 10912
+          line: 75
+          column: 959
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "b_route"
+      identity_kind: "explicit"
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 10913
+          line: 76
+          column: 1
+        end:
+          offset: 11743
+          line: 76
+          column: 831
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "b_pack"
+      identity_kind: "explicit"
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 11744
+          line: 77
+          column: 1
+        end:
+          offset: 12895
+          line: 77
+          column: 1152
+    - pointer: "/system_boundary/rules/7"
+      rule_id: "b_examples"
+      identity_kind: "explicit"
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 12896
+          line: 78
+          column: 1
+        end:
+          offset: 13498
+          line: 78
+          column: 603
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_layers"
+      identity_kind: "explicit"
+      unit_id: "normative_42019"
+      source_span:
+        start:
+          offset: 42132
+          line: 673
+          column: 1
+        end:
+          offset: 43001
+          line: 673
+          column: 870
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_goods"
+      identity_kind: "explicit"
+      unit_id: "normative_42019"
+      source_span:
+        start:
+          offset: 43002
+          line: 674
+          column: 1
+        end:
+          offset: 44087
+          line: 674
+          column: 1086
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_capital"
+      identity_kind: "explicit"
+      unit_id: "normative_42019"
+      source_span:
+        start:
+          offset: 44088
+          line: 675
+          column: 1
+        end:
+          offset: 45020
+          line: 675
+          column: 933
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_pack"
+      identity_kind: "explicit"
+      unit_id: "normative_42019"
+      source_span:
+        start:
+          offset: 45021
+          line: 676
+          column: 1
+        end:
+          offset: 46171
+          line: 676
+          column: 1151
+    - pointer: "/allocation_rules/4"
+      rule_id: "a_coproduct"
+      identity_kind: "explicit"
+      unit_id: "normative_42019"
+      source_span:
+        start:
+          offset: 46172
+          line: 677
+          column: 1
+        end:
+          offset: 47063
+          line: 677
+          column: 892
+    - pointer: "/validation_rules/0"
+      rule_id: "v_qualifiers"
+      identity_kind: "explicit"
+      unit_id: "normative_109897"
+      source_span:
+        start:
+          offset: 109992
+          line: 753
+          column: 1
+        end:
+          offset: 110406
+          line: 753
+          column: 415
+    - pointer: "/validation_rules/1"
+      rule_id: "v_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_109897"
+      source_span:
+        start:
+          offset: 110407
+          line: 754
+          column: 1
+        end:
+          offset: 110961
+          line: 754
+          column: 555
+    - pointer: "/validation_rules/2"
+      rule_id: "v_status"
+      identity_kind: "explicit"
+      unit_id: "normative_109897"
+      source_span:
+        start:
+          offset: 110962
+          line: 755
+          column: 1
+        end:
+          offset: 111353
+          line: 755
+          column: 392
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 5734
+          line: 56
+          column: 1
+        end:
+          offset: 5755
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 5783
+          line: 60
+          column: 1
+        end:
+          offset: 6741
+          line: 67
+          column: 217
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_42019"
+      source_span:
+        start:
+          offset: 42019
+          line: 669
+          column: 1
+        end:
+          offset: 42059
+          line: 669
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_109897"
+      source_span:
+        start:
+          offset: 109897
+          line: 749
+          column: 1
+        end:
+          offset: 109919
+          line: 749
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:56ae88788e15560845ea54cc1893ffc2e2e3d0fbfd696b916425819010eaf593"
+  generated_content_sha256: "sha256:04aff4aa251c6b306d24b90516d951c7b8ba235c9589b684ee7b0f8d680041fb"

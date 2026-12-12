@@ -1,23 +1,13 @@
 schema_version: 1
 id: pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-pharmaceutical-products
 title:
-  en-US: "Non-specialized store retail trade services, of pharmaceutical products"
-  zh-CN: null
-status: scaffold
+  en-US: Incremental mixed-store custody and checkout service for sealed original bottled acetaminophen film-coated tablets
+  zh-CN: 非专门混合门店原封瓶装对乙酰氨基酚薄膜衣片的增量保管与结账服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services"
-modules:
-  core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+  - distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services
 target_entities:
   - flow
   - process
@@ -28,10 +18,109 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "62173"
-    title: "Non-specialized store retail trade services, of pharmaceutical products"
-    mapping_type: exact
+    title: Non-specialized store retail trade services, of pharmaceutical products
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved_flow_identities:
+    - row_id: failed_pack
+      selected_name: Acetaminophen film-coated tablets in one complete original sealed bottle-sale pack, at receiving gate
+      status: unverified
+      completion_condition: Bind each actual homogeneous sole-active finished immediate-release formulation and complete original bottle/closure/seal/carton-where-present Product instance at receiving gate. Official direct original plus matching receipt/hash must establish exact name/type/state/count property-unit; actual supplier whole vector includes inbound. Different actual sources require separate instances; whole/component modes exclusive; no example NDC inheritance.
+    - row_id: service_out
+      selected_name: Mixed-store custody and checkout service for one sealed original bottle-sale pack of acetaminophen film-coated tablets
+      status: unverified
+      completion_condition: Bind the actual partial mixed-store custody and checkout service Product instance for this class/configuration at final-valid acceptance gate, never medicine merchandise. Exact selected/reference name, official original/receipt/hash/type/count chain and distinct original-ID Q required.
+    - row_id: gross_handover
+      selected_name: Complete original sealed bottle-sale pack of acetaminophen film-coated tablets physically handed to customer
+      status: unverified
+      completion_condition: Bind actual homogeneous complete original sealed bottle-sale Product instance at customer custody gate. Official original/receipt/hash/type/state/count chain; actual recipient/quantity, non-characterized satellite only, no service/background inference.
+    - row_id: supplier_handover
+      selected_name: Complete original sealed bottle-sale pack of acetaminophen film-coated tablets physically returned to supplier
+      status: unverified
+      completion_condition: Bind actual intact non-waste homogeneous original bottle-sale Product instance at supplier physical handover. Official original/receipt/hash/type/state/count chain and signed actual receiver; physical return alone does not prove source T.
+    - row_id: sealed_waste
+      selected_name: Intact unopened acetaminophen film-coated-tablet waste in its complete original bottle-sale pack
+      status: unverified
+      completion_condition: Bind the actual intact unopened failed finished formulation plus complete actual original bottle/closure/seal and carton only where present Waste instance. Official original/receipt/hash/type/state/Mass-kg chain, calibrated direct net consignment and signed receiver full constituent/state/treatment scope required. No default hazard/treatment or actual mass; changed-state carriers need distinct instances.
+  scope_limitations:
+    - Explicit partial incremental custody/checkout module; mandatory support completion_gate and completion_sum before a complete retail-service claim.
+    - "Cross-manufacturer physical class: non-sterile immediate-release oral film-coated tablets with acetaminophen as sole active, original sealed bottle-sale route with carton only where actually supplied; each dataset homogeneous in formulation/strength/count/package/supplier-source-vector."
+    - Brand/NDC are traceability strata and evidence examples, never exclusive admission or complete BOM/LCI; no clinical/safety/legal approval.
+  identity_observation:
+    status: historical_official_original_response_reverified_not_live
+    electricity_observed_at_utc: 2026-10-26T07:03:23.286Z
+    support_observed_on: 2026-10-19
+  verified_flow_identities_current:
+    - row_id: core_ac
+      uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:24:04.375Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      limitation: Identity only; actual supplier, voltage, geography, temporal mix and background still required
+      inventory_unit: MJ
+      localized_name_status: official_zh_baseName
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      flow_reference_unit: MJ
+      inventory_to_reference_factor: 1
+      reference_support_verified_at_utc: 2026-11-24T09:54:14.560Z
+  current_identity_coverage:
+    inventory_rows: 6
+    selected_rows: 1
+    unbound_rows: 5
+    unbound_row_ids:
+      - failed_pack
+      - service_out
+      - gross_handover
+      - supplier_handover
+      - sealed_waste
+    identity_status: incomplete
+    actual_data_status: not_established_by_identity_binding
+    scientific_approval: pending_independent_review
+  remaining_application_evidence:
+    status: actual_study_evidence_required
+    requirements:
+      - Actual site/product/configuration/channel and all required reference qualifiers
+      - Measured native-unit raw records, stocks, actual conversions and all-beneficiary denominators under every applicable collection protocol
+      - Actual source/supplier/BOM and nonoverlapping manufacture, transport, support and treatment stage evidence
+      - Present/absent/unknown register and actual atomic cards for all conditional support, changed-state carriers and laboratory activities
+      - Matrix-valid assay/SOP, calibration and uncertainty where the PCR requires them
+      - Independent substantive scientific and translation review before any lifecycle promotion
+  current_reference_support:
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      reference_unit: kg
+      verified_at_utc: 2026-11-24T09:54:13.880Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      verified_at_utc: 2026-11-24T09:54:14.560Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 838aaa20-0117-11db-92e3-0800200c9a66
+      unit_group_uuid: 838aaa21-0117-11db-92e3-0800200c9a66
+      reference_unit: t*km
+      verified_at_utc: 2026-11-24T09:54:15.211Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+      unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+      reference_unit: Item(s)
+      verified_at_utc: 2026-11-24T09:54:15.856Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+  classification_review: Accepted narrower product-class mapping is recorded in docs/adr/cpc62-class-boundary-62173-20261126.md; candidate state does not establish scientific or publication approval.
+  methodology_review_status: not_independently_reviewed
+  evidence_limitations:
+    - Distinct Kenvue and TIME CAP LABS labeler examples establish real formulation/package/storage variation only; not all-member admission, complete BOM, masses, LCI, independent OEM or actual site conformity.
+    - Each new instance requires own release-type/formulation/seal/label/BOM/supplier-source and measured native source/denominator evidence; unresolved class, identities, scope, drivers or Q=0 remain blockers.

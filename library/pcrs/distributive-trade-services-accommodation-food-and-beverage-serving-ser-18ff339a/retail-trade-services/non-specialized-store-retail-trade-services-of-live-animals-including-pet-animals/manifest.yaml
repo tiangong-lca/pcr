@@ -1,23 +1,13 @@
 schema_version: 1
 id: pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-live-animals-including-pet-animals
 title:
-  en-US: "Non-specialized store retail trade services, of live animals, including pet animals"
-  zh-CN: null
-status: scaffold
+  en-US: Retail handover services for weaned domestic guinea pigs
+  zh-CN: 已断奶家养豚鼠零售交付服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services"
-modules:
-  core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+  - distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services
 target_entities:
   - flow
   - process
@@ -28,10 +18,187 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "62114"
-    title: "Non-specialized store retail trade services, of live animals, including pet animals"
-    mapping_type: exact
+    title: Non-specialized store retail trade services, of live animals, including pet animals
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - hay
+    - pellets
+    - litter
+    - enclosure
+    - loss_animal
+    - vet
+    - cleaner
+    - wastewater
+    - soiled_litter
+    - carcass
+    - carrier
+    - retail_service
+  completion_conditions:
+    - Bind each unresolved flow UUID using original official direct response and matching receipt; confirm type, state, property, unit and exact bilingual identity.
+    - Collect complete closed-cohort measurements including gas coverage, asset maintenance/end-of-life and matching upstream/downstream service packages before claiming complete foreground data.
+    - Independently review narrower classification applicability and methodology; authored and aligned markers are not scientific approval.
+  row_specific_completion_conditions:
+    ammonia:
+      - Unverified ammonia elementary identity must match actual exterior environmental air medium, molecular mass property/kg, state and official bilingual record, not an indoor source or carrier.
+      - Reconcile raw internal source, signed opening/closing stocks, disjoint actual capture exports and evidenced transformations against independent whole-store exterior species flux; unknown occurrence/attribution or closure blocks complete quantities.
+    methane:
+      - Unverified biogenic methane elementary identity must match actual exterior environmental air medium, molecular mass property/kg, state and official bilingual record, not an indoor source or carrier.
+      - Reconcile raw internal source, signed opening/closing stocks, disjoint actual capture exports and evidenced transformations against independent whole-store exterior species flux; unknown occurrence/attribution or closure blocks complete quantities.
+    biogenic_co2:
+      - Unverified biogenic carbon dioxide elementary identity must match actual exterior environmental air medium, molecular mass property/kg, state and official bilingual record, not an indoor source or carrier.
+      - Reconcile raw internal source, signed opening/closing stocks, disjoint actual capture exports and evidenced transformations against independent whole-store exterior species flux; unknown occurrence/attribution or closure blocks complete quantities.
+    wastewater:
+      - Verify actual whole carrier identity/state and receiver; measured composition includes retained dissolved/adsorbed species once. Join source/stock/export records to cp_air; no duplicate constituent output or repeated gas deduction.
+    soiled_litter:
+      - Verify actual whole carrier identity/state and receiver; measured composition includes retained dissolved/adsorbed species once. Join source/stock/export records to cp_air; no duplicate constituent output or repeated gas deduction.
+  methodology_repair:
+    date: 2026-11-24
+    status: source_repaired_pending_identity_and_external_review
+    rules:
+      - terminal_species_balance
+      - element_coverage
+      - cp_material
+      - cp_air
+    scientific_approval: false
+  verified_flow_identities_current:
+    - row_id: electricity
+      uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:24:04.375Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      limitation: Identity only; actual supplier, voltage, geography, temporal mix and background still required
+      inventory_unit: MJ
+      localized_name_status: official_zh_baseName
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      flow_reference_unit: MJ
+      inventory_to_reference_factor: 1
+      reference_support_verified_at_utc: 2026-11-24T09:54:14.560Z
+    - row_id: water
+      uuid: c6fb2442-d527-4e3d-bf01-4c94ea2b71ec
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:24:04.162Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      reference_unit: kg
+      limitation: Tap-water identity only; actual potable quality, supplier, source boundary and measured density remain required; no default density or regional provider
+      inventory_unit: kg
+      localized_name_status: official_zh_baseName
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      flow_reference_unit: kg
+      inventory_to_reference_factor: 1
+      reference_support_verified_at_utc: 2026-11-24T09:54:13.880Z
+    - row_id: carriage
+      uuid: 4f1a3f30-7b3b-11dd-ad8b-0800200c9a66
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:48:48.584Z
+      reference_property_uuid: 838aaa20-0117-11db-92e3-0800200c9a66
+      inventory_unit: t*km
+      unit_group_uuid: 838aaa21-0117-11db-92e3-0800200c9a66
+      reference_support_verified_at_utc: 2026-11-24T09:54:15.211Z
+      limitation: Generic road-freight functional identity and official Goods-transport reference unit t*km match. Actual stated cargo/vehicle, complete disjoint loaded-stage provider and existing source/consignment/owner attribution remain required; no generic background technology is inferred.
+      localized_name_status: official_zh_baseName
+      flow_reference_unit: t*km
+      inventory_to_reference_factor: 1
+    - row_id: ammonia
+      uuid: 08a91e70-3ddc-11dd-a2a9-0050c2490048
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:23:59.568Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      inventory_unit: kg
+      environment_category: Emissions / Emissions to air / Emissions to air, unspecified
+      localized_name_status: official_zh_baseName
+      limitation: Exact molecular/biogenic species and Mass/kg match the declared exterior-air exchange. Preserve the actual control volume, source discrimination and flux protocol; no emission quantity or default factor is adopted. Actual quantity, source state, collection protocol and provider/LCIA boundary evidence remain required.
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      flow_reference_unit: kg
+      inventory_to_reference_factor: 1
+      reference_support_verified_at_utc: 2026-11-24T09:54:13.880Z
+    - row_id: methane
+      uuid: fe0acd60-3ddc-11dd-a8e8-0050c2490048
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:23:59.673Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      inventory_unit: kg
+      environment_category: Emissions / Emissions to air / Emissions to air, unspecified
+      localized_name_status: official_zh_baseName
+      limitation: Exact molecular/biogenic species and Mass/kg match the declared exterior-air exchange. Preserve the actual control volume, source discrimination and flux protocol; no emission quantity or default factor is adopted. Actual quantity, source state, collection protocol and provider/LCIA boundary evidence remain required.
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      flow_reference_unit: kg
+      inventory_to_reference_factor: 1
+      reference_support_verified_at_utc: 2026-11-24T09:54:13.880Z
+    - row_id: biogenic_co2
+      uuid: 08a91e70-3ddc-11dd-9c15-0050c2490048
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:23:59.568Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      inventory_unit: kg
+      environment_category: Emissions / Emissions to air / Emissions to air, unspecified
+      localized_name_status: official_zh_baseName
+      limitation: Exact molecular/biogenic species and Mass/kg match the declared exterior-air exchange. Preserve the actual control volume, source discrimination and flux protocol; no emission quantity or default factor is adopted. Actual quantity, source state, collection protocol and provider/LCIA boundary evidence remain required.
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      flow_reference_unit: kg
+      inventory_to_reference_factor: 1
+      reference_support_verified_at_utc: 2026-11-24T09:54:13.880Z
+  current_identity_coverage:
+    inventory_rows: 18
+    selected_rows: 6
+    unbound_rows: 12
+    unbound_row_ids:
+      - hay
+      - pellets
+      - litter
+      - enclosure
+      - loss_animal
+      - vet
+      - cleaner
+      - wastewater
+      - soiled_litter
+      - carcass
+      - carrier
+      - retail_service
+    identity_status: incomplete
+    actual_data_status: not_established_by_identity_binding
+    scientific_approval: pending_independent_review
+  remaining_application_evidence:
+    status: actual_study_evidence_required
+    requirements:
+      - Actual site/product/configuration/channel and all required reference qualifiers
+      - Measured native-unit raw records, stocks, actual conversions and all-beneficiary denominators under every applicable collection protocol
+      - Actual source/supplier/BOM and nonoverlapping manufacture, transport, support and treatment stage evidence
+      - Present/absent/unknown register and actual atomic cards for all conditional support, changed-state carriers and laboratory activities
+      - Matrix-valid assay/SOP, calibration and uncertainty where the PCR requires them
+      - Independent substantive scientific and translation review before any lifecycle promotion
+  current_reference_support:
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      reference_unit: kg
+      verified_at_utc: 2026-11-24T09:54:13.880Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      verified_at_utc: 2026-11-24T09:54:14.560Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 838aaa20-0117-11db-92e3-0800200c9a66
+      unit_group_uuid: 838aaa21-0117-11db-92e3-0800200c9a66
+      reference_unit: t*km
+      verified_at_utc: 2026-11-24T09:54:15.211Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+      unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+      reference_unit: Item(s)
+      verified_at_utc: 2026-11-24T09:54:15.856Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+  product_family_scope:
+    status: authored_candidate_pending_independent_review
+    brand_eligibility: brand_independent
+    rule_id: b_product_family
+    evidence_limit: Commercial examples are not class-wide defaults or complete BOM/LCI; actual homogeneous supplier/configuration strata and independent substantive review remain required

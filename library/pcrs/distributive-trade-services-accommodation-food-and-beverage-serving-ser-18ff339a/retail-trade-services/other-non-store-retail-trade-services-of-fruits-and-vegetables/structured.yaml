@@ -1,10 +1,1366 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "62421"
-  title: "Other non-store retail trade services, of fruits and vegetables"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.other-non-store-retail-trade-services-of-fruits-and-vegetables"
+  classification_refs: "CPC 3.0 62421; narrower"
+  covered_products: "Fresh whole uncut dessert apples (Malus domestica), sold face-to-face at temporary market stalls to final users. Cultivar, maturity, lot, origin, actual upstream washing/coating/treatment/storage history and handover condition define separate configurations g; no brand, cultivar name, colour, size, count, pack size or supplier is an eligibility default. Retail custody admits dry inspection/sorting and ambient-air or refrigerated holding and road transport; no retailer washing, cutting, coating, chemical dosing, gas injection or controlled-atmosphere operation."
+  excluded_products: "Exclude cut/peeled/cooked/dried/frozen/preserved fruit, juice, other fruit species, wholesale resale, permanent shops, Internet/mail-order/vending/door-to-door routes, customer travel, consumption and normal disposal after retained handover. Whole fruit versus processed forms fixes living-tissue, wet-mass and custody methods; the stall route fixes physical handover and shared-site responsibility. Actual excluded interventions require an explicit boundary/card/protocol revision before claiming applicability, never silently remove incurred burdens."
+  representative_product: "Whole fresh dessert apple class across cultivars/origins, no brand gate."
+  production_route: "Orchard and postharvest preparation through supplier dispatch -> road transport and actual holding -> stall dry sorting/weighing/packing and qualified handover -> original-order claims and accountable fates closure."
+  market_state: "Whole, uncut living fruit at actual maturity/moisture/treatment/custody and handover state."
+functional_unit:
+  what: "Market-stall retail supply of fresh whole dessert apples"
+  how_much: "1kg finally retained conforming actual wet net fruit."
+  how_well: "Actual g and declared acceptance condition met; unknown is not conforming."
+  how_long_or_cycle: "Complete responsible cycle of the closed original cohort under c_cohort."
+  reference_flow_link: "retail_service"
+system_boundary:
+  rules:
+    - rule_id: scope_gate
+      applies_to: "retail"
+      rule: "Fresh whole uncut dessert apples (Malus domestica), sold face-to-face at temporary market stalls to final users. Cultivar, maturity, lot, origin, actual upstream washing/coating/treatment/storage history and handover condition define separate configurations g; no brand, cultivar name, colour, size, count, pack size or supplier is an eligibility default. Retail custody admits dry inspection/sorting and ambient-air or refrigerated holding and road transport; no retailer washing, cutting, coating, chemical dosing, gas injection or controlled-atmosphere operation. Exclude cut/peeled/cooked/dried/frozen/preserved fruit, juice, other fruit species, wholesale resale, permanent shops, Internet/mail-order/vending/door-to-door routes, customer travel, consumption and normal disposal after retained handover. Whole fruit versus processed forms fixes living-tissue, wet-mass and custody methods; the stall route fixes physical handover and shared-site responsibility. Actual excluded interventions require an explicit boundary/card/protocol revision before claiming applicability, never silently remove incurred burdens."
+      source_ids:
+        - un-route
+        - un-leaf
+    - rule_id: reference_gate
+      applies_to: "retail"
+      rule: "Reference is 1kg actual finally retained conforming net apple fruit at its last accepted handover, including edible and inherent inedible fruit tissue, excluding packaging, free surface liquid and detached debris. It is not dry kg, fruit count, nutrition equivalence or a standard-moisture conversion. Declare actual g, specification, original/entitlement/lot IDs, source gates/B/D, sites/owners, full observation period, methods, uncertainty and unresolved identities. Record fruit origin/treatment/maturity and storage history; different g are not automatically comparable."
+      source_ids: []
+    - rule_id: gates
+      applies_to: "retail"
+      rule: "Goods include orchard establishment/management, actual production inputs/emissions, harvest, sorting, supplier washing/coating/treatments and storage, original packaging and transport through supplier dispatch. Actual prior controlled-atmosphere or 1-MCP treatment is declared in the goods source, not assumed absent. Retail includes subsequent custody, ambient/refrigerated transport/storage, stall resources, payment, sampling, losses, original-order replacements/returns and waste treatment. Supplier dispatch is the no-overlap interface; do not charge upstream-contained operations again. Customer normal use/disposal is excluded but retailer-responsible claims remain."
+      source_ids:
+        - cde-apple
+        - umd-ca
+    - rule_id: source_gate
+      applies_to: "retail"
+      rule: "Each actual g/provider/stage needs an independently inspectable source: exact object, composition/state, actual contract or owned-operation specification, resource vector B, native output D>0, geography/period, model hash and exclusions. Goods D is dispatched net fruit kg, with original packaging included once. B covers materials, energy/water, capital/maintenance/end-of-life, emissions and treatment within the declared gates; every source component has one owner. A bounded service is admissible only with native measurable activity and this complete source, not fees or an opaque industry average. Missing source/identity is incomplete, not zero."
+      source_ids: []
+    - rule_id: care_gate
+      applies_to: "retail"
+      rule: "At receipt, movement and handover record actual cultivar/maturity, bruising/decay, free liquid and release specification; segregate rejects. Continuously log actual temperature/humidity and all holding exposure. The competent operator fixes actual cultivar/history-specific acceptance and handling conditions before the cohort; no universal temperature, shelf life, ethylene rate or loss factor is supplied here. Check upstream treatment and gas history, not a generic untreated-fruit assumption. Honeycrisp evidence is a counterexample to uniform chilling/ethylene assumptions, not a cultivar gate."
+      source_ids:
+        - cde-apple
+        - umd-ca
+        - ucd-apple
+    - rule_id: bio_gate
+      applies_to: "retail"
+      rule: "Fruit remains living tissue. Separate actual external O2 uptake, CO2/ethylene/water release and atmospheric water uptake from fruit wet/dry mass and internal bag/crate gas/liquid stocks. Transport and storage source profiles exclude the separately measured fruit exchanges; included refrigeration energy still remains in those service profiles. No upstream orchard CO2 uptake credit is repeated at retail. Unsupported gas direction/species or actual liquid discharge needs an exact identity/card and protocol before dataset completion; net weight loss cannot stand for CO2 or transpiration."
+      source_ids:
+        - umd-ca
+        - ucd-apple
+    - rule_id: packing_gate
+      applies_to: "retail"
+      rule: "Record each actual original and newly added packaging member. Incoming original cartons/trays/film are already in goods, not new material purchases here. Actual repeated HDPE produce-crate use is a measured capital/circulation service including manufacture, maintenance, washing and return movements under its source; do not add those components again. New kraft bags and LDPE bags are distinct optional material inputs, not interchangeable identities. Other actual compositions/liners/labels require their own exact card before completion. Separate removed fruit, drained liquid, empty carriers and their treatment; never parent carrier plus included contents/children twice."
+      source_ids: []
+    - rule_id: laboratory_gate
+      applies_to: "retail"
+      rule: "Moisture, elemental and gas-flux measurements require actual method-specific laboratory activity. One lab_service instance is one uniquely identified executed analytical run under a documented laboratory/method/configuration and specimen batch; separate distinct assays/configurations and failed/quality-control/repeat runs, never equate a run to fruit kg or Q. Its complete resource source includes sample preparation, actual solvents/reagents/water/gases, energy, personnel, apparatus manufacture/calibration/maintenance, laboratory space, sample-specific transport after test handoff, actual specimen gas/liquid exchanges and exact cut/ground/dried residues with their treatment. Owned laboratories use the same complete resource inventory. Original sample apple production is already in goods and is excluded from the lab source; do not create another goods vector. Merchant handling before the laboratory handoff is work; post-handoff laboratory handling/shipping/treatment is lab_service, with matching exclusions from other services. Actual laboratory specimens leave the retail exposure ledger at test handoff; their subsequent real emissions/condensate/residues belong only to the lab source. Their measured rate may still inform representative non-laboratory fruit exposure under c_flux; that actual exposure denominator excludes those tested specimens after handoff. Altered analytical residues are not whole apple waste and are not added again to waste_apple/treat_apple or liquid/treatment cards when already in this complete lab source."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "Goods from orchard establishment and actual production through supplier dispatch; retail collection begins at that dispatch."
+  starting_condition_role: "Goods-inclusive source interface and retail custody boundary."
+  product_classification_scope: "CPC3.0 62421; narrower"
+  recursive_input_rule: "Same-fruit returns/internal transfers inherit the original vector, not new recursive final retail service."
+  upstream_dataset_requirement: "Actual g/composition/gates/complete B/D and source hash under source_gate."
+  disclosure: "Disclose complete scope, actual presence/absence evidence and quantity/source/identity gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Market-stall retail supply of fresh whole dessert apples"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Actual g/cultivar/maturity/lot/origin/treatment history"
+    - "original/entitlement"
+    - "wet/dry net mass/free liquid/tare"
+    - "source B/D/gates"
+    - "sites/owners/period"
+    - "acceptance/returns/final fates"
+    - "uncertainty and unverified identity."
+reference_flows:
+  []
+measurement_rules:
+  - id: m_ref
+    applies_to: "retail_service"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Reference 1kg; Q under c_cohort; all native inputs and stocks independently collected."
+  - id: m_units
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: ""
+      uuid: ""
+    required_unit: ""
+    rule: "Keep native card units and divide by Q once; 1000kg=1t, 3600s=1h. Volume/mass or gas conversion requires matched measured density/composition/T/P and wet/dry basis, no default fruit mass."
+process_map:
+  - id: retail
+    name: "Goods-inclusive market-stall retail of fresh whole dessert apples"
+    inclusion: "required"
+    inclusion_condition: "Actual scope_gate fulfilled"
+    role: "foreground"
+    quantitative_reference: "retail_service"
+process_inventory:
+  - id: retail
+    label: "Goods-inclusive market-stall retail of fresh whole dessert apples"
+    inputs:
+      product:
+        - row_id: goods
+          role: "Fresh whole dessert apples at supplier dispatch"
+          name: "Fresh whole dessert apples at supplier dispatch"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One exact g/lot at its original measured dispatch net fruit mass; includes its complete upstream source and original packaging, not current handover mass."
+          amount:
+            expression: "A_goods/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_fruit
+              source_ids: []
+            ranges: []
+        - row_id: road
+          role: "Non-refrigerated road freight service for packaged apples"
+          name: "Non-refrigerated road freight service for packaged apples"
+          flow_type: "product"
+          property_unit: "Transport activity / tkm"
+          description: "Actual ambient vehicle/tour/g instance including its causal empty legs and lifetime resources under a_transport; exclude refrigerated vehicle instances."
+          amount:
+            expression: "A_road/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: cold_road
+          role: "Refrigerated road freight service for packaged apples"
+          name: "Refrigerated road freight service for packaged apples"
+          flow_type: "product"
+          property_unit: "Transport activity / tkm"
+          description: "Actual cold vehicle/tour/g instance with refrigeration energy/refrigerant loss and transport assets in its source; no separate duplication of those resources."
+          amount:
+            expression: "A_cold_road/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: storage
+          role: "Ambient-air apple storage space service"
+          name: "Ambient-air apple storage space service"
+          flow_type: "product"
+          property_unit: "Volume-time / m3*h"
+          description: "One actual non-refrigerated space/interval and complete facility source; exclude only same component owned by stall/cold_storage, not distinct simultaneous assets."
+          amount:
+            expression: "A_storage/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: cold_storage
+          role: "Refrigerated ambient-atmosphere apple storage service"
+          name: "Refrigerated ambient-atmosphere apple storage service"
+          flow_type: "product"
+          property_unit: "Volume-time / m3*h"
+          description: "One actual cold room/interval under normal air, complete facility/cooling energy/refrigerant/maintenance source; excludes fruit flux separately measured under c_flux. No controlled-atmosphere source substitution."
+          amount:
+            expression: "A_cold_storage/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: stall
+          role: "Temporary market-stall space service"
+          name: "Temporary market-stall space service"
+          flow_type: "product"
+          property_unit: "Area-time / m2*h"
+          description: "Actual reserved space-time with structures/common lighting/security/site cleaning; excludes independently owned merchant devices, work and cold equipment."
+          amount:
+            expression: "A_stall/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: crate_service
+          role: "Reusable HDPE produce-crate circulation service"
+          name: "Reusable HDPE produce-crate circulation service"
+          flow_type: "product"
+          property_unit: "Volume-time / m3*h"
+          description: "One actual HDPE crate construction/provider/retail-use interval; complete manufacture/maintenance/cleaning/return source with actual lifetime use. Exclude supplier-period crate exposure already in goods and loaded apple freight already separately owned; allocate each real component once."
+          amount:
+            expression: "A_crate_service/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: work
+          role: "Manual apple inspection packing and retail work service"
+          name: "Manual apple inspection packing and retail work service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Actual active person-hours including failed handling, cash and claims; specified weighing/handling/till equipment capital and maintenance source excludes separately recorded electricity, crates, payment-provider and stall resources."
+          amount:
+            expression: "A_work/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: hygiene
+          role: "Apple-contact work-surface cleaning service"
+          name: "Apple-contact work-surface cleaning service"
+          flow_type: "product"
+          property_unit: "Cleaned area / m2"
+          description: "One completed cleaning operation for a specified surface and actual chemistry, with complete water/chemicals/energy/wastewater-treatment source per cleaned m2; not apple washing or crate cleaning already in crate_service."
+          amount:
+            expression: "A_hygiene/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: electricity
+          role: "Grid electricity delivered to merchant equipment"
+          name: "Grid electricity delivered to merchant equipment"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Metered input at merchant boundary, matching region/time grid source; exclude refrigeration or common-site electricity already in complete services."
+          amount:
+            expression: "A_electricity/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: payment
+          role: "Electronic retail payment-processing event service"
+          name: "Electronic retail payment-processing event service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One actual provider-stage/type/result event with unique log ID and complete processor/terminal/network resource source. Item(s) counts this defined event, not money or an undefined computing activity."
+          amount:
+            expression: "A_payment/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: kraft
+          role: "Unlined kraft-paper apple carry bag"
+          name: "Unlined kraft-paper apple carry bag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual complete bag formulation including original glue/ink, no plastic liner; per new first consumption and causal unused discard kg, not assumed bag count."
+          amount:
+            expression: "A_kraft/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_materials
+              source_ids: []
+            ranges: []
+        - row_id: ldpe
+          role: "LDPE apple carry bag"
+          name: "LDPE apple carry bag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual LDPE formulation and construction, separately measured from paper bags and original supply film; first-consumed plus causally discarded new kg."
+          amount:
+            expression: "A_ldpe/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_materials
+              source_ids: []
+            ranges: []
+        - row_id: treat_apple
+          role: "Discarded whole apple fruit treatment service"
+          name: "Discarded whole apple fruit treatment service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One exact receiver/route/stage with complete collection/haul/processing source under c_waste, measured accepted carrier kg; not live-product freight."
+          amount:
+            expression: "A_treat_apple/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: treat_liquid
+          role: "Apple-contact drainage liquid treatment service"
+          name: "Apple-contact drainage liquid treatment service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One exact receiver/route/stage with complete collection/haul/processing source under c_waste, measured accepted carrier kg; not live-product freight."
+          amount:
+            expression: "A_treat_liquid/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: treat_board
+          role: "Discarded empty corrugated fibreboard apple carton treatment service"
+          name: "Discarded empty corrugated fibreboard apple carton treatment service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One exact receiver/route/stage with complete collection/haul/processing source under c_waste, measured accepted carrier kg; not live-product freight."
+          amount:
+            expression: "A_treat_board/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: treat_pulp
+          role: "Discarded moulded-pulp apple tray treatment service"
+          name: "Discarded moulded-pulp apple tray treatment service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One exact receiver/route/stage with complete collection/haul/processing source under c_waste, measured accepted carrier kg; not live-product freight."
+          amount:
+            expression: "A_treat_pulp/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: treat_film
+          role: "Discarded LDPE apple packaging film treatment service"
+          name: "Discarded LDPE apple packaging film treatment service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One exact receiver/route/stage with complete collection/haul/processing source under c_waste, measured accepted carrier kg; not live-product freight."
+          amount:
+            expression: "A_treat_film/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: treat_paper
+          role: "Discarded unlined kraft-paper apple bag treatment service"
+          name: "Discarded unlined kraft-paper apple bag treatment service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One exact receiver/route/stage with complete collection/haul/processing source under c_waste, measured accepted carrier kg; not live-product freight."
+          amount:
+            expression: "A_treat_paper/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: lab_service
+          role: "Apple analytical test-run service"
+          name: "Apple analytical test-run service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One actual method/configuration/specimen-batch run with full resource and altered-residue treatment ownership under laboratory_gate/c_lab; counted by unique execution ID, including actual failed or QC runs as separate result types."
+          amount:
+            expression: "A_lab_service/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lab
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: oxygen
+          role: "Oxygen taken from ambient air"
+          name: "Oxygen taken from ambient air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only measured external custody uptake under c_flux, not an assumed sugar reaction factor."
+          amount:
+            expression: "A_oxygen/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_flux
+              source_ids: []
+            ranges: []
+        - row_id: vapour_in
+          role: "Water vapour taken from ambient air"
+          name: "Water vapour taken from ambient air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual atmospheric uptake/condensation separately from retained liquid stock and purchased product water."
+          amount:
+            expression: "A_vapour_in/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_flux
+              source_ids: []
+            ranges: []
+    outputs:
+      product:
+        - row_id: retail_service
+          role: "Market-stall retail supply of fresh whole dessert apples"
+          name: "Market-stall retail supply of fresh whole dessert apples"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One kg finally retained qualified actual wet fruit under reference_gate; goods and packing burdens included in the service are not separate credited co-products."
+          amount:
+            expression: "1 kg"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_fruit
+              source_ids: []
+            ranges: []
+      waste:
+        - row_id: waste_apple
+          role: "Discarded whole apple fruit"
+          name: "Discarded whole apple fruit"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual separated fruit at measured wet state, inherent tissues and attached liquid; no bag/carton and no detached drainage counted twice. Physical custody only; treatment belongs exclusively to treat_apple."
+          amount:
+            expression: "W_apple/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_liquid
+          role: "Apple-contact drainage liquid"
+          name: "Apple-contact drainage liquid"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual collected free condensate/juice drainage carrier, characterized composition and receiving state; not an assumed wastewater volume and not fruit Q. Physical custody only; treatment belongs exclusively to treat_liquid."
+          amount:
+            expression: "W_liquid/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_board
+          role: "Discarded empty corrugated fibreboard apple carton"
+          name: "Discarded empty corrugated fibreboard apple carton"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual complete empty corrugated carton with known glue/ink and contamination; liners or mixed attached members require exact characterization, not pure cellulose by assumption. Physical custody only; treatment belongs exclusively to treat_board."
+          amount:
+            expression: "W_board/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_pulp
+          role: "Discarded moulded-pulp apple tray"
+          name: "Discarded moulded-pulp apple tray"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual empty moulded pulp tray, binder/coating and moisture characterized; distinct from the carton and fruit. Physical custody only; treatment belongs exclusively to treat_pulp."
+          amount:
+            expression: "W_pulp/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_film
+          role: "Discarded LDPE apple packaging film"
+          name: "Discarded LDPE apple packaging film"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual separated original LDPE film or spent LDPE carry-bag carrier with matching actual formulation/state, instantiated separately when composition differs. Physical custody only; treatment belongs exclusively to treat_film."
+          amount:
+            expression: "W_film/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_paper
+          role: "Discarded unlined kraft-paper apple bag"
+          name: "Discarded unlined kraft-paper apple bag"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual empty whole paper bag including its original glue/ink and actual contamination; no fruit or other separately measured carrier mass. Physical custody only; treatment belongs exclusively to treat_paper."
+          amount:
+            expression: "W_paper/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+      elementary:
+        - row_id: co2
+          role: "Biogenic carbon dioxide released to ambient air"
+          name: "Biogenic carbon dioxide released to ambient air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Measured external CO2 transfer with verified biogenic provenance; source-stored nonbiogenic gas requires a different exact identity."
+          amount:
+            expression: "A_co2/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_flux
+              source_ids: []
+            ranges: []
+        - row_id: ethylene
+          role: "Ethylene released to ambient air"
+          name: "Ethylene released to ambient air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual external ethylene kg, not cultivar table rates or all fruit carbon."
+          amount:
+            expression: "A_ethylene/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_flux
+              source_ids: []
+            ranges: []
+        - row_id: vapour_out
+          role: "Water vapour released to ambient air"
+          name: "Water vapour released to ambient air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Positive measured external water-vapour flux; liquid drainage/inside-bag condensation is not already an ambient vapour emission."
+          amount:
+            expression: "A_vapour_out/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_flux
+              source_ids: []
+            ranges: []
+allocation_rules:
+  - rule_id: a_source
+    applies_to: "retail"
+    rule: "Use exactly one resource path per component: gross B includes all disjoint beneficiary direct parts T_j, so R=B-sum_all T_j and X_g=T_g+R*w_g/sum_all w; already residual R uses the latter formula without subtraction again; already target-allocated absolute X is unchanged with no extra T or share. A supplied native factor f multiplies matching native A once to yield X. Never divide an already per-unit factor by its original D again. Exchange A/Q times f=X/Q, one final normalization. Zero/missing denominators with nonzero resources remain incomplete. For each resource component and source period, define w_g and sum_all w only on remaining unmatched work/capacity after the direct-covered scopes of all beneficiaries are paired with T_j. Remove both the fully direct-covered resource and its matching demand; retain only unmatched scope for partially direct beneficiaries. Directly metered work still using independently shared base/capital retains that separate shared driver. The complete beneficiary set includes responsible failed/unused capacity. Preserve component/period receipts and do not apply the original all-event count to a smaller residual-resource pool."
+    source_ids: []
+  - rule_id: a_drivers
+    applies_to: "retail"
+    rule: "Direct metering first. Shared holding/cold equipment uses measured reserved crate/room volume[m3]*time[h] exposure within compatible temperature regimes; stall facilities use reserved m2*h; work uses active person-seconds; hygiene uses actually cleaned m2. Merchant residual electricity uses calibrated device-load*time, not sales value. Capital uses complete lifetime capacity-time across all users, including setup/idle/reserved exposure in the resource pool; repairs use actual causal asset exposure. Distinct equipment may coexist at the same time: remove duplicate physical component/stage/interval ownership only. Payment event sources allocate direct traced compute/network/storage and shared active core-seconds; terminal standing resources use reserved terminal-seconds across all sessions, then form actual event-type factors."
+    source_ids: []
+  - rule_id: a_goods
+    applies_to: "goods"
+    rule: "Orchard and packhouse sources first separate directly attributable operations. Within a fruit-only harvest/handling pool, allocate remaining common resources by measured net fruit kg across ALL marketed grades/routes at the same separation gate; rejected nonsaleable fruit retains its causal loss and treatment burden. The fruit-only net-mass rule is this PCR's physical policy for comparable whole-fruit grades serving the same essential function at the same gate, with actual resource-throughput comparability documented; it is not nutrition equivalence. If a useful different-function non-fruit co-product shares an inseparable pool, do not impose a dry-matter split: use the independently demonstrated source-specific physical relation only under the admission rule below, otherwise intrinsic physical inapplicability fixes the whole remaining pool to economic allocation. No assumed pruning product or avoided-burden credit. Tree establishment/removal form a separate complete orchard-lifetime capital pool. Allocate it by each harvest cohort net marketed fruit kg divided by ALL actual lifetime marketed fruit kg (before the declared coproduct split where applicable). Ordinary annual field inputs and land occupation are directly assigned to their actual growing period and must not reenter this capital pool; within that period common fruit outputs use the same all-grade net fruit mass rule above. No occupation-time alternative for tree establishment/removal; incomplete lifetime output evidence is explicit source uncertainty/incompleteness, never a default lifespan or zero. Preserve actual g/source histories; source D is qualified dispatch net kg including upstream losses once. For each actual upstream g/common gate/source period, first retain stage-native input/intermediate/output quantities, compatible moisture/state, failed/rework resources and original-ID opening, finished-closing and work-in-progress stock vectors. After the specified stage/co-product allocation, reconcile B_available_g=B_open_g+B_current_g into mutually exclusive actually dispatched goods, closing finished stock, WIP and other outgoing transfer vectors: B_dispatch_g=B_available_g-B_close_g-B_WIP_g-B_other_transfer_g. Every vector uses the same actual ownership/component boundary and original version; no missing stock vector is estimated from final retail Q or current wet mass. D_dispatch_g is independently measured actual dispatch net apple fruit kg for those same original lots. The source used here is f_g=B_dispatch_g/D_dispatch_g only for positive D_dispatch_g, never the entire production-period vector divided by a smaller dispatched quantity. Retain all causally assigned failed/rejected/setup resources in the committed production campaign and its actual qualified outputs/stocks; an all-zero qualified campaign remains absolute, not shifted to a later selected successful batch. Preserve dispatch/stock/source-version corrections to every original beneficiary. These are fixed candidate-PCR allocation policies, informed by GHG Product chapter 9; the cited standard does not validate the actual source model. At each common separation gate first subdivide and directly assign causal operations. A physical model is admissible only with an independently reviewed source-specific resource/output relation, complete same-gate quantities/state, all beneficiaries, formula, validity dates and source version, fixed consistently for every output and purchaser. Dry mass alone is not evidence of causality. If such a physical basis is intrinsically unable to be established or used for the inseparable different-function co-product pool, apply economic allocation to that entire remaining common pool, not selected outputs: alpha_j=q_j*p5_j/sum_all(q*p5), X_j=direct_j+R*alpha_j. q_j is independently measured qualified output at that common gate; p5_j is its documented common five-year average net ex-gate unit value, with period/currency/price basis and downstream costs removed if only later-market prices exist. All useful co-products must be included, grouping only equivalent essential functions; no disposal fee, waste or hypothetical avoided product is positive denominator value. Missing actual quantities, obtainable physical records, prices or nonpositive denominator remains an instance-data gap and cannot trigger economic substitution. Record physical-inapplicability evidence and independent reviewer/decision before source admission; sources cannot choose a favourable method later. The same contract/version applies to all output vectors, original stocks and later corrections; dry-mass/economic sensitivity is separately reported and never changes the fixed baseline. All actual useful-output q_j are nonnegative and verified same-gate values nonnegative; keep genuinely zero-priced useful outputs and their stock explicitly in the register with actual zero share. Negative-price disposal retains its waste/treatment classification and responsibility, never a useful-output credit/negative denominator; unresolved negative values require classification/valuation evidence. R=0 retains direct vectors without any fraction; for positive R the existing nonpositive/missing-denominator gate retains absolute common-pool responsibility and incomplete allocation. No invented price/equal share or dropped zero-price identity."
+    source_ids:
+      - fao-leap-feed-2016
+      - ghg-product-allocation
+  - rule_id: a_transport
+    applies_to: "road; cold_road"
+    rule: "Each vehicle tour has one ID and a depot-departure-to-final-return boundary; every loaded/empty/reposition/dwell segment and ALL payload beneficiaries is retained. Remove direct resource parts for all beneficiaries first. For each actual ambient/refrigerated vehicle source instance, allocate the complete residual tour vector by w_g=sum_loaded gross_kg_g,s*km_s over all loaded segments, denominator sum_all beneficiaries w. Empty and dwell resources are included once, never a separate arbitrary time alternative. Lifetime vehicle standing resources enter each tour by actual tour vehicle-hours/all lifetime tour vehicle-hours, retaining off-tour idle in the pool. Native A_g=sum(gross_kg/1000*km); f_g=X_g/A_g; A_g/Q*f_g=X_g/Q. A_g or total weights zero with positive X is incomplete. Do not duplicate the full tour source per segment."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_fruit
+      process_id: "retail"
+      flow_role: "goods; retail_service"
+      record_type: "Raw measurement and source-ownership ledger"
+      raw_fields: "original_id; entitlement_id; g; cultivar; lot; maturity; orchard_route; treatment_history; source_B_D_hash; dispatch_net_kg; G_T_L_H; wet_dry_samples; specimen_id; acceptance; gross_handover_return; policy_clock; final_fate; stage_native_inputs_outputs; stage_moisture_state; precommitted_campaign; B_open_g; B_current_g; B_close_g; B_WIP_g; B_other_transfer_g; B_dispatch_g; D_dispatch_g; original_stock_dispatch_IDs; stock_source_version_corrections; stage_common_gate; all_output_function_and_use; physical_causal_relation; physical_inapplicability_evidence; fixed_allocation_formula; measured_q_moisture_DE; p5_net_exgate_prices; price_period_currency_basis; all_output_denominator; allocation_reviewer_decision; allocation_valid_from_to; allocation_source_version; sensitivity_separate; economic_output_quantity_nonnegative; useful_zero_price_register; negative_value_classification; economic_total_gate_value; zero_residual_no_division"
+      collection_method: "Supplier supplies actual production/treatment source and original-batch release. Merchant weighs/calculates net fruit under c_mass, inspects quality, preserves gross movements and actual contract clocks under c_cohort. Record calibration, sample representativeness, tare/free-liquid method and uncertainty. Laboratory retains dry-material and elemental methods and specimen consumption/fate. All-source reconciliation covers opening inherited fruit and failed predecessors; no nominal label substitution. Supplier/source owner and independent reviewer verify the fixed stage allocation contract and original q/DE/price/physical-admission records before first source use and at every configuration/version change; reconcile all output shares and source-vector corrections."
+      unit: "kg; Item(s); h; timestamp"
+      frequency: "Every dispatch/receipt/state change/handover/return; lot and condition-matched samples"
+      temporal_coverage: "Complete closed cohort and all associated responsible periods"
+      site_scope: "Supplier dispatch and all custody/handover/test sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw records/calibration/sources/contracts/reconciliation and uncertainty"
+    - protocol_id: cp_services
+      process_id: "retail"
+      flow_role: "road; cold_road; storage; cold_storage; stall; crate_service; work; hygiene; electricity; payment"
+      record_type: "Raw measurement and source-ownership ledger"
+      raw_fields: "provider; object_component_stage_interval; contract; tour_id; all_segments_payloads; gross_kg; km; reserved_m3_h; reserved_m2_h; cleaned_m2; person_seconds; kWh; crate_use_lifetime; payment_event_id_type_result_stage; CPU_seconds; terminal_reserved_seconds; all_beneficiaries; B_D; source_hash; exclusions; A_target; X_target; component_ID; direct_covered_scope; remaining_target_driver; remaining_all_beneficiary_driver; target_source_version; all_provider_closure"
+      collection_method: "Operators weigh loads, log complete tours, measure reserved dimensions and half-open timestamps; merchant meters devices/task time and records actual chemistry and materials within complete cleaning sources. Each source owner gives complete B/D, lifetime capacity, all-beneficiary drivers and component exclusions under source_gate/a_source/a_drivers/a_transport. Count processor events by provider-stage identity and reconcile all cash/electronic events, not fees. Calibration/time synchronization and actual no-activity evidence are mandatory."
+      unit: "tkm; m3*h; m2*h; m2; h; kWh; Item(s)"
+      frequency: "Each trip/occupation/task/cleaning/payment event and meter interval; every source change"
+      temporal_coverage: "Complete closed cohort and all associated responsible periods"
+      site_scope: "All actual carrier/storage/market/merchant/crate/processor operations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw records/calibration/sources/contracts/reconciliation and uncertainty"
+    - protocol_id: cp_materials
+      process_id: "retail"
+      flow_role: "kraft; ldpe"
+      record_type: "Raw measurement and source-ownership ledger"
+      raw_fields: "member_id; exact_BOM; grade; opening_kg; new_receipt_kg; first_use_kg; causal_discard_kg; transfers; closing_kg; source_B_D_hash"
+      collection_method: "Merchant and supplier identify exact bag construction/formulation and weigh actual new material consumption separately by member. Preserve source/BOM and original packaging already in goods; track reusable assets without new manufacture per reuse. Reconcile all movements and closing unused stock, with representative tare weighing and scale calibration. Other actual members are explicit missing cards until authored."
+      unit: "kg"
+      frequency: "Each receipt/first-use/discard and cohort closing inventory"
+      temporal_coverage: "Complete closed cohort and all associated responsible periods"
+      site_scope: "Actual packing and custody sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw records/calibration/sources/contracts/reconciliation and uncertainty"
+    - protocol_id: cp_flux
+      process_id: "retail"
+      flow_role: "oxygen; vapour_in; co2; ethylene; vapour_out"
+      record_type: "Raw measurement and source-ownership ledger"
+      raw_fields: "g_lot; maturity; upstream_history; net_fruit_kg; T_K; P_Pa; RH; light; custody_interval; flow_m3_s; species_kg_m3; dry_wet_basis; enclosure_stock_kg; same_sign_blank; leak_recovery; detection_limit; fruit_kg_h; condensate_kg; sample_representativeness; uncertainty"
+      collection_method: "Qualified laboratory measures matched representative fruit transfer by calibrated gas flow/concentration, paired blanks and recovery/leak controls under c_flux. Log actual full-custody temperature/humidity/exposure, including rejected fruit before disposition; sample declared variation, not only best specimens. Record calibrated chemical speciation, measurement conversion, enclosure stock and free condensate separately. Retain measured dry C/H/O on paired fruit/liquid/waste specimens for independent c_balance checks; testing resources and altered specimen residues belong to lab_service under laboratory_gate, not manual work or whole-fruit waste; no default respiratory quotient or gas inferred from weight loss."
+      unit: "kg; kg/m3; m3/s; s; K; Pa; kg*h"
+      frequency: "Each lot/condition stratum and changed regime, continuous actual custody exposure"
+      temporal_coverage: "Complete closed cohort and all associated responsible periods"
+      site_scope: "Every custody stage and matched laboratory capture enclosure"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw records/calibration/sources/contracts/reconciliation and uncertainty"
+    - protocol_id: cp_waste
+      process_id: "retail"
+      flow_role: "all waste and treatment rows"
+      record_type: "Raw measurement and source-ownership ledger"
+      raw_fields: "carrier_id; parent_child; exact_BOM; attached_water; new_generated_kg; stocks; transfer_id; stage_id; accepted_rejected_kg; actual_receiver_route; source_B_D_hash; haul_owner"
+      collection_method: "Merchant weighs each physically separated carrier with moisture/contamination, and receiver records stage acceptance/rejection and real fate. Preserve parent-child links and completed treatment/haul IDs under c_waste; no assumed bin fate. Measure liquid composition and carrier water separately from fruit mass. Keep signed transfer records, calibrated scales and exact source boundaries; unknown receiver or unallocated incurred resource blocks completion."
+      unit: "kg"
+      frequency: "Every generation/drainage/separation/transfer/receiver stage and closing stock"
+      temporal_coverage: "Complete closed cohort and all associated responsible periods"
+      site_scope: "All actual custody and receiver sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw records/calibration/sources/contracts/reconciliation and uncertainty"
+    - protocol_id: cp_lab
+      process_id: "retail"
+      flow_role: "lab_service"
+      record_type: "Raw measurement and source-ownership ledger"
+      raw_fields: "laboratory_id; method_id_version; run_id; specimen_batch_ids; test_handoff_time; run_start_end_result; QC_repeat_failure; dry_mass_method; chemical_speciation; consumed_reagent_water_gas; instrument_kWh; operator_seconds; instrument_occupancy; space_time; sample_transport; altered_residue_identity_mass_receiver; emissions; B_D_hash; all_runs_drivers; exclusions; A_target; X_target; component_ID; direct_covered_scope; remaining_target_driver; remaining_all_beneficiary_driver; target_source_version; all_provider_closure"
+      collection_method: "Laboratory owner records the actual method and batch, unique run IDs and test handoff, output/result and raw resource inventory for every run. Meter apparatus and chemical/water/gas consumption, record personnel/space/asset occupancy, retained capital calibration and all-beneficiary denominators. Weigh and identify altered residues/effluent and record actual receiver/stage/transport; no whole-fruit or zero-waste assumption. Reconcile sample IDs to goods once and exclude post-handoff specimens from E_actual under c_flux. Preserve instrument calibration, blanks, chain of custody and uncertain source components; invoices are only supporting evidence."
+      unit: "Item(s); kg; kWh; s; m2*h"
+      frequency: "Every executed analytical/QC/repeat/failed run and source change"
+      temporal_coverage: "Complete closed cohort and all associated responsible periods"
+      site_scope: "Actual laboratory, sample transport and residue receivers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Raw records/calibration/sources/contracts/reconciliation and uncertainty"
+  calculation_rules:
+    - id: c_cohort
+      applies_to: "retail_service"
+      rule: "Define a finite original-receipt cohort by g/lot/merchant and first dispatch before collection. Trace all original fruit, losses, replacement and return events until no unresolved original stock/custody remains and all actual dated original-order return/claim clocks close. Q=sum finally retained conforming net fruit kg at last accepted handover; reverse physically returned prior kg before adding retained replacement kg. Refund alone is not physical return. Internal transfer/rehandling does not create Q; zero or unknown Q forbids a unit result. Late events reopen a linked corrected version."
+      inputs:
+        - g
+        - original_id
+        - entitlement_id
+        - handover_net_kg
+        - returns
+        - policy_clock
+      output: "Q"
+      source_ids: []
+    - id: c_mass
+      applies_to: "goods; retail_service; analytical_specimens"
+      rule: "This rule defines sale-fruit net mass and analytical tissue basis only; it does not subtract attached liquid from the actual as-received waste_apple carrier mass under c_waste. At dispatch/receipt/each changed state/handover weigh gross mass on calibrated scales and subtract matched actual tare, separately measured free liquid and detached debris: M=G-T-L-H. Retain inherent skin/core/stem tissue in whole-fruit M; do not subtract an assumed edible fraction. Measure same-lot representative moisture separately: w=(wet-dry)/wet using a validated fruit moisture method with drying endpoint and volatile-loss bias; dry=M*(1-w). Q remains actual wet fruit kg, no default moisture. Destructive specimens are uniquely identified, never reenter sale/Q; their inherited goods, test resources, samples and wastes belong to the responsible cohort once. Record sampling/heterogeneity uncertainty and do not substitute nominal fruit or bag mass."
+      inputs:
+        - gross_kg
+        - tare_kg
+        - free_liquid
+        - debris
+        - moisture_samples
+        - drying_endpoint
+      output: "net_fruit_kg; dry_fruit_kg"
+      source_ids: []
+    - id: c_goods
+      applies_to: "goods"
+      rule: "Let U_g be original dispatch net fruit kg introduced for the closed cohort, including attributable rejects/losses/sacrificial samples and failed predecessors, once per original. For a recoverable outward supplier transfer, T_g is its inherited original-dispatch-equivalent kg, traced from original IDs and source vectors, not its changed current wet kg. A_goods,g=U_g-T_g; transferred and retained source shares cannot overlap. Partial original-cohort transfers partition the inherited vector by independently measured original net fruit mass assigned to those physical subgroups; missing original-to-subgroup allocation is incomplete, not a current-weight proxy. Returned same fruit retains its original source vector without new orchard manufacture. Reconcile opening inherited sources, new receipts and transfers; a recoverable source transfer carries its original goods vector out, while retailer-caused custody costs stay with their causal cohort. Apply actual g source B_g/D_g, with B_g=B_dispatch_g and D_g=D_dispatch_g under a_goods, to its independently collected A_goods,g then sum compatible X_g/Q; never set A_goods=Q or use current wet weight to recreate its original production."
+      inputs:
+        - original_dispatch_net_kg
+        - g
+        - source_B_D
+        - original_history
+        - stage_native_inputs_outputs
+        - stage_moisture_state
+        - precommitted_campaign
+        - B_open_g
+        - B_current_g
+        - B_close_g
+        - B_WIP_g
+        - B_other_transfer_g
+        - B_dispatch_g
+        - D_dispatch_g
+        - original_stock_dispatch_IDs
+        - stock_source_version_corrections
+        - stage_common_gate
+        - all_output_function_and_use
+        - physical_causal_relation
+        - physical_inapplicability_evidence
+        - fixed_allocation_formula
+        - measured_q_moisture_DE
+        - p5_net_exgate_prices
+        - price_period_currency_basis
+        - all_output_denominator
+        - allocation_reviewer_decision
+        - allocation_valid_from_to
+        - allocation_source_version
+        - sensitivity_separate
+      output: "A_goods; X_goods/Q"
+      source_ids: []
+    - id: c_activity
+      applies_to: "all service and material rows"
+      rule: "Record native A independently: road/cold_road actual tour tkm; storage/cold_storage reserved volume m3*h; stall reserved m2*h; crate_service actual available crate volume m3*h per use; work active person-seconds/3600; hygiene cleaned surface m2; electricity imported meter kWh; new packaging first-consumed plus causally discarded kg excluding unused closing stock. Payment is count of unique provider-stage/type/result events, including failed/refund/dispute events, not sales or money. Deduplicate repeated log exports but retain real distinct stages. Each event type has matching native source and all-event denominator; electronic-payment nonoccurrence in a cash-only cohort requires full cash and processor reconciliation. Apply a_source and actual source factors once; no identical physical component counted in two service/material sources. For every target service, including each payment provider-stage/type/result, independently record A_target and assemble complete X_target under a_source and the fixed physical drivers; use only f_target=X_target/A_target with the same target native A_target/Q. An all-provider event-count B/D average does not substitute for this target vector. The all-event logs verify complete scope and native counts; they do not replace the compute/network/storage/core-time and reserved-terminal-time allocation specified in a_drivers."
+      inputs:
+        - native_A
+        - source_B_D
+        - allocation_driver
+        - owner_matrix
+        - A_target
+        - X_target
+        - component_ID
+        - direct_covered_scope
+        - remaining_target_driver
+        - remaining_all_beneficiary_driver
+        - target_source_version
+        - all_provider_closure
+      output: "A_i/Q; X_i/Q"
+      source_ids: []
+    - id: c_flux
+      applies_to: "oxygen; vapour_in; co2; ethylene; vapour_out"
+      rule: "For each lot/maturity/storage-history and actual T/RH/ventilation/light regime, measure representative fruit in a validated external capture enclosure, preserving custody conditions and bag/crate boundaries. For each species s and synchronized nonoverlapping interval, J_s=integral(F_out*C_out-F_in*C_in)dt+DeltaS_s-J_blank,s; F in m3/s, C in kg/m3 at matched T/P and declared dry/wet basis, dt seconds, S and matched same-sign blank in kg. S is the external analytical enclosure stock, not gas/liquid still in a delivered bag. Positive J is actual outward transfer; negative J is uptake abs(J), accumulated separately by interval. O2 uptake, CO2/ethylene release and water uptake/release are separate cards; unexpected reverse direction/species requires an exact added card, not zero or cross-period netting. CO2 card requires verified biogenic carbon origin; unknown or other origin requires correct identity. For each matched stratum and direction, E_sample=integral(sample net fruit kg)dt_h, r=measured direction-specific J/E_sample and A=sum(r*E_actual), where E_actual integrates independently measured actual fruit kg over custody hours. Interpolate only between dated same-state mass observations, split at every movement or state change and bound interpolation error; no extrapolation through unobserved changes. E_sample>0 is required. Use these measured rates only for matched exposure strata; condition/coverage gaps are incomplete, no generic respiration ratio. Independently meter escaped liquid condensate and fruit/packaging stocks. Do not infer one gas from gross mass loss. Analytical blank, leaks, detection limits, sampling and external transfer boundary must be recorded; below detection is bounded uncertainty."
+      inputs:
+        - lot
+        - matched_environment
+        - F_in_out
+        - C_in_out
+        - gas_storage
+        - blank
+        - fruit_kg_h
+      output: "A_oxygen; A_vapour_in; A_co2; A_ethylene; A_vapour_out"
+      source_ids:
+        - umd-ca
+        - ucd-apple
+    - id: c_balance
+      applies_to: "all inventory rows"
+      rule: "Maintain separate physical fruit-count, net fruit wet mass, dry matter, free-liquid, packaging and resource-vector ledgers. The total compatible custody mass balance is opening+new receipts+gross physical returns+transfer_in+actual atmospheric uptake = gross physical customer handover+transfer_out+new waste+actual atmospheric emissions+closing. Gross handover includes later returned/refused physical deliveries, not Q; no handover without physical transfer. Internal fruit-to-liquid/packaging changes are paired transfers, never new external input. Reconcile carbon/hydrogen/oxygen using measured matched fruit/solid/liquid composition and gas species, retaining inherent wet/dry bases. Water molecules are not conserved through respiration: any separate H2O balance must explicitly include independently determined net biochemical water formation/consumption using measured dry-material H/O and documented reactions, not fit an unknown to the balance residual or assume zero. Free surface condensate/juice draining away is liquid carrier, not fruit Q and not duplicate vapour emission. Unexplained imbalance is unresolved with uncertainty; do not fabricate a waste or emission to close it."
+      inputs:
+        - opening
+        - new_receipts
+        - gross_returns
+        - gross_handover
+        - transfers
+        - waste
+        - external_flux
+        - closing
+        - C_H_O_analysis
+      output: "reconciled ledgers"
+      source_ids: []
+    - id: c_waste
+      applies_to: "all waste and treatment rows"
+      rule: "W_i is actual newly generated exact carrier kg; separately record opening/closing waste stocks and transfers. Treatment A_i is actual accepted kg for each distinct receiver/route/stage, with complete source including that waste collection/haul/rejected-load movements. Retail apple freight does not carry these waste streams. Track unique movement/stage IDs so later treatment does not repeat completed haul or treatment. Whole fruit and attached liquid are one carrier until actual drainage; emptied packaging is separate only after actual removal, with contamination/BOM measured. Waste-output cards record custody only and never add a second automatic treatment factor. Fate-specific sources are not multiplied by fate fraction twice. Missing receiver/route or zero accepted kg with incurred resources remains incomplete."
+      inputs:
+        - carrier_id
+        - parent_child
+        - W
+        - stage_id
+        - accepted_kg
+        - rejected_kg
+        - transport_owner
+        - source_B_D
+      output: "W_i/Q; A_treat_i/Q"
+      source_ids: []
+    - id: c_lab
+      applies_to: "lab_service"
+      rule: "A_lab_service is the count of actual executed runs separately by laboratory/method/configuration/result, including real failed/QC/repeat runs; duplicate log exports are not new runs. Direct reagents, energy, operator and residue resources are assigned by measured run records. Shared apparatus and readiness/capital residual use measured occupied/reserved instrument-seconds across ALL runs/users; shared room resources use measured occupied m2*h across all users. Fixed maintenance/calibration/idle resources remain in the shared pool and use the same complete exposure denominator. Under a_source, obtain target absolute X and native factor f=X/A_lab_service for matching run types; For this target factor D=A_lab_service counts all matching actual target runs; all-provider run counts only reconcile scope and allocation drivers, not a target-X/provider-D factor. Apply the paired direct-resource/remaining-demand scopes in a_source per laboratory component. It is not fruit kg or Q. Exchange A_lab_service/Q times f yields X/Q once. A zero run count with positive resources remains incomplete. Sample original-production vector is excluded from X because goods already owns it."
+      inputs:
+        - cp_lab
+        - actual_run_ids
+        - method_configuration
+        - B
+        - D
+        - direct_resource
+        - occupied_instrument_seconds
+        - all_runs
+        - A_target
+        - X_target
+        - component_ID
+        - direct_covered_scope
+        - remaining_target_driver
+        - remaining_all_beneficiary_driver
+        - target_source_version
+        - all_provider_closure
+      output: "A_lab_service/Q; X_lab/Q"
+      source_ids: []
+  data_quality_requirements:
+    - id: q_identity
+      applies_to: "retail"
+      requirement: "All concrete flow UUIDs are unbound. Historical Mass/unit-group support identifies measurement only. Before completing any actual exchange obtain matching official direct response and receipt, verify hashes/status/UUID/official EN-ZH names/type/state/property/unit and elementary compartment against its real object. Search hits or this prospective class are not binding. Distinct actual formulations/providers/routes remain separate instances."
+      evidence: "Per-instance originals/signed ledgers/complete sources/calibration/semantic and projection checks"
+    - id: q_complete
+      applies_to: "retail"
+      requirement: "Use whole-period source/component/event/stock records to prove occurrence or nonoccurrence of each conditional activity. Unknown is never zero. Additional packaging, washing, direct fuel, refrigerant, emissions or other actual materials outside existing exact source/card coverage must be explicitly authored before dataset completion. All native sources/denominators, ownership, sample consumption, returns, losses and final fates must reconcile. No evidence table or estimate is a default compliance limit, lifespan or emission factor."
+      evidence: "Per-instance originals/signed ledgers/complete sources/calibration/semantic and projection checks"
+    - id: q_uncertainty
+      applies_to: "retail"
+      requirement: "Retain calibrated raw records, full dates/geography/g strata, detection limits, sampling/scale/drift/covariance and source uncertainty. Below detection is an interval, not a verified zero. Check complete bilingual source-to-structured rules/cards/protocols, not schema/hash alone; candidate/atomic/localized markers do not establish scientific or publication approval."
+      evidence: "Per-instance originals/signed ledgers/complete sources/calibration/semantic and projection checks"
+validation_rules:
+  - rule_id: v_complete
+    applies_to: "retail"
+    rule: "Before dataset completion verify all scope/reference/source/quality obligations, exact card identities/units/formulas and native stock/source reconciliation. Missing cards, sources, identities or denominator remain incomplete; do not infer approval from passing schema."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Downstream modelling for matching actual g and stall route."
+  allowed_use: "Same-boundary use after all identity/source/measurement/fate obligations are complete."
+  excluded_use: "Not whole-leaf average, brand compliance, nutrition equivalence or zero-burden goods."
+  required_metadata: "Complete qualifiers, Q, native activity, source gates/hashes and ownership."
+  required_quality_disclosure: "Coverage, unknowns, absence evidence, uncertainty and candidate identity state."
+  update_trigger: "Changed cultivar/route/treatment/site/material/source/contract/method or late event."
+data_sources:
+  - id: "un-route"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/624"
+    used_for: "Market-stall inclusion only; not a claim of observed trading."
+  - id: "un-leaf"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62421"
+    used_for: "Fresh and processed fruit coverage; this fresh whole apple class is narrower."
+  - id: "cde-apple"
+    type: "official_guidance"
+    reference: "https://www.cde.ca.gov/ls/nu/fd/apples.asp"
+    used_for: "Storage handling context only; school-food temperatures, lifetimes, sizes and nutrient figures are not defaults."
+  - id: "umd-ca"
+    type: "extension_guidance"
+    reference: "https://extension.umd.edu/resource/controlled-atmosphere-storage-apples"
+    used_for: "Cultivar/history-specific atmosphere and respiration mechanisms; no chemical naming, dosage, gas setpoint, brand or storage-life default adopted."
+  - id: "ucd-apple"
+    type: "extension_guidance"
+    reference: "https://postharvest.ucdavis.edu/produce-facts-sheets/apple"
+    used_for: "Honeycrisp fact sheet as counterevidence to universal chilling and ethylene models; no cultivar restriction, numbers or legal guidance adopted."
+  - id: "fao-leap-feed-2016"
+    type: "handbook"
+    reference: "FAO 2016, Environmental performance of animal feeds supply chains, sections 9.2 and 11.2.5; https://www.fao.org/4/i6433e/i6433e.pdf"
+    used_for: "Feed-sector examples and five-year economic window inform this PCR policy; not a rose/apple-specific empirical model or mandate."
+  - id: "ghg-product-allocation"
+    type: "standard"
+    reference: "GHG Protocol 2011 Product Life Cycle Accounting and Reporting Standard, chapter 9; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Subdivision/direct attribution, demonstrated physical relationship before intrinsic nonphysical economic allocation at the common gate, consistency across outputs; concrete drivers and five-year window here are PCR policies, not source-validated actual models."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:32d3c8e3de990472dddc3f0b123f464088168f5a002e821d581e78562981ebdc"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_3912"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 3912
+          line: 52
+          column: 1
+        end:
+          offset: 11486
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Goods from orchard establishment and actual production through supplier dispatch; retail collection begins at that dispatch. |\n| starting_condition_role | Goods-inclusive source interface and retail custody boundary. |\n| product_classification_scope | CPC3.0 62421; narrower |\n| recursive_input_rule | Same-fruit returns/internal transfers inherit the original vector, not new recursive final retail service. |\n| upstream_dataset_requirement | Actual g/composition/gates/complete B/D and source hash under source_gate. |\n| disclosure | Disclose complete scope, actual presence/absence evidence and quantity/source/identity gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| scope_gate | retail | Fresh whole uncut dessert apples (Malus domestica), sold face-to-face at temporary market stalls to final users. Cultivar, maturity, lot, origin, actual upstream washing/coating/treatment/storage history and handover condition define separate configurations g; no brand, cultivar name, colour, size, count, pack size or supplier is an eligibility default. Retail custody admits dry inspection/sorting and ambient-air or refrigerated holding and road transport; no retailer washing, cutting, coating, chemical dosing, gas injection or controlled-atmosphere operation. Exclude cut/peeled/cooked/dried/frozen/preserved fruit, juice, other fruit species, wholesale resale, permanent shops, Internet/mail-order/vending/door-to-door routes, customer travel, consumption and normal disposal after retained handover. Whole fruit versus processed forms fixes living-tissue, wet-mass and custody methods; the stall route fixes physical handover and shared-site responsibility. Actual excluded interventions require an explicit boundary/card/protocol revision before claiming applicability, never silently remove incurred burdens. | un-route; un-leaf |\n| reference_gate | retail | Reference is 1kg actual finally retained conforming net apple fruit at its last accepted handover, including edible and inherent inedible fruit tissue, excluding packaging, free surface liquid and detached debris. It is not dry kg, fruit count, nutrition equivalence or a standard-moisture conversion. Declare actual g, specification, original/entitlement/lot IDs, source gates/B/D, sites/owners, full observation period, methods, uncertainty and unresolved identities. Record fruit origin/treatment/maturity and storage history; different g are not automatically comparable. |  |\n| gates | retail | Goods include orchard establishment/management, actual production inputs/emissions, harvest, sorting, supplier washing/coating/treatments and storage, original packaging and transport through supplier dispatch. Actual prior controlled-atmosphere or 1-MCP treatment is declared in the goods source, not assumed absent. Retail includes subsequent custody, ambient/refrigerated transport/storage, stall resources, payment, sampling, losses, original-order replacements/returns and waste treatment. Supplier dispatch is the no-overlap interface; do not charge upstream-contained operations again. Customer normal use/disposal is excluded but retailer-responsible claims remain. | cde-apple; umd-ca |\n| source_gate | retail | Each actual g/provider/stage needs an independently inspectable source: exact object, composition/state, actual contract or owned-operation specification, resource vector B, native output D>0, geography/period, model hash and exclusions. Goods D is dispatched net fruit kg, with original packaging included once. B covers materials, energy/water, capital/maintenance/end-of-life, emissions and treatment within the declared gates; every source component has one owner. A bounded service is admissible only with native measurable activity and this complete source, not fees or an opaque industry average. Missing source/identity is incomplete, not zero. |  |\n| care_gate | retail | At receipt, movement and handover record actual cultivar/maturity, bruising/decay, free liquid and release specification; segregate rejects. Continuously log actual temperature/humidity and all holding exposure. The competent operator fixes actual cultivar/history-specific acceptance and handling conditions before the cohort; no universal temperature, shelf life, ethylene rate or loss factor is supplied here. Check upstream treatment and gas history, not a generic untreated-fruit assumption. Honeycrisp evidence is a counterexample to uniform chilling/ethylene assumptions, not a cultivar gate. | cde-apple; umd-ca; ucd-apple |\n| bio_gate | retail | Fruit remains living tissue. Separate actual external O2 uptake, CO2/ethylene/water release and atmospheric water uptake from fruit wet/dry mass and internal bag/crate gas/liquid stocks. Transport and storage source profiles exclude the separately measured fruit exchanges; included refrigeration energy still remains in those service profiles. No upstream orchard CO2 uptake credit is repeated at retail. Unsupported gas direction/species or actual liquid discharge needs an exact identity/card and protocol before dataset completion; net weight loss cannot stand for CO2 or transpiration. | umd-ca; ucd-apple |\n| packing_gate | retail | Record each actual original and newly added packaging member. Incoming original cartons/trays/film are already in goods, not new material purchases here. Actual repeated HDPE produce-crate use is a measured capital/circulation service including manufacture, maintenance, washing and return movements under its source; do not add those components again. New kraft bags and LDPE bags are distinct optional material inputs, not interchangeable identities. Other actual compositions/liners/labels require their own exact card before completion. Separate removed fruit, drained liquid, empty carriers and their treatment; never parent carrier plus included contents/children twice. |  |\n| laboratory_gate | retail | Moisture, elemental and gas-flux measurements require actual method-specific laboratory activity. One lab_service instance is one uniquely identified executed analytical run under a documented laboratory/method/configuration and specimen batch; separate distinct assays/configurations and failed/quality-control/repeat runs, never equate a run to fruit kg or Q. Its complete resource source includes sample preparation, actual solvents/reagents/water/gases, energy, personnel, apparatus manufacture/calibration/maintenance, laboratory space, sample-specific transport after test handoff, actual specimen gas/liquid exchanges and exact cut/ground/dried residues with their treatment. Owned laboratories use the same complete resource inventory. Original sample apple production is already in goods and is excluded from the lab source; do not create another goods vector. Merchant handling before the laboratory handoff is work; post-handoff laboratory handling/shipping/treatment is lab_service, with matching exclusions from other services. Actual laboratory specimens leave the retail exposure ledger at test handoff; their subsequent real emissions/condensate/residues belong only to the lab source. Their measured rate may still inform representative non-laboratory fruit exposure under c_flux; that actual exposure denominator excludes those tested specimens after handoff. Altered analytical residues are not whole apple waste and are not added again to waste_apple/treat_apple or liquid/treatment cards when already in this complete lab source. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 8
+              column: 1
+            end:
+              offset: 312
+              line: 8
+              column: 68
+          text: "# Goods-inclusive market-stall retail of fresh whole dessert apples"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 3912
+              line: 52
+              column: 1
+            end:
+              offset: 3933
+              line: 52
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30230"
+      family: "allocation"
+      span:
+        start:
+          offset: 30230
+          line: 550
+          column: 1
+        end:
+          offset: 38699
+          line: 559
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_source | retail | Use exactly one resource path per component: gross B includes all disjoint beneficiary direct parts T_j, so R=B-sum_all T_j and X_g=T_g+R*w_g/sum_all w; already residual R uses the latter formula without subtraction again; already target-allocated absolute X is unchanged with no extra T or share. A supplied native factor f multiplies matching native A once to yield X. Never divide an already per-unit factor by its original D again. Exchange A/Q times f=X/Q, one final normalization. Zero/missing denominators with nonzero resources remain incomplete. For each resource component and source period, define w_g and sum_all w only on remaining unmatched work/capacity after the direct-covered scopes of all beneficiaries are paired with T_j. Remove both the fully direct-covered resource and its matching demand; retain only unmatched scope for partially direct beneficiaries. Directly metered work still using independently shared base/capital retains that separate shared driver. The complete beneficiary set includes responsible failed/unused capacity. Preserve component/period receipts and do not apply the original all-event count to a smaller residual-resource pool. |  |\n| a_drivers | retail | Direct metering first. Shared holding/cold equipment uses measured reserved crate/room volume[m3]*time[h] exposure within compatible temperature regimes; stall facilities use reserved m2*h; work uses active person-seconds; hygiene uses actually cleaned m2. Merchant residual electricity uses calibrated device-load*time, not sales value. Capital uses complete lifetime capacity-time across all users, including setup/idle/reserved exposure in the resource pool; repairs use actual causal asset exposure. Distinct equipment may coexist at the same time: remove duplicate physical component/stage/interval ownership only. Payment event sources allocate direct traced compute/network/storage and shared active core-seconds; terminal standing resources use reserved terminal-seconds across all sessions, then form actual event-type factors. |  |\n| a_goods | goods | Orchard and packhouse sources first separate directly attributable operations. Within a fruit-only harvest/handling pool, allocate remaining common resources by measured net fruit kg across ALL marketed grades/routes at the same separation gate; rejected nonsaleable fruit retains its causal loss and treatment burden. The fruit-only net-mass rule is this PCR's physical policy for comparable whole-fruit grades serving the same essential function at the same gate, with actual resource-throughput comparability documented; it is not nutrition equivalence. If a useful different-function non-fruit co-product shares an inseparable pool, do not impose a dry-matter split: use the independently demonstrated source-specific physical relation only under the admission rule below, otherwise intrinsic physical inapplicability fixes the whole remaining pool to economic allocation. No assumed pruning product or avoided-burden credit. Tree establishment/removal form a separate complete orchard-lifetime capital pool. Allocate it by each harvest cohort net marketed fruit kg divided by ALL actual lifetime marketed fruit kg (before the declared coproduct split where applicable). Ordinary annual field inputs and land occupation are directly assigned to their actual growing period and must not reenter this capital pool; within that period common fruit outputs use the same all-grade net fruit mass rule above. No occupation-time alternative for tree establishment/removal; incomplete lifetime output evidence is explicit source uncertainty/incompleteness, never a default lifespan or zero. Preserve actual g/source histories; source D is qualified dispatch net kg including upstream losses once. For each actual upstream g/common gate/source period, first retain stage-native input/intermediate/output quantities, compatible moisture/state, failed/rework resources and original-ID opening, finished-closing and work-in-progress stock vectors. After the specified stage/co-product allocation, reconcile B_available_g=B_open_g+B_current_g into mutually exclusive actually dispatched goods, closing finished stock, WIP and other outgoing transfer vectors: B_dispatch_g=B_available_g-B_close_g-B_WIP_g-B_other_transfer_g. Every vector uses the same actual ownership/component boundary and original version; no missing stock vector is estimated from final retail Q or current wet mass. D_dispatch_g is independently measured actual dispatch net apple fruit kg for those same original lots. The source used here is f_g=B_dispatch_g/D_dispatch_g only for positive D_dispatch_g, never the entire production-period vector divided by a smaller dispatched quantity. Retain all causally assigned failed/rejected/setup resources in the committed production campaign and its actual qualified outputs/stocks; an all-zero qualified campaign remains absolute, not shifted to a later selected successful batch. Preserve dispatch/stock/source-version corrections to every original beneficiary. These are fixed candidate-PCR allocation policies, informed by GHG Product chapter 9; the cited standard does not validate the actual source model. At each common separation gate first subdivide and directly assign causal operations. A physical model is admissible only with an independently reviewed source-specific resource/output relation, complete same-gate quantities/state, all beneficiaries, formula, validity dates and source version, fixed consistently for every output and purchaser. Dry mass alone is not evidence of causality. If such a physical basis is intrinsically unable to be established or used for the inseparable different-function co-product pool, apply economic allocation to that entire remaining common pool, not selected outputs: alpha_j=q_j*p5_j/sum_all(q*p5), X_j=direct_j+R*alpha_j. q_j is independently measured qualified output at that common gate; p5_j is its documented common five-year average net ex-gate unit value, with period/currency/price basis and downstream costs removed if only later-market prices exist. All useful co-products must be included, grouping only equivalent essential functions; no disposal fee, waste or hypothetical avoided product is positive denominator value. Missing actual quantities, obtainable physical records, prices or nonpositive denominator remains an instance-data gap and cannot trigger economic substitution. Record physical-inapplicability evidence and independent reviewer/decision before source admission; sources cannot choose a favourable method later. The same contract/version applies to all output vectors, original stocks and later corrections; dry-mass/economic sensitivity is separately reported and never changes the fixed baseline. All actual useful-output q_j are nonnegative and verified same-gate values nonnegative; keep genuinely zero-priced useful outputs and their stock explicitly in the register with actual zero share. Negative-price disposal retains its waste/treatment classification and responsibility, never a useful-output credit/negative denominator; unresolved negative values require classification/valuation evidence. R=0 retains direct vectors without any fraction; for positive R the existing nonpositive/missing-denominator gate retains absolute common-pool responsibility and incomplete allocation. No invented price/equal share or dropped zero-price identity. | fao-leap-feed-2016; ghg-product-allocation |\n| a_transport | road; cold_road | Each vehicle tour has one ID and a depot-departure-to-final-return boundary; every loaded/empty/reposition/dwell segment and ALL payload beneficiaries is retained. Remove direct resource parts for all beneficiaries first. For each actual ambient/refrigerated vehicle source instance, allocate the complete residual tour vector by w_g=sum_loaded gross_kg_g,s*km_s over all loaded segments, denominator sum_all beneficiaries w. Empty and dwell resources are included once, never a separate arbitrary time alternative. Lifetime vehicle standing resources enter each tour by actual tour vehicle-hours/all lifetime tour vehicle-hours, retaining off-tour idle in the pool. Native A_g=sum(gross_kg/1000*km); f_g=X_g/A_g; A_g/Q*f_g=X_g/Q. A_g or total weights zero with positive X is incomplete. Do not duplicate the full tour source per segment. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 8
+              column: 1
+            end:
+              offset: 312
+              line: 8
+              column: 68
+          text: "# Goods-inclusive market-stall retail of fresh whole dessert apples"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30230
+              line: 550
+              column: 1
+            end:
+              offset: 30270
+              line: 550
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_60818"
+      family: "validation"
+      span:
+        start:
+          offset: 60818
+          line: 593
+          column: 1
+        end:
+          offset: 61213
+          line: 599
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_complete | retail | Before dataset completion verify all scope/reference/source/quality obligations, exact card identities/units/formulas and native stock/source reconciliation. Missing cards, sources, identities or denominator remain incomplete; do not infer approval from passing schema. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 8
+              column: 1
+            end:
+              offset: 312
+              line: 8
+              column: 68
+          text: "# Goods-inclusive market-stall retail of fresh whole dessert apples"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 60818
+              line: 593
+              column: 1
+            end:
+              offset: 60840
+              line: 593
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "scope_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_3912"
+      source_span:
+        start:
+          offset: 4728
+          line: 67
+          column: 1
+        end:
+          offset: 5893
+          line: 67
+          column: 1166
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "reference_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_3912"
+      source_span:
+        start:
+          offset: 5894
+          line: 68
+          column: 1
+        end:
+          offset: 6502
+          line: 68
+          column: 609
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "gates"
+      identity_kind: "explicit"
+      unit_id: "normative_3912"
+      source_span:
+        start:
+          offset: 6503
+          line: 69
+          column: 1
+        end:
+          offset: 7217
+          line: 69
+          column: 715
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "source_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_3912"
+      source_span:
+        start:
+          offset: 7218
+          line: 70
+          column: 1
+        end:
+          offset: 7900
+          line: 70
+          column: 683
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "care_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_3912"
+      source_span:
+        start:
+          offset: 7901
+          line: 71
+          column: 1
+        end:
+          offset: 8556
+          line: 71
+          column: 656
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "bio_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_3912"
+      source_span:
+        start:
+          offset: 8557
+          line: 72
+          column: 1
+        end:
+          offset: 9191
+          line: 72
+          column: 635
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "packing_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_3912"
+      source_span:
+        start:
+          offset: 9192
+          line: 73
+          column: 1
+        end:
+          offset: 9899
+          line: 73
+          column: 708
+    - pointer: "/system_boundary/rules/7"
+      rule_id: "laboratory_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_3912"
+      source_span:
+        start:
+          offset: 9900
+          line: 74
+          column: 1
+        end:
+          offset: 11484
+          line: 74
+          column: 1585
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_source"
+      identity_kind: "explicit"
+      unit_id: "normative_30230"
+      source_span:
+        start:
+          offset: 30343
+          line: 554
+          column: 1
+        end:
+          offset: 31544
+          line: 554
+          column: 1202
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_30230"
+      source_span:
+        start:
+          offset: 31545
+          line: 555
+          column: 1
+        end:
+          offset: 32409
+          line: 555
+          column: 865
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_goods"
+      identity_kind: "explicit"
+      unit_id: "normative_30230"
+      source_span:
+        start:
+          offset: 32410
+          line: 556
+          column: 1
+        end:
+          offset: 37819
+          line: 556
+          column: 5410
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_transport"
+      identity_kind: "explicit"
+      unit_id: "normative_30230"
+      source_span:
+        start:
+          offset: 37820
+          line: 557
+          column: 1
+        end:
+          offset: 38697
+          line: 557
+          column: 878
+    - pointer: "/validation_rules/0"
+      rule_id: "v_complete"
+      identity_kind: "explicit"
+      unit_id: "normative_60818"
+      source_span:
+        start:
+          offset: 60913
+          line: 597
+          column: 1
+        end:
+          offset: 61211
+          line: 597
+          column: 299
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_3912"
+      source_span:
+        start:
+          offset: 3912
+          line: 52
+          column: 1
+        end:
+          offset: 3933
+          line: 52
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_3912"
+      source_span:
+        start:
+          offset: 3961
+          line: 56
+          column: 1
+        end:
+          offset: 4655
+          line: 63
+          column: 110
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30230"
+      source_span:
+        start:
+          offset: 30230
+          line: 550
+          column: 1
+        end:
+          offset: 30270
+          line: 550
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_60818"
+      source_span:
+        start:
+          offset: 60818
+          line: 593
+          column: 1
+        end:
+          offset: 60840
+          line: 593
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:32d3c8e3de990472dddc3f0b123f464088168f5a002e821d581e78562981ebdc"
+  generated_content_sha256: "sha256:bc5d47a12002091b47613b1b0f85802fbdc6f8bb94b10aa53c9e467a85b9bc9b"

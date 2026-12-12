@@ -1,37 +1,128 @@
 schema_version: 1
 id: pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-agricultural-lawn-and-garden-machinery-a-695037b7
+version: 0.1.0
 title:
-  en-US: "Non-specialized store retail trade services, of agricultural, lawn and garden machinery and equipment, including tractors"
-  zh-CN: null
-status: scaffold
+  en-US: Counter-pickup retail service for an unopened complete lithium-ion self-propelled rotary walk-behind mower kit in a non-specialized store
+  zh-CN: 非专门店未开封完整锂电自走旋刀式步行割草机套装柜台自提零售服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services"
-modules:
-  core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+  - distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services
 target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "62186"
-    title: "Non-specialized store retail trade services, of agricultural, lawn and garden machinery and equipment, including tractors"
-    mapping_type: exact
+    title: Non-specialized store retail trade services, of agricultural, lawn and garden machinery and equipment, including tractors
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved_flow_identities:
+    - row_id: supplier_receipt
+      completion_condition: Direct official Product input identity for the actual admitted unopened homogeneous complete lithium-ion self-propelled rotary walk-behind mower kit at retail receiving gate, official EN/ZH names, count property/Item(s); bind actual lot full BOM/closure, N_R/Q and cp_custody; retain W_j/I_j source continuity without duplicate manufacturing demand.
+    - row_id: returned_kit
+      completion_condition: Direct official Product input identity for the actual homogeneous unopened intact returned regional kit with same original ID, official EN/ZH names and count/Item(s); prove package has not been opened, N_C/Q cp_custody and corrected original-pool background/acceptance history.
+    - row_id: handover_kit
+      completion_condition: Direct official Product output identity for actual homogeneous unopened complete regional kit at counter handover, official EN/ZH names and count/Item(s); N_H/Q cp_custody includes real gross recipient/state movements independent from Q and failure F ownership.
+    - row_id: supplier_return_kit
+      completion_condition: Direct official Product output identity for actual homogeneous unopened complete regional kit physically dispatched to named supplier, official EN/ZH names and count/Item(s); actual N_T/Q cp_custody and continuing original-source T responsibility, with actual return transport completion.
+    - row_id: internal_asset_kit
+      completion_condition: Direct official Product output identity for actual homogeneous unopened complete regional kit handed to named demonstrator asset custodian, official EN/ZH names and count/Item(s); N_I/Q cp_custody, same W_j/I_j through T, real subsequent assembly/charging in separate asset process.
+    - row_id: failed_original_kit
+      completion_condition: Direct official Product input identity for actual full regional kit strictly at supplier dispatch manufacture/original-packing gate, official EN/ZH names and count/Item(s); N_F/Q cp_retail, source-specific W_F/N_F upstream only if N_F>0, actual contained battery pack(s)/charger/blades/accessories/full pack and disjoint I_F inbound; no duplicate raw B_F manufacture.
+    - row_id: service_output
+      completion_condition: Direct official Product output identity for this actual homogeneous unopened complete-kit counter-pickup retail service in a non-specialized store, official EN/ZH names and count property/Item(s); must equal reference product display, Q/Q=1 by latest-valid original IDs cp_retail, no merchandise or mowing-service substitute.
+    - row_id: whole_kit_waste
+      completion_condition: Direct official Waste output identity for the complete unopened discarded regional mower kit including contained lithium battery, charger/accessories and original package; official EN/ZH names and Mass/kg; actual unique terminal W_dispatch/Q cp_residual, measured full consignment net carrier and recipient complete treatment/transport, gross failed movement/re-entry and pending offsite stock retained separately, no opened/damaged/stripped-cell substitute or duplicate original manufacture.
+  unresolved_evidence:
+    - Actual non-specialized store/lot, signed complete package BOM and closure, factory assembly/precharge state remain foreground requirements; catalog Coming Soon is not stock evidence.
+    - Core is partial incremental service; complete measured capital, maintenance, transport, digital, cleaning and all provider/treatment modules under b_completion and c_aggregate before any complete-service claim.
+    - Historical official electricity/support observations reverified at original byte hashes; they establish identity only, not fresh live state or supply performance.
+  methodology_review: One independent eight-area and product-class review completed with direct bilingual identity-display repairs; candidate authored methodology and aligned translation retained, with independent scientific and dataset-specific approval still required.
+  verified_flow_identities_current:
+    - row_id: retail_ac
+      uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:24:04.375Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      limitation: Identity only; actual supplier, voltage, geography, temporal mix and background still required
+      inventory_unit: MJ
+      localized_name_status: official_zh_baseName
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      flow_reference_unit: MJ
+      inventory_to_reference_factor: 1
+      reference_support_verified_at_utc: 2026-11-24T09:54:14.560Z
+  current_identity_coverage:
+    inventory_rows: 9
+    selected_rows: 1
+    unbound_rows: 8
+    unbound_row_ids:
+      - supplier_receipt
+      - returned_kit
+      - handover_kit
+      - supplier_return_kit
+      - internal_asset_kit
+      - failed_original_kit
+      - service_output
+      - whole_kit_waste
+    identity_status: incomplete
+    actual_data_status: not_established_by_identity_binding
+    scientific_approval: pending_independent_review
+  remaining_application_evidence:
+    status: actual_study_evidence_required
+    requirements:
+      - Actual site/product/configuration/channel and all required reference qualifiers
+      - Measured native-unit raw records, stocks, actual conversions and all-beneficiary denominators under every applicable collection protocol
+      - Actual source/supplier/BOM and nonoverlapping manufacture, transport, support and treatment stage evidence
+      - Present/absent/unknown register and actual atomic cards for all conditional support, changed-state carriers and laboratory activities
+      - Matrix-valid assay/SOP, calibration and uncertainty where the PCR requires them
+      - Independent substantive scientific and translation review before any lifecycle promotion
+  current_reference_support:
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      reference_unit: kg
+      verified_at_utc: 2026-11-24T09:54:13.880Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      verified_at_utc: 2026-11-24T09:54:14.560Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 838aaa20-0117-11db-92e3-0800200c9a66
+      unit_group_uuid: 838aaa21-0117-11db-92e3-0800200c9a66
+      reference_unit: t*km
+      verified_at_utc: 2026-11-24T09:54:15.211Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+      unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+      reference_unit: Item(s)
+      verified_at_utc: 2026-11-24T09:54:15.856Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+  product_class_repair:
+    status: candidate_class_reviewed_application_evidence_pending
+    class: new_factory_complete_lithium_ion_self_propelled_rotary_walk_behind_mower_kit
+    strata: manufacturer_region_revision_material_forming_route_drive_blade_pack_charger_original_pack_factory_state
+    mapping_rationale: narrower retail subset of lawn mower goods44121 within441; multiple manufacturers and configurations use one conserved-source method, each dataset homogeneous
+    examples_only: EGO LM2135SP and Toro21466 documentary examples; no BOM, UUID, activity, material fraction or actual admission inherited
+    native_source_contract: three_mutually_exclusive_modes_c_native_restore_then_all_beneficiary_layers_then_Q_once
+    unresolved_scope: actual site, source, manufacturing route, lot BOM, all native activity and full completion modules remain required; original valid AC identity retained at historical observation date
+  classification_review: Accepted narrower product-class mapping is recorded in docs/adr/cpc62-class-boundary-62186-20261126.md; candidate state does not establish scientific or publication approval.

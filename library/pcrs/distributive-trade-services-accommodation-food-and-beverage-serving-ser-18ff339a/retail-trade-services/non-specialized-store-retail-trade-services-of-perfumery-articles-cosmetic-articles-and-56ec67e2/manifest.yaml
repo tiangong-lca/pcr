@@ -1,23 +1,13 @@
 schema_version: 1
 id: pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-perfumery-articles-cosmetic-articles-and-56ec67e2
 title:
-  en-US: "Non-specialized store retail trade services, of perfumery articles, cosmetic articles and toilet soaps"
-  zh-CN: null
-status: scaffold
+  en-US: Incremental in-store retail service for paper-wrapped unscented milled vegetable soap bars
+  zh-CN: 原纸包无香研磨植物油皂条的实体店零售增量服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services"
-modules:
-  core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+  - distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services
 target_entities:
   - flow
   - process
@@ -28,10 +18,143 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "62175"
-    title: "Non-specialized store retail trade services, of perfumery articles, cosmetic articles and toilet soaps"
-    mapping_type: exact
+    title: Non-specialized store retail trade services, of perfumery articles, cosmetic articles and toilet soaps
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved_flow_identities:
+    - row_id: accepted_service
+      selected_name: Original-paper-wrapped unscented milled vegetable soap bar incremental in-store retail service
+      status: unverified
+      completion_condition: Bind the actual incremental service output, exact same selected name/reference and homogeneous configuration, public Product flow with Number of items / Item(s), final-valid acceptance denominator Q; never substitute merchandise identity. Read retained actual official original and matching receipt/hash; verify UUID, public state, official EN/ZH names, type, property/unit and medium before adoption. Each different actual configuration/source requires its own exact identity evidence.
+    - row_id: failed_original_bar
+      selected_name: Unscented milled vegetable sodium soap bar with original printed paper wrapper at receiving gate
+      status: unverified
+      completion_condition: Bind actual homogeneous complete finished soap formulation plus original paper wrapper Product at receiving gate on count basis, supplier lot/formula/process/full wrapper BOM and nonoverlapping manufacture/inbound vector V; characterize original F source responsibility only once; whole/component modes exclusive. Read retained actual official original and matching receipt/hash; verify UUID, public state, official EN/ZH names, type, property/unit and medium before adoption. Each different actual configuration/source requires its own exact identity evidence. Require actual same-state wet soap/wrapper mass, lot water-specific assay/SOP, finished wet/dry basis and source-stage completeness; apply state_gate conversion once only when applicable.
+    - row_id: customer_pack
+      selected_name: Intact original-paper-wrapped unscented milled vegetable soap bar handed to customer
+      status: unverified
+      completion_condition: Bind the actual intact original-paper-wrapped soap Product at customer gate, count basis and actual recipient/state; non-characterized gross custody satellite, not final acceptance Q or background ownership. Read retained actual official original and matching receipt/hash; verify UUID, public state, official EN/ZH names, type, property/unit and medium before adoption. Each different actual configuration/source requires its own exact identity evidence.
+    - row_id: supplier_return
+      selected_name: Intact original-paper-wrapped unscented milled vegetable soap bar returned to supplier
+      status: unverified
+      completion_condition: Bind the actual intact original-paper-wrapped soap Product at named supplier return gate on count basis with signed receiver/state; keep physical return separate from S/F/T/O source ownership and no new manufacture. Read retained actual official original and matching receipt/hash; verify UUID, public state, official EN/ZH names, type, property/unit and medium before adoption. Each different actual configuration/source requires its own exact identity evidence.
+    - row_id: condemned_pack
+      selected_name: Condemned intact unscented milled vegetable soap bar with original printed paper wrapper for accepted complete treatment
+      status: unverified
+      completion_condition: Bind actual whole intact soap plus original printed-paper-wrapper Waste carrier on Mass/kg with direct net dispatch weighing, exact constituents/state, signed receiver acceptance and complete matching treatment scope; no assumed hazard/fate/zero loss or repeated component treatment. Read retained actual official original and matching receipt/hash; verify UUID, public state, official EN/ZH names, type, property/unit and medium before adoption. Each different actual configuration/source requires its own exact identity evidence. Retain actual wet whole-carrier consignment mass; do not reconstruct from dry soap or nominal label mass.
+  classification_review: Accepted narrower product-class mapping is recorded in docs/adr/cpc62-class-boundary-62175-20261126.md; candidate state does not establish scientific or publication approval.
+  evidence_limitations:
+    - Official product/manufacturing case is not class-wide conformity, independent second OEM evidence, actual finished composition, full wrapper BOM, quantified LCI or site observation. Each manufacturer/configuration supplies its own evidence.
+    - Partial incremental core requires actual support completion and real atomic bilingual extensions; raw/native source attribution and all-beneficiary lifetime/stock K/J/O conservation remain mandatory. Unknown states, sources, identities, original denominator or Q=0 prevent complete characterization.
+  verified_flow_identities_current:
+    - row_id: checkout_ac
+      uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:24:04.375Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      limitation: Identity only; actual supplier, voltage, geography, temporal mix and background still required
+      inventory_unit: MJ
+      localized_name_status: official_zh_baseName
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      flow_reference_unit: MJ
+      inventory_to_reference_factor: 1
+      reference_support_verified_at_utc: 2026-11-24T09:54:14.560Z
+  current_identity_coverage:
+    inventory_rows: 6
+    selected_rows: 1
+    unbound_rows: 5
+    unbound_row_ids:
+      - accepted_service
+      - failed_original_bar
+      - customer_pack
+      - supplier_return
+      - condemned_pack
+    identity_status: incomplete
+    actual_data_status: not_established_by_identity_binding
+    scientific_approval: pending_independent_review
+  remaining_application_evidence:
+    status: actual_study_evidence_required
+    requirements:
+      - Actual site/product/configuration/channel and all required reference qualifiers
+      - Measured native-unit raw records, stocks, actual conversions and all-beneficiary denominators under every applicable collection protocol
+      - Actual source/supplier/BOM and nonoverlapping manufacture, transport, support and treatment stage evidence
+      - Present/absent/unknown register and actual atomic cards for all conditional support, changed-state carriers and laboratory activities
+      - Matrix-valid assay/SOP, calibration and uncertainty where the PCR requires them
+      - Independent substantive scientific and translation review before any lifecycle promotion
+      - Lot-matched water-specific assay/SOP and matrix validation, sample/conditioning state, wet/dry composition basis and supplier vector stage reconciliation under state_gate; unknown dependent conversions are blocked.
+      - All-beneficiary electronic reserved availability including idle/standing/closed/empty periods and independent maintenance event/host/post-event lifetime and transport histories under support_assets.
+  current_reference_support:
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      reference_unit: kg
+      verified_at_utc: 2026-11-24T09:54:13.880Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      verified_at_utc: 2026-11-24T09:54:14.560Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 838aaa20-0117-11db-92e3-0800200c9a66
+      unit_group_uuid: 838aaa21-0117-11db-92e3-0800200c9a66
+      reference_unit: t*km
+      verified_at_utc: 2026-11-24T09:54:15.211Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+      unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+      reference_unit: Item(s)
+      verified_at_utc: 2026-11-24T09:54:15.856Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+  class_boundary_repair:
+    author_id: /root/cpc62175_scope_author
+    status: independent_reviewer_candidate_repair_pending_serial_integration
+    original_id_path_retained: true
+    commercial_examples_only: true
+    scientific_approval: not_granted
+    class_configuration: unscented vegetable sodium toilet-soap bar; hot saponification/drying/milling/compression; single original paper wrapper; physical mixed-assortment non-specialized retail
+    allowed_variables:
+      - actual manufacturer/product/lot
+      - actual finished formula and plant-oil blend
+      - retained water/glycerin and non-fragrance aids
+      - bar size/mass/dimensions
+      - paper grade/coating/printing/adhesive
+      - actual hot-process/drying/milling/compression settings
+    strata: Each actual manufacturer/formula/route/size/wrapper/BOM/lot version is homogeneous and separately sourced; no copied case UUID/vector.
+    reviewer_id: /root/cpc62175_scope_reviewer
+    reviewer_passes: 1
+  flow_identity_author_revalidation:
+    by: /root/cpc62175_scope_author
+    at_utc: 2026-11-27T04:30:15.730Z
+    method: Personally read official retained direct flow and property/unitgroup originals, matched artifact-sha256 receipt and recomputed hashes; historical observations, not live refresh
+    retained_row: checkout_ac
+    flow_uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+    official_flow_name_en: Electricity, alternating current
+    official_flow_name_zh: 电力，交流电
+    flow_type: Product flow
+    flow_state: at point of use; voltage level and provider unspecified
+    observed_public_state_code: 100
+    medium: Not an elementary emission; no environmental compartment binding
+    property: Net calorific value / 净热值, 低位热值
+    unit: MJ; official kWh factor 3.6
+    original_sha256: 04242e23f9111d3867a8d65a0a7d46d4cecae9204fb48a6642b92f505d63ea2e
+    limitations: Generic point-of-use AC only; actual supplier/voltage/geography/loss/stage background remains field evidence; five other flow rows remain unbound.
+    evidence_delivery_status: not_included_in_this_branch_reverify_before_application
+  flow_identity_reviewer_revalidation:
+    by: /root/cpc62175_scope_reviewer
+    at_utc: 2026-11-27T04:48:16.714Z
+    retained_row: checkout_ac
+    retained_uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+    method: Personally read hash-matched retained official raw response and exact artifact-sha256 receipt; historical public state100 and bilingual Product identity, reference Net calorific value/MJ chain retained. Count/Mass/transport reference support likewise independently read; this is no live refresh or actual supplier/performance approval.
+    evidence_delivery_status: not_included_in_this_branch_reverify_before_application

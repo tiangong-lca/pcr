@@ -1,10 +1,1122 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "62473"
-  title: "Other non-store retail trade services, of pharmaceutical products"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.other-non-store-retail-trade-services-of-pharmaceutical-products"
+  classification_refs: "CPC3.0 62473; accepted narrower, not whole-leaf coverage; mapping acceptance is not methodology, translation or publication approval"
+  covered_products: "Cross-brand factory-sealed nonprescription finished human oral tablet pack vending service"
+  excluded_products: "Prescription/controlled/cold-chain goods, liquids, aerosols, loose/refilled/repacked tablets, store/internet/clinical dispensing"
+  representative_product: "One locally eligible sealed labelled oral tablet retail pack delivered from a configured machine; no default dose count"
+  production_route: "Secure release and storage; actual replenishment; automatic vend and pickup; exceptions/quarantine/returns; verified final waste chain"
+  market_state: "Original labelled finished pack; storage history within actual label limits; qualified retained customer handoff"
+functional_unit:
+  what: "Qualified automated retail handoff of the declared original tablet pack"
+  how_much: "One retained original pack service, 1 Item(s)"
+  how_well: "Verified local vending category, identity/count, seal, expiry, actual label storage, pickup and final entitlement; no therapeutic equivalence claimed"
+  how_long_or_cycle: "Declared closed cohort with actual receipt-to-pickup residence and explicit return follow-up/closing date; no default duration"
+  reference_flow_link: "retail_service"
+system_boundary:
+  rules:
+    - rule_id: b_gates
+      applies_to: "retail"
+      rule: "Start with release-eligible original packs received into the identified retail custody cohort; record original manufacture and inherited pre-cohort resources without recreating them. Cover off-machine storage, replenishment, vending, cooling, payment, telemetry, cleaning, maintenance, failures, returns, recalls and retail waste final treatment. End at the final qualified handoff and the declared closing inventory/return follow-up date, while retaining final waste-chain responsibility. Consumer medicine use and posthandoff normal consumer waste are outside this retail service."
+      source_ids: []
+    - rule_id: b_accept
+      applies_to: "retail"
+      rule: "Only an original pack with verified identity/strength/form/count, batch/expiry, intact tamper protection, authorized source, recorded labelled storage history and actual confirmed customer pickup qualifies. FEFO and quarantine records are required. An attempted vend, payment authorization, jam, refund, internal move, expired/recall/quarantined pack or destructive sample is not qualified output. No routine laboratory test is asserted. Missing required safety/identity evidence blocks release rather than becoming zero."
+      source_ids: []
+    - rule_id: b_returns
+      applies_to: "retail"
+      rule: "Maintain a closed original-pack ledger: O+P=G-R+C+T+W+L, with O opening external-custody stock and P new receipts disjoint; G gross customer outward physical packs; R actual physical returns from those G; C closing stock, T other outward custody transfers, W documented removed waste-pack IDs and L lost/unreconciled original IDs. Terminal states C/T/W/L and finally retained IDs are disjoint; incoming IDs naturally underlie outgoing states. A refund alone changes no physical state. A retained pack counts in Q when its original final entitlement met the acceptance gate; no retrospective disqualification from a monetary refund alone. Each retained physical pack belongs to exactly one final original entitlement. Returns received from those G are internal to the closed cohort, never an externally manufactured returned-pack input."
+      source_ids: []
+    - rule_id: b_return_gate
+      applies_to: "retail"
+      rule: "Quarantine every customer-returned pack immediately, preserve required storage and record status/decision. This narrow method does not restock any pack after customer possession: route it to documented supplier custody or final treatment. This is an authored conservative boundary; WHO allows return to sale only after certain satisfactory quality and authorized critical assessment, not an absolute WHO ban. Jammed packs never possessed by customers may reenter only after documented storage/seal/identity reinspection and release. Damaged returned packs never inherit an intact-goods input card."
+      source_ids: []
+    - rule_id: b_services
+      applies_to: "retail"
+      rule: "The three admitted bounded services are exact vending-machine operation (h), off-machine secure medicine storage (m2*h) and closed-tour road freight (tkm). An internal or purchased provider dataset must bind an actual signed accounting/service specification, component IDs, machine/site/provider/period, native activity, complete source resource ledger, start/end gate and independently checked coverage. Monetary price is never activity. Do not substitute an unspecified Items service, a directory search hit or a marketing claim. If complete service coverage is unavailable, the dataset remains incomplete and cannot replace missing resources with zero."
+      source_ids: []
+    - rule_id: b_atomic
+      applies_to: "retail"
+      rule: "Original pack manufacture includes its exact medicine, bottle/blister, carton, closure, leaflet and tamper components already owned by that complete source. Do not add its API, excipients or contained packaging again. No extra carrier bag is assumed. Waste is the discarded original medicine pack, secured as one measurable carrier including its contents and original packaging; include exact added containment in the waste-chain source. A leakage, separated fraction, spill or cleaning residue outside this carrier requires a separately identified and measured extension before claiming completeness; no unrecorded environmental release or generic mixed-waste substitution."
+      source_ids: []
+    - rule_id: b_waste
+      applies_to: "retail"
+      rule: "Waste generation, initial service-chain entry E, individual physical redispatch/receiver return and completed final-treatment acceptance are separate ledgers. One exact authorized carrier/receiver treatment contract may cover the complete secured pack chain; charge E/Q once for each original chain entry, never again for rejection/re-delivery/internal stages. Record unresolved custody stock and all failed/partial-stage resources. A supplier custody transfer can close T physically but cannot prove destruction or extinguish outstanding final-treatment responsibility."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "Release-eligible original finished packs in identified retail custody with U_i/H_i and condition records"
+  starting_condition_role: "Receipt gate for foreground; inherited manufacture/custody remains counted"
+  product_classification_scope: "Narrower automated vending of pharmaceutical goods within CPC3.0 62473"
+  recursive_input_rule: "Carry original-ID source vectors once; no recursive invocation of retail service for internal load/jam/return"
+  upstream_dataset_requirement: "Exact finished goods and complete bounded service sources, verified actual resource coverage and explicit gaps"
+  disclosure: "Original configuration, local eligibility, storage/custody gates, cohort return follow-up, all source exclusions/carries and unfinished waste"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Retained original nonprescription oral-tablet-pack vending retail service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "medicine/formulation/strength"
+    - "tablet count"
+    - "original bottle/blister/carton configuration"
+    - "batch/expiry"
+    - "actual label storage"
+    - "local vending eligibility"
+    - "machine/site/provider"
+    - "custody period"
+    - "pickup/return follow-up"
+    - "resource/source ownership"
+    - "final waste completion"
+reference_flows:
+  []
+measurement_rules:
+  - id: m_reference
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "1 Item(s) denotes one retained original pack service; Q is count, not money, tablet dose count or net mass. Every card is per reference flow."
+  - id: m_native
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Native measurable activity"
+      uuid: ""
+    required_unit: "card-native units"
+    rule: "Preserve native h, m2*h, tkm and kg; only gross_kg/1000 converts tonnes in freight. API mg/tablet and pack count are qualifiers, not complete goods mass. Raw A_j is activity; K_j is resources/activity; A_j/Q*K_j divides resources by Q once."
+process_map:
+  - id: retail
+    name: "Automated vending retail of factory-sealed nonprescription oral tablet packs"
+    inclusion: "required"
+    inclusion_condition: "Actual admitted sealed-tablet pack vending cohort"
+    role: "foreground"
+    quantitative_reference: "retail_service"
+process_inventory:
+  - id: retail
+    label: "Automated vending retail of factory-sealed nonprescription oral tablet packs"
+    inputs:
+      product:
+        - row_id: goods
+          role: "Consumed original tablet packs"
+          name: "Factory-sealed nonprescription oral tablet retail pack"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "The consumed original manufacturing-equivalent complete pack crosses the source boundary once. Quantity is calc_stock; exact K_goods carries original manufacture plus earlier-custody burdens, including W/L responsibility, and excludes current retail vectors."
+          amount:
+            expression: "N_cons/Q Item(s)"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_goods
+              source_ids:
+                - dailymed-tablet
+                - who-storage2020
+            ranges: []
+        - row_id: vending
+          role: "Exact vending-machine operation service"
+          name: "Automated sealed-tablet-pack vending-machine operation"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "One bounded machine/site/period/configuration service, not a bag of unspecified utilities. cp_vending verifies a_vend/a_remote/a_lifetime complete resources and calc_current exact cohort K_vend; actual ontime gives A_gross,vend and a_carry fixes remaining A_vend."
+          amount:
+            expression: "A_vend/Q h"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_vending
+              source_ids:
+                - pharmabox-models
+                - ghg-product2011
+            ranges: []
+        - row_id: storage
+          role: "Exact off-machine medicine storage service"
+          name: "Secure off-machine sealed-tablet-pack storage"
+          flow_type: "product"
+          property_unit: "Area time / m2*h"
+          description: "Only actual off-machine secure custody; a_storage excludes kiosk-owned space and includes quarantine. Measure raw area-time A_gross,store, carry outgoing activity under a_carry to A_store and verify complete exact K_store through calc_pool/calc_current."
+          amount:
+            expression: "A_store/Q m2*h"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - who-storage2020
+                - ghg-product2011
+            ranges: []
+        - row_id: freight
+          role: "Exact closed-tour road freight service"
+          name: "Closed-tour road freight of sealed tablet packs"
+          flow_type: "product"
+          property_unit: "Transport work / tkm"
+          description: "Only actual target load movement not included in goods or waste-chain sources. cp_freight and calc_freight measure A_gross,freight; a_carry gives remaining A_freight; a_freight fixes empty legs, operating direct/residual allocation and independent capital addition once, then calc_current forms complete K_freight."
+          amount:
+            expression: "A_freight/Q tkm"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_freight
+              source_ids:
+                - ghg-product2011
+            ranges: []
+        - row_id: waste_chain
+          role: "Exact discarded medicine-pack complete-chain treatment"
+          name: "Complete-chain treatment of discarded oral-tablet retail packs"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This product service input is measured by original chain-entry mass E, with exact complete K_chain under a_waste. It owns the entire actual treatment chain; the waste output remains a physical carrier and receives no second treatment burden."
+          amount:
+            expression: "E/Q kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - who-storage2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: retail_service
+          role: "Qualified retained pack retail service"
+          name: "Retained original nonprescription oral-tablet-pack vending retail service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One accepted final original-entitlement pack handoff retained at the declared follow-up; count is Q. Each instance declares medicine, strength, tablet count, original packaging, label conditions, location and machine configuration; unequal packs are not dose-equivalent."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stock
+              source_ids:
+                - unsd-cpc62473
+                - unsd-cpc624
+            ranges: []
+      waste:
+        - row_id: waste
+          role: "Discarded original medicine-pack carrier"
+          name: "Discarded oral-tablet retail pack"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual waste-pack net carrier mass W_kg at generation, including contained tablets and original packaging, excluding weighing-container tare. Intact or damaged-but-wholly-contained state must match the receiver contract; it is not an intact medicinal product input."
+          amount:
+            expression: "W_kg/Q kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - who-storage2020
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_goods
+    applies_to: "retail"
+    rule: "N_cons=O+P-C-T counts original IDs finally retained or causally consumed in W/L, with C/T disjoint and deducted once. The original complete-pack source ends at actual manufacturing dispatch release of g qualified complete original packs of the same declared formulation/strength/count/pack configuration; it covers the actual verified upstream material/API/excipient routes, actual tablet-making stages, packaging, quality-release resources and dispatch gate, not a presumed recipe. Each actual stage s has an immutable route/stage/campaign/common-gate identity and its own input/output native units, state/composition, acceptance and release condition. First subdivide resource components by actual physical causation; keep independent intermediate/API/material amounts, transfer stocks, yields and rework loops. For an unavoidable shared component use a_pool with qualified common-gate stage product/material as-released net mass m_s_k in kg, excluding disjoint external weighing-vessel tare and remaining product-packaging tare with nonoverlapping tare IDs, over all qualified beneficiaries k released at that gate under the same declared conditioning basis. D_s_k denotes only independently traced qualified-beneficiary direct resources, removed with exactly their same-component covered demand under a_pool; directly served qualified output retains any unmatched shared-component demand. Reject/failure/rework-specific vectors remain in B_s residual of the predefined causal campaign, never removed as if they were direct qualified-output vectors that lose responsibility. This mass pool is admitted only with independently demonstrated exact-stage component resource-throughput comparability per kg as well as compatible material state/composition/conditioning/function. Similar ingredients/state alone do not prove reaction/dispersion/drying/resource demand. Otherwise use the fixed source-causal/intrinsic-inapplicability hierarchy below, never final retail Q, pack count, API strength or an unreviewed mass proxy. This method fixes the actual as-released condition and uses no dry conversion or assumed oven-dry state; dry-only source factors without matched as-released records remain unavailable. Any proposed dry conversion requires a separately reviewed source-method change with validated matrix-specific moisture/other-volatile method, conditioning and sample ownership, not a modeller substitution. Rejects/rework are not qualified denominator output; all failed/retry/idle resources remain owned by the predefined causal same-route/stage/gate/formulation campaign. Declare and timestamp campaign, retry and zero-output successor links before the first outcome; do not reset to a successful attempt or choose unrelated later production. For zero qualified mass keep absolute vectors and the prelinked same-configuration campaign responsibility until positive qualified output; no factor otherwise. Roll each accepted stage share through independently measured intermediate transfers into qualified dispatch packs once; U_i is its complete original pack share per actual g>0, including prior losses and constituent packaging once. H_i is inherited earlier-custody resources. K_goods=sum_consumed(U_i+H_i)/N_cons; goods amount N_cons/Q. Current retail vectors never enter K_goods; C/T carry U_i/H_i with original IDs, not current wet mass or price. This candidate PCR fixes GHG Product chapter 9 source admission: direct/subdivide first, then a source-specific established physical model with actual causal resource/output relations, formula/units, all actual useful-output quantities/states/functions and independently reviewed applicability, fixed for every source output/purchaser/version before admission. If an inseparable different-function common pool intrinsically cannot establish or use a representative physical relation, allocate its entire residual economically: X_k=Direct_k+R*q_k*p_k/sum_all(q*p), with actual common-gate nonnegative useful quantities and verified nonnegative quantity-weighted net common-gate unit values over the matched twelve-month production year, common currency/base date and evidenced downstream-cost deductions. Confirmed useful zero-price outputs/stock stay in the full register at zero weight; unknown/unclassified zero or negative values require evidence, negative-price disposal retains waste/treatment responsibility with no product credit. R=0 uses direct vectors without a fraction; positive R with nonpositive/unknown total gate value remains absolute and incomplete, no invented price/equal shares. Missing obtainable physical records, q or values is an instance gap, not fallback permission. Source engineer/custodian and independent reviewer bind the method, primary causal/inapplicability evidence and validity/version with uncertainty/sensitivity; exact window/all-vector implementation is PCR policy, not a pharmaceutical empirical model. Every branch reconciles V_dispatch_stage=V_open_stage+V_current_stage-V_close_stage-V_WIP_stage-V_transfer_stage over disjoint original stage/gate/state/version stock sets, after allocating campaign production over all actual qualified output including retained finished stock. Only actual corresponding dispatch D_dispatch_stage>0 divides that vector; final complete-pack dispatch uses those same original pack IDs g. No whole-production numerator/smaller dispatch denominator, double-allocated opening stock or current-mass proxy. Preserve all existing pre-outcome stage/retry/successor links, losses/rework and all-zero-campaign responsibility."
+    source_ids: []
+  - rule_id: a_pool
+    applies_to: "retail"
+    rule: "For each source component, B is its complete actual resource vector; D_k are disjoint independently traced direct beneficiary vectors; R_pool=B-sum_all(D_k). X_target=D_target+R_pool*d_target/sum_all(d_k). All beneficiaries, idle/setup/failure resources and discarded stock remain in B and the driver universe. Direct and residual paths are mutually exclusive. An already attributed provider vector uses X_target directly and receives no second driver fraction. Unexplained residuals, zero driver with positive resources or missing all-beneficiary records are incomplete. Every residual d is remaining physical demand d_remaining=d_total-d_covered, with independent same-component direct-covered work/capacity evidence. Fully covered scopes leave residual demand, partial direct scopes retain unmatched demand, and directly metered work still using distinct base/capital retains that component driver. Resource/cost share is not covered-demand evidence. Keep all gross/direct/remaining records and complete remaining beneficiary population; an already-residual source is not deducted again. R=0 uses direct vectors without division; positive R with zero/unknown remaining denominator retains absolute responsibility and incomplete allocation."
+    source_ids: []
+  - rule_id: a_vend
+    applies_to: "retail"
+    rule: "Vending service covers exact machine operation and lifecycle: electricity including cooling/lighting/standby, actual refrigerant charge/leak/recovery, complete machinery/BOM, site installation/retirement, maintenance, person-time, cleaning water/each agent, waste, occupied site and terminal plus remote telemetry/payment resources. Each actual component has one coverage/owner ID. Subdivide event-specific direct work first. Shared on-machine fixed operation and occupied site use configured lane volume multiplied by residence time over all goods; allocate empty/idle volume-time within the closed campaign to all occupying goods by their occupied volume-time. Motor-cycle operation uses actual logged cycles including failures. Remote network/server/storage, staff and premises components use a_remote physical drivers and all beneficiaries, never lane occupancy or generic elapsed machine time. Native A_gross,vend is actual attributed machine hours under the lane-volume-time driver; a_carry supplies remaining A_vend, while K_vend=V_vend/A_vend is an exact matched cohort intensity assembled from independently attributed component vectors, not a claim that every component follows the hour driver. No rated-power/price shortcut; missing component coverage is incomplete. For shared cooling/conditioning energy and consumables, lane-volume residence is admissible only for independently evidenced homogeneous component demand across the actual zones, loading states and control configuration. Metered attributable component energy/resource comes first; otherwise use actual validated component-load records in the declared control interval, with measured all-beneficiary demand fixed before results. No elapsed-hour/volume label proves equal cooling load. Keep native machine hours, capital/space capacity-time and a_remote drivers separate."
+    source_ids: []
+  - rule_id: a_remote
+    applies_to: "retail"
+    rule: "Collect complete source-component gross pools B_c across every event type, telemetry service and other nonpayment user, including failed events and idle/setup resources. Map each distinct terminal/remote component once, retaining exact activity and source versions. Remove every independently traced direct vector D_c_u from the residual only: R_c=B_c-sum_all(D_c_u); X_c_target=D_c_target+R_c*d_c_target/sum_all(d_c_u). Direct-work beneficiaries that also consume residual service remain in the matching d denominator. Fix d before allocation by actual component: execution core-hours for metered compute work; reserved core-hours for provisioned/idle compute; stored byte-hours for storage operation; measured transferred bytes including retransmissions/control traffic for network operation; actual staff person-hours; actual equipment occupied premises area-hours. Separate execution/reservation resource pools so one component is not charged by both. Attribute premises to equipment by measured occupied area-time, then to all equipment users by the same verified component capacity-time shares. Hardware manufacture/installation/retirement uses all-user lifetime provisioned component capacity-time: processor core-hours, memory/storage byte-hours and network bandwidth-capacity-hours, with a complete BOM ownership/disaggregation map; whole hardware includes BOM/storage and cannot coexist with another charge for included parts. A whole-machine source may use a verified homogeneous fixed CPU/memory/storage provisioning-slot configuration and all-user lifetime slot-hours; heterogeneous provisioning requires actual independently verified component-source disaggregation, otherwise coverage is incomplete. No price or arbitrary weights substitute. Only after physical component allocation define the residual share of exact typed event set E_c_t: R_c_t=R_c*sum_E_c_t(d_c_u)/sum_all(d_c_u); all non-event and other-type users remain in the full denominator. An event rate R_c_t/n_all_c_t is permitted only when actual measured residual physical work per event is demonstrated homogeneous, numerator coverage equals precisely that event set and every beneficiary event, including directly served events using residual work, is in n_all_c_t. Other event types/non-event services keep their own physically allocated shares. Otherwise use physical X_c_target directly, not an event rate. Keep authorization/capture/refusal/reversal/refund distinct, no cross-type count denominator. Zero drivers with positive resources retain absolute responsibility in the predefined causal component campaign, not zero. Assemble complete terminal and remote X once before a_carry C/T deduction; vending h remains only its exact matching service intensity reference. Missing provider resources/homogeneity/beneficiary proof blocks availability."
+    source_ids: []
+  - rule_id: a_storage
+    applies_to: "retail"
+    rule: "Off-machine secure storage is a distinct measured area-time service including premises/capital, actual temperature/humidity control and monitoring equipment, energy, cleaning, pest/security operation, handling/person-time, maintenance and storage waste. Its machine footprint and resources are disjoint from vending service. Native A_gross,store=sum(occupied floor area*h) attributable to the cohort; shared corridors/idle areas are allocated across all occupants by occupied area-time using a_pool. Include quarantine and expired stock residence. Do not invent a shop or equate simultaneous distinct assets with duplication."
+    source_ids: []
+  - rule_id: a_freight
+    applies_to: "retail"
+    rule: "Close each actual depot-to-depot road tour and retain all loaded, empty, failed, return and positioning legs and all cargo beneficiaries. A_gross,freight=sum(actual target gross tonnes*loaded leg km). Split exclusive component ownership before calculation. Tour operating B_op contains fuel/upstream fuel, driver work, actual wear/maintenance and other exact owned operating components; vehicle/road manufacture, installation and retirement capital are excluded. For operating resources R_op=B_op-sum_all(D_op_k); X_op_target=D_op_target+R_op*d_target/sum_all(d_k), d=all-beneficiary capacity-normalized remaining loaded work fixed below over the closed tour. Already-attributed operating sources use their X_op_target without a second fraction. Independently attribute capital by all-user lifetime vehicle-km: each loaded-leg target vehicle-km follows the fixed actual limiting-dimension capacity share below; target-only traced legs are direct. For shared empty/positioning legs, first trace causal direct target legs, then allocate only remaining leg vehicle-km across all closed-tour beneficiaries by their measured capacity-normalized remaining work for that capital component, not by a second operating-resource share. Keep segment-specific target road vehicle-km. These shares reconcile to all actual vehicle-km without duplicate direct/residual legs. C_vehicle_target=V_vehicle_life*k_target/L_vehicle_all; C_road_target=sum_segments(V_road_life_s*k_target_s/L_road_all_s). Lifetime denominators include all vehicle/road users, not only this tour. X_freight_target=X_op_target+C_vehicle_target+C_road_target; add these already attributed capital vectors once after tour operating allocation, with no loaded-tkm reallocation of capital. Ownership map assigns each maintenance component to one operating source only; maintenance included by a capital/combined source must be disaggregated or removed from the other numerator before charge. A combined source is usable only with exact component disaggregation and matching operating/lifetime driver coverage, never two allocations of the same vector. Keep source/tour/segment vectors separate until summation, exclude waste-chain-owned transport and inherited U_i/H_i transport, and apply one a_carry deduction to completed X. Empty/zero-output tours retain absolute causal resources when a positive matching denominator is unavailable; no assumed distance or universal axle exponent. For capital cargo attribution retain lifetime vehicle/road km denominators unchanged. On each loaded leg use the full-load limiting dimension already fixed before direct removal. Let w_jl be that capital component remaining normalized occupied/reserved mass or volume (m_remaining,jl/M_cap,l or v_remaining,jl/V_cap,l). Independently traced direct vehicle-km and exactly covered capital work leave the same residual scope: k_jl=k_direct_jl+(km_l-sum_all k_direct_jl)*w_jl/sum_all w_jl. For each shared empty/positioning leg, use its remaining vehicle-km multiplied by each tour beneficiary sum_l d_jl/sum_all_jl d_jl, after paired capital-direct scope removal. Do not remove a cargo capital driver merely because its fuel was metered. Keep exact loaded/empty direct km, all beneficiaries and segment membership; sum_j k_jl=km_l for every leg and all target segment km feed existing C_vehicle/C_road lifetime formulas once. Positive residual vehicle-km with zero/unknown remaining demand is absolute/incomplete; coherent unresolved capacity scenarios use the same all-beneficiary constraints for operating and relevant capital attribution and preserve source correlation, never selected lower endpoints. GHG Product Box 9.1 supports mass or volume according to the actual limiting carriage factor; the following cross-leg algorithm is this candidate PCR policy, not an empirically validated GHG formula. Before the source period fix vehicle/load configuration, evidenced usable payload mass capacity M_cap (kg), effective reservable loading volume V_cap (m3), packing/stacking restrictions and measurement uncertainty; verify applicability at every loading/configuration change. Retain every beneficiary actual gross carried m_jl and nonoverlapping effective occupied/reserved v_jl on each loaded leg l, including justified physically unavailable packing space, with owner and original reservation records; no generic density or nominal medicine-package envelope substitutes. Compute full-load utilization r_m,l=sum_j m_jl/M_cap,l and r_v,l=sum_j v_jl/V_cap,l before any direct-resource removal. If their uncertainty intervals distinguish the larger ratio, that ratio fixes the leg limiting dimension, including underfilled legs; it is never selected by the lower result. For a mass-controlled leg define d_jl=(m_remaining,jl/M_cap,l)*km_l; for a volume-controlled leg define d_jl=(v_remaining,jl/V_cap,l)*km_l. Covered mass/volume must be independently evidenced for that same component/direct-covered cargo-work scope; partial direct attribution subtracts only its matched covered work, full coverage leaves no residual work, and separately shared vehicle/base capacity retains its own still-used driver. Do not infer covered work from burden/cost shares or change the original full-load constraint after removing direct slices. Sum d_capacity_j=sum_l d_jl: both branches are capacity-normalized km, so never add kg*km and m3*km. Empty legs contribute actual resources to the fixed closed tour but no fictitious payload driver. Both constraints simultaneously binding or not distinguishable within uncertainty require both complete mass- and volume-controlled allocations for each affected leg: if every beneficiary fraction agrees, use that common share; otherwise preserve the finite set of consistent all-beneficiary leg scenarios and its result bounds as the fixed constraint-uncertainty output. Each scenario uses one identical leg constraint for all beneficiaries and satisfies component sum_j X_j=B; no purchaser chooses an endpoint, no arbitrary 50/50 mix and no unique scalar is claimed from unresolved constraint effects. Known underfilled capacity alone is not missing data; missing capacities, reservations, coverage or a load configuration not represented by mass/volume records is an explicit instance-evidence gap. Incompatible/overlapping capacity or load records require reconciliation, not invented utilization. A zero-loaded responsible tour retains its existing absolute vector/ownership rule. Use the capacity rule to allocate only B_op operating residuals. Apply a_carry once after adding separately lifetime-attributed vehicle/road capital to each complete scenario, retaining unchanged native A_gross,freight and exact calc_current service conversion; propagate joint bounds and retain source version/period across all purchasers. Every scenario is one complete tour-wide assignment, with common source/measurement covariance and correlations across legs, outputs and beneficiaries retained. Do not assemble per-product or per-leg favourable endpoints from different scenarios as though they formed one feasible allocation. Two complete constraint scenarios require complete measurements for both; ordinary missing observations are not scenario uncertainty."
+    source_ids: []
+  - rule_id: a_lifetime
+    applies_to: "retail"
+    rule: "Keep distinct capital manufacture/installation/retirement vectors and actual operating/maintenance vectors for every machine, premises, monitor, server, vehicle and road; do not charge a maintenance component again when owned by another source. Any source-included maintenance requires exact component disaggregation/exclusion before a second source is considered. Capital uses its documented all-user lifetime physical denominator once: machine occupied lane-volume-hours, premises area-hours, remote component capacity-time fixed in a_remote, and vehicle/road vehicle-km fixed independently in a_freight. The capacity-normalized tour driver allocates freight operating residuals; native loaded tkm is activity only and never reallocates an already attributed lifetime capital vector. Record acquired capacity and expected actual configuration service life/utilization; retain idle/setup resources, update at least annually and at retirement. Recalculate all affected prior beneficiaries on revised lifetime totals using source-version correction receipts and traceable true-up, never only the final cohort. Zero-use assets retain absolute causal campaign responsibility until positive matching physical output/driver; no normalized factor with zero denominator. Complete source coverage plus the exclusive component ownership map, rather than a second generic lifecycle factor, establishes completeness."
+    source_ids: []
+  - rule_id: a_carry
+    applies_to: "retail"
+    rule: "For each current retail service component assign X_target to original IDs using its specified physical driver including waste/loss IDs. Carry current vectors V_C and V_T with disjoint closing/other-transfer IDs exactly once; V_j=X_target,j-V_C,j-V_T,j is the current resource vector remaining with qualified and causally consumed W/L IDs. Assemble complete payment/remote coverage before this deduction. Preserve each source-version intensity and native activity allocation in the carry ledger; no second deduction from goods manufacture or a separate utility row. Carry source-matched native activities with the same original C/T IDs: A_j=A_gross,j-A_C,j-A_T,j, where A_gross,j is the raw target activity and A_C,j/A_T,j are disjoint outgoing original-ID shares under the prescribed driver. A_j is the remaining actual native activity for retained and causally consumed W/L IDs; service intensity K_j=V_j/A_j and amount A_j/Q give V_j/Q once. This is a declared exact cohort-specific intensity, never an interchangeable supplier average. If A_j=0 and the target V_j is independently attributed and complete, retain the exclusive absolute component vector V_j/Q with its original responsible cohort and source receipt; never divide by A_j, invent activity or defer it to later sales. If attribution itself is unknown, retain absolute responsibility and incomplete allocation. The positive-A_j factor path and absolute path are mutually exclusive. Q=0 yields absolute ledgers only, no normalized service."
+    source_ids: []
+  - rule_id: a_waste
+    applies_to: "retail"
+    rule: "K_chain=V_chain/E is the complete exact-contract vector for all original entries, including each owned rejection/partial/failed stage, containment, transport, destruction emissions and residual management; E counts original entry kg once, not accepted-stage kg or each dispatch. Charge E/Q kg. Any exceptional zero-entry vector must have explicit chain/stage/component IDs excluded from every charged numerator, and, when independently attributed, is charged only as its absolute target vector/Q while retaining original-stage responsibility; no positive-entry activity is invented. Unattributed resources remain absolute and incomplete, and no vector is charged both ways. Retained waste stock and supplier transfer remain outstanding through verified final treatment and resource closure. No avoided-treatment or recycling credit is assumed."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_stock
+      process_id: "retail"
+      flow_role: "qualification and stock"
+      record_type: "foreground_record"
+      raw_fields: "original pack ID; entitlement ID; formulation/strength/form/count; packaging; batch/expiry; O/P/G/R/C/T/W/L; legal category; seal/storage release; refund separate; pickup/return time; closing/follow-up date; jurisdiction; competent_authority_document_ID; original_legal_label_source_hash; source_revision; effective_from_to; exact_pack_machine_site_applicability; supplier_operator_authorization; release_reviewer_decision_time; conflicts_missingness_quarantine; change_notice_traceability"
+      collection_method: "Named retail quality custodian scans each receipt/loading/vend/pickup/jam/return/quarantine/transfer and performs daily physical count plus closing count; reconcile machine sensors with actual pickup and disputed events. Check manufacturer labels and calibrated continuous temperature/humidity recorders at mapped worst-case storage positions; review alerts each operating day. Do not infer compliant history from a single reading. Aggregation method: calc_q/calc_stock; qualified retained original pack count per reference flow; never equate refund with R Before the first release for each actual jurisdiction/medicine/pack/machine/site and each changed source, the designated competent quality/eligibility reviewer obtains the actual authority sales/authorization provisions, exact current label and authorized supplier/operator records, retaining original document ID/hash/revision, effective-from/to dates, retrieval/review time, actual scope match and signed release decision. Daily condition/recall review checks notices against that immutable version and original lot/machine history; changed rules/labels or new notices trigger reassessment before further release, without rewriting earlier records. Missing, conflicting, expired or inapplicable eligibility/label/storage evidence quarantines the affected pack and blocks release until a documented authorized resolution with predecessor/successor trace. These version/traceability/release records are candidate PCR collection implementation; WHO supports custody/conditional returns and does not itself authorize vending, establish local law or certify clinical outcomes."
+      unit: "Item(s); label-specific temperature/humidity; timestamps"
+      frequency: "Per event; continuous condition logs; daily/closing reconciliation"
+      temporal_coverage: "Full declared cohort plus opening stock provenance and return/waste follow-up"
+      site_scope: "Actual identified machine/site/providers and all shared beneficiaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Named owner; original dated raw records; calibration and contract/component map; signed reconciliation, uncertainty and missing-data register"
+    - protocol_id: cp_goods
+      process_id: "retail"
+      flow_role: "original manufacture and inherited custody"
+      record_type: "foreground_record"
+      raw_fields: "original pack/batch ID and qualified dispatch g; formulation/strength/count/original pack; complete source ingress/dispatch gates; actual upstream material/API/excipient and tablet/packaging route/stages; timestamped pre-outcome campaign/stage/common-gate/retry/zero-output-successor links; stage input/intermediate/qualified/reject/rework/stock quantities and native units; release state/composition/conditioning history; gross/container/package tare and as-released net m_s_k all beneficiaries; component B_s/D_s_k/drivers; stage yield/transfer IDs; U_i/H_i/source version/corrections; C/T carries; component_ID; d_total; d_covered; d_remaining; covered_work_capacity_scope; all_remaining_beneficiary_drivers; source_mode; source_version_valid_from_to; stage_common_gate; all_output_function_state_quantity; physical_causal_relation; physical_inapplicability_evidence; fixed_allocation_formula; all_output_gate_values; matched_price_year_currency; allocation_reviewer_decision; allocation_valid_from_to; source_version; V_open_stage; V_current_stage; V_close_stage; V_WIP_stage; V_transfer_stage; V_dispatch_stage; D_dispatch_stage; original_stock_dispatch_IDs; economic_output_quantity_nonnegative; useful_zero_price_register; negative_value_classification; economic_total_gate_value; zero_residual_no_division"
+      collection_method: "Named supplier process engineer and batch-release quality owner sign the actual route, stage acceptance/common-gate specifications and pre-outcome campaign/retry/successor links before first production result. At every actual stage release/transfer, retain original calibrated balance/scale ID, zero/check/calibration, measured gross and actual container/packaging tare, kg conversion, composition/state and specified conditioning temperature/humidity/time evidence; calculate as-released net product/material kg excluding packaging, not presumed dry mass. Record each intermediate independently, including actual quantity, transfer yield, rework-loop movement, qualified/nonqualified status and stock. No API-strength/final-pack-Q substitution and no routine assay/drying test asserted. Dry-only sources are unavailable under a_goods until a separately reviewed validated source-method change. Capture all beneficiaries/direct/residual stage resource components and failed/retry/zero-output absolute resources in the immutable campaign. Reconcile measured incoming+opening with qualified transfers+rejects+closing+measured loss; preserve uncertainty for unexplained discrepancies. Verify complete ingredient/packaging/quality-release source coverage and exactly g qualified same-configuration packs at dispatch; form U_i only after positive matching stage/dispatch denominators, then calc_goods and original-ID C/T carries."
+      unit: "Item(s); stage-native units; as-released net kg; original resource units"
+      frequency: "Register campaign before first result; each stage input/release/transfer/retry/dispatch; source change and correction"
+      temporal_coverage: "Full actual linked manufacturing campaigns including failed/retry attempts, dispatch and earlier-custody source history"
+      site_scope: "Actual manufacturing supplier stage and dispatch sites, earlier-custody sites and every common beneficiary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Named owner; original dated raw records; calibration and contract/component map; signed reconciliation, uncertainty and missing-data register"
+    - protocol_id: cp_vending
+      process_id: "retail"
+      flow_role: "bounded vending-machine operation"
+      record_type: "foreground_record"
+      raw_fields: "machine/site/configuration/signed service ledger; native A_gross,vend/A_C,vend/A_T,vend; ontime/lane-volume-time/cycles all goods and failures; exact exclusive component B_c/D_c_u/d_c_u source/coverage/owner IDs; all event types/telemetry/nonpayment users; execution/reserved core-hours; storage byte-hours; network bytes including control/retransmission; staff hours; equipment premises area-hours; hardware BOM/component lifetime capacity-time and homogeneous slot configuration if used; typed event IDs/exact E_c_t/n_all_c_t/R_c_t/homogeneity proof; calibration/cleaning/refrigerant/maintenance; X/V_C/V_T and source corrections; component_ID; d_total; d_covered; d_remaining; covered_work_capacity_scope; all_remaining_beneficiary_drivers; source_mode; source_version_valid_from_to; actual_zone_load_resource_homogeneity"
+      collection_method: "Machine operator and each terminal/remote provider component owner retain actual machine/meter and resource records under a_vend, including cooling/idle and actual refrigerant species/service. Collect full-period component execution/reservation, stored-byte-time, actual network traffic including retransmissions/control, staff time and occupied equipment area-time across all event types/services/users, not target-payment records alone. Match monitored clocks/calibrated meters/scale or area plans to exact contract/source coverage and hardware BOM ownership. Separate direct component vectors from residual, keep directly served users that consume residual in the matching denominator, and reconcile total B_c and all beneficiaries. Apply a_remote physical attribution first; allow event-rate reporting only with measured source-specific event homogeneity, exact residual event numerator/set equality and actual all-event counts. Record proof or reject that rate, never assume it. Require independently checked whole-hardware/component source disaggregation, all-user lifetime capacity-time and correction receipts; no whole-server plus included storage duplicate. Assemble complete terminal+remote X before one native/vector a_carry deduction. Aggregate through calc_remote/calc_pool/calc_current to A_vend/Q h with exact matched cohort intensity; missing component coverage remains incomplete."
+      unit: "h; component-native resource units"
+      frequency: "Continuous machine/meter logs; each service/event; annual lifetime true-up"
+      temporal_coverage: "Full declared cohort plus opening stock provenance and return/waste follow-up"
+      site_scope: "Actual identified machine/site/providers and all shared beneficiaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Named owner; original dated raw records; calibration and contract/component map; signed reconciliation, uncertainty and missing-data register"
+    - protocol_id: cp_storage
+      process_id: "retail"
+      flow_role: "bounded secure off-machine storage"
+      record_type: "foreground_record"
+      raw_fields: "site/storage-zone ID; occupied area; residence h; all occupants; quarantine; resources; independent machine exclusions; calibration; capital/lifetime; A_gross,store/A_C,store/A_T,store; X/V_C/V_T; component_ID; d_total; d_covered; d_remaining; covered_work_capacity_scope; all_remaining_beneficiary_drivers; source_mode; source_version_valid_from_to"
+      collection_method: "Warehouse custodian measures actual dedicated floor area and timestamps receipt/removal for all goods including quarantine; obtain signed exact space-service resource ledger. Trace heating/cooling/monitoring, premises, cleaning, pest/security and handling resources and meters independently of kiosk resources. Reconcile calibrated tape/area plans and logger clocks to closing stock. Aggregation method: a_storage, calc_pool/calc_current; A_store/Q m2*h per reference flow; absent only with documented no off-machine custody"
+      unit: "m2*h; component-native resource units"
+      frequency: "Each occupancy change; continuous storage conditions; monthly meter reconciliation"
+      temporal_coverage: "Full declared cohort plus opening stock provenance and return/waste follow-up"
+      site_scope: "Actual identified machine/site/providers and all shared beneficiaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Named owner; original dated raw records; calibration and contract/component map; signed reconciliation, uncertainty and missing-data register"
+    - protocol_id: cp_freight
+      process_id: "retail"
+      flow_role: "closed-tour road freight"
+      record_type: "foreground_record"
+      raw_fields: "tour/vehicle/depot/leg/segment and all beneficiary IDs; actual loaded/empty/failed/positioning distances and gross loads; operating B_op/D_op_k/d_k and exclusive component ownership; fuel/driver/actual wear-maintenance sources; independent vehicle/road capital manufacture-installation-retirement V_life and all-user lifetime vehicle-km L; direct/shared target leg vehicle-km k_target and segment k_target_s; included-maintenance disaggregation/exclusions; native A_gross,freight/A_C,freight/A_T,freight; X_op/C_vehicle/C_road/X_freight; waste-chain/U_i/H_i exclusions; correction receipts; component_ID; d_total; d_covered; d_remaining; covered_work_capacity_scope; all_remaining_beneficiary_drivers; source_mode; source_version_valid_from_to; vehicle_load_configuration; payload_mass_capacity_kg; effective_reserved_volume_capacity_m3; all_cargo_measured_kg_and_reserved_m3; capacity_validity_period; limiting_constraint_evidence; capacity_utilization_bounds; original_leg_constraint; paired_direct_covered_mass_volume; remaining_capacity_normalized_driver; co_limited_all_beneficiary_scenarios; constraint_sensitivity_and_uncertainty; w_jl; k_direct_jl; k_jl; remaining_capital_vehicle_km"
+      collection_method: "Transport manager reconciles calibrated actual gross/tare load records, dispatch manifests and odometer/GPS distances for every actual closed tour and road segment, including empty/failed/positioning legs and all other cargo. Supplier accounting owner signs an exclusive component map: operating fuel/driver/actual maintenance are distinct from independent lifetime vehicle/road manufacture/installation/retirement capital; source-included maintenance is disaggregated or removed from the competing numerator before charge. Retain all-user lifetime vehicle-km source totals, capacity/life updates/corrections and actual target leg/segment vehicle-km; reconcile direct and pooled empty legs and all loaded shares to actual total vehicle-km. Apply operating direct/residual capacity-normalized remaining-work allocation only to B_op, calculate independent capital shares by lifetime vehicle-km, then add once as calc_freight_resources before calc_current one C/T native/vector carry. A combined provider source lacking exact matching component/driver coverage is incomplete. Keep per-source heterogeneous vectors until summation, actual zero-output absolute ledgers and waste-chain/inherited-source exclusions; no assumed tour occurrence. Before the source period and every load/configuration change, carrier/source engineer verifies actual usable capacities, effective packing/stacking/reservations, full-cargo constraint evidence and all coherent scenarios, plus separately matched capital work/kilometres."
+      unit: "kg; km; tkm; component-native resource units; m3; dimensionless capacity ratio"
+      frequency: "Each actual tour/leg/load; annual capital update"
+      temporal_coverage: "Full declared cohort plus opening stock provenance and return/waste follow-up"
+      site_scope: "Actual identified machine/site/providers and all shared beneficiaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Named owner; original dated raw records; calibration and contract/component map; signed reconciliation, uncertainty and missing-data register"
+    - protocol_id: cp_waste
+      process_id: "retail"
+      flow_role: "discarded original medicine pack and final chain"
+      record_type: "foreground_record"
+      raw_fields: "original waste-pack ID; actual gross/tare kg; first chain-entry ID/kg; carrier/receiver/contract; stage/dispatch/return IDs; acceptance; unresolved stock; destruction evidence; every failed/partial-stage vector; exceptions exclusion map; actual_species_exchange_in_out; paired_transform_nodes; absolute_exception_target_vector"
+      collection_method: "Retail waste custodian weighs each secured original carrier using calibrated scale and actual container tare; recipient reconciles physical entry and all subsequent redispatch/return/stock/completion by stage. Audit actual authorized receiver final destruction and residual fate, not just collection receipt or supplier acceptance. Match complete-chain resources including containment, transport and actual treatment emissions to original entries; a damaged retained whole carrier is permitted only if all contents remain measured in that exact carrier. Identify separated children/spills and extend atomically before completeness. Aggregation method: calc_waste; W_kg/Q and E/Q kg per reference flow are distinct; final treatment outstanding is never zero"
+      unit: "kg; component-native resource units"
+      frequency: "Each generated/entry/stage/return/final-treatment event; follow outstanding responsibility to closure"
+      temporal_coverage: "Full declared cohort plus opening stock provenance and return/waste follow-up"
+      site_scope: "Actual identified machine/site/providers and all shared beneficiaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Named owner; original dated raw records; calibration and contract/component map; signed reconciliation, uncertainty and missing-data register"
+  calculation_rules:
+    - id: calc_q
+      applies_to: "retail_service"
+      rule: "Q = count(final_original_entitlement_IDs) after cp_stock acceptance and physical return follow-up; distinct original packs retained by customers only."
+      inputs:
+        - final_original_entitlement_IDs
+        - cp_stock
+        - jurisdiction
+        - competent_authority_document_ID
+        - original_legal_label_source_hash
+        - source_revision
+        - effective_from_to
+        - exact_pack_machine_site_applicability
+        - supplier_operator_authorization
+        - release_reviewer_decision_time
+        - conflicts_missingness_quarantine
+        - change_notice_traceability
+      output: "Q"
+      source_ids:
+        - who-storage2020
+    - id: calc_stock
+      applies_to: "goods"
+      rule: "O+P=G-R+C+T+W+L; N_cons=O+P-C-T. Reconcile original-ID sets under b_returns and a_goods, retaining unresolved L explicitly."
+      inputs:
+        - O
+        - P
+        - G
+        - R
+        - C
+        - T
+        - W
+        - L
+        - cp_stock
+      output: "N_cons"
+      source_ids:
+        - who-storage2020
+    - id: calc_goods
+      applies_to: "goods"
+      rule: "K_goods=sum_consumed(U_i+H_i)/N_cons; q_goods=N_cons/Q; q_goods*K_goods=sum_consumed(U_i+H_i)/Q. U_i follows calc_upstream and actual qualified g at dispatch; a_goods fixes original stage-native gates, as-released mass, pre-outcome campaigns and zero-output responsibility. Positive denominators required."
+      inputs:
+        - N_cons
+        - U_i
+        - H_i
+        - Q
+        - cp_goods
+      output: "q_goods; K_goods"
+      source_ids:
+        - ghg-product2011
+    - id: calc_pool
+      applies_to: "vending; storage; freight"
+      rule: "R_pool=B-sum_all(D_k); X_target=D_target+R_pool*d_target/sum_all(d_k), or already-attributed X_target. For vending/storage use a_vend/a_remote/a_storage exclusive physical component drivers. For freight this equation applies only to B_op/D_op_k/d_k, giving X_op_target; add independently lifetime-attributed capital only through calc_freight_resources. No completed source vector is reallocated a second time."
+      inputs:
+        - B
+        - D_k
+        - d_k
+        - B_op
+        - D_op_k
+        - cp_vending
+        - cp_storage
+        - cp_freight
+        - component_ID
+        - d_total
+        - d_covered
+        - d_remaining
+        - covered_work_capacity_scope
+        - all_remaining_beneficiary_drivers
+        - source_mode
+        - source_version_valid_from_to
+      output: "X_target; X_op_target"
+      source_ids:
+        - ghg-product2011
+    - id: calc_current
+      applies_to: "vending; storage; freight"
+      rule: "V_j=X_target,j-V_C,j-V_T,j; A_j=A_gross,j-A_C,j-A_T,j; K_j=V_j/A_j; q_j=A_j/Q; q_j*K_j=V_j/Q. Before this once-only a_carry deduction, assemble complete physical-component terminal/remote X for vending and X_freight_target=X_op_target+C_vehicle_target+C_road_target for freight. Keep source-version and native-activity/resource dimensions distinct; no capital or remote reallocation here. The K_j expression applies only for A_j>0. At A_j=0 use the exclusive independently attributed V_j/Q absolute component path under a_carry, preserving actual zero native activity and ownership; unknown target allocation remains incomplete."
+      inputs:
+        - X_target
+        - V_C
+        - V_T
+        - A_gross
+        - A_C
+        - A_T
+        - Q
+        - cp_stock
+        - cp_vending
+        - cp_storage
+        - cp_freight
+      output: "q_j; K_j"
+      source_ids:
+        - ghg-product2011
+    - id: calc_freight
+      applies_to: "freight"
+      rule: "A_gross,freight=sum(gross_kg_leg/1000*loaded_km_leg). Preserve each source/tour/segment. Empty/failed/positioning leg resources remain in B_op and independent capital k_target/L, never fictitious empty tkm. Use calc_freight_resources and a_freight exclusive operating/capital ownership before calc_current."
+      inputs:
+        - gross_kg_leg
+        - loaded_km_leg
+        - cp_freight
+      output: "A_gross,freight"
+      source_ids:
+        - ghg-product2011
+    - id: calc_waste
+      applies_to: "waste; waste_chain"
+      rule: "W_kg=sum(actual_gross_waste_kg-actual_weighing_container_tare_kg); E=sum(original_chain_entry_kg); q_waste=W_kg/Q; q_chain=E/Q; K_chain=V_chain/E. W_kg need not equal E until outstanding stocks/transfers close. Each physical stage is reconciled by incoming+opening=completed+returned+closing+measured_loss. The K_chain expression applies only for E>0. E=0 never divides; independently attributed disjoint exception components follow the absolute vector/Q path in a_waste. Actual compatible-state mass closure includes independently observed inward/outward species transfers and paired transformation nodes whenever they occur, not a generic measured-loss balance; unknown exchange/stock remains missing evidence, not zero."
+      inputs:
+        - actual_gross_waste_kg
+        - actual_weighing_container_tare_kg
+        - original_chain_entry_kg
+        - V_chain
+        - Q
+        - cp_waste
+        - actual_species_exchange_in_out
+        - paired_transform_nodes
+        - absolute_exception_target_vector
+      output: "W_kg; E; q_waste; q_chain; K_chain"
+      source_ids:
+        - who-storage2020
+    - id: calc_upstream
+      applies_to: "goods"
+      rule: "m_s_k=gross_s_k-weighing_vessel_tare_s_k-packaging_tare_s_k in actual as-released kg; R_s=B_s-sum_all(D_s_k); X_s_k=D_s_k+R_s*d_remaining_s_k/sum_all_qualified(d_remaining_s_k), with d_remaining_s_k the matched remaining mass demand only for the causally comparable fixed common-gate component in a_goods; other admitted sources use its fixed causal/economic branch. Trace each intermediate transfer/yield and accepted production X_s_k through the disjoint actual stock/dispatch vector closure in a_goods once; only U_actual_dispatch/g gives U_pack for those same actual qualified complete-pack dispatch IDs g>0. Failed/retry resources and zero-output absolute responsibility follow the timestamped pre-outcome campaign; no final retail Q or API-strength stage denominator."
+      inputs:
+        - gross_s_k
+        - weighing_vessel_tare_s_k
+        - packaging_tare_s_k
+        - B_s
+        - D_s_k
+        - qualified_gate_status
+        - stage_transfer_yield
+        - g
+        - pre_outcome_campaign_links
+        - cp_goods
+        - component_ID
+        - d_total
+        - d_covered
+        - d_remaining
+        - covered_work_capacity_scope
+        - all_remaining_beneficiary_drivers
+        - source_mode
+        - source_version_valid_from_to
+        - stage_common_gate
+        - all_output_function_state_quantity
+        - physical_causal_relation
+        - physical_inapplicability_evidence
+        - fixed_allocation_formula
+        - all_output_gate_values
+        - matched_price_year_currency
+        - allocation_reviewer_decision
+        - allocation_valid_from_to
+        - source_version
+        - V_open_stage
+        - V_current_stage
+        - V_close_stage
+        - V_WIP_stage
+        - V_transfer_stage
+        - V_dispatch_stage
+        - D_dispatch_stage
+        - original_stock_dispatch_IDs
+        - economic_output_quantity_nonnegative
+        - useful_zero_price_register
+        - negative_value_classification
+        - economic_total_gate_value
+        - zero_residual_no_division
+        - d_remaining_s_k
+        - U_actual_dispatch
+      output: "m_s_k; X_s_k; U_pack"
+      source_ids:
+        - ghg-product2011
+    - id: calc_remote
+      applies_to: "vending"
+      rule: "R_c=B_c-sum_all(D_c_u); X_c_target=D_c_target+R_c*d_c_target/sum_all(d_c_u). Use actual a_remote component-specific physical drivers across all event/non-event users. R_c_t=R_c*sum_E_c_t(d_c_u)/sum_all(d_c_u), with other-type/non-event users in the all-user physical denominator. An optional rate_c_t=R_c_t/n_all_c_t and X_c_target_t=D_c_target_t+rate_c_t*n_target_c_t is admitted only after physical type allocation and the exact homogeneous residual/event-set proof; otherwise retain physical X_c_target. Sum mutually exclusive complete terminal/remote component X once before calc_current."
+      inputs:
+        - B_c
+        - D_c_u
+        - d_c_u
+        - E_c_t
+        - n_all_c_t
+        - n_target_c_t
+        - homogeneity_event_set_proof
+        - cp_vending
+        - component_ID
+        - d_total
+        - d_covered
+        - d_remaining
+        - covered_work_capacity_scope
+        - all_remaining_beneficiary_drivers
+        - source_mode
+        - source_version_valid_from_to
+      output: "X_c_target; X_vending_target"
+      source_ids:
+        - ghg-product2011
+    - id: calc_freight_resources
+      applies_to: "freight"
+      rule: "R_op=B_op-sum_all(D_op_k); X_op_target=D_op_target+R_op*d_target/sum_all(d_k), or already-attributed X_op_target. Derive reconciled target loaded/empty/segment vehicle-km k_target/k_target_s exactly under a_freight. C_vehicle_target=V_vehicle_life*k_target/L_vehicle_all; C_road_target=sum_segments(V_road_life_s*k_target_s/L_road_all_s); X_freight_target=X_op_target+C_vehicle_target+C_road_target. Capital vectors enter once after operating allocation, never again in B_op or a loaded-tkm fraction; exclusive maintenance/source coverage precedes summation and one calc_current carry."
+      inputs:
+        - B_op
+        - D_op_k
+        - d_k
+        - k_target
+        - k_target_s
+        - V_vehicle_life
+        - L_vehicle_all
+        - V_road_life_s
+        - L_road_all_s
+        - component_ownership_map
+        - cp_freight
+        - component_ID
+        - d_total
+        - d_covered
+        - d_remaining
+        - covered_work_capacity_scope
+        - all_remaining_beneficiary_drivers
+        - source_mode
+        - source_version_valid_from_to
+        - vehicle_load_configuration
+        - payload_mass_capacity_kg
+        - effective_reserved_volume_capacity_m3
+        - all_cargo_measured_kg_and_reserved_m3
+        - capacity_validity_period
+        - limiting_constraint_evidence
+        - capacity_utilization_bounds
+        - original_leg_constraint
+        - paired_direct_covered_mass_volume
+        - remaining_capacity_normalized_driver
+        - co_limited_all_beneficiary_scenarios
+        - constraint_sensitivity_and_uncertainty
+        - w_jl
+        - k_direct_jl
+        - k_jl
+        - remaining_capital_vehicle_km
+      output: "X_op_target; C_vehicle_target; C_road_target; X_freight_target"
+      source_ids:
+        - ghg-product2011
+  data_quality_requirements:
+    - id: q_identity
+      applies_to: "retail"
+      requirement: "Verify each exact original pack configuration, local vending eligibility, label storage limits, actual machine capability and intact handoff; retain uncertainty and excluded configurations. Example label and vendor do not establish class-wide numeric limits or legal approval."
+      evidence: "cp_stock/cp_goods/cp_vending/cp_storage/cp_freight/cp_waste raw records, exact source coverage and reconciliation"
+    - id: q_balance
+      applies_to: "retail"
+      requirement: "Require original-ID physical closure, separate monetary ledger, one final entitlement and explicit W/L. Unknown losses are investigated and remain uncertainty; do not report an unmeasured emission as zero or infer equal mass implies no opposing exchanges. This method does not calculate chemical species loss from net pack mass."
+      evidence: "cp_stock/cp_goods/cp_vending/cp_storage/cp_freight/cp_waste raw records, exact source coverage and reconciliation"
+    - id: q_resources
+      applies_to: "retail"
+      requirement: "Every actual component has one owner and complete coverage/exclusion map. Native activity and resource vectors have different dimensions; retain exact source/version, all-beneficiary and lifetime drivers, current C/T carries and independently checked provider scope. Missing remote/cooling/transport/final-waste resources makes the dataset incomplete."
+      evidence: "cp_stock/cp_goods/cp_vending/cp_storage/cp_freight/cp_waste raw records, exact source coverage and reconciliation"
+    - id: q_measure
+      applies_to: "retail"
+      requirement: "Retain raw dated records, instrument ID/calibration, owner signatures, clock/time-zone alignment, scale/container tare and meter coverage. Report period/site representativeness, measurement uncertainty and unresolved stock. No fixed yield, mass, power, leakage, distance, lifetime or routine-test factor is supplied here."
+      evidence: "cp_stock/cp_goods/cp_vending/cp_storage/cp_freight/cp_waste raw records, exact source coverage and reconciliation"
+    - id: q_absence
+      applies_to: "retail"
+      requirement: "Conditional storage/freight/waste or electronic events are absent only with signed actual process maps and full-period records demonstrating no such boundary event, not missing invoices or empty cells. New physical streams require concrete atomic cards and exact completion evidence before a complete claim."
+      evidence: "cp_stock/cp_goods/cp_vending/cp_storage/cp_freight/cp_waste raw records, exact source coverage and reconciliation"
+    - id: q_binding
+      applies_to: "retail"
+      requirement: "All concrete flow UUIDs are unverified candidates. Before binding independently acquire an actual official direct response and raw hash/time/status receipt; check exact EN/ZH name, product/waste/elementary type, object/configuration/state, medium, native property and unit and dataset applicability. Historical official count-property/item-unit support establishes only those support identities, never a concrete medicine/service/waste binding."
+      evidence: "cp_stock/cp_goods/cp_vending/cp_storage/cp_freight/cp_waste raw records, exact source coverage and reconciliation"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "retail"
+    rule: "Require declared covered class and every qualifier, original-ID stock closure, Q>0 for normalized results and unique final entitlement. Verify cohort return follow-up and material physical versus monetary events."
+    source_ids: []
+  - rule_id: v_resources
+    applies_to: "retail"
+    rule: "All cards use their native numerator/Q and exact source intensity once. Verify goods U/H versus current V separation; direct/residual/already-attributed paths, C/T and remote deductions, all-user lifetime true-up and complete resource ownership. No incomplete service, inferred absence or missing final waste is a complete LCA."
+    source_ids: []
+  - rule_id: v_identity
+    applies_to: "retail"
+    rule: "No concrete UUID may be claimed until q_binding is fulfilled per exact instance; keep every absent row UUID explicit. Mechanical projection/quantity checks do not establish scientific, legal, translation or publication approval."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Retail service foreground with embedded exact finished-goods and bounded-provider sources"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Exact declared medicine/pack/configuration/site/period retail contribution with disclosed gaps"
+  excluded_use: "Dose/treatment equivalence, local sales permission, whole CPC leaf coverage, clinical advice or unverified complete impact assertion"
+  required_metadata: "All reference qualifiers, original-ID and resource source versions, current/inherited ownership, service component contracts/native drivers, final waste chain"
+  required_quality_disclosure: "Measurement and coverage uncertainty, gaps, lost/unresolved stock, historical support-only UUID evidence and unbound concrete identities"
+  update_trigger: "Medicine/pack/machine/site/label/legal category/provider/route change, recall, source correction, annual lifetime revision or final waste closure"
+data_sources:
+  - id: "unsd-cpc62473"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62473"
+    used_for: "CPC3.0 subclass covers trade related to pharmaceutical goods group352; narrower class only."
+  - id: "unsd-cpc624"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/624"
+    used_for: "Vending, market stalls and direct sales are included; not all are authored here."
+  - id: "pharmabox-models"
+    type: "handbook"
+    reference: "https://pharmabox.com/en/models/"
+    used_for: "Primary actual automated retail machinery: original packs, cooling, telemetry and flexible payment; broader models, no numeric LCI adopted."
+  - id: "pharmabox-products"
+    type: "handbook"
+    reference: "https://pharmabox.com/en/our-products/"
+    used_for: "Primary OTC retail route/assortment only; wider personal-care/beauty items excluded here."
+  - id: "dailymed-tablet"
+    type: "official_guidance"
+    reference: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a665e64-9f30-be37-4a83-38789f1f1e89"
+    used_for: "Manufacturer-submitted OTC oral tablet label, package/strength/storage example only; no brand requirement, universal temperature or measured pack inventory."
+  - id: "who-storage2020"
+    type: "official_guidance"
+    reference: "https://www.who.int/docs/default-source/medicines/norms-and-standards/guidelines/distribution/trs1025-annex7-(1).pdf"
+    used_for: "WHO TRS1025 Annex7 sections9,12,13,18: quarantine, documented conditional returns, label storage, records and safe destruction. Excludes patient dispensing; local law and actual label remain required."
+  - id: "ghg-product2011"
+    type: "standard"
+    reference: "https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Service unit/boundary and subdivision/physical allocation principles, chapters6/7/9; exact cohort, component and lifetime drivers are authored method, not published factors; full LCA impacts require complete sources. Chapter9/Box9.1 supports demonstrated physical causality, intrinsic nonphysical whole-pool economics and limiting carriage mass/volume; exact price/capacity/stock policies here are candidate implementation, not empirical formulas."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:e102631f835430519395668f381a919ba3f15d00e2361a1b860477b771eed956"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4951"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4951
+          line: 54
+          column: 1
+        end:
+          offset: 10493
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Release-eligible original finished packs in identified retail custody with U_i/H_i and condition records |\n| starting_condition_role | Receipt gate for foreground; inherited manufacture/custody remains counted |\n| product_classification_scope | Narrower automated vending of pharmaceutical goods within CPC3.0 62473 |\n| recursive_input_rule | Carry original-ID source vectors once; no recursive invocation of retail service for internal load/jam/return |\n| upstream_dataset_requirement | Exact finished goods and complete bounded service sources, verified actual resource coverage and explicit gaps |\n| disclosure | Original configuration, local eligibility, storage/custody gates, cohort return follow-up, all source exclusions/carries and unfinished waste |\n\n| rule_id | Applies to | Rule |\n| --- | --- | --- |\n| b_gates | retail | Start with release-eligible original packs received into the identified retail custody cohort; record original manufacture and inherited pre-cohort resources without recreating them. Cover off-machine storage, replenishment, vending, cooling, payment, telemetry, cleaning, maintenance, failures, returns, recalls and retail waste final treatment. End at the final qualified handoff and the declared closing inventory/return follow-up date, while retaining final waste-chain responsibility. Consumer medicine use and posthandoff normal consumer waste are outside this retail service. |\n| b_accept | retail | Only an original pack with verified identity/strength/form/count, batch/expiry, intact tamper protection, authorized source, recorded labelled storage history and actual confirmed customer pickup qualifies. FEFO and quarantine records are required. An attempted vend, payment authorization, jam, refund, internal move, expired/recall/quarantined pack or destructive sample is not qualified output. No routine laboratory test is asserted. Missing required safety/identity evidence blocks release rather than becoming zero. |\n| b_returns | retail | Maintain a closed original-pack ledger: O+P=G-R+C+T+W+L, with O opening external-custody stock and P new receipts disjoint; G gross customer outward physical packs; R actual physical returns from those G; C closing stock, T other outward custody transfers, W documented removed waste-pack IDs and L lost/unreconciled original IDs. Terminal states C/T/W/L and finally retained IDs are disjoint; incoming IDs naturally underlie outgoing states. A refund alone changes no physical state. A retained pack counts in Q when its original final entitlement met the acceptance gate; no retrospective disqualification from a monetary refund alone. Each retained physical pack belongs to exactly one final original entitlement. Returns received from those G are internal to the closed cohort, never an externally manufactured returned-pack input. |\n| b_return_gate | retail | Quarantine every customer-returned pack immediately, preserve required storage and record status/decision. This narrow method does not restock any pack after customer possession: route it to documented supplier custody or final treatment. This is an authored conservative boundary; WHO allows return to sale only after certain satisfactory quality and authorized critical assessment, not an absolute WHO ban. Jammed packs never possessed by customers may reenter only after documented storage/seal/identity reinspection and release. Damaged returned packs never inherit an intact-goods input card. |\n| b_services | retail | The three admitted bounded services are exact vending-machine operation (h), off-machine secure medicine storage (m2*h) and closed-tour road freight (tkm). An internal or purchased provider dataset must bind an actual signed accounting/service specification, component IDs, machine/site/provider/period, native activity, complete source resource ledger, start/end gate and independently checked coverage. Monetary price is never activity. Do not substitute an unspecified Items service, a directory search hit or a marketing claim. If complete service coverage is unavailable, the dataset remains incomplete and cannot replace missing resources with zero. |\n| b_atomic | retail | Original pack manufacture includes its exact medicine, bottle/blister, carton, closure, leaflet and tamper components already owned by that complete source. Do not add its API, excipients or contained packaging again. No extra carrier bag is assumed. Waste is the discarded original medicine pack, secured as one measurable carrier including its contents and original packaging; include exact added containment in the waste-chain source. A leakage, separated fraction, spill or cleaning residue outside this carrier requires a separately identified and measured extension before claiming completeness; no unrecorded environmental release or generic mixed-waste substitution. |\n| b_waste | retail | Waste generation, initial service-chain entry E, individual physical redispatch/receiver return and completed final-treatment acceptance are separate ledgers. One exact authorized carrier/receiver treatment contract may cover the complete secured pack chain; charge E/Q once for each original chain entry, never again for rejection/re-delivery/internal stages. Record unresolved custody stock and all failed/partial-stage resources. A supplier custody transfer can close T physically but cannot prove destruction or extinguish outstanding final-treatment responsibility. |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 8
+              column: 1
+            end:
+              offset: 325
+              line: 8
+              column: 79
+          text: "# Automated vending retail of factory-sealed nonprescription oral tablet packs"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4951
+              line: 54
+              column: 1
+            end:
+              offset: 4972
+              line: 54
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16091"
+      family: "allocation"
+      span:
+        start:
+          offset: 16091
+          line: 202
+          column: 1
+        end:
+          offset: 39482
+          line: 216
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule |\n| --- | --- | --- |\n| a_goods | retail | N_cons=O+P-C-T counts original IDs finally retained or causally consumed in W/L, with C/T disjoint and deducted once. The original complete-pack source ends at actual manufacturing dispatch release of g qualified complete original packs of the same declared formulation/strength/count/pack configuration; it covers the actual verified upstream material/API/excipient routes, actual tablet-making stages, packaging, quality-release resources and dispatch gate, not a presumed recipe. Each actual stage s has an immutable route/stage/campaign/common-gate identity and its own input/output native units, state/composition, acceptance and release condition. First subdivide resource components by actual physical causation; keep independent intermediate/API/material amounts, transfer stocks, yields and rework loops. For an unavoidable shared component use a_pool with qualified common-gate stage product/material as-released net mass m_s_k in kg, excluding disjoint external weighing-vessel tare and remaining product-packaging tare with nonoverlapping tare IDs, over all qualified beneficiaries k released at that gate under the same declared conditioning basis. D_s_k denotes only independently traced qualified-beneficiary direct resources, removed with exactly their same-component covered demand under a_pool; directly served qualified output retains any unmatched shared-component demand. Reject/failure/rework-specific vectors remain in B_s residual of the predefined causal campaign, never removed as if they were direct qualified-output vectors that lose responsibility. This mass pool is admitted only with independently demonstrated exact-stage component resource-throughput comparability per kg as well as compatible material state/composition/conditioning/function. Similar ingredients/state alone do not prove reaction/dispersion/drying/resource demand. Otherwise use the fixed source-causal/intrinsic-inapplicability hierarchy below, never final retail Q, pack count, API strength or an unreviewed mass proxy. This method fixes the actual as-released condition and uses no dry conversion or assumed oven-dry state; dry-only source factors without matched as-released records remain unavailable. Any proposed dry conversion requires a separately reviewed source-method change with validated matrix-specific moisture/other-volatile method, conditioning and sample ownership, not a modeller substitution. Rejects/rework are not qualified denominator output; all failed/retry/idle resources remain owned by the predefined causal same-route/stage/gate/formulation campaign. Declare and timestamp campaign, retry and zero-output successor links before the first outcome; do not reset to a successful attempt or choose unrelated later production. For zero qualified mass keep absolute vectors and the prelinked same-configuration campaign responsibility until positive qualified output; no factor otherwise. Roll each accepted stage share through independently measured intermediate transfers into qualified dispatch packs once; U_i is its complete original pack share per actual g>0, including prior losses and constituent packaging once. H_i is inherited earlier-custody resources. K_goods=sum_consumed(U_i+H_i)/N_cons; goods amount N_cons/Q. Current retail vectors never enter K_goods; C/T carry U_i/H_i with original IDs, not current wet mass or price. This candidate PCR fixes GHG Product chapter 9 source admission: direct/subdivide first, then a source-specific established physical model with actual causal resource/output relations, formula/units, all actual useful-output quantities/states/functions and independently reviewed applicability, fixed for every source output/purchaser/version before admission. If an inseparable different-function common pool intrinsically cannot establish or use a representative physical relation, allocate its entire residual economically: X_k=Direct_k+R*q_k*p_k/sum_all(q*p), with actual common-gate nonnegative useful quantities and verified nonnegative quantity-weighted net common-gate unit values over the matched twelve-month production year, common currency/base date and evidenced downstream-cost deductions. Confirmed useful zero-price outputs/stock stay in the full register at zero weight; unknown/unclassified zero or negative values require evidence, negative-price disposal retains waste/treatment responsibility with no product credit. R=0 uses direct vectors without a fraction; positive R with nonpositive/unknown total gate value remains absolute and incomplete, no invented price/equal shares. Missing obtainable physical records, q or values is an instance gap, not fallback permission. Source engineer/custodian and independent reviewer bind the method, primary causal/inapplicability evidence and validity/version with uncertainty/sensitivity; exact window/all-vector implementation is PCR policy, not a pharmaceutical empirical model. Every branch reconciles V_dispatch_stage=V_open_stage+V_current_stage-V_close_stage-V_WIP_stage-V_transfer_stage over disjoint original stage/gate/state/version stock sets, after allocating campaign production over all actual qualified output including retained finished stock. Only actual corresponding dispatch D_dispatch_stage>0 divides that vector; final complete-pack dispatch uses those same original pack IDs g. No whole-production numerator/smaller dispatch denominator, double-allocated opening stock or current-mass proxy. Preserve all existing pre-outcome stage/retry/successor links, losses/rework and all-zero-campaign responsibility. |\n| a_pool | retail | For each source component, B is its complete actual resource vector; D_k are disjoint independently traced direct beneficiary vectors; R_pool=B-sum_all(D_k). X_target=D_target+R_pool*d_target/sum_all(d_k). All beneficiaries, idle/setup/failure resources and discarded stock remain in B and the driver universe. Direct and residual paths are mutually exclusive. An already attributed provider vector uses X_target directly and receives no second driver fraction. Unexplained residuals, zero driver with positive resources or missing all-beneficiary records are incomplete. Every residual d is remaining physical demand d_remaining=d_total-d_covered, with independent same-component direct-covered work/capacity evidence. Fully covered scopes leave residual demand, partial direct scopes retain unmatched demand, and directly metered work still using distinct base/capital retains that component driver. Resource/cost share is not covered-demand evidence. Keep all gross/direct/remaining records and complete remaining beneficiary population; an already-residual source is not deducted again. R=0 uses direct vectors without division; positive R with zero/unknown remaining denominator retains absolute responsibility and incomplete allocation. |\n| a_vend | retail | Vending service covers exact machine operation and lifecycle: electricity including cooling/lighting/standby, actual refrigerant charge/leak/recovery, complete machinery/BOM, site installation/retirement, maintenance, person-time, cleaning water/each agent, waste, occupied site and terminal plus remote telemetry/payment resources. Each actual component has one coverage/owner ID. Subdivide event-specific direct work first. Shared on-machine fixed operation and occupied site use configured lane volume multiplied by residence time over all goods; allocate empty/idle volume-time within the closed campaign to all occupying goods by their occupied volume-time. Motor-cycle operation uses actual logged cycles including failures. Remote network/server/storage, staff and premises components use a_remote physical drivers and all beneficiaries, never lane occupancy or generic elapsed machine time. Native A_gross,vend is actual attributed machine hours under the lane-volume-time driver; a_carry supplies remaining A_vend, while K_vend=V_vend/A_vend is an exact matched cohort intensity assembled from independently attributed component vectors, not a claim that every component follows the hour driver. No rated-power/price shortcut; missing component coverage is incomplete. For shared cooling/conditioning energy and consumables, lane-volume residence is admissible only for independently evidenced homogeneous component demand across the actual zones, loading states and control configuration. Metered attributable component energy/resource comes first; otherwise use actual validated component-load records in the declared control interval, with measured all-beneficiary demand fixed before results. No elapsed-hour/volume label proves equal cooling load. Keep native machine hours, capital/space capacity-time and a_remote drivers separate. |\n| a_remote | retail | Collect complete source-component gross pools B_c across every event type, telemetry service and other nonpayment user, including failed events and idle/setup resources. Map each distinct terminal/remote component once, retaining exact activity and source versions. Remove every independently traced direct vector D_c_u from the residual only: R_c=B_c-sum_all(D_c_u); X_c_target=D_c_target+R_c*d_c_target/sum_all(d_c_u). Direct-work beneficiaries that also consume residual service remain in the matching d denominator. Fix d before allocation by actual component: execution core-hours for metered compute work; reserved core-hours for provisioned/idle compute; stored byte-hours for storage operation; measured transferred bytes including retransmissions/control traffic for network operation; actual staff person-hours; actual equipment occupied premises area-hours. Separate execution/reservation resource pools so one component is not charged by both. Attribute premises to equipment by measured occupied area-time, then to all equipment users by the same verified component capacity-time shares. Hardware manufacture/installation/retirement uses all-user lifetime provisioned component capacity-time: processor core-hours, memory/storage byte-hours and network bandwidth-capacity-hours, with a complete BOM ownership/disaggregation map; whole hardware includes BOM/storage and cannot coexist with another charge for included parts. A whole-machine source may use a verified homogeneous fixed CPU/memory/storage provisioning-slot configuration and all-user lifetime slot-hours; heterogeneous provisioning requires actual independently verified component-source disaggregation, otherwise coverage is incomplete. No price or arbitrary weights substitute. Only after physical component allocation define the residual share of exact typed event set E_c_t: R_c_t=R_c*sum_E_c_t(d_c_u)/sum_all(d_c_u); all non-event and other-type users remain in the full denominator. An event rate R_c_t/n_all_c_t is permitted only when actual measured residual physical work per event is demonstrated homogeneous, numerator coverage equals precisely that event set and every beneficiary event, including directly served events using residual work, is in n_all_c_t. Other event types/non-event services keep their own physically allocated shares. Otherwise use physical X_c_target directly, not an event rate. Keep authorization/capture/refusal/reversal/refund distinct, no cross-type count denominator. Zero drivers with positive resources retain absolute responsibility in the predefined causal component campaign, not zero. Assemble complete terminal and remote X once before a_carry C/T deduction; vending h remains only its exact matching service intensity reference. Missing provider resources/homogeneity/beneficiary proof blocks availability. |\n| a_storage | retail | Off-machine secure storage is a distinct measured area-time service including premises/capital, actual temperature/humidity control and monitoring equipment, energy, cleaning, pest/security operation, handling/person-time, maintenance and storage waste. Its machine footprint and resources are disjoint from vending service. Native A_gross,store=sum(occupied floor area*h) attributable to the cohort; shared corridors/idle areas are allocated across all occupants by occupied area-time using a_pool. Include quarantine and expired stock residence. Do not invent a shop or equate simultaneous distinct assets with duplication. |\n| a_freight | retail | Close each actual depot-to-depot road tour and retain all loaded, empty, failed, return and positioning legs and all cargo beneficiaries. A_gross,freight=sum(actual target gross tonnes*loaded leg km). Split exclusive component ownership before calculation. Tour operating B_op contains fuel/upstream fuel, driver work, actual wear/maintenance and other exact owned operating components; vehicle/road manufacture, installation and retirement capital are excluded. For operating resources R_op=B_op-sum_all(D_op_k); X_op_target=D_op_target+R_op*d_target/sum_all(d_k), d=all-beneficiary capacity-normalized remaining loaded work fixed below over the closed tour. Already-attributed operating sources use their X_op_target without a second fraction. Independently attribute capital by all-user lifetime vehicle-km: each loaded-leg target vehicle-km follows the fixed actual limiting-dimension capacity share below; target-only traced legs are direct. For shared empty/positioning legs, first trace causal direct target legs, then allocate only remaining leg vehicle-km across all closed-tour beneficiaries by their measured capacity-normalized remaining work for that capital component, not by a second operating-resource share. Keep segment-specific target road vehicle-km. These shares reconcile to all actual vehicle-km without duplicate direct/residual legs. C_vehicle_target=V_vehicle_life*k_target/L_vehicle_all; C_road_target=sum_segments(V_road_life_s*k_target_s/L_road_all_s). Lifetime denominators include all vehicle/road users, not only this tour. X_freight_target=X_op_target+C_vehicle_target+C_road_target; add these already attributed capital vectors once after tour operating allocation, with no loaded-tkm reallocation of capital. Ownership map assigns each maintenance component to one operating source only; maintenance included by a capital/combined source must be disaggregated or removed from the other numerator before charge. A combined source is usable only with exact component disaggregation and matching operating/lifetime driver coverage, never two allocations of the same vector. Keep source/tour/segment vectors separate until summation, exclude waste-chain-owned transport and inherited U_i/H_i transport, and apply one a_carry deduction to completed X. Empty/zero-output tours retain absolute causal resources when a positive matching denominator is unavailable; no assumed distance or universal axle exponent. For capital cargo attribution retain lifetime vehicle/road km denominators unchanged. On each loaded leg use the full-load limiting dimension already fixed before direct removal. Let w_jl be that capital component remaining normalized occupied/reserved mass or volume (m_remaining,jl/M_cap,l or v_remaining,jl/V_cap,l). Independently traced direct vehicle-km and exactly covered capital work leave the same residual scope: k_jl=k_direct_jl+(km_l-sum_all k_direct_jl)*w_jl/sum_all w_jl. For each shared empty/positioning leg, use its remaining vehicle-km multiplied by each tour beneficiary sum_l d_jl/sum_all_jl d_jl, after paired capital-direct scope removal. Do not remove a cargo capital driver merely because its fuel was metered. Keep exact loaded/empty direct km, all beneficiaries and segment membership; sum_j k_jl=km_l for every leg and all target segment km feed existing C_vehicle/C_road lifetime formulas once. Positive residual vehicle-km with zero/unknown remaining demand is absolute/incomplete; coherent unresolved capacity scenarios use the same all-beneficiary constraints for operating and relevant capital attribution and preserve source correlation, never selected lower endpoints. GHG Product Box 9.1 supports mass or volume according to the actual limiting carriage factor; the following cross-leg algorithm is this candidate PCR policy, not an empirically validated GHG formula. Before the source period fix vehicle/load configuration, evidenced usable payload mass capacity M_cap (kg), effective reservable loading volume V_cap (m3), packing/stacking restrictions and measurement uncertainty; verify applicability at every loading/configuration change. Retain every beneficiary actual gross carried m_jl and nonoverlapping effective occupied/reserved v_jl on each loaded leg l, including justified physically unavailable packing space, with owner and original reservation records; no generic density or nominal medicine-package envelope substitutes. Compute full-load utilization r_m,l=sum_j m_jl/M_cap,l and r_v,l=sum_j v_jl/V_cap,l before any direct-resource removal. If their uncertainty intervals distinguish the larger ratio, that ratio fixes the leg limiting dimension, including underfilled legs; it is never selected by the lower result. For a mass-controlled leg define d_jl=(m_remaining,jl/M_cap,l)*km_l; for a volume-controlled leg define d_jl=(v_remaining,jl/V_cap,l)*km_l. Covered mass/volume must be independently evidenced for that same component/direct-covered cargo-work scope; partial direct attribution subtracts only its matched covered work, full coverage leaves no residual work, and separately shared vehicle/base capacity retains its own still-used driver. Do not infer covered work from burden/cost shares or change the original full-load constraint after removing direct slices. Sum d_capacity_j=sum_l d_jl: both branches are capacity-normalized km, so never add kg*km and m3*km. Empty legs contribute actual resources to the fixed closed tour but no fictitious payload driver. Both constraints simultaneously binding or not distinguishable within uncertainty require both complete mass- and volume-controlled allocations for each affected leg: if every beneficiary fraction agrees, use that common share; otherwise preserve the finite set of consistent all-beneficiary leg scenarios and its result bounds as the fixed constraint-uncertainty output. Each scenario uses one identical leg constraint for all beneficiaries and satisfies component sum_j X_j=B; no purchaser chooses an endpoint, no arbitrary 50/50 mix and no unique scalar is claimed from unresolved constraint effects. Known underfilled capacity alone is not missing data; missing capacities, reservations, coverage or a load configuration not represented by mass/volume records is an explicit instance-evidence gap. Incompatible/overlapping capacity or load records require reconciliation, not invented utilization. A zero-loaded responsible tour retains its existing absolute vector/ownership rule. Use the capacity rule to allocate only B_op operating residuals. Apply a_carry once after adding separately lifetime-attributed vehicle/road capital to each complete scenario, retaining unchanged native A_gross,freight and exact calc_current service conversion; propagate joint bounds and retain source version/period across all purchasers. Every scenario is one complete tour-wide assignment, with common source/measurement covariance and correlations across legs, outputs and beneficiaries retained. Do not assemble per-product or per-leg favourable endpoints from different scenarios as though they formed one feasible allocation. Two complete constraint scenarios require complete measurements for both; ordinary missing observations are not scenario uncertainty. |\n| a_lifetime | retail | Keep distinct capital manufacture/installation/retirement vectors and actual operating/maintenance vectors for every machine, premises, monitor, server, vehicle and road; do not charge a maintenance component again when owned by another source. Any source-included maintenance requires exact component disaggregation/exclusion before a second source is considered. Capital uses its documented all-user lifetime physical denominator once: machine occupied lane-volume-hours, premises area-hours, remote component capacity-time fixed in a_remote, and vehicle/road vehicle-km fixed independently in a_freight. The capacity-normalized tour driver allocates freight operating residuals; native loaded tkm is activity only and never reallocates an already attributed lifetime capital vector. Record acquired capacity and expected actual configuration service life/utilization; retain idle/setup resources, update at least annually and at retirement. Recalculate all affected prior beneficiaries on revised lifetime totals using source-version correction receipts and traceable true-up, never only the final cohort. Zero-use assets retain absolute causal campaign responsibility until positive matching physical output/driver; no normalized factor with zero denominator. Complete source coverage plus the exclusive component ownership map, rather than a second generic lifecycle factor, establishes completeness. |\n| a_carry | retail | For each current retail service component assign X_target to original IDs using its specified physical driver including waste/loss IDs. Carry current vectors V_C and V_T with disjoint closing/other-transfer IDs exactly once; V_j=X_target,j-V_C,j-V_T,j is the current resource vector remaining with qualified and causally consumed W/L IDs. Assemble complete payment/remote coverage before this deduction. Preserve each source-version intensity and native activity allocation in the carry ledger; no second deduction from goods manufacture or a separate utility row. Carry source-matched native activities with the same original C/T IDs: A_j=A_gross,j-A_C,j-A_T,j, where A_gross,j is the raw target activity and A_C,j/A_T,j are disjoint outgoing original-ID shares under the prescribed driver. A_j is the remaining actual native activity for retained and causally consumed W/L IDs; service intensity K_j=V_j/A_j and amount A_j/Q give V_j/Q once. This is a declared exact cohort-specific intensity, never an interchangeable supplier average. If A_j=0 and the target V_j is independently attributed and complete, retain the exclusive absolute component vector V_j/Q with its original responsible cohort and source receipt; never divide by A_j, invent activity or defer it to later sales. If attribution itself is unknown, retain absolute responsibility and incomplete allocation. The positive-A_j factor path and absolute path are mutually exclusive. Q=0 yields absolute ledgers only, no normalized service. |\n| a_waste | retail | K_chain=V_chain/E is the complete exact-contract vector for all original entries, including each owned rejection/partial/failed stage, containment, transport, destruction emissions and residual management; E counts original entry kg once, not accepted-stage kg or each dispatch. Charge E/Q kg. Any exceptional zero-entry vector must have explicit chain/stage/component IDs excluded from every charged numerator, and, when independently attributed, is charged only as its absolute target vector/Q while retaining original-stage responsibility; no positive-entry activity is invented. Unattributed resources remain absolute and incomplete, and no vector is charged both ways. Retained waste stock and supplier transfer remain outstanding through verified final treatment and resource closure. No avoided-treatment or recycling credit is assumed. |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 8
+              column: 1
+            end:
+              offset: 325
+              line: 8
+              column: 79
+          text: "# Automated vending retail of factory-sealed nonprescription oral tablet packs"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16091
+              line: 202
+              column: 1
+            end:
+              offset: 16131
+              line: 202
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_66217"
+      family: "validation"
+      span:
+        start:
+          offset: 66217
+          line: 255
+          column: 1
+        end:
+          offset: 67140
+          line: 263
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule |\n| --- | --- | --- |\n| v_scope | retail | Require declared covered class and every qualifier, original-ID stock closure, Q>0 for normalized results and unique final entitlement. Verify cohort return follow-up and material physical versus monetary events. |\n| v_resources | retail | All cards use their native numerator/Q and exact source intensity once. Verify goods U/H versus current V separation; direct/residual/already-attributed paths, C/T and remote deductions, all-user lifetime true-up and complete resource ownership. No incomplete service, inferred absence or missing final waste is a complete LCA. |\n| v_identity | retail | No concrete UUID may be claimed until q_binding is fulfilled per exact instance; keep every absent row UUID explicit. Mechanical projection/quantity checks do not establish scientific, legal, translation or publication approval. |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 8
+              column: 1
+            end:
+              offset: 325
+              line: 8
+              column: 79
+          text: "# Automated vending retail of factory-sealed nonprescription oral tablet packs"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 66217
+              line: 255
+              column: 1
+            end:
+              offset: 66239
+              line: 255
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_gates"
+      identity_kind: "explicit"
+      unit_id: "normative_4951"
+      source_span:
+        start:
+          offset: 5877
+          line: 69
+          column: 1
+        end:
+          offset: 6482
+          line: 69
+          column: 606
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_accept"
+      identity_kind: "explicit"
+      unit_id: "normative_4951"
+      source_span:
+        start:
+          offset: 6483
+          line: 70
+          column: 1
+        end:
+          offset: 7028
+          line: 70
+          column: 546
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_returns"
+      identity_kind: "explicit"
+      unit_id: "normative_4951"
+      source_span:
+        start:
+          offset: 7029
+          line: 71
+          column: 1
+        end:
+          offset: 7889
+          line: 71
+          column: 861
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_return_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_4951"
+      source_span:
+        start:
+          offset: 7890
+          line: 72
+          column: 1
+        end:
+          offset: 8516
+          line: 72
+          column: 627
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_services"
+      identity_kind: "explicit"
+      unit_id: "normative_4951"
+      source_span:
+        start:
+          offset: 8517
+          line: 73
+          column: 1
+        end:
+          offset: 9198
+          line: 73
+          column: 682
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "b_atomic"
+      identity_kind: "explicit"
+      unit_id: "normative_4951"
+      source_span:
+        start:
+          offset: 9199
+          line: 74
+          column: 1
+        end:
+          offset: 9897
+          line: 74
+          column: 699
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "b_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_4951"
+      source_span:
+        start:
+          offset: 9898
+          line: 75
+          column: 1
+        end:
+          offset: 10491
+          line: 75
+          column: 594
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_goods"
+      identity_kind: "explicit"
+      unit_id: "normative_16091"
+      source_span:
+        start:
+          offset: 16185
+          line: 206
+          column: 1
+        end:
+          offset: 21763
+          line: 206
+          column: 5579
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_16091"
+      source_span:
+        start:
+          offset: 21764
+          line: 207
+          column: 1
+        end:
+          offset: 23028
+          line: 207
+          column: 1265
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_vend"
+      identity_kind: "explicit"
+      unit_id: "normative_16091"
+      source_span:
+        start:
+          offset: 23029
+          line: 208
+          column: 1
+        end:
+          offset: 24898
+          line: 208
+          column: 1870
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_remote"
+      identity_kind: "explicit"
+      unit_id: "normative_16091"
+      source_span:
+        start:
+          offset: 24899
+          line: 209
+          column: 1
+        end:
+          offset: 27755
+          line: 209
+          column: 2857
+    - pointer: "/allocation_rules/4"
+      rule_id: "a_storage"
+      identity_kind: "explicit"
+      unit_id: "normative_16091"
+      source_span:
+        start:
+          offset: 27756
+          line: 210
+          column: 1
+        end:
+          offset: 28406
+          line: 210
+          column: 651
+    - pointer: "/allocation_rules/5"
+      rule_id: "a_freight"
+      identity_kind: "explicit"
+      unit_id: "normative_16091"
+      source_span:
+        start:
+          offset: 28407
+          line: 211
+          column: 1
+        end:
+          offset: 35654
+          line: 211
+          column: 7248
+    - pointer: "/allocation_rules/6"
+      rule_id: "a_lifetime"
+      identity_kind: "explicit"
+      unit_id: "normative_16091"
+      source_span:
+        start:
+          offset: 35655
+          line: 212
+          column: 1
+        end:
+          offset: 37086
+          line: 212
+          column: 1432
+    - pointer: "/allocation_rules/7"
+      rule_id: "a_carry"
+      identity_kind: "explicit"
+      unit_id: "normative_16091"
+      source_span:
+        start:
+          offset: 37087
+          line: 213
+          column: 1
+        end:
+          offset: 38613
+          line: 213
+          column: 1527
+    - pointer: "/allocation_rules/8"
+      rule_id: "a_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_16091"
+      source_span:
+        start:
+          offset: 38614
+          line: 214
+          column: 1
+        end:
+          offset: 39480
+          line: 214
+          column: 867
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_66217"
+      source_span:
+        start:
+          offset: 66293
+          line: 259
+          column: 1
+        end:
+          offset: 66528
+          line: 259
+          column: 236
+    - pointer: "/validation_rules/1"
+      rule_id: "v_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_66217"
+      source_span:
+        start:
+          offset: 66529
+          line: 260
+          column: 1
+        end:
+          offset: 66883
+          line: 260
+          column: 355
+    - pointer: "/validation_rules/2"
+      rule_id: "v_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_66217"
+      source_span:
+        start:
+          offset: 66884
+          line: 261
+          column: 1
+        end:
+          offset: 67138
+          line: 261
+          column: 255
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4951"
+      source_span:
+        start:
+          offset: 4951
+          line: 54
+          column: 1
+        end:
+          offset: 4972
+          line: 54
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4951"
+      source_span:
+        start:
+          offset: 5000
+          line: 58
+          column: 1
+        end:
+          offset: 5823
+          line: 65
+          column: 159
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16091"
+      source_span:
+        start:
+          offset: 16091
+          line: 202
+          column: 1
+        end:
+          offset: 16131
+          line: 202
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_66217"
+      source_span:
+        start:
+          offset: 66217
+          line: 255
+          column: 1
+        end:
+          offset: 66239
+          line: 255
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:e102631f835430519395668f381a919ba3f15d00e2361a1b860477b771eed956"
+  generated_content_sha256: "sha256:b1ff2fb0de2bebc302c38b40fb6a8a819b2ad797b76adae7b3d53acdb3aa9ce9"

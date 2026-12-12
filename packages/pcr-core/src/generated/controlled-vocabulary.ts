@@ -15,7 +15,7 @@ export const FLOW_DIRECTION_VALUES = Object.freeze(["inputs","outputs"]);
 export const FLOW_TYPE_VALUES = Object.freeze(["product","waste","elementary"]);
 export const PCR_STATUS_VALUES = Object.freeze(["scaffold","candidate","active","published","deprecated"]);
 export const PROCESS_INCLUSION_VALUES = Object.freeze(["required","conditional","optional","excluded_by_default"]);
-export const SOURCE_TYPE_VALUES = Object.freeze(["official_guidance","literature","standard","dataset","method_factor","extension_guidance","handbook"]);
+export const SOURCE_TYPE_VALUES = Object.freeze(["official_guidance","literature","standard","dataset","method_factor","extension_guidance","handbook","web_evidence"]);
 export const TARGET_ENTITY_VALUES = Object.freeze(["flow","process","lifecyclemodel","dataset"]);
 export const TRANSLATION_STATUS_VALUES = Object.freeze(["not_available","scaffold","scaffold_pending_translation","draft_translation","aligned","reviewed","out_of_sync"]);
 

@@ -1,10 +1,1485 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "62422"
-  title: "Other non-store retail trade services, of dairy products, eggs and edible oils and fats"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.other-non-store-retail-trade-services-of-dairy-products-eggs-and-edible-oils-and-fats"
+  classification_refs: "CPC 3.0 62422; narrower"
+  covered_products: "Face-to-face temporary market-stall supply to final users of refined edible oil derived from Helianthus annuus seeds, in original sealed retail packages. Actual seed fatty-acid profile, additives, extraction/refining route, lot, supplier, package construction and size define separate configurations g; no brand, bottle shape, capacity, supplier or compositional example is an admission default. Different sunflower profiles remain distinct g, not an assumed equivalent oil. Retail admits dry inspection, closed-package handling and road transport/storage at recorded conditions."
+  excluded_products: "Exclude crude/virgin/cold-pressed oils, oil blends with other botanical sources, hydrogenated/interesterified products, used cooking oil, margarine, dairy and eggs; business resale, fixed-shop/Internet/mail-order/vending/door-to-door routes. No retailer opening/decanting/blending/cooking/refining. Laboratory nonsale specimens may be opened under test_gate. Consumer travel, cooking and ordinary disposal after retained handover are outside. Actual excluded interventions require an explicit boundary revision before applicability, never omission of incurred resources."
+  representative_product: "Sealed refined sunflower cooking-oil class across brands and package constructions"
+  production_route: "Seed production/extraction/refining/filling to supplier dispatch -> road transport/holding -> stall inspection/handover -> claims and accountable final fates"
+  market_state: "Refined edible oil in original sealed packages at actual lot/condition"
+functional_unit:
+  what: "Goods-inclusive market-stall retail of sealed refined sunflower cooking oil"
+  how_much: "1kg finally retained conforming net oil"
+  how_well: "Actual declared lot, intact package and contractual acceptance; unknown qualification excluded"
+  how_long_or_cycle: "One finite original cohort closed under c_cohort"
+  reference_flow_link: "retail_service"
+system_boundary:
+  rules:
+    - rule_id: scope_gate
+      applies_to: "retail"
+      rule: "Face-to-face temporary market-stall supply to final users of refined edible oil derived from Helianthus annuus seeds, in original sealed retail packages. Actual seed fatty-acid profile, additives, extraction/refining route, lot, supplier, package construction and size define separate configurations g; no brand, bottle shape, capacity, supplier or compositional example is an admission default. Different sunflower profiles remain distinct g, not an assumed equivalent oil. Retail admits dry inspection, closed-package handling and road transport/storage at recorded conditions."
+      source_ids:
+        - un62422
+        - un624
+        - fao-oils
+    - rule_id: reference_gate
+      applies_to: "retail"
+      rule: "Reference is 1 kg finally retained conforming NET OIL at actual last accepted handover under c_cohort/c_mass; packaging, headspace gas and free external contamination are not oil. Record actual g, formulation and package BOM, lot/acceptance, source B/D/gates, sites/owners/period, density and temperature if used, calibration, return clocks, uncertain quantities and unverified identities. Exclude crude/virgin/cold-pressed oils, oil blends with other botanical sources, hydrogenated/interesterified products, used cooking oil, margarine, dairy and eggs; business resale, fixed-shop/Internet/mail-order/vending/door-to-door routes. No retailer opening/decanting/blending/cooking/refining. Laboratory nonsale specimens may be opened under test_gate. Consumer travel, cooking and ordinary disposal after retained handover are outside. Actual excluded interventions require an explicit boundary revision before applicability, never omission of incurred resources."
+      source_ids:
+        - fao-oils
+    - rule_id: goods_gate
+      applies_to: "goods"
+      rule: "Goods source includes seed production and land, extraction, actual refining, additives, utilities, direct emissions, wastes, capital/maintenance, all original primary/secondary packaging and transport through supplier dispatch. No zero-burden purchased oil. Physical and chemical refining or different antioxidant recipes retain exact separate source instances; a manufacturer example is not a universal recipe. Supplier filling gas/headspace is inside the goods source with actual material and quantity, not an assumed zero or a second retail input."
+      source_ids:
+        - spack
+        - fao-oils
+    - rule_id: source_gate
+      applies_to: "retail"
+      rule: "Every actual material/service instance requires exact object/state/composition, provider or owned-operation contract, complete resource vector B, matching native output D>0, time/geography/source hash and explicit exclusions. Sources include energy, water/materials, equipment manufacture/maintenance/end-of-life, emissions and waste treatment. Define component-stage-location-interval ownership before use; do not add full service plus included components. Concurrent distinct components are not duplicates. Retail includes all accountable custody, failed sales, claims, replacements, samples, cleaning and causal waste through closure."
+      source_ids: []
+    - rule_id: condition_gate
+      applies_to: "retail"
+      rule: "At receipt, each custody change and release record seal integrity, leaks, light/temperature exposure, shelf-life/recall status and actual contractual acceptance, using lot-specific supplier stability information. No universal temperature, shelf-life, density or peroxide limit is adopted. Whole-period condition records and matched package net/gross checks are event and mass-balance evidence ONLY; unchanged net mass or intact seals cannot establish zero species exchange because opposite directions/species may cancel. Every reported nondetection or zero-within-uncertainty boundary requires validated species- AND direction-specific capture bounds for the actual package/condition and full-period coverage under c_condition. Missing such bounds is incomplete, not zero. Unexpected mass change, swelling, odour or deterioration triggers investigation. Internal oxygen reaction/headspace change is not automatically an external elementary exchange."
+      source_ids:
+        - spack
+    - rule_id: test_gate
+      applies_to: "laboratory"
+      rule: "Tests are required when retained supplier/packing records cannot establish actual net contents, identity or acceptance for the matching lot and condition; do not repeat tests already included in goods. One identified method/configuration/specimen-load/result run is one Item(s), including actual failed, blank and repeated runs separately. The complete source starts at specimen handover and includes transport, preparation, staff/instruments/space, energy/water/reagents, calibration and actual specimen emissions, residues and treatment. Manufacture of the original refined-oil specimen and its package remains in goods once; merchant sampling time remains work once. Exported specimens are excluded from retail stock/exposure after handover and destructive specimens from Q. Instrumental observations may characterize other matched stock, but actual specimen exchanges are owned only by the test source. Returned residues require exact state/receiver records, not an intact sealed-oil card."
+      source_ids: []
+    - rule_id: waste_gate
+      applies_to: "retail"
+      rule: "An unopened rejected retail pack is one measured assembled waste carrier with its exact original BOM, retained oil and headspace, accepted whole by the named receiver. Keep each configuration/receiver route a separate instance; this bounded complete object is not a mixed-waste selector. If physically opened or broken, replace that parent with actual separated oil and each material carrier; no parent plus child double count. Adhering oil/labels/caps remaining on a measured carrier are its composition, not additional waste mass. Unlisted separated aluminium, laminates or other materials require exact added cards and protocol extension before completion. Surface-cleaning service starts after separately collected free oil is removed and owns its actual absorbents, detergents, water, residual liquid and treatment; those residues are not also free-oil waste. Waste-output cards record carrier transfer only; treatment sources include waste haul once."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "Complete seed-to-packaged-dispatch goods source plus responsible retail and claims closure"
+  starting_condition_role: "Goods-inclusive upstream interface and native retail collection"
+  product_classification_scope: "CPC3.0 62422; narrower"
+  recursive_input_rule: "Same original returns/transfers inherit the original vector; no recursive retail service input"
+  upstream_dataset_requirement: "Exact g/BOM, complete B/D and goods_gate/a_upstream ownership"
+  disclosure: "All reference_gate qualifiers and completion gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Market-stall retail supply of sealed refined sunflower cooking oil"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Actual g/profile/formulation/route/lot"
+    - "package BOM"
+    - "net-oil/tare/headspace basis"
+    - "source B/D/gates"
+    - "sites/owners/period"
+    - "acceptance/return clocks/Q"
+    - "calibration/uncertainty and unverified identity."
+reference_flows:
+  []
+measurement_rules:
+  - id: m_ref
+    applies_to: "retail_service"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Reference is1kg actual netoil, not whole-pack kg or nominal litres; Q follows c_cohort/c_mass."
+  - id: m_native
+    applies_to: "all other rows"
+    required_property_ref:
+      name: ""
+      uuid: ""
+    required_unit: ""
+    rule: "Retain each native unit and divide by Q once.1000kg=1t;3600s=1h; volume-to-mass uses actual matched density/temperature; count is not mass."
+process_map:
+  - id: retail
+    name: "Goods-inclusive market-stall retail of sealed refined sunflower cooking oil"
+    inclusion: "required"
+    inclusion_condition: "Actual scope_gate satisfied"
+    role: "foreground"
+    quantitative_reference: "retail_service"
+process_inventory:
+  - id: retail
+    label: "Goods-inclusive market-stall retail of sealed refined sunflower cooking oil"
+    inputs:
+      product:
+        - row_id: goods
+          role: "Refined sunflower cooking oil in original sealed retail packaging"
+          name: "Refined sunflower cooking oil in original sealed retail packaging"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One exact g complete source, native kg net oil at supplier dispatch; its packaging resources are included but packaging mass is not the oil activity. Original-equivalent transfers use c_goods."
+          amount:
+            expression: "A_goods/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_goods
+              source_ids:
+                - fao-oils
+                - spack
+            ranges: []
+        - row_id: freight
+          role: "Road freight transport for packaged sunflower oil"
+          name: "Road freight transport for packaged sunflower oil"
+          flow_type: "product"
+          property_unit: "Transport activity / tkm"
+          description: "One actual vehicle/provider/tour source under a_transport; actual package gross load, not net oil only. Merchant supplies and accountable reverse movements retain separate source instances."
+          amount:
+            expression: "A_freight/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: storage
+          role: "Sheltered packaged-oil storage service"
+          name: "Sheltered packaged-oil storage service"
+          flow_type: "product"
+          property_unit: "Volume-time / m3*h"
+          description: "Actual occupied/reserved storage volume-time with complete facility/capital/maintenance resources and actual conditioning. Product/package changes are reconciled under c_condition, not assumed absent."
+          amount:
+            expression: "A_storage/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: stall
+          role: "Temporary market-stall space service"
+          name: "Temporary market-stall space service"
+          flow_type: "product"
+          property_unit: "Area-time / m2*h"
+          description: "Actual reserved site area-time; complete common facilities/security/site service. Exclude separately recorded merchant devices, work and spill cleaning."
+          amount:
+            expression: "A_stall/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: work
+          role: "Manual sealed-oil retail handling service"
+          name: "Manual sealed-oil retail handling service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Actual active merchant person-hours for inspection, handling, weighing, sampling, setup, cash and claims; source includes attributable scales/tables/tools capital and maintenance, excludes separately metered electricity and laboratory/provider resources."
+          amount:
+            expression: "A_work/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: electricity
+          role: "Grid electricity delivered to merchant equipment"
+          name: "Grid electricity delivered to merchant equipment"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Actual imported meter kWh at matched voltage/geography/period; remove identical power already inside another complete service."
+          amount:
+            expression: "A_electricity/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: payment
+          role: "Electronic retail payment-processing event service"
+          name: "Electronic retail payment-processing event service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One unique provider/stage/type/result event under c_payment, not a sale or monetary fee. Distinct actual failed/reversed events count in their own cells. Its complete target resource factor is formed only after c_target_resources component attribution; all-provider average factors are diagnostics, not admissible substitutes. Preserve the native activity and the zero-activity absolute-resource path."
+          amount:
+            expression: "A_payment/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: cleaning
+          role: "Oil-contaminated handling-surface cleaning service"
+          name: "Oil-contaminated handling-surface cleaning service"
+          flow_type: "product"
+          property_unit: "Cleaned surface area / m2"
+          description: "One actual method/formulation-specific complete surface operation after free oil collection; includes its exact water/chemicals/absorbents, equipment, effluent and residue treatment. Never duplicates collected free-oil carrier."
+          amount:
+            expression: "A_cleaning/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_services
+              source_ids: []
+            ranges: []
+        - row_id: laboratory
+          role: "Packaged sunflower-oil analytical run service"
+          name: "Packaged sunflower-oil analytical run service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One actual method/configuration/specimen-load/result run under test_gate and c_lab; complete attributable resources and post-handover specimen exchanges/residues. No second oil/package manufacture. Its complete target resource factor is formed only after c_target_resources component attribution; all-provider average factors are diagnostics, not admissible substitutes. Preserve the native activity and the zero-activity absolute-resource path."
+          amount:
+            expression: "A_laboratory/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lab
+              source_ids: []
+            ranges: []
+        - row_id: kraft
+          role: "Uncoated kraft-paper retail carrying bag"
+          name: "Uncoated kraft-paper retail carrying bag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual first-use net material kg plus causal unused discard for one declared construction/recipe. Supplier-original packing already in goods is excluded; reuse is not another manufacture."
+          amount:
+            expression: "A_kraft/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_materials
+              source_ids: []
+            ranges: []
+        - row_id: board
+          role: "Corrugated fibreboard protective carton"
+          name: "Corrugated fibreboard protective carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual first-use net material kg plus causal unused discard for one declared construction/recipe. Supplier-original packing already in goods is excluded; reuse is not another manufacture."
+          amount:
+            expression: "A_board/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_materials
+              source_ids: []
+            ranges: []
+        - row_id: ldpe
+          role: "Low-density polyethylene protective film"
+          name: "Low-density polyethylene protective film"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual first-use net material kg plus causal unused discard for one declared construction/recipe. Supplier-original packing already in goods is excluded; reuse is not another manufacture."
+          amount:
+            expression: "A_ldpe/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_materials
+              source_ids: []
+            ranges: []
+        - row_id: treat_pack
+          role: "Treatment service for discarded unopened retail pack of refined sunflower oil"
+          name: "Treatment service for discarded unopened retail pack of refined sunflower oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual accepted carrier kg at one exact receiver/route/stage; complete source includes collection, haul, rejected/reverse movements and treatment. No duplicate treatment attached to the waste output."
+          amount:
+            expression: "A_treat_pack/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: treat_oil
+          role: "Treatment service for collected waste refined sunflower oil"
+          name: "Treatment service for collected waste refined sunflower oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual accepted carrier kg at one exact receiver/route/stage; complete source includes collection, haul, rejected/reverse movements and treatment. No duplicate treatment attached to the waste output."
+          amount:
+            expression: "A_treat_oil/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: treat_glass
+          role: "Treatment service for separated soda-lime glass oil-container waste"
+          name: "Treatment service for separated soda-lime glass oil-container waste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual accepted carrier kg at one exact receiver/route/stage; complete source includes collection, haul, rejected/reverse movements and treatment. No duplicate treatment attached to the waste output."
+          amount:
+            expression: "A_treat_glass/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: treat_pet
+          role: "Treatment service for separated polyethylene terephthalate oil-container waste"
+          name: "Treatment service for separated polyethylene terephthalate oil-container waste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual accepted carrier kg at one exact receiver/route/stage; complete source includes collection, haul, rejected/reverse movements and treatment. No duplicate treatment attached to the waste output."
+          amount:
+            expression: "A_treat_pet/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: treat_steel
+          role: "Treatment service for separated steel oil-container waste"
+          name: "Treatment service for separated steel oil-container waste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual accepted carrier kg at one exact receiver/route/stage; complete source includes collection, haul, rejected/reverse movements and treatment. No duplicate treatment attached to the waste output."
+          amount:
+            expression: "A_treat_steel/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: treat_hdpe
+          role: "Treatment service for separated high-density polyethylene oil-package closure waste"
+          name: "Treatment service for separated high-density polyethylene oil-package closure waste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual accepted carrier kg at one exact receiver/route/stage; complete source includes collection, haul, rejected/reverse movements and treatment. No duplicate treatment attached to the waste output."
+          amount:
+            expression: "A_treat_hdpe/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: treat_pp
+          role: "Treatment service for separated polypropylene oil-package closure waste"
+          name: "Treatment service for separated polypropylene oil-package closure waste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual accepted carrier kg at one exact receiver/route/stage; complete source includes collection, haul, rejected/reverse movements and treatment. No duplicate treatment attached to the waste output."
+          amount:
+            expression: "A_treat_pp/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: treat_kraft
+          role: "Treatment service for discarded uncoated kraft-paper carrying bag"
+          name: "Treatment service for discarded uncoated kraft-paper carrying bag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual accepted carrier kg at one exact receiver/route/stage; complete source includes collection, haul, rejected/reverse movements and treatment. No duplicate treatment attached to the waste output."
+          amount:
+            expression: "A_treat_kraft/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: treat_board
+          role: "Treatment service for discarded corrugated fibreboard carton"
+          name: "Treatment service for discarded corrugated fibreboard carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual accepted carrier kg at one exact receiver/route/stage; complete source includes collection, haul, rejected/reverse movements and treatment. No duplicate treatment attached to the waste output."
+          amount:
+            expression: "A_treat_board/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: treat_ldpe
+          role: "Treatment service for discarded low-density polyethylene film"
+          name: "Treatment service for discarded low-density polyethylene film"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual accepted carrier kg at one exact receiver/route/stage; complete source includes collection, haul, rejected/reverse movements and treatment. No duplicate treatment attached to the waste output."
+          amount:
+            expression: "A_treat_ldpe/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: retail_service
+          role: "Market-stall retail supply of sealed refined sunflower cooking oil"
+          name: "Market-stall retail supply of sealed refined sunflower cooking oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One kg finally retained conforming net oil in original sealed retail packs, not whole-package kg or nominal litres."
+          amount:
+            expression: "1 kg"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_goods
+              source_ids: []
+            ranges: []
+      waste:
+        - row_id: waste_pack
+          role: "Discarded unopened retail pack of refined sunflower oil"
+          name: "Discarded unopened retail pack of refined sunflower oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual complete original package carrier with retained oil and exact BOM, measured whole kg; only intact whole-receiver acceptance under waste_gate."
+          amount:
+            expression: "A_waste_pack/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_oil
+          role: "Collected waste refined sunflower oil"
+          name: "Collected waste refined sunflower oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual free liquid oil carrier with measured contamination, separate from cleaning effluent and oil still attached to another carrier."
+          amount:
+            expression: "A_waste_oil/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_glass
+          role: "Separated soda-lime glass oil-container waste"
+          name: "Separated soda-lime glass oil-container waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual separated glass carrier with retained contamination; no parent packaged-oil mass again."
+          amount:
+            expression: "A_waste_glass/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_pet
+          role: "Separated polyethylene terephthalate oil-container waste"
+          name: "Separated polyethylene terephthalate oil-container waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual PET bottle carrier with its remaining label/oil; excluded detached components are separately weighed."
+          amount:
+            expression: "A_waste_pet/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_steel
+          role: "Separated steel oil-container waste"
+          name: "Separated steel oil-container waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual steel can carrier with documented coating/oil residue; not an aluminium can."
+          amount:
+            expression: "A_waste_steel/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_hdpe
+          role: "Separated high-density polyethylene oil-package closure waste"
+          name: "Separated high-density polyethylene oil-package closure waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual detached HDPE closure and documented liner/contamination; not a closure still counted on its parent."
+          amount:
+            expression: "A_waste_hdpe/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_pp
+          role: "Separated polypropylene oil-package closure waste"
+          name: "Separated polypropylene oil-package closure waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual detached PP closure with documented liner/contamination; other polymers are distinct identities."
+          amount:
+            expression: "A_waste_pp/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_kraft
+          role: "Discarded uncoated kraft-paper carrying bag"
+          name: "Discarded uncoated kraft-paper carrying bag"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual bag carrier and remaining contamination; exact construction source, no duplicate attached oil."
+          amount:
+            expression: "A_waste_kraft/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_board
+          role: "Discarded corrugated fibreboard carton"
+          name: "Discarded corrugated fibreboard carton"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual board carrier and contamination, including supplier packing becoming retail waste without new manufacture."
+          amount:
+            expression: "A_waste_board/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_ldpe
+          role: "Discarded low-density polyethylene film"
+          name: "Discarded low-density polyethylene film"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual separated LDPE film carrier and contamination; distinct from PET/HDPE/PP."
+          amount:
+            expression: "A_waste_ldpe/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_upstream
+    applies_to: "goods"
+    rule: "Separate traceable cultivation, crushing/refining, filling and energy operations first; attribute post-separation operations directly to their actual output. At each remaining joint-output gate retain one complete disjoint component pool, all useful outputs and actual destinations. Physical allocation requires an evidenced representative relationship that can actually be used to attribute that component to every beneficiary, not dry mass of unlike seed/straw, oil/meal/hulls or refining co-products merely because all are materials. Use measured component-native requirements d_ik and all-beneficiary component closure under c_target_resources where such requirements are uniquely established; deduct only the same component demand already directly covered. A physically plausible mechanism alone is insufficient to prescribe a unique share. Where no representative usable physical relationship can be established or used (including intrinsically inseparable attribution among different functions), the PCR fixes the WHOLE corresponding residual component pool to c_upstream_value; do not choose the lowest result or apply economic shares to an already admitted physical component. Missing obtainable meters, normal parameters or validation for an established usable physical method is a field-data gap, not permission to switch. All useful outputs remain included, including low-value marketed co-products; this PCR does not adopt the source optional low-value residue cut-off. Disposed waste and internal recirculation are not denominator products; responsible loss/waste treatment remains once in the useful-output pool. Retain stage-specific inherited vectors without applying the share again. Independently separated process-heat/electricity cogeneration retains the existing actual net-delivered energy method in consistent MJ (electricity kWh*3.6; heat mass times delivered-minus-return enthalpy); all actual useful energy outputs and conversion losses enter the same plant boundary, with no default heat credit or substitution. Do not substitute material dry mass or a combined material/energy sum for distinct units. Unknown fate, allocation relationship, price or delivered-energy evidence is incomplete."
+    source_ids:
+      - fao-feeds-2016
+      - ghg-product-2011
+      - ghg-chp-2006
+  - rule_id: a_resources
+    applies_to: "retail"
+    rule: "For retail service components use c_target_resources complete/partial direct attribution and matched remaining same-component demand; do not subtract direct vectors then retain an unchanged original demand denominator. Gross, evidenced already-residual and complete target-attributed sources follow their distinct paths, with reconstructed original full-component coverage. Fix drivers: metered electricity; remaining unmetered device power by calibrated load*time; active person-time for work; reserved stall area-time; occupied/reserved storage volume-time; surface cleaned area by method for cleaning. Capital and maintenance use the same asset lifetime physical driver over all beneficiaries, retaining idle/setup burden in the numerator. Shared ownership is component-specific; coincident time alone does not remove independent assets. Normal native activity remains independently observed; target factor is actual X/A, not a provider all-user average. Zero native activity with owned resources keeps original-cohort absolute ownership under c_target_resources."
+    source_ids: []
+  - rule_id: a_transport
+    applies_to: "freight"
+    rule: "Define each closed vehicle tour from depot departure to return, with unique loaded/empty/reverse/dwell segments. Apply c_target_resources separately to each owned transport component: remove a complete beneficiary only when its full component vector and complete matching load-distance demand are both covered; partial direct attribution removes only measured covered demand of that same component, retaining the beneficiary remaining demand. Residual whole-tour resources follow remaining actual gross-load-distance demands over ALL remaining beneficiaries; do not infer covered demand from D/B burden shares or remove a beneficiary for another component direct work. Empty/reposition/dwell and lifetime vehicle/infrastructure share enter the vector once; standing lifetime resources use tour vehicle-hours/all lifetime tour vehicle-hours, with off-tour idle burden retained. Independently observed native A_t is FULL actual target loaded kg*km/1000 tkm, not the remaining allocation driver; f_t=X_t/A_t so A_t/Q*f_t=X_t/Q once. Do not repeat tour factors per segment. Nonzero resources with zero native activity keep absolute original-cohort responsibility under c_target_resources; missing ownership/demand is incomplete. Exclude waste haul and supplier/laboratory-contained transport."
+    source_ids: []
+  - rule_id: a_losses
+    applies_to: "retail"
+    rule: "Failed sales, breakage, causal cleaning, discarded oil and failed replacements retain original goods and causal services in the cohort once; no avoided-product or waste credit. A recoverable original transfer carries its documented original goods vector to the receiving cohort under c_goods; retailer-caused resources remain with their cause. A sold secondary product requires explicit additional product allocation before completion, not negative waste."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_goods
+      process_id: "retail"
+      flow_role: "goods; retail_service"
+      record_type: "Raw measurement and traceability record"
+      raw_fields: "g; original_id; entitlement; lot; formulation; seed_profile; refinery_route; package_BOM; filling_checkweigher; G; T; H; E; oil_M; V_T; rho_T; calibration; sampling_probabilities; stability_and_release; claim_clock; physical_returns; U_dispatch_equivalent; T_transfer_vector; B; D; all_upstream_coproducts; stage_ID; component_ID; source_version; physical_relationship_status; usable_model_evidence; missing_obtainable_data; all_output_ids; functional_groups; production_quantities; actual_destinations; same_gate_prices; five_year_price_records; currency_conversion; brand_constraint_adjustment; source_opening_vectors; production_vectors; dispatch_vectors; closing_vectors; other_transfer_vectors; loss_owner; actual_dispatch_D; sensitivity_dry_mass; sensitivity_energy; stratum_id; N_h; n_h; sampling_frame; random_selection; pi_h; sampled_original_id; I_final_retained; z_tare_gas; s_y; estimator_weights; G_E_uncertainty; T_H_covariance; common_calibration_error; noninvasive_measurement_validation; matched_state_validity"
+      collection_method: "Supplier/source owner signs exact lot/formulation, all source stages and complete component pools/outputs, usable physical-model decision and actual component-demand records or mandatory c_upstream_value five-year gate valuation, sensitivity and source-stock/dispatch reconciliation; packaging BOM and filling records remain independent. Merchant records each original receipt, seal/condition, gross movement, actual acceptance and claim clocks; verifies matched tare/net checks and density when used under c_mass. Reconcile original vectors and current physical masses separately through c_cohort/c_goods/c_balance. Retain lot-specific uncertainty and laboratory links; no nominal label quantity substitution. If T/H are sampled, implement the fixed c_mass stratified simple-random design before outcomes and retain every selected original including later unretained ones; record y=I*z and weighted retained-domain totals. Confirm measurement did not change fate and that headspace state matches. Calculate finite-population sampling variance plus weighted measurement covariance and propagate to Q/A/Q; convenience means or nominal weights are prohibited."
+      unit: "kg; m3; kg/m3; degC; timestamp"
+      frequency: "Every receipt/movement/handover and lot/package/condition change"
+      temporal_coverage: "Complete responsible original cohort and all associated intervals"
+      site_scope: "Supplier, packer and every responsible retail custody site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed original records, source hashes, calibration, reconciliation and uncertainty"
+    - protocol_id: cp_services
+      process_id: "retail"
+      flow_role: "freight; storage; stall; work; electricity; payment; cleaning"
+      record_type: "Raw measurement and traceability record"
+      raw_fields: "owner; component_stage_interval; exact_contract; B; D; gross_residual_allocated; all_direct_parts; all_beneficiaries; lifetime_driver; tour_segments; gross_kg; km; vehicle_h; m3; m2; h; person_s; kWh; cleaned_m2; cleaning_formulation_effluent; payment_event_type_result; core_s; terminal_s; source_hash; calibration; component_ID; source_version; source_mode; all_I_ids; complete_F_ids; remaining_J_ids; full_component_vectors; partial_direct_D; gross_B; residual_R; matched_direct_demand_removed; remaining_physical_d; target_membership; target_X; observed_native_A; zero_activity_owner; original_cohort_Q; carry_applied_status; carried_component_IDs; exclusive_path; reconciliation; payment_component_CPU_core_seconds; payment_network_transferred_bytes; payment_storage_byte_hours; payment_terminal_reserved_seconds; payment_provider_person_seconds; payment_room_area_seconds; payment_all_user_period_and_lifetime_drivers"
+      collection_method: "Carriers retain complete closed-tour routes/GPS/scale loads and all-beneficiary vector. Site/storage owners measure dimensions, reserved intervals, complete facility resources and asset lifetime; merchant meters electricity and person-time. Cleaner records actual formulation, surfaces, water/absorbents and waste source after separate free-oil collection. Provider supplies unique typed payment events and actual resource drivers. Apply a_resources/a_transport/c_native/c_payment; reconcile all-user totals and component exclusions with signed source records. For freight, storage, stall, work, cleaning and payment: the responsible provider supplies component raw meters/task logs, all I/F/J beneficiary IDs, complete and partial direct resource receipts, matched removed physical demand, remaining component drivers and all-user coverage at each event/run and source-period closure. Merchant/source owner reconciles sum_all X to the full owned component B, actual target membership, native A and original-cohort/stock carry. Retain calibration and signed source-version evidence. Bind only target X/A under c_target_resources; any earlier B/D collection is diagnostic, never an all-provider average target factor. A=0 uses separately identified absolute responsibility and disjoint source-component IDs; missing actual ownership/driver evidence is incomplete."
+      unit: "tkm; m3*h; m2*h; h; kWh; Item(s); m2; core*s; byte; byte*h; person*s; m2*s"
+      frequency: "Every tour/event/meter interval and contract/source/asset change"
+      temporal_coverage: "Complete responsible original cohort and all associated intervals"
+      site_scope: "All actual transport, storage, stall, merchant, cleaning and provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed original records, source hashes, calibration, reconciliation and uncertainty; component-level direct/remaining-demand reconciliation; target-factor proof and zero-activity ownership"
+    - protocol_id: cp_materials
+      process_id: "retail"
+      flow_role: "kraft; board; ldpe"
+      record_type: "Raw measurement and traceability record"
+      raw_fields: "material_id; recipe_BOM; original_owner; opening; receipts; first_use_kg; unused_discard; reuse; closing; source_B_D; calibration"
+      collection_method: "Merchant identifies every additional packaging member and weighs first use and causal unused discard by material/construction. Reconcile stock, receipts and reuse; supplier-original pack manufacture is in goods only. Unlisted new packaging requires exact cards and the same measurement/source method before completion."
+      unit: "kg"
+      frequency: "Every packing/material receipt/discard and stock closure"
+      temporal_coverage: "Complete responsible original cohort and all associated intervals"
+      site_scope: "Merchant and supplier packing interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed original records, source hashes, calibration, reconciliation and uncertainty"
+    - protocol_id: cp_lab
+      process_id: "retail"
+      flow_role: "laboratory"
+      record_type: "Raw measurement and traceability record"
+      raw_fields: "run_id; lot; specimen; method; configuration; specimen_load; result; blank_repeat; sample_handover; direct_resources; all_run_ids; B_cell; D_cell; target_X; staff_person_s; instrument_s; room_m2_s; lifetime_s; reagents; water; energy; actual_sample_exchange; residue_state_receiver; shipment_owner; uncertainty; calibration; component_ID; source_version; source_mode; all_I_ids; complete_F_ids; remaining_J_ids; full_component_vectors; partial_direct_D; gross_B; residual_R; matched_direct_demand_removed; remaining_physical_d; target_membership; target_X; observed_native_A; zero_activity_owner; original_cohort_Q; carry_applied_status; carried_component_IDs; exclusive_path; reconciliation"
+      collection_method: "Competent laboratory records actual lot-stratified sampling and net-content/identity/acceptance method validation, raw readings, calibration, blanks and uncertainty. Count performed method/configuration/load/result runs, including failures. Obtain complete all-user resources and native denominators under c_lab, sample shipment, exact altered residue states and receiver receipts. Record actual post-handover sample exchanges only inside the test source; reconcile specimens with retail inventory and Q exclusions. For laboratory: the responsible provider supplies component raw meters/task logs, all I/F/J beneficiary IDs, complete and partial direct resource receipts, matched removed physical demand, remaining component drivers and all-user coverage at each event/run and source-period closure. Merchant/source owner reconciles sum_all X to the full owned component B, actual target membership, native A and original-cohort/stock carry. Retain calibration and signed source-version evidence. Bind only target X/A under c_target_resources; any earlier B/D collection is diagnostic, never an all-provider average target factor. A=0 uses separately identified absolute responsibility and disjoint source-component IDs; missing actual ownership/driver evidence is incomplete."
+      unit: "Item(s); kg; s; person*s; m2*s; kWh"
+      frequency: "Each actual run; every changed lot/method/configuration and residue stage"
+      temporal_coverage: "Complete responsible original cohort and all associated intervals"
+      site_scope: "Sampling site, actual laboratory, courier and residue receivers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed original records, source hashes, calibration, reconciliation and uncertainty; component-level direct/remaining-demand reconciliation; target-factor proof and zero-activity ownership"
+    - protocol_id: cp_condition
+      process_id: "retail"
+      flow_role: "goods; storage; laboratory"
+      record_type: "Raw measurement and traceability record"
+      raw_fields: "lot_package_g; seal_leak; T_light_time; stability_source; gross_net_series; control_package; uncertainty; capture_method; area_m2; E_sample_m2_h; E_actual_m2_h; gradient; gas_species; direction; time_resolution; full_period_strata; detection_quantification_bounds; blank; actual_inlet_outlet_flow_concentration; temperature_pressure_composition_compressibility; volume_conversion; enclosure_stock; leakage_recovery; lab_handover; excluded_specimen_exposure"
+      collection_method: "Custody owners record complete transport/storage/stall conditions and package events and reconcile gross/net observations with calibration uncertainty; these alone do not establish zero species exchange. Competent test owner implements only the c_condition calibrated species-resolved capture method for every relevant actual package/condition stratum, validates directional time resolution, detection/recovery bounds and full-period coverage. Retain actual/standard gas-basis conversions, sample and non-test area-time, matched geometry/barrier/gradient and no duplicated correction. Report each direction uncertainty interval, never infer zero from no net change. Laboratory owns actual post-handover specimen exchanges; unexpected leakage is physically collected separately."
+      unit: "kg; m2; h; Pa; degC; m3/s; kg/m3; s"
+      frequency: "Whole custody period; each handover/event and changed condition"
+      temporal_coverage: "Complete responsible original cohort and all associated intervals"
+      site_scope: "Actual custody sites and matched test setting"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed original records, source hashes, calibration, reconciliation and uncertainty"
+    - protocol_id: cp_waste
+      process_id: "retail"
+      flow_role: "treat_pack; treat_oil; treat_glass; treat_pet; treat_steel; treat_hdpe; treat_pp; treat_kraft; treat_board; treat_ldpe; waste_pack; waste_oil; waste_glass; waste_pet; waste_steel; waste_hdpe; waste_pp; waste_kraft; waste_board; waste_ldpe"
+      record_type: "Raw measurement and traceability record"
+      raw_fields: "carrier_id; parent_child; original_BOM; retained_oil; composition; generated_whole_kg; stage; receiver; accepted_rejected_kg; stock; movement_id; partial_treatment; haul_owner; B_D_hash"
+      collection_method: "Merchant weighs every actual whole packed reject or separated carrier, records exact BOM/material/attached oil and parent-child replacement. Receiver supplies stage-specific accepted/rejected mass, treatment/haul source and returned or partially treated state. Reconcile all stocks and movement IDs with c_waste; sealed package assembly is accepted only when the actual receiver contract treats that exact whole carrier. An undefined mixed bin is insufficient."
+      unit: "kg"
+      frequency: "Every generation/transfer/receiver stage and stock closure"
+      temporal_coverage: "Complete responsible original cohort and all associated intervals"
+      site_scope: "Actual merchant, storage and waste receivers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed original records, source hashes, calibration, reconciliation and uncertainty"
+  calculation_rules:
+    - id: c_target_resources
+      applies_to: "goods; freight; storage; stall; work; payment; cleaning; laboratory"
+      rule: "For the named service rows, retain each exact component k, source version, physical period/gates, all beneficiary run/event IDs I_k and target membership before normalization. Keep raw native activity separate from resource vectors. For a gross component pool B_k, F_k contains only beneficiaries whose COMPLETE k-vector Full_ik and matching whole k-demand are already attributed and removed together; J_k=I_k minus F_k retains every partially direct beneficiary. D_ik is only the disjoint partial direct vector within J_k. R_k=B_k-sum_F Full_ik-sum_J D_ik; for i in J_k set X_ik=D_ik+R_k*d_ik/sum_J d_jk, and for i in F_k set X_ik=Full_ik. d_ik is measured remaining physical work/capacity demand of that same residual component after removing exactly the demand already covered by D_ik. Direct coverage of one resource does not remove a beneficiary from another component or from its unmetered work. Use the physical drivers fixed in the corresponding service rule, separately by component and unit; missing causal evidence or matched direct-demand removal is incomplete, never a chosen event average. If R_k=0 use the direct vectors without dividing by a zero residual driver. Positive R_k with zero/unknown remaining demand retains named absolute responsibility and incomplete allocation; never silently zero or redistribute it to unrelated later work. A documented already-residual R_k is used unchanged with its disjoint direct vectors; do not subtract direct parts again. For an already-residual source reconstruct original B_k as R_k plus all original complete Full_ik and partial D_ik vectors, with their complete component coverage and matched demand receipts; R_k alone cannot certify full closure. An evidenced complete already-target-attributed X_target bypasses this reconstruction without another direct addition or share. Require nonnegative component reconciliation and sum_all X_ik equal the same full owned component vector. Assemble the gross target X_gross from its actual beneficiary components once; full-device/BOM, energy, maintenance, shipment, staff and treatment coverage must be disjoint. Apply the record's applicable original-ID resource carry once to obtain net X_target before forming a target factor. If no carry applies, X_target=X_gross. An already-attributed source must declare whether that same carry is already applied and identify the carried component IDs; apply only outstanding carry, never subtract it twice. The independently observed A is the card's actual native activity for that same target scope under its existing activity-carry rule; raw provider totals remain separate. The all-provider B_cell/D_cell, B/D or B_e/n_e is a reconciliation diagnostic ONLY; it is not an admitted target source, including when labels match. No full-pool or residual event-count mean replaces measured target component attribution in this version. For independently observed positive target native activity A, use f_target=X_target/A, then (A/Q)*f_target=X_target/Q once; alternatively use the same absolute X_target/Q, never both. If A=0 with owned resources, exclude their exact IDs from every activity-source numerator and keep the actual absolute vector with its original causal cohort, divided by that original positive Q once. Unknown owner or Q=0 remains absolute/incomplete. Keep distinct native units, gates and original source/result vintages; the applicable stock/resource carry is performed once on the assembled vector before the final reference normalization, not on each part and again on the whole."
+      inputs:
+        - component_ID
+        - source_version
+        - source_mode
+        - all_I_ids
+        - complete_F_ids
+        - remaining_J_ids
+        - full_component_vectors
+        - partial_direct_D
+        - gross_B
+        - residual_R
+        - matched_direct_demand_removed
+        - remaining_physical_d
+        - target_membership
+        - target_X
+        - observed_native_A
+        - zero_activity_owner
+        - original_cohort_Q
+        - carry_applied_status
+        - carried_component_IDs
+        - exclusive_path
+        - reconciliation
+      output: "X_target; f_target; owned_absolute_resources"
+      source_ids: []
+    - id: c_cohort
+      applies_to: "retail_service"
+      rule: "Before receipt fix a finite original-lot retail cohort and responsible merchant. Track unit/entitlement IDs, split/merge, every gross handover, physical return, refund, replacement, sample, recovery and final fate. Q=sum actual net oil kg finally retained conforming at each last accepted handover; if T/H are sampled, use exactly the c_mass weighted retained-domain Q_mass and uncertainty instead of a sum of nominal per-unit estimates. Reverse returned entitlement portions before adding replacements once. Refund alone is not a physical return. Record actual acceptance criteria and return/claim trigger, duration, timezone and settlement; no default days. Unclosed stocks/fates/claims or Q<=0 prevent a completed unit result; late events reopen a linked corrected version."
+      inputs:
+        - original_id
+        - entitlement
+        - I_final_retained
+        - matched_net_oil_M_or_weighted_Q_mass
+        - acceptance
+        - gross_handover_return
+        - replacement
+        - claim_clock
+        - final_fate
+      output: "Q; closed_entitlement_ledger"
+      source_ids: []
+    - id: c_mass
+      applies_to: "goods; retail_service"
+      rule: "For every original unit j record calibrated gross mass G_j and separately removed external contamination E_j at the relevant dispatch or last accepted handover. Structural tare T excludes enclosed gas and includes container/closure/label; measure it on clean dry empty components with residual-oil and buoyancy corrections. Internal gas H uses actual headspace volume times measured matching gas-mixture density at recorded temperature/pressure, or validated direct gas-mass measurement. Direct net oil is M_j=G_j-E_j-T_j-H_j. Actual oil-volume conversion is M=V(T)*rho(T) using measured same-lot density at that same temperature, not label volume or water density. Where T/H are sampled, fix equal-probability simple random sampling WITHOUT replacement before outcomes within each declared homogeneous package-BOM/lot/headspace-condition stratum h: N_h originals, n_h sampled originals, inclusion pi_h=n_h/N_h. Retain the complete frame, random-selection record and linked original IDs. The T/H measurement must not alter the sampled units or their sale/return fate (for example linked pre-fill structural measurements and validated matched-state nondestructive headspace determination); destructive specimens are excluded from this estimator and Q and accounted under test_gate. For each sampled original at its matched final state let z_j=T_j+H_j and I_j=1 only if finally retained conforming, otherwise0. Estimate the retained tare-plus-gas total as Zhat_R,h=(N_h/n_h)*sum_sample(I_j*z_j), not retained-count times an unweighted convenience mean. Then Q_mass=sum_ALL_finally_retained(G_j-E_j)-sum_h Zhat_R,h; c_cohort uses these same final-entitlement indicators and this mass estimate. Report each estimated unit Mhat separately as an estimate, never measured M_j; use the weighted domain total for Q. Sampling variance per stratum is V_samp,h=N_h^2*(1-n_h/N_h)*s_y,h^2/n_h where y_j=I_j*z_j and s_y is the sample standard deviation; independent stratum variances sum. Add calibrated G/E and T/H/gas-density measurement variances and actual shared calibration/within-stratum covariances using the same estimator weights, retaining common systematic errors rather than treating them independent; propagate the combined uncertainty into Q and every A/Q ratio. For the linear uncertainty regime use Var(A/Q)=Var(A)/Q^2+A^2*Var(Q)/Q^4-2*A*Cov(A,Q)/Q^3; retain shared numerator/denominator covariance. If linearisation is invalid, propagate the documented joint bounds through the ratio; a Q bound containing zero prevents a finite completed unit result. Require n_h>=2 when n_h<N_h; a census has zero sampling variance but still measurement uncertainty. Missing original linkage, changed unmatched headspace state, nonrandom/missing samples, sampling-induced fate changes, unrepresented strata or unresolved covariance/model bounds prevents this estimate; obtain complete matched direct records or a valid new stratum sample before completion. No fixed sample size, tare, headspace, density or standard fill is assumed."
+      inputs:
+        - G_j
+        - E_j
+        - T_j
+        - H_j
+        - headspace_volume
+        - gas_density_T_P
+        - V_T
+        - rho_T
+        - stratum_N_h_n_h_pi_h
+        - sample_I_j_z_j
+        - measurement_covariance
+      output: "M_j_or_Mhat_j; Zhat_R_h; Q_mass; mass_uncertainty"
+      source_ids: []
+    - id: c_upstream_value
+      applies_to: "goods"
+      rule: "For each a_upstream economic component k, declare its separation gate/period, gross B_k or evidenced already-residual R_k and disjoint complete/partial direct vectors. Reconstruct gross closure as original B_k=R_k+sum original complete Full_ik+sum original partial D_ik; R alone does not evidence full coverage. Retain F only for complete same-component attribution with evidence that no part of that beneficiary remains in R; X_i=Full_ik for F. All other actual useful residual beneficiaries form J, including partially direct outputs; direct D_j within J is added once, not another whole output exclusion. The common residual is fixed to every j in J at that gate: v_j=q_j*p_j, s_j=v_j/sum_J v, X_j=D_j+R_k*s_j. Sum_F Full+sum_J X must reconstruct original B. Monetary shares do not purport to measure physical demand already covered by D and cannot authorize physical-driver subtraction. q_j is independently measured qualifying production in that output native unit, including closing stock and useful output retained internally for an actual function; p_j is its matching undistorted average same-gate price per native unit over the preceding five complete years, common currency and price basis. Compute p_j as the total evidenced comparable same-gate value over the window divided by its corresponding sold native quantity, after common-currency/reference-price-basis conversion; use evidenced representative same-function gate transactions for an internally retained or unsold output. Retain actual annual quantities/values, currency conversion and evidence for the whole window; verify representative production conditions and remove documented brand, related-party or supply-constraint price distortions with evidenced same-function market values, never a modeller preferred quote. If representative comparable five-year gate values cannot be established, keep the affected pool incomplete; do not invent prices or silently use retail exit prices for intermediate outputs. No price of disposed waste, disposal fee, negative burden, omitted zero/negative-valued useful output or zero value denominator is permitted; classify actual destination and establish a defensible positive value for every useful output before completion, otherwise block that pool. Products with the same essential function are grouped before valuation; a homogeneous group splits its vector by measured same-state output mass, not consumer brand premium. Include all groups in one denominator, and add only disjoint direct post-separation operations. Quantify dry-mass and measured energy-content sensitivity for the same complete material-output set and boundaries; these sensitivity results do not replace the fixed baseline. Supplier/source owner signs component scope, physical-usability decision, output destinations, values and all-member closure. Reconcile opening inherited vectors plus current production/direct operation vectors with disjoint dispatch, closing-stock and other-transfer vectors by original lot. A homogeneous lot split carries its original production share, not a new share based on moisture-changed mass. Production losses and their treatment remain in useful outputs once; later stock loss retains original-cohort responsibility. Only actual dispatch V_dispatch divided by its matching measured dispatched net-oil D is an admitted goods factor; never full-period X divided by dispatch while also carrying unsent stock."
+      inputs:
+        - stage_ID
+        - component_ID
+        - source_version
+        - physical_relationship_status
+        - usable_model_evidence
+        - missing_obtainable_data
+        - all_output_ids
+        - functional_groups
+        - production_quantities
+        - actual_destinations
+        - same_gate_prices
+        - five_year_price_records
+        - currency_conversion
+        - brand_constraint_adjustment
+        - source_opening_vectors
+        - production_vectors
+        - dispatch_vectors
+        - closing_vectors
+        - other_transfer_vectors
+        - loss_owner
+        - actual_dispatch_D
+        - sensitivity_dry_mass
+        - sensitivity_energy
+      output: "X_output; goods_dispatch_factor"
+      source_ids:
+        - fao-feeds-2016
+        - ghg-product-2011
+    - id: c_goods
+      applies_to: "goods"
+      rule: "For each source g use A_goods,g=U_g-T_g in original dispatch-equivalent NET OIL kg. U contains each introduced original or inherited incoming original vector once; T is documented recoverable outgoing original vector expressed on the SAME original dispatch basis. Link sending/receiving IDs and vector fractions; never use changed current wet/gross mass or an assumed current oil fraction. Internal returns/resale do not recreate U. Losses/destructive samples remain in U-T. Source f_g=V_dispatch,g/D_g follows goods_gate/a_upstream/c_upstream_value with actual original-lot dispatch vector only and independently measured matching dispatched net oil D. Reconcile inherited opening, production, dispatch, closing-stock and other-transfer vectors; full-period production burden is not a dispatch vector. Sum_g(A_goods,g*f_g)/Q; never set A_goods=Q. Received transfer inherits the exact outgoing vector, all combined transfers cancel, causal retail service burdens stay with their cause."
+      inputs:
+        - U_g
+        - T_g_dispatch_equivalent
+        - original_vector_links
+        - B_g
+        - D_g
+        - Q
+      output: "A_goods_g; goods_burden_per_Q"
+      source_ids: []
+    - id: c_native
+      applies_to: "all input rows"
+      rule: "Independently collect native A: gross load*km/1000 tkm; measured occupied/reserved m3*hours; reserved m2*hours; active person-seconds/3600 h; meter kWh; method-specific actually cleaned m2; first-use material kg plus causal unused discard, excluding original packing already in goods. For freight, storage, stall, work and cleaning, use exact target f=X/A under a_resources/a_transport/c_target_resources, with full independently observed native A separate from the remaining allocation driver; provider B/D is diagnostic only. Other already matched electricity/material source factors keep their own native unit and complete disjoint coverage. Contribution A/Q*f normalises once. Owned operations have the same complete resource contract, not zero service. Record all-beneficiary and lifetime denominators; no invoice-price activity."
+      inputs:
+        - gross_load_kg
+        - km
+        - storage_m3_h
+        - stall_m2_h
+        - person_s
+        - meter_kWh
+        - cleaned_m2
+        - first_use_discard_kg
+        - attributed_B_D
+        - Q
+      output: "A_freight; A_storage; A_stall; A_work; A_electricity; A_cleaning; A_kraft; A_board; A_ldpe; native_burden_per_Q"
+      source_ids: []
+    - id: c_payment
+      applies_to: "payment"
+      rule: "For each actual provider/configuration/stage/type/result cell, A_payment_cell is the independently logged unique target event count, including actual failed, retry, authorization, capture, settlement, refund, reversal and dispute work as applicable. Duplicate exports do not create events; different real stages have disjoint components. D_cell counts all actual matching provider events and B_cell their complete source-owned resources for reconciliation only. Assign directly measured event CPU/network/storage/retention/work components first under c_target_resources. Residual processing uses actual active CPU core-seconds, network uses measured transferred bytes, retention/storage uses occupied byte-hours, terminal standing resources use actual reserved terminal-seconds across all sessions, provider staff uses active person-seconds and room resources use occupied/reserved area-time. Each physical component has its own all-beneficiary period and matching driver; causal applicability/calibration for the actual component/configuration must be evidenced, otherwise that source is incomplete. Capital and maintenance are separate source-owned components under the existing lifetime/all-user rules, with setup/idle/failed resources retained and no full-device plus included-part duplication. No unlike-unit addition or event-count allocation is permitted by this rule. Form X_target,cell from actual target components under c_target_resources, not A_payment_cell*(B_cell/D_cell). For positive A_payment_cell use f_target,cell=X_target,cell/A_payment_cell and sum_cell(A_payment_cell/Q)*f_target,cell=sum_cell X_target,cell/Q once; Q means this record's final qualified reference denominator, including Q_g where configuration-specific. Zero activity, direct/residual/full attribution and once-only original resource carry follow c_target_resources. Fees, sales counts or monetary refunds do not measure physical work. Keep merchant work, separately metered electricity and source-covered terminal/provider components disjoint. Only complete cash and processor records proving a cash-only cohort may establish that electronic payment did not occur; missing electronic data alone is insufficient."
+      inputs:
+        - unique_provider_stage_type_result_event_ids
+        - B_cell
+        - D_cell
+        - core_s
+        - terminal_s
+        - staff_person_s
+        - attributed_X
+        - Q
+        - component_ID
+        - source_version
+        - source_mode
+        - all_I_ids
+        - complete_F_ids
+        - remaining_J_ids
+        - full_component_vectors
+        - partial_direct_D
+        - gross_B
+        - residual_R
+        - matched_direct_demand_removed
+        - remaining_physical_d
+        - target_membership
+        - target_X
+        - observed_native_A
+        - zero_activity_owner
+        - original_cohort_Q
+        - carry_applied_status
+        - carried_component_IDs
+        - exclusive_path
+        - reconciliation
+      output: "A_payment; X_target; f_target; payment_resources_per_reference"
+      source_ids: []
+    - id: c_lab
+      applies_to: "laboratory"
+      rule: "One native Item(s) is one actually initiated run with immutable run ID, method/version, provider/configuration, specimen-load stratum, blank/sample role and terminal result; actual failed, aborted, repeated and blank runs remain, duplicate logs/bookings do not create work. Keep each service kind/cell and native target A independently observed. Collect the complete all-provider B_cell and D_cell for reconciliation only. Fix separate residual drivers: actual active staff person-seconds, occupied/reserved laboratory area-time in m2*s and active instrument-seconds across all actual beneficiaries. Instrument capital/maintenance uses complete all-user lifetime active instrument-seconds, retaining setup/idle burden in its numerator, separately from operating energy. Staff, space and instrument quantities cannot be added together. The complete source owns actual specimen courier stages, laboratory custody and altered-specimen gas uptake/releases and residues; original specimen goods/package manufacture is inherited once through goods and excluded from the test source. For each component apply c_target_resources to the actual run/beneficiary portions and sum to X_target,c; positive A_c (A_target,p or A_laboratory for the corresponding card) gives f_target,c=X_target,c/A_c and (A_c/Q)*f_target,c=X_target,c/Q once. Do not use the all-run B_cell/D_cell or X_cell/D_cell as the target factor, even with identical method/result labels. A complete already-attributed target vector is preserved unchanged. Zero-activity resources, incomplete positive-residual allocation, stock carry and missing source/specimen/residue evidence follow c_target_resources; unknown is never zero."
+      inputs:
+        - performed_run_ids
+        - method_configuration_load_result
+        - direct_resources
+        - all_user_person_instrument_area_time
+        - lifetime_instrument_time
+        - B_cell
+        - D_cell
+        - X_target
+        - specimen_ownership
+        - Q
+        - component_ID
+        - source_version
+        - source_mode
+        - all_I_ids
+        - complete_F_ids
+        - remaining_J_ids
+        - full_component_vectors
+        - partial_direct_D
+        - gross_B
+        - residual_R
+        - matched_direct_demand_removed
+        - remaining_physical_d
+        - target_membership
+        - target_X
+        - observed_native_A
+        - zero_activity_owner
+        - original_cohort_Q
+        - carry_applied_status
+        - carried_component_IDs
+        - exclusive_path
+        - reconciliation
+      output: "A_target; X_target; f_target; laboratory_resources_per_reference"
+      source_ids: []
+    - id: c_condition
+      applies_to: "goods; storage; laboratory"
+      rule: "This PCR fixes the calibrated species-resolved external capture method; generic permeability/permeance or literature coefficients are not an alternative estimator. Use actual package configurations and custody-condition strata with full-period coverage, matched blank, validated leakage/capture recovery and external-enclosure storage correction. For species s and each disjoint direction-resolving interval, J_s=integral(F_out*C_s,out-F_in*C_s,in)dt+DeltaS_s-J_blank,s, with F in actual m3/s, C in kg species/m3 at the SAME measured temperature/pressure, dt seconds and S external-enclosure species kg. Convert any standard-state gas-volume or concentration report to that same actual basis using measured gas composition, temperature, pressure and applicable compressibility; retain the conversion equation and uncertainty, never mix standard and actual volumes. If raw observation has a recovery correction, apply independently measured recovery once; do not divide an already corrected result again. Accumulate positive outward and negative inward magnitudes separately, including opposite intervals; a near-zero net J or package mass residual cannot bound either gross direction. Establish detection/quantification and recovery uncertainty bounds for EACH species/direction, with sampling frequency validated to resolve reversals and coverage of every actual package/condition interval. Nondetection is a recorded bounded interval, not exact zero. Derive r_s,dir=direction-specific external kg / measured sample package area-time E_sample in m2*h; use only actual matched non-test E_actual=integral(area_m2*dt_h), where dt_h=dt_s/3600. A_s,dir=sum_strata(r_s,dir*E_actual); propagate direction-specific bounds identically. Package geometry, barrier thickness/composition, temperature, humidity and gradients must match; no extra thickness, gradient or temperature multiplier on the already condition-matched measured rate. Test specimens after handover are excluded from retail E_actual and their actual exchanges belong solely to the test source. Internal headspace consumption is not separately added as external uptake. Before reporting any such exchange add exact species/direction/medium cards and their collection fields; incomplete species coverage, unresolved directional bounds or unsupported extrapolation keeps the affected result incomplete."
+      inputs:
+        - species_direction
+        - F_in_out
+        - C_in_out
+        - dt_s
+        - DeltaS_s
+        - J_blank_s
+        - recovery
+        - actual_T_P_composition
+        - detection_direction_bounds
+        - E_sample_m2_h
+        - E_actual_m2_h
+        - matched_conditions
+      output: "J_s_dir; r_s_dir; A_s_dir; directional_uncertainty_bounds"
+      source_ids: []
+    - id: c_balance
+      applies_to: "retail"
+      rule: "Keep separate net oil, whole-pack gross, each packaging material, test export and waste ledgers. For each consistent physical basis: opening+original receipts+gross physical customer returns+transfers_in+verified external uptake = gross customer dispatch+transfers_out+new waste+sample export+verified external release+closing. Gross dispatch includes later returned handovers; Q is final retained oil, not gross dispatch. Internal carrier splitting cancels in the combined balance; parent packaged waste or separated children, never both at the same transfer. Lab export is an internal service transfer carrying original vector, not recovery credit or sale; lab source separately balances actual specimen gases/liquids/solids/residues. Supplier-return recoverable vector and actual changed physical mass are distinct ledgers. Oil still attached to packaging stays in that carrier composition and is not counted again in free-oil waste. Unknown differences are unresolved, not fabricated emissions or missing-zero."
+      inputs:
+        - opening
+        - original_receipts
+        - gross_returns_dispatch
+        - transfers
+        - sample_export
+        - new_waste
+        - verified_external_uptake_release
+        - closing
+        - parent_child_links
+      output: "oil_balance_residual; package_material_balance_residual; waste_and_sample_ledger_reconciliation"
+      source_ids: []
+    - id: c_waste
+      applies_to: "all waste and treatment rows"
+      rule: "A_waste,i is newly generated physical carrier kg at its defined custody transfer; A_treat,i,s is actual accepted kg at each exact nonoverlapping treatment stage. Link parent/children, receiver, accepted/rejected kg, return/re-dispatch and stocks. Do not repeat a completed stage after rejection or multiply fate shares twice. Each exact treatment source includes all waste haul and causal reverse movement, so freight excludes it. Actual partial treatment is attributed even if a later receiver rejects; zero accepted kg with incurred service needs its actual attributable vector, not a zero multiplier. Unidentified route/carrier or unresolved stocks block completion."
+      inputs:
+        - carrier_parent_child_id
+        - stage_receiver
+        - generated_kg
+        - accepted_rejected_kg
+        - stock
+        - partial_treatment
+        - source_B_D_or_attributed_X
+        - Q
+      output: "A_waste_i; A_treat_i_s; treatment_burden_per_Q"
+      source_ids: []
+  data_quality_requirements:
+    - id: q_target_resources
+      applies_to: "goods; freight; storage; stall; work; payment; cleaning; laboratory"
+      requirement: "Completion requires c_target_resources I/F/J membership, direct-resource/physical-demand pairing, all-user component closure, actual target X and independently observed native A. Reject a provider B/D average used as target source; missing values or owner are unresolved, not zero. Source and field inventories must have disjoint component IDs for native, carried and zero-activity absolute paths."
+      evidence: "Raw component meters/task logs; source versions; signed attribution and reconciliation; target/native/absolute path register"
+    - id: q_identity
+      applies_to: "retail"
+      requirement: "Every concrete reference/product/waste/elementary flow remains unbound until its official direct response and receipt are retained and exact bytes/hash, UUID/status, official bilingual names, type/state/material, property/unit and compartment match its actual instance. The Mass property/unit-group reference is historical support only, not a concrete flow. Similar names/search results cannot bind identity. Missing identities remain unverified and prevent a completed dataset."
+      evidence: "Original identity/source evidence, calibrated native data and paired semantic readback"
+    - id: q_complete
+      applies_to: "retail"
+      requirement: "Require complete whole-period source, calibrated native measurements, actual occurrence/absence evidence, all stocks/returns/losses and source ownership reconciliation. Unknown is not zero and below detection is a bounded interval. No label volume, density, oil composition, shelf life, standard limit or manufacturer recipe is a default. Additional actual materials/species/receivers require exact source/card/protocol completion; method and denominator rules above must be retained."
+      evidence: "Original identity/source evidence, calibrated native data and paired semantic readback"
+    - id: q_alignment
+      applies_to: "retail"
+      requirement: "Check all bilingual cards/rules/qualifiers, formulas, units, conditions and obligation strength. Compare full supported source fields with structured and public guidance, not only fingerprints/schema. Disclose source versions, field gaps, sampling/measurement uncertainty and allocation choices. Candidate/authored_methodology and atomic/localized markers are not scientific, legal or publication approval."
+      evidence: "Original identity/source evidence, calibrated native data and paired semantic readback"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "retail"
+    rule: "Enforce scope_gate/reference_gate and c_cohort; do not claim equivalence across oil species/refining states/profiles or retail channels because a CPC leaf is shared."
+    source_ids: []
+  - rule_id: v_accounting
+    applies_to: "retail"
+    rule: "Verify each native A/Q, exact B/D and one allocation path, original source-vector transfers, net-oil versus whole-pack ledgers, parent-child wastes and lab/source ownership. q_identity/q_complete/q_alignment are required before complete dataset use."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Matched g and market-stall route after completion conditions"
+  allowed_use: "Lifecycle modelling preserving declared goods-inclusive scope and allocation"
+  excluded_use: "No whole-leaf average, brand compliance or interchangeability of unlike oil states"
+  required_metadata: "All reference_gate qualifiers and source/component ownership"
+  required_quality_disclosure: "Unverified identities, field/source gaps and propagated uncertainty"
+  update_trigger: "Actual g/recipe/pack/route/source change or late claims"
+data_sources:
+  - id: "un62422"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62422"
+    used_for: "Includes vegetable oils group216; classification only, not proof of actual trade or permission."
+  - id: "un624"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/624"
+    used_for: "Explicit market-stall inclusion; other channels remain outside this narrower PCR."
+  - id: "fao-oils"
+    type: "standard"
+    reference: "FAO historical rendering of CODEX-STAN210-1999, sections2.1.18–19 and2.2; https://www.fao.org/4/y2774e/y2774e04.htm"
+    used_for: "Botanical identity, sunflower-profile distinction and virgin/cold-pressed state definitions only. Historical text, not current regulatory adoption; no composition/density/limit values imported."
+  - id: "spack"
+    type: "handbook"
+    reference: "Spack Refined Sunflower Oil, retained 2026-10-27 manufacturer description; https://www.spack.nl/en/our-products/sunflower-oil/refined-sunflower-oil/"
+    used_for: "Case evidence for actual refining and multiple retail formats/storage advice; brand, named package, nutrition/smoke-point figures and recipe are not eligibility or numerical defaults."
+  - id: "fao-feeds-2016"
+    type: "official_guidance"
+    reference: "FAO LEAP Environmental performance of animal feeds supply chains: Guidelines for assessment, Version 1 (2016), §§9.2.2,11.2.5,11.3.5, printed40–41,70–73,80–84; https://www.fao.org/4/i6433e/i6433e.pdf"
+    used_for: "Primary oilseed/crop co-product evidence: usable physical relationship first, otherwise economic same-gate allocation, five-year values, post-separation separation and dry-mass/energy sensitivity. This candidate PCR applies that attribution logic to the sunflower oil/feed joint stages and complete LCI vectors; the source is not Codex identity law or approval of this PCR. Its optional low-value residue cut-off and substitution are not adopted."
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), chapter9, printed63,69–70; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Physical relationships that can be established and used, then other relationship such as economic value when unavailable; actual price representativeness. Knowing a physical mechanism is not evidence of a usable allocation relationship. Full-LCI application and fixed branch choice are authored PCR policy."
+  - id: "ghg-chp-2006"
+    type: "official_guidance"
+    reference: "GHG Protocol Allocation of GHG Emissions from a Combined Heat and Power (CHP) Plant (2006), Appendix II printed13–14; https://ghgprotocol.org/sites/default/files/2023-03/CHP_guidance_v1.0.pdf"
+    used_for: "Supports actual useful delivered-energy content allocation as an alternative for process heat; return enthalpy and all useful outputs required, no default efficiencies imported. This PCR fixes that existing separated energy-pool alternative and applies its share to the complete corresponding LCI vector as authored policy."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:fcb69298bf2a24eb70c567cad35ff791428ba2667925ae4b48bbbc29017e9d1c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4872"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4872
+          line: 55
+          column: 1
+        end:
+          offset: 11486
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Complete seed-to-packaged-dispatch goods source plus responsible retail and claims closure |\n| starting_condition_role | Goods-inclusive upstream interface and native retail collection |\n| product_classification_scope | CPC3.0 62422; narrower |\n| recursive_input_rule | Same original returns/transfers inherit the original vector; no recursive retail service input |\n| upstream_dataset_requirement | Exact g/BOM, complete B/D and goods_gate/a_upstream ownership |\n| disclosure | All reference_gate qualifiers and completion gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| scope_gate | retail | Face-to-face temporary market-stall supply to final users of refined edible oil derived from Helianthus annuus seeds, in original sealed retail packages. Actual seed fatty-acid profile, additives, extraction/refining route, lot, supplier, package construction and size define separate configurations g; no brand, bottle shape, capacity, supplier or compositional example is an admission default. Different sunflower profiles remain distinct g, not an assumed equivalent oil. Retail admits dry inspection, closed-package handling and road transport/storage at recorded conditions. | un62422; un624; fao-oils |\n| reference_gate | retail | Reference is 1 kg finally retained conforming NET OIL at actual last accepted handover under c_cohort/c_mass; packaging, headspace gas and free external contamination are not oil. Record actual g, formulation and package BOM, lot/acceptance, source B/D/gates, sites/owners/period, density and temperature if used, calibration, return clocks, uncertain quantities and unverified identities. Exclude crude/virgin/cold-pressed oils, oil blends with other botanical sources, hydrogenated/interesterified products, used cooking oil, margarine, dairy and eggs; business resale, fixed-shop/Internet/mail-order/vending/door-to-door routes. No retailer opening/decanting/blending/cooking/refining. Laboratory nonsale specimens may be opened under test_gate. Consumer travel, cooking and ordinary disposal after retained handover are outside. Actual excluded interventions require an explicit boundary revision before applicability, never omission of incurred resources. | fao-oils |\n| goods_gate | goods | Goods source includes seed production and land, extraction, actual refining, additives, utilities, direct emissions, wastes, capital/maintenance, all original primary/secondary packaging and transport through supplier dispatch. No zero-burden purchased oil. Physical and chemical refining or different antioxidant recipes retain exact separate source instances; a manufacturer example is not a universal recipe. Supplier filling gas/headspace is inside the goods source with actual material and quantity, not an assumed zero or a second retail input. | spack; fao-oils |\n| source_gate | retail | Every actual material/service instance requires exact object/state/composition, provider or owned-operation contract, complete resource vector B, matching native output D>0, time/geography/source hash and explicit exclusions. Sources include energy, water/materials, equipment manufacture/maintenance/end-of-life, emissions and waste treatment. Define component-stage-location-interval ownership before use; do not add full service plus included components. Concurrent distinct components are not duplicates. Retail includes all accountable custody, failed sales, claims, replacements, samples, cleaning and causal waste through closure. |  |\n| condition_gate | retail | At receipt, each custody change and release record seal integrity, leaks, light/temperature exposure, shelf-life/recall status and actual contractual acceptance, using lot-specific supplier stability information. No universal temperature, shelf-life, density or peroxide limit is adopted. Whole-period condition records and matched package net/gross checks are event and mass-balance evidence ONLY; unchanged net mass or intact seals cannot establish zero species exchange because opposite directions/species may cancel. Every reported nondetection or zero-within-uncertainty boundary requires validated species- AND direction-specific capture bounds for the actual package/condition and full-period coverage under c_condition. Missing such bounds is incomplete, not zero. Unexpected mass change, swelling, odour or deterioration triggers investigation. Internal oxygen reaction/headspace change is not automatically an external elementary exchange. | spack |\n| test_gate | laboratory | Tests are required when retained supplier/packing records cannot establish actual net contents, identity or acceptance for the matching lot and condition; do not repeat tests already included in goods. One identified method/configuration/specimen-load/result run is one Item(s), including actual failed, blank and repeated runs separately. The complete source starts at specimen handover and includes transport, preparation, staff/instruments/space, energy/water/reagents, calibration and actual specimen emissions, residues and treatment. Manufacture of the original refined-oil specimen and its package remains in goods once; merchant sampling time remains work once. Exported specimens are excluded from retail stock/exposure after handover and destructive specimens from Q. Instrumental observations may characterize other matched stock, but actual specimen exchanges are owned only by the test source. Returned residues require exact state/receiver records, not an intact sealed-oil card. |  |\n| waste_gate | retail | An unopened rejected retail pack is one measured assembled waste carrier with its exact original BOM, retained oil and headspace, accepted whole by the named receiver. Keep each configuration/receiver route a separate instance; this bounded complete object is not a mixed-waste selector. If physically opened or broken, replace that parent with actual separated oil and each material carrier; no parent plus child double count. Adhering oil/labels/caps remaining on a measured carrier are its composition, not additional waste mass. Unlisted separated aluminium, laminates or other materials require exact added cards and protocol extension before completion. Surface-cleaning service starts after separately collected free oil is removed and owns its actual absorbents, detergents, water, residual liquid and treatment; those residues are not also free-oil waste. Waste-output cards record carrier transfer only; treatment sources include waste haul once. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 268
+              line: 8
+              column: 1
+            end:
+              offset: 345
+              line: 8
+              column: 78
+          text: "# Goods-inclusive market-stall retail of sealed refined sunflower cooking oil"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4872
+              line: 55
+              column: 1
+            end:
+              offset: 4893
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34768"
+      family: "allocation"
+      span:
+        start:
+          offset: 34768
+          line: 599
+          column: 1
+        end:
+          offset: 40075
+          line: 608
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_upstream | goods | Separate traceable cultivation, crushing/refining, filling and energy operations first; attribute post-separation operations directly to their actual output. At each remaining joint-output gate retain one complete disjoint component pool, all useful outputs and actual destinations. Physical allocation requires an evidenced representative relationship that can actually be used to attribute that component to every beneficiary, not dry mass of unlike seed/straw, oil/meal/hulls or refining co-products merely because all are materials. Use measured component-native requirements d_ik and all-beneficiary component closure under c_target_resources where such requirements are uniquely established; deduct only the same component demand already directly covered. A physically plausible mechanism alone is insufficient to prescribe a unique share. Where no representative usable physical relationship can be established or used (including intrinsically inseparable attribution among different functions), the PCR fixes the WHOLE corresponding residual component pool to c_upstream_value; do not choose the lowest result or apply economic shares to an already admitted physical component. Missing obtainable meters, normal parameters or validation for an established usable physical method is a field-data gap, not permission to switch. All useful outputs remain included, including low-value marketed co-products; this PCR does not adopt the source optional low-value residue cut-off. Disposed waste and internal recirculation are not denominator products; responsible loss/waste treatment remains once in the useful-output pool. Retain stage-specific inherited vectors without applying the share again. Independently separated process-heat/electricity cogeneration retains the existing actual net-delivered energy method in consistent MJ (electricity kWh*3.6; heat mass times delivered-minus-return enthalpy); all actual useful energy outputs and conversion losses enter the same plant boundary, with no default heat credit or substitution. Do not substitute material dry mass or a combined material/energy sum for distinct units. Unknown fate, allocation relationship, price or delivered-energy evidence is incomplete. | fao-feeds-2016; ghg-product-2011; ghg-chp-2006 |\n| a_resources | retail | For retail service components use c_target_resources complete/partial direct attribution and matched remaining same-component demand; do not subtract direct vectors then retain an unchanged original demand denominator. Gross, evidenced already-residual and complete target-attributed sources follow their distinct paths, with reconstructed original full-component coverage. Fix drivers: metered electricity; remaining unmetered device power by calibrated load*time; active person-time for work; reserved stall area-time; occupied/reserved storage volume-time; surface cleaned area by method for cleaning. Capital and maintenance use the same asset lifetime physical driver over all beneficiaries, retaining idle/setup burden in the numerator. Shared ownership is component-specific; coincident time alone does not remove independent assets. Normal native activity remains independently observed; target factor is actual X/A, not a provider all-user average. Zero native activity with owned resources keeps original-cohort absolute ownership under c_target_resources. |  |\n| a_transport | freight | Define each closed vehicle tour from depot departure to return, with unique loaded/empty/reverse/dwell segments. Apply c_target_resources separately to each owned transport component: remove a complete beneficiary only when its full component vector and complete matching load-distance demand are both covered; partial direct attribution removes only measured covered demand of that same component, retaining the beneficiary remaining demand. Residual whole-tour resources follow remaining actual gross-load-distance demands over ALL remaining beneficiaries; do not infer covered demand from D/B burden shares or remove a beneficiary for another component direct work. Empty/reposition/dwell and lifetime vehicle/infrastructure share enter the vector once; standing lifetime resources use tour vehicle-hours/all lifetime tour vehicle-hours, with off-tour idle burden retained. Independently observed native A_t is FULL actual target loaded kg*km/1000 tkm, not the remaining allocation driver; f_t=X_t/A_t so A_t/Q*f_t=X_t/Q once. Do not repeat tour factors per segment. Nonzero resources with zero native activity keep absolute original-cohort responsibility under c_target_resources; missing ownership/demand is incomplete. Exclude waste haul and supplier/laboratory-contained transport. |  |\n| a_losses | retail | Failed sales, breakage, causal cleaning, discarded oil and failed replacements retain original goods and causal services in the cohort once; no avoided-product or waste credit. A recoverable original transfer carries its documented original goods vector to the receiving cohort under c_goods; retailer-caused resources remain with their cause. A sold secondary product requires explicit additional product allocation before completion, not negative waste. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 268
+              line: 8
+              column: 1
+            end:
+              offset: 345
+              line: 8
+              column: 78
+          text: "# Goods-inclusive market-stall retail of sealed refined sunflower cooking oil"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34768
+              line: 599
+              column: 1
+            end:
+              offset: 34808
+              line: 599
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_79260"
+      family: "validation"
+      span:
+        start:
+          offset: 79260
+          line: 646
+          column: 1
+        end:
+          offset: 79829
+          line: 653
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | retail | Enforce scope_gate/reference_gate and c_cohort; do not claim equivalence across oil species/refining states/profiles or retail channels because a CPC leaf is shared. |  |\n| v_accounting | retail | Verify each native A/Q, exact B/D and one allocation path, original source-vector transfers, net-oil versus whole-pack ledgers, parent-child wastes and lab/source ownership. q_identity/q_complete/q_alignment are required before complete dataset use. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 268
+              line: 8
+              column: 1
+            end:
+              offset: 345
+              line: 8
+              column: 78
+          text: "# Goods-inclusive market-stall retail of sealed refined sunflower cooking oil"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 79260
+              line: 646
+              column: 1
+            end:
+              offset: 79282
+              line: 646
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "scope_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_4872"
+      source_span:
+        start:
+          offset: 5588
+          line: 70
+          column: 1
+        end:
+          offset: 6220
+          line: 70
+          column: 633
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "reference_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_4872"
+      source_span:
+        start:
+          offset: 6221
+          line: 71
+          column: 1
+        end:
+          offset: 7222
+          line: 71
+          column: 1002
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "goods_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_4872"
+      source_span:
+        start:
+          offset: 7223
+          line: 72
+          column: 1
+        end:
+          offset: 7816
+          line: 72
+          column: 594
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "source_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_4872"
+      source_span:
+        start:
+          offset: 7817
+          line: 73
+          column: 1
+        end:
+          offset: 8484
+          line: 73
+          column: 668
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "condition_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_4872"
+      source_span:
+        start:
+          offset: 8485
+          line: 74
+          column: 1
+        end:
+          offset: 9472
+          line: 74
+          column: 988
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "test_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_4872"
+      source_span:
+        start:
+          offset: 9473
+          line: 75
+          column: 1
+        end:
+          offset: 10498
+          line: 75
+          column: 1026
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "waste_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_4872"
+      source_span:
+        start:
+          offset: 10499
+          line: 76
+          column: 1
+        end:
+          offset: 11484
+          line: 76
+          column: 986
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_upstream"
+      identity_kind: "explicit"
+      unit_id: "normative_34768"
+      source_span:
+        start:
+          offset: 34881
+          line: 603
+          column: 1
+        end:
+          offset: 37173
+          line: 603
+          column: 2293
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_34768"
+      source_span:
+        start:
+          offset: 37174
+          line: 604
+          column: 1
+        end:
+          offset: 38270
+          line: 604
+          column: 1097
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_transport"
+      identity_kind: "explicit"
+      unit_id: "normative_34768"
+      source_span:
+        start:
+          offset: 38271
+          line: 605
+          column: 1
+        end:
+          offset: 39590
+          line: 605
+          column: 1320
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_losses"
+      identity_kind: "explicit"
+      unit_id: "normative_34768"
+      source_span:
+        start:
+          offset: 39591
+          line: 606
+          column: 1
+        end:
+          offset: 40073
+          line: 606
+          column: 483
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_79260"
+      source_span:
+        start:
+          offset: 79355
+          line: 650
+          column: 1
+        end:
+          offset: 79546
+          line: 650
+          column: 192
+    - pointer: "/validation_rules/1"
+      rule_id: "v_accounting"
+      identity_kind: "explicit"
+      unit_id: "normative_79260"
+      source_span:
+        start:
+          offset: 79547
+          line: 651
+          column: 1
+        end:
+          offset: 79827
+          line: 651
+          column: 281
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4872"
+      source_span:
+        start:
+          offset: 4872
+          line: 55
+          column: 1
+        end:
+          offset: 4893
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4872"
+      source_span:
+        start:
+          offset: 4921
+          line: 59
+          column: 1
+        end:
+          offset: 5515
+          line: 66
+          column: 67
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34768"
+      source_span:
+        start:
+          offset: 34768
+          line: 599
+          column: 1
+        end:
+          offset: 34808
+          line: 599
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_79260"
+      source_span:
+        start:
+          offset: 79260
+          line: 646
+          column: 1
+        end:
+          offset: 79282
+          line: 646
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:fcb69298bf2a24eb70c567cad35ff791428ba2667925ae4b48bbbc29017e9d1c"
+  generated_content_sha256: "sha256:811f3d367951c4f1a6a2ec18ce06c0405a81bdae4d9f06b70e03afe1c4b0942c"

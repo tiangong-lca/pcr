@@ -1,10 +1,1046 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "62153"
-  title: "Non-specialized store retail trade services, of games and toys"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-games-and-toys"
+  classification_refs: "CPC3.0 62153; Non-specialized store retail trade services, of games and toys; narrower subset of group385 goods"
+  covered_products: "New complete sealed original sets of manually pushed, unpowered magnetic-coupled multi-vehicle wooden/wood-composite toy trains under the stated retail route; any manufacturer meeting the physical and site conditions"
+  excluded_products: "Toy manufacturing or play service; loose vehicles; bundled tracks/scenery/powered railway systems; non-wood bodies; battery/electronic/motor trains; used/opened sale offers; online/telephone-only retail; delivery, demonstration, repair, store assembly or repacking"
+  representative_product: "Examples only: IKEA LILLABO603.200.94 has three magnetic vehicles and listed beech/ABS/polyethylene/steel parts; PlanToys Classic Train6288 has three magnetically linked vehicles and solid wood plus PlanWood. Neither is a mandatory model or complete mass BOM; each real configuration needs its own inspection and sources"
+  production_route: "Store receipt; ambient sealed holding; visual package/label check; digital checkout; customer collection; reconciliation of returns and failures"
+  market_state: "New complete unopened original manufacturer set; actual configuration g and final h=g; country/lot/labels and physical absence of cells, motor and electronics verified for that instance"
+functional_unit:
+  what: "Retail custody/checkout of one complete sealed original toy set"
+  how_much: "One final-valid accepted originalID; the entire declared vehicle-and-play-part set is one service regardless of vehicle count, never one service per vehicle"
+  how_well: "Actual complete sealed configuration, traceable originalID and qualified acceptance criterion; financial settlement alone is insufficient"
+  how_long_or_cycle: "One prospectively fixed pool with acceptance cutoff and versioned late corrections; no assumed toy service life"
+  reference_flow_link: "accepted_service"
+system_boundary:
+  rules:
+    - rule_id: class_function
+      applies_to: "all inventory rows"
+      rule: "Class requires new manually pushed unpowered multi-vehicle train toys with magnetic couplings and wooden or moulded wood-composite bodies, own wheels/axles/coatings and original included detachable play parts, complete unopened original set at a non-specialized walk-in ambient customer-collection store. Each homogeneous dataset fixes manufacturer/model/lot, vehicle/play-part counts, wood construction and actual cutting/drilling/moulding/assembly source route, full BOM/finish/magnets/adhesive/package and original g; qualified final h=g and one originalID equals one service regardless of vehicle count. Brands are examples only. Other manufacturers meeting these conditions use the same methods but their own measured mass, source-native inventory and exact identities. Exclude loose/opened/used offers, tracks/scenery/powered-system bundles, non-wood bodies, battery/electronic/motor devices, online/phone-only channels, delivery, demo, testing, assembly, repair and repacking. No equivalence of play performance or BOM is implied. Declare every required reference qualifier with evidence; unknown physical eligibility, acceptance or required source data blocks completed use. Actual opening/rejection events remain in physical and responsibility ledgers, never silently dropped or counted in Q."
+      source_ids:
+        - un-cpc3-62153
+        - un-cpc3-385
+        - ikea-lillabo-spec
+        - plantoys-classic-spec
+        - plantoys-planwood-process
+    - rule_id: route_gate
+      applies_to: "all inventory rows"
+      rule: "Require a complete real set including all vehicles and included play parts declared by configuration g, detachable parts, magnets, coatings/adhesives/fasteners and original package body, closure, insert, label and printing. Supplier records plus inspection/weighing must resolve each material/state and net mass; website package shipping weight is not toy or package tare. Never use pure wood kg for a complete composite toy. Manufacturer age or certification statements are descriptive statements only: retain actual labels and jurisdiction evidence, do not claim verified compliance or prescribe a safety limit. Opened/missing-piece returns and actual added bag/receipt/pallet require concrete state-specific atomic cards/protocols in both languages before dataset completeness. Such returns cannot enter Q until the original sealed qualification is genuinely restored outside this route; physical exception quantities and already incurred activities remain recorded. Battery/electronics, assembly, testing, demo, repair and repacking are excluded routes and cannot be admitted merely by adding a card."
+      source_ids:
+        - ikea-lillabo-spec
+        - plantoys-classic-spec
+    - rule_id: custody_boundary
+      applies_to: "receipt; customer_return; customer_handover; supplier_transfer; internal_transfer; external_retention; toy_waste"
+      rule: "Use goods-only stock G separately from held waste W. Gross event balance: G_open+N_receipt+N_return+N_reentry=G_close+N_handover+N_supplier+N_internal+N_external+C_condemned+L_missing. N_handover is an initially qualified customer handover; N_external is an initially never-accepted external handover. Their eventID sets are disjoint and each physical exit appears once. A later acceptance revocation without return changes no physical count. Count every physical return/handover event even for the same originalID. Condemnation moves goods to held waste once; W_open+kg_condemned+kg_other_admitted=W_close+kg_dispatch+kg_recovered_exit. N_reentry is only an actual independently documented recovery/re-entry event under a named state-specific extension; never relabel a customer return or add source production. kg_recovered_exit is the actual non-dispatch removal from held waste linked to that recovery, measured net kg and mutually exclusive from kg_dispatch; both ledgers must identify the same physical carrier and actual admissible or exception state. Without recovery both are zero only on evidenced absence. Actual dispatch is weighed net carrier kg, never subtracted from goods again. L_missing is a discrepancy requiring investigation, not an environmental emission or waste exchange; unresolved recipient/state blocks completeness. External retention without qualified acceptance remains a failed event and uses its actual recipient/state transfer, not retailer waste."
+      source_ids: []
+    - rule_id: source_responsibility
+      applies_to: "all inventory rows"
+      rule: "At first store receiving bind each originalID to its full supplier source vector G_i, in original complete-set units, containing toy, original package and supplier-to-store transport exactly once with separate component/source locators. Partition original source responsibility into disjoint S (final accepted), F (retailer failed/lost responsibility), O (open inventory), T (named supplier/internal/external continuing owner); G_total=G_S+G_F+G_O+G_T, component by component. These are environmental source ownership ledgers, not extra physical exchanges. The partial service includes G_F exactly once through failed_supply; it excludes G_S, G_O and G_T. Each originalID has one whole final responsibility; partial component ownership requires a supplier-inventory-vector extension before completeness. Downstream sold product couples G_S/Q separately; O and T carry their sources forward by signed ownership. Supplier return never deletes burden. A retained failed item, stolen/lost item or acceptance revoked without return keeps its same original source; F unless evidenced continuing T owner accepts it. No new production on resale; demo conversion transfers the same source to an asset T and is outside this route."
+      source_ids: []
+    - rule_id: native_source
+      applies_to: "all inventory rows"
+      rule: "Preserve source configuration g, actual service beneficiary h, sourceID/version and stage, each original numerator A_gkr and original reference denominator D_gk with units/property. For actual required source-reference quantity n_pgk, restore raw exchange N_pgkr=A_gkr*n_pgk/D_gk (or z_gkr*n_pgk for a source already normalized to that same denominator); never substitute final Q or h for D_gk. g need not equal h for support/provider assets; document measured conversion, completeness and applicability instead of renaming g. Preserve contained component X separately as included/excluded/unknown: an included component is not added beside the complete object, an actually excluded required component gets its own verified source, and unknown inclusion blocks completeness. Supplier toy, package, first-store freight, support capital and treatment stages retain disjoint source scopes. Attribute raw vectors to all beneficiaries before one final /Q; kg, count, area/time and energy are not interchangeable. Known positive source activity with zero compatible output, unknown conversion or nonpositive D remains unnormalizable, never zero or a guessed range."
+      source_ids:
+        - ghg-product2011
+    - rule_id: executed_activity
+      applies_to: "all inventory rows"
+      rule: "Returns, rejection, cancellation, stock carry-forward, transfer, condemnation and subsequent recovery do not cancel electricity, labour-support, transport, cleaning or treatment already performed. Re-entering the same physical originalID retains its sourceID/version and prior activity links; no fresh manufacturing or negative treatment credit. Goods and held-waste ledgers record each actual gross movement and state change once. A recovered waste carrier must have receiver authorization, measured state/quantity, a specific return card and linked waste exit/goods re-entry; the same carrier cannot remain in W or be dispatched again. Rework/repair/repacking and toy demonstration remain outside this route; any such transfer records the actual named recipient/state and continuing source responsibility, rather than pretending the item still qualifies. All already performed activity stays with its causal pool/beneficiary, including refused, failed, closed and zero-output events."
+      source_ids: []
+    - rule_id: boundary_completion
+      applies_to: "all inventory rows"
+      rule: "This is explicitly a partial custody/checkout module, including gross goods movements, service, dedicated local checkout AC, actual whole toy-waste dispatch and G_F background through failed_supply. Complete retail requires disjoint modules for (1) premises operation: storage/lighting/natural ventilation fans and cleaning water/formulation/wipe/effluent carriers, under the evidenced no-combustion/no-refrigerant/no-HVAC/no-purchased-heat/cold route; (2) ICT/network and digital receipt service, separating measured local AC; (3) full capital: building including fixed luminaires/fan, shelves, checkout hardware and handling equipment, installation, actual maintenance and terminal carriers; (4) all post-gate supplier/internal/waste transport and actual empty/idle trips; (5) waste treatment after this dispatch gate. G_F is already included and must not be added again. Supplier-to-store freight stays solely in G_i and is excluded from module4. Source BOMS and package identity are mandatory for G_i even though sold-G_S manufacture is outside incremental service. Execute completion_collect, lifetime_share, transport_complete and completion_sum with the same pool/version and Q. No claim of complete business, whole-product LCA or standard conformity is allowed for this module alone."
+      source_ids:
+        - ghg-product2011
+boundary_abstraction:
+  declared_starting_condition: "Original complete sealed goods at actual first store receiving gate; partial service includes G_F separately via failed_supply"
+  starting_condition_role: "Incremental service with satellite physical goods and separately coupled failure supply"
+  product_classification_scope: "Narrower than CPC3.0 62153 and its group385 games/toys goods; manually pushed magnetic wooden/wood-composite toy-train subset, not all toys or all electric trains"
+  recursive_input_rule: "Do not feed this retail service back as its own input; original item resale keeps one source; provider source vectors must be nonoverlapping"
+  upstream_dataset_requirement: "Actual G_i toy/package/inbound source per originalID; F bound once; S/O/T continuing responsibility explicit"
+  disclosure: "Partial custody/checkout and failure-supply module; fixed missing modules in boundary_completion; unverified identities and data gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "In-store retail custody and checkout of one finally accepted sealed unpowered magnetic wooden toy train set"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "actual manufacturer/model/article/lot"
+    - "original configuration g and final h=g"
+    - "vehicle and included play-part counts"
+    - "solid-wood/wood-composite construction"
+    - "complete supplier BOM and finish/adhesive/magnet revisions and measured toy/package/component masses"
+    - "verified absence of cells/motor/electronics"
+    - "originalID register"
+    - "actual country and age/warning labels"
+    - "receiving gate and sourceIDs/native A/D/component X scope"
+    - "pool dates/cutoff/correction versions"
+    - "qualified final acceptance"
+    - "non-specialized walk-in site and ambient customer-collection route"
+    - "meter hierarchy/all-beneficiary denominators"
+    - "partial exclusions and completion versions"
+reference_flows:
+  []
+measurement_rules:
+  - id: service_count
+    applies_to: "accepted_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "One complete sealed original set corresponds to1 Item(s) accepted service. Q is final-valid unique originalID count; gross custody count is independent. All final cards are per1 Item(s) reference flow."
+  - id: mass_carrier
+    applies_to: "toy_waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Measure actual complete dispatched carrier net kg excluding outside container; count-to-mass checks use matched originalID measured kg, never package catalog shipping weight."
+  - id: electricity_energy
+    applies_to: "checkout_ac"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "1 kWh=3.6 MJ; preserve raw kWh, attribution and one final /Q; do not use toy power ratings."
+process_map:
+  - id: retail
+    name: "Sealed toy-set custody and checkout"
+    inclusion: "required"
+    inclusion_condition: "Actual homogeneous admitted-class sealed original route; conditional flows need presence/absence evidence"
+    role: "foreground"
+    quantitative_reference: "1 Item(s) final accepted_service; Q final-valid originalIDs"
+process_inventory:
+  - id: retail
+    label: "Sealed toy-set custody and checkout"
+    inputs:
+      product:
+        - row_id: receipt
+          role: "Complete sealed magnetic wooden train-set original retail pack"
+          name: "Complete sealed magnetic wooden train-set original retail pack"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "First store receiving of complete original packs counted by originalID; retain actual toy/package masses and source ownership separately."
+          amount:
+            expression: "N_receipt / Q; physical throughput only; no G_i background attached in this module"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_custody
+              source_ids: []
+            ranges: []
+        - row_id: customer_return
+          role: "Complete sealed magnetic wooden train-set pack physically returned by customer"
+          name: "Complete sealed magnetic wooden train-set pack physically returned by customer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Returning the same pack does not create new manufacture. An opened/incomplete return needs its own state card before completeness."
+          amount:
+            expression: "N_return / Q; every actual intact sealed return event"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_custody
+              source_ids: []
+            ranges: []
+        - row_id: checkout_ac
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value / MJ"
+          description: "Actual local checkout, scanner and local receipt-processing AC within the measured dedicated circuit; no assumed operating wattage, no toy charging or demonstration. Provider electricity background remains to be bound."
+          amount:
+            expression: "3.6 * E_checkout_attributed_kWh / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids: []
+            ranges: []
+        - row_id: failed_supply
+          role: "Cradle-to-store supply of one complete sealed magnetic wooden train-set original pack"
+          name: "Cradle-to-store supply of one complete sealed magnetic wooden train-set original pack"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Background-coupled input for retailer-responsible failed originalIDs, expressed as original complete-pack equivalents. Bind each actual provider inventory G_i including full toy, original package and supplier-to-store transport. It is separate from satellite gross receipt: never attach production to receipt as well. No arbitrary mass/count splitting of G_i."
+          amount:
+            expression: "N_F / Q; each original source G_i once"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supply
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_service
+          role: "In-store retail custody and checkout of one finally accepted sealed unpowered magnetic wooden toy train set"
+          name: "In-store retail custody and checkout of one finally accepted sealed unpowered magnetic wooden toy train set"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One final-valid unique originalID service after all cutoff corrections, distinct from gross product handover."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_acceptance
+              source_ids: []
+            ranges: []
+        - row_id: customer_handover
+          role: "Complete sealed magnetic wooden train-set pack handed to customer"
+          name: "Complete sealed magnetic wooden train-set pack handed to customer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count every initially qualified gross customer handover including a later-reversed sale; eventIDs are disjoint from initially unaccepted external_retention; acceptance ledger determines final service."
+          amount:
+            expression: "N_handover / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_custody
+              source_ids: []
+            ranges: []
+        - row_id: supplier_transfer
+          role: "Complete sealed magnetic wooden train-set pack handed back to supplier"
+          name: "Complete sealed magnetic wooden train-set pack handed back to supplier"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "A signed supplier handover is a physical product transfer; preserve named T or F original background responsibility independently."
+          amount:
+            expression: "N_supplier / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_custody
+              source_ids: []
+            ranges: []
+        - row_id: internal_transfer
+          role: "Complete sealed magnetic wooden train-set pack transferred to another store"
+          name: "Complete sealed magnetic wooden train-set pack transferred to another store"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Transfer to a named store keeps the same originalID and T source ownership; not a retail service or new production."
+          amount:
+            expression: "N_internal / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_custody
+              source_ids: []
+            ranges: []
+        - row_id: external_retention
+          role: "Complete sealed magnetic wooden train-set pack retained by external recipient without acceptance"
+          name: "Complete sealed magnetic wooden train-set pack retained by external recipient without acceptance"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use only actual documented gross external transfer events distinct from customer_handover. A revocation without return is an ownership/acceptance correction, never a second physical transfer. Retained failed pack has actual recipient/state and F or evidenced continuing T responsibility."
+          amount:
+            expression: "N_external / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_custody
+              source_ids: []
+            ranges: []
+      waste:
+        - row_id: toy_waste
+          role: "Damaged complete magnetic wooden train-set toy-and-original-package waste carrier"
+          name: "Damaged complete magnetic wooden train-set toy-and-original-package waste carrier"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual dispatched dry composite of the complete original set and its own damaged retail package, without cells or added disposal container. Measure whole consignment net kg with actual carrier composition and receiver acceptance. Separately removed components, opened/incomplete sets, wet contamination and outside containers need separate specific cards; never also report constituents of this same carrier. Waste treatment is outside this dispatch gate and completed separately."
+          amount:
+            expression: "kg_dispatch / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: pool_acceptance
+    applies_to: "accepted_service"
+    rule: "Prospectively fix one site/channel/article/BOM/operational configuration pool with start/end dates and correction cutoff, retaining all failed, refused, idle and zero-sale cohorts. Q is the count of distinct originalIDs with final-valid qualified complete sealed-set acceptance at cutoff; do not subtract revoked IDs a second time. Financial refunds/discounts with valid acceptance do not change Q. Revocation without physical return removes acceptance. Repeated handover or resale of the same ID yields at most one final service; record all attempts. Late events replace original pool numerator, Q, stock/fates and S/F/O/T version using actual dates; do not charge a new period again. Q=0 is unnormalizable, carried visibly into the predeclared same-configuration pool, never dropped."
+    source_ids: []
+  - rule_id: shared_subdivision
+    applies_to: "checkout_ac; all completion modules"
+    rule: "Use dedicated meters/subdivision first. For a shared electricity parent split measured active, idle and fixed source-numerator pools E_j that reconcile to parent kWh. Within each j allocate E_j*d_pj/sum_b(d_bj) using one causal driver in the same unit for every actual beneficiary: active equipment measured busy h, idle equipment reserved h, premises fixed operation occupied/reserved m2*h. Closed/zero-sale reservations remain. Never sum h with m2*h or incompatible counts. Require known positive all-beneficiary denominators or retain unresolved. Subtract a submeter once only where its physical circuit is inside that parent; an independent disjoint meter needs no subtraction. Convert attributed kWh to MJ by3.6 and divide Q once."
+    source_ids:
+      - ghg-product2011
+  - rule_id: lifetime_share
+    applies_to: "all capital completion modules"
+    rule: "For each actual asset retain full manufacturing/installation source vector A_a, complete object BOM and explicit operation/maintenance/end-of-life exclusions. Asset e_ap is beneficiary exposure and L_a is expected total lifetime exposure in the same unit: shelf/building reserved m2*h; checkout/handling equipment reserved device*h, including idle/closed reservations and all beneficiaries/history. f_ap=e_ap/L_a; A_ap=A_a*f_ap. After every life revision replace every historical beneficiary allocation with the new L_a, never restart full A_a. Cumulative fractions must not exceed1; at actual retirement use actual total lifetime exposure and replace all prior allocations so final fractions sum1. For each actual maintenance event m keep raw source vector A_m separate from manufacturing and its evidenced benefit interval; allocate A_mp=A_m*e_mp/sum_b(e_mb) with same-unit measured/reserved exposure for every actual beneficiary, including idle/closed beneficiaries and operator unused reservations. Dedicated events use their measured raw vector unchanged. Unknown or nonpositive denominators remain unresolved; carry cross-period benefit and replace every affected allocation after interval/exposure revisions, never charge a fresh full event to each period. Whole terminal carrier net kg multiplies its final lifetime fraction once, not a second manufacturing fraction; direct net weighing and BOM reconstruction excluding previously removed parts are exclusive. Provider lifecycle package requires signed model scope and sourceIDs; do not add its contained retirement again."
+    source_ids:
+      - ghg-product2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody
+      process_id: "retail"
+      flow_role: "receipt; customer_return; customer_handover; supplier_transfer; internal_transfer; external_retention"
+      record_type: "goods-only event register"
+      raw_fields: "N_reentry; recovery eventID and originating held-waste kg; originalID; eventID; article; lot; BOMrevision; package seal/state; declared vehicle/play-part presence; cell/motor inspection; event time; opening/closing goods; gross receipt/return/handover counts; initially qualified versus initially never-accepted disjoint exit eventIDs; condemnation count and actual kg; missing count; named recipient; physical handover signoff; owner S/F/O/T; sourceIDs"
+      collection_method: "Scan originalID at each physical gate; inspect seal/parts and labels; reconcile stock counts, calibrated net weighing and signed handovers. Record financial/acceptance changes separately; do not invent a physical event. Aggregation detail: Raw gross totals by event type; apply custody_boundary; divide attributed event numerator by Q once"
+      unit: "Item(s); kg"
+      frequency: "Each event and period close"
+      temporal_coverage: "Whole pool, including opening inventory and late corrections"
+      site_scope: "Store receiving to final custody gates"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Unique event IDs; photos; signed recipient/stock records; scale calibration; correction versions"
+    - protocol_id: cp_acceptance
+      process_id: "retail"
+      flow_role: "accepted_service"
+      record_type: "final acceptance ledger"
+      raw_fields: "originalID; poolID; gross handover links; complete sealed acceptance test and evidence; accept/revoke timestamps; physical return yes/no; financial adjustment only flag; cutoff; final valid state; prior versions; Q"
+      collection_method: "Join acceptance and custody by originalID without using payment as acceptance. Apply acceptance_count to distinct final-valid IDs after corrections. Aggregation detail: Q=count distinct valid IDs; output1 Item(s); Q=0 unnormalizable"
+      unit: "Item(s)"
+      frequency: "Every acceptance/correction and cutoff"
+      temporal_coverage: "Whole pool and reopened original versions"
+      site_scope: "Same manufacturer/model/BOM/g/site/channel"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed/traceable acceptance criterion; correction history; gross ledger reconciliation"
+    - protocol_id: cp_power
+      process_id: "retail"
+      flow_role: "checkout_ac"
+      record_type: "meter and causal allocation register"
+      raw_fields: "meterID; circuit diagram; time; start/end kWh; calibration; parent/submeter overlap; E_j active/idle/fixed kWh; all-beneficiary driver d_bj and unit; checkout attributable kWh; closed/failed/zero-sale hours; source/provider country/time; uncertainty"
+      collection_method: "Use calibrated submeter for exact checkout circuit; subdivide shared parent only by measured pool and one common causal driver per pool; reconcile full parent. Aggregation detail: electricity_allocate yields attributed raw kWh then MJ/Q once"
+      unit: "kWh; h; m2*h"
+      frequency: "Interval readings plus each configuration change"
+      temporal_coverage: "Entire pool including idle/closed"
+      site_scope: "Dedicated measured checkout boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter calibration and diagram; all-beneficiary reconciliation; provider boundary"
+    - protocol_id: cp_waste
+      process_id: "retail"
+      flow_role: "toy_waste"
+      record_type: "whole carrier dispatch and held-waste ledger"
+      raw_fields: "kg_recovered_exit; linked re-entry eventID/quantity/state; consignmentID; originalIDs; condemnation times and count/kg; W_open/W_close kg; actual full toy/package material/BOM; dry state; cells absent; whole gross/tare/net kg; carrier/container exclusion; removed parts; receiver; transport/treatment scope; sourceIDs"
+      collection_method: "Calibrated consignment net weighing at dispatch excluding outside container. Reconcile held-waste stock independently; do not reconstruct direct dispatched kg from generation balance. Aggregation detail: waste_dispatch; sum actual nonduplicated net dispatch kg/Q"
+      unit: "kg; Item(s)"
+      frequency: "Each condemnation, dispatch and stock close"
+      temporal_coverage: "Whole pool with opening/closing held waste"
+      site_scope: "Store waste holding to signed dispatch gate"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Scale/tare records; photographs; manifests; recipient acceptance; cells/parts audit"
+    - protocol_id: cp_supply
+      process_id: "retail"
+      flow_role: "failed_supply"
+      record_type: "original supply and final responsibility ledger"
+      raw_fields: "originalID; complete article/BOM/package; supplier sourceID and version; G_i original boundary/unit; A_gkr; D_gk; n_pgk; g/h; included component X; cp_native links; production/original packaging/inbound segment source locators; actual supply units; S/F/O/T signed owner; N_F; no-return revocations; loss recipient/state investigation; stock transfer links"
+      collection_method: "Obtain complete supplier inventory or reconstruct from verified supplier component inventories and actual BOM, including wood or wood-composite, polymer/metal, magnets/coating/adhesive/packaging and actual inbound freight; preserve component source conservation. Bind final whole originalID ownership before applying N_F/Q. Missing data remain unresolved. Aggregation detail: Sum G_F from unique final F IDs once; receipt and other custody rows have no background link; divide Q once"
+      unit: "Item(s); kg; source-vector units"
+      frequency: "Each receipt, ownership change and correction"
+      temporal_coverage: "All original sources and current/historical pools"
+      site_scope: "Cradle through first store receiving"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original provider inventories; full BOM/weighings; freight scope; ownership signatures; version conservation"
+    - protocol_id: cp_native
+      process_id: "retail"
+      flow_role: "failed_supply"
+      record_type: "source-native numerator/denominator and included-component register"
+      raw_fields: "sourceID; source version; originalID; source configuration g; final h; source stage/gate; A_gkr; D_gk; numerator/denominator property and unit; normalized flag; n_pgk and conversion; component X identity/amount/included-excluded-unknown; BOM/pack/freight overlap; all beneficiary attribution; positive-source zero-output flag"
+      collection_method: "Read the actual complete original supplier/source inventory and original reference, not only a catalogue. Match its configuration and component scope against receiving inspection and measured required source quantity; reconcile stage overlaps and component inclusion before native_restore and final source ownership. Missing evidence remains unresolved."
+      unit: "native numerator units; native source reference units"
+      frequency: "Each source/version/receipt/correction"
+      temporal_coverage: "Entire original source cohort and every affected historical pool"
+      site_scope: "Actual original cradle/first-store source and disjoint providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original full inventory and hashes; native reference definition; calibration/BOM; component inclusion and source-version ledger"
+    - protocol_id: cp_completion
+      process_id: "retail"
+      flow_role: "checkout_ac; failed_supply; toy_waste"
+      record_type: "disjoint external completion module ledger"
+      raw_fields: "moduleID; X_core_r raw core numerator and source links for exchange r; X_attributed_m_r compatible raw numerator attributed from module m to exchange r; sourceID/version; actual atomic flow identity/type/state/medium/property/unit; provider boundary; original denominator D_m; original raw numerator or normalized z_m; pool dates/site/configuration; all-beneficiary meters/drivers; capital A_a/e_ap/L_a/history/final carriers; maintenance event A_m/benefit interval/all e_mb/exposure unit/correction versions; complete store/landlord no-combustion/no-refrigerant/no-HVAC/no-purchased-heat/cold evidence; actual cleaning formulation final origin-destination kg and exclusive container retained/dispatch/wet carriers; formulation lot and complete source composition; disjoint component/element basis and units; outside molecular species q_out_s kg; molecular composition w_c_s; directly measured source-resolved c kg; source_fraction_c_s and source-fraction basis; source_attribution_mode; correction_mode; source attribution/composition/blank evidence; water/effluent meters; species identity/medium and external-boundary interval start/end, inlet/outlet F kg/h, dt h, correction mode, integrated net kg/capture/storage; actual trip/segment all-beneficiary reserved payload kg/reservation h/operator unused/empty/idle data and signed complete consignment inventory; dedup links; Q"
+      collection_method: "Collect signed complete inventories for the fixed boundary_completion list. Verify measured species molecular composition and original formulation-lot source attribution against laboratory/source records; preserve component/element units and independent source_attribution_mode/correction_mode, excluding outside reaction atoms and avoiding repeated fractions or blank subtraction. Use prescribed completion_collect/lifetime_share/transport_complete; retain actual absence evidence. Add actual named atomic cards and bilingual protocols for each present exchange before a completed dataset is claimed. Aggregation detail: Restore compatible raw module numerators, attribute then completion_sum; no mixed-unit scalar"
+      unit: "original module units"
+      frequency: "Each source event/version, meter interval and pool close"
+      temporal_coverage: "Same full pool plus complete asset history"
+      site_scope: "Each explicitly excluded module with nonoverlapping gates"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed provider inventory/scope; source hashes; meters/calibration; full driver denominators; asset correction ledger; receiver records"
+  calculation_rules:
+    - id: acceptance_count
+      applies_to: "accepted_service"
+      rule: "Q = count(distinct originalID with final valid qualified acceptance at cutoff); output=Q/Q=1 Item(s). Revoked IDs are absent from the final set, not subtracted again. Late changes replace original numerator and denominator together."
+      inputs:
+        - originalID
+        - "final valid state"
+        - "accept/revoke timestamps"
+        - cutoff
+        - cp_acceptance
+      output: "Q; 1 Item(s) accepted_service"
+      source_ids: []
+    - id: custody_normalize
+      applies_to: "receipt; customer_return; customer_handover; supplier_transfer; internal_transfer; external_retention"
+      rule: "For each event type r, q_r = N_r/Q using the gross actual physical event count once. Validate custody_boundary first; source ownership or no-return revocation creates no additional physical N_r."
+      inputs:
+        - N_receipt
+        - N_return
+        - N_handover
+        - N_supplier
+        - N_internal
+        - N_external
+        - "disjoint exit eventID sets"
+        - "initial acceptance state"
+        - G_open
+        - G_close
+        - N_reentry
+        - C_condemned
+        - L_missing
+        - Q
+        - cp_custody
+      output: "six distinct count/Q exchanges"
+      source_ids: []
+    - id: electricity_allocate
+      applies_to: "checkout_ac"
+      rule: "E_checkout_attributed_kWh=sum_j(E_j*d_pj/sum_b d_bj); direct dedicated mode uses measured E_checkout unchanged. Modes are exclusive. q_AC=3.6*E_checkout_attributed_kWh/Q MJ. Meter overlaps removed only once using shared_subdivision."
+      inputs:
+        - E_j
+        - d_pj
+        - "all d_bj and same unit"
+        - "meter mode/overlap"
+        - "direct E_checkout"
+        - Q
+        - cp_power
+      output: "checkout_ac MJ/Q"
+      source_ids:
+        - ghg-product2011
+    - id: waste_dispatch
+      applies_to: "toy_waste"
+      rule: "kg_dispatch=sum actual (gross_kg-tare_kg) over unique dispatched consignments; q_waste=kg_dispatch/Q. Held-waste balance is an independent check, not another correction. No constituent kg duplicated beside the admitted whole carrier."
+      inputs:
+        - "unique consignmentID"
+        - gross_kg
+        - tare_kg
+        - W_open
+        - W_close
+        - kg_condemned
+        - kg_other_admitted
+        - kg_recovered_exit
+        - Q
+        - cp_waste
+      output: "toy_waste kg/Q"
+      source_ids: []
+    - id: native_restore
+      applies_to: "failed_supply"
+      rule: "For each compatible source exchange r, N_pgkr=A_gkr*n_pgk/D_gk; if source z is already normalized to the same native reference, N_pgkr=z_gkr*n_pgk instead, never both. Preserve actual original g and beneficiary h, unit conversion and contained X flag. Attribute this raw vector to final whole S/F/O/T originals before completion_sum; F source vector enters exactly once and divides final Q once. No final service count substitutes for native source reference; positive source with zero compatible output is unresolved."
+      inputs:
+        - A_gkr
+        - D_gk
+        - z_gkr
+        - n_pgk
+        - g
+        - h
+        - "sourceID/version"
+        - "component X inclusion"
+        - cp_native
+        - cp_supply
+      output: "Compatible raw G_i source vector in original exchange units"
+      source_ids: []
+    - id: source_responsibility
+      applies_to: "failed_supply"
+      rule: "N_F=count distinct final whole F originalIDs; q_F=N_F/Q original complete-pack equivalents. Couple each ID actual G_i once, not a generic average if suppliers differ; conserve G_total=G_S+G_F+G_O+G_T by original sourceID/version. G_S/Q belongs only to the separate sold-product downstream coupling."
+      inputs:
+        - "all originalID"
+        - "G_i supplier/component/package/inbound vectors"
+        - "S/F/O/T final whole ownership"
+        - N_F
+        - "sourceID/version"
+        - Q
+        - cp_supply
+      output: "failed_supply Item(s)/Q with actual source links"
+      source_ids: []
+    - id: completion_collect
+      applies_to: "boundary_completion"
+      rule: "Restore each provider module to its original pool raw exchange vector R_m=z_m*D_m only when z_m is normalized and D_m is its evidenced original denominator; raw inventories remain unchanged. Subdivide source pools and attribute to this pool by shared_subdivision. For premises cleaning retain each actual purchased formulation kg with mutually exclusive final formulation-origin destinations: unused closing stock, used solution/wipe/container-residue closing stock, dispatched liquid/wipe/container, actual product carryout and measured original-formulation component/element mass transferred outside. Keep actual outside molecular species kg separate from original-formulation component/element kg. Source-origin mass excludes atoms acquired from outside reactants, added water or dirt. Use one evidenced disjoint component or element accounting basis across destinations; never add component totals to their constituent element totals or substitute partial elemental kg for whole formulation kg. For species s and source component/element c, retain actual molecular composition w_c_s (kg of c per kg of molecular species), source_attribution_mode and its evidence. In source_resolved mode use the directly measured original-source c kg unchanged. In source_fraction mode apply one evidenced source_fraction_c_s to the measured c mass once: g_origin_c_s=q_out_s*w_c_s*source_fraction_c_s, where q_out_s is outside molecular species s kg and g_origin_c_s is formulation-origin component/element c kg for that species; source_fraction is the share of that measured c mass from the identified formulation lot, not formulation concentration. Do not apply it again to source-resolved data. Never divide each species kg by formulation concentration to reconstruct whole formulation kg and then sum those reconstructed values across species. Complete source composition and conservation are required before reconstructing any whole-formulation source-mass total; otherwise retain the unresolved component/element vector. correction_mode and source_attribution_mode are independent recorded states: already blank-corrected data receive no further background subtraction, and already source-resolved data receive no further source-fraction multiplication. Used is an intermediate state replaced by its final destination, never an additional destination; retained and dispatched portions of the same container are disjoint; added rinse water/dirt is excluded from formulation-origin kg. Actual whole wet liquid/wipe/container kg is separate, never multiplied again by formulation fractions. Imported metered water is already net of internal reuse: no reuse subtraction. Direct effluent is actual V_discharge*rho of whole liquid; no evaporation/storage deductions; supply/stock balance is independent. Require measured full-liquid composition including dissolved formulation/dirt; do not turn water-only volume into whole carrier by an unrelated density. On-site fuel/refrigerant/HVAC and purchased heat/cold are prohibited by this route; verify complete store/landlord equipment and utility evidence or stop applicability. Transport fuel/species remain inside the complete transport provider inventory. Species emissions require actual species kg crossing the outside air/water/soil boundary from inlet/outlet mass flux, reconciled air/capture/storage changes; internal room generation is not outside release. Use either raw absolute inlet/outlet flux minus one background or already differential/blank-corrected data unchanged; never subtract blank twice. Retain capture/condensate in its actual whole carrier once; any discovered refrigerant equipment makes this route inapplicable. For each species and measured external-boundary interval t, integrate q_out_raw=sum_t((F_out,t-F_in,t)*dt) in kg, with measured F in kg/h and dt in h. In raw absolute mode remove the matched measured background/blank once; differential mode uses the observed net rate unchanged; already blank-corrected mode removes nothing further. Direct external flux is not reduced again by capture or storage; measured internal air/capture/storage is an independent mass-conservation check and each actual captured export is a disjoint carrier. Negative/unknown outside flux requires investigation, not clamp/credit."
+      inputs:
+        - moduleID
+        - z_m
+        - D_m
+        - "raw R_m"
+        - "sourceID/version"
+        - "source pool drivers"
+        - "actual formulation-origin kg by exclusive final destinations"
+        - "formulation lot and complete source composition"
+        - "disjoint component/element mass basis"
+        - "outside molecular species q_out_s kg"
+        - "molecular composition w_c_s"
+        - "measured source-resolved c kg"
+        - "source_fraction_c_s and measured-c-mass basis"
+        - source_attribution_mode
+        - "independent correction_mode"
+        - "source attribution/composition/blank evidence"
+        - "container held/dispatch split"
+        - "whole wet carrier kg"
+        - "import/discharge meters"
+        - "liquid rho/composition"
+        - "supply/storage check"
+        - "complete store/landlord absence evidence"
+        - "species identity/medium"
+        - "interval start/end"
+        - "measured inlet/outlet F kg/h"
+        - "dt h"
+        - "integrated net kg"
+        - "correction mode"
+        - "background/blank"
+        - "air/capture/storage/carryout"
+        - cp_completion
+      output: "Compatible attributed raw atomic exchange numerators; completion gaps"
+      source_ids:
+        - ghg-product2011
+    - id: lifetime_share
+      applies_to: "boundary_completion"
+      rule: "For each actual asset and beneficiary p use f_ap=e_ap/L_a and vector A_ap=A_a*f_ap with same-unit lifetime exposure and full historical replacement-version correction under allocation rule lifetime_share. Use actual terminal net kg*f_ap once, with final retirement denominator; maintenance source vectors are separate events."
+      inputs:
+        - assetID
+        - "full A_a source vector and BOM"
+        - e_ap
+        - "all beneficiary history"
+        - "L_a expected/revised/actual unit"
+        - "old/new versions"
+        - "actual terminal net kg and mode"
+        - "maintenance events"
+        - cp_completion
+      output: "Attributed raw capital/maintenance/terminal vectors"
+      source_ids:
+        - ghg-product2011
+    - id: transport_complete
+      applies_to: "boundary_completion"
+      rule: "Use one signed complete actual consignment-attributed provider life-cycle inventory for every post-gate trip, including all observed loaded, empty-return and stationary-idle legs, actual fuel/species and vehicle manufacturing/maintenance/retirement. Provider allocation evidence must retain segment-specific reserved payload kg and reservation h for every actual beneficiary, including operator unused capacity and empty/idle reservations; full-trip source totals and all positive same-unit kg*h driver totals must reconcile. Preserve the already attributed consignment vector unchanged, without another driver multiplication. A provider inventory excluding actual empty/idle legs, incomplete lifecycle scope or unknown allocation is unavailable; this route has no substitute-distance or unmeasured-fuel fallback. Original supplier-to-first-store segments remain only in G_i."
+      inputs:
+        - "trip/segmentID"
+        - "signed consignment source inventory and full lifecycle/empty/idle scope"
+        - "original provider denominator and allocation evidence"
+        - "all beneficiary reserved payload kg"
+        - "reservation h"
+        - "operator unused/empty/idle reservations"
+        - "positive kg*h driver totals"
+        - "full-trip sources"
+        - "fuel/species/vehicle sourceIDs"
+        - "inbound overlap"
+        - cp_completion
+      output: "Attributed raw post-gate transport exchange vector"
+      source_ids:
+        - ghg-product2011
+    - id: completion_sum
+      applies_to: "all inventory rows"
+      rule: "For each matching flow identity/type/state/compartment/property/unit r, X_core_r is its raw core exchange numerator and X_attributed_m_r is the compatible raw numerator already attributed from completion module m; q_complete_r=(X_core_r+sum_m X_attributed_m_r)/Q. Restore normalized provider vectors by completion_collect first, then sum only compatible raw numerators with exact sourceID/version deduplication and disjoint gates. Never add count to kg, kg to MJ, raw to normalized, or satellite goods movements to represented environmental source inputs. G_F is already in failed_supply; G_S/Q remains an explicitly separate downstream product coupling. Require identical pool/configuration/version and Q across modules; retain partial status until all fixed modules and additional actual atomic cards are complete."
+      inputs:
+        - X_core_r
+        - "all X_attributed_m_r"
+        - "restored z_m/D_m"
+        - "flow/property/unit matching"
+        - "sourceID/version dedup ledger"
+        - Q
+        - cp_completion
+      output: "Complete per-reference atomic inventory, only after coverage acceptance"
+      source_ids: []
+  data_quality_requirements:
+    - id: q_configuration
+      applies_to: "all inventory rows"
+      requirement: "Obtain real full supplier BOM and actual receiving toy/package/component masses; inspect cell/motor absence and complete magnets/paint/label components; actual age labels and signed no-demo/no-assembly/no-repack route evidence are required, not assumed."
+      evidence: "Supplier revision; inspection photos; calibrated scale; labels; gate/event records"
+    - id: q_coverage
+      applies_to: "all inventory rows"
+      requirement: "Cover full prospective pool including refused/failed/closed/idle events, opening/closing stocks, no-return revocations and later corrections. Retain sampling/uncertainty/calibration and raw originals; unexplained missing events or source ownership remain gaps."
+      evidence: "Event completeness and stock/source reconciliation; version ledger"
+    - id: q_partial
+      applies_to: "all inventory rows"
+      requirement: "Core custody rows receipt, customer_return, customer_handover, supplier_transfer, internal_transfer and external_retention are explicitly satellite physical flows without production links. failed_supply alone represents G_F. Disclose each excluded completion module, actual present/absent evidence, unbound identities and fixed completion results; partial core cannot be substituted for full retail."
+      evidence: "Module coverage matrix; provider contracts; sourceID deduplication; actual atomic extensions"
+validation_rules:
+  - rule_id: v_identity
+    applies_to: "all inventory rows"
+    rule: "Unbound flow identities block database binding and publication, not a license to invent UUIDs. Before complete dataset use, direct-read each selected type, state, compartment and property/unit chain; retain original exact-byte hash and matching receipt. AC UUID is a point-of-use identity only and does not select grid/provider/voltage/loss. Require the actual upstream electricity source and country/time."
+    source_ids: []
+  - rule_id: v_balances
+    applies_to: "all inventory rows"
+    rule: "Reconcile gross physical event balance, goods-to-waste count/mass conversion by originalID and actual mass, held-waste balance, final acceptance ledger and G_i source ownership independently. Weigh toy, package and mixed complete waste carriers separately; no nominal webpage mass, unknown-zero or mass fraction split of an environmental vector. S/F/O/T ownership may change without physical movement. Check that every card uses reference_flow and exactly one final /Q; do not multiply source/destination or lifetime fractions twice."
+    source_ids: []
+  - rule_id: v_completeness
+    applies_to: "all inventory rows"
+    rule: "For each conditional card/module retain site inspection, provider contract and event/meter evidence of presence or evidenced absence for the complete pool. Unknown is unresolved. Missing BOM/magnets/packaging/cell inspection, source G_i, asset history, air/liquid fate, failed external recipient or provider empty-trip coverage blocks completeness. Additional actual exchanges require named atomic cards, raw protocols, calculations and bilingual sync before completeness; do not silently omit them. Publish partial scope and skipped modules even if numeric totals are available."
+    source_ids: []
+  - rule_id: v_versions
+    applies_to: "all inventory rows"
+    rule: "Require one source-version ledger across raw totals, attributed numerators, Q and all completion modules. Preserve original measurements; corrections replace earlier versions for every affected pool/beneficiary. Validate units before row-by-row sum, sourceID deduplication, provider boundaries and final acceptance chronology. This candidate is methodology guidance, not verified safety or environmental approval."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "partial_incremental_retail_module"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Custody/checkout and G_F contribution for this exact sealed-set route; complete-retail use only after fixed module completion and acceptance"
+  excluded_use: "Whole toy environmental claim; safety/legal conformity; whole CPC leaf; mixed-configuration average or unsupported other route; online delivery; uncompleted total retail"
+  required_metadata: "All reference qualifiers; source and provider boundaries; original denominators; pool/Q versions; S/F/O/T; full module coverage"
+  required_quality_disclosure: "Partial coverage; unbound identities; BOM/quantity/provider gaps; measurement uncertainty; source age and historical identity observation; all skipped work"
+  update_trigger: "BOM/package/label/channel/gate change; new actual exchange; acceptance revision; asset life/provider/source change"
+data_sources:
+  - id: "un-cpc3-62153"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62153"
+    used_for: "Official explanatory note: trade related to group385 goods; classification context only"
+  - id: "ikea-lillabo-spec"
+    type: "handbook"
+    reference: "https://www.ikea.com/us/en/p/lillabo-3-piece-train-set-60320094/"
+    used_for: "Actual manufacturer set identity, named parts/materials, magnetic coupling and label statements; not complete mass BOM, cell absence, retail activity evidence or independent compliance"
+  - id: "un-cpc3-385"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/385"
+    used_for: "Official games/toys goods list, including other toys; classification context, not environmental or safety equivalence"
+  - id: "plantoys-classic-spec"
+    type: "handbook"
+    reference: "https://www.plantoys.com/products/classic-train"
+    used_for: "Independent manufacturer example of magnetically linked solid-wood/PlanWood train vehicles. Composition claims and three vehicles are example-only; no full BOM/LCI, measured foreground, cell absence or store route eligibility inferred; no webpage mass becomes a default"
+  - id: "plantoys-planwood-process"
+    type: "handbook"
+    reference: "https://www.plantoys.com/blogs/blog/planwood-what-is-it-how-its-made"
+    used_for: "Manufacturer qualitative process evidence: wood cutting/sanding/drilling and sawdust/pigment/glue mixed then heat-moulded, trimmed/polished. Supports separate solid-wood/wood-composite route strata only; no universal recipe, yield, energy or supplier LCI inferred"
+  - id: "ghg-product2011"
+    type: "standard"
+    reference: "GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), chapter9, printed page63; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General subdivision/physical relationship allocation support only. Specific pools, drivers, lifetime ledgers and completion formulas are explicit PCR design and collection rules, not claims that the source mandates this toy-retail method or grants conformity."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:577b9937fa851544c379ab346e1908f88429e86aa302a48acdf59369a4d86e4a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7650"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7650
+          line: 57
+          column: 1
+        end:
+          offset: 17876
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Original complete sealed goods at actual first store receiving gate; partial service includes G_F separately via failed_supply |\n| starting_condition_role | Incremental service with satellite physical goods and separately coupled failure supply |\n| product_classification_scope | Narrower than CPC3.0 62153 and its group385 games/toys goods; manually pushed magnetic wooden/wood-composite toy-train subset, not all toys or all electric trains |\n| recursive_input_rule | Do not feed this retail service back as its own input; original item resale keeps one source; provider source vectors must be nonoverlapping |\n| upstream_dataset_requirement | Actual G_i toy/package/inbound source per originalID; F bound once; S/O/T continuing responsibility explicit |\n| disclosure | Partial custody/checkout and failure-supply module; fixed missing modules in boundary_completion; unverified identities and data gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| class_function | all inventory rows | Class requires new manually pushed unpowered multi-vehicle train toys with magnetic couplings and wooden or moulded wood-composite bodies, own wheels/axles/coatings and original included detachable play parts, complete unopened original set at a non-specialized walk-in ambient customer-collection store. Each homogeneous dataset fixes manufacturer/model/lot, vehicle/play-part counts, wood construction and actual cutting/drilling/moulding/assembly source route, full BOM/finish/magnets/adhesive/package and original g; qualified final h=g and one originalID equals one service regardless of vehicle count. Brands are examples only. Other manufacturers meeting these conditions use the same methods but their own measured mass, source-native inventory and exact identities. Exclude loose/opened/used offers, tracks/scenery/powered-system bundles, non-wood bodies, battery/electronic/motor devices, online/phone-only channels, delivery, demo, testing, assembly, repair and repacking. No equivalence of play performance or BOM is implied. Declare every required reference qualifier with evidence; unknown physical eligibility, acceptance or required source data blocks completed use. Actual opening/rejection events remain in physical and responsibility ledgers, never silently dropped or counted in Q. | un-cpc3-62153; un-cpc3-385; ikea-lillabo-spec; plantoys-classic-spec; plantoys-planwood-process |\n| route_gate | all inventory rows | Require a complete real set including all vehicles and included play parts declared by configuration g, detachable parts, magnets, coatings/adhesives/fasteners and original package body, closure, insert, label and printing. Supplier records plus inspection/weighing must resolve each material/state and net mass; website package shipping weight is not toy or package tare. Never use pure wood kg for a complete composite toy. Manufacturer age or certification statements are descriptive statements only: retain actual labels and jurisdiction evidence, do not claim verified compliance or prescribe a safety limit. Opened/missing-piece returns and actual added bag/receipt/pallet require concrete state-specific atomic cards/protocols in both languages before dataset completeness. Such returns cannot enter Q until the original sealed qualification is genuinely restored outside this route; physical exception quantities and already incurred activities remain recorded. Battery/electronics, assembly, testing, demo, repair and repacking are excluded routes and cannot be admitted merely by adding a card. | ikea-lillabo-spec; plantoys-classic-spec |\n| custody_boundary | receipt; customer_return; customer_handover; supplier_transfer; internal_transfer; external_retention; toy_waste | Use goods-only stock G separately from held waste W. Gross event balance: G_open+N_receipt+N_return+N_reentry=G_close+N_handover+N_supplier+N_internal+N_external+C_condemned+L_missing. N_handover is an initially qualified customer handover; N_external is an initially never-accepted external handover. Their eventID sets are disjoint and each physical exit appears once. A later acceptance revocation without return changes no physical count. Count every physical return/handover event even for the same originalID. Condemnation moves goods to held waste once; W_open+kg_condemned+kg_other_admitted=W_close+kg_dispatch+kg_recovered_exit. N_reentry is only an actual independently documented recovery/re-entry event under a named state-specific extension; never relabel a customer return or add source production. kg_recovered_exit is the actual non-dispatch removal from held waste linked to that recovery, measured net kg and mutually exclusive from kg_dispatch; both ledgers must identify the same physical carrier and actual admissible or exception state. Without recovery both are zero only on evidenced absence. Actual dispatch is weighed net carrier kg, never subtracted from goods again. L_missing is a discrepancy requiring investigation, not an environmental emission or waste exchange; unresolved recipient/state blocks completeness. External retention without qualified acceptance remains a failed event and uses its actual recipient/state transfer, not retailer waste. |  |\n| source_responsibility | all inventory rows | At first store receiving bind each originalID to its full supplier source vector G_i, in original complete-set units, containing toy, original package and supplier-to-store transport exactly once with separate component/source locators. Partition original source responsibility into disjoint S (final accepted), F (retailer failed/lost responsibility), O (open inventory), T (named supplier/internal/external continuing owner); G_total=G_S+G_F+G_O+G_T, component by component. These are environmental source ownership ledgers, not extra physical exchanges. The partial service includes G_F exactly once through failed_supply; it excludes G_S, G_O and G_T. Each originalID has one whole final responsibility; partial component ownership requires a supplier-inventory-vector extension before completeness. Downstream sold product couples G_S/Q separately; O and T carry their sources forward by signed ownership. Supplier return never deletes burden. A retained failed item, stolen/lost item or acceptance revoked without return keeps its same original source; F unless evidenced continuing T owner accepts it. No new production on resale; demo conversion transfers the same source to an asset T and is outside this route. |  |\n| native_source | all inventory rows | Preserve source configuration g, actual service beneficiary h, sourceID/version and stage, each original numerator A_gkr and original reference denominator D_gk with units/property. For actual required source-reference quantity n_pgk, restore raw exchange N_pgkr=A_gkr*n_pgk/D_gk (or z_gkr*n_pgk for a source already normalized to that same denominator); never substitute final Q or h for D_gk. g need not equal h for support/provider assets; document measured conversion, completeness and applicability instead of renaming g. Preserve contained component X separately as included/excluded/unknown: an included component is not added beside the complete object, an actually excluded required component gets its own verified source, and unknown inclusion blocks completeness. Supplier toy, package, first-store freight, support capital and treatment stages retain disjoint source scopes. Attribute raw vectors to all beneficiaries before one final /Q; kg, count, area/time and energy are not interchangeable. Known positive source activity with zero compatible output, unknown conversion or nonpositive D remains unnormalizable, never zero or a guessed range. | ghg-product2011 |\n| executed_activity | all inventory rows | Returns, rejection, cancellation, stock carry-forward, transfer, condemnation and subsequent recovery do not cancel electricity, labour-support, transport, cleaning or treatment already performed. Re-entering the same physical originalID retains its sourceID/version and prior activity links; no fresh manufacturing or negative treatment credit. Goods and held-waste ledgers record each actual gross movement and state change once. A recovered waste carrier must have receiver authorization, measured state/quantity, a specific return card and linked waste exit/goods re-entry; the same carrier cannot remain in W or be dispatched again. Rework/repair/repacking and toy demonstration remain outside this route; any such transfer records the actual named recipient/state and continuing source responsibility, rather than pretending the item still qualifies. All already performed activity stays with its causal pool/beneficiary, including refused, failed, closed and zero-output events. |  |\n| boundary_completion | all inventory rows | This is explicitly a partial custody/checkout module, including gross goods movements, service, dedicated local checkout AC, actual whole toy-waste dispatch and G_F background through failed_supply. Complete retail requires disjoint modules for (1) premises operation: storage/lighting/natural ventilation fans and cleaning water/formulation/wipe/effluent carriers, under the evidenced no-combustion/no-refrigerant/no-HVAC/no-purchased-heat/cold route; (2) ICT/network and digital receipt service, separating measured local AC; (3) full capital: building including fixed luminaires/fan, shelves, checkout hardware and handling equipment, installation, actual maintenance and terminal carriers; (4) all post-gate supplier/internal/waste transport and actual empty/idle trips; (5) waste treatment after this dispatch gate. G_F is already included and must not be added again. Supplier-to-store freight stays solely in G_i and is excluded from module4. Source BOMS and package identity are mandatory for G_i even though sold-G_S manufacture is outside incremental service. Execute completion_collect, lifetime_share, transport_complete and completion_sum with the same pool/version and Q. No claim of complete business, whole-product LCA or standard conformity is allowed for this module alone. | ghg-product2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 8
+              column: 1
+            end:
+              offset: 341
+              line: 8
+              column: 98
+          text: "# In-store retail of sealed unpowered magnetic wooden toy train sets: custody and checkout module"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7650
+              line: 57
+              column: 1
+            end:
+              offset: 7671
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25767"
+      family: "allocation"
+      span:
+        start:
+          offset: 25767
+          line: 240
+          column: 1
+        end:
+          offset: 29182
+          line: 248
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| pool_acceptance | accepted_service | Prospectively fix one site/channel/article/BOM/operational configuration pool with start/end dates and correction cutoff, retaining all failed, refused, idle and zero-sale cohorts. Q is the count of distinct originalIDs with final-valid qualified complete sealed-set acceptance at cutoff; do not subtract revoked IDs a second time. Financial refunds/discounts with valid acceptance do not change Q. Revocation without physical return removes acceptance. Repeated handover or resale of the same ID yields at most one final service; record all attempts. Late events replace original pool numerator, Q, stock/fates and S/F/O/T version using actual dates; do not charge a new period again. Q=0 is unnormalizable, carried visibly into the predeclared same-configuration pool, never dropped. |  |\n| shared_subdivision | checkout_ac; all completion modules | Use dedicated meters/subdivision first. For a shared electricity parent split measured active, idle and fixed source-numerator pools E_j that reconcile to parent kWh. Within each j allocate E_j*d_pj/sum_b(d_bj) using one causal driver in the same unit for every actual beneficiary: active equipment measured busy h, idle equipment reserved h, premises fixed operation occupied/reserved m2*h. Closed/zero-sale reservations remain. Never sum h with m2*h or incompatible counts. Require known positive all-beneficiary denominators or retain unresolved. Subtract a submeter once only where its physical circuit is inside that parent; an independent disjoint meter needs no subtraction. Convert attributed kWh to MJ by3.6 and divide Q once. | ghg-product2011 |\n| lifetime_share | all capital completion modules | For each actual asset retain full manufacturing/installation source vector A_a, complete object BOM and explicit operation/maintenance/end-of-life exclusions. Asset e_ap is beneficiary exposure and L_a is expected total lifetime exposure in the same unit: shelf/building reserved m2*h; checkout/handling equipment reserved device*h, including idle/closed reservations and all beneficiaries/history. f_ap=e_ap/L_a; A_ap=A_a*f_ap. After every life revision replace every historical beneficiary allocation with the new L_a, never restart full A_a. Cumulative fractions must not exceed1; at actual retirement use actual total lifetime exposure and replace all prior allocations so final fractions sum1. For each actual maintenance event m keep raw source vector A_m separate from manufacturing and its evidenced benefit interval; allocate A_mp=A_m*e_mp/sum_b(e_mb) with same-unit measured/reserved exposure for every actual beneficiary, including idle/closed beneficiaries and operator unused reservations. Dedicated events use their measured raw vector unchanged. Unknown or nonpositive denominators remain unresolved; carry cross-period benefit and replace every affected allocation after interval/exposure revisions, never charge a fresh full event to each period. Whole terminal carrier net kg multiplies its final lifetime fraction once, not a second manufacturing fraction; direct net weighing and BOM reconstruction excluding previously removed parts are exclusive. Provider lifecycle package requires signed model scope and sourceIDs; do not add its contained retirement again. | ghg-product2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 8
+              column: 1
+            end:
+              offset: 341
+              line: 8
+              column: 98
+          text: "# In-store retail of sealed unpowered magnetic wooden toy train sets: custody and checkout module"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25767
+              line: 240
+              column: 1
+            end:
+              offset: 25807
+              line: 240
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_51046"
+      family: "validation"
+      span:
+        start:
+          offset: 51046
+          line: 285
+          column: 1
+        end:
+          offset: 53245
+          line: 294
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_identity | all inventory rows | Unbound flow identities block database binding and publication, not a license to invent UUIDs. Before complete dataset use, direct-read each selected type, state, compartment and property/unit chain; retain original exact-byte hash and matching receipt. AC UUID is a point-of-use identity only and does not select grid/provider/voltage/loss. Require the actual upstream electricity source and country/time. |  |\n| v_balances | all inventory rows | Reconcile gross physical event balance, goods-to-waste count/mass conversion by originalID and actual mass, held-waste balance, final acceptance ledger and G_i source ownership independently. Weigh toy, package and mixed complete waste carriers separately; no nominal webpage mass, unknown-zero or mass fraction split of an environmental vector. S/F/O/T ownership may change without physical movement. Check that every card uses reference_flow and exactly one final /Q; do not multiply source/destination or lifetime fractions twice. |  |\n| v_completeness | all inventory rows | For each conditional card/module retain site inspection, provider contract and event/meter evidence of presence or evidenced absence for the complete pool. Unknown is unresolved. Missing BOM/magnets/packaging/cell inspection, source G_i, asset history, air/liquid fate, failed external recipient or provider empty-trip coverage blocks completeness. Additional actual exchanges require named atomic cards, raw protocols, calculations and bilingual sync before completeness; do not silently omit them. Publish partial scope and skipped modules even if numeric totals are available. |  |\n| v_versions | all inventory rows | Require one source-version ledger across raw totals, attributed numerators, Q and all completion modules. Preserve original measurements; corrections replace earlier versions for every affected pool/beneficiary. Validate units before row-by-row sum, sourceID deduplication, provider boundaries and final acceptance chronology. This candidate is methodology guidance, not verified safety or environmental approval. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 8
+              column: 1
+            end:
+              offset: 341
+              line: 8
+              column: 98
+          text: "# In-store retail of sealed unpowered magnetic wooden toy train sets: custody and checkout module"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 51046
+              line: 285
+              column: 1
+            end:
+              offset: 51068
+              line: 285
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "class_function"
+      identity_kind: "explicit"
+      unit_id: "normative_7650"
+      source_span:
+        start:
+          offset: 8743
+          line: 72
+          column: 1
+        end:
+          offset: 10184
+          line: 72
+          column: 1442
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "route_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7650"
+      source_span:
+        start:
+          offset: 10185
+          line: 73
+          column: 1
+        end:
+          offset: 11370
+          line: 73
+          column: 1186
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "custody_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_7650"
+      source_span:
+        start:
+          offset: 11371
+          line: 74
+          column: 1
+        end:
+          offset: 12992
+          line: 74
+          column: 1622
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "source_responsibility"
+      identity_kind: "explicit"
+      unit_id: "normative_7650"
+      source_span:
+        start:
+          offset: 12993
+          line: 75
+          column: 1
+        end:
+          offset: 14265
+          line: 75
+          column: 1273
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "native_source"
+      identity_kind: "explicit"
+      unit_id: "normative_7650"
+      source_span:
+        start:
+          offset: 14266
+          line: 76
+          column: 1
+        end:
+          offset: 15483
+          line: 76
+          column: 1218
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "executed_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_7650"
+      source_span:
+        start:
+          offset: 15484
+          line: 77
+          column: 1
+        end:
+          offset: 16517
+          line: 77
+          column: 1034
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "boundary_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_7650"
+      source_span:
+        start:
+          offset: 16518
+          line: 78
+          column: 1
+        end:
+          offset: 17874
+          line: 78
+          column: 1357
+    - pointer: "/allocation_rules/0"
+      rule_id: "pool_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_25767"
+      source_span:
+        start:
+          offset: 25880
+          line: 244
+          column: 1
+        end:
+          offset: 26709
+          line: 244
+          column: 830
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_subdivision"
+      identity_kind: "explicit"
+      unit_id: "normative_25767"
+      source_span:
+        start:
+          offset: 26710
+          line: 245
+          column: 1
+        end:
+          offset: 27526
+          line: 245
+          column: 817
+    - pointer: "/allocation_rules/2"
+      rule_id: "lifetime_share"
+      identity_kind: "explicit"
+      unit_id: "normative_25767"
+      source_span:
+        start:
+          offset: 27527
+          line: 246
+          column: 1
+        end:
+          offset: 29180
+          line: 246
+          column: 1654
+    - pointer: "/validation_rules/0"
+      rule_id: "v_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_51046"
+      source_span:
+        start:
+          offset: 51141
+          line: 289
+          column: 1
+        end:
+          offset: 51588
+          line: 289
+          column: 448
+    - pointer: "/validation_rules/1"
+      rule_id: "v_balances"
+      identity_kind: "explicit"
+      unit_id: "normative_51046"
+      source_span:
+        start:
+          offset: 51589
+          line: 290
+          column: 1
+        end:
+          offset: 52163
+          line: 290
+          column: 575
+    - pointer: "/validation_rules/2"
+      rule_id: "v_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_51046"
+      source_span:
+        start:
+          offset: 52164
+          line: 291
+          column: 1
+        end:
+          offset: 52788
+          line: 291
+          column: 625
+    - pointer: "/validation_rules/3"
+      rule_id: "v_versions"
+      identity_kind: "explicit"
+      unit_id: "normative_51046"
+      source_span:
+        start:
+          offset: 52789
+          line: 292
+          column: 1
+        end:
+          offset: 53243
+          line: 292
+          column: 455
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7650"
+      source_span:
+        start:
+          offset: 7650
+          line: 57
+          column: 1
+        end:
+          offset: 7671
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7650"
+      source_span:
+        start:
+          offset: 7699
+          line: 61
+          column: 1
+        end:
+          offset: 8670
+          line: 68
+          column: 151
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25767"
+      source_span:
+        start:
+          offset: 25767
+          line: 240
+          column: 1
+        end:
+          offset: 25807
+          line: 240
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_51046"
+      source_span:
+        start:
+          offset: 51046
+          line: 285
+          column: 1
+        end:
+          offset: 51068
+          line: 285
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:577b9937fa851544c379ab346e1908f88429e86aa302a48acdf59369a4d86e4a"
+  generated_content_sha256: "sha256:e9afc47f5144002235785afbbcc9beaa787cb088188ba4b2f435bc4ebfa392d0"

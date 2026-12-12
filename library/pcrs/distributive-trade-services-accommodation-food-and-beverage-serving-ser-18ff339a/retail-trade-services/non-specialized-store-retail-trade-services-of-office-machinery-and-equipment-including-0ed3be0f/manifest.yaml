@@ -1,23 +1,13 @@
 schema_version: 1
 id: pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-office-machinery-and-equipment-including-0ed3be0f
 title:
-  en-US: "Non-specialized store retail trade services, of office machinery and equipment including office furniture"
-  zh-CN: null
-status: scaffold
+  en-US: Mixed-store pickup retail service for factory-assembled welded-steel vertical office file cabinets
+  zh-CN: 混合实体店原厂装配焊接钢制立式办公文件柜自提零售服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services"
-modules:
-  core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+  - distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services
 target_entities:
   - flow
   - process
@@ -28,10 +18,103 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "62183"
-    title: "Non-specialized store retail trade services, of office machinery and equipment including office furniture"
-    mapping_type: exact
+    title: Non-specialized store retail trade services, of office machinery and equipment including office furniture
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved_flow_identities:
+    - failed_pack
+    - service
+    - goods_handover
+    - supplier_return
+    - transfer_out
+    - external_failure
+    - packaged_waste
+  methodology_review: pending_independent_review
+  translation_review: pending_independent_review
+  unresolved_binding_conditions:
+    service: Verify exact count-based physical-store pickup retail-service Product identity and same final-valid Q; generic cabinet production is not this output.
+    failed_pack: Verify actual whole cabinet plus original packaging Product and full configuration/BOM manufacturing vector B_o at supplier dispatch, excluding all inbound transport; N_F counts whole-source F equivalents. Complete actual F dispatch-to-receiving transport separately with atomic cards/protocols, stage-separated exact supplier-included segments counted once, and S inbound only in GOODS.
+    goods_handover: Verify unopened whole original-package Product custody identity, initially accepted gross event IDs and exact count; no extra supplier background.
+    supplier_return: Verify intact original-package Product returned to actual supplier, signed recipient state/continuing original background and measured handoff count.
+    transfer_out: Verify intact original-package Product sent to actual other stockholder, signed T continuation, movement IDs and measured count.
+    external_failure: Verify unopened original-package Product physical never-initially-accepted handover, disjoint event IDs/count and separate current F/T retention status.
+    packaged_waste: Verify actual complete cabinet-plus-package Waste identity, actual constituent/state receiver acceptance, direct net dispatch kg and complete matching treatment scope; otherwise extend atomic cards.
+  verified_flow_identities_current:
+    - row_id: operating_ac
+      uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:24:04.375Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      limitation: Identity only; actual supplier, voltage, geography, temporal mix and background still required
+      inventory_unit: MJ
+      localized_name_status: official_zh_baseName
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      flow_reference_unit: MJ
+      inventory_to_reference_factor: 1
+      reference_support_verified_at_utc: 2026-11-24T09:54:14.560Z
+  current_identity_coverage:
+    inventory_rows: 8
+    selected_rows: 1
+    unbound_rows: 7
+    unbound_row_ids:
+      - failed_pack
+      - service
+      - goods_handover
+      - supplier_return
+      - transfer_out
+      - external_failure
+      - packaged_waste
+    identity_status: incomplete
+    actual_data_status: not_established_by_identity_binding
+    scientific_approval: pending_independent_review
+  remaining_application_evidence:
+    status: actual_study_evidence_required
+    requirements:
+      - Actual site/product/configuration/channel and all required reference qualifiers
+      - Measured native-unit raw records, stocks, actual conversions and all-beneficiary denominators under every applicable collection protocol
+      - Actual source/supplier/BOM and nonoverlapping manufacture, transport, support and treatment stage evidence
+      - Present/absent/unknown register and actual atomic cards for all conditional support, changed-state carriers and laboratory activities
+      - Matrix-valid assay/SOP, calibration and uncertainty where the PCR requires them
+      - Independent substantive scientific and translation review before any lifecycle promotion
+  current_reference_support:
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      reference_unit: kg
+      verified_at_utc: 2026-11-24T09:54:13.880Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      verified_at_utc: 2026-11-24T09:54:14.560Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 838aaa20-0117-11db-92e3-0800200c9a66
+      unit_group_uuid: 838aaa21-0117-11db-92e3-0800200c9a66
+      reference_unit: t*km
+      verified_at_utc: 2026-11-24T09:54:15.211Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+      unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+      reference_unit: Item(s)
+      verified_at_utc: 2026-11-24T09:54:15.856Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+  mapping_rationale: "narrower: new factory-assembled welded-steel manually operated vertical office file cabinets in unopened original packaging through actual mixed-store pickup; excludes other office goods and routes."
+  class_scope_repair:
+    author_id: /root/cpc62183_scope_author
+    physical_class: "Factory-assembled welded-steel manual vertical office file cabinet; intact original-package mixed-store pickup service"
+    configuration_policy: "One manufacturer/model/BOM/dispatch-vector/package/handling stratum g per dataset; no cross-stratum source or Q substitution"
+    examples_only: "HON H314.P.P and Bisley BS/AOC demonstrate specifications/construction, never full BOM, original packaging, field route or class-wide approval"
+    scientific_release_approval: pending
+  classification_review: Accepted narrower product-class mapping is recorded in docs/adr/cpc62-class-boundary-62183-20261126.md; candidate state does not establish scientific or publication approval.

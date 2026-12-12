@@ -1,23 +1,14 @@
 schema_version: 1
 id: pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.mail-order-or-internet-retail-trade-services-of-motor-vehicles-motorcycles-snowmobiles-8cc90de8
 title:
-  en-US: "Mail order or Internet retail trade services, of motor vehicles, motorcycles, snowmobiles and related parts and accessories"
-  zh-CN: null
-status: scaffold
+  en-US: Goods-inclusive online retail fulfilment of new complete unpainted
+    polymer rear bumper covers
+  zh-CN: 新完整未涂装聚合物后保险杠罩的含商品网络零售履约
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services"
-modules:
-  core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+  - distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services
 target_entities:
   - flow
   - process
@@ -28,10 +19,336 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "62381"
-    title: "Mail order or Internet retail trade services, of motor vehicles, motorcycles, snowmobiles and related parts and accessories"
-    mapping_type: exact
+    title: Mail order or Internet retail trade services, of motor vehicles,
+      motorcycles, snowmobiles and related parts and accessories
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: original_cover
+      selected_flow: Complete original unpainted polymer rear bumper cover with
+        original packing at supplier dispatch
+      selected_flow_zh_cn: 供应商发运边界的完整原厂未涂装聚合物后保险杠罩及原包装
+      process_id: retail_cover
+      direction: input
+      flow_type: product
+      property: Number of items
+      unit: Item(s)
+      collection_protocol_id: cp_goods
+      status: unbound_candidate
+      completion_condition: "For EACH actual Complete original unpainted polymer rear
+        bumper cover with original packing at supplier dispatch instance, apply
+        q_identity under cp_goods: official direct-response plus receipt/hash;
+        exact official EN/ZH names, original object/configuration/state,
+        direction/type/property/unit/compartment; independently verified native
+        source scope/B/D and actual quantities. Keep original g separate from
+        final h; no concrete flow UUID verified."
+    - row_id: online_endpoint
+      selected_flow: Reserved online retail endpoint availability service
+      selected_flow_zh_cn: 预留网络零售端点可用服务
+      process_id: retail_cover
+      direction: input
+      flow_type: product
+      property: Time
+      unit: h
+      collection_protocol_id: cp_endpoint
+      status: unbound_candidate
+      completion_condition: "For EACH actual Reserved online retail endpoint
+        availability service instance, apply q_identity under cp_endpoint:
+        official direct-response plus receipt/hash; exact official EN/ZH names,
+        original object/configuration/state,
+        direction/type/property/unit/compartment; independently verified native
+        source scope/B/D and actual quantities. Keep original g separate from
+        final h; no concrete flow UUID verified."
+    - row_id: payment_account
+      selected_flow: Retail payment-processing account availability service
+      selected_flow_zh_cn: 零售支付处理账户可用服务
+      process_id: retail_cover
+      direction: input
+      flow_type: product
+      property: Time
+      unit: h
+      collection_protocol_id: cp_payment
+      status: unbound_candidate
+      completion_condition: "For EACH actual Retail payment-processing account
+        availability service instance, apply q_identity under cp_payment:
+        official direct-response plus receipt/hash; exact official EN/ZH names,
+        original object/configuration/state,
+        direction/type/property/unit/compartment; independently verified native
+        source scope/B/D and actual quantities. Keep original g separate from
+        final h; no concrete flow UUID verified."
+    - row_id: warehouse_cell
+      selected_flow: Reserved rear-cover warehouse capacity-cell service
+      selected_flow_zh_cn: 预留后罩仓储容量单元服务
+      process_id: retail_cover
+      direction: input
+      flow_type: product
+      property: Time
+      unit: h
+      collection_protocol_id: cp_warehouse
+      status: unbound_candidate
+      completion_condition: "For EACH actual Reserved rear-cover warehouse
+        capacity-cell service instance, apply q_identity under cp_warehouse:
+        official direct-response plus receipt/hash; exact official EN/ZH names,
+        original object/configuration/state,
+        direction/type/property/unit/compartment; independently verified native
+        source scope/B/D and actual quantities. Keep original g separate from
+        final h; no concrete flow UUID verified."
+    - row_id: merchant_work
+      selected_flow: Merchant remote-order and claim administration work service
+      selected_flow_zh_cn: 商家远程订单及申诉行政工作服务
+      process_id: retail_cover
+      direction: input
+      flow_type: product
+      property: Person time
+      unit: person*h
+      collection_protocol_id: cp_merchant
+      status: unbound_candidate
+      completion_condition: "For EACH actual Merchant remote-order and claim
+        administration work service instance, apply q_identity under
+        cp_merchant: official direct-response plus receipt/hash; exact official
+        EN/ZH names, original object/configuration/state,
+        direction/type/property/unit/compartment; independently verified native
+        source scope/B/D and actual quantities. Keep original g separate from
+        final h; no concrete flow UUID verified."
+    - row_id: household_work
+      selected_flow: Household online ordering and responsible return preparation work service
+      selected_flow_zh_cn: 家庭网络下单及责任退货准备工作服务
+      process_id: retail_cover
+      direction: input
+      flow_type: product
+      property: Person time
+      unit: person*h
+      collection_protocol_id: cp_household
+      status: unbound_candidate
+      completion_condition: "For EACH actual Household online ordering and responsible
+        return preparation work service instance, apply q_identity under
+        cp_household: official direct-response plus receipt/hash; exact official
+        EN/ZH names, original object/configuration/state,
+        direction/type/property/unit/compartment; independently verified native
+        source scope/B/D and actual quantities. Keep original g separate from
+        final h; no concrete flow UUID verified."
+    - row_id: road_freight
+      selected_flow: Road freight transport of packaged rear bumper cover
+      selected_flow_zh_cn: 包装后保险杠罩公路货运
+      process_id: retail_cover
+      direction: input
+      flow_type: product
+      property: Mass-distance
+      unit: t*km
+      collection_protocol_id: cp_road
+      status: unbound_candidate
+      completion_condition: "For EACH actual Road freight transport of packaged rear
+        bumper cover instance, apply q_identity under cp_road: official
+        direct-response plus receipt/hash; exact official EN/ZH names, original
+        object/configuration/state, direction/type/property/unit/compartment;
+        independently verified native source scope/B/D and actual quantities.
+        Keep original g separate from final h; no concrete flow UUID verified."
+    - row_id: carton
+      selected_flow: Additional corrugated fibreboard shipping carton
+      selected_flow_zh_cn: 新增瓦楞纸板运输箱
+      process_id: retail_cover
+      direction: input
+      flow_type: product
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_carton
+      status: unbound_candidate
+      completion_condition: "For EACH actual Additional corrugated fibreboard shipping
+        carton instance, apply q_identity under cp_carton: official
+        direct-response plus receipt/hash; exact official EN/ZH names, original
+        object/configuration/state, direction/type/property/unit/compartment;
+        independently verified native source scope/B/D and actual quantities.
+        Keep original g separate from final h; no concrete flow UUID verified."
+    - row_id: sleeve
+      selected_flow: Additional low-density polyethylene protective sleeve
+      selected_flow_zh_cn: 新增低密度聚乙烯保护套
+      process_id: retail_cover
+      direction: input
+      flow_type: product
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_sleeve
+      status: unbound_candidate
+      completion_condition: "For EACH actual Additional low-density polyethylene
+        protective sleeve instance, apply q_identity under cp_sleeve: official
+        direct-response plus receipt/hash; exact official EN/ZH names, original
+        object/configuration/state, direction/type/property/unit/compartment;
+        independently verified native source scope/B/D and actual quantities.
+        Keep original g separate from final h; no concrete flow UUID verified."
+    - row_id: foam
+      selected_flow: Additional polyethylene foam protective sheet
+      selected_flow_zh_cn: 新增聚乙烯泡沫保护片
+      process_id: retail_cover
+      direction: input
+      flow_type: product
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_foam
+      status: unbound_candidate
+      completion_condition: "For EACH actual Additional polyethylene foam protective
+        sheet instance, apply q_identity under cp_foam: official direct-response
+        plus receipt/hash; exact official EN/ZH names, original
+        object/configuration/state, direction/type/property/unit/compartment;
+        independently verified native source scope/B/D and actual quantities.
+        Keep original g separate from final h; no concrete flow UUID verified."
+    - row_id: tape
+      selected_flow: Additional biaxially oriented polypropylene acrylic-adhesive packing tape
+      selected_flow_zh_cn: 新增双向拉伸聚丙烯丙烯酸胶包装带
+      process_id: retail_cover
+      direction: input
+      flow_type: product
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_tape
+      status: unbound_candidate
+      completion_condition: "For EACH actual Additional biaxially oriented
+        polypropylene acrylic-adhesive packing tape instance, apply q_identity
+        under cp_tape: official direct-response plus receipt/hash; exact
+        official EN/ZH names, original object/configuration/state,
+        direction/type/property/unit/compartment; independently verified native
+        source scope/B/D and actual quantities. Keep original g separate from
+        final h; no concrete flow UUID verified."
+    - row_id: label
+      selected_flow: Finished printed paper self-adhesive shipping-label assembly with
+        release liner
+      selected_flow_zh_cn: 带离型衬纸的成品印刷纸质不干胶运输标签组件
+      process_id: retail_cover
+      direction: input
+      flow_type: product
+      property: Number of items
+      unit: Item(s)
+      collection_protocol_id: cp_label
+      status: unbound_candidate
+      completion_condition: "For EACH actual Finished printed paper self-adhesive
+        shipping-label assembly with release liner instance, apply q_identity
+        under cp_label: official direct-response plus receipt/hash; exact
+        official EN/ZH names, original object/configuration/state,
+        direction/type/property/unit/compartment; independently verified native
+        source scope/B/D and actual quantities. Keep original g separate from
+        final h; no concrete flow UUID verified."
+    - row_id: cover_waste
+      selected_flow: Discarded complete unpainted polymer rear bumper cover
+      selected_flow_zh_cn: 废弃完整未涂装聚合物后保险杠罩
+      process_id: retail_cover
+      direction: output
+      flow_type: waste
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_cover_waste
+      status: unbound_candidate
+      completion_condition: "For EACH actual Discarded complete unpainted polymer rear
+        bumper cover instance, apply q_identity under cp_cover_waste: official
+        direct-response plus receipt/hash; exact official EN/ZH names, original
+        object/configuration/state, direction/type/property/unit/compartment;
+        independently verified native source scope/B/D and actual quantities.
+        Keep original g separate from final h; no concrete flow UUID verified."
+    - row_id: carton_waste
+      selected_flow: Discarded corrugated fibreboard carton with attached packing tape
+        and label
+      selected_flow_zh_cn: 带附着包装带和标签的废弃瓦楞纸箱
+      process_id: retail_cover
+      direction: output
+      flow_type: waste
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_carton_waste
+      status: unbound_candidate
+      completion_condition: "For EACH actual Discarded corrugated fibreboard carton
+        with attached packing tape and label instance, apply q_identity under
+        cp_carton_waste: official direct-response plus receipt/hash; exact
+        official EN/ZH names, original object/configuration/state,
+        direction/type/property/unit/compartment; independently verified native
+        source scope/B/D and actual quantities. Keep original g separate from
+        final h; no concrete flow UUID verified."
+    - row_id: sleeve_waste
+      selected_flow: Discarded low-density polyethylene protective sleeve
+      selected_flow_zh_cn: 废弃低密度聚乙烯保护套
+      process_id: retail_cover
+      direction: output
+      flow_type: waste
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_sleeve_waste
+      status: unbound_candidate
+      completion_condition: "For EACH actual Discarded low-density polyethylene
+        protective sleeve instance, apply q_identity under cp_sleeve_waste:
+        official direct-response plus receipt/hash; exact official EN/ZH names,
+        original object/configuration/state,
+        direction/type/property/unit/compartment; independently verified native
+        source scope/B/D and actual quantities. Keep original g separate from
+        final h; no concrete flow UUID verified."
+    - row_id: foam_waste
+      selected_flow: Discarded polyethylene foam protective sheet
+      selected_flow_zh_cn: 废弃聚乙烯泡沫保护片
+      process_id: retail_cover
+      direction: output
+      flow_type: waste
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_foam_waste
+      status: unbound_candidate
+      completion_condition: "For EACH actual Discarded polyethylene foam protective
+        sheet instance, apply q_identity under cp_foam_waste: official
+        direct-response plus receipt/hash; exact official EN/ZH names, original
+        object/configuration/state, direction/type/property/unit/compartment;
+        independently verified native source scope/B/D and actual quantities.
+        Keep original g separate from final h; no concrete flow UUID verified."
+    - row_id: liner_waste
+      selected_flow: Discarded shipping-label release liner
+      selected_flow_zh_cn: 废弃运输标签离型衬纸
+      process_id: retail_cover
+      direction: output
+      flow_type: waste
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_liner_waste
+      status: unbound_candidate
+      completion_condition: "For EACH actual Discarded shipping-label release liner
+        instance, apply q_identity under cp_liner_waste: official
+        direct-response plus receipt/hash; exact official EN/ZH names, original
+        object/configuration/state, direction/type/property/unit/compartment;
+        independently verified native source scope/B/D and actual quantities.
+        Keep original g separate from final h; no concrete flow UUID verified."
+    - row_id: label_waste
+      selected_flow: Discarded printed paper self-adhesive shipping-label assembly
+      selected_flow_zh_cn: 废弃印刷纸质不干胶运输标签组件
+      process_id: retail_cover
+      direction: output
+      flow_type: waste
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_label_waste
+      status: unbound_candidate
+      completion_condition: "For EACH actual Discarded printed paper self-adhesive
+        shipping-label assembly instance, apply q_identity under cp_label_waste:
+        official direct-response plus receipt/hash; exact official EN/ZH names,
+        original object/configuration/state,
+        direction/type/property/unit/compartment; independently verified native
+        source scope/B/D and actual quantities. Keep original g separate from
+        final h; no concrete flow UUID verified."
+    - row_id: retail_output
+      selected_flow: Goods-inclusive online retail fulfilment of new complete
+        unpainted polymer rear bumper covers
+      selected_flow_zh_cn: 新完整未涂装聚合物后保险杠罩的含商品网络零售履约
+      process_id: retail_cover
+      direction: output
+      flow_type: product
+      property: Number of items
+      unit: Item(s)
+      collection_protocol_id: cp_output
+      status: unbound_candidate
+      completion_condition: "For EACH actual Goods-inclusive online retail fulfilment
+        of new complete unpainted polymer rear bumper covers instance, apply
+        q_identity under cp_output: official direct-response plus receipt/hash;
+        exact official EN/ZH names, original object/configuration/state,
+        direction/type/property/unit/compartment; independently verified native
+        source scope/B/D and actual quantities. Keep original g separate from
+        final h; no concrete flow UUID verified."

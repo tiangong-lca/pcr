@@ -1,10 +1,1063 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "62373"
-  title: "Mail order or Internet retail trade services, of pharmaceutical products"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.mail-order-or-internet-retail-trade-services-of-pharmaceutical-products"
+  classification_refs: "CPC 3.0:62373; proposed narrower single-ingredient tablet mail-order route; accepted mapping is separate."
+  covered_products: "Eligible goods are new single-ingredient non-effervescent non-modified-release oral paracetamol tablets in a complete manufacturer-sealed blister-and-carton retail pack. One dataset fixes strength, tablet count, exact formulation, blister/carton/leaflet construction, regional label and source technology; brands and SKUs identify evidence, never the sole category gate. Capsules, liquid, soluble/effervescent, combination, sterile, modified-release, bulk/repacked/loose goods, prescription dispensing, clinical diagnosis/prescribing and a required refrigerated/frozen chain are excluded. Distinct configurations are separate results, not functionally equivalent by tablet count or nominal active dose. Actual supplier and merchant documents must prove eligibility; case pages do not prove a future transaction or compliance."
+  excluded_products: "All exclusions under b_scope and non-admitted actual foreground configurations under b_completeness."
+  representative_product: "Manufacturer PL43461/0121 is one 500mg-tablet blister/carton specification case; Chemist4U 32-tablet offer is a separate channel case. They are not joined as one verified SKU."
+  production_route: "Supplier manufacture → retail receipt → remote order/check/payment → ambient holding → measured packing → actual road delivery → qualified consumer handover; responsible failure/return/treatment included."
+  market_state: "Complete new sealed solid oral tablets; actual lot, full formulation, original blister/carton/leaflet, remaining expiry and storage history fixed."
+functional_unit:
+  what: "Mail-order retail of sealed single-ingredient immediate-release paracetamol tablets"
+  how_much: "One finally valid retained complete-pack entitlement h; Q such entitlements in a prospectively fixed same-configuration cohort."
+  how_well: "Correct complete sealed unexpired configuration and label-compatible history evidenced at physical consumer handover; not clinical efficacy or product compliance approval."
+  how_long_or_cycle: "Manufacture/source entry through physical handover plus responsible failures and entitlement evidence horizon; later events amend original cohort."
+  reference_flow_link: "retail_service"
+system_boundary:
+  rules:
+    - rule_id: b_scope
+      applies_to: "all inventory rows"
+      rule: "Eligible goods are new single-ingredient non-effervescent non-modified-release oral paracetamol tablets in a complete manufacturer-sealed blister-and-carton retail pack. One dataset fixes strength, tablet count, exact formulation, blister/carton/leaflet construction, regional label and source technology; brands and SKUs identify evidence, never the sole category gate. Capsules, liquid, soluble/effervescent, combination, sterile, modified-release, bulk/repacked/loose goods, prescription dispensing, clinical diagnosis/prescribing and a required refrigerated/frozen chain are excluded. Distinct configurations are separate results, not functionally equivalent by tablet count or nominal active dose. Actual supplier and merchant documents must prove eligibility; case pages do not prove a future transaction or compliance."
+      source_ids:
+        - emc-paracetamol-spec
+        - c4u-tablets
+    - rule_id: b_gates
+      applies_to: "all inventory rows"
+      rule: "This is GOODS-INCLUSIVE retail, from exact raw-material/API supply through full accepted finished-pack manufacture, supplier-to-retailer receiving, order/check/payment/support, storage, packing, all actual outbound/repeated/return legs, and qualified consumer handover. Physical retail custody ends at evidenced complete correct sealed unexpired handover with label-compatible history; carrier scan, payment, dispatch or safe-place deposit alone is insufficient. A declared contract-specific evidence horizon closes original entitlements, not consumer stock. Normal subsequent opening, consumption, metabolism and disposal of validly delivered goods/packing are excluded. Record all responsible failures, expiry, recall, refusal, loss and treatment through actual gates, and amend original cohorts for late events. Refund alone does not prove physical fate or cancel a valid retained entitlement."
+      source_ids:
+        - c4u-terms
+    - rule_id: b_storage
+      applies_to: "all inventory rows"
+      rule: "Record labelled conditions and actual temperature/time/humidity where specified, excursions, quarantine, calibrated logger position/interval and disposition for each lot and carrier leg. Ambient is not proof of compliance, a cold-chain proxy, or zero heating/cooling. The source case no-above-25°C/original-pack instruction applies only to that exact specification; no class temperature, shelf-life, clinical or legal threshold is invented. Actual controlled ambient heating/cooling and refrigerant leakage are included in the resource owner. Warehouse and carrier custody are exclusive and paired by dated movement IDs. No claimed zero operation without plant, meter, purchase and maintenance absence evidence."
+      source_ids:
+        - emc-paracetamol-spec
+        - c4u-terms
+    - rule_id: b_source
+      applies_to: "goods_pack"
+      rule: "Accepted complete-pack source W_j has native accepted pack denominator A_j, never final Q. It includes actual API synthesis/purification/recovery, each actual excipient, water/solvent, milling/blending and actual granulation/drying if performed, compression, actual coating if any, blister conversion/sealing, carton/leaflet manufacture/printing, rejects, batch yield, quality sampling, cleaning/changeover, emissions, wastewater, recovery/treatment, operating resources and lifetime capital. A coating, synthesis route, excipient or yield is never inferred from another brand. Require disaggregated original resource vector component X_jc with native unit and matching A_j for each component; exclude retail operations and receiving transport if separately owned. Nominal 500mg active is not tablet or pack mass. API and excipients already in W_j are not added again as retail inputs. An incomplete W_j is an unresolved upstream burden, not zero."
+      source_ids:
+        - emc-paracetamol-spec
+    - rule_id: b_completeness
+      applies_to: "all inventory rows"
+      rule: "The listed cards define the admitted foreground configuration: actual paper corrugated mailer with integral lock closure, paper pressure-sensitive label assembly with paper liner, no loose fill or separate tape; merchant premises use measured electricity and mains water with no stationary fuel or refrigerant plant and no consumable cleaning chemicals. Eligibility requires actual BOM, cleaning/QA SOP, plant and procurement evidence, not an assumption that Chemist4U uses this route. Any other real material, fuel, refrigerant, printing method or waste state requires an additional individually named atomic card and fixed measurement protocol before a complete result; retain the observed burden and mark incomplete meanwhile. Manufacture may contain these resources inside W_j. All external computing/storage/network/carriage cards require actual bounded provider resource profiles under a_provider; no Count service or fee proxy may replace missing profiles. Internal work, including pharmacist order checking, routine QA, manual support, cancelled orders and cleaning, is included through measured hours and corresponding resources, not labour wages. Clinical or prescription service occurrence stops route eligibility and is retained for a separately authored scope. Determine actual professional-service occurrence from the order pathway, task/consultation record and prescription or dispensing record, not staff title or the presence of a questionnaire alone. Routine non-prescription supply screening and product/order safety checks remain retail work; a patient-specific clinical assessment/diagnosis, prescribing decision or prescription dispensing makes that entitlement ineligible for this route. Unknown task purpose blocks eligibility; retain all observed resources and do not relabel a clinical task as retail checking."
+      source_ids:
+        - c4u-tablets
+        - c4u-terms
+    - rule_id: b_treatment
+      applies_to: "all inventory rows"
+      rule: "Quarantine does not equal treatment. The retail reporting owner retains expiry/recall/reject/failed-delivery handling, responsible return preparation/printing/new packing, and actual receiver transport/treatment until evidenced external responsibility handoff. No return is automatically saleable; unopened returns require documented authorised inspection and lawful disposition without this PCR asserting legal permission. Ordinary correctly delivered consumer medicine takeback is outside; responsible defective/incorrect returns are inside. An intact waste original is one measured carrier including contents; partial/opened/damaged members require actual separately identified contents/carriers and a state-specific extension before completeness. Do not invent proportional splitting of its joint manufacturing vector. Supplier return transfers the original vector with paired ownership receipt, never a negative credit or new manufacture."
+      source_ids:
+        - c4u-terms
+boundary_abstraction:
+  declared_starting_condition: "Exact original W_j complete-pack manufacturing source from actual raw/API inputs; full receiving-gate inbound history separately identified."
+  starting_condition_role: "Goods-inclusive upstream product interface plus retail foreground, not incremental-only service."
+  product_classification_scope: "CPC3.0:62373; narrower b_scope route"
+  recursive_input_rule: "No recursive retail-service input. Complete original manufacture consumed once under c_goods, with retained stock/transferred source ownership explicit; repeated custody is not new manufacture."
+  upstream_dataset_requirement: "Accepted complete-pack source W_j has native accepted pack denominator A_j, never final Q. It includes actual API synthesis/purification/recovery, each actual excipient, water/solvent, milling/blending and actual granulation/drying if performed, compression, actual coating if any, blister conversion/sealing, carton/leaflet manufacture/printing, rejects, batch yield, quality sampling, cleaning/changeover, emissions, wastewater, recovery/treatment, operating resources and lifetime capital. A coating, synthesis route, excipient or yield is never inferred from another brand. Require disaggregated original resource vector component X_jc with native unit and matching A_j for each component; exclude retail operations and receiving transport if separately owned. Nominal 500mg active is not tablet or pack mass. API and excipients already in W_j are not added again as retail inputs. An incomplete W_j is an unresolved upstream burden, not zero."
+  disclosure: "Full goods-inclusive boundary and source-native evidence, all conditional actual processes, uncertainty and unresolved fields; no complete LCA/clinical/legal claim from a case page or candidate status."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Mail-order retail of sealed single-ingredient immediate-release paracetamol tablets"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "formulation and active strength"
+    - "actual tablet count"
+    - "original pack BOM and lot"
+    - "regional label and expiry"
+    - "manufacturer/source-native profile"
+    - "merchant and mail-order channel"
+    - "custody gates and storage history"
+    - "actual carrier/route"
+    - "cohort and Q"
+    - "evidence horizon and cutoff"
+    - "goods-inclusive scope"
+    - "all failures/returns/ownership"
+    - "source/component denominators and unresolved identities"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "retail_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Reference output is 1 Item(s); all other rows are per reference flow using c_normalize after raw native attribution. Count is not tablet dose, mass, working time or transport."
+  - id: native_units
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: ""
+      uuid: ""
+    required_unit: ""
+    rule: "Preserve each card unit, actual state/tare/moisture, original A_rc and X_rc; apply a_native/c_normalize. No unmeasured density, composition, equipment mass or quantity defaults."
+process_map:
+  - id: retail_tablets
+    name: "Goods-inclusive remote pharmaceutical retail fulfilment"
+    inclusion: "required"
+    inclusion_condition: "b_scope/b_completeness eligible actual route"
+    role: "foreground"
+    quantitative_reference: "retail_service"
+process_inventory:
+  - id: retail_tablets
+    label: "Goods-inclusive remote pharmaceutical retail fulfilment"
+    inputs:
+      product:
+        - row_id: goods_pack
+          role: "Complete sealed blister-and-carton pack of single-ingredient immediate-release paracetamol tablets"
+          name: "Complete sealed blister-and-carton pack of single-ingredient immediate-release paracetamol tablets"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_goods_pack / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_goods
+              source_ids:
+                - emc-paracetamol-spec
+            ranges: []
+        - row_id: mailer
+          role: "Corrugated paper shipping mailer with integral paper-lock closure"
+          name: "Corrugated paper shipping mailer with integral paper-lock closure"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_mailer / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pack
+              source_ids: []
+            ranges: []
+        - row_id: label
+          role: "Printed pressure-sensitive paper shipping-label assembly with silicone-coated paper release liner"
+          name: "Printed pressure-sensitive paper shipping-label assembly with silicone-coated paper release liner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_label / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pack
+              source_ids: []
+            ranges: []
+        - row_id: electricity
+          role: "Electricity at pharmaceutical retail premises meter"
+          name: "Electricity at pharmaceutical retail premises meter"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_electricity / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site
+              source_ids: []
+            ranges: []
+        - row_id: water
+          role: "Mains water supplied to pharmaceutical retail premises"
+          name: "Mains water supplied to pharmaceutical retail premises"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_water / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site
+              source_ids: []
+            ranges: []
+        - row_id: building
+          role: "Complete pharmaceutical retail fulfilment building capital asset"
+          name: "Complete pharmaceutical retail fulfilment building capital asset"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_building / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site
+              source_ids: []
+            ranges: []
+        - row_id: workstation
+          role: "Complete manual order-packing workstation capital asset"
+          name: "Complete manual order-packing workstation capital asset"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_workstation / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site
+              source_ids: []
+            ranges: []
+        - row_id: cloud_compute
+          role: "Reserved virtual CPU-core provision service"
+          name: "Reserved virtual CPU-core provision service"
+          flow_type: "product"
+          property_unit: "Reserved compute time / core*h"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_cloud_compute / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_provider
+              source_ids: []
+            ranges: []
+        - row_id: cloud_storage
+          role: "Reserved digital byte-storage provision service"
+          name: "Reserved digital byte-storage provision service"
+          flow_type: "product"
+          property_unit: "Storage occupancy time / byte*h"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_cloud_storage / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_provider
+              source_ids: []
+            ranges: []
+        - row_id: network_active
+          role: "Active digital data-transfer provision service"
+          name: "Active digital data-transfer provision service"
+          flow_type: "product"
+          property_unit: "Data transfer / GB"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_network_active / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_provider
+              source_ids: []
+            ranges: []
+        - row_id: network_reserved
+          role: "Reserved digital network-bandwidth provision service"
+          name: "Reserved digital network-bandwidth provision service"
+          flow_type: "product"
+          property_unit: "Reserved bandwidth time / Mbit/s*h"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_network_reserved / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_provider
+              source_ids: []
+            ranges: []
+        - row_id: carriage
+          role: "Ambient road parcel-carriage service"
+          name: "Ambient road parcel-carriage service"
+          flow_type: "product"
+          property_unit: "Transport activity / tkm"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_carriage / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_carriage
+              source_ids:
+                - c4u-terms
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: retail_service
+          role: "Mail-order retail of sealed single-ingredient immediate-release paracetamol tablets"
+          name: "Mail-order retail of sealed single-ingredient immediate-release paracetamol tablets"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_orders
+              source_ids:
+                - c4u-terms
+            ranges: []
+      waste:
+        - row_id: waste_medicine
+          role: "Intact rejected sealed paracetamol blister-and-carton pack for treatment"
+          name: "Intact rejected sealed paracetamol blister-and-carton pack for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_waste_medicine / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - c4u-terms
+            ranges: []
+        - row_id: waste_carton
+          role: "Waste corrugated shipping mailer with actually attached paper-label face and adhesive"
+          name: "Waste corrugated shipping mailer with actually attached paper-label face and adhesive"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_waste_carton / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_liner
+          role: "Peeled silicone-coated paper shipping-label release liner for treatment"
+          name: "Peeled silicone-coated paper shipping-label release liner for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_waste_liner / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: waste_label
+          role: "Unused rejected complete printed paper shipping-label assembly for treatment"
+          name: "Unused rejected complete printed paper shipping-label assembly for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_waste_label / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: wastewater
+          role: "Pharmaceutical retail premises cleaning wastewater"
+          name: "Pharmaceutical retail premises cleaning wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This is one concrete exchange, with exact source/configuration and identity_completion required. Apply its named collection protocol and the full boundary/allocation rules; a missing identity or source is not a zero quantity."
+          amount:
+            expression: "T_wastewater / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_native
+    applies_to: "all inventory rows"
+    rule: "At every resource/component/provider layer retain source_original, contract/version, exact scope, native extent A_rc and resource component X_rc in its own unit; f_rc=X_rc/A_rc. Target native quantity q_rc consumes q_rc*f_rc, then only c_normalize divides by Q. Different components may have different A_rc; never silently use pack count, fee, final Q or a previously normalized coefficient instead. A_rc=0 with positive X_rc is open liability, not zero; missing or inconsistent A_rc/X_rc blocks completion. Direct target-attributed amounts are retained without reallocation. T_k always denotes the native exchange quantity q for that card; B_tc denotes the separate resource-component vector consumed through its source profile and is never added to Item(s), kg, hours or tkm. For building/workstation capital the source native amount is one exact complete asset; q is its measured lifetime exposure fraction. The capital profile includes construction/original components and exclusive replacements/maintenance, but excludes operating electricity/water already metered separately and other separately owned assets."
+    source_ids: []
+  - rule_id: a_residual
+    applies_to: "all inventory rows"
+    rule: "For each gross_total G_c first subtract ALL beneficiaries disjoint directly metered d_bc to obtain R_c=G_c-sum_b d_bc, then target total T_tc=d_tc+R_c*w_tc/sum_b w_bc. Beneficiaries include every product, customer, merchant, provider tenant, failed/cancelled/reworked job and non-target use sharing that component. A proved residual source is already R_c: do not subtract again. An already_target source is T_tc: do not allocate again. Nonnegative closure, matching time/unit/scope and exclusive IDs are required. Zero event count never deletes positive idle/reserved/standing resources. Zero weight sum with positive residual remains open; unknown beneficiaries/weights remain incomplete, never silently zero or redistributed to known buyers."
+    source_ids: []
+  - rule_id: a_drivers
+    applies_to: "all inventory rows"
+    rule: "Subdivide first by direct meters. Remaining warehouse standing electricity uses actual occupied m3*h including quarantine and all goods; active packing/QA/cleaning electricity uses timed equipment demand kW*h and measured task durations; manual customer/order/payment/pharmacist work uses workstation person*h, with all non-target work included. Water uses measured cleaning volume or fixture-use count with calibrated per-use volume and all users. Building capital uses occupied internal volume*time / total usable lifetime volume*time. Complete workstation capital uses assigned workstation h / total service-lifetime available workstation h including idle; original incorporated components are not separate capital. Record actual replacements/maintenance only within an exclusive lifetime source profile. No depreciation price or invented equipment mass. Merchant workplace resources owned here must be excluded from any provider/service profile."
+    source_ids: []
+  - rule_id: a_provider
+    applies_to: "cloud_compute; cloud_storage; network_active; network_reserved; carriage"
+    rule: "Only an actual same-contract physically metered service component with exact provider/site/period/technology and independently auditable full source vector may be used. Compute native unit is reserved core*h; storage is reserved byte*h; active network is measured GB with declared byte convention; network standing is reserved Mbit/s*h. Separate active and standing network resource pools before either allocation. Include datacentre electricity/cooling/water, actual fuels/refrigerants/emissions, full equipment/building capital and replacements, human support/payment-workplace resources, and failure/maintenance in the correct component exactly once; no full-provider vector repeated per component. Active computing may use CPU-time logs to subdivide, then reserved core*h for remaining idle; storage byte*h is never a compute or bandwidth driver. Trace order browsing, authorisation, capture, settlement, cancellation, reversal/refund, disputes, failures and merchant manual support separately with every actual event and no assumed one event/sale. Provider payment office resources use actual case-worker person*h; its server/storage/network components use the above native dimensions. Inaccessible provider quantities/allocations are explicit completion blockers. Carriage uses actual carried gross mass tonnes times each leg km, but capacity-standing fleet/depot resources first split by actual reserved vehicle m3*h and depot m3*h across all beneficiaries; only the matched operating residual is tkm-allocated. Full profile includes empty/repositioning legs, failed delivery/redelivery, sorting/depot/driver workplace, energy/emissions, fleet/capital/maintenance and receiver legs, with mode-specific profiles and no default distance/load. Split modes before calculation; non-road modes require a new named card."
+    source_ids:
+      - c4u-terms
+  - rule_id: a_packaging
+    applies_to: "mailer; label; waste_carton; waste_liner; waste_label"
+    rule: "Each finished accepted mailer/label source has its own accepted kg denominator and full as-supplied upstream vector. The label assembly includes face stock, adhesive, silicone coating and liner as one real manufactured assembly; printing/source conversion rejects before finished acceptance belong to that source. Post-acceptance retail rejects/treatment belong to retail. A printed label source owns all actual substrate/ink/energy/water/printer lifetime resources and all same-source beneficiaries before applying a_residual; printing already in that source is excluded from merchant electricity/workstation totals. For onsite/customer return printing reconstruct the same exact finished-acceptance source from measured print runs, individual ink constituents and actual construction before using label; otherwise incomplete, never a blank-label proxy. A complete printer source already owns its original printhead. Whole unused label rejects, peeled liner, attached face/adhesive on carton and actually removed labels are exclusive member histories; attached label/adhesive is part of carton waste, never an additional label waste. Transport mass excludes peeled liner. Reused packing has no second manufacture; new return packing/printing is included when responsible. For mixed parcels first measure contents plus directly assigned packing mass z_h; common packing share is z_h/sum_all z, then its allocated carried mass joins that entitlement. Do not use a share containing its own common allocation. Require a strictly positive measured sum_all z for a common packing allocation; a zero or unknown denominator with positive common packaging remains incomplete, with its burden retained. The source model must distinguish gross label assembly manufacture from the carried face/adhesive members; a carrier material and its contents are not separate copies of the same burden."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_orders
+      process_id: "retail_tablets"
+      flow_role: "retail_service"
+      record_type: "event_ledger"
+      raw_fields: "cohort_id; h; g; configuration; order/channel; event_type; timestamps; dispatch; qualified handover; seal/expiry; replacement; refusal; return; refund; horizon; I_h; Q; professional task purpose; actual consultation/clinical assessment; prescription/dispensing occurrence and pathway evidence"
+      collection_method: "Export full order/payment/support and carrier event logs; inspect exact pack at receiving and pre-dispatch, and handover evidence. Retain authorisation/capture/settlement/reversal/refund/dispute/failure and pharmacist check occurrence. Declare actual contractual horizon without converting it into consumer custody. Aggregation method: c_output then c_normalize; raw counts remain separate from vectors. Classify each actual task under b_completeness and retain evidence for an eligible non-prescription retail check versus an excluded clinical/prescription activity; unknown purpose is not an absence finding."
+      unit: "Item(s)"
+      frequency: "each event and daily reconciliation"
+      temporal_coverage: "Complete entry cohort through declared cutoff and later revisions"
+      site_scope: "All actual merchant/provider/supplier/receiver owners for this cohort; exclusive source scope."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated original records, source-model/hash, signed receipts and all-beneficiary balance; unresolved data are not zero."
+    - protocol_id: cp_goods
+      process_id: "retail_tablets"
+      flow_role: "goods_pack"
+      record_type: "lot_and_custody"
+      raw_fields: "source_original; g; lot; strength; tablet_count; formulation; API/excipient BOM; package BOM; actual kg; A_j; X_jc; yield/reject/QA/cleaning; owner; movement; expiry; logger; fate"
+      collection_method: "Obtain exact supplier batch/native LCI and acceptance records under b_source, weigh intact original using calibrated scale and measure actual logistics histories; reconcile every g and native component. Do not estimate full pack mass from active dose or assume a formulation/route from a separate case. Aggregation method: c_goods; c_native then c_normalize; one original vector once"
+      unit: "Item(s); kg; component native units"
+      frequency: "each received original and each source batch"
+      temporal_coverage: "Full source and all cohort custody stages"
+      site_scope: "All actual merchant/provider/supplier/receiver owners for this cohort; exclusive source scope."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated original records, source-model/hash, signed receipts and all-beneficiary balance; unresolved data are not zero."
+    - protocol_id: cp_pack
+      process_id: "retail_tablets"
+      flow_role: "mailer; label"
+      record_type: "acceptance_and_member_ledger"
+      raw_fields: "source_original; accepted kg; A_rc; X_rc; BOM; printing inputs; all beneficiaries; finished acceptance; member_id; tare/moisture; liner; carried; unused; reuse; return printing; owner"
+      collection_method: "Weigh source acceptance and each mutually exclusive member with calibrated scales; obtain exact printed-finished source profile including all printing resources and pre-acceptance rejects. Record new/reused packing per event and mixed-parcel contents/direct packing first. Onsite/customer printing must reconstruct the same source, not disappear. Aggregation method: a_packaging; c_pack; c_native then c_normalize"
+      unit: "kg"
+      frequency: "each accepted source lot and each packing/return event"
+      temporal_coverage: "All cohort packing including rejects/returns"
+      site_scope: "All actual merchant/provider/supplier/receiver owners for this cohort; exclusive source scope."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated original records, source-model/hash, signed receipts and all-beneficiary balance; unresolved data are not zero."
+    - protocol_id: cp_site
+      process_id: "retail_tablets"
+      flow_role: "electricity; water; building; workstation"
+      record_type: "meter_and_asset"
+      raw_fields: "source_original; asset_id; component_scope; gross_total/residual/already_target; all d_bc; all w_bc; kWh; kg; task h; kW; occupied m3*h; lifetime volume*h; workstation h; calibration; cleaning SOP; absence evidence"
+      collection_method: "Read interval submeters and calibrated water measurements; task-time and plant-demand measurements subdivide active work. Measure occupied volume/time for all beneficiaries, workstations/person-hours, actual asset life and full capital/replacement profile. Reconcile complete site bills/asset and maintenance register, excluding supplier-owned printing/IT once. Prove admitted no-fuel/no-refrigerant/no-cleaning-consumable conditions by records; additional actual substances block completeness until atomic extension. Aggregation method: a_native; a_residual; a_drivers; c_native then c_normalize"
+      unit: "kWh; kg; Item(s); h; m3*h"
+      frequency: "each meter interval/task and asset lifecycle update"
+      temporal_coverage: "Whole cohort period and matched lifetime capital"
+      site_scope: "All actual merchant/provider/supplier/receiver owners for this cohort; exclusive source scope."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated original records, source-model/hash, signed receipts and all-beneficiary balance; unresolved data are not zero."
+    - protocol_id: cp_provider
+      process_id: "retail_tablets"
+      flow_role: "cloud_compute; cloud_storage; network_active; network_reserved"
+      record_type: "contract_component_profile"
+      raw_fields: "provider; contract; site; period; technology; source_original; A_rc; X_rc; all beneficiaries; direct/residual/target state; core*h; byte*h; GB; Mbit/s*h; events; caseworker h; human workplace; all resource stages"
+      collection_method: "Acquire actual contract metering and independent component profiles under a_provider; separately reconcile active/standing, every payment lifecycle event, human support and each resource pool. Trace all electricity/fuels/refrigerants/water/emissions/capital/maintenance/office burdens inside one matching source component. A contract invoice alone is insufficient. Aggregation method: a_provider; a_residual; c_native then c_normalize"
+      unit: "core*h; byte*h; GB; Mbit/s*h; resource native units"
+      frequency: "each provider billing interval and event class"
+      temporal_coverage: "Matched provider/site and full cohort period including zero-event standing"
+      site_scope: "All actual merchant/provider/supplier/receiver owners for this cohort; exclusive source scope."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated original records, source-model/hash, signed receipts and all-beneficiary balance; unresolved data are not zero."
+    - protocol_id: cp_carriage
+      process_id: "retail_tablets"
+      flow_role: "carriage"
+      record_type: "leg_and_provider_profile"
+      raw_fields: "movement_pair; provider/contract/mode; original g/h; actual carried kg; dimensions; km; vehicle/depot m3*h; A_rc; X_rc; source bounds; empty/repeated/return legs; logger; all beneficiaries"
+      collection_method: "Obtain route/vehicle/depot logs, calibrated packed-mass weights and exact full provider profiles. Measure vehicle/depot reserved volume-time, all residual beneficiaries and actual operating tkm. Match merchant/carrier/receiver gates and actual temperature history; never substitute distance quotations or freight fees. Aggregation method: a_provider; c_transport; c_native then c_normalize"
+      unit: "kg; km; tkm; m3*h"
+      frequency: "every actual leg and capacity reservation"
+      temporal_coverage: "Receiving through all responsible final/return/treatment legs"
+      site_scope: "All actual merchant/provider/supplier/receiver owners for this cohort; exclusive source scope."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated original records, source-model/hash, signed receipts and all-beneficiary balance; unresolved data are not zero."
+    - protocol_id: cp_waste
+      process_id: "retail_tablets"
+      flow_role: "waste_medicine; waste_carton; waste_liner; waste_label; wastewater"
+      record_type: "carrier_and_receiver_ledger"
+      raw_fields: "source_original; carrier/member_id; actual composition/state; generation; opening/closing; transfer_pair; external re-entry; tare; kg; receiver; treatment accepted/partial; native A_rc/X_rc; water balance; duty owner; persistent generation ID; signed external outgoing/linked unprocessed returns; first inbound distinct from re-entry; actual treated stage and native accepted mass"
+      collection_method: "Calibrated weighing/sampling and receiver receipts establish each real carrier without duplicating contained medicine or attached label. Reconcile signed c_waste balance, source/member histories, actual treatment and partial holds; include receiver profile/transport once. Observe wastewater and actual retained/evaporated water rather than setting it equal to water input. Aggregation method: c_waste; c_native then c_normalize. Compute signed net card output under c_waste, reconcile each generation ID and original g across returns, and independently verify actual treatment stages instead of applying a full treatment profile to gross repeated handovers."
+      unit: "kg; component native units"
+      frequency: "each generation/movement/receiver event and daily balance"
+      temporal_coverage: "All responsible events and later closure"
+      site_scope: "All actual merchant/provider/supplier/receiver owners for this cohort; exclusive source scope."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated original records, source-model/hash, signed receipts and all-beneficiary balance; unresolved data are not zero."
+    - protocol_id: cp_sources
+      process_id: "retail_tablets"
+      flow_role: "all inventory rows"
+      record_type: "source_component_register"
+      raw_fields: "source_original; provider; model/hash; native unit; A_rc; X_rc; period; all direct and residual beneficiaries; boundary exclusions; original g; final h; uncertainty; identity_completion"
+      collection_method: "Read each exact upstream model, raw native denominator and full component vector, retain hash-bound provenance and independent supplier reconciliation; verify every stage exclusion and overlap. Register missing source/flow/quantity conditions separately and prevent complete-unit claims until closed. Aggregation method: a_native; a_residual; c_native then c_normalize"
+      unit: "native source units"
+      frequency: "each source/version and cohort reconciliation"
+      temporal_coverage: "Whole matched source period/lifetime and cohort"
+      site_scope: "All actual merchant/provider/supplier/receiver owners for this cohort; exclusive source scope."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated original records, source-model/hash, signed receipts and all-beneficiary balance; unresolved data are not zero."
+  calculation_rules:
+    - id: c_output
+      applies_to: "retail_service"
+      rule: "Q=sum_h I_h, with I_h=1 only for one finally evidenced qualified retained complete-pack entitlement h. Original and all replacements remain linked to h; repeated dispatches are not additional output. A final conforming retained replacement may fulfil h once. Fix cohort entry rule, contract evidence horizon and reporting cutoff prospectively; late contrary events revise the original version. For Q=0 retain all raw burdens and report no unit result; do not divide by zero or discard zero-sale periods. The entry cohort is every order entitlement initiated in the fixed site/configuration reporting period, including cancelled/failed h with I_h=0. All their resources stay in the numerator. Include this class share of standing and unsold-stock retail-period resources even without an order; these period resources are charged once to the same cohort and not carried again with future merchandise. A zero-Q cohort remains an open measured liability and cannot be silently merged into a later successful cohort."
+      inputs:
+        - cp_orders
+      output: "Q Item(s)"
+      source_ids:
+        - c4u-terms
+    - id: c_goods
+      applies_to: "goods_pack"
+      rule: "For every original physical source g retain pack-count state indicators separately from each native-unit vector V_gc=X_jc/A_j. The signed physical balance is opening+new receipts+actual external re-entry = qualified physical handover+external supplier responsibility transfer+treatment handover+proven loss+closing stock; paired internal movements cancel and are not re-entry or new manufacture. Quarantine is closing stock until real handoff. Link each g to one current burden owner and source pool; assign actual h when an order is known, including failed originals and replacements. Pending stock keeps g without a fictitious h. The goods-inclusive numerator contains all source vectors consumed for h, including failed/lost/QA originals, once; unassigned opening/closing/externally transferred original vectors carry forward or transfer with paired responsibility receipts and never disappear. Re-entry retains the original vector, no second manufacture. A split pack retains its unresolved joint vector until a supported state-specific source/member allocation closes it. Sum scalar counts only with counts and each component only in its own unit; a vector sum never becomes Item(s). Actual receiving transport omitted from W_j is added once through carriage. Define T_goods_pack as the source-resolved count of complete originals actually consumed by the entry cohort, including all failed originals and replacements; keep their differing native vectors separately. Pending merchandise manufacture remains on g stock until consumption or external transfer; do not charge stock manufacture now and again at later sale. For every new external re-entry record whether its original vector already belongs to this source history before assigning any new purchase. Never assume all receipts are consumption.  Pre-order expiry, recall and sacrificial QA originals consumed in this reporting period are explicit class-period failure-pool beneficiaries even without an h; include their full original vectors in T_goods_pack before final Q allocation. Retained pending stock is not such consumption."
+      inputs:
+        - cp_goods
+      output: "source-attributed complete-pack count and component vector"
+      source_ids: []
+    - id: c_native
+      applies_to: "all inventory rows"
+      rule: "Calculate raw target totals using a_native/a_residual/a_drivers/a_provider before c_normalize. For each original source component, B_tc=q_rc*(X_rc/A_rc); record direct/residual/already_target state and all disjoint beneficiaries. Internal input quantity and native source extent are independently measured, never frozen to 1 or Q. All complete source vectors retain upstream rejects and treatment with no second retail treatment for those same pre-acceptance rejects."
+      inputs:
+        - cp_sources
+      output: "native target totals by component"
+      source_ids: []
+    - id: c_normalize
+      applies_to: "all inventory rows"
+      rule: "For each exchange k, y_k=T_k/Q; T_k is its fully source-attributed raw cohort total from the named protocol and applicable c_goods/c_native/c_pack/c_transport/c_waste rule. Divide by final Q exactly once. Preserve exchange numerator units; 1000 kg=1 tonne and declared GB convention are exact conversions, but no nominal dose-to-pack mass, unmeasured density or fee-to-resource conversion is allowed. The reference output is exactly 1 Item(s); input intermediate amounts are never set equal to the reference output. T_k is the quantity in card k native unit, not a sum of X_rc resource components. Source profiles produce B_tc separately from T_k. The goods_pack quantity is the c_goods complete-original count and capital quantities are a_drivers fractions of complete actual assets; provider service quantities are their exact metered core*h, byte*h, GB, Mbit/s*h or tkm."
+      inputs:
+        - cp_orders
+        - cp_sources
+      output: "exchange per reference flow"
+      source_ids: []
+    - id: c_pack
+      applies_to: "mailer; label; waste_carton; waste_liner; waste_label"
+      rule: "Apply a_packaging per finished-acceptance source: record original assembly accepted mass, rejects and exclusive members. Let L_in be accepted complete label-assembly mass and L_carried=L_in-L_peeled-L_unused-L_held-L_other_retained on matching actual moisture/tare basis; independently reconcile face/adhesive attached and removed members. Never treat L_in as parcel payload. For each packaging source signed opening+new+external re-entry = carried-out+receiver-handover+other-external-transfer+closing; internal reuse is not new input. Attached labels remain in their actual carton/carrier waste. No assumed composition fractions."
+      inputs:
+        - cp_pack
+      output: "attributed supplied and carried packaging masses"
+      source_ids: []
+    - id: c_transport
+      applies_to: "carriage"
+      rule: "For each actual road leg l compute tkm_l=(measured carried kg_l/1000)*actual km_l; sum relevant source-attributed legs and use the matched native provider profile under a_provider. Goods count is not a mass proxy. Include receiving, original delivery, failed attempts, depot hold, redelivery and responsible return/treatment legs. Carrier route logs define distance; paired movement IDs prevent merchant/carrier duplication. Parcel common packaging uses a_packaging before carried mass. Retain actual ambient temperature history and exclude removed liner. Unknown lost-parcel fate is not a zero transport or treatment assumption."
+      inputs:
+        - cp_carriage
+      output: "source-attributed road tkm"
+      source_ids:
+        - c4u-terms
+    - id: c_waste
+      applies_to: "waste_medicine; waste_carton; waste_liner; waste_label; wastewater"
+      rule: "For each physical carrier and native mass unit use opening held+new generation+external re-entry+transfer in = treatment accepted+transfer out+closing held. Generation, held stock and transfers are distinct; internal paired transfers cancel. Each receiver ticket binds actual carrier/state/contents, tare, kg, date, process, treated quantity and rejects/partial holds. Source treatment profile uses its own accepted native denominator and full receiver vector, including responsible transport only if not in carriage. Output waste cards carry mass and the matched downstream treatment burden exactly once, not a disposal credit. Unknown loss/fate or unfinished/partial treatment retains the liability; no arbitrary total-generation-as-treated substitution. Water-in/out and evaporation/retained mass reconcile on measured basis; no assumed equality of wastewater and mains water. Use one persistent generation/member ID through every return. External re-entry means a recorded unprocessed return of a previously outgoing carrier and is disjoint from first inbound transfers; no movement appears in both terms. For each waste card, T_k is the sum of signed external handovers of that carrier (outgoing mass minus linked unprocessed-return mass), with stock and internal transfers reported separately; returning and resending the same untreated carrier does not create new generation or a second net waste output. Record actual receiver treatment stages and their native accepted amounts separately from net carrier output: any real treatment before a rejection retains its measured burden, while no unperformed treatment is imputed to returned/held mass. Tie each original pack g to its generation ID; expiry, recall and rejection are disposition reasons, not new copies of g. Negative net mass or unmatched return/receiver responsibility blocks completion."
+      inputs:
+        - cp_waste
+      output: "carrier-specific mass and treatment vector"
+      source_ids: []
+  data_quality_requirements:
+    - id: q_identity
+      applies_to: "all inventory rows"
+      requirement: "Before any completed dataset bind each concrete instance only after an official direct response and receipt/hash identity check establishes object, status, type, state, compartment, property, unit and bilingual names. A candidate name is not a verified UUID. For each unbound row, identity_completion requires the exact card/protocol plus matched native source model/hash and denominator; Count support establishes no concrete product identity."
+      evidence: "Direct response and receipt; source profile and card-to-protocol identity matrix"
+    - id: q_records
+      applies_to: "all inventory rows"
+      requirement: "Retain signed calibrated meters/scale/loggers, timestamps/timezones, raw records and reconciliation versions for every cohort day including no-sale days. Prove occurrence/nonoccurrence from procurement, plant, order/event/custody and waste records, not narrative omission. Confidential providers must supply independently auditable component evidence without publishing personal data. Missing data and uncertainty are quantified/disclosed and block complete claims when responsibility or denominator is unresolved."
+      evidence: "Calibration certificates; full raw ledgers; missingness and sensitivity register"
+    - id: q_closure
+      applies_to: "all inventory rows"
+      requirement: "A complete result requires b_scope/b_gates/b_storage/b_source/b_completeness/b_treatment and every allocation/calculation rule, every applicable atomic input/output, full native provider/asset/printing sources, original-g-to-entitlement-h vectors, actual Q and all stock/treatment balances to close. This is methodological eligibility, not an assertion that a seller meets it. No literature product page is manufacturing LCI or delivery compliance evidence."
+      evidence: "Source-level reconciliation; full-scope completeness matrix; original linked event history"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "all inventory rows"
+    rule: "Reject complete claims unless q_closure and all declared qualifiers/source/native-denominator and identity_completion obligations pass; candidate methodology is not verified field data or external approval."
+    source_ids: []
+  - rule_id: v_count
+    applies_to: "retail_service"
+    rule: "Q contains one finally qualified entitlement h at most once, including an eligible final replacement; no dispatch/refund shortcut. Stock counts, vectors and waste balances are separate and must reconcile."
+    source_ids: []
+  - rule_id: v_units
+    applies_to: "all inventory rows"
+    rule: "Check exact row/protocol/process links and bilingual object/direction/type/unit/basis; preserve all calculation/quality/source full cells in normal generated guidance. Missing or unresolved responsibility cannot be declared passing."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "Goods-inclusive eligible tablet mail-order retail supply"
+  allowed_use: "One fixed actual configuration and declared complete source/route under this PCR"
+  excluded_use: "Clinical efficacy, dispensing legality, generic all-medicine comparisons, incremental-only service reuse, consumer use or unresolved complete-LCA claims"
+  required_metadata: "All required qualifiers, source_original/native A_rc/X_rc, g-to-h ownership, gates/cutoff/version, all protocols and scope exclusions"
+  required_quality_disclosure: "Identity/source/data gaps, failed/zero-output resources, balances, provider and printing coverage, uncertainty, scientific/translation review status"
+  update_trigger: "Any changed formulation/pack/route/source/contract, late fate, corrected Q or source/native profile; new configuration is a separate result"
+data_sources:
+  - id: "un-cpc-62373"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 subclass 62373, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62373"
+    used_for: "Mail-order/Internet channel and pharmaceutical group352 relation only; no LCI or acceptance proof."
+  - id: "emc-paracetamol-spec"
+    type: "standard"
+    reference: "Flamingo Pharma UK Ltd, Paracetamol 500mg Tablets BP PL43461/0121, SmPC revision27/02/2025, sections2/3/6.1/6.4/6.5, https://www.medicines.org.uk/emc/product/101607/smpc"
+    used_for: "One case of active strength, excipients, tablet state and original blister/carton storage; not actual retailer manufacturer identity, batch mass or LCI."
+  - id: "c4u-tablets"
+    type: "standard"
+    reference: "Chemist4U, Paracetamol500mg32Tablets product offer, dated snapshot2026-11-26, https://www.chemist-4-u.com/paracetamol-tablets-500mg-32-tablets"
+    used_for: "Actual online tablet offer, pharmacist check and delivery case; no claim it matches PL43461/0121 or proves transactions/materials."
+  - id: "c4u-terms"
+    type: "standard"
+    reference: "Chemist4U, Our Policies, delivery/returns/cancellations/payment clauses, dated snapshot2026-11-26, https://www.chemist-4-u.com/our-policies"
+    used_for: "Merchant contract case for failures, repeat delivery, returns and payment; prescription-specific terms are not applied to all goods, and no legal/compliance certification follows."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:639e7a886945acf7f7fa5ab70ce662f4171ce5c695322b470185157bcf37d191"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4664"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4664
+          line: 55
+          column: 1
+        end:
+          offset: 13137
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Exact original W_j complete-pack manufacturing source from actual raw/API inputs; full receiving-gate inbound history separately identified. |\n| starting_condition_role | Goods-inclusive upstream product interface plus retail foreground, not incremental-only service. |\n| product_classification_scope | CPC3.0:62373; narrower b_scope route |\n| recursive_input_rule | No recursive retail-service input. Complete original manufacture consumed once under c_goods, with retained stock/transferred source ownership explicit; repeated custody is not new manufacture. |\n| upstream_dataset_requirement | Accepted complete-pack source W_j has native accepted pack denominator A_j, never final Q. It includes actual API synthesis/purification/recovery, each actual excipient, water/solvent, milling/blending and actual granulation/drying if performed, compression, actual coating if any, blister conversion/sealing, carton/leaflet manufacture/printing, rejects, batch yield, quality sampling, cleaning/changeover, emissions, wastewater, recovery/treatment, operating resources and lifetime capital. A coating, synthesis route, excipient or yield is never inferred from another brand. Require disaggregated original resource vector component X_jc with native unit and matching A_j for each component; exclude retail operations and receiving transport if separately owned. Nominal 500mg active is not tablet or pack mass. API and excipients already in W_j are not added again as retail inputs. An incomplete W_j is an unresolved upstream burden, not zero. |\n| disclosure | Full goods-inclusive boundary and source-native evidence, all conditional actual processes, uncertainty and unresolved fields; no complete LCA/clinical/legal claim from a case page or candidate status. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_scope | all inventory rows | Eligible goods are new single-ingredient non-effervescent non-modified-release oral paracetamol tablets in a complete manufacturer-sealed blister-and-carton retail pack. One dataset fixes strength, tablet count, exact formulation, blister/carton/leaflet construction, regional label and source technology; brands and SKUs identify evidence, never the sole category gate. Capsules, liquid, soluble/effervescent, combination, sterile, modified-release, bulk/repacked/loose goods, prescription dispensing, clinical diagnosis/prescribing and a required refrigerated/frozen chain are excluded. Distinct configurations are separate results, not functionally equivalent by tablet count or nominal active dose. Actual supplier and merchant documents must prove eligibility; case pages do not prove a future transaction or compliance. | emc-paracetamol-spec; c4u-tablets |\n| b_gates | all inventory rows | This is GOODS-INCLUSIVE retail, from exact raw-material/API supply through full accepted finished-pack manufacture, supplier-to-retailer receiving, order/check/payment/support, storage, packing, all actual outbound/repeated/return legs, and qualified consumer handover. Physical retail custody ends at evidenced complete correct sealed unexpired handover with label-compatible history; carrier scan, payment, dispatch or safe-place deposit alone is insufficient. A declared contract-specific evidence horizon closes original entitlements, not consumer stock. Normal subsequent opening, consumption, metabolism and disposal of validly delivered goods/packing are excluded. Record all responsible failures, expiry, recall, refusal, loss and treatment through actual gates, and amend original cohorts for late events. Refund alone does not prove physical fate or cancel a valid retained entitlement. | c4u-terms |\n| b_storage | all inventory rows | Record labelled conditions and actual temperature/time/humidity where specified, excursions, quarantine, calibrated logger position/interval and disposition for each lot and carrier leg. Ambient is not proof of compliance, a cold-chain proxy, or zero heating/cooling. The source case no-above-25°C/original-pack instruction applies only to that exact specification; no class temperature, shelf-life, clinical or legal threshold is invented. Actual controlled ambient heating/cooling and refrigerant leakage are included in the resource owner. Warehouse and carrier custody are exclusive and paired by dated movement IDs. No claimed zero operation without plant, meter, purchase and maintenance absence evidence. | emc-paracetamol-spec; c4u-terms |\n| b_source | goods_pack | Accepted complete-pack source W_j has native accepted pack denominator A_j, never final Q. It includes actual API synthesis/purification/recovery, each actual excipient, water/solvent, milling/blending and actual granulation/drying if performed, compression, actual coating if any, blister conversion/sealing, carton/leaflet manufacture/printing, rejects, batch yield, quality sampling, cleaning/changeover, emissions, wastewater, recovery/treatment, operating resources and lifetime capital. A coating, synthesis route, excipient or yield is never inferred from another brand. Require disaggregated original resource vector component X_jc with native unit and matching A_j for each component; exclude retail operations and receiving transport if separately owned. Nominal 500mg active is not tablet or pack mass. API and excipients already in W_j are not added again as retail inputs. An incomplete W_j is an unresolved upstream burden, not zero. | emc-paracetamol-spec |\n| b_completeness | all inventory rows | The listed cards define the admitted foreground configuration: actual paper corrugated mailer with integral lock closure, paper pressure-sensitive label assembly with paper liner, no loose fill or separate tape; merchant premises use measured electricity and mains water with no stationary fuel or refrigerant plant and no consumable cleaning chemicals. Eligibility requires actual BOM, cleaning/QA SOP, plant and procurement evidence, not an assumption that Chemist4U uses this route. Any other real material, fuel, refrigerant, printing method or waste state requires an additional individually named atomic card and fixed measurement protocol before a complete result; retain the observed burden and mark incomplete meanwhile. Manufacture may contain these resources inside W_j. All external computing/storage/network/carriage cards require actual bounded provider resource profiles under a_provider; no Count service or fee proxy may replace missing profiles. Internal work, including pharmacist order checking, routine QA, manual support, cancelled orders and cleaning, is included through measured hours and corresponding resources, not labour wages. Clinical or prescription service occurrence stops route eligibility and is retained for a separately authored scope. Determine actual professional-service occurrence from the order pathway, task/consultation record and prescription or dispensing record, not staff title or the presence of a questionnaire alone. Routine non-prescription supply screening and product/order safety checks remain retail work; a patient-specific clinical assessment/diagnosis, prescribing decision or prescription dispensing makes that entitlement ineligible for this route. Unknown task purpose blocks eligibility; retain all observed resources and do not relabel a clinical task as retail checking. | c4u-tablets; c4u-terms |\n| b_treatment | all inventory rows | Quarantine does not equal treatment. The retail reporting owner retains expiry/recall/reject/failed-delivery handling, responsible return preparation/printing/new packing, and actual receiver transport/treatment until evidenced external responsibility handoff. No return is automatically saleable; unopened returns require documented authorised inspection and lawful disposition without this PCR asserting legal permission. Ordinary correctly delivered consumer medicine takeback is outside; responsible defective/incorrect returns are inside. An intact waste original is one measured carrier including contents; partial/opened/damaged members require actual separately identified contents/carriers and a state-specific extension before completeness. Do not invent proportional splitting of its joint manufacturing vector. Supplier return transfers the original vector with paired ownership receipt, never a negative credit or new manufacture. | c4u-terms |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 341
+              line: 11
+              column: 1
+            end:
+              offset: 426
+              line: 11
+              column: 86
+          text: "# Mail-order retail of sealed single-ingredient immediate-release paracetamol tablets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4664
+              line: 55
+              column: 1
+            end:
+              offset: 4685
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27592"
+      family: "allocation"
+      span:
+        start:
+          offset: 27592
+          line: 373
+          column: 1
+        end:
+          offset: 34519
+          line: 383
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_native | all inventory rows | At every resource/component/provider layer retain source_original, contract/version, exact scope, native extent A_rc and resource component X_rc in its own unit; f_rc=X_rc/A_rc. Target native quantity q_rc consumes q_rc*f_rc, then only c_normalize divides by Q. Different components may have different A_rc; never silently use pack count, fee, final Q or a previously normalized coefficient instead. A_rc=0 with positive X_rc is open liability, not zero; missing or inconsistent A_rc/X_rc blocks completion. Direct target-attributed amounts are retained without reallocation. T_k always denotes the native exchange quantity q for that card; B_tc denotes the separate resource-component vector consumed through its source profile and is never added to Item(s), kg, hours or tkm. For building/workstation capital the source native amount is one exact complete asset; q is its measured lifetime exposure fraction. The capital profile includes construction/original components and exclusive replacements/maintenance, but excludes operating electricity/water already metered separately and other separately owned assets. |  |\n| a_residual | all inventory rows | For each gross_total G_c first subtract ALL beneficiaries disjoint directly metered d_bc to obtain R_c=G_c-sum_b d_bc, then target total T_tc=d_tc+R_c*w_tc/sum_b w_bc. Beneficiaries include every product, customer, merchant, provider tenant, failed/cancelled/reworked job and non-target use sharing that component. A proved residual source is already R_c: do not subtract again. An already_target source is T_tc: do not allocate again. Nonnegative closure, matching time/unit/scope and exclusive IDs are required. Zero event count never deletes positive idle/reserved/standing resources. Zero weight sum with positive residual remains open; unknown beneficiaries/weights remain incomplete, never silently zero or redistributed to known buyers. |  |\n| a_drivers | all inventory rows | Subdivide first by direct meters. Remaining warehouse standing electricity uses actual occupied m3*h including quarantine and all goods; active packing/QA/cleaning electricity uses timed equipment demand kW*h and measured task durations; manual customer/order/payment/pharmacist work uses workstation person*h, with all non-target work included. Water uses measured cleaning volume or fixture-use count with calibrated per-use volume and all users. Building capital uses occupied internal volume*time / total usable lifetime volume*time. Complete workstation capital uses assigned workstation h / total service-lifetime available workstation h including idle; original incorporated components are not separate capital. Record actual replacements/maintenance only within an exclusive lifetime source profile. No depreciation price or invented equipment mass. Merchant workplace resources owned here must be excluded from any provider/service profile. |  |\n| a_provider | cloud_compute; cloud_storage; network_active; network_reserved; carriage | Only an actual same-contract physically metered service component with exact provider/site/period/technology and independently auditable full source vector may be used. Compute native unit is reserved core*h; storage is reserved byte*h; active network is measured GB with declared byte convention; network standing is reserved Mbit/s*h. Separate active and standing network resource pools before either allocation. Include datacentre electricity/cooling/water, actual fuels/refrigerants/emissions, full equipment/building capital and replacements, human support/payment-workplace resources, and failure/maintenance in the correct component exactly once; no full-provider vector repeated per component. Active computing may use CPU-time logs to subdivide, then reserved core*h for remaining idle; storage byte*h is never a compute or bandwidth driver. Trace order browsing, authorisation, capture, settlement, cancellation, reversal/refund, disputes, failures and merchant manual support separately with every actual event and no assumed one event/sale. Provider payment office resources use actual case-worker person*h; its server/storage/network components use the above native dimensions. Inaccessible provider quantities/allocations are explicit completion blockers. Carriage uses actual carried gross mass tonnes times each leg km, but capacity-standing fleet/depot resources first split by actual reserved vehicle m3*h and depot m3*h across all beneficiaries; only the matched operating residual is tkm-allocated. Full profile includes empty/repositioning legs, failed delivery/redelivery, sorting/depot/driver workplace, energy/emissions, fleet/capital/maintenance and receiver legs, with mode-specific profiles and no default distance/load. Split modes before calculation; non-road modes require a new named card. | c4u-terms |\n| a_packaging | mailer; label; waste_carton; waste_liner; waste_label | Each finished accepted mailer/label source has its own accepted kg denominator and full as-supplied upstream vector. The label assembly includes face stock, adhesive, silicone coating and liner as one real manufactured assembly; printing/source conversion rejects before finished acceptance belong to that source. Post-acceptance retail rejects/treatment belong to retail. A printed label source owns all actual substrate/ink/energy/water/printer lifetime resources and all same-source beneficiaries before applying a_residual; printing already in that source is excluded from merchant electricity/workstation totals. For onsite/customer return printing reconstruct the same exact finished-acceptance source from measured print runs, individual ink constituents and actual construction before using label; otherwise incomplete, never a blank-label proxy. A complete printer source already owns its original printhead. Whole unused label rejects, peeled liner, attached face/adhesive on carton and actually removed labels are exclusive member histories; attached label/adhesive is part of carton waste, never an additional label waste. Transport mass excludes peeled liner. Reused packing has no second manufacture; new return packing/printing is included when responsible. For mixed parcels first measure contents plus directly assigned packing mass z_h; common packing share is z_h/sum_all z, then its allocated carried mass joins that entitlement. Do not use a share containing its own common allocation. Require a strictly positive measured sum_all z for a common packing allocation; a zero or unknown denominator with positive common packaging remains incomplete, with its burden retained. The source model must distinguish gross label assembly manufacture from the carried face/adhesive members; a carrier material and its contents are not separate copies of the same burden. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 341
+              line: 11
+              column: 1
+            end:
+              offset: 426
+              line: 11
+              column: 86
+          text: "# Mail-order retail of sealed single-ingredient immediate-release paracetamol tablets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27592
+              line: 373
+              column: 1
+            end:
+              offset: 27632
+              line: 373
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_54612"
+      family: "validation"
+      span:
+        start:
+          offset: 54612
+          line: 418
+          column: 1
+        end:
+          offset: 55463
+          line: 426
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | all inventory rows | Reject complete claims unless q_closure and all declared qualifiers/source/native-denominator and identity_completion obligations pass; candidate methodology is not verified field data or external approval. |  |\n| v_count | retail_service | Q contains one finally qualified entitlement h at most once, including an eligible final replacement; no dispatch/refund shortcut. Stock counts, vectors and waste balances are separate and must reconcile. |  |\n| v_units | all inventory rows | Check exact row/protocol/process links and bilingual object/direction/type/unit/basis; preserve all calculation/quality/source full cells in normal generated guidance. Missing or unresolved responsibility cannot be declared passing. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 341
+              line: 11
+              column: 1
+            end:
+              offset: 426
+              line: 11
+              column: 86
+          text: "# Mail-order retail of sealed single-ingredient immediate-release paracetamol tablets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 54612
+              line: 418
+              column: 1
+            end:
+              offset: 54634
+              line: 418
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_4664"
+      source_span:
+        start:
+          offset: 6614
+          line: 70
+          column: 1
+        end:
+          offset: 7510
+          line: 70
+          column: 897
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_gates"
+      identity_kind: "explicit"
+      unit_id: "normative_4664"
+      source_span:
+        start:
+          offset: 7511
+          line: 71
+          column: 1
+        end:
+          offset: 8454
+          line: 71
+          column: 944
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_storage"
+      identity_kind: "explicit"
+      unit_id: "normative_4664"
+      source_span:
+        start:
+          offset: 8455
+          line: 72
+          column: 1
+        end:
+          offset: 9237
+          line: 72
+          column: 783
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_source"
+      identity_kind: "explicit"
+      unit_id: "normative_4664"
+      source_span:
+        start:
+          offset: 9238
+          line: 73
+          column: 1
+        end:
+          offset: 10236
+          line: 73
+          column: 999
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_4664"
+      source_span:
+        start:
+          offset: 10237
+          line: 74
+          column: 1
+        end:
+          offset: 12140
+          line: 74
+          column: 1904
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "b_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_4664"
+      source_span:
+        start:
+          offset: 12141
+          line: 75
+          column: 1
+        end:
+          offset: 13135
+          line: 75
+          column: 995
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_native"
+      identity_kind: "explicit"
+      unit_id: "normative_27592"
+      source_span:
+        start:
+          offset: 27705
+          line: 377
+          column: 1
+        end:
+          offset: 28859
+          line: 377
+          column: 1155
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_27592"
+      source_span:
+        start:
+          offset: 28860
+          line: 378
+          column: 1
+        end:
+          offset: 29644
+          line: 378
+          column: 785
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_27592"
+      source_span:
+        start:
+          offset: 29645
+          line: 379
+          column: 1
+        end:
+          offset: 30634
+          line: 379
+          column: 990
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_provider"
+      identity_kind: "explicit"
+      unit_id: "normative_27592"
+      source_span:
+        start:
+          offset: 30635
+          line: 380
+          column: 1
+        end:
+          offset: 32559
+          line: 380
+          column: 1925
+    - pointer: "/allocation_rules/4"
+      rule_id: "a_packaging"
+      identity_kind: "explicit"
+      unit_id: "normative_27592"
+      source_span:
+        start:
+          offset: 32560
+          line: 381
+          column: 1
+        end:
+          offset: 34517
+          line: 381
+          column: 1958
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_54612"
+      source_span:
+        start:
+          offset: 54707
+          line: 422
+          column: 1
+        end:
+          offset: 54951
+          line: 422
+          column: 245
+    - pointer: "/validation_rules/1"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_54612"
+      source_span:
+        start:
+          offset: 54952
+          line: 423
+          column: 1
+        end:
+          offset: 55190
+          line: 423
+          column: 239
+    - pointer: "/validation_rules/2"
+      rule_id: "v_units"
+      identity_kind: "explicit"
+      unit_id: "normative_54612"
+      source_span:
+        start:
+          offset: 55191
+          line: 424
+          column: 1
+        end:
+          offset: 55461
+          line: 424
+          column: 271
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4664"
+      source_span:
+        start:
+          offset: 4664
+          line: 55
+          column: 1
+        end:
+          offset: 4685
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4664"
+      source_span:
+        start:
+          offset: 4713
+          line: 59
+          column: 1
+        end:
+          offset: 6541
+          line: 66
+          column: 219
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27592"
+      source_span:
+        start:
+          offset: 27592
+          line: 373
+          column: 1
+        end:
+          offset: 27632
+          line: 373
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_54612"
+      source_span:
+        start:
+          offset: 54612
+          line: 418
+          column: 1
+        end:
+          offset: 54634
+          line: 418
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:639e7a886945acf7f7fa5ab70ce662f4171ce5c695322b470185157bcf37d191"
+  generated_content_sha256: "sha256:f6df1672e792d78240cab6f305a50421de30e0e0f963964565c80e15fd173915"
