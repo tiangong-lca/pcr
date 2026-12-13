@@ -1,0 +1,208 @@
+{
+  "author_commit": "b64a49232dbac34290536a7cb43ee7ace3a1ada5",
+  "integration_commit": "7dee4b5f0b26ce941804fbe72dee9ee98bae0224",
+  "previous_review": "docs/reviews/cpc-96-99-20261211/follow-up/96511.json",
+  "machine": {
+    "schema_version": 1,
+    "kind": "pcr-machine-check",
+    "pcr_path": "library/pcrs/community-social-and-personal-services/recreational-cultural-and-sporting-services/sports-and-recreational-sports-event-promotion-services",
+    "workspace": "current",
+    "files": {
+      "manifest.yaml": "2bd79f799a598a122a9100ff5f5cdd549a6a7f0c4f388bf8373142772840b265",
+      "pcr.en-US.md": "26f23e90ee9b4ccafbb5a68f08f1535a3b3dc9b22e77ca3544bd756b9d423113",
+      "pcr.zh-CN.md": "20dc3fa8521dd89b90458f33817984276932cf86dc5a48486ccf1faadf6c9cca",
+      "structured.yaml": "7d11e21bc2d5abd7f9d46b14f54eea9b32cd8e6dafa31228c5ae62f6305c4601"
+    },
+    "options": {
+      "strict": true,
+      "verify_uuids": true,
+      "check_materials": true
+    },
+    "commit_sha": "b64a49232dbac34290536a7cb43ee7ace3a1ada5"
+  },
+  "independent_factual_review": {
+    "schema_version": 1,
+    "kind": "pcr-factual-review",
+    "pcr_path": "library/pcrs/community-social-and-personal-services/recreational-cultural-and-sporting-services/sports-and-recreational-sports-event-promotion-services",
+    "workspace": "current",
+    "files": {
+      "manifest.yaml": "2bd79f799a598a122a9100ff5f5cdd549a6a7f0c4f388bf8373142772840b265",
+      "pcr.en-US.md": "26f23e90ee9b4ccafbb5a68f08f1535a3b3dc9b22e77ca3544bd756b9d423113",
+      "pcr.zh-CN.md": "20dc3fa8521dd89b90458f33817984276932cf86dc5a48486ccf1faadf6c9cca",
+      "structured.yaml": "7d11e21bc2d5abd7f9d46b14f54eea9b32cd8e6dafa31228c5ae62f6305c4601"
+    },
+    "author_id": "/root/events_protocols",
+    "reviewer_id": "/root/review_events",
+    "conclusion": "pass",
+    "dimensions": [
+      {
+        "id": "F01",
+        "conclusion": "pass",
+        "finding": "唯一已实办且移交验收的委托—届次组合是正分母，正式报名、资格及比赛出席分别核实。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md#3-reference-flow / #8-foreground-data-collection-calculation-and-quality-rules (`reconcile_promotion_output`)",
+            "source_ref": "materials:e9deb176580bbc498994d0fc39d38f78fbb6a0fbc71cc3f773f0a9be2466cff1/positive-confirmation-gate",
+            "locator": "SGIM Rules 31 August 2026 原 PDF p.2 §§4.1–4.2",
+            "observation": "原件给该赛事送表、应缴费及组织者确认码的资格门槛，不给推广验收。若两委托均上线但一届取消，另一届真正举办且当事方验收，则分母为1，相关经证实的返工或取消负担仅可按有依据的适用同组归属，已兑条目也不增加推广件数。"
+          }
+        ]
+      },
+      {
+        "id": "F02",
+        "conclusion": "pass",
+        "finding": "采购、发放、储存及实际弃置按独立纸批和各实际负责方闭合；流量计数仅在声明边界逐段去重。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md#8-foreground-data-collection-calculation-and-quality-rules (`cp_physical_prepare`, `cp_physical_close`, `measure_routes_print_and_waste`)",
+            "source_ref": "materials:670495e0f21996ba7ac3f7e537579020528c522487aebdb87dd66ef5042c7808/paper-and-electronic-enrollment",
+            "locator": "IAAF Road Running Manual 2014 印刷 p.15/PDF p.17 Registration of Participants",
+            "observation": "原件列网上和纸质报名，不证明纸耗或运输量。试算100 kg=85发+5退库留用+10 kg实交废纸，印厂生产损耗已属完整供应包时不重复，未含配送用实际承运凭证分列；新版恢复两项。声明网络中两个互不重叠的同类实测段分别7×10^9 和3×10^9字节，共10GB，已由服务覆盖的同一段不再计。"
+          }
+        ]
+      },
+      {
+        "id": "F03",
+        "conclusion": "pass",
+        "finding": "实际运转用电先按设备直归，再按母量中的真实兼容驱动分配；供应包仅替代同界面分项。资产寿命池另行闭合。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md#7-allocation-and-co-product-handling / #8-foreground-data-collection-calculation-and-quality-rules (`cp_digital_operate`, `sum_measured_digital_load`, `apportion_device_over_life`)",
+            "source_ref": "materials:5403e9f6bd5f483764e52e683e87c3713cae5dff4f97c952136c4de9dae0ea91/physical-ict-allocation",
+            "locator": "ITU-T L.1410 (11/2024) 印刷 p.46/PDF p.58 §7.3.3.9 Fig.13，寿命 p.19/PDF p.31 §7.1.5",
+            "observation": "原文区分设备实际用时、网络流量和相应选择条件。举例100 kWh母量中实际工作负荷分为40报名、10通知和50其他，合包有据覆盖前两项时，50+40+10式叠加不成立；V2 可采用母量和有据驱动或等效供方记录，只保留合包50。12/12,000实物工况小时分0.001台，其余0.999台，和流量及供方服务器不是同一计量。"
+          }
+        ]
+      },
+      {
+        "id": "F04",
+        "conclusion": "pass",
+        "finding": "范围限定路跑主办方授权且已经验收的实际推广和正式报名，场地、一般广告和比赛运营独立。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md#1-scope-and-applicability / #5-system-boundary",
+            "source_ref": "materials:7759456757517c79462055c48f55c1660ee5dafc4d7d3e787b9eae68934dc4ed/cpc-96511",
+            "locator": "UNSD 2025-06-30 CPC 3.0 p.528 的96511、96512、96520",
+            "observation": "原站列赛事制作/推广有无设施都可覆盖。PCR 对路跑授权推广设窄边界，隔离计时、医疗、整场比赛及独立媒体采购。已查 NYCRUNS 服务列表把报名、计时、营销和现场工作分列，不能据服务菜单断定购买范围。"
+          }
+        ]
+      },
+      {
+        "id": "F05",
+        "conclusion": "pass",
+        "finding": "分别用正式委任公告、先前发布材料、当年FAQ和赛后报告的实际时点，不由阶段性案例外推数字负荷。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.zh-CN.md#1-范围与适用性 / #11-数据源",
+            "source_ref": "materials:7a6619178351651dd196935b963124c5cffd804fe313e59d0f9bb4f631154e69/separate-owner-contract-appointment",
+            "locator": "Sport Singapore 19 July 2013 网页第1–5段，原文保留可见行13–20",
+            "observation": "34,709是委任公告当日的报名截点；SSC仍有所有和监督权，面向全赛事的任命不展示单独推广验收。7月4日自己的启动报告更早，不可建立该项谱系。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#11-data-sources",
+            "source_ref": "materials:bb288e02ccd761e5986da971fd87b6edb919b67843c381463f30b75ae078b4fd/actual-close-and-notice",
+            "locator": "SGIM 2026 FAQ 12月10日保留版可见行53–68，另核 Corporate/Bulk",
+            "observation": "实际上于10月31日关闭报名。团体购得链接与参赛人实际完成表单有区别，未兑失效。2026赛后原网页仅证实实际举办，未披露范围特定的验收或耗能。"
+          }
+        ]
+      },
+      {
+        "id": "F06",
+        "conclusion": "pass",
+        "finding": "实际功率、字节、印件批号、车辆类型和运作方式各有证据入口；传播策略、价格或受众人数不能当物理量或数据集绑定。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md#6-process-inventory-structure (`registration_host_power`, `notification_host_power`, `campaign_network_transfer`)",
+            "source_ref": "materials:79cbb539cfcf16ad93491f26f2bfb5eb255ab4d430f7d69119f24711e307fd4c/supplier-campaign-scope",
+            "locator": "True North Aberdeen Half Marathon 原网页 Brief、Our Solution、Result，保留可见行19–33",
+            "observation": "原件支持可独立采购站点、宣传片、社媒等数字活动；无设备量、能耗或网络记录。新稿按实测或配对供方的互斥覆盖校核，无具体主机或网络数据集凭名称预选。"
+          }
+        ]
+      },
+      {
+        "id": "F07",
+        "conclusion": "pass",
+        "finding": "两语言逐组比较原 `cp_promotion/digital/physical/assets` 的采集频率、时间范围、地点与凭证，修订保留原协议核心。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md#8-foreground-data-collection-calculation-and-quality-rules / pcr.zh-CN.md#8-前景数据采集计算与质量规则 (`cp_promotion_prepare`, `cp_promotion_operate`, `cp_promotion_close`)",
+            "source_ref": "materials:320f8d7ccfa7534a204cfd4083a0b3a3af498bdd0bc33288f9d3476795e3eb19/actual-race-weekend-context",
+            "locator": "SGIM 赛后主页2026年12月10日快照，保留可见行38–59；冻结原 `cp_promotion`",
+            "observation": "初始授权和修订、实际发布/报名事务、有限结案及重开或取消逐项登记。现场或正式平台的日期、非身份报名标识与移交证据相连。赛事实际举行为独立凭据，有权人签署或等效验收不可由网页或报名数替代。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#8-foreground-data-collection-calculation-and-quality-rules / pcr.zh-CN.md#8-前景数据采集计算与质量规则 (`cp_digital_prepare`, `cp_digital_operate`, `cp_physical_prepare`, `cp_physical_close`, `cp_assets`)",
+            "source_ref": "materials:5403e9f6bd5f483764e52e683e87c3713cae5dff4f97c952136c4de9dae0ea91/device-operating-life",
+            "locator": "ITU-T L.1410 (11/2024) 印刷p.19/PDF p.31 §7.1.5；对照冻结原 `cp_digital/physical/assets`",
+            "observation": "准确保留试验与返工、实际时窗和供应方区域、采样及校准，已有服务覆盖与真实共用负荷均可核。两语保留兼容印件抽样、运输回程/发运、生产损耗、真实过时物接收凭证。实际工作站 ID、全部用户工况、历史与有据剩余及实际转移或退役凭证独立闭合。"
+          }
+        ]
+      }
+    ]
+  },
+  "disposition": "pass",
+  "verification": {
+    "measurements": 58,
+    "skipped": 0,
+    "quantity_range_warnings": 8,
+    "two_syncs_identical": true,
+    "bilingual": true,
+    "controller_reran_strict_uuid_materials_and_review": true
+  },
+  "protocol_comparison": {
+    "original_commit": "2a819eebeddcb9b55cafc8cda8390978833ef147",
+    "previous_commit": "a1760b71fadc48c1569349aac8f5e43c686e3119",
+    "restored": [
+      {
+        "protocol_id": "cp_promotion_prepare",
+        "process_id": "prepare",
+        "original_protocol": "cp_promotion",
+        "en_line": 295,
+        "zh_line": 295
+      },
+      {
+        "protocol_id": "cp_promotion_operate",
+        "process_id": "operate",
+        "original_protocol": "cp_promotion",
+        "en_line": 296,
+        "zh_line": 296
+      },
+      {
+        "protocol_id": "cp_promotion_close",
+        "process_id": "close",
+        "original_protocol": "cp_promotion",
+        "en_line": 297,
+        "zh_line": 297
+      },
+      {
+        "protocol_id": "cp_digital_prepare",
+        "process_id": "prepare",
+        "original_protocol": "cp_digital",
+        "en_line": 298,
+        "zh_line": 298
+      },
+      {
+        "protocol_id": "cp_digital_operate",
+        "process_id": "operate",
+        "original_protocol": "cp_digital",
+        "en_line": 299,
+        "zh_line": 299
+      },
+      {
+        "protocol_id": "cp_physical_prepare",
+        "process_id": "prepare",
+        "original_protocol": "cp_physical",
+        "en_line": 300,
+        "zh_line": 300
+      },
+      {
+        "protocol_id": "cp_physical_close",
+        "process_id": "close",
+        "original_protocol": "cp_physical",
+        "en_line": 301,
+        "zh_line": 301
+      }
+    ],
+    "other_protocols_clarified": []
+  }
+}

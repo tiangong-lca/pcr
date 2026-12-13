@@ -9,8 +9,6 @@ sync_with: pcr.zh-CN.md
 
 ## 1. Scope and Applicability
 
-The existing PCR ID is retained and its existing methodology upgraded in place. The scoped CPC mapping is accepted; scientific approval, translation review and publication retain their separately recorded states. Classification review and acceptance: docs/adr/2026-11-27-review-149-existing-methods-original-ids.md.
-
 This PCR covers creation of completed own-account book manuscripts, original musical scores and other eligible artistic originals excluding performing artists, painters and sculptors. The original is an identified expression intended for prospective sale without an existing contract or known buyer. It is not its later copies, a recording master or a generic writing-service hour. The real work may be fixed digitally or physically; no medium or genre is imposed. Source: `un-cpc-creative-originals`.
 
 Commissioned creation services, performer outputs, paintings/sculptures, separately classified film/TV/radio and sound-recording originals, software/data/design/brand/research/exploration originals and licence-only transactions are outside the reference category. Artistic works not explicitly named in the classification require documented creator/output eligibility; the label “art” alone does not establish applicability. For a revised original disclose the baseline and whether the dataset covers its full creation or only incremental revision. Sources: `un-cpc-creative-originals`; `usco-composition`.
@@ -20,7 +18,7 @@ Commissioned creation services, performer outputs, paintings/sculptures, separat
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.original-works-of-authors-composers-and-other-artists-except-performing-artists-painter-3ba0bcd5 |
-| classification_refs | CPC 3.0 96330; exact; accepted scoped mapping; docs/adr/2026-11-27-review-149-existing-methods-original-ids.md |
+| classification_refs | CPC 3.0 96330; exact |
 | covered_products | Own-account book manuscripts, original musical scores and other eligible nonperforming artistic originals, with a completed identifiable expression |
 | excluded_products | Commissioned writing/composition services; performer outputs; paintings and sculptures; sound-recording masters; film/TV/radio programme masters; copies/downloads; software, data, design, brand, R&D and exploration originals |
 | representative_product | One identified complete own-account original of the declared genre/version; a manuscript or score is an example, not an average for all art |

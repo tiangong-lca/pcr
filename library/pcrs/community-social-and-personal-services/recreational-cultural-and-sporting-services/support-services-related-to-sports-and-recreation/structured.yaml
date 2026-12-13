@@ -1,10 +1,1104 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96620"
-  title: "Support services related to sports and recreation"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.support-services-related-to-sports-and-recreation"
+  classification_refs: "CPC 3.0 96620 Support services related to sports and recreation (narrower)."
+  covered_products: "Independently contracted disposable passive-UHF bib timing and accepted reconciled results for a public or private road running event."
+  excluded_products: "Equipment rental alone, course certification alone, independent judging, participation, event promotion and organization, non-road or non-running events, reusable or active-tag timing routes as the primary timing mode."
+  representative_product: "One organizer-contracted passive-tag road race timing package with assigned timing lines and reconciled classifications."
+  production_route: "Encode and match disposable tags to roster; deploy and verify reader/mat/antenna stations; acquire reads; resolve exceptions; deliver and close results."
+  market_state: "Contracted electronic event results first actually handed off and accepted by the event organizer or authorized recipient."
+functional_unit:
+  what: "The contracted timing service for one defined road running event, represented by the accepted reconciled results package."
+  how_much: "One completed service package. Multiple distances, waves, split points, competitors, timing fields and corrected releases within the same accepted scope do not add items."
+  how_well: "Meet the order's specified timing coverage, start/time bases, result classifications, exception treatment, output format and acceptance criteria. Record delivered coverage and authorized partial or unresolved statuses. Use the contracted precision and validation evidence."
+  how_long_or_cycle: "From assignment-specific preparation through both actual first delivery and evidenced acceptance, with needed teardown and return tied to their assignment even if they close later. Include the attributable setup, operation, correction, readiness and closure."
+  reference_flow_link: "accepted_race_results"
+system_boundary:
+  rules:
+    - rule_id: b_timing_package
+      applies_to: "Timing organization and contracted result scope"
+      rule: "Include deployment planning, roster intake and mapping, tag preparation, equipment transport, setup and clock/line testing, reading, agreed redundancy, reconciliation, results transfer and closure. Count a service once only after actual first transfer of an eligible package and organizer acceptance are both evidenced. Hold attributed activities until both conditions are met."
+      source_ids:
+        - unsd-road-timing
+        - huber-timing-service
+        - huber-timing-faq
+    - rule_id: b_neighboring_services
+      applies_to: "Activities adjacent to race timing"
+      rule: "Keep course certification, general registration, event promotion and operations, facility access, sporting equipment rental alone, independent rule judging, athlete travel or running, and general event video outside. Include only a timing support task, such as backup finish images, when actually used or held ready for the timing assignment. Later standalone archiving, media and continuing public hosting are separate."
+      source_ids:
+        - unsd-road-timing
+        - huber-timing-service
+    - rule_id: b_coverage
+      applies_to: "Utilities, rental assets and purchased services"
+      rule: "Include the attributable physical life and actual energy of timing equipment even where access is rented. If an included supplier or cloud dataset covers a verified part of the boundary, add only uncovered exchanges. Alternatively replace the bundle with a complete set of disjoint component records. Cover transport, storage or end-of-life treatment once per real physical route."
+      source_ids:
+        - chronotrack-timing-hardware
+        - huber-timing-service
+boundary_abstraction:
+  declared_starting_condition: "A timing order for a defined event plus course/point/roster inputs, with specification of the passive-UHF route and accepted package."
+  starting_condition_role: "External event setup and runner participation provide context. Timing-specific setup, travel, data and resources begin within the timed service as assigned."
+  product_classification_scope: "Externally contracted timekeeper operation, a narrower activity within CPC 96620."
+  recursive_input_rule: "Link actual power, tag and bib products, timing equipment lifetime burden, attributable transport, managed compute and downstream treatment once by measured coverage."
+  upstream_dataset_requirement: "Match tag construction, bib type, electrode/battery and device identity as relevant, actual energy technology and location, vehicle/load, hosting boundary, and recovery route."
+  disclosure: "Report order and event period, point and redundancy topology, energy and asset boundary, material stock balance, blind spots and uncertainty, exceptions and accepted scope with privacy-protecting totals."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted reconciled road race electronic timing service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Event and order identifiers and organizer"
+    - "location and date and declared distances or waves"
+    - "timing point layout and actual coverage"
+    - "transponder route and reader or backup configuration"
+    - "gun or chip or split basis and validated results format"
+    - "roster and exception reconciliation with contracted hard acceptance conditions"
+    - "version and actual first handoff and acceptance dates"
+    - "measured activity period and supplier boundary."
+reference_flows:
+  []
+measurement_rules:
+  - id: m_timing_items
+    applies_to: "Accepted timing service packages"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one item per eligible closed output. Record tag reads, people, finishers and elapsed seconds as separate observed variables."
+  - id: m_tokens
+    applies_to: "Bibs, tags, assets and waste"
+    required_property_ref:
+      name: "Number of items or Mass by exchange"
+      uuid: ""
+    required_unit: "item or kg"
+    rule: "Count actual issued and spoiled stock and separately balance unused returns. When conversion is required, use measured mass per identified article or lot. Use full asset counts and service life to calculate allocated item-equivalents."
+  - id: m_electricity
+    applies_to: "Electrical supply to preparation, timing and delivery"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Match physical meters, charger inputs or measured loads and mode durations. Keep internal rechargeable battery discharge and measured recharge separate in the energy balance. Convert 1 kWh = 3.6 MJ only when needed."
+  - id: m_movement
+    applies_to: "Freight, elapsed times and hosted work"
+    required_property_ref:
+      name: "Transport performance, time or measured allocated service amount"
+      uuid: ""
+    required_unit: "t·km, s, or provider-documented units"
+    rule: "Use freight tonne-kilometres only for a matched mass-distance dataset; record vehicle legs and kilometers including actual returns and separately attribute non-freight travel. Keep reader times, race times and provider usage metrics distinct."
+process_map:
+  - id: prepare_timing
+    name: "Prepare tags and mapping"
+    inclusion: "required"
+    inclusion_condition: "Contracted event electronic timing setup with roster and encoded tags."
+    role: "foreground_production"
+    quantitative_reference: "Attributable preparation exchanges per accepted package."
+  - id: operate_timing_lines
+    name: "Deploy and operate timing stations"
+    inclusion: "required"
+    inclusion_condition: "Contracted reads and support including teardown and incident recovery."
+    role: "foreground_production"
+    quantitative_reference: "Attributable field exchanges per accepted package."
+  - id: reconcile_deliver_results
+    name: "Reconcile and deliver results"
+    inclusion: "required"
+    inclusion_condition: "Check scope and timing bases, resolve exceptions, evidence receipt and acceptance."
+    role: "foreground_production"
+    quantitative_reference: "accepted_race_results"
+process_inventory:
+  - id: prepare_timing
+    label: "Prepare tags and mapping"
+    inputs:
+      product:
+        - row_id: timing_bib_paper
+          role: "Printed paper race bib without inlay"
+          name: "Printed paper race bib without inlay"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the verified paper bib substrate and its printed finished form where independently supplied. Attribute test prints, spoiled sheets and issued bibs. Record unworn usable returns to inventory and avoid adding a bib also modeled as a complete integrated article. If the actual route uses synthetic sheet, use its own documented article."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_timing_bib_paper
+              source_ids:
+                - huber-timing-service
+            ranges: []
+        - row_id: timing_uhf_inlay
+          role: "Single-use passive UHF RFID inlay"
+          name: "Single-use passive UHF RFID inlay"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count actual inlays consumed, including bad encoding or replacements, from matched orders and issuance. Passive inlays operate from reader-field power and carry no separate tag battery for this route. Where the supplier BOM cannot separate the tagged article, use the integrated product treatment stated above."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_timing_uhf_inlay
+              source_ids:
+                - huber-timing-service
+                - huber-timing-faq
+            ranges: []
+        - row_id: timing_prep_grid
+          role: "Purchased workspace electricity for timing preparation"
+          name: "Purchased workspace electricity for timing preparation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record local kWh for printing/encoding, roster data work and preparation benches. Count chargers in the field power ledger if allocated there. If outsourced printing covers energy within its supplied product, leave the same energy out of this meter allocation."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_timing_prep_grid
+              source_ids:
+                - huber-timing-service
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: operate_timing_lines
+    label: "Deploy and operate timing stations"
+    inputs:
+      product:
+        - row_id: timing_site_grid
+          role: "Purchased grid electricity for road race timing lines"
+          name: "Purchased grid electricity for road race timing lines"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record attributed AC supply or metered recharge at the actual grid location, including primary and backup readers, synchronization, network, camera if used, testing and shutdown. Log opening and closing battery states and trace recharge back to assignments. Do not add stored battery discharge to the same supplied electricity."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_timing_site_grid
+              source_ids:
+                - huber-timing-service
+                - chronotrack-timing-hardware
+            ranges: []
+        - row_id: timing_reader
+          role: "Reusable passive-UHF race timing controller"
+          name: "Reusable passive-UHF race timing controller"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Assign the attributable life share of the actual reader/controller serials, including reserved backup capacity actually held. Record enclosed assets and included batteries/antenna modules to avoid separate attribution of the same hardware. Convert to kg only if the matched bill and measured mass agree on scope."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_timing_reader
+              source_ids:
+                - huber-timing-service
+                - chronotrack-timing-hardware
+            ranges: []
+        - row_id: timing_antenna
+          role: "Reusable UHF timing antenna"
+          name: "Reusable UHF timing antenna"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record separately supplied side or ground antennas by matched asset type, not a second copy of a reader or integrated antenna mat. Split distinct models if their inventories differ."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_timing_antenna
+              source_ids:
+                - huber-timing-service
+                - chronotrack-timing-hardware
+            ranges: []
+        - row_id: timing_mat
+          role: "Reusable road race timing mat without antenna"
+          name: "Reusable road race timing mat without antenna"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record protective mats/ramp modules actually deployed or held ready. Use a matched integrated mat assembly in place of the two relevant inputs when antennas are contained in it and the inventories cannot be disaggregated. Handle cables or mounts as distinct parts when their omission is material."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_timing_mat
+              source_ids:
+                - huber-timing-service
+                - chronotrack-timing-hardware
+            ranges: []
+        - row_id: timing_rechargeable_battery
+          role: "Reusable rechargeable lithium-ion timing battery pack"
+          name: "Reusable rechargeable lithium-ion timing battery pack"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use for a separately attributable pack only if its chemistry is actually lithium-ion. Record lifetime use from capacity throughput or another documented wear driver, including spare/backup duty and end-of-life status. Add other chemistries separately where deployed."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_timing_rechargeable_battery
+              source_ids:
+                - chronotrack-timing-hardware
+            ranges: []
+        - row_id: timing_deploy_transport
+          role: "Road freight by light-duty van for timing equipment"
+          name: "Road freight by light-duty van for timing equipment"
+          flow_type: "product"
+          property_unit: "Transport performance / t·km"
+          description: "For a matching purchased freight service, include actual outbound, inter-point moves and loaded returns, using shipment masses for each leg and checking the carrier dataset treatment of empty positioning. For own vehicle or different metering basis, model separate actual fuel or purchased electricity, relevant vehicle burden and verified direct emissions, or applicable vehicle-distance service, in place of tonne-kilometres. Attribute actual technical crew travel separately and only once."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_timing_deploy_transport
+              source_ids:
+                - huber-timing-service
+                - chronotrack-timing-hardware
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: timing_waste_bib
+          role: "Discarded race bib with passive RFID inlay"
+          name: "Discarded race bib with passive RFID inlay"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record documented assembled bib-tag waste by actual route and origin. If substrate and removed inlay really go to different treatment routes use their measured masses as separate outputs in place of the assembled stream. Keep unused restock and issued downstream disposal scenarios apart, and do not attribute arbitrary runner waste or an assumed recycling rate."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_timing_waste_bib
+              source_ids:
+                - huber-timing-service
+                - huber-timing-faq
+            ranges: []
+        - row_id: timing_waste_tags
+          role: "Discarded passive UHF RFID inlays"
+          name: "Discarded passive UHF RFID inlays"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Treat standalone rejects and actually recovered standalone inlays according to their documented destination. Do not repeat an inlay still included in discarded integral bib mass. Add actually distinct spent battery, electronic equipment or packaging classes as separate observed streams when relevant."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_timing_waste_tags
+              source_ids:
+                - huber-timing-service
+                - chronotrack-timing-hardware
+            ranges: []
+      elementary:
+        []
+  - id: reconcile_deliver_results
+    label: "Reconcile and deliver results"
+    inputs:
+      product:
+        - row_id: timing_results_grid
+          role: "Purchased workspace electricity for timing results reconciliation"
+          name: "Purchased workspace electricity for timing results reconciliation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Collect the local metered share of processing, timestamp reconciliation, exception review, export and original delivery/security check through the later of actual handoff and acceptance. Distinguish the supply from race-site readers or cloud-embedded electricity."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_timing_results_grid
+              source_ids:
+                - huber-timing-service
+                - huber-timing-faq
+                - huber-event-results
+            ranges: []
+        - row_id: timing_hosting
+          role: "Managed electronic timing results hosting"
+          name: "Managed timing results data transfer"
+          flow_type: "product"
+          property_unit: "Data quantity / GB"
+          description: "Use a verified hosted transfer service when provider records and the dataset identify data transferred in GB; disclose protocol and provision period. Compute, storage and data transmission are distinct, and use provider-verified compute-hours or GB-days in separate rows when material. Include only contracted results support through both gate events. If the package embeds the linked physical services, add only uncovered components rather than repeating its supplies."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_timing_hosting
+              source_ids:
+                - huber-timing-service
+                - huber-event-results
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_race_results
+          role: "Accepted reconciled road race electronic timing service"
+          name: "Accepted reconciled road race electronic timing service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "One recorded contracted event result package whose first actual handoff and organizer acceptance are both evidenced. Preserve non-identifying aggregate event tags, revision and acceptance evidence, the agreed exceptions and the result version delivered; do not copy personal roster information into environmental datasets."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_accepted_race_results
+              source_ids:
+                - unsd-road-timing
+                - huber-timing-service
+                - huber-timing-faq
+                - huber-event-results
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "Single event or multi-client preparation, site power and processing"
+    rule: "Assign direct orders, stock, metered circuits and device logs first. Partition actual shared primary/backup timings by attributable machine-state intervals, equipment channel duty or measured load; mutually exclusive shares include setup and standby across all beneficiaries. Assign a shared event roster processing pool by measured processing workload or a documented verified causal substitute. Do not allocate by runner finish counts or fees without proving the physical relationship."
+    source_ids:
+      - huber-timing-service
+      - huber-timing-faq
+      - chronotrack-timing-hardware
+  - rule_id: a_life
+    applies_to: "All users of retained equipment and backup capacity"
+    rule: "For each asset multiply its full verified burden by the share of measured use or exclusive capacity-time reserved for this job in the complete equivalent lifetime. Treat non-event use and multiple seasons in the denominator, carry remaining future use explicitly, reconcile cumulative shares across all users and periods to one at retirement, and quantify uncertainty. Allocate manufacturing, replacements and disposal according to actual included scope. Use a supplier match or complete component reconstruction without overlap."
+    source_ids:
+      - huber-timing-service
+      - chronotrack-timing-hardware
+  - rule_id: a_failure
+    applies_to: "Postponement, failed jobs, retry and version changes"
+    rule: "Charge invalid reads, retries, spare line work and replacements to the same accepted order if causally associated. For an output cohort claiming normal contracted provision, include permanently abandoned service burdens once in its genuinely comparable fulfilled order group using a documented causal relationship. Otherwise keep them separately visible as unassigned failures and disclose omission from an accepted-only result. Postponed and pending jobs are work in progress until exit, not zero consumption. Later separate correction contracts or stand-alone retention remain outside the original accepted gate unless they substantively replace a package that still had not qualified."
+    source_ids:
+      - huber-timing-service
+      - huber-timing-faq
+      - huber-event-results
+  - rule_id: a_travel_supplier
+    applies_to: "Travel and purchased supported timing components"
+    rule: "For dedicated deployments link staff and equipment movement once. For shared routes document each actual leg, reserved vehicle space or verified load/distance and account for the assigned share of empty return duty. Separate organizer transport serving other event functions by measured use. Include uncovered supplier activities alongside an applicable bundle or reconstruct the complete method with mutually exclusive physical components. A fee or receipt alone does not establish physical coverage."
+    source_ids:
+      - huber-timing-service
+      - chronotrack-timing-hardware
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_timing_bib_paper
+      process_id: "prepare_timing"
+      flow_role: "timing_bib_paper"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Order, stock lot, opening and closing count, source documents, issue and spoilage, returns, paper grade, mass by measured sample if needed"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_timing_uhf_inlay
+      process_id: "prepare_timing"
+      flow_role: "timing_uhf_inlay"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Supplier inlay product/lot, receipts/accessions, assigned tags, invalid inlays or rejects, replacement status, returned stock"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_timing_prep_grid
+      process_id: "prepare_timing"
+      flow_role: "timing_prep_grid"
+      record_type: "Interval meter or matched device state"
+      raw_fields: "Meter or measured equipment power, state intervals and dates, grid location, other uses, charger ledger, product supplier coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kWh"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_timing_site_grid
+      process_id: "operate_timing_lines"
+      flow_role: "timing_site_grid"
+      record_type: "Interval meter or matched device state"
+      raw_fields: "Point and asset ID, setup/active/standby intervals, meter/charger readings, opening and closing charge, provider and grid identity"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kWh"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_timing_reader
+      process_id: "operate_timing_lines"
+      flow_role: "timing_reader"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Serial, model, known included assemblies, number, deployment/reservation hours, maintenance/retirement, all past and forecast use"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_timing_antenna
+      process_id: "operate_timing_lines"
+      flow_role: "timing_antenna"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Antenna type, asset ID, point, reserved time, integrated scope and all-user life"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_timing_mat
+      process_id: "operate_timing_lines"
+      flow_role: "timing_mat"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Module model, asset/outbound and return quantity, included/disjoint antenna and cable boundary, all-use life and deployment"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_timing_rechargeable_battery
+      process_id: "operate_timing_lines"
+      flow_role: "timing_rechargeable_battery"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Pack chemistry, serial, rated capacity and measured usage, initial/final charge, replacements, end-of-life and device coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_timing_deploy_transport
+      process_id: "operate_timing_lines"
+      flow_role: "timing_deploy_transport"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Leg manifest, route/distance, measured freight mass and other loads, loaded or empty returns, isolated crew or fuel records, coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "t·km"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_timing_waste_bib
+      process_id: "operate_timing_lines"
+      flow_role: "timing_waste_bib"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Collected weighings, intact/segregated status, origin and composition, stock disposition, recipient and actual treatment gate"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_timing_waste_tags
+      process_id: "operate_timing_lines"
+      flow_role: "timing_waste_tags"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Sorted net mass or measured item-to-mass basis, type, transfer docket, physical recipient and treatment coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_timing_results_grid
+      process_id: "reconcile_deliver_results"
+      flow_role: "timing_results_grid"
+      record_type: "Interval meter or matched device state"
+      raw_fields: "Workspace site/start and end times, meter or measured load, activity and compute/office share, cloud coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kWh"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_timing_hosting
+      process_id: "reconcile_deliver_results"
+      flow_role: "timing_hosting"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Provider, storage/transfer/log window, bytes and GB conversion, data location, contracts and incorporated utilities and retention coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "GB"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_accepted_race_results
+      process_id: "reconcile_deliver_results"
+      flow_role: "accepted_race_results"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Order, event, result revision and qualification, aggregate exclusions, first actual receipt timestamp and organizer acceptance timestamp, deviation and authorization"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+  calculation_rules:
+    - id: c_close
+      applies_to: "Accepted timing service packages"
+      rule: "For a reconciled order, count the first closure at the later of qualified first handoff and evidenced acceptance. Keep a version/acceptance register. Include physically attributable deployment vehicle return and teardown due to that assignment even if the operational logs close after that gate. Link those logs once and disclose the chosen final cutoff and remaining estimated quantities. Carry opening pending activities plus new activities minus still-open closing activities once to final accepted or failed groups."
+      inputs:
+        - "Order and order revision"
+        - cp_accepted_race_results
+        - "pending activity ledger"
+        - "qualifying gate evidence and matched closure/deployment records"
+      output: "One reference item per eligible output and closed activity ledger"
+      source_ids:
+        - unsd-road-timing
+        - huber-timing-service
+        - huber-event-results
+    - id: c_time
+      applies_to: "Raw reads and delivered results coverage"
+      rule: "Match unique assigned tag/runner cohort and required point. Normalize time to the verified clock, timezone and wave. Chip elapsed is validated finish timestamp minus that runner's validated crossing of the start line. Gun elapsed is validated finish timestamp minus the assigned wave signal. Deduplicate repeated and primary/backup sightings within a documented same crossing; retain genuine laps/splits. Compare forced reassignments, missing starts/finishes and status flags with authorized resolution evidence. A missing timing point must remain a flag, not a fabricated time."
+      inputs:
+        - "Roster mapping history"
+        - "raw timestamped point and wave reads"
+        - "clock and edge logs"
+        - "approved backup evidence and race status"
+      output: "Package by category and status with distinct timing bases and nonidentifying exception counts"
+      source_ids:
+        - huber-timing-service
+        - huber-timing-faq
+        - huber-event-results
+    - id: c_inventory
+      applies_to: "Bibs and inlays and their material dispositions"
+      rule: "Reconcile opening stock plus receipts to closing stock, actually issued items, standalone defects and actual discarded stock. Use matched measured net mass for count-mass conversion and direct sorted weight or supported destination specific proportions for waste. Avoid taking a replacement bib out of the same stock twice and check returned unused and used damaged articles remain distinguishable."
+      inputs:
+        - cp_timing_bib_paper
+        - cp_timing_uhf_inlay
+        - cp_timing_waste_bib
+        - cp_timing_waste_tags
+        - "stock and disposal logs"
+      output: "Closed counts and masses by documented fate"
+      source_ids:
+        - huber-timing-service
+        - huber-timing-faq
+        - chronotrack-timing-hardware
+    - id: c_energy
+      applies_to: "Preparation, site and results energy"
+      rule: "For a meter that can separate the service, use matching interval differences. For a non-metered branch use measured power for each observed state multiplied by recorded elapsed hours, summing state energies without overlapping a parent meter. Reconcile charging and stored-energy changes across periods. For any installed onsite generator instead of grid supply, record measured incoming fuel and physically applicable direct emissions as separate exchanges, with electricity measured as internal activity."
+      inputs:
+        - cp_timing_prep_grid
+        - cp_timing_site_grid
+        - cp_timing_results_grid
+        - "charge and power trace"
+        - "any fuel supply and emissions evidence"
+      output: "Physical energy by carrier and covered scope"
+      source_ids:
+        - huber-timing-service
+        - chronotrack-timing-hardware
+    - id: c_normalize
+      applies_to: "All attributed inventory exchanges"
+      rule: "After direct assignment, allocation and overlap removal, divide the closed cohort total of each exchange once by the number of qualifying accepted packages in the same cohort. When modeling one accepted assigned package use its own attributed total, with a disclosed consistent failure pool if applicable. A cohort with no verified positive qualifying count yields no per-package value."
+      inputs:
+        - "Closed exchange totals"
+        - "accepted package count"
+        - "allocation and boundary records"
+      output: "Attributed exchange per reference flow"
+      source_ids:
+        - unsd-road-timing
+        - huber-timing-service
+        - huber-event-results
+  data_quality_requirements:
+    - id: q_trace_order
+      applies_to: "Order release and privacy"
+      requirement: "Trace the agreed timing specification, change approvals, first actual handoff and independent organizer acceptance of declared coverage and exception status. Publish only non-identifying counts in the environmental data package."
+      evidence: "Order, receipt, signoff or acceptance log, internal aggregate exception ledger"
+    - id: q_clock
+      applies_to: "Timing evidence and independent backup"
+      requirement: "Compare primary and backup timestamps, time origin and reference time synchronization for each required point or wave, and quantify material blind spots. Do not imply a vendor guarantee for the event."
+      evidence: "Matched log excerpts or aggregate checks, configuration and calibration evidence"
+    - id: q_actual
+      applies_to: "Meters, deployments and downstream routing"
+      requirement: "Retain source-specific measurements or defensible measured substitutes with same-period and same-technology coverage. Disclose unresolved routes and inferred shares and sensitivity. No published device mass, run time or event participant total serves as a default resource coefficient."
+      evidence: "Contracts, weights, wear/time and recharge logs and checks, treatment receipts or disclosed scenario"
+validation_rules:
+  - rule_id: v_count
+    applies_to: "Reference and scope"
+    rule: "Check unique output, contractual scope and both gate records. Keep chip and gun times, repeated tag sightings, cancelled or incomplete jobs, public publications and later corrections separate from output count. Do not infer acceptance from the vendor case. Document independent share of each accepted scope if counted separately."
+    source_ids:
+      - unsd-road-timing
+      - huber-timing-faq
+      - huber-event-results
+  - rule_id: v_balance
+    applies_to: "Activity, physical supply and allocation"
+    rule: "Check opening/closing stocks and batteries, original service cohort closure and total coverage of allocated drivers. Check asset lifetime usage, actual energy/charge alignment, travel, matching disposal, and supplier overlap. Flag unverified items before comparing results."
+    source_ids:
+      - huber-timing-service
+      - chronotrack-timing-hardware
+  - rule_id: v_compare
+    applies_to: "Comparability and disclosed limits"
+    rule: "Compare only packages with materially compatible race/load conditions, timing points, redundancy, deliverables, quality and boundary. Where races vary materially stratify instead of averaging without support. Report missing compatible flow identities and activity records, and preserve study dependence of actual technology and power."
+    source_ids:
+      - unsd-road-timing
+      - huber-timing-service
+      - huber-timing-faq
+      - huber-event-results
+      - chronotrack-timing-hardware
+published_dataset_profile:
+  dataset_role: "Candidate unit process of a contracted road running electronic timing service through accepted results."
+  downstream_use: "Link one qualified results package into a compatible organizer event model as a purchased support service."
+  required_metadata: "Order coverage, site and circuit, timing specifications and actual device arrangement, accepted version and two closure records, stock and event-period inventory with allocation and uncertainties."
+  required_quality_disclosure: "Actual versus modelled technology and energy, treatment and supplier boundary, deviations and positive count, unbound dataset identities and limitations of comparison."
+  allowed_use: "Defined contracted passive disposable-UHF road running timing and organizer-accepted reconciled results."
+  excluded_use: "Public leaderboard alone, equipment rental, general race organization, judging, participation and separate continuing hosting."
+  update_trigger: "Different primary tag route, change of timing or scope and output gate, substantial change of device, utility, travel or hosting service."
+data_sources:
+  - id: "unsd-road-timing"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, PDF p. 529, subclass 96620](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Includes timekeepers and distinguishes sporting equipment rental. Road running passive-UHF results is the specified subset."
+  - id: "huber-timing-service"
+    type: "literature"
+    reference: "[Huber Timing, Services We Provide and Our Timing System](https://www.hubertiming.com/race/services)"
+    used_for: "Operator's passive tag preparation, line equipment, backup and live upload offering. No actual customer acceptance, event quantities or life assumed."
+  - id: "huber-timing-faq"
+    type: "extension_guidance"
+    reference: "[Huber Timing, Runner FAQ, missing results, worn bib, chip and gun time, passive-UHF mechanism](https://www.hubertiming.com/runners/faq)"
+    used_for: "Operator's distinction between roster/bib errors, missed reads and timing bases. No common accuracy or duration factor applied."
+  - id: "huber-event-results"
+    type: "literature"
+    reference: "[Huber Timing, 2025 MLK Dream Run results summary, event/distances and chip/gun field headers](https://www.hubertiming.com/results/summary/2025MLK)"
+    used_for: "Observed event and results structure only. Customer acceptance, inventory and readiness or return records require primary order and site logs."
+  - id: "chronotrack-timing-hardware"
+    type: "literature"
+    reference: "[ChronoTrack, Hardware, PRO2, FlashPoint, Timing Mats and Timing Tags](https://chronotrack.com/hardware/)"
+    used_for: "Manufacturer examples of mains/battery supply, clock sync, side antennas, mats and distinct tag types. No numeric specs or evidence of make/model at the example race adopted."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:843b6032fbb3e60aeea5c1789fb68e756e2cdfadd487c39101c0fac5840b2f4c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6202"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6202
+          line: 58
+          column: 1
+        end:
+          offset: 8992
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A timing order for a defined event plus course/point/roster inputs, with specification of the passive-UHF route and accepted package. |\n| starting_condition_role | External event setup and runner participation provide context. Timing-specific setup, travel, data and resources begin within the timed service as assigned. |\n| product_classification_scope | Externally contracted timekeeper operation, a narrower activity within CPC 96620. |\n| recursive_input_rule | Link actual power, tag and bib products, timing equipment lifetime burden, attributable transport, managed compute and downstream treatment once by measured coverage. |\n| upstream_dataset_requirement | Match tag construction, bib type, electrode/battery and device identity as relevant, actual energy technology and location, vehicle/load, hosting boundary, and recovery route. |\n| disclosure | Report order and event period, point and redundancy topology, energy and asset boundary, material stock balance, blind spots and uncertainty, exceptions and accepted scope with privacy-protecting totals. |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_timing_package | Timing organization and contracted result scope | Include deployment planning, roster intake and mapping, tag preparation, equipment transport, setup and clock/line testing, reading, agreed redundancy, reconciliation, results transfer and closure. Count a service once only after actual first transfer of an eligible package and organizer acceptance are both evidenced. Hold attributed activities until both conditions are met. | unsd-road-timing; huber-timing-service; huber-timing-faq |\n| b_neighboring_services | Activities adjacent to race timing | Keep course certification, general registration, event promotion and operations, facility access, sporting equipment rental alone, independent rule judging, athlete travel or running, and general event video outside. Include only a timing support task, such as backup finish images, when actually used or held ready for the timing assignment. Later standalone archiving, media and continuing public hosting are separate. | unsd-road-timing; huber-timing-service |\n| b_coverage | Utilities, rental assets and purchased services | Include the attributable physical life and actual energy of timing equipment even where access is rented. If an included supplier or cloud dataset covers a verified part of the boundary, add only uncovered exchanges. Alternatively replace the bundle with a complete set of disjoint component records. Cover transport, storage or end-of-life treatment once per real physical route. | chronotrack-timing-hardware; huber-timing-service |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 260
+              line: 8
+              column: 49
+          text: "# Contracted passive RFID timing for a road race"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6202
+              line: 58
+              column: 1
+            end:
+              offset: 6223
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22754"
+      family: "allocation"
+      span:
+        start:
+          offset: 22754
+          line: 325
+          column: 1
+        end:
+          offset: 25610
+          line: 334
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | Single event or multi-client preparation, site power and processing | Assign direct orders, stock, metered circuits and device logs first. Partition actual shared primary/backup timings by attributable machine-state intervals, equipment channel duty or measured load; mutually exclusive shares include setup and standby across all beneficiaries. Assign a shared event roster processing pool by measured processing workload or a documented verified causal substitute. Do not allocate by runner finish counts or fees without proving the physical relationship. | huber-timing-service; huber-timing-faq; chronotrack-timing-hardware |\n| a_life | All users of retained equipment and backup capacity | For each asset multiply its full verified burden by the share of measured use or exclusive capacity-time reserved for this job in the complete equivalent lifetime. Treat non-event use and multiple seasons in the denominator, carry remaining future use explicitly, reconcile cumulative shares across all users and periods to one at retirement, and quantify uncertainty. Allocate manufacturing, replacements and disposal according to actual included scope. Use a supplier match or complete component reconstruction without overlap. | huber-timing-service; chronotrack-timing-hardware |\n| a_failure | Postponement, failed jobs, retry and version changes | Charge invalid reads, retries, spare line work and replacements to the same accepted order if causally associated. For an output cohort claiming normal contracted provision, include permanently abandoned service burdens once in its genuinely comparable fulfilled order group using a documented causal relationship. Otherwise keep them separately visible as unassigned failures and disclose omission from an accepted-only result. Postponed and pending jobs are work in progress until exit, not zero consumption. Later separate correction contracts or stand-alone retention remain outside the original accepted gate unless they substantively replace a package that still had not qualified. | huber-timing-service; huber-timing-faq; huber-event-results |\n| a_travel_supplier | Travel and purchased supported timing components | For dedicated deployments link staff and equipment movement once. For shared routes document each actual leg, reserved vehicle space or verified load/distance and account for the assigned share of empty return duty. Separate organizer transport serving other event functions by measured use. Include uncovered supplier activities alongside an applicable bundle or reconstruct the complete method with mutually exclusive physical components. A fee or receipt alone does not establish physical coverage. | huber-timing-service; chronotrack-timing-hardware |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 260
+              line: 8
+              column: 49
+          text: "# Contracted passive RFID timing for a road race"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22754
+              line: 325
+              column: 1
+            end:
+              offset: 22794
+              line: 325
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39037"
+      family: "validation"
+      span:
+        start:
+          offset: 39037
+          line: 373
+          column: 1
+        end:
+          offset: 40439
+          line: 381
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_count | Reference and scope | Check unique output, contractual scope and both gate records. Keep chip and gun times, repeated tag sightings, cancelled or incomplete jobs, public publications and later corrections separate from output count. Do not infer acceptance from the vendor case. Document independent share of each accepted scope if counted separately. | unsd-road-timing; huber-timing-faq; huber-event-results |\n| v_balance | Activity, physical supply and allocation | Check opening/closing stocks and batteries, original service cohort closure and total coverage of allocated drivers. Check asset lifetime usage, actual energy/charge alignment, travel, matching disposal, and supplier overlap. Flag unverified items before comparing results. | huber-timing-service; chronotrack-timing-hardware |\n| v_compare | Comparability and disclosed limits | Compare only packages with materially compatible race/load conditions, timing points, redundancy, deliverables, quality and boundary. Where races vary materially stratify instead of averaging without support. Report missing compatible flow identities and activity records, and preserve study dependence of actual technology and power. | unsd-road-timing; huber-timing-service; huber-timing-faq; huber-event-results; chronotrack-timing-hardware |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 260
+              line: 8
+              column: 49
+          text: "# Contracted passive RFID timing for a road race"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39037
+              line: 373
+              column: 1
+            end:
+              offset: 39059
+              line: 373
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_timing_package"
+      identity_kind: "explicit"
+      unit_id: "normative_6202"
+      source_span:
+        start:
+          offset: 7453
+          line: 73
+          column: 1
+        end:
+          offset: 7962
+          line: 73
+          column: 510
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_neighboring_services"
+      identity_kind: "explicit"
+      unit_id: "normative_6202"
+      source_span:
+        start:
+          offset: 7963
+          line: 74
+          column: 1
+        end:
+          offset: 8490
+          line: 74
+          column: 528
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_6202"
+      source_span:
+        start:
+          offset: 8491
+          line: 75
+          column: 1
+        end:
+          offset: 8990
+          line: 75
+          column: 500
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_22754"
+      source_span:
+        start:
+          offset: 22867
+          line: 329
+          column: 1
+        end:
+          offset: 23509
+          line: 329
+          column: 643
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_life"
+      identity_kind: "explicit"
+      unit_id: "normative_22754"
+      source_span:
+        start:
+          offset: 23510
+          line: 330
+          column: 1
+        end:
+          offset: 24158
+          line: 330
+          column: 649
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_failure"
+      identity_kind: "explicit"
+      unit_id: "normative_22754"
+      source_span:
+        start:
+          offset: 24159
+          line: 331
+          column: 1
+        end:
+          offset: 24979
+          line: 331
+          column: 821
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_travel_supplier"
+      identity_kind: "explicit"
+      unit_id: "normative_22754"
+      source_span:
+        start:
+          offset: 24980
+          line: 332
+          column: 1
+        end:
+          offset: 25608
+          line: 332
+          column: 629
+    - pointer: "/validation_rules/0"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_39037"
+      source_span:
+        start:
+          offset: 39132
+          line: 377
+          column: 1
+        end:
+          offset: 39555
+          line: 377
+          column: 424
+    - pointer: "/validation_rules/1"
+      rule_id: "v_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_39037"
+      source_span:
+        start:
+          offset: 39556
+          line: 378
+          column: 1
+        end:
+          offset: 39940
+          line: 378
+          column: 385
+    - pointer: "/validation_rules/2"
+      rule_id: "v_compare"
+      identity_kind: "explicit"
+      unit_id: "normative_39037"
+      source_span:
+        start:
+          offset: 39941
+          line: 379
+          column: 1
+        end:
+          offset: 40437
+          line: 379
+          column: 497
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6202"
+      source_span:
+        start:
+          offset: 6202
+          line: 58
+          column: 1
+        end:
+          offset: 6223
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6202"
+      source_span:
+        start:
+          offset: 6251
+          line: 62
+          column: 1
+        end:
+          offset: 7380
+          line: 69
+          column: 221
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22754"
+      source_span:
+        start:
+          offset: 22754
+          line: 325
+          column: 1
+        end:
+          offset: 22794
+          line: 325
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39037"
+      source_span:
+        start:
+          offset: 39037
+          line: 373
+          column: 1
+        end:
+          offset: 39059
+          line: 373
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:843b6032fbb3e60aeea5c1789fb68e756e2cdfadd487c39101c0fac5840b2f4c"
+  generated_content_sha256: "sha256:a3d0f96f9a63d1650f974c22a8af7956fb29e72e88696bdcb8d09baf9b7835c9"

@@ -1,10 +1,1464 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96230"
-  title: "Performing arts facility operation services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.performing-arts-facility-operation-services"
+  classification_refs: "CPC 3.0 96230 Performing arts facility operation services, narrower candidate scope"
+  covered_products: "Operating one existing fixed indoor seated concert auditorium for an admitted live music audience with accountable opening, occupied provision and reset"
+  excluded_products: "Promotion, event production, artistic performance, standalone stage technology, rehearsals alone, sports or multipurpose arenas, projection, catering, and real-estate rental without operation"
+  representative_product: "Accepted occupied auditorium operation for a booked live concert"
+  production_route: "Receive booking and responsibilities, prepare and condition, admit and operate under occupied conditions, clear and reset, handle attributable residuals"
+  market_state: "Completed provision of a usable venue meeting the agreed occupied service and close-out requirements"
+functional_unit:
+  what: "Operate the agreed auditorium and provider-controlled building systems for admitted seated attendees of one booked live concert"
+  how_much: "One hour of accepted occupied concert hall operation"
+  how_well: "Show the hall was available for the agreed audience and operation conditions with actual access, usable house systems, recorded environmental or technical checks, and provider-confirmed readiness and close-out. Document interruptions and whether occupancy service remained available under the contract."
+  how_long_or_cycle: "Count the elapsed accepted audience-occupied time from first admitted audience presence in the auditorium to last audience exit. Include a concert interval while the hall remains operational and attendees are present. Exclude wholly empty intervals, rehearsals without audience, pre-opening and final reset from the denominator and include their attributable burdens."
+  reference_flow_link: "accepted_occupied_hall_operation"
+system_boundary:
+  rules:
+    - rule_id: boundary_start
+      applies_to: "prepare_hall"
+      rule: "Include booking-specific opening, building control, inspection, setup and pre-conditioning if attributable, even before audience entry. Allocate opening and routines also serving adjacent rooms or other events by an appropriate measured driver."
+      source_ids:
+        - glasgow-hire
+        - glasgow-bms
+        - kampnagel-metering
+    - rule_id: boundary_role
+      applies_to: "deliver_hall, shared_assets"
+      rule: "Define by the booking which house technical equipment supports ordinary venue operation, and distinguish separate staging, sound engineer activities, catering and promoter or client equipment. Submeter or estimate and reconcile client circuits on the same physical period before subtracting excluded load. Electricity the operator bills for as part of scoped service is included once when it actually delivers it, with the customer's matching supply boundary disclosed."
+      source_ids:
+        - unsd-cpc-concert-facility
+        - glasgow-hire
+        - glasgow-venue-operation
+    - rule_id: boundary_time
+      applies_to: "deliver_hall, clean_reset"
+      rule: "Actual admitted audience presence measures output until last exit, with any verified empty interval or unavailable service isolated. Continue gathering attributable post-event clearing, cleaning, safe switch-down and reset until recorded provider close-out. A shared cleanup or waste pickup may occur later and stays linked to the serving cohort."
+      source_ids:
+        - glasgow-hire
+        - kampnagel-metering
+        - pef-physical-allocation
+    - rule_id: boundary_capital
+      applies_to: "shared_assets"
+      rule: "Include operationally relevant installed ventilation, lighting and fixed furnishing uses and their attributable maintenance and end-of-life. Use supplier limits to avoid repeating embedded parts or disposal. If omitting base building fabric, disclose the scope and substantiate materiality or report it as a gap."
+      source_ids:
+        - glasgow-bms
+        - glasgow-venue-operation
+        - pef-physical-allocation
+    - rule_id: boundary_exclusions
+      applies_to: "study scope"
+      rule: "Separate actual rehearsal-only, event production, promotion, public bar and independent retail from the declared service. Include venue-managed hall, relevant foyer circulation, accessible facilities and back-of-house support where contracted or needed for the booked room. Exclude imposed spectator and commuter transport from this provider boundary."
+      source_ids:
+        - unsd-cpc-concert-facility
+        - glasgow-hire
+boundary_abstraction:
+  declared_starting_condition: "The existing staffed venue has an authenticated booking, declared provider/customer duties and identified spaces, expected public hours and room conditions. The foreground starts with attributable hall-opening, setup and pre-conditioning."
+  starting_condition_role: "The concert is a third-party booking context for the venue. Background programme creation, promotion and performance are supplied functions outside the hall operation."
+  product_classification_scope: "Indoor seated concert hall operation for a live music event, including provider-controlled building and operational support"
+  recursive_input_rule: "Connect actual delivered utilities, installed assets, recurring goods, cleaning and disposal to matching supply/treatment routes. Link subcontracted venue services only for known boundaries and avoid duplicating directly modelled work."
+  upstream_dataset_requirement: "Match local energy and water supply, equipment and useful life, actual contractor responsibilities and waste treatment, with stated vintage and uncertainty."
+  disclosure: "State occupancy window, booking boundaries, room and season, supported spaces, house and client loads, metered carrier, capital, transport and treatment scope, cuts and unresolved coverage."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted occupied indoor concert hall operation service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "c0447923-0e60-4b3c-97c2-a86dddd9eea5"
+  unit_group_ref:
+    uuid: "af638906-3ec7-4314-8de7-f76039f2dd01"
+  reference_unit: "h"
+  required_qualifiers:
+    - "Site and auditorium identity"
+    - "contracted concert and supplied roles"
+    - "occupied start and end and any empty intervals"
+    - "actual admissions and usable seats"
+    - "room and equipment readiness and close-out"
+    - "scheduled preparation/standby and reset windows"
+    - "zone and metering boundaries"
+    - "HVAC and utility carriers"
+    - "shared user and client loads"
+    - "asset and residual scope"
+reference_flows:
+  []
+measurement_rules:
+  - id: occupied_service_duration
+    applies_to: "accepted_occupied_hall_operation"
+    required_property_ref:
+      name: "Duration"
+      uuid: ""
+    required_unit: "h"
+    rule: "Collect timestamped auditorium admissions, observed empty intervals, last audience exit and fulfilment status. Sum unique qualifying intervals in elapsed hours. Occupied duration is physically separate from when lighting or HVAC was energized."
+  - id: energy_metering
+    applies_to: "setup_grid, house_lighting_grid, hvac_grid, fixed_audio_grid, common_grid, cleanup_grid, venue_outlet_grid, onsite_pv"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use measured AC electricity, with all unmatched standby and warm-up records documented. Retain raw kWh, time window, circuits and actual electricity origin. Separate onsite generation, purchased thermal energy, gas and estimated useful heat."
+  - id: cleaning_quantity_basis
+    applies_to: "wash_water, sanitary_water, sewer_wastewater, discarded_audience_residuals, floor_cleaner"
+    required_property_ref:
+      name: "Mass or volume as listed"
+      uuid: ""
+    required_unit: "kg or m3 as listed"
+    rule: "Record net physical input or output on its actual condition and receiving route. Keep changes in storage, evaporation, separated discharges, and material supplied by audience or catering outside the balance of purchased cleaners."
+process_map:
+  - id: prepare_hall
+    name: "Booking receipt, opening and preparation"
+    inclusion: "required"
+    inclusion_condition: "Confirm the occupiable space, operator/customer division, life-safety readiness, and real preconditioning/call procedures."
+    role: "service preparation"
+    quantitative_reference: "per reference flow"
+  - id: deliver_hall
+    name: "Occupied hall and audience support"
+    inclusion: "required"
+    inclusion_condition: "Operate provider-controlled room systems, track actual audience occupation, and document provision and eventual closure."
+    role: "reference service output"
+    quantitative_reference: "per reference flow"
+  - id: clean_reset
+    name: "Egress, cleaning and reset"
+    inclusion: "required"
+    inclusion_condition: "Include attributable cleared-room, shutdown and cleanup activities and follow actual materials and outputs to their destination."
+    role: "turnaround and residuals"
+    quantitative_reference: "per reference flow"
+  - id: shared_assets
+    name: "Shared venue operation and asset life"
+    inclusion: "required"
+    inclusion_condition: "Subdivide actual site loads, separate client and concession use, and allocate equipment, replacements and appropriate treatment."
+    role: "common services and fixed capital"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: prepare_hall
+    label: "Booking receipt, opening and preparation"
+    inputs:
+      product:
+        - row_id: setup_grid
+          role: "Delivered grid electricity for concert hall setup"
+          name: "Delivered grid electricity for concert hall setup"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter actual dedicated preparation devices and pre-opening provision not already measured under the lighting, HVAC or general plant ledger. Include opening/inspection where consumptive and reconcile session records."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_setup."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_setup
+              source_ids:
+                - glasgow-hire
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: deliver_hall
+    label: "Occupied hall and audience support"
+    inputs:
+      product:
+        - row_id: house_lighting_grid
+          role: "Delivered grid electricity for concert hall house lighting"
+          name: "Delivered grid electricity for concert hall house lighting"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure own house, aisle and egress lighting at actual operating modes. Available but unpowered circuits have no draw if established. Exclude separate stage production lighting and co-metered retail after physical division."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_lights."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lights
+              source_ids:
+                - glasgow-venue-operation
+            ranges: []
+        - row_id: hvac_grid
+          role: "Delivered grid electricity for concert hall HVAC"
+          name: "Delivered grid electricity for concert hall HVAC"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual supply/extract fans, pumps and electrical heating or cooling plant for the covered zones, including attributable preconditioning and setback. Use metered branches or measure central plant and distribute by physically supported zone demand. Record non-electric fuels/heat separately."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_hvac."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hvac
+              source_ids:
+                - glasgow-bms
+                - kampnagel-metering
+            ranges: []
+        - row_id: district_heat
+          role: "Purchased district heat delivered to the concert hall"
+          name: "Purchased district heat delivered to the concert hall"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use only when actually delivered and meter at the heat interface. Record utility region, served zones and basis. Do not add an onsite fuel or useful heat input for the same delivered heat."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_district."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_district
+              source_ids:
+                - kampnagel-metering
+            ranges: []
+        - row_id: boiler_gas
+          role: "Natural gas supplied to an onsite concert hall boiler"
+          name: "Natural gas supplied to an onsite concert hall boiler"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include only actually combusted venue gas. Record metered amount, declared heating value basis and served zones. Represent actual boiler emissions separately unless covered on the same boundary. Do not re-enter the derived heat as another purchased flow."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_gas."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gas
+              source_ids: []
+            ranges: []
+        - row_id: fixed_audio_grid
+          role: "Delivered grid electricity for included fixed concert hall audio"
+          name: "Delivered grid electricity for included fixed concert hall audio"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use for the ordinary documented house audio when supplied as part of venue operation. Record warm-up, standby, announcement or agreed operation and scope. Separate artist/production equipment and chargeable independent technical production circuits."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_audio."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_audio
+              source_ids:
+                - glasgow-hire
+                - glasgow-venue-operation
+            ranges: []
+        - row_id: sanitary_water
+          role: "Utility tap water for covered concert hall sanitary facilities"
+          name: "Utility tap water for covered concert hall sanitary facilities"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include water of operator-provided washrooms attributed to the qualifying audience and crew through actual use of served areas. Separate catering, bars and staff uses outside the booking scope."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_sanitary."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_sanitary
+              source_ids:
+                - glasgow-hire
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_occupied_hall_operation
+          role: "Accepted occupied indoor concert hall operation service"
+          name: "Accepted occupied indoor concert hall operation service"
+          flow_type: "product"
+          property_unit: "Duration / h"
+          description: "One reference hour from the sum of actual audience-occupied elapsed time during a qualifying fulfilled auditorium booking. Link actual in-hall first/last presence, empty or unavailable intervals and accepted closure. Keep the music performance, ticket sales and person-hours outside the amount."
+          amount:
+            expression: "1 h"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_occupied
+              source_ids:
+                - unsd-cpc-concert-facility
+                - glasgow-hire
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: boiler_fossil_co2
+          role: "Fossil carbon dioxide released from the included boiler to air"
+          name: "Fossil carbon dioxide released from the included boiler to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for actual direct fossil CO₂ emissions in the boiler scope. Link measured emissions or calculate from documented actual fuel carbon and oxidation for the same metered fuel. Do not repeat combustion already covered by a supplier process, and record other measured emissions as distinct exchanges."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_flue_co2."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_flue_co2
+              source_ids: []
+            ranges: []
+  - id: clean_reset
+    label: "Egress, cleaning and reset"
+    inputs:
+      product:
+        - row_id: cleanup_grid
+          role: "Delivered grid electricity for concert hall cleaning and reset"
+          name: "Delivered grid electricity for concert hall cleaning and reset"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual powered cleaning and dedicated reset devices outside already metered branches. If purchased cleaning includes the same devices and energy, reconcile before adding component estimates."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_cleanup."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cleanup
+              source_ids: []
+            ranges: []
+        - row_id: wash_water
+          role: "Utility tap water for concert hall surface cleaning"
+          name: "Utility tap water for concert hall surface cleaning"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record actual water drawn for eligible floor and seating maintenance. Split physically from washroom and excluded facilities."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_wash."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_wash
+              source_ids: []
+            ranges: []
+        - row_id: floor_cleaner
+          role: "Formulated liquid detergent supplied for concert hall floors"
+          name: "Formulated liquid detergent supplied for concert hall floors"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the actual formulated product when used, excluding container weight. Document stock and any unused return; separate formulations and used packaging in other rows where material."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_cleaner."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cleaner
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: sewer_wastewater
+          role: "Concert hall operating wastewater discharged to sewer"
+          name: "Concert hall operating wastewater discharged to sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record verified wastewater sent from covered washrooms and cleaning to the sewer. Disclose separate drains and actual evaporation, retention or offsite handling with evidence. No assumption that all supplied water or chemical mass reaches the sewer."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_sewer."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_sewer
+              source_ids: []
+            ranges: []
+        - row_id: discarded_audience_residuals
+          role: "Mixed audience-area litter transferred to a treatment service"
+          name: "Mixed audience-area litter transferred to a treatment service"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the relevant mixed collection once and verify the real receiver. Attribute by where it was generated, including audience-carried material, while excluding separate bar or supplier wastes. Record distinct sorted outbound fractions only if separately transferred."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_litter."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_litter
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+  - id: shared_assets
+    label: "Shared venue operation and asset life"
+    inputs:
+      product:
+        - row_id: common_grid
+          role: "Delivered grid electricity for shared concert hall premises operation"
+          name: "Delivered grid electricity for shared concert hall premises operation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Reconcile whole building meter with direct, tenant/client and other users. Allocate eligible supported front-of-house, access, controls and standby through verified correlated physical records; retain unexplained residuals rather than setting them to zero."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_common."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_common
+              source_ids:
+                - kampnagel-metering
+                - pef-physical-allocation
+            ranges: []
+        - row_id: onsite_pv
+          role: "Onsite photovoltaic electricity used by the concert hall"
+          name: "Onsite photovoltaic electricity used by the concert hall"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "When the site actually operates photovoltaics and supplies the hall, distinguish time-matched own-use generation, exports, battery interactions and purchased imports. Link allocated equipment burdens and avoid counting exported or unrelated generation as hall uptake."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_pv."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pv
+              source_ids:
+                - glasgow-venue-operation
+            ranges: []
+        - row_id: venue_outlet_grid
+          role: "Delivered grid electricity through included venue event sockets"
+          name: "Delivered grid electricity through included venue event sockets"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use when metered electricity for client equipment is physically delivered as part of the hall operator's declared service. Document point of transfer and consumption recording, and require exactly one inventory owner's upstream burden. If the contract assigns supply to a separately modelled customer, exclude its submetered consumption from the hall while reconciling it at the parent meter."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_outlet."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_outlet
+              source_ids:
+                - glasgow-hire
+            ranges: []
+        - row_id: air_handler_asset
+          role: "Installed mechanical air-handling unit serving the concert hall"
+          name: "Installed mechanical air-handling unit serving the concert hall"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Attribute the evidenced share of actual air-handler production and maintenance by physical service duty and comparable full life. Keep integral drives, filter replacements and repairs distinct when procured separately, and avoid re-counting replacements already covered."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_ahu_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ahu_life
+              source_ids:
+                - glasgow-bms
+                - pef-physical-allocation
+            ranges: []
+        - row_id: house_led_asset
+          role: "Installed LED luminaire used for house lighting"
+          name: "Installed LED luminaire used for house lighting"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use where actually installed and attributable. Allocate installed device life using compatible operating hours. Excluded theatrical or retail luminaires remain separate."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_led_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_led_life
+              source_ids:
+                - glasgow-venue-operation
+                - pef-physical-allocation
+            ranges: []
+        - row_id: audience_seat_asset
+          role: "Fixed auditorium audience seat"
+          name: "Fixed auditorium audience seat"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use the retained fixed seating bill and proportional facility use over compatible life. Disclose seating configuration and restoration or replacements. A seat-life driver never changes the reference denominator from accepted occupied hall-hours."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_seat_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_seat_life
+              source_ids:
+                - glasgow-hire
+                - pef-physical-allocation
+            ranges: []
+        - row_id: fixed_pa_asset
+          role: "Installed loudspeaker for included house audio"
+          name: "Installed loudspeaker for included house audio"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Only include actual permanently installed speakers consumed as a lifetime share of included venue operation. Keep an independently contracted production package and separately purchased processors/amplifiers outside this individual bill of materials unless covered by documented device configuration."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_pa_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pa_life
+              source_ids:
+                - glasgow-venue-operation
+                - pef-physical-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_house_led
+          role: "Retired house LED luminaire sent for equipment-waste treatment"
+          name: "Retired house LED luminaire sent for equipment-waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use where the operator records a separate equipment retirement with an identified receiver and where the upstream asset scope excludes that treatment. Attribute actual mass and legitimate routing to equipment lifetime use."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_led_out."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_led_out
+              source_ids:
+                - glasgow-venue-operation
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_operation
+    applies_to: "hall booking, open and failed slots"
+    rule: "Assign the real completed concert use and all attributable equipment, preparation and reset where directly observed. A terminal cancellation or unavailable interval earns no occupied hours. Retain the actual prep/idle/rescheduling burden when attributable to that provider's compatible concert operation, through the closed cohort. A rebooking or repaired period is linked to the prior session without generating duplicate accepted hours. Keep open work in progress linked across cut-offs."
+    source_ids:
+      - glasgow-hire
+      - pef-physical-allocation
+  - rule_id: allocate_facility
+    applies_to: "dedicated and common building loads"
+    rule: "Split circuits and zones from measured end use. For shareable unmetered thermal demand use evidenced served zone and demand-time shares (metered heat or a validated model first); for characterized lighting/common access use actually served areas and powered times or verified traffic when physically relevant. Include all beneficiaries of each shared load, including other rooms, clients and concessions. Assign base loads on measured or validated capacity and control drivers and disclose any idle, excess or unassigned balance."
+    source_ids:
+      - glasgow-bms
+      - kampnagel-metering
+      - pef-physical-allocation
+  - rule_id: allocate_client_scope
+    applies_to: "contract interfaces"
+    rule: "Reconcile operator, venue contractor, production client and concession scopes for supply, procurement and assembly. Attribute separately metered client assets or locally delivered utility to the payer/consumer boundary only once. An invoice proportion or box office value does not measure a physical share."
+    source_ids:
+      - glasgow-hire
+      - pef-physical-allocation
+  - rule_id: allocate_venue_assets
+    applies_to: "fixed building systems and seats"
+    rule: "Divide compatible duty for eligible concert hall use by full lifetime or matched useful-life duty, documented by item, refurbishment and actual ownership. Use ventilator run-hours, zone service-time, usable seat allocations or other compatible data only for the subsystem whose material use they explain. Account for manufacturing, repairs and end-of-life once across beneficiaries; map dedicated and common building fabric separately when included."
+    source_ids:
+      - glasgow-bms
+      - glasgow-venue-operation
+      - pef-physical-allocation
+  - rule_id: allocate_reset
+    applies_to: "cleaning, water and treatment"
+    rule: "Attribute actual cleanup and disposal through serviced area, used quantities or actual waste weights tied to beneficiaries. Track purchased cleaning included at its measured service boundary or direct components, with separate allocations for venue and catering. Observe actual mixed or distinct treatment paths."
+    source_ids:
+      - glasgow-hire
+      - pef-physical-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_setup
+      process_id: "prepare_hall"
+      flow_role: "Delivered grid electricity for concert hall setup"
+      record_type: "booking inspection and device meter"
+      raw_fields: "Booking, stage/setup obligations, meter and interval, equipment, co-meters"
+      collection_method: "Match actually measured consumption with hall setup and readiness. Reconcile other fixture branches and supplier activity."
+      unit: "kWh"
+      frequency: "Per concert setup"
+      temporal_coverage: "Actual setup and attributable pre-opening periods"
+      site_scope: "Specific hall and agreed areas"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed setup record, metering scope and equipment map"
+    - protocol_id: cp_lights
+      process_id: "deliver_hall"
+      flow_role: "Delivered grid electricity for concert hall house lighting"
+      record_type: "house lighting meter and control log"
+      raw_fields: "Circuit and fixtures, mode and timing, energized zones, measured AC energy and client circuits"
+      collection_method: "Measure actual fixture circuit through open, show, egress and reset, including variable modes and physically separating stage lighting."
+      unit: "kWh"
+      frequency: "Per event or logged hourly meter period"
+      temporal_coverage: "Representative actual lighting modes"
+      site_scope: "House owned, supplied lighting circuits"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Commissioning/as-built and meter scope, live control logs"
+    - protocol_id: cp_hvac
+      process_id: "deliver_hall"
+      flow_role: "Delivered grid electricity for concert hall HVAC"
+      record_type: "zone/plant meter and building controls"
+      raw_fields: "Plant, zone, circuits, operating windows, weather, occupancy, HVAC setpoints and delivered flows"
+      collection_method: "Take BMS/electrical readings and measure dedicated load first. Reconcile shared plant with verified zone demand at comparable flow, occupancy and climate."
+      unit: "kWh"
+      frequency: "Per subhourly reading and each event window where feasible"
+      temporal_coverage: "Preparation, occupancy, shutdown and background periods"
+      site_scope: "Plant and zones serving the booked hall cohort"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Utility bill, BMS trend, circuit drawing, paired physical allocation"
+    - protocol_id: cp_district
+      process_id: "deliver_hall"
+      flow_role: "Purchased district heat delivered to the concert hall"
+      record_type: "district heat interface and bills"
+      raw_fields: "Delivered quantity and interface, reading period, heat demand, weather and non-hall zones"
+      collection_method: "Read meter at sold heat interface and assign verified demand by matched period. Keep onsite fuel and loss outside purchased delivery ledger unless evidenced included."
+      unit: "kWh"
+      frequency: "Per billing/meter period"
+      temporal_coverage: "Matching season and heating/standby windows"
+      site_scope: "Actual districts and buyer boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Utility invoice, calibrated meter and provider scope"
+    - protocol_id: cp_gas
+      process_id: "deliver_hall"
+      flow_role: "Natural gas supplied to an onsite concert hall boiler"
+      record_type: "fuel meter, composition and boiler record"
+      raw_fields: "Fuel source and physical amount, heating value basis, period and boiler duty"
+      collection_method: "Meter actual gas to matching equipment, convert energy once and balance actual served zones or report as unresolved."
+      unit: "kWh"
+      frequency: "Per utility period and validated load window"
+      temporal_coverage: "Matched burner operation, no double counting purchased heat"
+      site_scope: "Onsite boiler serving eligible facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter, invoice, measured composition or source record and zone assignment"
+    - protocol_id: cp_audio
+      process_id: "deliver_hall"
+      flow_role: "Delivered grid electricity for included fixed concert hall audio"
+      record_type: "venue equipment use and meter"
+      raw_fields: "Asset serial, owner, branch, actual run/standby, package includes, supplier boundary"
+      collection_method: "Meter covered permanently installed sound components. Separate promoter or technical contractor using matched responsibilities and branch readings."
+      unit: "kWh"
+      frequency: "Per active event and measured standby"
+      temporal_coverage: "Admitted event and attributable preparatory use"
+      site_scope: "Venue-operated inclusion, separate from creative staging"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Scope matrix and measured equipment reads"
+    - protocol_id: cp_sanitary
+      process_id: "deliver_hall"
+      flow_role: "Utility tap water for covered concert hall sanitary facilities"
+      record_type: "water flows and visitor-time log"
+      raw_fields: "Meter or measured draw, actual served rooms/users, timestamps and retained / other outflows"
+      collection_method: "Meter occupied operation of served amenities or allocate real water by observed use and compatible fixtures if dedicated measurement is impossible."
+      unit: "m3"
+      frequency: "Per event or meter reading"
+      temporal_coverage: "Representative service, same occupied egress evidence"
+      site_scope: "Covered front-of-house, accessible and support amenities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Confirmed venue responsibility and wastewater boundary"
+    - protocol_id: cp_occupied
+      process_id: "deliver_hall"
+      flow_role: "Accepted occupied indoor concert hall operation service"
+      record_type: "contract and timestamped hall-access records"
+      raw_fields: "Event/hall ID, first/last audience presence, wholly empty intervals, admission and completion, accepted availability, reset and retry links"
+      collection_method: "Link access logs, observed room use and acceptance at the agreed site. Count elapsed time of unique eligible occupied and available public intervals once; convert observed minutes to h. Record start and end with time zone and elapsed basis."
+      unit: "h"
+      frequency: "Per access and event close-out"
+      temporal_coverage: "Full public interval, interruptions and cleared status"
+      site_scope: "Specified hall, not foyer or separate concurrent hall"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Responsibility schedule, time register and post-event sign-off"
+    - protocol_id: cp_flue_co2
+      process_id: "deliver_hall"
+      flow_role: "Fossil carbon dioxide released from the included boiler to air"
+      record_type: "actual emission monitoring or fuel-carbon evaluation"
+      raw_fields: "Provider/site burner, sampled emissions, fuel intake/carbon, actual period and supplier coverage"
+      collection_method: "Use measured or verified fuel-specific combustion carbon emissions and assign physically with the same boiler boundaries and life-stage exclusions."
+      unit: "kg"
+      frequency: "Per metered heat window or matched combustion observation"
+      temporal_coverage: "Actual onsite boiler service and fuel coverage"
+      site_scope: "Same fuel stream attributed to eligible zone"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Emission or calculation receipt and verified absence of duplicates"
+    - protocol_id: cp_cleanup
+      process_id: "clean_reset"
+      flow_role: "Delivered grid electricity for concert hall cleaning and reset"
+      record_type: "cleaning machinery meter and turnover log"
+      raw_fields: "Machine/duty, interval, reset scope, external cleaner and meter overlap"
+      collection_method: "Submeter actual machine work and rest, or assign provider quantities only with clear supply boundaries."
+      unit: "kWh"
+      frequency: "Per reset and matched batch"
+      temporal_coverage: "Latter close-out or bonded cleaning cohort"
+      site_scope: "Booked hall and shared zones attributed physically"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Activity and invoice metering corroboration"
+    - protocol_id: cp_wash
+      process_id: "clean_reset"
+      flow_role: "Utility tap water for concert hall surface cleaning"
+      record_type: "cleaning activity and water draw log"
+      raw_fields: "Flow source, measured draw, surface and use, period, retained amounts"
+      collection_method: "Use weighed tank fill or water meter and actual duty with shared batches separated by measured operation."
+      unit: "m3"
+      frequency: "Per cleaning/turnaround batch"
+      temporal_coverage: "After event and actual reference-cohort use"
+      site_scope: "Hall cleaning points with utility supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Draw tests and actual clean area"
+    - protocol_id: cp_cleaner
+      process_id: "clean_reset"
+      flow_role: "Formulated liquid detergent supplied for concert hall floors"
+      record_type: "formulated product stock and dosing"
+      raw_fields: "Formulation and concentration, issued and unused quantity, delivered closure and packaging"
+      collection_method: "Measure actual product mass net of packaging or documented density conversion before allocating cleanup batches."
+      unit: "kg"
+      frequency: "Per dosing or supply batch"
+      temporal_coverage: "Actual cleaning and unused returns"
+      site_scope: "Eligible operator or close-out supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Label and metrology with issue and return accounts"
+    - protocol_id: cp_sewer
+      process_id: "clean_reset"
+      flow_role: "Concert hall operating wastewater discharged to sewer"
+      record_type: "wastewater route, meter and reconciliation"
+      raw_fields: "Applicable outlets, metered/estimated volume, retention, evaporation and treatment"
+      collection_method: "Measure or balance observed inflow with material actual retained or redirected quantities and verify the real sewer outlet."
+      unit: "m3"
+      frequency: "Per water period and close-out log"
+      temporal_coverage: "With served use windows and actual treatment"
+      site_scope: "Only attributable actual sewer routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Utility connection proof and volume balance"
+    - protocol_id: cp_litter
+      process_id: "clean_reset"
+      flow_role: "Mixed audience-area litter transferred to a treatment service"
+      record_type: "net waste by collection zone and receipt"
+      raw_fields: "Bin and zone, tare, actual weight, mixed/sorted state, treatment and external contribution"
+      collection_method: "Weigh actual separate/mixed batches and link the receptor. Match waste location to supported uses, and avoid repeating its separately measured constituents."
+      unit: "kg"
+      frequency: "Per collection and handoff"
+      temporal_coverage: "Scheduled and actual reset coverage and landfill/recovery receipt period"
+      site_scope: "Covered hall and controlled front of house"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Tare/calibration, composition and waste actual receiving"
+    - protocol_id: cp_common
+      process_id: "shared_assets"
+      flow_role: "Delivered grid electricity for shared concert hall premises operation"
+      record_type: "building load and sharer register"
+      raw_fields: "Whole meter, direct deductions, client and other occupiers, weather and physical driver"
+      collection_method: "Audit parent/child meters with scopes and times, then use validated comparable physical drivers for regular shared equipment and standby."
+      unit: "kWh"
+      frequency: "Per utility interval and reconciled subperiod"
+      temporal_coverage: "Active, standby and relevant empty periods"
+      site_scope: "All users served by selected main or residual meter"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter tree, period, actual reconciliation plus residual proof"
+    - protocol_id: cp_pv
+      process_id: "shared_assets"
+      flow_role: "Onsite photovoltaic electricity used by the concert hall"
+      record_type: "generator output and electricity boundary meters"
+      raw_fields: "Array/inverter, output, storage charge/discharge, grid export and import, allocated simultaneous site consumption"
+      collection_method: "Reconcile synchronized generation, import/export and consumed energy. Include only actual locally provided electricity share in this row and verify separate asset scope."
+      unit: "kWh"
+      frequency: "Per interval over matching utility calendar"
+      temporal_coverage: "Include site operation and contemporaneous generation"
+      site_scope: "Installed generating equipment and covered meter"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Inverter meter logs and whole-site intake/export reconciliation"
+    - protocol_id: cp_outlet
+      process_id: "shared_assets"
+      flow_role: "Delivered grid electricity through included venue event sockets"
+      record_type: "electricity delivery point and dual-owner check"
+      raw_fields: "Contract, client circuit ID, meter/supplier, delivery, reselling/other model inventory and total scope"
+      collection_method: "Measure electricity physically delivered through covered sockets and reconcile ownership before treatment. If recorded by the client, disclose pairing and remove the duplicate."
+      unit: "kWh"
+      frequency: "Per eligible booked event and invoice"
+      temporal_coverage: "Exact coincident event and meter boundary"
+      site_scope: "Agreed venue-client transfer point"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Circuit map, contract and actual recorded electricity"
+    - protocol_id: cp_ahu_life
+      process_id: "shared_assets"
+      flow_role: "Installed mechanical air-handling unit serving the concert hall"
+      record_type: "asset life and maintenance records"
+      raw_fields: "Equipment and installed bill, zone and completed operating duty, lifetime, replacements and end-of-life"
+      collection_method: "Verify actual served code and representative lifetime duty. Align plant fan-hours or delivered air-duty throughout with allocation denominator and other users."
+      unit: "item"
+      frequency: "Per observation, maintenance and replacement"
+      temporal_coverage: "Evidence of actual interval and full useful life"
+      site_scope: "Actual venue-controlled AHU"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Acquisition, system diagram and replacement history"
+    - protocol_id: cp_led_life
+      process_id: "shared_assets"
+      flow_role: "Installed LED luminaire used for house lighting"
+      record_type: "lighting fixture and use history"
+      raw_fields: "Asset model, installed existing capacity, purpose, operating time, repair and life record"
+      collection_method: "Collect maintained light-unit records, apply same-basis life and capture replacement and maintenance overlap."
+      unit: "item"
+      frequency: "Per change and duty observation"
+      temporal_coverage: "Actual configured house lighting and life"
+      site_scope: "Installed house lighting only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset map and compatible lifetime evidence"
+    - protocol_id: cp_seat_life
+      process_id: "shared_assets"
+      flow_role: "Fixed auditorium audience seat"
+      record_type: "fixed seat inventory and booking activity"
+      raw_fields: "Seat count and model, structure, refurbishment, available time and use by active hall events"
+      collection_method: "Track same installed fixed seat stock across events and reconcile compatible annual/observed duty over the evidence-backed useful life."
+      unit: "item"
+      frequency: "Per booking and asset change"
+      temporal_coverage: "All routes served in the same hall over useful life"
+      site_scope: "Only actual halls and fitted seats"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Venue seating maps and maintenance/replacement records"
+    - protocol_id: cp_pa_life
+      process_id: "shared_assets"
+      flow_role: "Installed loudspeaker for included house audio"
+      record_type: "fixed loudspeaker accounting"
+      raw_fields: "Asset model and owner, covered role, attributable use and total lifetime use"
+      collection_method: "Check permanently installed units and distinct commissioned AV. Use tracked lifetime duty with separate component boundaries."
+      unit: "item"
+      frequency: "Per duty recording and lifecycle event"
+      temporal_coverage: "Matched audio service and lifespan coverage"
+      site_scope: "Only house audio under defined facility operation"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Installation and receipt, operation and repair account"
+    - protocol_id: cp_led_out
+      process_id: "shared_assets"
+      flow_role: "Retired house LED luminaire sent for equipment-waste treatment"
+      record_type: "retirement receipt and weighing"
+      raw_fields: "Retired equipment, mass, held/transfer status, carrier and receiver, prior EOL coverage"
+      collection_method: "Measure actual separate retired items and verify complete receiver record. Attribute per compatible lifetime use when outside supplier asset treatment."
+      unit: "kg"
+      frequency: "Per documented waste transfer"
+      temporal_coverage: "Equipment history and actual end-of-life handling"
+      site_scope: "Separately handled lighting waste"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Net weight, responsible company and site manifest"
+  calculation_rules:
+    - id: occupied_hours
+      applies_to: "accepted_occupied_hall_operation"
+      rule: "H is the sum of nonoverlapping observed elapsed time of accepted and occupied audience hall intervals. Convert observed minutes to hours once by dividing by 60. An audience-free booking, setup and cleanup contribute no hours. Retain fractional time, and require H to be finite and positive."
+      inputs:
+        - "Timestamp pairs and time zone"
+        - "approved intervals"
+        - occupancy
+        - "empty periods"
+        - "closed bookings"
+      output: "Total verified hours H"
+      source_ids:
+        - glasgow-hire
+        - kampnagel-metering
+    - id: assign_shared
+      applies_to: "non-dedicated energy and water"
+      rule: "For each measured whole subtract verified directly assigned quantities once. Allocate the corresponding common load in proportion to each qualifying beneficiary's same-window validated physical demand, divided by the positive sum of demands over all beneficiaries. Leave unexplained load unassigned and disclose it."
+      inputs:
+        - "Parent/child meters and synchronized scope"
+        - "building duty"
+        - "active and idle system data"
+      output: "Reconciled common physical shares"
+      source_ids:
+        - kampnagel-metering
+        - pef-physical-allocation
+    - id: normalize_occupied_hour
+      applies_to: "all inventory rows"
+      rule: "Divide each non-reference total by H after direct attribution and validated allocation. Include closed compatible failed work where linked to the provider cohort. Carry unresolved and incomplete jobs into their appropriate cohort once."
+      inputs:
+        - "Actual physical record amounts"
+        - "common shares"
+        - work-in-progress
+        - H
+      output: "Quantity per occupied hour of service"
+      source_ids:
+        - pef-physical-allocation
+    - id: shared_life_share
+      applies_to: "air_handler_asset, house_led_asset, audience_seat_asset, fixed_pa_asset, retired_house_led"
+      rule: "Eligible duty divided by comparable total lifetime duty, separately for each equipment class and configuration. Use measured in-hall on-time or operating load when applicable, and appropriate other evidence for supporting assets. Apply the fraction once to a split production or end-of-life burden, then divide the attributed quantity by H."
+      inputs:
+        - "Actual asset duty for activities"
+        - "lifetime duty and boundaries of upkeep and retirement"
+        - H
+      output: "Asset equivalents or actual scoped retirement per reference flow"
+      source_ids:
+        - glasgow-venue-operation
+        - pef-physical-allocation
+    - id: keep_sources_separate
+      applies_to: "hvac_grid, boiler_gas, boiler_fossil_co2, district_heat, common_grid, venue_outlet_grid, onsite_pv"
+      rule: "Reconcile bought and self-generated electricity at the site interface with export, storage and end-use. Distinguish actual gas input and associated direct emissions from heat supplied onto a district interface, and record thermal demand only as a physical allocation driver when using a plant already included. Correct co-metered client power once by responsibility."
+      inputs:
+        - "Time-matched utility"
+        - "gas/energy basis"
+        - "topology and actual client attribution"
+      output: "Distinct balanced energy and direct emissions quantities"
+      source_ids:
+        - glasgow-bms
+        - kampnagel-metering
+        - pef-physical-allocation
+    - id: material_routes
+      applies_to: "wash_water, sanitary_water, floor_cleaner, sewer_wastewater, discarded_audience_residuals"
+      rule: "Verify measured water from specific draws against retained, evaporated, separately handled and sewer-associated amounts. Weigh the net solid mixed material at transfer once and retain other separate fractions only on actual routes."
+      inputs:
+        - Calibrations
+        - "actual net flow/exchange weights"
+        - "hold stock"
+        - "drains and receiving receipts"
+      output: "Verified wastewater, used stock and solid flows"
+      source_ids:
+        - pef-physical-allocation
+  data_quality_requirements:
+    - id: quality_fulfilment
+      applies_to: "occupied hours"
+      requirement: "Verify unique actual auditorium, measured occupancy interval and quality tests for public admittance, reception, house services and safekeeping. Explain lost availability separately."
+      evidence: "Accepted operations/closure sheet, field observation, timestamps and installed-availability check"
+    - id: quality_measurement
+      applies_to: "meter and allocation"
+      requirement: "Reconcile supply readings, submeter scopes, contracts and support physical drivers over compatible time windows. Quantify uncertainty, load segmentation and site climate/operation."
+      evidence: "Utility receipts, BMS histories, circuit diagram, supported zone/interval methods"
+    - id: quality_capital
+      applies_to: "maintenance and fixed venue"
+      requirement: "Include whole, differential and separately replaced equipment burdens only within the declared bill and actual use. Define any omitted building/asset service clearly, with evidence for materiality."
+      evidence: "Asset ID, installation type, supplier/duty, useful-life and replacement records"
+    - id: quality_materials
+      applies_to: "cleaning, waste and emissions"
+      requirement: "Describe actual formulation, water and recipient conditions. Include actual material refrigerant leakage, sanitation and provider supply where present and quantify only with traceable data, each as its own appropriate atomic flow."
+      evidence: "Utility and stock logs, transport/receiver claims, sampling and declared gaps"
+    - id: quality_completeness
+      applies_to: "study inventory"
+      requirement: "Label applicable entries measured, linked inventory, justified proxy, evidenced zero, outside scope or missing. Keep material assumptions and unknown residuals explicit."
+      evidence: "Inventory checklist against contract, meters, event and end-of-life data"
+validation_rules:
+  - rule_id: verify_hour_denominator
+    applies_to: "accepted_occupied_hall_operation"
+    rule: "Reject any normalization with zero or nonfinite H, duplicate simultaneity, ineligible show, minutes mistaken for hours, audience counts, ticketed time or labor hours substituted, or no accepted actual occupied time and close-out evidence."
+    source_ids:
+      - unsd-cpc-concert-facility
+      - glasgow-hire
+  - rule_id: verify_scope_and_interval
+    applies_to: "prepare_hall, deliver_hall, clean_reset"
+    rule: "Confirm that occupancy gate, room duties, ancillary fixtures and supplier boundaries are known. Keep prep, shutdown and reset burdens attributable though outside duration denominator. Inspect empty or unavailable intervals, failed work and overlaps."
+    source_ids:
+      - glasgow-hire
+      - kampnagel-metering
+  - rule_id: verify_separate_loads
+    applies_to: "deliver_hall, shared_assets"
+    rule: "Check common/branch reconciliation, exclusive measured scopes for grid and self-generation, actual heat carrier and end use, no separate client's duplicated consumption and approval of actual use drivers. Do not equate useful heat, ratings or contract sums with electrical consumption."
+    source_ids:
+      - glasgow-bms
+      - kampnagel-metering
+      - pef-physical-allocation
+  - rule_id: verify_assets_and_waste
+    applies_to: "clean_reset, shared_assets"
+    rule: "Require actual equipment life/supply scope, compatible capital fractions, actual waste receiver and disjoint treatment branches, plus an explanation of lost quantities or unclear boundary. Flag unresolved material exchange."
+    source_ids:
+      - glasgow-venue-operation
+      - pef-physical-allocation
+  - rule_id: verify_comparability
+    applies_to: "reported results"
+    rule: "Compare only matched hall types, scope, occupancy, room area/usable seats, season and ventilation/comfort requirements, and survey boundary. A common hour alone does not establish equivalent operation."
+    source_ids:
+      - kampnagel-metering
+      - pef-physical-allocation
+published_dataset_profile:
+  dataset_role: "Foreground occupied hall operating service for a booked indoor seated live concert"
+  downstream_use: "Model the venue-operation input to a compatible booked live concert or compare matched facility operation"
+  allowed_use: "Stated provider responsibilities, verified operating zones and accepted occupied duration, actual venue resource and reset coverage"
+  excluded_use: "Event promotion, creation or performance, independent stage/tech supplier, dry lease, unrelated concession, sports venue or whole cultural-centre default"
+  required_metadata: "Reference qualifiers, contracts and room availability, actual elapsed occupancy, resource responsibilities, meter and asset boundaries, actual waste routing"
+  required_quality_disclosure: "Failures, rebooks, operating window and climate, client and facility loads, asset life and actual treatment, unresolved links"
+  update_trigger: "Provider or building scope, occupancy protocol, major plant, supply or contract boundary changes"
+data_sources:
+  - id: "unsd-cpc-concert-facility"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division CPC 3.0 Explanatory Notes, 30 June 2025, PDF p. 525 (96210, 96220 and 96230), p. 526 (96290). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Concert facility against promotion, performance production and ancillary lighting/sound classes."
+  - id: "glasgow-hire"
+    type: "literature"
+    reference: "Glasgow Life, “Venue Hire at Glasgow Royal Concert Hall”, Capacity, Catering, Equipment for Concert Hire and Securing your booking. https://www.glasgowlife.org.uk/venue-hire/glasgow-royal-concert-hall"
+    used_for: "Identified indoor concert facility and roles for booking, technical packages, client equipment and catering. No rates or availability proxies."
+  - id: "glasgow-venue-operation"
+    type: "literature"
+    reference: "Glasgow Life Annual Review, “Arts and Music”, “Shaping Glasgow's cultural future”. https://www.glasgowlife.org.uk/about-us/annual-review/arts-and-music"
+    used_for: "Actual hall programme and material investment in installed sound, lamps and photovoltaics. Reported usual scope includes other work and gives no per-event resources."
+  - id: "glasgow-bms"
+    type: "official_guidance"
+    reference: "Glasgow Life on Public Contracts Scotland, building management system award SEP459301, 16 September 2022, II.2.4. https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=SEP459301"
+    used_for: "Actual facility air-handling controls and replacement scope. No measured power or performance applied."
+  - id: "kampnagel-metering"
+    type: "literature"
+    reference: "“Refurbishing the Kampnagel Theatre in Hamburg”, PDF p. 3, Section 3 Methodology. https://atmoslab.io/media/pages/research-and-publications/plea-papers/refurbishing-the-kampnagel-theatre-in-hamburg/1ef310aaf1-1789135795/13-refurbishing-the-kampnagel-theatre-in-hamburg.pdf"
+    used_for: "Different real facility shows interval meter/bill data matched to calendar and building zones. No borrowed consumption or coefficients."
+  - id: "pef-physical-allocation"
+    type: "method_factor"
+    reference: "European Commission Recommendation (EU) 2021/2279, corrected consolidated text, Annex I §4.5, PDF pp. 87–88. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Subdivision and physically related allocation sequence."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:d582f16741a598132e28de12327dae19fc12b44039e2246d1bc39e3ec1dd30be"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7488"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7488
+          line: 59
+          column: 1
+        end:
+          offset: 11155
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The existing staffed venue has an authenticated booking, declared provider/customer duties and identified spaces, expected public hours and room conditions. The foreground starts with attributable hall-opening, setup and pre-conditioning. |\n| starting_condition_role | The concert is a third-party booking context for the venue. Background programme creation, promotion and performance are supplied functions outside the hall operation. |\n| product_classification_scope | Indoor seated concert hall operation for a live music event, including provider-controlled building and operational support |\n| recursive_input_rule | Connect actual delivered utilities, installed assets, recurring goods, cleaning and disposal to matching supply/treatment routes. Link subcontracted venue services only for known boundaries and avoid duplicating directly modelled work. |\n| upstream_dataset_requirement | Match local energy and water supply, equipment and useful life, actual contractor responsibilities and waste treatment, with stated vintage and uncertainty. |\n| disclosure | State occupancy window, booking boundaries, room and season, supported spaces, house and client loads, metered carrier, capital, transport and treatment scope, cuts and unresolved coverage. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_start | prepare_hall | Include booking-specific opening, building control, inspection, setup and pre-conditioning if attributable, even before audience entry. Allocate opening and routines also serving adjacent rooms or other events by an appropriate measured driver. | glasgow-hire, glasgow-bms, kampnagel-metering |\n| boundary_role | deliver_hall, shared_assets | Define by the booking which house technical equipment supports ordinary venue operation, and distinguish separate staging, sound engineer activities, catering and promoter or client equipment. Submeter or estimate and reconcile client circuits on the same physical period before subtracting excluded load. Electricity the operator bills for as part of scoped service is included once when it actually delivers it, with the customer's matching supply boundary disclosed. | unsd-cpc-concert-facility, glasgow-hire, glasgow-venue-operation |\n| boundary_time | deliver_hall, clean_reset | Actual admitted audience presence measures output until last exit, with any verified empty interval or unavailable service isolated. Continue gathering attributable post-event clearing, cleaning, safe switch-down and reset until recorded provider close-out. A shared cleanup or waste pickup may occur later and stays linked to the serving cohort. | glasgow-hire, kampnagel-metering, pef-physical-allocation |\n| boundary_capital | shared_assets | Include operationally relevant installed ventilation, lighting and fixed furnishing uses and their attributable maintenance and end-of-life. Use supplier limits to avoid repeating embedded parts or disposal. If omitting base building fabric, disclose the scope and substantiate materiality or report it as a gap. | glasgow-bms, glasgow-venue-operation, pef-physical-allocation |\n| boundary_exclusions | study scope | Separate actual rehearsal-only, event production, promotion, public bar and independent retail from the declared service. Include venue-managed hall, relevant foyer circulation, accessible facilities and back-of-house support where contracted or needed for the booked room. Exclude imposed spectator and commuter transport from this provider boundary. | unsd-cpc-concert-facility, glasgow-hire |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 206
+              line: 8
+              column: 1
+            end:
+              offset: 262
+              line: 8
+              column: 57
+          text: "# Indoor concert hall operation for booked live concerts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7488
+              line: 59
+              column: 1
+            end:
+              offset: 7509
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32547"
+      family: "allocation"
+      span:
+        start:
+          offset: 32547
+          line: 520
+          column: 1
+        end:
+          offset: 35285
+          line: 530
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_operation | hall booking, open and failed slots | Assign the real completed concert use and all attributable equipment, preparation and reset where directly observed. A terminal cancellation or unavailable interval earns no occupied hours. Retain the actual prep/idle/rescheduling burden when attributable to that provider's compatible concert operation, through the closed cohort. A rebooking or repaired period is linked to the prior session without generating duplicate accepted hours. Keep open work in progress linked across cut-offs. | glasgow-hire, pef-physical-allocation |\n| allocate_facility | dedicated and common building loads | Split circuits and zones from measured end use. For shareable unmetered thermal demand use evidenced served zone and demand-time shares (metered heat or a validated model first); for characterized lighting/common access use actually served areas and powered times or verified traffic when physically relevant. Include all beneficiaries of each shared load, including other rooms, clients and concessions. Assign base loads on measured or validated capacity and control drivers and disclose any idle, excess or unassigned balance. | glasgow-bms, kampnagel-metering, pef-physical-allocation |\n| allocate_client_scope | contract interfaces | Reconcile operator, venue contractor, production client and concession scopes for supply, procurement and assembly. Attribute separately metered client assets or locally delivered utility to the payer/consumer boundary only once. An invoice proportion or box office value does not measure a physical share. | glasgow-hire, pef-physical-allocation |\n| allocate_venue_assets | fixed building systems and seats | Divide compatible duty for eligible concert hall use by full lifetime or matched useful-life duty, documented by item, refurbishment and actual ownership. Use ventilator run-hours, zone service-time, usable seat allocations or other compatible data only for the subsystem whose material use they explain. Account for manufacturing, repairs and end-of-life once across beneficiaries; map dedicated and common building fabric separately when included. | glasgow-bms, glasgow-venue-operation, pef-physical-allocation |\n| allocate_reset | cleaning, water and treatment | Attribute actual cleanup and disposal through serviced area, used quantities or actual waste weights tied to beneficiaries. Track purchased cleaning included at its measured service boundary or direct components, with separate allocations for venue and catering. Observe actual mixed or distinct treatment paths. | glasgow-hire, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 206
+              line: 8
+              column: 1
+            end:
+              offset: 262
+              line: 8
+              column: 57
+          text: "# Indoor concert hall operation for booked live concerts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32547
+              line: 520
+              column: 1
+            end:
+              offset: 32587
+              line: 520
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_54214"
+      family: "validation"
+      span:
+        start:
+          offset: 54214
+          line: 582
+          column: 1
+        end:
+          offset: 56046
+          line: 592
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_hour_denominator | accepted_occupied_hall_operation | Reject any normalization with zero or nonfinite H, duplicate simultaneity, ineligible show, minutes mistaken for hours, audience counts, ticketed time or labor hours substituted, or no accepted actual occupied time and close-out evidence. | unsd-cpc-concert-facility, glasgow-hire |\n| verify_scope_and_interval | prepare_hall, deliver_hall, clean_reset | Confirm that occupancy gate, room duties, ancillary fixtures and supplier boundaries are known. Keep prep, shutdown and reset burdens attributable though outside duration denominator. Inspect empty or unavailable intervals, failed work and overlaps. | glasgow-hire, kampnagel-metering |\n| verify_separate_loads | deliver_hall, shared_assets | Check common/branch reconciliation, exclusive measured scopes for grid and self-generation, actual heat carrier and end use, no separate client's duplicated consumption and approval of actual use drivers. Do not equate useful heat, ratings or contract sums with electrical consumption. | glasgow-bms, kampnagel-metering, pef-physical-allocation |\n| verify_assets_and_waste | clean_reset, shared_assets | Require actual equipment life/supply scope, compatible capital fractions, actual waste receiver and disjoint treatment branches, plus an explanation of lost quantities or unclear boundary. Flag unresolved material exchange. | glasgow-venue-operation, pef-physical-allocation |\n| verify_comparability | reported results | Compare only matched hall types, scope, occupancy, room area/usable seats, season and ventilation/comfort requirements, and survey boundary. A common hour alone does not establish equivalent operation. | kampnagel-metering, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 206
+              line: 8
+              column: 1
+            end:
+              offset: 262
+              line: 8
+              column: 57
+          text: "# Indoor concert hall operation for booked live concerts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 54214
+              line: 582
+              column: 1
+            end:
+              offset: 54236
+              line: 582
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_start"
+      identity_kind: "explicit"
+      unit_id: "normative_7488"
+      source_span:
+        start:
+          offset: 8933
+          line: 74
+          column: 1
+        end:
+          offset: 9261
+          line: 74
+          column: 329
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_role"
+      identity_kind: "explicit"
+      unit_id: "normative_7488"
+      source_span:
+        start:
+          offset: 9262
+          line: 75
+          column: 1
+        end:
+          offset: 9848
+          line: 75
+          column: 587
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_time"
+      identity_kind: "explicit"
+      unit_id: "normative_7488"
+      source_span:
+        start:
+          offset: 9849
+          line: 76
+          column: 1
+        end:
+          offset: 10303
+          line: 76
+          column: 455
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_capital"
+      identity_kind: "explicit"
+      unit_id: "normative_7488"
+      source_span:
+        start:
+          offset: 10304
+          line: 77
+          column: 1
+        end:
+          offset: 10719
+          line: 77
+          column: 416
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_exclusions"
+      identity_kind: "explicit"
+      unit_id: "normative_7488"
+      source_span:
+        start:
+          offset: 10720
+          line: 78
+          column: 1
+        end:
+          offset: 11153
+          line: 78
+          column: 434
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_operation"
+      identity_kind: "explicit"
+      unit_id: "normative_32547"
+      source_span:
+        start:
+          offset: 32660
+          line: 524
+          column: 1
+        end:
+          offset: 33252
+          line: 524
+          column: 593
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_facility"
+      identity_kind: "explicit"
+      unit_id: "normative_32547"
+      source_span:
+        start:
+          offset: 33253
+          line: 525
+          column: 1
+        end:
+          offset: 33903
+          line: 525
+          column: 651
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_client_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_32547"
+      source_span:
+        start:
+          offset: 33904
+          line: 526
+          column: 1
+        end:
+          offset: 34300
+          line: 526
+          column: 397
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_venue_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_32547"
+      source_span:
+        start:
+          offset: 34301
+          line: 527
+          column: 1
+        end:
+          offset: 34877
+          line: 527
+          column: 577
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocate_reset"
+      identity_kind: "explicit"
+      unit_id: "normative_32547"
+      source_span:
+        start:
+          offset: 34878
+          line: 528
+          column: 1
+        end:
+          offset: 35283
+          line: 528
+          column: 406
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_hour_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_54214"
+      source_span:
+        start:
+          offset: 54309
+          line: 586
+          column: 1
+        end:
+          offset: 54654
+          line: 586
+          column: 346
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_scope_and_interval"
+      identity_kind: "explicit"
+      unit_id: "normative_54214"
+      source_span:
+        start:
+          offset: 54655
+          line: 587
+          column: 1
+        end:
+          offset: 55013
+          line: 587
+          column: 359
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_separate_loads"
+      identity_kind: "explicit"
+      unit_id: "normative_54214"
+      source_span:
+        start:
+          offset: 55014
+          line: 588
+          column: 1
+        end:
+          offset: 55416
+          line: 588
+          column: 403
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_assets_and_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_54214"
+      source_span:
+        start:
+          offset: 55417
+          line: 589
+          column: 1
+        end:
+          offset: 55750
+          line: 589
+          column: 334
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_comparability"
+      identity_kind: "explicit"
+      unit_id: "normative_54214"
+      source_span:
+        start:
+          offset: 55751
+          line: 590
+          column: 1
+        end:
+          offset: 56044
+          line: 590
+          column: 294
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7488"
+      source_span:
+        start:
+          offset: 7488
+          line: 59
+          column: 1
+        end:
+          offset: 7509
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7488"
+      source_span:
+        start:
+          offset: 7537
+          line: 63
+          column: 1
+        end:
+          offset: 8860
+          line: 70
+          column: 207
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32547"
+      source_span:
+        start:
+          offset: 32547
+          line: 520
+          column: 1
+        end:
+          offset: 32587
+          line: 520
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_54214"
+      source_span:
+        start:
+          offset: 54214
+          line: 582
+          column: 1
+        end:
+          offset: 54236
+          line: 582
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:d582f16741a598132e28de12327dae19fc12b44039e2246d1bc39e3ec1dd30be"
+  generated_content_sha256: "sha256:46db2debd472e3ac5388b821e77a63b721d171ba240ce7695bd708b8023ee926"

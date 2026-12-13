@@ -1,10 +1,1112 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "97230"
-  title: "Physical well-being services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.other-services.physical-well-being-services"
+  classification_refs: "CPC 3.0 97230, narrower. Actual public shared non-medical electric dry sauna visit."
+  covered_products: "One participant's completed use of the heated shared dry room with attributable preparation, operation, shower or change-space support and upkeep."
+  excluded_products: "Whole aquatic facility admission, use exclusively of a pool or steam room, wet or smoke route, private hire, medical care, leisure programs sold separately and independent visitor travel."
+  representative_product: "One participant completes one documented public visit with actual use of a qualifying operating electric dry sauna room."
+  production_route: "Confirm room availability and access → preheat and control actual room → receive and observe eligible room use → record exit and operating state → allocate attributable support, care and upkeep."
+  market_state: "The operator actually provides the eligible heated dry-room service to a participant who completes the visit."
+functional_unit:
+  what: "One actual completed non-medical visit by one participant to a shared, publicly available, electrically heated dry sauna."
+  how_much: "One item per eligible user per completed visit. Count multiple entries or rounds during the same visit as one output and record their cumulative observed room time."
+  how_well: "Verify operating electric dry room, locally applicable recorded operating conditions, authorized and actual dry-room use, and documented finish or exit. Classify mere entry to common facilities, uncovered thermal mode, shutdown, canceled visits or unattended room periods separately."
+  how_long_or_cycle: "From eligible access and entry through actual dry-room use and final exit of the visit. Record elapsed room dwell, any breaks or re-entry and actual opening, preheat and cleaning periods on separate bases."
+  reference_flow_link: "completed_public_dry_sauna_visit"
+system_boundary:
+  rules:
+    - rule_id: main_dry_room_gate
+      applies_to: "completed_public_dry_sauna_visit"
+      rule: "Require actual public electric dry-room use, real exit, and match to room operation. Distinguish separate steam room, swimming and hot-tub services, medical care and private room hire. A facility pass records entitlement only."
+      source_ids:
+        - unsd-97230
+        - nvrc-rules
+        - nvrc-pools
+        - nvrc-fees
+        - nvrc-delbrook
+        - kuusijarvi-access
+    - rule_id: track_suitable_heat_and_shared_sources
+      applies_to: "dry_sauna_heater_electricity; dry_sauna_ventilation_electricity; dry_sauna_lighting_electricity; dry_sauna_combined_electricity; dry_sauna_shared_facility_electricity; dry_sauna_shower_electricity; dry_sauna_shower_thermal_energy"
+      rule: "Include eligible dedicated heating, actual thermal states and dry-room ventilation, normal opening, closing and care. Count related changing and wash-room support only by evidenced use. Do not attribute steam generation or pool equipment to the dry-room cohort. Document actual heat recovery and allocation only when measured and supported within the study model."
+      source_ids:
+        - nvrc-rules
+        - nvrc-delbrook
+        - nvrc-parkgate
+        - harvia-duty
+        - harvia-club
+    - rule_id: actual_maintenance_and_water_routes
+      applies_to: "dry_sauna_shower_mains_water; dry_sauna_room_cleaning_water; dry_sauna_bench_cleaner; dry_sauna_heater_asset; replacement_sauna_resistance_element; replacement_dry_sauna_heater_stones; replacement_dry_sauna_bench_board; collected_dry_sauna_wash_wastewater; discarded_dry_sauna_heater_stones; discarded_dry_sauna_resistance_element"
+      rule: "Require actual shower and cleaning, identified separate parts or materials, wet-cleaning treatment and destination. Maintain the actual establishment's rule on water on heater stones. For outsourced service use an applicable complete upstream inventory or disjoint physical flows. Count directly discharged material only with verified substance and receiving compartment."
+      source_ids:
+        - nvrc-rules
+        - nvrc-parkgate
+        - harvia-care
+        - harvia-duty
+        - vantaa-repair
+boundary_abstraction:
+  declared_starting_condition: "The operator prepares a defined shared electric dry sauna under a public admission route and makes it available under the documented operating conditions."
+  starting_condition_role: "Entitlement permits entry. Reference output requires actual dry-room use and visit completion. Appropriate preparation, idle, shutdown and upkeep count as physical activities even when no participant finishes."
+  product_classification_scope: "Non-medical shared dry electric sauna service, a narrower subset of physical well-being. Other booked or freely available aquatic and spa products are separate."
+  recursive_input_rule: "Preserve dedicated and allocated common electricity scope, actual wash-room heat and water, site-supported materials, purchased maintenance or its components, attributable equipment and receiving treatment. Link physical coverage once."
+  upstream_dataset_requirement: "Use actual local electricity, compatible thermal and water source, identified heater and parts coverage, actual chemistry and material route and verified treatment."
+  disclosure: "Record room and control mode, actual visit and sample basis, operating conditions and energy states, common and dry-room flows, maintenance and disposal, coverage and observed uncertainties."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed visit to a shared public electric dry sauna"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Facility and dry-room identification"
+    - "normal public access and actual eligibility"
+    - "electric heating and dry-room rules"
+    - "actual room visits and dwell"
+    - "thermal operating bands and state time"
+    - "dedicated and allocated common supply"
+    - "shower and cleaning water scope"
+    - "equipment life and repairs"
+    - "actual waste fate and outage coverage."
+reference_flows:
+  []
+measurement_rules:
+  - id: actual_completed_dry_sauna_visit
+    applies_to: "completed_public_dry_sauna_visit"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one person actually using the assessed electric dry room in a conforming interval who completes the visit. Repeated room entries under the same visit hold one unit. Measure participant dwell as a separate quantity. Gate scans, room capacity, theoretical throughput and pool attendance cannot replace the completion denominator."
+  - id: measure_disjoint_energy
+    applies_to: "dry_sauna_heater_electricity; dry_sauna_ventilation_electricity; dry_sauna_lighting_electricity; dry_sauna_combined_electricity; dry_sauna_shared_facility_electricity; dry_sauna_shower_electricity; dry_sauna_shower_thermal_energy"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh; MJ"
+    rule: "Use measured electrical kWh or verified real power and actual hours by state. Use metered thermal MJ or an independently evidenced heat balance on the actual conditioned delivery basis. For energy-unit conversion use 1 kWh = 3.6 MJ. Do not infer electricity from rated heat output or add delivered thermal energy a second time when it describes recorded local electricity."
+  - id: compatible_material_and_water_basis
+    applies_to: "dry_sauna_shower_mains_water; dry_sauna_room_cleaning_water; dry_sauna_bench_cleaner; dry_sauna_heater_asset; replacement_sauna_resistance_element; replacement_dry_sauna_heater_stones; replacement_dry_sauna_bench_board; collected_dry_sauna_wash_wastewater; discarded_dry_sauna_heater_stones; discarded_dry_sauna_resistance_element"
+    required_property_ref:
+      name: "Volume, mass and number of items"
+      uuid: ""
+    required_unit: "m3; kg; item"
+    rule: "Use m3 for independently assessed supply and eligible wastewater, kg by compatible actual product or material basis, and documented fractional unit counts for assemblies. Use product concentration or measured density where relevant, with distinct repair, stock and receiver records."
+process_map:
+  - id: room
+    name: "Public dry-room operation and completed visit"
+    inclusion: "required"
+    inclusion_condition: "Track paid or otherwise entitled actual visitor use, heater, thermal states and operating-support electricity."
+    role: "reference service"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Attributable common facility and shower services"
+    inclusion: "conditional"
+    inclusion_condition: "Hold separate physical facility, water and thermal quantities only where the operator actually supplies or procures them and can demonstrate the selected share."
+    role: "common support"
+    quantitative_reference: "per reference flow"
+  - id: care
+    name: "Dry sauna asset, upkeep and actual wastewater or solid waste"
+    inclusion: "required"
+    inclusion_condition: "Link installation history, actual components, care tasks and measured separate treatment."
+    role: "asset, maintenance and care"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: room
+    label: "Public dry-room operation and completed visit"
+    inputs:
+      product:
+        - row_id: dry_sauna_heater_electricity
+          role: "Electricity for the dry sauna heater"
+          name: "Electricity for the dry sauna heater"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use actual disjoint heater circuit kWh including preheat, cycling, unoccupied availability and evidenced fault recovery. Where net meter observations do not separate device and support, use the combined dry-room electricity row. Use actual temperature traces for changes in state."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - nvrc-rules
+                - harvia-club
+                - harvia-duty
+            ranges: []
+        - row_id: dry_sauna_ventilation_electricity
+          role: "Electricity for dedicated dry sauna mechanical ventilation"
+          name: "Electricity for dedicated dry sauna mechanical ventilation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Only use actual electrically driven dry-room fan energy if separately measured or disaggregated. Observe pre-opening, room use, idle and drying. Independently measure common ventilation before allocating it, and count the same circuit once."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - nvrc-rules
+                - vantaa-repair
+            ranges: []
+        - row_id: dry_sauna_lighting_electricity
+          role: "Electricity for dedicated dry sauna lighting"
+          name: "Electricity for dedicated dry sauna lighting"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Identify installed fixtures, circuit and actual light operation including during cleaning. Distinguish room, shower and pool lighting. Use separately evidenced loads only when the circuit is outside an already inventoried combined meter."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - nvrc-pools
+                - vantaa-repair
+            ranges: []
+        - row_id: dry_sauna_combined_electricity
+          role: "Electricity for combined dry sauna circuits"
+          name: "Electricity for combined dry sauna circuits"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use the measured dry-room feed as one exchange when individual circuits are inseparable. List the included heat, control, lighting and ventilation loads as applicable. Include additional disjoint plug or circuit amounts only with measured coverage."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - nvrc-rules
+                - harvia-club
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_public_dry_sauna_visit
+          role: "Completed visit to a shared public electric dry sauna"
+          name: "Completed visit to a shared public electric dry sauna"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count a qualified participant only once within the same visit when they actually use the heated dry room in a conforming operating interval and leave. Verify access and completion and record re-entry rounds separately. Bookings, aquatic admission, pool-only or steam-only use, unsuccessful entry and care work are not completed visits."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_visit
+              source_ids:
+                - unsd-97230
+                - nvrc-rules
+                - nvrc-pools
+                - nvrc-delbrook
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Attributable common facility and shower services"
+    inputs:
+      product:
+        - row_id: dry_sauna_shared_facility_electricity
+          role: "Electricity for shared amenities serving the dry sauna"
+          name: "Electricity for shared amenities serving the dry sauna"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use only an evidenced allocation of shared access, ventilation, changing or other actual ancillary electric loads. Exclude electricity already measured for the dry room and for independently modeled water heating. Pool water circulation and steam equipment belong to their own services."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_shared
+              source_ids:
+                - nvrc-pools
+                - nvrc-delbrook
+                - nvrc-rules
+            ranges: []
+        - row_id: dry_sauna_shower_mains_water
+          role: "Mains water for showers attributable to the dry sauna"
+          name: "Mains water for showers attributable to the dry sauna"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Count actual eligible shower water, covering actual warm and cold water independently of heater energy. Allocate where showers serve multiple functions and record mixed and heated volumes separately. Do not duplicate water in a separately purchased hot-water process."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water_support
+              source_ids:
+                - nvrc-rules
+                - nvrc-pools
+            ranges: []
+        - row_id: dry_sauna_shower_electricity
+          role: "Electricity for separately measured sauna shower-water heating"
+          name: "Electricity for separately measured sauna shower-water heating"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "If the site supplies hot water with verified electric equipment, use attributed actual energy including evidenced storage and distribution loss. Document the water plant scope. Use separately purchased thermal energy for its demonstrated disjoint share only."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water_support
+              source_ids:
+                - nvrc-rules
+                - harvia-duty
+            ranges: []
+        - row_id: dry_sauna_shower_thermal_energy
+          role: "Purchased thermal energy delivered for sauna shower-water heating"
+          name: "Purchased thermal energy delivered for sauna shower-water heating"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use the actual independently metered compatible delivered heat of an upstream thermal supplier when present. Use the declared hot-water temperature and supply basis for a documented thermal reconciliation. No local electric or fuel loads are added for supplier-covered heat."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water_support
+              source_ids:
+                - nvrc-rules
+                - harvia-duty
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: care
+    label: "Dry sauna asset, upkeep and actual wastewater or solid waste"
+    inputs:
+      product:
+        - row_id: dry_sauna_room_cleaning_water
+          role: "Mains water for actual dry sauna surface cleaning"
+          name: "Mains water for actual dry sauna surface cleaning"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use measured or reconciled wet cleaning water explicitly assigned to dry-room or attributable adjoining areas. Keep water for swimming pools or deck maintenance separate. Do not invent water applied onto the heater during visitor use."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care
+              source_ids:
+                - nvrc-rules
+                - harvia-care
+            ranges: []
+        - row_id: dry_sauna_bench_cleaner
+          role: "Cleaning product for dry sauna bench surfaces"
+          name: "Cleaning product for dry sauna bench surfaces"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify actual product and concentration where used, record net formulated kg and return or dose evidence. Report actual work only. Record separately any documented different surface product if material to the study."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care
+              source_ids:
+                - harvia-care
+                - nvrc-rules
+            ranges: []
+        - row_id: dry_sauna_heater_asset
+          role: "Installed professional electric dry sauna heater"
+          name: "Installed professional electric dry sauna heater"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate the matched professionally installed cabinet, document covered stones or control unit and as-built scope. Keep verified historical usage and real partial replacement records. No brand or listed nameplate is assumed for Delbrook."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - harvia-club
+                - nvrc-parkgate
+                - vantaa-repair
+            ranges: []
+        - row_id: replacement_sauna_resistance_element
+          role: "Replacement electric sauna resistance element"
+          name: "Replacement electric sauna resistance element"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use only verified installed parts with separate procurement scope and useful period. Record covered predecessor or successor components and avoid repeating the installed heater package. An outage or equipment quote alone does not prove a replacement occurred."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - nvrc-rules
+                - nvrc-parkgate
+                - harvia-club
+            ranges: []
+        - row_id: replacement_dry_sauna_heater_stones
+          role: "Replacement stone charge for the verified dry sauna heater"
+          name: "Replacement stone charge for the verified dry sauna heater"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify actual mineral type and mass added or replaced. Distinguish re-stacking and reuse from stock purchase and installation. Use compatible duty or care period and avoid overlap with initial installed charge."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - nvrc-rules
+                - harvia-club
+                - harvia-duty
+            ranges: []
+        - row_id: replacement_dry_sauna_bench_board
+          role: "Replacement timber bench board for dry sauna"
+          name: "Replacement timber bench board for dry sauna"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use evidenced timber grade, measured weight and installed portion from an actual task. Track reused components with their own continuity. Distinguish purchased finishing and separate discarded timber if observed."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - harvia-care
+                - vantaa-repair
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: collected_dry_sauna_wash_wastewater
+          role: "Collected wastewater from dry sauna showers and cleaning"
+          name: "Collected wastewater from dry sauna showers and cleaning"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Trace the actual applicable shower and care wastewater to the documented sewer or receiver. Reconcile separately measured streams or supported water balance and carryover losses. Retain different premises discharge, separate collected concentrate and any supported direct species release outside this identified mixed drainage exchange."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water_care
+              source_ids:
+                - nvrc-rules
+                - harvia-care
+            ranges: []
+        - row_id: discarded_dry_sauna_heater_stones
+          role: "Discarded stones from a dry sauna heater"
+          name: "Discarded stones from a dry sauna heater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use actual mass of stones discarded or received for treatment by known material class. Preserve intact retained or reused stones in stocks, with observed transfers. Do not assume that all original stone mass is discarded at each replacement."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - harvia-duty
+                - harvia-care
+            ranges: []
+        - row_id: discarded_dry_sauna_resistance_element
+          role: "Discarded dry sauna resistance element"
+          name: "Discarded dry sauna resistance element"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Identify the withdrawn resistance element, actual scaled mass and documented final recipient. Separate a returned part for repair from discard, and include treatment only where not already covered by replacement or maintenance inventory."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - nvrc-rules
+                - nvrc-parkgate
+                - harvia-club
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: attribute_room_ready_and_failed_periods
+    applies_to: "completed_public_dry_sauna_visit; dry_sauna_heater_electricity; dry_sauna_ventilation_electricity; dry_sauna_lighting_electricity; dry_sauna_combined_electricity"
+    rule: "Assign dedicated loads directly by actual room and operating period. Keep opening preheat, controlled operation, empty and occupied intervals, readiness, attributable drying and cleaning, testing, interruptions and service recovery. Link a traceable transferred burden to a later completed visit or matching cohort once and remove it from the original pool. Keep zero-output periods and burden visible without dividing by zero. Where eligible activity is shared among materially different room or operating modes, subdivide by metered use or justified measured duty before normalization."
+    source_ids:
+      - nvrc-rules
+      - nvrc-delbrook
+      - nvrc-parkgate
+      - harvia-duty
+  - rule_id: apportion_actual_common_uses
+    applies_to: "dry_sauna_shared_facility_electricity; dry_sauna_shower_mains_water; dry_sauna_shower_electricity; dry_sauna_shower_thermal_energy; collected_dry_sauna_wash_wastewater"
+    rule: "Isolate actual dedicated circuits and water branches. Allocate residual shared change, shower, entry and climate-control loads by all service beneficiaries and a physical driver suited to the resource, such as observed shower volume or matched occupancy-time or serviced area-time. Record jointly served users without assigning one person's same use to multiple purposes. Check split and explicit unassigned remainder against common totals. Unrelated steam and pool loads remain outside. The admission price, purchased pass quantity and building size alone do not assign use."
+    source_ids:
+      - nvrc-pools
+      - nvrc-rules
+      - nvrc-delbrook
+      - nvrc-fees
+  - rule_id: allocate_life_and_upkeep
+    applies_to: "dry_sauna_heater_asset; replacement_sauna_resistance_element; replacement_dry_sauna_heater_stones; replacement_dry_sauna_bench_board; dry_sauna_room_cleaning_water; dry_sauna_bench_cleaner; discarded_dry_sauna_heater_stones; discarded_dry_sauna_resistance_element"
+    rule: "Use installed asset boundaries, previous and expected use and actual attributable current duty divided by comparable whole-life duty. Assign identified repair components and major renewal over their evidenced effective duty. Keep retained assets and reused stones in the installed inventory and use actual ordinary task quantities over compatible supported operation. Count separate treatment only outside already inclusive equipment or maintenance coverage."
+    source_ids:
+      - harvia-club
+      - harvia-care
+      - harvia-duty
+      - nvrc-parkgate
+      - vantaa-repair
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_visit
+      process_id: "room"
+      flow_role: "eligible actual shared dry-room visits"
+      record_type: "de-identified room occupancy observations, authorized program and incident log"
+      raw_fields: "room ID, admission entitlement, unique visit match, actual entry and final exit, rounds and dwell, room heat conditions, staff closure, evacuation, failed or changed mode, cancellation and linked continuation"
+      collection_method: "Link anonymous arrival and departure to the same eligible dry-room use and contemporaneous service conditions. Use verified counter or observation and stratified sampled outcomes where complete census is unavailable. Report sampling representation and uncertainty."
+      unit: "item; min; h; °C"
+      frequency: "each visit or verified representative interval by room/thermal status"
+      temporal_coverage: "cohort and its actual preheat, visit intervals and post-use, with eligible continuation"
+      site_scope: "physical dry room, not aquatic lobby as count boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "match of actual use and finish, operating log and observation coverage"
+    - protocol_id: cp_power
+      process_id: "room"
+      flow_role: "heater and disjoint dry-room power"
+      record_type: "calibrated interval meter, circuit and actual state register"
+      raw_fields: "equipment and circuits, eligible electricity mix, kWh or real W, timestamps, set point and actual temperature, opening, preheat, occupied and unoccupied hold, shutdown, ventilation and light status, maintenance, faults and recovery"
+      collection_method: "Record disjoint meter intervals or real power and elapsed time by verified state. Log thermostat demand separately from actual heat or power and distinguish control, heater, fan and lights. Compare child and parent values and disclose combined whole-room feeds or unassigned residual."
+      unit: "kWh; W; h; °C"
+      frequency: "each metered interval or demonstrated matched state sample"
+      temporal_coverage: "representative operating, no-output and upkeep intervals"
+      site_scope: "assessed room and actual metered connections"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter scope and calibration, logs for state, room conditions and actual timing"
+    - protocol_id: cp_shared
+      process_id: "support"
+      flow_role: "common facility demand actually serving the assessed dry room"
+      record_type: "utility and load scope, design boundaries and actual utilization measurements"
+      raw_fields: "common parent load, separately measured room or steam and pool branches, served zone and actual service roles, measured shared drivers by beneficiary, duration and area, unassigned use"
+      collection_method: "Check floor or mechanical boundary against meters, select causal physical driver, and reconcile eligible shared amounts and scope for all beneficiaries. If relevant ventilation or heat recovery serves other zones, record physically separated flows and matches."
+      unit: "kWh; person-h; m²·h"
+      frequency: "each applicable period or verified sampled common activity"
+      temporal_coverage: "compatible to actual served dry-room cohort and the shared facility's other service states"
+      site_scope: "demonstrated common aquatic support and other areas only for valid share"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "actual meters, responsibility drawings, common activity denominator and allocation check"
+    - protocol_id: cp_water_support
+      process_id: "support"
+      flow_role: "dry_sauna_shower_mains_water; dry_sauna_shower_electricity; dry_sauna_shower_thermal_energy"
+      record_type: "Shower supply and heating meter ledger"
+      raw_fields: "Shower branch, actual flow and meter/interval IDs, purchased mains water, separate local kWh or heat meter readings, inlet/outlet temperature and users, utility coverage"
+      collection_method: "Measure attributable actual shower supply and electricity or purchased heat. Reconcile parent water/energy branches by meter and interval and count each source once; link discharge to the drainage ledger using the branch and period."
+      unit: "L; kWh; MJ; °C"
+      frequency: "For each attributable shower use or matched water and heating meter interval. Where use is sampled, verify representation by shower branch and operating state."
+      temporal_coverage: "From opening to closing for the matched dry-room cohort, including normal operation and closed or cleaning intervals where they affect a shared branch, and material hot-water storage changes"
+      site_scope: "Actual dedicated or shared showers serving the assessed dry room, with mains inlet or branch meters, local electrical supply or metered purchased heat, and inlet and outlet temperature points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified source and provider scope, calibrated branch meters and temperature instruments, timed readings and representative observations linked to the served users. Reconcile shared water and heat to the parent readings, distinguish heat delivered from the energy already metered for it, and link the water to the drainage record."
+    - protocol_id: cp_water_care
+      process_id: "care"
+      flow_role: "collected_dry_sauna_wash_wastewater"
+      record_type: "Collected wastewater and drainage record"
+      raw_fields: "Drain/branch ID, observation interval, actual direct and collected discharges, measured volume or evidenced balance, source contributions and final receiver"
+      collection_method: "Trace actual treated or collected discharge to the drainage boundary; reconcile shower and cleaning inputs, retained moisture and losses by matched branch/interval. Exclude unrelated drains and avoid a second record for plumbing-internal transfer."
+      unit: "L; kg"
+      frequency: "At every recorded shower or cleaning drainage interval and actual collection or receiver handoff. Document coverage and representativeness where discharge is observed by sampling."
+      temporal_coverage: "Over the same opening-to-closing and cleaning or remedial windows as showers and care, including drainage during closure and any opening or closing retained water that materially changes the balance"
+      site_scope: "Verified shower and dry-room care drains and any causally attributable shared branch, at the actual outfall or collection/transfer boundary and confirmed treatment receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated drain and interval IDs, calibrated discharge readings or a documented balance matched to shower and cleaning records, stock and loss reconciliation, and verified connection or collection and treatment receipt. Confirm unrelated drains and internal transfers are excluded."
+    - protocol_id: cp_care
+      process_id: "care"
+      flow_role: "measured actual water and cleaners for care"
+      record_type: "job and stock receipt, dosage verification and care-room schedule"
+      raw_fields: "actual room, task timing, chemical identity and safety data sheet, formulated material, water use, dilution water separately accounted once, retained liquid, spills and capture or discharge"
+      collection_method: "Record dated work, measured water and weighed or reconciled material. Cross-check wastewater with cp_water_support; cp_water_care, distinguish unrelated pool and deck cleaning and condition separate concentrated waste or actual species release on physical evidence."
+      unit: "m3; kg; h"
+      frequency: "each task or representative care event with recorded coverage"
+      temporal_coverage: "cleaning and remedial activities matched to the appropriate reporting interval"
+      site_scope: "assessed room and causally attributable associated shared spaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "job, product and stock record, actual water, treatment and recovery where relevant"
+    - protocol_id: cp_asset
+      process_id: "care"
+      flow_role: "installed heater, replaceable elements, stones/bench and treatment"
+      record_type: "asset procurement and as-built list, work orders and waste recipient"
+      raw_fields: "actual cabinet model, initial and current contained parts and stones, commissioned assets, replacements, serial or local ID, historical and forecast comparable lifetime duty, actual hours and repair dates, reused pieces, discarded material weights and destinations"
+      collection_method: "Verify the installed and renewed asset and supplier coverage, assign actual compatible utilization across recorded history and evidenced remaining duty, and reconcile parts stocks. Weigh discarded items or use matched receiving weights with separate treatment and no prior-service duplicate."
+      unit: "kg; item; h; cycles"
+      frequency: "each installation, repair, change or retirement and reporting reconciliation"
+      temporal_coverage: "full lifetime reference and eligible period duty including historic use"
+      site_scope: "verified dry room or actual repair and receiver locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "site asset and job file, effective duty, stock movements and waste receipts"
+  calculation_rules:
+    - id: normalize_completed_visits
+      applies_to: "completed_public_dry_sauna_visit and each attributable exchange"
+      rule: "N equals unique actual completed participant visits in the matched assessed cohort. Count multi-round use in the same visit once and sum its actual occupied room minutes separately. Stratify any sample by operating conditions and record evidenced expansion and uncertainty. For N positive divide each compatible attributed physical quantity by N. Report zero-output burdens or documented eligible transfer separately."
+      inputs:
+        - cp_visit
+        - "actual reporting cohort and room histories"
+      output: "one completed dry sauna visit and attributed amounts per completed visit"
+      source_ids:
+        - nvrc-rules
+        - nvrc-pools
+        - nvrc-delbrook
+        - nvrc-parkgate
+    - id: meter_states_and_site_shares
+      applies_to: "dry_sauna_heater_electricity; dry_sauna_ventilation_electricity; dry_sauna_lighting_electricity; dry_sauna_combined_electricity; dry_sauna_shared_facility_electricity"
+      rule: "Sum disjoint measured interval kWh or real W times actual state hours divided by 1,000. For shared residuals multiply eligible parent kWh after direct allocations by the ratio of the dry room's measured driver to the same driver summed across all beneficiaries. Reconcile allocated and unassigned heating, fan and lighting once. If heat captured by another service is actually documented, preserve that physical transfer with boundary and meter compatibility. Record no generic energy saving or credit."
+      inputs:
+        - cp_power
+        - cp_shared
+        - cp_visit
+        - "synchronized operating states"
+      output: "kWh per completed visit with disjoint meter scope and energy reconciliation"
+      source_ids:
+        - nvrc-rules
+        - nvrc-pools
+        - harvia-duty
+        - harvia-club
+    - id: balance_water_thermal_and_care
+      applies_to: "dry_sauna_shower_mains_water; dry_sauna_shower_electricity; dry_sauna_shower_thermal_energy; dry_sauna_room_cleaning_water; dry_sauna_bench_cleaner; collected_dry_sauna_wash_wastewater"
+      rule: "Use actual hot-water mass times water heat capacity on the declared units times measured temperature increase only for compatible thermal estimation, and document actual losses, storage change, sources and provider scope. Do not add generated heat to the measured energy input for that same heating. As a separate water balance reconcile water supply and opening stock with net wastewater collected, material evaporation and retained/transfer quantities and closing stock at the same physical boundary. Distinguish intermediate user and cleaning use for allocation without subtracting it again. Separate environmental releases only with identified composition, route and quantity. Sum actual eligible cleaner use and divide each attributed quantity by N."
+      inputs:
+        - cp_water_support
+        - cp_water_care
+        - cp_care
+        - cp_shared
+        - cp_visit
+        - "fluid and meter boundaries and actual receivers"
+      output: "m3, kWh or MJ and formulated kg per completed visit, with verified route and balance"
+      source_ids:
+        - nvrc-rules
+        - harvia-duty
+        - harvia-care
+    - id: calculate_current_asset_and_treatment_share
+      applies_to: "dry_sauna_heater_asset; replacement_sauna_resistance_element; replacement_dry_sauna_heater_stones; replacement_dry_sauna_bench_board; discarded_dry_sauna_heater_stones; discarded_dry_sauna_resistance_element"
+      rule: "Multiply verified item or material input by period duty assigned to the service divided by total compatible effective duty across actual and evidenced future uses. Assign routine replacement only on actual installed quantities where life differs from the heater assembly. For separately modeled retirement attribute compatible actual withdrawn and treated mass on the associated equipment's life basis, once outside already inclusive repair or equipment inventories. Reconcile retained and returned material and divide attributed quantities by N."
+      inputs:
+        - cp_asset
+        - cp_visit
+        - "work orders and source or receiver boundaries"
+      output: "fractional asset items, input and treated material kg per completed visit"
+      source_ids:
+        - harvia-club
+        - harvia-care
+        - harvia-duty
+        - nvrc-parkgate
+        - vantaa-repair
+  data_quality_requirements:
+    - id: actual_qualifying_dry_room_activity
+      applies_to: "completed_public_dry_sauna_visit"
+      requirement: "Verify actual dry-room operation and entry/exit of eligible visitors, with matched mode, temperature and use interval, without substituting common admission, steam-room or pool use. Record reruns, failures, sampling and no-output periods."
+      evidence: "Site classification and current room rules, observation, occupancy and room state records"
+    - id: scope_matched_utility_and_service_evidence
+      applies_to: "room, support and care exchanges"
+      requirement: "Document distinct submeter coverage, common drivers, actual water and heat balances, maintenance and effective asset life, treatment, and unmeasured or unresolved sources. Verify that home/nameplate and public historical examples are not used as actual values."
+      evidence: "Meter and position or room data, facility utility and waste records, stock and operation/work orders"
+validation_rules:
+  - rule_id: validate_room_and_visit
+    applies_to: "completed_public_dry_sauna_visit"
+    rule: "Require identifiable electric dry room, non-medical shared public access, actual entry in eligible room conditions, completed visit and separation of repeat rounds, shutdown and non-output work. Disallow substitution with general facility admissions, any steam-room visit or a private session."
+    source_ids:
+      - unsd-97230
+      - nvrc-pools
+      - nvrc-rules
+      - nvrc-fees
+      - nvrc-delbrook
+  - rule_id: validate_heat_allocation_and_meter_coverage
+    applies_to: "dry_sauna_heater_electricity; dry_sauna_ventilation_electricity; dry_sauna_lighting_electricity; dry_sauna_combined_electricity; dry_sauna_shared_facility_electricity; dry_sauna_shower_electricity; dry_sauna_shower_thermal_energy"
+    rule: "Check state boundaries, avoid same kWh for a whole feed and component, and reject a false displacement credit or assumed shared proportion or seasonal default based solely on ratings. Verify compatibility of district or purchased heat, own electrical heat, and any common fractions before calculating."
+    source_ids:
+      - nvrc-rules
+      - nvrc-pools
+      - nvrc-parkgate
+      - harvia-duty
+      - harvia-club
+  - rule_id: validate_material_receiver_and_waste
+    applies_to: "all water, asset, maintenance and waste exchanges"
+    rule: "Demand actual identities and applicable equipment lifetimes, separate cleaning from shower flows where metered, document any unknown balance and treatment route, and show separately modeled receiver and reused parts. Reject conjectural cleaning, water ladling values or routine replacement doses inferred from household guidance."
+    source_ids:
+      - nvrc-rules
+      - harvia-care
+      - harvia-duty
+      - nvrc-parkgate
+      - vantaa-repair
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Attributional physical model of a completed non-medical visit to a shared public electric dry sauna."
+  allowed_use: "Comparable use with matched local dry-room conditions and declared public access, real visit duration and occupancy, compatible site and shower support and equipment life."
+  excluded_use: "All-facility entry including pools or steam bath, smoke or wet heating, private rental, unrelated spa amenities and clinical therapy."
+  required_metadata: "Room and site, actual electrical heat/other circuits and state periods, local use and thermal conditions, uninterrupted or retained failures, metering, shower and common scope, materials and real fate."
+  required_quality_disclosure: "Availability and repair states, incomplete visits and major mode changes, use sampling, utility and common allocation and report period, real asset history and conditional material or disposal gaps."
+  update_trigger: "Change in tiered access, heating or humidity route, equipment replacement or supply/ventilation, measurement boundary, shared scope or real facility treatment."
+data_sources:
+  - id: "unsd-97230"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, p. 532, 97230. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Physical well-being includes sauna and steam bath services, and excludes medical treatment. The selected scope is a public electric dry-room service."
+  - id: "nvrc-pools"
+    type: "extension_guidance"
+    reference: "NVRC, Pools, Delbrook and facility table under Waves, lanes, dry saunas, whirlpools & more! https://www.nvrc.ca/pools"
+    used_for: "Real named public facility with separate dry sauna and steam room rows. Published admission is not visitor use, thermal state or electrical measurement."
+  - id: "nvrc-rules"
+    type: "extension_guidance"
+    reference: "NVRC, Follow the rules to keep our aquatic facilities clean & safe, Respect the equipment and Keep it clean and safe. https://www.nvrc.ca/notices-events-blog/whats-new/follow-rules-keep-our-aquatic-facilities-clean-safe"
+    used_for: "Identifies dry rooms, electric elements and prohibition of water poured over sauna stones, and describes common showers and site sanitation. Pool hosing is not evidence of actual dry-room cleaning water."
+  - id: "nvrc-fees"
+    type: "extension_guidance"
+    reference: "NVRC, Fees effective January 5, 2026, swimming and Active/Flex admission. https://www.nvrc.ca/programs-memberships/register-program/fees"
+    used_for: "Facility-level entitlement. Pool entry and user categories do not establish dry-room use or specific sauna charge."
+  - id: "nvrc-delbrook"
+    type: "extension_guidance"
+    reference: "NVRC, Delbrook hot tub closed. https://www.nvrc.ca/notices-events-blog/notices/delbrook-hot-tub-closed"
+    used_for: "Documented maintenance outage of hot tub while sauna, steam room and pools remain open. Activities and operating states are distinct."
+  - id: "nvrc-parkgate"
+    type: "extension_guidance"
+    reference: "NVRC, Parkgate steam room is now open. The sauna remains closed. https://www.nvrc.ca/notices-events-blog/notices/parkgate-steam-room-now-open-sauna-remains-closed"
+    used_for: "Parkgate sauna heater replacement awaiting delivery, separate steam-room reopening, and Delbrook designated among actual alternative dry-room sites. No equipment model or measured loss assumed."
+  - id: "harvia-duty"
+    type: "extension_guidance"
+    reference: "Harvia, FAQ about the energy consumption of sauna bathing, sections 1–2 and 4. https://www.harvia.com/en-US/ideas-and-trends/sustainability-and-safety/faq-about-the-energy-consumption-of-sauna-bathing/"
+    used_for: "Thermostatic element cycling, heating of air and fabric, stones and maintenance. Home-duration, duty assumptions, comfort and electrical consumption examples are not public use values."
+  - id: "harvia-club"
+    type: "handbook"
+    reference: "Harvia, Club K15G professional heater, HRKG150400, Technical Features and Weights. https://www.harvia.com/en/products/HRKG150400/club-k15g-150-kw-steel"
+    used_for: "Illustrative commercial electrical heater, external controller and stone inventory. No evidence that Delbrook installed this unit or used its specification values."
+  - id: "harvia-care"
+    type: "extension_guidance"
+    reference: "Harvia, 5 sauna maintenance tips, steps 2–5. https://www.harvia.com/en/ideas-and-trends/inspiration/5-sauna-maintenance-tips/"
+    used_for: "Examples of actual bench treatment, cleaner, re-stacking or renewal of stones, and bench upkeep. Study task and materials must be recorded."
+  - id: "vantaa-repair"
+    type: "official_guidance"
+    reference: "City of Vantaa, Kuusijärvi electric sauna refurbishment, planned scope and superseded schedule. https://www.vantaa.fi/en/topical/news/summer-season-passes-will-not-be-sold-kuusijarvi-electric-saunas-due-renovation"
+    used_for: "Different public electric site with heater, washroom, ventilation and lighting renewal scope. Verify actually installed assets. Do not transfer the planned reopening date or the equipment quantities."
+  - id: "kuusijarvi-access"
+    type: "extension_guidance"
+    reference: "Cafe Kuusijärvi, Saunat, Sähkösaunat. https://www.cafekuusijarvi.fi/saunat/"
+    used_for: "Nearby public electric route with distinct ticket, shower and change facilities, and separately accessed smoke rooms. It does not establish NVRC dry-use rules or actual duration."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:011dedce06751effe470b1bb83bddbac8c858f8c4cd499f1aa0b32900204b1e2"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7602"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7602
+          line: 57
+          column: 1
+        end:
+          offset: 11021
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The operator prepares a defined shared electric dry sauna under a public admission route and makes it available under the documented operating conditions. |\n| starting_condition_role | Entitlement permits entry. Reference output requires actual dry-room use and visit completion. Appropriate preparation, idle, shutdown and upkeep count as physical activities even when no participant finishes. |\n| product_classification_scope | Non-medical shared dry electric sauna service, a narrower subset of physical well-being. Other booked or freely available aquatic and spa products are separate. |\n| recursive_input_rule | Preserve dedicated and allocated common electricity scope, actual wash-room heat and water, site-supported materials, purchased maintenance or its components, attributable equipment and receiving treatment. Link physical coverage once. |\n| upstream_dataset_requirement | Use actual local electricity, compatible thermal and water source, identified heater and parts coverage, actual chemistry and material route and verified treatment. |\n| disclosure | Record room and control mode, actual visit and sample basis, operating conditions and energy states, common and dry-room flows, maintenance and disposal, coverage and observed uncertainties. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `main_dry_room_gate` | `completed_public_dry_sauna_visit` | Require actual public electric dry-room use, real exit, and match to room operation. Distinguish separate steam room, swimming and hot-tub services, medical care and private room hire. A facility pass records entitlement only. | `unsd-97230`; `nvrc-rules`; `nvrc-pools`; `nvrc-fees`; `nvrc-delbrook`; `kuusijarvi-access` |\n| `track_suitable_heat_and_shared_sources` | `dry_sauna_heater_electricity`; `dry_sauna_ventilation_electricity`; `dry_sauna_lighting_electricity`; `dry_sauna_combined_electricity`; `dry_sauna_shared_facility_electricity`; `dry_sauna_shower_electricity`; `dry_sauna_shower_thermal_energy` | Include eligible dedicated heating, actual thermal states and dry-room ventilation, normal opening, closing and care. Count related changing and wash-room support only by evidenced use. Do not attribute steam generation or pool equipment to the dry-room cohort. Document actual heat recovery and allocation only when measured and supported within the study model. | `nvrc-rules`; `nvrc-delbrook`; `nvrc-parkgate`; `harvia-duty`; `harvia-club` |\n| `actual_maintenance_and_water_routes` | `dry_sauna_shower_mains_water`; `dry_sauna_room_cleaning_water`; `dry_sauna_bench_cleaner`; `dry_sauna_heater_asset`; `replacement_sauna_resistance_element`; `replacement_dry_sauna_heater_stones`; `replacement_dry_sauna_bench_board`; `collected_dry_sauna_wash_wastewater`; `discarded_dry_sauna_heater_stones`; `discarded_dry_sauna_resistance_element` | Require actual shower and cleaning, identified separate parts or materials, wet-cleaning treatment and destination. Maintain the actual establishment's rule on water on heater stones. For outsourced service use an applicable complete upstream inventory or disjoint physical flows. Count directly discharged material only with verified substance and receiving compartment. | `nvrc-rules`; `nvrc-parkgate`; `harvia-care`; `harvia-duty`; `vantaa-repair` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 162
+              line: 8
+              column: 1
+            end:
+              offset: 207
+              line: 8
+              column: 46
+          text: "# Visit to a shared public electric dry sauna"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7602
+              line: 57
+              column: 1
+            end:
+              offset: 7623
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26472"
+      family: "allocation"
+      span:
+        start:
+          offset: 26472
+          line: 384
+          column: 1
+        end:
+          offset: 29166
+          line: 392
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `attribute_room_ready_and_failed_periods` | `completed_public_dry_sauna_visit`; `dry_sauna_heater_electricity`; `dry_sauna_ventilation_electricity`; `dry_sauna_lighting_electricity`; `dry_sauna_combined_electricity` | Assign dedicated loads directly by actual room and operating period. Keep opening preheat, controlled operation, empty and occupied intervals, readiness, attributable drying and cleaning, testing, interruptions and service recovery. Link a traceable transferred burden to a later completed visit or matching cohort once and remove it from the original pool. Keep zero-output periods and burden visible without dividing by zero. Where eligible activity is shared among materially different room or operating modes, subdivide by metered use or justified measured duty before normalization. | `nvrc-rules`; `nvrc-delbrook`; `nvrc-parkgate`; `harvia-duty` |\n| `apportion_actual_common_uses` | `dry_sauna_shared_facility_electricity`; `dry_sauna_shower_mains_water`; `dry_sauna_shower_electricity`; `dry_sauna_shower_thermal_energy`; `collected_dry_sauna_wash_wastewater` | Isolate actual dedicated circuits and water branches. Allocate residual shared change, shower, entry and climate-control loads by all service beneficiaries and a physical driver suited to the resource, such as observed shower volume or matched occupancy-time or serviced area-time. Record jointly served users without assigning one person's same use to multiple purposes. Check split and explicit unassigned remainder against common totals. Unrelated steam and pool loads remain outside. The admission price, purchased pass quantity and building size alone do not assign use. | `nvrc-pools`; `nvrc-rules`; `nvrc-delbrook`; `nvrc-fees` |\n| `allocate_life_and_upkeep` | `dry_sauna_heater_asset`; `replacement_sauna_resistance_element`; `replacement_dry_sauna_heater_stones`; `replacement_dry_sauna_bench_board`; `dry_sauna_room_cleaning_water`; `dry_sauna_bench_cleaner`; `discarded_dry_sauna_heater_stones`; `discarded_dry_sauna_resistance_element` | Use installed asset boundaries, previous and expected use and actual attributable current duty divided by comparable whole-life duty. Assign identified repair components and major renewal over their evidenced effective duty. Keep retained assets and reused stones in the installed inventory and use actual ordinary task quantities over compatible supported operation. Count separate treatment only outside already inclusive equipment or maintenance coverage. | `harvia-club`; `harvia-care`; `harvia-duty`; `nvrc-parkgate`; `vantaa-repair` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 162
+              line: 8
+              column: 1
+            end:
+              offset: 207
+              line: 8
+              column: 46
+          text: "# Visit to a shared public electric dry sauna"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26472
+              line: 384
+              column: 1
+            end:
+              offset: 26512
+              line: 384
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_42271"
+      family: "validation"
+      span:
+        start:
+          offset: 42271
+          line: 422
+          column: 1
+        end:
+          offset: 43985
+          line: 430
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_room_and_visit` | `completed_public_dry_sauna_visit` | Require identifiable electric dry room, non-medical shared public access, actual entry in eligible room conditions, completed visit and separation of repeat rounds, shutdown and non-output work. Disallow substitution with general facility admissions, any steam-room visit or a private session. | `unsd-97230`; `nvrc-pools`; `nvrc-rules`; `nvrc-fees`; `nvrc-delbrook` |\n| `validate_heat_allocation_and_meter_coverage` | `dry_sauna_heater_electricity`; `dry_sauna_ventilation_electricity`; `dry_sauna_lighting_electricity`; `dry_sauna_combined_electricity`; `dry_sauna_shared_facility_electricity`; `dry_sauna_shower_electricity`; `dry_sauna_shower_thermal_energy` | Check state boundaries, avoid same kWh for a whole feed and component, and reject a false displacement credit or assumed shared proportion or seasonal default based solely on ratings. Verify compatibility of district or purchased heat, own electrical heat, and any common fractions before calculating. | `nvrc-rules`; `nvrc-pools`; `nvrc-parkgate`; `harvia-duty`; `harvia-club` |\n| `validate_material_receiver_and_waste` | all water, asset, maintenance and waste exchanges | Demand actual identities and applicable equipment lifetimes, separate cleaning from shower flows where metered, document any unknown balance and treatment route, and show separately modeled receiver and reused parts. Reject conjectural cleaning, water ladling values or routine replacement doses inferred from household guidance. | `nvrc-rules`; `harvia-care`; `harvia-duty`; `nvrc-parkgate`; `vantaa-repair` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 162
+              line: 8
+              column: 1
+            end:
+              offset: 207
+              line: 8
+              column: 46
+          text: "# Visit to a shared public electric dry sauna"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 42271
+              line: 422
+              column: 1
+            end:
+              offset: 42293
+              line: 422
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "main_dry_room_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7602"
+      source_span:
+        start:
+          offset: 9051
+          line: 72
+          column: 1
+        end:
+          offset: 9435
+          line: 72
+          column: 385
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "track_suitable_heat_and_shared_sources"
+      identity_kind: "explicit"
+      unit_id: "normative_7602"
+      source_span:
+        start:
+          offset: 9436
+          line: 73
+          column: 1
+        end:
+          offset: 10171
+          line: 73
+          column: 736
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "actual_maintenance_and_water_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_7602"
+      source_span:
+        start:
+          offset: 10172
+          line: 74
+          column: 1
+        end:
+          offset: 11019
+          line: 74
+          column: 848
+    - pointer: "/allocation_rules/0"
+      rule_id: "attribute_room_ready_and_failed_periods"
+      identity_kind: "explicit"
+      unit_id: "normative_26472"
+      source_span:
+        start:
+          offset: 26585
+          line: 388
+          column: 1
+        end:
+          offset: 27458
+          line: 388
+          column: 874
+    - pointer: "/allocation_rules/1"
+      rule_id: "apportion_actual_common_uses"
+      identity_kind: "explicit"
+      unit_id: "normative_26472"
+      source_span:
+        start:
+          offset: 27459
+          line: 389
+          column: 1
+        end:
+          offset: 28310
+          line: 389
+          column: 852
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_life_and_upkeep"
+      identity_kind: "explicit"
+      unit_id: "normative_26472"
+      source_span:
+        start:
+          offset: 28311
+          line: 390
+          column: 1
+        end:
+          offset: 29164
+          line: 390
+          column: 854
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_room_and_visit"
+      identity_kind: "explicit"
+      unit_id: "normative_42271"
+      source_span:
+        start:
+          offset: 42366
+          line: 426
+          column: 1
+        end:
+          offset: 42801
+          line: 426
+          column: 436
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_heat_allocation_and_meter_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_42271"
+      source_span:
+        start:
+          offset: 42802
+          line: 427
+          column: 1
+        end:
+          offset: 43477
+          line: 427
+          column: 676
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_material_receiver_and_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_42271"
+      source_span:
+        start:
+          offset: 43478
+          line: 428
+          column: 1
+        end:
+          offset: 43983
+          line: 428
+          column: 506
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7602"
+      source_span:
+        start:
+          offset: 7602
+          line: 57
+          column: 1
+        end:
+          offset: 7623
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7602"
+      source_span:
+        start:
+          offset: 7651
+          line: 61
+          column: 1
+        end:
+          offset: 8978
+          line: 68
+          column: 208
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26472"
+      source_span:
+        start:
+          offset: 26472
+          line: 384
+          column: 1
+        end:
+          offset: 26512
+          line: 384
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_42271"
+      source_span:
+        start:
+          offset: 42271
+          line: 422
+          column: 1
+        end:
+          offset: 42293
+          line: 422
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:011dedce06751effe470b1bb83bddbac8c858f8c4cd499f1aa0b32900204b1e2"
+  generated_content_sha256: "sha256:6fb17f531682d1b8b5ebe61c45eb8d9a3dc08480319445f4c39e71b2b6cea442"

@@ -1,37 +1,81 @@
 schema_version: 1
-id: pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.other-post-production-services
+id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.other-post-production-services"
 title:
-  en-US: "Other post-production services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Commissioned encoding of a picture master into an HLS rendition set"
+  zh-CN: "画面母版转制 HLS 码率梯度包的受托编码服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "community-social-and-personal-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "96139"
     title: "Other post-production services"
-    mapping_type: exact
+    mapping_type: "narrower"
+updated_at_utc: "2026-12-10T07:00:03.100Z"
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  unresolved:
+    reference_product_flow_uuid:
+      reason_code: lookup_unavailable
+      explanation: "Public exchanged service identity unverified. The verified count property and group describe unit semantics independently."
+    inventory_flow_uuids:
+      - row_id: encoding_electricity
+        reason_code: lookup_unavailable
+        explanation: "No verified public flow for purchased grid electricity for hls encoding. Require matching role, technical identity, unit and supply boundary."
+      - row_id: purchased_encoding
+        reason_code: lookup_unavailable
+        explanation: "No verified public flow for purchased file-based cloud video transcoding job. Require matching role, technical identity, unit and supply boundary."
+      - row_id: encoder_server
+        reason_code: lookup_unavailable
+        explanation: "No verified public flow for physical compute server used for video encoding. Require matching role, technical identity, unit and supply boundary."
+      - row_id: encoder_accelerator
+        reason_code: lookup_unavailable
+        explanation: "No verified public flow for discrete video encoding accelerator card. Require matching role, technical identity, unit and supply boundary."
+      - row_id: encoding_scratch_ssd
+        reason_code: lookup_unavailable
+        explanation: "No verified public flow for solid-state drive for local hls processing storage. Require matching role, technical identity, unit and supply boundary."
+      - row_id: qc_electricity
+        reason_code: lookup_unavailable
+        explanation: "No verified public flow for purchased grid electricity for hls quality and handoff checks. Require matching role, technical identity, unit and supply boundary."
+      - row_id: staging_hosting
+        reason_code: lookup_unavailable
+        explanation: "No verified public flow for purchased temporary object storage for hls processing and delivery. Require matching role, technical identity, unit and supply boundary."
+      - row_id: file_transfer
+        reason_code: lookup_unavailable
+        explanation: "No verified public flow for purchased network transmission of hls order files. Require matching role, technical identity, unit and supply boundary."
+      - row_id: accepted_hls_set
+        reason_code: lookup_unavailable
+        explanation: "No verified public flow for accepted commissioned hls video rendition set encoding service. Require matching role, technical identity, unit and supply boundary."
+      - row_id: waste_encoding_ssd
+        reason_code: lookup_unavailable
+        explanation: "No verified public flow for spent solid-state drive sent for electronic waste treatment. Require matching role, technical identity, unit and supply boundary."
+    comparable_amount_ranges:
+      explanation: "No comparable site-qualified node loads, run duration, storage charge, equipment lifetime or network intensities were verified. Require physical observations by processing configuration and supplier boundaries."
+  source_limitations: "CoStar documents provider jobs and HLS output in a multi-format system. Neither the case nor technical references establish a specific customer acceptance, per-title compute, measured energy, hardware model or public generic intensity."

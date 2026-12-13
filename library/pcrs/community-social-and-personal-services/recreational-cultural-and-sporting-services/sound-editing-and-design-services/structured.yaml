@@ -1,10 +1,1574 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96137"
-  title: "Sound editing and design services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.sound-editing-and-design-services"
+  classification_refs: "CPC 3.0 96137 Sound editing and design services, narrower candidate scope"
+  covered_products: "Commissioned studio performance, recording and synchronized editing of agreed ordinary Foley cues for one specified locked live-action sequence, with a separately editable digital Foley handoff"
+  excluded_products: "Recording-only orders, live capture, marketed originals, analogue-only delivery, soundtrack mix/master, independent composition or licensing, ADR/dubbing, picture editing, format conversion alone and distribution"
+  representative_product: "Accepted synchronized editable Foley-only session with its linked media for a specified locked picture sequence"
+  production_route: "Picture intake and cue map, prep and performed recording, take edit and timing checks, secure digital delivery and acceptance"
+  market_state: "Client-accepted post-production service for downstream sound mixing, with the specified media accessible"
+functional_unit:
+  what: "Perform, record and edit the specified studio Foley cues to the client's locked picture sequence, and deliver a separate editable synchronized Foley-only session and linked media"
+  how_much: "One accepted and successfully handed-off Foley editorial service package for the specified sequence"
+  how_well: "Delivered session opens without missing contracted media, includes the agreed groups and cue coverage, matches the verified picture version, frame rate and start timecode, and meets the contracted playback, timing and technical criteria. Record actual timing tolerances and approved exceptions. Check that reference dialogue, guide audio and unrelated tracks cannot be mistaken for delivered Foley."
+  how_long_or_cycle: "From order-specific picture intake, preparation and cueing through both client technical/content acceptance and first successful handoff of the accepted version. Include actual re-takes, reconforming within the original scope, correction, QC and custody until both conditions hold."
+  reference_flow_link: "accepted_foley_package"
+system_boundary:
+  rules:
+    - rule_id: boundary_input
+      applies_to: "picture_intake"
+      rule: "Start with project-specific media receipt or preparatory work tied to the locked picture brief, whichever occurs first. Verify equivalence of guide/proxy, picture version, duration, timecode start and frame rate before cueing or capture. Record supplemental media, provisioning and any changes by revision."
+      source_ids:
+        - unsd-cpc-foley-post
+        - foleyfirst-cueing
+        - foley-craft-workflow
+    - rule_id: boundary_recording
+      applies_to: "foley_stage"
+      rule: "Include project-specific ordinary Foley performance, real prop preparation and setups, repeated takes and their recording in a sound stage against picture. Exclude live capture and standalone sound asset creation. If some cue groups are outsourced, identify supplied inputs and scope and count their production once."
+      source_ids:
+        - unsd-cpc-foley-post
+        - foleyfirst-project
+        - foley-craft-workflow
+    - rule_id: boundary_endpoints
+      applies_to: "sync_edit_delivery, digital_services"
+      rule: "Close after the later of client acceptance and first successful handoff of that accepted version. If the first package fails, include the documented correction and replacement. Include provider data custody, copies, retries, reviewed versions and storage needed until both criteria hold. Archive, repeated dissemination and downstream mixing after closure fall outside the studied delivery."
+      source_ids:
+        - foleyfirst-editorial
+        - foley-craft-workflow
+        - itu-l1410-ict
+    - rule_id: boundary_support
+      applies_to: "foley_stage, digital_services, shared_assets"
+      rule: "Include attributable operation and life shares of equipment, fixed studio support, props, electricity and actual evidence-supported supply/transport and disposal. Document any remaining material heat, cooling, refrigerants, room outfitting or temporary fixture burdens and their boundaries. Staff commuting and client's reception-side creative work after handoff are outside the service."
+      source_ids:
+        - pef-physical-allocation
+        - itu-l1410-ict
+    - rule_id: boundary_variant
+      applies_to: "sync_edit_delivery"
+      rule: "Sync edits and cue review that preserve the locked version stay in the same commission. Establish a separate scope for a subsequent replacement picture or final soundtrack integration. Allocate shared loads at the earliest available physical separation and compare equivalent definitions."
+      source_ids:
+        - foleyfirst-project
+        - foleyfirst-editorial
+        - pef-physical-allocation
+boundary_abstraction:
+  declared_starting_condition: "A contracted Foley scope and authorized locked digital picture or verified equivalent proxy with identified version, timebase and cue coverage."
+  starting_condition_role: "Existing client-supplied creative inputs guide timing and content. Their original creation is outside the foreground Foley production scope."
+  product_classification_scope: "Sound-to-picture Foley recording and synchronized editorial service, independently delivered before downstream mixing"
+  recursive_input_rule: "Link physical props and surfaces, consumables, equipment, utility supply, storage, transmission, and actual waste treatment to matching background or supplier inventories. Purchased subservices replace their same covered physical load only where coverage is verified."
+  upstream_dataset_requirement: "Match grid, site and product vintage, composition, equipment and lifetime, digital provider/location and activity boundaries, and disposal destination. Existing picture and guide files carry no newly commissioned upstream creative production."
+  disclosure: "State regions, recorded operating windows, title and version (or anonymized IDs), staff/contractor boundary, authorized handling, period closures, and unresolved data or selection gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted synchronized Foley editorial service for one locked picture sequence"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Client commission and sequence ID"
+    - "locked picture version and timecode origin"
+    - "frame rate and length"
+    - "commissioned cue groups and count with exceptions"
+    - "editable layout and link completeness"
+    - "channel layout and media format/sample-rate/bit-depth"
+    - "timing criteria and results"
+    - "studio and period"
+    - "studio performance and edit routes"
+    - "storage and delivery mode"
+    - "accepted package version and acceptance/handoff evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_delivered_service
+    applies_to: "accepted_foley_package"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "One unique item per commissioned sequence and accepted specified delivery. Neither media grouping, repeated transfers nor rework generates extra items."
+  - id: time_and_volume_basis
+    applies_to: "hosted_foley_storage, wan_transfer"
+    required_property_ref:
+      name: "Digital volume and occupancy"
+      uuid: ""
+    required_unit: "GB h for storage, GB for transfer"
+    rule: "Use measured retained data volume over each occupied time interval for storage and actual bytes transferred for network load. State decimal or binary units and convert each only once. Record replication and transfer retries without duplicate path segments."
+  - id: electrical_boundary
+    applies_to: "prep_power, stage_power, edit_power, local_storage_power, room_grid_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use wall or circuit meter readings on documented measurement windows. Record operation, idle and included support. Reconcile parent and branch meters before splitting loads. Use measured device duty and power only when directly metering the whole event is impractical."
+  - id: physical_prop_basis
+    applies_to: "paper_prop, gravel_bed_input, used_paper_prop, spent_gravel_bed"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record net quantities on a comparable collected or as-used basis, with tare and condition. Return intact props to inventory, and reconcile consumed, transferred and in-stock quantities."
+process_map:
+  - id: picture_intake
+    name: "Locked picture receipt and cueing"
+    inclusion: "required"
+    inclusion_condition: "Receive referenced and authorized material, validate timebase and map the required cue groups before performances."
+    role: "project input and prep"
+    quantitative_reference: "per reference flow"
+  - id: foley_stage
+    name: "Prop preparation and studio Foley recording"
+    inclusion: "required"
+    inclusion_condition: "Prepare the documented physical props and surfaces, record time-aligned performed cues and retakes, retain signed capture metadata."
+    role: "performed sound capture"
+    quantitative_reference: "per reference flow"
+  - id: sync_edit_delivery
+    name: "Picture-synchronized edit, review and handoff"
+    inclusion: "required"
+    inclusion_condition: "Edit chosen takes, verify timing, track group and media completeness, and record acceptance and first successful handoff."
+    role: "reference service output"
+    quantitative_reference: "per reference flow"
+  - id: digital_services
+    name: "Project storage and transmission"
+    inclusion: "required"
+    inclusion_condition: "Log actual local and external digital resources from preparation through closure and separate each purchased or measured path."
+    role: "producer-side custody and transfer"
+    quantitative_reference: "per reference flow"
+  - id: shared_assets
+    name: "Studio infrastructure and reusable equipment"
+    inclusion: "required"
+    inclusion_condition: "Physically allocate enabling operation, equipment life and waste handling to the qualifying commission."
+    role: "capital and facility support"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: picture_intake
+    label: "Locked picture receipt and cueing"
+    inputs:
+      product:
+        - row_id: locked_picture_in
+          role: "Client-supplied locked picture reference package"
+          name: "Client-supplied locked picture reference package"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Register each accepted source reference package with version and verified timebase. A proxy with unchanged timeline is a representation of the same input. Track failed intake attempts in operational resource records. The package is pre-existing; carry only custody and processing burdens required by the Foley brief."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_picture."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_picture
+              source_ids:
+                - unsd-cpc-foley-post
+                - foleyfirst-cueing
+            ranges: []
+        - row_id: prep_power
+          role: "Delivered grid electricity for media preparation and cueing"
+          name: "Delivered grid electricity for media preparation and cueing"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Apply when grid-supplied. Meter picture ingest, playback, and spotting workstation and monitor activity. Reconcile devices shared with recording or edit so a common meter reading is partitioned only once."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_prep."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prep
+              source_ids:
+                - foleyfirst-cueing
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: foley_stage
+    label: "Prop preparation and studio Foley recording"
+    inputs:
+      product:
+        - row_id: stage_power
+          role: "Delivered grid electricity for Foley performance and recording equipment"
+          name: "Delivered grid electricity for Foley performance and recording equipment"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use on grid supply. Meter the performance playback system, powered microphone chain, audio interface, capture computer and monitoring at the outlet or circuit. Include setup, tests, repeated takes and attributable standby; separately metered support follows its own ledger."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_stage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_stage
+              source_ids:
+                - foley-craft-workflow
+            ranges: []
+        - row_id: paper_prop
+          role: "Uncoated paper stock used as a Foley prop"
+          name: "Uncoated paper stock used as a Foley prop"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include net mass of actual uncoated paper consumed to perform cues when used. Document unconsumed issue returns, wet or other grades separately, and the actual supplier and waste routes. Cue sheets printed for studio use are a separate activity if material."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_paper."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - foleyfirst-cueing
+            ranges: []
+        - row_id: gravel_bed_input
+          role: "Loose gravel supplied for a Foley walking surface"
+          name: "Loose gravel supplied for a Foley walking surface"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for actual loose gravel addition or wear replacement when measured. Allocate a retained mobile bed over evidenced uses; transfer retained fill back to stock. Separate other textures and actual quantity changes."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_gravel."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gravel
+              source_ids:
+                - foley-craft-workflow
+            ranges: []
+        - row_id: subcontracted_foley_group
+          role: "Purchased performed-and-recorded Foley cue group"
+          name: "Purchased performed-and-recorded Foley cue group"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include only for an individually specified cue subset supplied by another studio in the same Foley commission. Verify contract scope, physical assets and delivery/transport coverage. Include subcontract workloads once, with an explicit missing entry if unavailable."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_subtask."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_subtask
+              source_ids:
+                - foleyfirst-project
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: used_paper_prop
+          role: "Separately collected used uncoated paper Foley prop"
+          name: "Separately collected used uncoated paper Foley prop"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If actually sorted as a distinct outbound stream, weigh net used prop paper and match its destination. Where transferred within a mixed load, treat that mixed stream as one measured route with paper fraction observations."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_paper_out."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper_out
+              source_ids:
+                - foleyfirst-cueing
+            ranges: []
+        - row_id: spent_gravel_bed
+          role: "Removed gravel from an exhausted Foley surface"
+          name: "Removed gravel from an exhausted Foley surface"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record net measured mass actually discarded after surface retirement. Intact recovered fill returned to the prop store is internal stock. Link actual collection/transport and treatment."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_gravel_out."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gravel_out
+              source_ids:
+                - foley-craft-workflow
+            ranges: []
+      elementary:
+        []
+  - id: sync_edit_delivery
+    label: "Picture-synchronized edit, review and handoff"
+    inputs:
+      product:
+        - row_id: edit_power
+          role: "Delivered grid electricity for Foley editorial and QC"
+          name: "Delivered grid electricity for Foley editorial and QC"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use on grid supply. Meter or subdivide the editing computer, video playback, monitoring and conditional package export/check from actual projects. Capture unsuccessful edits and re-exports before closure. Do not add workload proxy energy to already metered wall draws."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_edit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_edit
+              source_ids:
+                - foleyfirst-editorial
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_foley_package
+          role: "Accepted synchronized Foley editorial service for one locked picture sequence"
+          name: "Accepted synchronized Foley editorial service for one locked picture sequence"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count unique accepted editable package once with final revision, verified picture sync, openable linked media, cue scope and first successful handoff of the accepted version. Record both endpoints even if they occur in either order."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_accepted
+              source_ids:
+                - foleyfirst-project
+                - foleyfirst-editorial
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: digital_services
+    label: "Project storage and transmission"
+    inputs:
+      product:
+        - row_id: local_storage_power
+          role: "Delivered grid electricity for local project storage"
+          name: "Delivered grid electricity for local project storage"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include dedicated local storage and backup equipment not in workstation meters. If a shared NAS is used, allocate power by physically related occupancy and IO where useful, retaining measured idle allocation. Idle or copied data are not additional service items."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_local_disk."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_local_disk
+              source_ids:
+                - itu-l1410-ict
+            ranges: []
+        - row_id: hosted_foley_storage
+          role: "Purchased hosted storage for project audio and picture media"
+          name: "Purchased hosted storage for project audio and picture media"
+          flow_type: "product"
+          property_unit: "Data capacity over time / GB h"
+          description: "Use for storage held outside the producing studio through the close of both endpoints. Use actual occupancy and retention through closure; include traceable replicas by provider convention. Link documented provider boundary and actual region rather than assigning a default kWh per byte. Scope any transfer embedded in the supplier inventory."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_cloud_store."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cloud_store
+              source_ids:
+                - itu-l1410-ict
+            ranges: []
+        - row_id: wan_transfer
+          role: "Purchased wide-area network transfer of project media"
+          name: "Purchased wide-area network transfer of project media"
+          flow_type: "product"
+          property_unit: "Transferred data volume / GB"
+          description: "Track actual uploads and downloads attributable to intake, work, reviews, successful handoff and failed retries through closure. Remove duplicated logs of the same transfer along included legs and distinguish onsite LAN electricity, provider egress and endpoint coverage."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_network."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_network
+              source_ids:
+                - itu-l1410-ict
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: shared_assets
+    label: "Studio infrastructure and reusable equipment"
+    inputs:
+      product:
+        - row_id: sound_mic
+          role: "Professional condenser microphone for Foley capture"
+          name: "Professional condenser microphone for Foley capture"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use when actual condenser equipment is deployed. Attribute a compatible life share by use hours or sessions; check whether a purchased stage package already includes the same hardware. Link substitute hardware classes separately when used."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mic."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mic
+              source_ids:
+                - foley-craft-workflow
+                - itu-l1410-ict
+            ranges: []
+        - row_id: audio_interface
+          role: "External digital audio interface for Foley recording"
+          name: "External digital audio interface for Foley recording"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate actual installed interface use and maintenance over consistent service-life duty. Count an integrated interface only within the supplied device dataset unless separately replaced."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_interface."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_interface
+              source_ids:
+                - foley-craft-workflow
+                - itu-l1410-ict
+            ranges: []
+        - row_id: workstation
+          role: "Digital audio workstation computer"
+          name: "Digital audio workstation computer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate actual computer lifetime by logged shared-duty or dedicated occupancy over life under the same basis. Link capture and edit use of one physical device by asset ID and count its bill of materials once."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_daw."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_daw
+              source_ids:
+                - foleyfirst-editorial
+                - itu-l1410-ict
+            ranges: []
+        - row_id: local_disk
+          role: "Local solid-state project storage drive"
+          name: "Local solid-state project storage drive"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use only for a separate SSD not already inside the workstation or purchased storage service. Attribute its life by physically meaningful recorded utilization, available capacity-hours or occupancy with a consistent denominator across recipients."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_disk_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_disk_life
+              source_ids:
+                - itu-l1410-ict
+            ranges: []
+        - row_id: paired_foley_shoes
+          role: "Reusable pair of Foley footwear"
+          name: "Reusable pair of Foley footwear"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include the actual prop footwear as a use share by matched deployments over the pair life. Record material and reuse condition. Represent other durable props individually when significant; keep personal clothing outside unless specifically used as performance material."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_shoes."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_shoes
+              source_ids:
+                - foleyfirst-cueing
+                - foley-craft-workflow
+            ranges: []
+        - row_id: cotton_foley_cloth
+          role: "Reusable cotton cloth prop for clothing Foley"
+          name: "Reusable cotton cloth prop for clothing Foley"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include only actual identified cotton cloth used as the sound-producing object, with documented composition and repeated use. Attribute the share over compatible deployments and track washing, loss or discard when observed. Personal workwear remains outside this row."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_cloth."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cloth
+              source_ids:
+                - foley-craft-workflow
+                - pef-physical-allocation
+            ranges: []
+        - row_id: wood_foley_surface
+          role: "Reusable wooden Foley walking panel"
+          name: "Reusable wooden Foley walking panel"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include the life share of a reusable removable wooden panel where used. Record its build and reuse; fixed acoustic stage construction or permanent flooring stays with the corresponding facility asset. Include separate replacement stock as actually used."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_panel."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_panel
+              source_ids:
+                - foleyfirst-cueing
+                - foley-craft-workflow
+            ranges: []
+        - row_id: room_grid_power
+          role: "Delivered grid electricity for Foley studio common operation"
+          name: "Delivered grid electricity for Foley studio common operation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Allocate attributable studio lighting, fans, grid-supplied HVAC and shared support after removing separately measured project loads. Use physically relevant coverage, not sound file length. If another energy carrier is used, split it as its actual carrier."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_room."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_room
+              source_ids:
+                - pef-physical-allocation
+                - itu-l1410-ict
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: mixed_foley_prop_waste
+          role: "Mixed discarded Foley performance props"
+          name: "Mixed discarded Foley performance props"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When props are transferred as one actual mixed dry waste stream, weigh it once and disclose material makeup and receiver. No separate output for its constituent paper or gravel unless separately transferred."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mixed_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mixed_waste
+              source_ids:
+                - foley-craft-workflow
+            ranges: []
+        - row_id: retired_storage_drive
+          role: "Separately retired solid-state project storage drive"
+          name: "Separately retired solid-state project storage drive"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When replacement and retirement are separately in scope, record weighed retired SSD equipment and documented secure handling and recovery route. Do not count a second retirement if the background equipment dataset or a provider inventory includes it."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_drive_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_drive_waste
+              source_ids:
+                - itu-l1410-ict
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_commission
+    applies_to: "closed orders and shared jobs"
+    rule: "Record the actual order, picture version, cue groups, issue resolution and acceptance. Directly attribute work, storage, transfer and props to the relevant commission. Same-scope replacement takes, unusable edits, re-exports and transfer retries remain part of that commission. If started eligible jobs fail terminally, attribute measured burdens to the compatible productive cohort reaching closure, using site, route, time and workload evidence. Keep jobs in progress and other products separate and reconcile carryovers."
+    source_ids:
+      - foleyfirst-editorial
+      - pef-physical-allocation
+  - rule_id: allocate_stage
+    applies_to: "stage, room energy and support"
+    rule: "Divide independently metered capture and preparation first. Assign shared stage energy in compatible use intervals using active metered equipment operation or occupied stage time where similar measured loads support it. Allocate common climate service by the actual zones and HVAC operating periods with measured or validated related driver, such as conditioned area-hours for comparable zones. Keep idle/setup energy assigned consistently or disclose the measured remainder."
+    source_ids:
+      - foley-craft-workflow
+      - pef-physical-allocation
+  - rule_id: allocate_digital
+    applies_to: "shared workstations, storage and transfer"
+    rule: "Subdivide accessible task measurements. For unsplit computing or shared IO use recorded active device time or measured operation dependency. For storage split operational and manufacturing allocations where warranted, using allocated capacity-time and validated IO for dynamic work. Assign network activity by traffic at the stated actual boundary and reconcile shared providers with any inclusive bundles. A meter already covering the task requires no additional workload energy for the same device."
+    source_ids:
+      - itu-l1410-ict
+      - pef-physical-allocation
+  - rule_id: allocate_asset_life
+    applies_to: "capture, edit and reusable stage equipment"
+    rule: "Express the share of each actual asset or prop as project use divided by documented total lifetime use on a consistent driver. Separate serial/model and maintenance. Choose time, capacity-time or recorded uses by device/prop type and verify use coverage and asset attribution. Match life cycle profiles to the supplied bill of materials. Use observed life histories or documented scenarios with uncertainty rather than an assumed universal asset life. Account for production and end-of-life once."
+    source_ids:
+      - itu-l1410-ict
+      - pef-physical-allocation
+  - rule_id: allocate_physical_props
+    applies_to: "stage materials and waste"
+    rule: "Specify only actual prop use and condition. Recognize borrowing/return, durable or re-used stock and consumed quantity as distinct events. Normal cue variants and unused takes do not create another product. Route discarded materials by actual receiver and avoid assumed avoided-product credits."
+    source_ids:
+      - foleyfirst-cueing
+      - foley-craft-workflow
+      - pef-physical-allocation
+  - rule_id: allocate_components
+    applies_to: "contractor and commissioned deliveries"
+    rule: "A separated subset purchased from another studio is an input to the whole accepted Foley service. Use the supplier inventory once where technically and geographically suitable. Segregate client's existing sound elements and any separate co-delivered service with physical activity records. Track dedicated materials and files at receipt, handover and discard without assigning the pre-existing source production again."
+    source_ids:
+      - unsd-cpc-foley-post
+      - foleyfirst-project
+      - pef-physical-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_picture
+      process_id: "picture_intake"
+      flow_role: "Client-supplied locked picture reference package"
+      record_type: "version receipt and cue brief"
+      raw_fields: "Order, client authorized files, picture hash/version, locked runtime, frame rate, start timecode, group and exceptions"
+      collection_method: "Reconcile delivery checksum and timeline or verify equivalent proxy, timebase and media permissions. Register actual receipt retries and any changed picture."
+      unit: "item"
+      frequency: "Per accepted source and revision"
+      temporal_coverage: "Receipt window through validated scope"
+      site_scope: "Producing studio intake boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Approved commissioning brief, version/hash and cue map"
+    - protocol_id: cp_prep
+      process_id: "picture_intake"
+      flow_role: "Delivered grid electricity for media preparation and cueing"
+      record_type: "meter and workstation log"
+      raw_fields: "Branch, meter period, asset ID, preparation tasks, playback, marker edits, idle state"
+      collection_method: "Measure intake and spotting activities at matched device or branch; reconcile overlap with capture and editorial."
+      unit: "kWh"
+      frequency: "Per meter window and brief"
+      temporal_coverage: "Validated order and preparation interval"
+      site_scope: "Ingest and cueing workstations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified device boundaries, meter calibration and scope linkage"
+    - protocol_id: cp_stage
+      process_id: "foley_stage"
+      flow_role: "Delivered grid electricity for Foley performance and recording equipment"
+      record_type: "stage meter and take log"
+      raw_fields: "Asset chain, picture/cue IDs, take and setup durations, failures, allocation window and measured electricity"
+      collection_method: "Meter the outlet or circuit through stage setup, takes, standby and transfer to edit. Where shared, record synchronized duty and distinguish separately metered facilities."
+      unit: "kWh"
+      frequency: "Per booking/take window"
+      temporal_coverage: "All required capture and correction windows with same locked cut"
+      site_scope: "Actual Foley studio chain"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stage log, audio metadata and electricity reconciliation"
+    - protocol_id: cp_paper
+      process_id: "foley_stage"
+      flow_role: "Uncoated paper stock used as a Foley prop"
+      record_type: "prop issue and net weighing"
+      raw_fields: "Paper grade and lot, issued and returned mass, actual consumption and waste route"
+      collection_method: "Weigh actual uncoated paper issued less intact returns. Cross-check material kept for reuse and resulting separate or mixed loads."
+      unit: "kg"
+      frequency: "Per prop batch"
+      temporal_coverage: "Study orders and associated inventory balances"
+      site_scope: "Producer prop store and stage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual procurement, tare and issue-to-waste reconciliation"
+    - protocol_id: cp_gravel
+      process_id: "foley_stage"
+      flow_role: "Loose gravel supplied for a Foley walking surface"
+      record_type: "surface build and opening/closing stock"
+      raw_fields: "Surface ID, aggregate type, dry/as-used condition, net addition, returned fill and actual use counts"
+      collection_method: "Use calibrated net weights of actual new or loss replacement material. Track retained stock separately from inputs counted through documented reuse."
+      unit: "kg"
+      frequency: "Per build/refill/reclaim event"
+      temporal_coverage: "Complete surface use and recreation cycle or explicit stock carryover"
+      site_scope: "Representative loose gravel bed only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Procurement and tared balance with reuse counts"
+    - protocol_id: cp_subtask
+      process_id: "foley_stage"
+      flow_role: "Purchased performed-and-recorded Foley cue group"
+      record_type: "supplier order and activity scope"
+      raw_fields: "Vendor, cue group scope, delivered recordings, paid activity, coverage of site energy and delivery, omissions"
+      collection_method: "Match contracted subtask ID and media manifest. Verify provider inventory support and overlap with lead studio electricity, transport and digital service."
+      unit: "item"
+      frequency: "Per subcontract group"
+      temporal_coverage: "Linked actual work through integrated closure"
+      site_scope: "External Foley stage and covered delivery"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier receipts, acceptance scope and energy boundary proof"
+    - protocol_id: cp_paper_out
+      process_id: "foley_stage"
+      flow_role: "Separately collected used uncoated paper Foley prop"
+      record_type: "separate collection and tared mass"
+      raw_fields: "Stream ID, paper grade/condition, tare, net transfer and receiver"
+      collection_method: "Weigh only actually isolated discarded paper transferred to the recipient. Reconcile unconsumed props and paper within separately weighed mixed waste."
+      unit: "kg"
+      frequency: "Per separate collection"
+      temporal_coverage: "Related receipt, holding and outward transfer dates"
+      site_scope: "Separately handled studio prop paper"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual weigh ticket and recipient route"
+    - protocol_id: cp_gravel_out
+      process_id: "foley_stage"
+      flow_role: "Removed gravel from an exhausted Foley surface"
+      record_type: "retired surface material and manifest"
+      raw_fields: "Surface ID, exhausted material split, reuse return, tare, net waste and treatment destination"
+      collection_method: "Weigh only fill leaving reusable stock and delivered to waste. Compare against measured surface build and retirement and any material in mixed collection."
+      unit: "kg"
+      frequency: "Per retirement or replacement load"
+      temporal_coverage: "Study demand plus linked retirement evidence"
+      site_scope: "Separately managed spent loose surface material"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Final net mass and actual transport/treatment record"
+    - protocol_id: cp_edit
+      process_id: "sync_edit_delivery"
+      flow_role: "Delivered grid electricity for Foley editorial and QC"
+      record_type: "task and power logs"
+      raw_fields: "Machine and circuit, session/version, cue edits, QC exports, playback, metered runtime, rework and power"
+      collection_method: "Measure idle and active intervals assigned to each actual edit/QC job. Track reused machines and failed exports in the next packet's provenance."
+      unit: "kWh"
+      frequency: "Per edit or QC session"
+      temporal_coverage: "All reviews and rework through both endpoints"
+      site_scope: "Audio edit, preview and export equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched device log, export trace and calibrated power data"
+    - protocol_id: cp_accepted
+      process_id: "sync_edit_delivery"
+      flow_role: "Accepted synchronized Foley editorial service for one locked picture sequence"
+      record_type: "package manifest and acceptance register"
+      raw_fields: "Client commission, cue coverage, sequence version, timeline, technical format, package revision, accepted contents, acceptance and successful handoff dates"
+      collection_method: "Inspect media relink/playback and cue timing against picture under contract, then bind the successful transfer and acceptance to the same version or prove identical accepted media."
+      unit: "item"
+      frequency: "Per transfer, review and final acceptance"
+      temporal_coverage: "From documented intake to joint closure, including reopened same-scope cases"
+      site_scope: "Eligible one-sequence Foley editorial output"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Handoff and acceptance records, track list, QC observations and hash"
+    - protocol_id: cp_local_disk
+      process_id: "digital_services"
+      flow_role: "Delivered grid electricity for local project storage"
+      record_type: "storage meter, occupancy and IO"
+      raw_fields: "Drive or NAS ID, powered periods, logically retained capacities, activity counts, meter scope and idle"
+      collection_method: "Use meter-supported duty capture and actual occupancy/IO logs, compare against workstation and facility meters. Record local replication purpose."
+      unit: "kWh"
+      frequency: "Per storage measurement window"
+      temporal_coverage: "Before closure of acceptance and successful handoff"
+      site_scope: "Actual local storage outside other meters"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter boundaries, occupancy and read/write history and cut-off"
+    - protocol_id: cp_cloud_store
+      process_id: "digital_services"
+      flow_role: "Purchased hosted storage for project audio and picture media"
+      record_type: "tenant audit and supplier scope"
+      raw_fields: "Resource region, period, path ID, observed GB and hours, protection/replicas, count and internal transfer inclusions"
+      collection_method: "Read timestamped tenant volumes and storage/retention records; follow provider replica and overhead accounting. Verify whether transfer and server life are inside the supplied inventory."
+      unit: "GB h"
+      frequency: "Per occupancy window or billed interval"
+      temporal_coverage: "Relevant verified inventories and actual end of both endpoints"
+      site_scope: "Purchased storage territory and service partition"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter/tenant evidence, region, supplier scope and retention record"
+    - protocol_id: cp_network
+      process_id: "digital_services"
+      flow_role: "Purchased wide-area network transfer of project media"
+      record_type: "managed traffic counters"
+      raw_fields: "Path and job, upload/download, timing, transmitted bytes, retry/handoff, sender-receiver overlap, covered provider services"
+      collection_method: "Reconcile transfers by unique event and provider boundary. Count total attributable actual traffic including retries, documenting management overhead if inside the measured service."
+      unit: "GB"
+      frequency: "Per transfer and billed period"
+      temporal_coverage: "Ingress and completion through both endpoints"
+      site_scope: "Actual network sections excluding a duplicate local WAN service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traffic records, supplier inclusions and acceptance/drop results"
+    - protocol_id: cp_mic
+      process_id: "shared_assets"
+      flow_role: "Professional condenser microphone for Foley capture"
+      record_type: "equipment register and capture duty"
+      raw_fields: "Mic identity and technology, stage use and lifetime duty, repairs and phase retirement"
+      collection_method: "Register microphone use by actual capture bookings, including tests. Document reference model and life use basis, even if the same units serve additional routes."
+      unit: "item"
+      frequency: "Per recording booking and asset review"
+      temporal_coverage: "Record duty history and estimate basis if not retired"
+      site_scope: "Compatible microphone stock"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Model/asset list, capture sheets and maintenance history"
+    - protocol_id: cp_interface
+      process_id: "shared_assets"
+      flow_role: "External digital audio interface for Foley recording"
+      record_type: "device inventory and meter links"
+      raw_fields: "Model and separate/integrated status, capture duties, lifetime duty, service and replacement"
+      collection_method: "Log actual use with recording sessions and reconcile component boundaries against purchased recorder or stage equipment inventories."
+      unit: "item"
+      frequency: "Per capture window and service event"
+      temporal_coverage: "Tracked use and comparable total lifetime"
+      site_scope: "Installed separate digital audio interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Fixed asset source, maintenance and later disposal log"
+    - protocol_id: cp_daw
+      process_id: "shared_assets"
+      flow_role: "Digital audio workstation computer"
+      record_type: "computer duty and lifetime allocation"
+      raw_fields: "Asset serial, purpose, activity durations, allocation share, system lifetime and replacement"
+      collection_method: "Reconcile studio take and edit workstation records to one asset inventory; assign actual compatible duty or measured utilization and check its life basis."
+      unit: "item"
+      frequency: "Per relevant task and replacement"
+      temporal_coverage: "Track operating shift and total life use windows"
+      site_scope: "Locally used editing/capture machines"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset serial, usage, service and acquisition histories"
+    - protocol_id: cp_disk_life
+      process_id: "shared_assets"
+      flow_role: "Local solid-state project storage drive"
+      record_type: "drive capacity and life history"
+      raw_fields: "Drive ID, capacity/time occupancy, allocation driver, writes where relevant, replacement and reuse"
+      collection_method: "Log the standalone drive's capacity and project occupancy during its documented service life, and attribute any distinct lifetime wear driver without repeating storage operations."
+      unit: "item"
+      frequency: "Per capacity window and replacement"
+      temporal_coverage: "Operational storage span and lifetime history"
+      site_scope: "Separate on-site SSD devices"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Lifecycle profile, measured occupancy and replacement records"
+    - protocol_id: cp_shoes
+      process_id: "shared_assets"
+      flow_role: "Reusable pair of Foley footwear"
+      record_type: "reusable prop inventory and duty"
+      raw_fields: "Pair ID, material, scenes/use times, rental/owned status, reuse count, lifetime or retirement"
+      collection_method: "Use the paired footwear register linked to actual cue records and track issue/return and retirement separately."
+      unit: "item"
+      frequency: "Per deployment and prop replacement"
+      temporal_coverage: "Uses through matching pair lifetime or scenario"
+      site_scope: "Actual Foley prop footwear"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Prop log, reuse data, purchase or rental scope and disposal"
+    - protocol_id: cp_cloth
+      process_id: "shared_assets"
+      flow_role: "Reusable cotton cloth prop for clothing Foley"
+      record_type: "identified textile prop and repeat use"
+      raw_fields: "Prop ID, actual fabric composition, recordings using it, washes, retirements and lifetime uses"
+      collection_method: "Link the cotton prop registration to each actual cue group. Track cleaned, re-used and retired stock apart from any single-use fabric."
+      unit: "item"
+      frequency: "Per issue and textile batch review"
+      temporal_coverage: "Observed successive deployments and compatible life or scenario"
+      site_scope: "Cotton cloth used as a sound prop"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Composition proof, cue sheets and reuse/retirement log"
+    - protocol_id: cp_panel
+      process_id: "shared_assets"
+      flow_role: "Reusable wooden Foley walking panel"
+      record_type: "equipment build bill and use log"
+      raw_fields: "Panel ID, build type/material, redeployments, lifetime deployments, repairs and end of life"
+      collection_method: "Track actual removable surface deployments and replacements. Keep permanent facility flooring and one-time build supplies in matched separate accounts."
+      unit: "item"
+      frequency: "Per session/panel cycle and maintenance"
+      temporal_coverage: "Panel life evidence includes all use routes"
+      site_scope: "Reusable timber panel not already in studio asset"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Panel bill, actual deployment counts and treatment"
+    - protocol_id: cp_room
+      process_id: "shared_assets"
+      flow_role: "Delivered grid electricity for Foley studio common operation"
+      record_type: "building meters and submeter balance"
+      raw_fields: "Zone, room occupancy, conditioning hours, electrical demand and coincident demands"
+      collection_method: "Reconcile common utilities with all measured branch loads. Use documented physical attribution to the served studio portion, separating other services and any material unassigned demand."
+      unit: "kWh"
+      frequency: "Per bill cycle and site observations"
+      temporal_coverage: "Include coincident idle and occupied stages"
+      site_scope: "Shared systems at same studio location"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Main meter, zone maps and actual measured basis"
+    - protocol_id: cp_mixed_waste
+      process_id: "shared_assets"
+      flow_role: "Mixed discarded Foley performance props"
+      record_type: "mixed material disposal and weighing"
+      raw_fields: "Container, included constituents, net mass, tare, receiver and rejected fractions"
+      collection_method: "Record net mass and actual carrier/receiving pathway for inseparable mixed stream once. Check any sorted constituents against separate measured transfers."
+      unit: "kg"
+      frequency: "Per mixed waste manifest"
+      temporal_coverage: "Actual job waste, even when collected after digital closure"
+      site_scope: "Documented mixed prop stream from fixed studio"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Disposal slips and specimen composition check"
+    - protocol_id: cp_drive_waste
+      process_id: "shared_assets"
+      flow_role: "Separately retired solid-state project storage drive"
+      record_type: "retirement and authorized handling"
+      raw_fields: "Asset ID, net mass, secure custody/erasure record if applicable, actual receiver, upstream overlap"
+      collection_method: "Match weighed retirement to the project allocation and real service handling delivered. Omit duplicate embedded capital end-of-life inventory."
+      unit: "kg"
+      frequency: "Per asset retirement"
+      temporal_coverage: "Full linked asset service and retirement record"
+      site_scope: "Separately transferred solid-state media"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset history, receiver record and supplier scope"
+  calculation_rules:
+    - id: count_closed_packages
+      applies_to: "accepted_foley_package"
+      rule: "Let N be the number of unique eligible commissioning units for which acceptance and successful first handoff are recorded for the same locked sequence and accepted revision. A hotfix required by the original brief stays on the same unit. N must be positive and finite."
+      inputs:
+        - "Closure ledger"
+        - "locked versions"
+        - "cue coverage and approved handoff"
+      output: "N accepted service items"
+      source_ids:
+        - foleyfirst-project
+        - foleyfirst-editorial
+    - id: normalize_foley_exchange
+      applies_to: "all inventory rows"
+      rule: "Divide each attributed non-reference exchange total by N for the closed comparable cohort. The numerator contains direct physical quantities and verified allocated shares plus compatible failed or aborted work attributable to these outputs. Do not move observed quantities between unmatched periods or projects."
+      inputs:
+        - "Recorded direct quantities"
+        - "allocation shares"
+        - "failure ledger"
+        - "carry-ins and N"
+      output: "Actual quantity per reference flow"
+      source_ids:
+        - pef-physical-allocation
+    - id: distribute_shared
+      applies_to: "prep_power, stage_power, edit_power, local_storage_power, room_grid_power"
+      rule: "Subtract directly subdivided measured activities from the common source total. Multiply the physically matched remaining load by eligible driver share over the sum of all simultaneous or sequential beneficiaries served by that load. Preserve separately disclosed unassigned balances and maintain measured conservation."
+      inputs:
+        - "Meter window"
+        - "loads already direct"
+        - "physical use drivers for all services"
+      output: "Attributed utility loads before normalization"
+      source_ids:
+        - pef-physical-allocation
+        - itu-l1410-ict
+    - id: size_digital_services
+      applies_to: "local_storage_power, hosted_foley_storage, wan_transfer"
+      rule: "For external storage sum occupied GB multiplied by the corresponding hours of retention for each eligible data population per provider convention. For transfer sum actual measured GB of legally accessible scoped paths and transfer attempts, removing duplicate accounting per included network segment. Use these observed quantities as inventory drivers only over their documented scope."
+      inputs:
+        - "Media and copy custody"
+        - "billed time/size"
+        - "traffic and transfer inclusions"
+      output: "Scoped storage occupancy and WAN transfer quantities"
+      source_ids:
+        - itu-l1410-ict
+    - id: lifetime_share
+      applies_to: "sound_mic, audio_interface, workstation, local_disk, paired_foley_shoes, cotton_foley_cloth, wood_foley_surface"
+      rule: "For each serialized asset or prop divide eligible recorded duty by total evidenced stable lifetime duty using the same units and definition. Apply shares to a technically compatible bill and service inventory to include manufacture and end-of-life once. Divide attributable equivalent units by N."
+      inputs:
+        - "Asset/service inventory"
+        - "actual duty per eligible project"
+        - "useful life in matching duty"
+        - N
+      output: "Asset equivalents per reference flow"
+      source_ids:
+        - itu-l1410-ict
+        - pef-physical-allocation
+    - id: reconcile_props
+      applies_to: "paper_prop, gravel_bed_input, used_paper_prop, spent_gravel_bed, mixed_foley_prop_waste"
+      rule: "Reconcile opening stock plus delivered material against ending stock, measured outbound material and other documented physical losses or use. Convert counts only with tested item weights. Distinguish the measured original disposal event from fraction estimates and allocated burden shares."
+      inputs:
+        - "Tared issue/return"
+        - "component observation"
+        - "compatible moisture basis and treatment receipts"
+      output: "Multiple non-overlapping actual waste and reuse routes"
+      source_ids:
+        - foleyfirst-cueing
+        - foley-craft-workflow
+  data_quality_requirements:
+    - id: quality_picture_lock
+      applies_to: "input and output"
+      requirement: "Use the actual lock, or an equivalence-proven proxy with unchanged picture timing. Log cue groups, deliberate gaps and sync tolerance observations and version changes."
+      evidence: "Authorized brief or contract, version hashes, cue and linked session manifest"
+    - id: quality_technical
+      applies_to: "delivered editorial package"
+      requirement: "Verify the editable session and links on compatible playback and test the required timeline, media formats, sample and channel settings, cue timing, intelligibility of ordinary detail and exclusion of guide tracks from the promised Foley."
+      evidence: "Repeatable test, pass records and same-version client acceptance/handoff"
+    - id: quality_time
+      applies_to: "all foreground activities"
+      requirement: "Align actual equipment and room measurement windows, corrections, hosted copies, traffic and waste. Use positive, finite and same-basis physical allocation and life denominators with traceable inputs."
+      evidence: "Cohort, meter, active/idle job, recycling and storage/provider ledgers"
+    - id: quality_material
+      applies_to: "props and capital"
+      requirement: "Document composition, supplier, replacement, maintenance, associated freight and endpoint. Add one atomic exchange per actual material flow (including additional prop textures, utility carrier, direct emissions, equipment or disposal) when significant."
+      evidence: "Lot purchase and weights, use histories, outbound receipts and cut-off register"
+    - id: quality_provider
+      applies_to: "subcontract, storage, data and equipment supply"
+      requirement: "Assign measured, provider-linked, justified proxy, evidenced zero, inapplicable or missing states for each stage. Clearly expose any inaccessible vendor scope, missing factors, absence of matching identity or incomplete transfer coverage. Do not set an unobserved activity to zero."
+      evidence: "Supplier boundaries and inventories, accounting reconciliation and sensitivity review"
+validation_rules:
+  - rule_id: verify_contract_and_scale
+    applies_to: "eligible service output"
+    rule: "Reject the proposed output for an unspecified or mutable picture, a standalone capture, a mixed or delivered original master, or missing cue scope, version and editability evidence. Use positive accepted package count and declared project/cue length and technical basis."
+    source_ids:
+      - unsd-cpc-foley-post
+      - foleyfirst-project
+      - foley-craft-workflow
+  - rule_id: verify_both_endpoints
+    applies_to: "accepted_foley_package, digital_services"
+    rule: "Require independent presence and order/package links of acceptance and first successful handoff of accepted media. Confirm that rework, retries, opened/cancelled orders and producer copies/custody are accounted through the actual later endpoint; exclude subsequent post-closure archiving."
+    source_ids:
+      - foleyfirst-editorial
+      - itu-l1410-ict
+  - rule_id: verify_scene_and_media
+    applies_to: "picture_intake, foley_stage, sync_edit_delivery"
+    rule: "Check same picture revision, verified timeline and guide handling, performed source/cue traceability, clear track grouping, no missing authorized links, and technical agreement compliance at handoff. Seek case review for overrun into changed picture scope or final mixing."
+    source_ids:
+      - foleyfirst-cueing
+      - foleyfirst-editorial
+      - foley-craft-workflow
+  - rule_id: verify_no_duplicate_loads
+    applies_to: "digital_services, shared_assets"
+    rule: "Check compatible meter and supplier coverage, allocation denominator including other beneficiaries, separately bundled services, life share and actual storage/transfer boundaries. Retain measured uncertainty and any unexplained remainder."
+    source_ids:
+      - itu-l1410-ict
+      - pef-physical-allocation
+  - rule_id: verify_material_routes
+    applies_to: "foley_stage, shared_assets"
+    rule: "Check tared prop and equipment records and actual separate versus mixed routing, including reused materials, waste treaters and secure handling of retiring project storage when applicable. Record mass differences and relevant stock or loss evidence."
+    source_ids:
+      - foley-craft-workflow
+      - pef-physical-allocation
+  - rule_id: verify_comparability
+    applies_to: "normalized results"
+    rule: "Compare equal contracted picture scope, cue coverage and timing, digital deliverable state, region, utility coverage and boundary, or explicitly document a sensitivity or qualified comparison. A minute of picture does not establish the same Foley workload."
+    source_ids:
+      - foleyfirst-project
+      - foleyfirst-cueing
+      - pef-physical-allocation
+published_dataset_profile:
+  dataset_role: "Foreground commissioned Foley performance, recording and synchronized editorial delivery to locked picture"
+  downstream_use: "Model an equivalent client-specified Foley contribution to an audiovisual product as an upstream service"
+  allowed_use: "One closed compatible Foley package per specified live-action sequence with accepted synchronized editable media and traceable direct and shared inventories"
+  excluded_use: "Generic studio tracking, marketed sound originals, audio or audiovisual mix/master, unrelated soundtrack licensing, all post-production, broadcasting and distribution"
+  required_metadata: "Reference qualifiers, recorded studio and provider boundaries, measurements, assets, approved delivery and disclosed identity and evidence gaps"
+  required_quality_disclosure: "Lock and cue conditions, captures/retakes, usability and closure, meter and storage routes, life assumptions, unassigned loads and actual waste destination"
+  update_trigger: "Changed picture and deliverable, cue coverage, stage or asset route, digital boundary, physical allocation drivers or actual prop treatment"
+data_sources:
+  - id: "unsd-cpc-foley-post"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p. 524 (96137 and 96139) and pp. 521–522 (96111–96113). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Synchronized sound to picture and neighbouring classification boundaries."
+  - id: "foleyfirst-project"
+    type: "literature"
+    reference: "Foley First, service homepage, FAQ on project charging, deliverable and partial cue coverage. https://foleyfirst.com/"
+    used_for: "Actual commercial recording and editorial delivery offer, separate editable sessions and contracted cue groups. No case quantities used as defaults."
+  - id: "foleyfirst-cueing"
+    type: "literature"
+    reference: "Foley First, How To Cue a Foley Session, 16 July 2021, “Surfaces”, “Characters” and “Spotting Props”. https://foleyfirst.com/blog/how-to-cue-a-foley-session/"
+    used_for: "Firsthand cueing routine, physical playing surfaces and props. Actual quantities and inventory belong to the project's records."
+  - id: "foleyfirst-editorial"
+    type: "literature"
+    reference: "Foley First, The Ultimate Guide for Beginner Foley Editors. Part 2, 28 August 2021, “Working with phases”, “Working with takes”, “Checking” and “Delivery”. https://foleyfirst.com/blog/the-ultimate-guide-for-beginner-foley-editors-part-2/"
+    used_for: "Firsthand edit and alternative take selection, playback review and editable handoff."
+  - id: "foley-craft-workflow"
+    type: "literature"
+    reference: "Lúcia Carvalho, Foley Craft Studio, How Is Foley Recorded?, 7 October 2026, steps 2–8. https://journal.foleycraftstudio.com/how-is-foley-recorded/"
+    used_for: "Independent studio account of sound-to-picture cueing, prop and recording surface choice, microphone capture, retakes, alignment and organised tracks for downstream mixing. No technical default rates."
+  - id: "itu-l1410-ict"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), §§7.1.5, 7.2.3.5 and 7.3.3.9, PDF pp. 31, 45 and 59 (printed pp. 19, 33 and 47). https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Equipment life, ICT service boundary and network/data-centre allocation principles. Site measurements and provider-specific datasets remain required."
+  - id: "pef-physical-allocation"
+    type: "method_factor"
+    reference: "European Commission Recommendation (EU) 2021/2279, corrected consolidated text, Annex I §4.5, PDF pp. 87–88. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Allocation hierarchy, first subdivision and then a documented physical relationship where needed."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:6651a48235c11f145c4f914b31bcfa449caea29f949d7f5c2de1f35fc6b3966c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7610"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7610
+          line: 60
+          column: 1
+        end:
+          offset: 11285
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A contracted Foley scope and authorized locked digital picture or verified equivalent proxy with identified version, timebase and cue coverage. |\n| starting_condition_role | Existing client-supplied creative inputs guide timing and content. Their original creation is outside the foreground Foley production scope. |\n| product_classification_scope | Sound-to-picture Foley recording and synchronized editorial service, independently delivered before downstream mixing |\n| recursive_input_rule | Link physical props and surfaces, consumables, equipment, utility supply, storage, transmission, and actual waste treatment to matching background or supplier inventories. Purchased subservices replace their same covered physical load only where coverage is verified. |\n| upstream_dataset_requirement | Match grid, site and product vintage, composition, equipment and lifetime, digital provider/location and activity boundaries, and disposal destination. Existing picture and guide files carry no newly commissioned upstream creative production. |\n| disclosure | State regions, recorded operating windows, title and version (or anonymized IDs), staff/contractor boundary, authorized handling, period closures, and unresolved data or selection gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_input | picture_intake | Start with project-specific media receipt or preparatory work tied to the locked picture brief, whichever occurs first. Verify equivalence of guide/proxy, picture version, duration, timecode start and frame rate before cueing or capture. Record supplemental media, provisioning and any changes by revision. | unsd-cpc-foley-post, foleyfirst-cueing, foley-craft-workflow |\n| boundary_recording | foley_stage | Include project-specific ordinary Foley performance, real prop preparation and setups, repeated takes and their recording in a sound stage against picture. Exclude live capture and standalone sound asset creation. If some cue groups are outsourced, identify supplied inputs and scope and count their production once. | unsd-cpc-foley-post, foleyfirst-project, foley-craft-workflow |\n| boundary_endpoints | sync_edit_delivery, digital_services | Close after the later of client acceptance and first successful handoff of that accepted version. If the first package fails, include the documented correction and replacement. Include provider data custody, copies, retries, reviewed versions and storage needed until both criteria hold. Archive, repeated dissemination and downstream mixing after closure fall outside the studied delivery. | foleyfirst-editorial, foley-craft-workflow, itu-l1410-ict |\n| boundary_support | foley_stage, digital_services, shared_assets | Include attributable operation and life shares of equipment, fixed studio support, props, electricity and actual evidence-supported supply/transport and disposal. Document any remaining material heat, cooling, refrigerants, room outfitting or temporary fixture burdens and their boundaries. Staff commuting and client's reception-side creative work after handoff are outside the service. | pef-physical-allocation, itu-l1410-ict |\n| boundary_variant | sync_edit_delivery | Sync edits and cue review that preserve the locked version stay in the same commission. Establish a separate scope for a subsequent replacement picture or final soundtrack integration. Allocate shared loads at the earliest available physical separation and compare equivalent definitions. | foleyfirst-project, foleyfirst-editorial, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 196
+              line: 8
+              column: 1
+            end:
+              offset: 257
+              line: 8
+              column: 62
+          text: "# Commissioned Foley recording and editing for locked picture"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7610
+              line: 60
+              column: 1
+            end:
+              offset: 7631
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34589"
+      family: "allocation"
+      span:
+        start:
+          offset: 34589
+          line: 574
+          column: 1
+        end:
+          offset: 38102
+          line: 585
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_commission | closed orders and shared jobs | Record the actual order, picture version, cue groups, issue resolution and acceptance. Directly attribute work, storage, transfer and props to the relevant commission. Same-scope replacement takes, unusable edits, re-exports and transfer retries remain part of that commission. If started eligible jobs fail terminally, attribute measured burdens to the compatible productive cohort reaching closure, using site, route, time and workload evidence. Keep jobs in progress and other products separate and reconcile carryovers. | foleyfirst-editorial, pef-physical-allocation |\n| allocate_stage | stage, room energy and support | Divide independently metered capture and preparation first. Assign shared stage energy in compatible use intervals using active metered equipment operation or occupied stage time where similar measured loads support it. Allocate common climate service by the actual zones and HVAC operating periods with measured or validated related driver, such as conditioned area-hours for comparable zones. Keep idle/setup energy assigned consistently or disclose the measured remainder. | foley-craft-workflow, pef-physical-allocation |\n| allocate_digital | shared workstations, storage and transfer | Subdivide accessible task measurements. For unsplit computing or shared IO use recorded active device time or measured operation dependency. For storage split operational and manufacturing allocations where warranted, using allocated capacity-time and validated IO for dynamic work. Assign network activity by traffic at the stated actual boundary and reconcile shared providers with any inclusive bundles. A meter already covering the task requires no additional workload energy for the same device. | itu-l1410-ict, pef-physical-allocation |\n| allocate_asset_life | capture, edit and reusable stage equipment | Express the share of each actual asset or prop as project use divided by documented total lifetime use on a consistent driver. Separate serial/model and maintenance. Choose time, capacity-time or recorded uses by device/prop type and verify use coverage and asset attribution. Match life cycle profiles to the supplied bill of materials. Use observed life histories or documented scenarios with uncertainty rather than an assumed universal asset life. Account for production and end-of-life once. | itu-l1410-ict, pef-physical-allocation |\n| allocate_physical_props | stage materials and waste | Specify only actual prop use and condition. Recognize borrowing/return, durable or re-used stock and consumed quantity as distinct events. Normal cue variants and unused takes do not create another product. Route discarded materials by actual receiver and avoid assumed avoided-product credits. | foleyfirst-cueing, foley-craft-workflow, pef-physical-allocation |\n| allocate_components | contractor and commissioned deliveries | A separated subset purchased from another studio is an input to the whole accepted Foley service. Use the supplier inventory once where technically and geographically suitable. Segregate client's existing sound elements and any separate co-delivered service with physical activity records. Track dedicated materials and files at receipt, handover and discard without assigning the pre-existing source production again. | unsd-cpc-foley-post, foleyfirst-project, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 196
+              line: 8
+              column: 1
+            end:
+              offset: 257
+              line: 8
+              column: 62
+          text: "# Commissioned Foley recording and editing for locked picture"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34589
+              line: 574
+              column: 1
+            end:
+              offset: 34629
+              line: 574
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_57956"
+      family: "validation"
+      span:
+        start:
+          offset: 57956
+          line: 638
+          column: 1
+        end:
+          offset: 60331
+          line: 649
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_contract_and_scale | eligible service output | Reject the proposed output for an unspecified or mutable picture, a standalone capture, a mixed or delivered original master, or missing cue scope, version and editability evidence. Use positive accepted package count and declared project/cue length and technical basis. | unsd-cpc-foley-post, foleyfirst-project, foley-craft-workflow |\n| verify_both_endpoints | accepted_foley_package, digital_services | Require independent presence and order/package links of acceptance and first successful handoff of accepted media. Confirm that rework, retries, opened/cancelled orders and producer copies/custody are accounted through the actual later endpoint; exclude subsequent post-closure archiving. | foleyfirst-editorial, itu-l1410-ict |\n| verify_scene_and_media | picture_intake, foley_stage, sync_edit_delivery | Check same picture revision, verified timeline and guide handling, performed source/cue traceability, clear track grouping, no missing authorized links, and technical agreement compliance at handoff. Seek case review for overrun into changed picture scope or final mixing. | foleyfirst-cueing, foleyfirst-editorial, foley-craft-workflow |\n| verify_no_duplicate_loads | digital_services, shared_assets | Check compatible meter and supplier coverage, allocation denominator including other beneficiaries, separately bundled services, life share and actual storage/transfer boundaries. Retain measured uncertainty and any unexplained remainder. | itu-l1410-ict, pef-physical-allocation |\n| verify_material_routes | foley_stage, shared_assets | Check tared prop and equipment records and actual separate versus mixed routing, including reused materials, waste treaters and secure handling of retiring project storage when applicable. Record mass differences and relevant stock or loss evidence. | foley-craft-workflow, pef-physical-allocation |\n| verify_comparability | normalized results | Compare equal contracted picture scope, cue coverage and timing, digital deliverable state, region, utility coverage and boundary, or explicitly document a sensitivity or qualified comparison. A minute of picture does not establish the same Foley workload. | foleyfirst-project, foleyfirst-cueing, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 196
+              line: 8
+              column: 1
+            end:
+              offset: 257
+              line: 8
+              column: 62
+          text: "# Commissioned Foley recording and editing for locked picture"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 57956
+              line: 638
+              column: 1
+            end:
+              offset: 57978
+              line: 638
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_input"
+      identity_kind: "explicit"
+      unit_id: "normative_7610"
+      source_span:
+        start:
+          offset: 9041
+          line: 75
+          column: 1
+        end:
+          offset: 9448
+          line: 75
+          column: 408
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_recording"
+      identity_kind: "explicit"
+      unit_id: "normative_7610"
+      source_span:
+        start:
+          offset: 9449
+          line: 76
+          column: 1
+        end:
+          offset: 9868
+          line: 76
+          column: 420
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_endpoints"
+      identity_kind: "explicit"
+      unit_id: "normative_7610"
+      source_span:
+        start:
+          offset: 9869
+          line: 77
+          column: 1
+        end:
+          offset: 10383
+          line: 77
+          column: 515
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_support"
+      identity_kind: "explicit"
+      unit_id: "normative_7610"
+      source_span:
+        start:
+          offset: 10384
+          line: 78
+          column: 1
+        end:
+          offset: 10882
+          line: 78
+          column: 499
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_variant"
+      identity_kind: "explicit"
+      unit_id: "normative_7610"
+      source_span:
+        start:
+          offset: 10883
+          line: 79
+          column: 1
+        end:
+          offset: 11283
+          line: 79
+          column: 401
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_commission"
+      identity_kind: "explicit"
+      unit_id: "normative_34589"
+      source_span:
+        start:
+          offset: 34702
+          line: 578
+          column: 1
+        end:
+          offset: 35331
+          line: 578
+          column: 630
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_stage"
+      identity_kind: "explicit"
+      unit_id: "normative_34589"
+      source_span:
+        start:
+          offset: 35332
+          line: 579
+          column: 1
+        end:
+          offset: 35909
+          line: 579
+          column: 578
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_digital"
+      identity_kind: "explicit"
+      unit_id: "normative_34589"
+      source_span:
+        start:
+          offset: 35910
+          line: 580
+          column: 1
+        end:
+          offset: 36518
+          line: 580
+          column: 609
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_asset_life"
+      identity_kind: "explicit"
+      unit_id: "normative_34589"
+      source_span:
+        start:
+          offset: 36519
+          line: 581
+          column: 1
+        end:
+          offset: 37127
+          line: 581
+          column: 609
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocate_physical_props"
+      identity_kind: "explicit"
+      unit_id: "normative_34589"
+      source_span:
+        start:
+          offset: 37128
+          line: 582
+          column: 1
+        end:
+          offset: 37547
+          line: 582
+          column: 420
+    - pointer: "/allocation_rules/5"
+      rule_id: "allocate_components"
+      identity_kind: "explicit"
+      unit_id: "normative_34589"
+      source_span:
+        start:
+          offset: 37548
+          line: 583
+          column: 1
+        end:
+          offset: 38100
+          line: 583
+          column: 553
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_contract_and_scale"
+      identity_kind: "explicit"
+      unit_id: "normative_57956"
+      source_span:
+        start:
+          offset: 58051
+          line: 642
+          column: 1
+        end:
+          offset: 58443
+          line: 642
+          column: 393
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_both_endpoints"
+      identity_kind: "explicit"
+      unit_id: "normative_57956"
+      source_span:
+        start:
+          offset: 58444
+          line: 643
+          column: 1
+        end:
+          offset: 58841
+          line: 643
+          column: 398
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_scene_and_media"
+      identity_kind: "explicit"
+      unit_id: "normative_57956"
+      source_span:
+        start:
+          offset: 58842
+          line: 644
+          column: 1
+        end:
+          offset: 59257
+          line: 644
+          column: 416
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_no_duplicate_loads"
+      identity_kind: "explicit"
+      unit_id: "normative_57956"
+      source_span:
+        start:
+          offset: 59258
+          line: 645
+          column: 1
+        end:
+          offset: 59603
+          line: 645
+          column: 346
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_material_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_57956"
+      source_span:
+        start:
+          offset: 59604
+          line: 646
+          column: 1
+        end:
+          offset: 59959
+          line: 646
+          column: 356
+    - pointer: "/validation_rules/5"
+      rule_id: "verify_comparability"
+      identity_kind: "explicit"
+      unit_id: "normative_57956"
+      source_span:
+        start:
+          offset: 59960
+          line: 647
+          column: 1
+        end:
+          offset: 60329
+          line: 647
+          column: 370
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7610"
+      source_span:
+        start:
+          offset: 7610
+          line: 60
+          column: 1
+        end:
+          offset: 7631
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7610"
+      source_span:
+        start:
+          offset: 7659
+          line: 64
+          column: 1
+        end:
+          offset: 8968
+          line: 71
+          column: 203
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34589"
+      source_span:
+        start:
+          offset: 34589
+          line: 574
+          column: 1
+        end:
+          offset: 34629
+          line: 574
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_57956"
+      source_span:
+        start:
+          offset: 57956
+          line: 638
+          column: 1
+        end:
+          offset: 57978
+          line: 638
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:6651a48235c11f145c4f914b31bcfa449caea29f949d7f5c2de1f35fc6b3966c"
+  generated_content_sha256: "sha256:9b87e62a78ea2148bb91fed2bb00a80def25fba5d414cd6e1498786ce2737f02"

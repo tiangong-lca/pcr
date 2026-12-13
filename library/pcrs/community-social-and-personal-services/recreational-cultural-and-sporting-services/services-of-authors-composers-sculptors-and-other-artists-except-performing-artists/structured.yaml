@@ -1,10 +1,1287 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96320"
-  title: "Services of authors, composers, sculptors and other artists, except performing artists"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.services-of-authors-composers-sculptors-and-other-artists-except-performing-artists"
+  classification_refs: "CPC 3.0 96320 Services of authors, composers, sculptors and other artists, except performing artists, narrower candidate scope"
+  covered_products: "Contracted creation and digital PDF delivery of one new concert score for one identified commission, with agreed parts where required"
+  excluded_products: "Own-account originals, independent reproduction, a rights transaction alone, existing-work transcription and arrangement, performance, recording and distribution"
+  representative_product: "One accepted commissioned original concert score service package"
+  production_route: "Contracted brief, score creation and review, notation and proofing, secure handoff of the verified package and commissioner acceptance"
+  market_state: "Accepted service delivered to the named commissioner as playable notation documents for downstream use"
+functional_unit:
+  what: "Compose, revise, prepare and offer for acceptance one contractually specified original concert work as a complete digital score package for its identified commissioner"
+  how_much: "One accepted commissioned concert score service package"
+  how_well: "Verify agreed instrumentation and musical scope, the full score and each required part synchronized to that revision, readable and complete PDF pages, and required identification, performance instructions and credits. Log both commissioning acceptance and access to the exact agreed package. Count accepted scope and exclusions, not musical acclaim."
+  how_long_or_cycle: "From earliest identifiable commissioning-specific preparation through both first successful delivery of the accepted package and documented commissioner acceptance. Include corrections and in-scope digital custody until both endpoints have occurred."
+  reference_flow_link: "accepted_score_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_commission
+      applies_to: "compose_score"
+      rule: "Confirm this is creation ordered by an identified commissioning party before the studied creative work. Keep previously existing compositions and client reference assets separate, and include actual handling and permission-related office work required for the brief."
+      source_ids:
+        - unsd-cpc-composer
+        - mtna-contract
+        - yale-music-commission
+    - rule_id: boundary_bundles
+      applies_to: "compose_score, engrave_proof"
+      rule: "Record a written split of score writing and preparation from the performance, recording, award submission, event promotion and rights-only activity. Use project logs and supplier evidence to separate bundled processes. If the physical score work cannot be separated with evidence, hold the package for applicability review."
+      source_ids:
+        - tmta-awarded-commissions
+        - mtna-contract
+        - mtna-commission-rules
+        - yale-music-commission
+    - rule_id: boundary_closure
+      applies_to: "deliver_package"
+      rule: "Close at the later of documented commissioner acceptance and first successful receipt of that accepted version. If a corrected version is needed, include revision, export, proof, storage, transfer retry and acceptance of the corrected package. Payment, premiere and award submission do not define the score gate."
+      source_ids:
+        - mtna-contract
+        - mtna-commission-rules
+        - yale-music-commission
+    - rule_id: boundary_support
+      applies_to: "support_assets"
+      rule: "Attribute actual premises, devices, proofing and any pre-closure data handling. Exclude staff commuting and downstream rehearsal, reproduction, archiving, performance and distribution. Identify lifecycle coverage of capital and verifiable waste treatment of in-boundary production."
+      source_ids:
+        - pef-physical-allocation
+        - itu-l1410-score
+boundary_abstraction:
+  declared_starting_condition: "An identified commissioner and a distinct contract or evidenced commission with approved creative and technical brief and ownership/usage responsibilities."
+  starting_condition_role: "Existing prompt, approved reference materials and contract rights define the work. Do not reassign original creation of previously produced references."
+  product_classification_scope: "Original concert-music composition and accepted PDF score/parts provision under commission"
+  recursive_input_rule: "Link actual equipment, venue operation, energy, proof materials, contracted engraving/proof work, data handling and residual treatment to comparable local or supplier records. Use one path for each directly supplied digital or printed activity."
+  upstream_dataset_requirement: "Match actual device and lifetime, supply region and background electricity, stocks/formulations, contract providers/inclusions, transfer and holding boundary, and verified treatment destinations."
+  disclosure: "Declare effective contract and related roles, accepted scope and versions, gates, analog sketches and digital workflow, work sites, material/energy sources and cuts."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted commissioned original concert score creation service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Commission and work identifiers"
+    - "identified buyer and milestone"
+    - "instrumentation and movements"
+    - "agreed performance duration and complexity"
+    - "parts and pages in approved PDF package"
+    - "version and technical checks"
+    - "acceptance and successful access dates"
+    - "actual project sites and subcontracted scope"
+    - "storage and transfer"
+    - "materials and disposal and uncertainty"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_score
+    applies_to: "accepted_score_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one linked package with distinct underlying commission scope, accepted version, completed delivery and approval. Corrected export or re-delivery stays on that count."
+  - id: measure_electric_loads
+    applies_to: "compose_grid, proof_grid, local_store_grid, shared_office_grid"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Measure or attribute actual wall or branch energy over active and idle project intervals using verified device/site records. A device rating or human working time alone is insufficient."
+  - id: proof_material_basis
+    applies_to: "proof_paper, proof_toner, discarded_proof_paper, retired_toner_cartridge"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use net actual issued or discarded quantity, with tared mass and labels. Where counting sheets, verify the stock's measured sheet mass and multiply once."
+  - id: transfer_and_retention_units
+    applies_to: "score_wan_transfer, hosted_score_storage"
+    required_property_ref:
+      name: "Data volume and duration"
+      uuid: ""
+    required_unit: "GB or GB h as listed"
+    rule: "Use actual transferred bytes and timestamped stored capacity-time, documenting decimal/binary basis and provider replication. Keep them separate from electrical energy."
+process_map:
+  - id: compose_score
+    name: "Commission brief, composing and revision"
+    inclusion: "required"
+    inclusion_condition: "Track a distinct original work from approved brief and source inputs through composition, review and actual score-specific revisions."
+    role: "creative service production"
+    quantitative_reference: "per reference flow"
+  - id: engrave_proof
+    name: "Notation, parts preparation and proofing"
+    inclusion: "required"
+    inclusion_condition: "Prepare the agreed score/parts and check notation, consistency and export; divide out any independently outsourced tasks."
+    role: "score and delivery package preparation"
+    quantitative_reference: "per reference flow"
+  - id: deliver_package
+    name: "Delivery and confirmed acceptance"
+    inclusion: "required"
+    inclusion_condition: "Connect same-version approval and successful access, and retain pre-closure storage and retries within scope."
+    role: "reference service output"
+    quantitative_reference: "per reference flow"
+  - id: support_assets
+    name: "Shared workspaces and equipment life"
+    inclusion: "required"
+    inclusion_condition: "Attribute installed assets and shared premises on physical records, including actual maintenance and retired items."
+    role: "resource and equipment support"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: compose_score
+    label: "Commission brief, composing and revision"
+    inputs:
+      product:
+        - row_id: compose_grid
+          role: "Delivered grid electricity for commission-specific composing"
+          name: "Delivered grid electricity for commission-specific composing"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record AC energy for active composition, keyboard/monitor operation and related idle or review sessions where actual. Count the whole metered device chain once and partition it if the same device later supports other tasks."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_compose."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_compose
+              source_ids:
+                - itu-l1410-score
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: engrave_proof
+    label: "Notation, parts preparation and proofing"
+    inputs:
+      product:
+        - row_id: proof_grid
+          role: "Delivered grid electricity for notation, PDF export and in-house proofing"
+          name: "Delivered grid electricity for notation, PDF export and in-house proofing"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure practical engraving and preparation of parts, software rendering, internal playback and self-run proof printing where used by the commission. Keep any branch already attributed to composition or a supplier out of this entry."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_proof."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_proof
+              source_ids:
+                - musescore-notation-export
+                - itu-l1410-score
+            ranges: []
+        - row_id: proof_paper
+          role: "Uncoated office paper for score proofing"
+          name: "Uncoated office paper for score proofing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when the provider actually prints or marks proof pages with this stock. Count failed or replaced sheets as used and link actual suppliers and re-use or waste. Separate other stocks where present."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_paper."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - musescore-notation-export
+            ranges: []
+        - row_id: proof_toner
+          role: "Dry laser toner used for score proof printing"
+          name: "Dry laser toner used for score proof printing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for separately linked in-house dry-toner powder. Keep net actual powder consumption separate from whole cartridge mass and from any inventory already included in the supplied cartridge. Match printer and actual coverage; record an alternative formulation in its own exchange if used."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_toner."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_toner
+              source_ids: []
+            ranges: []
+        - row_id: supplied_toner_cartridge
+          role: "As-supplied laser printer toner cartridge used for proofing"
+          name: "As-supplied laser printer toner cartridge used for proofing"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use the actual sourced cartridge when needed. Attribute consumable life across compatible documented printing usage. If the linked cartridge inventory includes supplied powder, preserve powder as a physical reconciliation field and do not count it as a second burden."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_cartridge_in."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cartridge_in
+              source_ids: []
+            ranges: []
+        - row_id: contracted_engraving
+          role: "Purchased music notation engraving for the commissioned score"
+          name: "Purchased music notation engraving for the commissioned score"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include one documented supplier work package only when separable engraving or parts production is procured for the commission. Connect its actual operator boundary and energy/media handling, and omit direct device or proof costs already included in its inventory."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_engraving."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_engraving
+              source_ids:
+                - yale-music-commission
+                - mtna-contract
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_proof_paper
+          role: "Separately discarded printed score proof paper"
+          name: "Separately discarded printed score proof paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If physically separated and handed to a receiver, weigh actual discarded proofs by net mass and log print stock, security disposal handling, condition and waste fate. Where disposed as a mixed stream record only its measured actual mixed flow and classify this card as not applicable for that stream."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_paper_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper_waste
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+  - id: deliver_package
+    label: "Delivery and confirmed acceptance"
+    inputs:
+      product:
+        - row_id: local_store_grid
+          role: "Delivered grid electricity for dedicated local score storage"
+          name: "Delivered grid electricity for dedicated local score storage"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter or allocate local storage and backup power through acceptance and first successful receipt of the accepted version. Account for copy and backup device duty only outside already measured workstation or office branches."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_local_store."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_local_store
+              source_ids:
+                - itu-l1410-score
+            ranges: []
+        - row_id: hosted_score_storage
+          role: "Purchased hosted digital storage for the commissioned score files"
+          name: "Purchased hosted digital storage for the commissioned score files"
+          flow_type: "product"
+          property_unit: "Data capacity over time / GB h"
+          description: "Apply only to real separately allocated hosting and retain the provider's region and storage boundary. Use actual capacity-time extending no later than closing both accepted delivery and approval gates. Account for replicas once within the declared provider profile."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_hosted."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosted
+              source_ids:
+                - itu-l1410-score
+            ranges: []
+        - row_id: score_wan_transfer
+          role: "Purchased wide-area network transfer of commissioned score files"
+          name: "Purchased wide-area network transfer of commissioned score files"
+          flow_type: "product"
+          property_unit: "Transferred data volume / GB"
+          description: "Use when a separately attributable network path is part of the commission. Record actual approved-version and review traffic and retries through closure. Reconcile receiver and sender records, local equipment draw and any bundled storage egress once per actual physical scope."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_network."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_network
+              source_ids:
+                - itu-l1410-score
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_score_service
+          role: "Accepted commissioned original concert score creation service"
+          name: "Accepted commissioned original concert score creation service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "One service package with the final PDF score and any agreed separate parts under one commission identifier, both deemed usable/approved and successfully accessed. Count linked deliveries and revisions once and retain date and version proof."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_handoff
+              source_ids:
+                - yale-music-commission
+                - mtna-contract
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support_assets
+    label: "Shared workspaces and equipment life"
+    inputs:
+      product:
+        - row_id: notation_workstation
+          role: "Computer used for score notation and composition"
+          name: "Computer used for score notation and composition"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Represent the actual workstation, integral components and physically matched useful-life share. For a device shared by composing and proofing count hardware production and retirement once, and record replacement components separately when sourced apart."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_computer_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_computer_life
+              source_ids:
+                - musescore-notation-export
+                - itu-l1410-score
+            ranges: []
+        - row_id: midi_keyboard
+          role: "Electronic MIDI keyboard controller for composition input"
+          name: "Electronic MIDI keyboard controller for composition input"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Only if used at composition or verification with an identified unit. Attribute lifetime load by compatible use hours or equivalent deployments, and avoid counting dedicated hardware featured in another equipment bundle."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_keyboard_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_keyboard_life
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+        - row_id: proof_laser_printer
+          role: "Laser printer used for internal score proofing"
+          name: "Laser printer used for internal score proofing"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use only if internal hard-copy proofing is performed. Attribute equipment by actual comparable impressions or suitable measured duty against evidenced useful life. Do not repeat printer manufacture if covered by a purchased print/engraving service."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_printer_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_printer_life
+              source_ids:
+                - musescore-notation-export
+                - pef-physical-allocation
+            ranges: []
+        - row_id: shared_office_grid
+          role: "Delivered grid electricity for attributable writing-office operation"
+          name: "Delivered grid electricity for attributable writing-office operation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Reconcile whole workspace loads with devices already measured. Allocate eligible lighting, ventilation and distribution power and idle by measured zone and demand or validated physical driver. The entirety of the home or studio utility bill cannot be assigned to the score."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_office."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_office
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_toner_cartridge
+          role: "Separately collected spent toner cartridge from score proofing"
+          name: "Separately collected spent toner cartridge from score proofing"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the discarded returnable unit with any retained contents. Record whether actually returned, recycled or treated and ensure upstream cartridge profile or printing service has not already counted that handling."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_cartridge_out."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cartridge_out
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_project
+    applies_to: "distinct commissions, attempts and WIP"
+    rule: "Use commission and revision records to assign directly observable work, failed drafts and resubmission attempts. Track open projects with their original resource records until closure. Attribute irreversible termination burdens to the same representative completed commission cohort when demonstrably part of providing that service; report scope and keep speculative proposals, unrelated works and standalone performances separately handled."
+    source_ids:
+      - yale-music-commission
+      - pef-physical-allocation
+  - rule_id: allocate_separable_tasks
+    applies_to: "bundled production and subcontracting"
+    rule: "Prefer direct physical subdivision of composing/engraving and other contracted tasks. Link a supplier engraving package once for the covered tasks and document remaining workloads. A separate recording, premiere or publication obligation is not part of the score inventory merely because a contracted fee bundles it; hold scope if the work cannot be resolved."
+    source_ids:
+      - mtna-contract
+      - yale-music-commission
+      - pef-physical-allocation
+  - rule_id: allocate_workspace
+    applies_to: "compose_grid, proof_grid, local_store_grid, shared_office_grid"
+    rule: "Reconcile devices with parent circuits, split direct task loads first and use a verified physical driver for the remainder, such as equivalent active device-duty for shared tasks and conditioned area-times for comparable occupied zones. Allocate idle to all operational beneficiaries as appropriate. Do not use quote, fee percentage or elapsed contract time as a substitute."
+    source_ids:
+      - itu-l1410-score
+      - pef-physical-allocation
+  - rule_id: allocate_life
+    applies_to: "notation_workstation, midi_keyboard, proof_laser_printer, supplied_toner_cartridge, retired_toner_cartridge"
+    rule: "Attribute each actual asset or consumable by matched project use against compatible lifetime use. Follow serial/model, condition, repair and purchase boundaries. For a shared printer and cartridges, use actual comparable impressions or physically related duty and assess uncertainty where print coverage differs. Do not repeat production/retirement under a supplier profile."
+    source_ids:
+      - itu-l1410-score
+      - pef-physical-allocation
+  - rule_id: allocate_media
+    applies_to: "local_store_grid, hosted_score_storage, score_wan_transfer"
+    rule: "Match pre-closure digital quantity scope with actual activity boundaries. For shared storage consider recorded capacity-time and I/O when they reflect the operation. Meter actual traffic if possible, identify failed uploads or revisions, disjoint transmissions and covered supplier paths. Do not add a default kWh per GB."
+    source_ids:
+      - itu-l1410-score
+      - pef-physical-allocation
+  - rule_id: allocate_existing_material
+    applies_to: "joint commissioners and creative source assets"
+    rule: "Treat multiple commissioners' contributions and copies of the same work as one service scope. If reused client material is required, record actual reception and handling; the original production of the existing material is outside the assigned creation burden. Document a physical split for independent additional services or newly delivered works."
+    source_ids:
+      - unsd-cpc-composer
+      - mtna-contract
+      - pef-physical-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_compose
+      process_id: "compose_score"
+      flow_role: "Delivered grid electricity for commission-specific composing"
+      record_type: "device power and creative task log"
+      raw_fields: "Commission ID, site, draft version, active and idle devices, meter period, private/non-scope use"
+      collection_method: "Match actual composition intervals to device AC readings including corrections and testing. Subdivide any same-device usage for other tasks."
+      unit: "kWh"
+      frequency: "Per session or measured sample"
+      temporal_coverage: "All eligible revisions through closure"
+      site_scope: "Home/studio composition station under provider control"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter/demo boundaries, calibrated device readings and task activity log"
+    - protocol_id: cp_proof
+      process_id: "engrave_proof"
+      flow_role: "Delivered grid electricity for notation, PDF export and in-house proofing"
+      record_type: "preparation/export activity and power log"
+      raw_fields: "Score version, part work, proofing mode, retries, engine or printer, electricity and overlap"
+      collection_method: "Directly meter useful workstation, display and proof printer duties or subdivide bounded observed loads. Check alternative uses."
+      unit: "kWh"
+      frequency: "Per preparation, revision or proof print"
+      temporal_coverage: "Include all represented versions through accepted scope"
+      site_scope: "Notation workstation and attributable proof equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Score version and export/print log plus meter calibration"
+    - protocol_id: cp_paper
+      process_id: "engrave_proof"
+      flow_role: "Uncoated office paper for score proofing"
+      record_type: "stock issue and actual sheet weights"
+      raw_fields: "Stock/lot/size, labels, clean issue, reuse or rejects and net batch weight"
+      collection_method: "Weigh net used paper or use measured same-lot sheet mass to convert counts. Reconcile test/rejected print and finished proofs."
+      unit: "kg"
+      frequency: "Per batch or proof period"
+      temporal_coverage: "Matched stocks and held/output windows"
+      site_scope: "Actual internal proof papers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Net stock records and scale calibration"
+    - protocol_id: cp_toner
+      process_id: "engrave_proof"
+      flow_role: "Dry laser toner used for score proof printing"
+      record_type: "printer supply weight and inventory log"
+      raw_fields: "Formulation, cartridge grouping, meter or weights, coverage, residuals and eligible pages"
+      collection_method: "Measure net toner consumed excluding packaging or use verified extraction from cartridge service records; allocate checked printer activity."
+      unit: "kg"
+      frequency: "Per printer supply change or observed batch"
+      temporal_coverage: "Include reruns and tracks across device service"
+      site_scope: "In-house device using dry toner"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Net use, actual formulation, packaging and toner separation"
+    - protocol_id: cp_cartridge_in
+      process_id: "engrave_proof"
+      flow_role: "As-supplied laser printer toner cartridge used for proofing"
+      record_type: "SKU stock and used print duty"
+      raw_fields: "Cartridge model, supplied bill and powder inclusions, actual operations, impressions and use until replacement"
+      collection_method: "Use invoice, compatible actual activity and demonstrated useful consumable life. Reconcile replacement and residual powder and avoid duplicate physical inputs."
+      unit: "item"
+      frequency: "Per consumable issue/change"
+      temporal_coverage: "Documented actual use through turnover"
+      site_scope: "Same in-house proof device and supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier/material inclusion and usage-counter evidence"
+    - protocol_id: cp_engraving
+      process_id: "engrave_proof"
+      flow_role: "Purchased music notation engraving for the commissioned score"
+      record_type: "actual paid subcontract record"
+      raw_fields: "Vendor and milestone, task specification, accepted scope, supplied data, included physical scope"
+      collection_method: "Read actual separable vendor declaration and invoice including scope and receipts. Do not repeat tasks already in separate device and utility exchanges."
+      unit: "item"
+      frequency: "Per documented work package"
+      temporal_coverage: "Project activity and boundary matching accepted score"
+      site_scope: "Commissioned production of specified score/parts only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier declaration, order and material/work/delivery scope"
+    - protocol_id: cp_paper_waste
+      process_id: "engrave_proof"
+      flow_role: "Separately discarded printed score proof paper"
+      record_type: "tared separated proof waste and receipt"
+      raw_fields: "Proof stock, tare, net disposed, hold, separate/mixed state, receiver"
+      collection_method: "Weigh actual paper stream and verify real end receiver with any security handling. Do not count within mixed outlet twice."
+      unit: "kg"
+      frequency: "Per waste batch and pickup"
+      temporal_coverage: "Within measured production or linked later actual transfer"
+      site_scope: "Only independently transferred proof paper"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weigh log, outbound tracking and disposition evidence"
+    - protocol_id: cp_local_store
+      process_id: "deliver_package"
+      flow_role: "Delivered grid electricity for dedicated local score storage"
+      record_type: "meter and active/idle storage occupancy log"
+      raw_fields: "Local fixture, active/idle schedule, used capacity-time, copy locations and closure"
+      collection_method: "Meter local retained-device draw, partition workload/idle shares when shared and compare existing workstations, office and supplier coverage."
+      unit: "kWh"
+      frequency: "Per actual storage observation"
+      temporal_coverage: "Start of custody until both endpoints occur"
+      site_scope: "Onsite and provider-controlled storage circuits"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Known circuit scope, storage timing and actual close-out"
+    - protocol_id: cp_hosted
+      process_id: "deliver_package"
+      flow_role: "Purchased hosted digital storage for the commissioned score files"
+      record_type: "contract tenancy occupancy and region"
+      raw_fields: "Service region, byte unit, retention windows, copies, provider energy/hosting and network inclusions"
+      collection_method: "Use timestamped tenant/provider logs for actual occupied capacity and duration. Check copies, retention, and duplicated transfer scope."
+      unit: "GB h"
+      frequency: "Per retained window or applicable invoice"
+      temporal_coverage: "Use before the acceptance and delivery closure"
+      site_scope: "Offsite purchased storage actually used"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider region and declaration, activity export and scoped invoice"
+    - protocol_id: cp_network
+      process_id: "deliver_package"
+      flow_role: "Purchased wide-area network transfer of commissioned score files"
+      record_type: "file transfer and network scope log"
+      raw_fields: "Authorized event IDs, bytes and unit basis, client version, first and failed delivery attempts and links"
+      collection_method: "Measure event traffic by attributable route with actual receipt and include failed transfers. Deduplicate different records from the same segment."
+      unit: "GB"
+      frequency: "Per network event or provider period"
+      temporal_coverage: "Review, receipt attempts and eventual agreed delivery/acceptance"
+      site_scope: "Selected external WAN paths only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Version and transfer event logs, provider included scope"
+    - protocol_id: cp_handoff
+      process_id: "deliver_package"
+      flow_role: "Accepted commissioned original concert score creation service"
+      record_type: "contract and accepted-version delivery record"
+      raw_fields: "Work and commission, total score/parts and checksum, digital contents, acceptance, successful access and open/closed state"
+      collection_method: "Inspect actual score file and part manifest, confirm same accepted version is accessible to commissioner, and link written approval and successful receipt. Count once."
+      unit: "item"
+      frequency: "Per delivery/rework and closure"
+      temporal_coverage: "Whole traced order with approved and received revision"
+      site_scope: "Identified commissioned score package"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Agreement, PDF checks, acceptance and delivery record"
+    - protocol_id: cp_computer_life
+      process_id: "support_assets"
+      flow_role: "Computer used for score notation and composition"
+      record_type: "computer asset serial and duty/useful life"
+      raw_fields: "Node serial, configuration, measured active and standby, expected or measured life, replacement and EOL"
+      collection_method: "Link actual equipment through composition and engraving supply, deduplicate same serial and select documented comparable life duty."
+      unit: "item"
+      frequency: "Per equipment change and qualifying duty"
+      temporal_coverage: "Matching actual representative duty and asset life"
+      site_scope: "Existing and purchased workstations actually used"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset serial, purchase and measured use; treatment boundary"
+    - protocol_id: cp_keyboard_life
+      process_id: "support_assets"
+      flow_role: "Electronic MIDI keyboard controller for composition input"
+      record_type: "keyboard asset and use evidence"
+      raw_fields: "Equipment identity, actual use time/deployments, condition, lifetime use and retirements"
+      collection_method: "Record used standalone keyboard and allocate via actual use over the compatible proof of life. Separate use and materials of distinct instrument classes."
+      unit: "item"
+      frequency: "Per recorded deployment"
+      temporal_coverage: "Lifetime record and actual eligible project"
+      site_scope: "Only electronic MIDI controller when used"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Inventory, activity logs, retirement data or declared scenario"
+    - protocol_id: cp_printer_life
+      process_id: "support_assets"
+      flow_role: "Laser printer used for internal score proofing"
+      record_type: "proof printer impression and inventory records"
+      raw_fields: "Model, owned/leased, actual impression or duty, installed parts and life/use"
+      collection_method: "Track actual counter/duty and compatible supported useful life. Reconcile any purchased service tasks with the same asset path."
+      unit: "item"
+      frequency: "Per counter reading and maintenance"
+      temporal_coverage: "Supported useful life and eligible proof use"
+      site_scope: "Only actual in-house proof equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Counter history, asset and service invoices"
+    - protocol_id: cp_office
+      process_id: "support_assets"
+      flow_role: "Delivered grid electricity for attributable writing-office operation"
+      record_type: "workspace submeter and physical activity split"
+      raw_fields: "Workspace, circuit total and metered-excluded operations, lighting and air duty, user splits"
+      collection_method: "First reconcile direct devices to parent meter, then measure actual comparable physical driver for eligible common activity only."
+      unit: "kWh"
+      frequency: "Per bill window and actual duty sample"
+      temporal_coverage: "Schedule, weather and concurrent occupants"
+      site_scope: "Shared home, office or studio premises"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Main meter, branch/calibrations and actual reconciled residual"
+    - protocol_id: cp_cartridge_out
+      process_id: "support_assets"
+      flow_role: "Separately collected spent toner cartridge from score proofing"
+      record_type: "retirement return and actual net disposal"
+      raw_fields: "Cartridge model/net mass, remaining contents, sender and actual receiving treatment"
+      collection_method: "Tare waste package net of the external transport box, confirm actual reuse/treatment and whether already covered by procurement."
+      unit: "kg"
+      frequency: "Per actual return, disposal and recorded event"
+      temporal_coverage: "Consumable use interval through verified transfer"
+      site_scope: "Standalone replaced cartridge from in-scope printing"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Receipt and net weight with asset and purchase links"
+  calculation_rules:
+    - id: count_closed_scores
+      applies_to: "accepted_score_service"
+      rule: "Let N be the integer count of distinct eligible score packages for which access and acceptance of the same final version are both documented in the closed cohort. N must be positive."
+      inputs:
+        - Contract
+        - "accepted manifest"
+        - "package/version identity and receipt"
+      output: "N score service packages"
+      source_ids:
+        - mtna-contract
+        - yale-music-commission
+    - id: project_normalization
+      applies_to: "all inventory rows"
+      rule: "For each non-reference exchange divide the closed cohort's attributed direct and validated shared activity by N. Include compatible failed work and retries as documented. Keep open work and out-of-scope segments separate rather than creating unaccepted output."
+      inputs:
+        - "Observed exchange amounts"
+        - "matched allocation"
+        - "failure record"
+        - N
+      output: "Actual quantity per reference flow"
+      source_ids:
+        - pef-physical-allocation
+    - id: power_subdivision
+      applies_to: "compose_grid, proof_grid, local_store_grid, shared_office_grid"
+      rule: "Subtract nonoverlapping directly assigned loads from corresponding metered pool totals. Assign the common remainder through physically validated eligible demand over total qualifying and other demand served by that meter. Reconcile direct, excluded, allocated and unassigned amounts to observed total."
+      inputs:
+        - "Continuous or device meter data"
+        - "work duties"
+        - "coverage across occupants"
+      output: "Reconciled direct and allocated energy"
+      source_ids:
+        - itu-l1410-score
+        - pef-physical-allocation
+    - id: asset_fraction
+      applies_to: "notation_workstation, midi_keyboard, proof_laser_printer, supplied_toner_cartridge, retired_toner_cartridge"
+      rule: "For each item use its eligible duty over its evidence-backed total lifetime duty on the same basis, then divide its portion by N. Before applying portions check the bill of supplied components and whether manufacture or end-of-life is already captured."
+      inputs:
+        - "Actual task use"
+        - "supported technical life and service boundaries"
+        - N
+      output: "Asset-unit or separately allocated retired mass per reference flow"
+      source_ids:
+        - itu-l1410-score
+        - pef-physical-allocation
+    - id: digital_quantities
+      applies_to: "local_store_grid, hosted_score_storage, score_wan_transfer"
+      rule: "Sum GB multiplied by retained hours over evidenced storage intervals through closure. Sum actual network GB across disjoint included events/routes with failures. Physical energy/treatment belongs to its measured device or linked provider activity, not the aggregate capacity as a universal energy coefficient."
+      inputs:
+        - "File occupancy"
+        - timestamps
+        - "network bytes"
+        - "provider boundaries"
+      output: "Capacity-time and network activity quantities"
+      source_ids:
+        - itu-l1410-score
+    - id: material_proof_balance
+      applies_to: "proof_paper, proof_toner, supplied_toner_cartridge, discarded_proof_paper, retired_toner_cartridge"
+      rule: "Reconcile actual issue, return and held inventory to proof work and disposal. Report paper and powder physically even where a contracted bundle includes their burden. Use actual material routing per outbound stream, allowing reuse but not assumed recycling credits."
+      inputs:
+        - "Stock/weights and actual receiving records"
+      output: "Material flows and verified disposal routes"
+      source_ids:
+        - pef-physical-allocation
+  data_quality_requirements:
+    - id: quality_commission
+      applies_to: "contract and work provenance"
+      requirement: "Verify an identified responsible buyer and original commissioned creation scope before writing. Document agreed instrumentation, musical scope, conditions for work/copyright, and contracted exclusions."
+      evidence: "Agreement or written commission record, work and version evidence"
+    - id: quality_notation
+      applies_to: "accepted deliverable"
+      requirement: "Check required number and version of score and parts, order, legibility, correct instrument titles and transpositions when required, consistent directions, PDFs opening on a supported reader, and accepted delivery."
+      evidence: "Agreed checklist, independent or recorded technical proofing, receipt and acceptance"
+    - id: quality_load
+      applies_to: "all material activity"
+      requirement: "Preserve actual active/idle and storage/circuit windows, provider coverage, shared meters, digital paths, asset lives and stock. Where actual devices produce separate paper, ink, balancing services, air emissions, heat or transport of material significance, add one atomic exchange for each and report unsupported measurements."
+      evidence: "Meter calibrations and logs, supplier declaration, workspace physical drivers and material receipts"
+    - id: quality_assertions
+      applies_to: "result interpretation"
+      requirement: "State which quantities were measured, linked, justified proxies, evidenced zero, outside scope or missing. Keep rates special to this production and retain uncertainties and performance-context differences."
+      evidence: "Transparent inventory and provider scope, technical metadata, sensitivity records"
+validation_rules:
+  - rule_id: verify_scope
+    applies_to: "compose_score, engrave_proof"
+    rule: "Require identified commissioning party and original directed score creation. Reject a pre-existing score sale or license, separate arranging/recording, or a bundle for which the score work is not distinguishable. Do not derive market scope from payment forms alone."
+    source_ids:
+      - unsd-cpc-composer
+      - tmta-awarded-commissions
+      - mtna-contract
+      - yale-music-commission
+  - rule_id: verify_gate
+    applies_to: "accepted_score_service, deliver_package"
+    rule: "Confirm a unique accepted usable package and successful receipt of that version before/at closure. Require all required parts and same work identity. Do not count partial, failed or unapproved versions as delivered output. Premiere, awards and payment are separate milestones."
+    source_ids:
+      - mtna-contract
+      - mtna-commission-rules
+      - yale-music-commission
+      - musescore-notation-export
+  - rule_id: verify_resources
+    applies_to: "compose_score, engrave_proof, support_assets"
+    rule: "Require equivalent time and physical basis of each allocation, vendor boundary, device bill and supported positive duty denominators. Include closed-process retries, correct held work, device overlap and actual ingredient and waste routing. Do not turn physically unknown amounts into zero."
+    source_ids:
+      - pef-physical-allocation
+      - itu-l1410-score
+  - rule_id: verify_storage_closure
+    applies_to: "local_store_grid, hosted_score_storage, score_wan_transfer"
+    rule: "Inspect retention/export and replica coverage through the later of acceptance and successful receipt of the accepted version. Exclude subsequent publishing or archiving and avoid duplicate storage or network burdens."
+    source_ids:
+      - itu-l1410-score
+      - mtna-commission-rules
+  - rule_id: verify_comparable_output
+    applies_to: "results"
+    rule: "Require comparable commissioned workload scope, instrumentation, format, quality criteria, expected playing duration, proof/part requirements and delivery/support boundaries for comparisons. Distinguish an accepted score from an actual recording or performance."
+    source_ids:
+      - yale-music-commission
+      - unsd-cpc-composer
+published_dataset_profile:
+  dataset_role: "Foreground commissioned original concert composition and accepted score delivery"
+  downstream_use: "Model the identifiable score-making service as an input into future authorized uses or compatible commissioning comparisons"
+  allowed_use: "Matching original commissioned scope with proved technical package and acceptance/receipt, documented supporting resource boundaries"
+  excluded_use: "Own-account originals, copyright reassignment alone, generic writing/arts labor, printing or media manufacture, performance or recording footprint"
+  required_metadata: "Reference qualifiers, scoped contract and revision logs, actual electricity/physical materials, cloud and disposal, and exclusions"
+  required_quality_disclosure: "Comparability conditions, WIP/failures, equipment scope and life, actual digital/store/transport scope and unresolved identity or process evidence"
+  update_trigger: "Change in supplied role, accepted deliverable, archive/delivery closure, contractual split, actual equipment or representative work and accounting conditions"
+data_sources:
+  - id: "unsd-cpc-composer"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, PDF p. 526 (96310, 96320, 96330 and own-account note). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Separate commissioned composer services, performing artists and own-account score originals from each other."
+  - id: "tmta-awarded-commissions"
+    type: "literature"
+    reference: "Texas Music Teachers Association, “Commissioned Composer”, selection/commission and “Past Winners”. https://www.tmta.org/pages/commissioned-composer"
+    used_for: "Real association commission assignments together with a programme premiere. No score-only executed contract, actual resources or acceptance receipts are implied."
+  - id: "mtna-contract"
+    type: "literature"
+    reference: "Music Teachers National Association, “MTNA Commissioned Composer Contract”, PDF p. 1, Exhibit A p. 3 and Rights p. 4. https://www.mtna.org/_Library/_documents/samplecommissioningcontract.pdf"
+    used_for: "Model commission, independently described production and delivery of score/parts, premiere, recording and payment timing."
+  - id: "mtna-commission-rules"
+    type: "literature"
+    reference: "Music Teachers National Association, “Commissioning Rules & Regulations”, score and recording submission and archive. https://www.mtna.org/Commissioning_Rules_and_Regulations.html"
+    used_for: "Distinct score and recording deliveries for later award submission. The portal timing is not the score-only service gate."
+  - id: "yale-music-commission"
+    type: "literature"
+    reference: "Yale University Music Commission Agreement Form 3210 FR.09, revised January 12, 2021, PDF p. 1 §§1–3. https://your.yale.edu/sites/default/files/2025-03/3210_fr.09_yale_university_music_commission_agreement.pdf"
+    used_for: "University's form for original commission, complete digital PDF scores/parts, progress review and separate final written acceptance and premiere rights."
+  - id: "musescore-notation-export"
+    type: "handbook"
+    reference: "MuseScore Studio Handbook, “File export”, “Exporting your score” and “Graphical formats: PDF”. https://handbook.musescore.org/file-management/file-export"
+    used_for: "Software example of exporting specific parts and readable PDF scores. No device, capacity or material rate adopted."
+  - id: "itu-l1410-score"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), §§7.1.5 and 7.3.3.9, PDF pp. 31 and 59 (printed pp. 19 and 47). https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ICT asset operating life and network/data centre traffic/transaction allocation principles. No composer-specific energy or default data factor."
+  - id: "pef-physical-allocation"
+    type: "method_factor"
+    reference: "European Commission Recommendation (EU) 2021/2279 corrected consolidated text, Annex I §4.5, PDF pp. 87–88. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Subdivide shared load first and attribute remaining physical activity."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4d86541444f58503407595cebdadec9598845d609a30e24d5d0d692524e2fe10"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7487"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7487
+          line: 60
+          column: 1
+        end:
+          offset: 10439
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identified commissioner and a distinct contract or evidenced commission with approved creative and technical brief and ownership/usage responsibilities. |\n| starting_condition_role | Existing prompt, approved reference materials and contract rights define the work. Do not reassign original creation of previously produced references. |\n| product_classification_scope | Original concert-music composition and accepted PDF score/parts provision under commission |\n| recursive_input_rule | Link actual equipment, venue operation, energy, proof materials, contracted engraving/proof work, data handling and residual treatment to comparable local or supplier records. Use one path for each directly supplied digital or printed activity. |\n| upstream_dataset_requirement | Match actual device and lifetime, supply region and background electricity, stocks/formulations, contract providers/inclusions, transfer and holding boundary, and verified treatment destinations. |\n| disclosure | Declare effective contract and related roles, accepted scope and versions, gates, analog sketches and digital workflow, work sites, material/energy sources and cuts. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_commission | compose_score | Confirm this is creation ordered by an identified commissioning party before the studied creative work. Keep previously existing compositions and client reference assets separate, and include actual handling and permission-related office work required for the brief. | unsd-cpc-composer, mtna-contract, yale-music-commission |\n| boundary_bundles | compose_score, engrave_proof | Record a written split of score writing and preparation from the performance, recording, award submission, event promotion and rights-only activity. Use project logs and supplier evidence to separate bundled processes. If the physical score work cannot be separated with evidence, hold the package for applicability review. | tmta-awarded-commissions, mtna-contract, mtna-commission-rules, yale-music-commission |\n| boundary_closure | deliver_package | Close at the later of documented commissioner acceptance and first successful receipt of that accepted version. If a corrected version is needed, include revision, export, proof, storage, transfer retry and acceptance of the corrected package. Payment, premiere and award submission do not define the score gate. | mtna-contract, mtna-commission-rules, yale-music-commission |\n| boundary_support | support_assets | Attribute actual premises, devices, proofing and any pre-closure data handling. Exclude staff commuting and downstream rehearsal, reproduction, archiving, performance and distribution. Identify lifecycle coverage of capital and verifiable waste treatment of in-boundary production. | pef-physical-allocation, itu-l1410-score |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 8
+              column: 1
+            end:
+              offset: 314
+              line: 8
+              column: 69
+          text: "# Commissioned composition and delivery of an original concert score"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7487
+              line: 60
+              column: 1
+            end:
+              offset: 7508
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27316"
+      family: "allocation"
+      span:
+        start:
+          offset: 27316
+          line: 435
+          column: 1
+        end:
+          offset: 30474
+          line: 446
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_project | distinct commissions, attempts and WIP | Use commission and revision records to assign directly observable work, failed drafts and resubmission attempts. Track open projects with their original resource records until closure. Attribute irreversible termination burdens to the same representative completed commission cohort when demonstrably part of providing that service; report scope and keep speculative proposals, unrelated works and standalone performances separately handled. | yale-music-commission, pef-physical-allocation |\n| allocate_separable_tasks | bundled production and subcontracting | Prefer direct physical subdivision of composing/engraving and other contracted tasks. Link a supplier engraving package once for the covered tasks and document remaining workloads. A separate recording, premiere or publication obligation is not part of the score inventory merely because a contracted fee bundles it; hold scope if the work cannot be resolved. | mtna-contract, yale-music-commission, pef-physical-allocation |\n| allocate_workspace | compose_grid, proof_grid, local_store_grid, shared_office_grid | Reconcile devices with parent circuits, split direct task loads first and use a verified physical driver for the remainder, such as equivalent active device-duty for shared tasks and conditioned area-times for comparable occupied zones. Allocate idle to all operational beneficiaries as appropriate. Do not use quote, fee percentage or elapsed contract time as a substitute. | itu-l1410-score, pef-physical-allocation |\n| allocate_life | notation_workstation, midi_keyboard, proof_laser_printer, supplied_toner_cartridge, retired_toner_cartridge | Attribute each actual asset or consumable by matched project use against compatible lifetime use. Follow serial/model, condition, repair and purchase boundaries. For a shared printer and cartridges, use actual comparable impressions or physically related duty and assess uncertainty where print coverage differs. Do not repeat production/retirement under a supplier profile. | itu-l1410-score, pef-physical-allocation |\n| allocate_media | local_store_grid, hosted_score_storage, score_wan_transfer | Match pre-closure digital quantity scope with actual activity boundaries. For shared storage consider recorded capacity-time and I/O when they reflect the operation. Meter actual traffic if possible, identify failed uploads or revisions, disjoint transmissions and covered supplier paths. Do not add a default kWh per GB. | itu-l1410-score, pef-physical-allocation |\n| allocate_existing_material | joint commissioners and creative source assets | Treat multiple commissioners' contributions and copies of the same work as one service scope. If reused client material is required, record actual reception and handling; the original production of the existing material is outside the assigned creation burden. Document a physical split for independent additional services or newly delivered works. | unsd-cpc-composer, mtna-contract, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 8
+              column: 1
+            end:
+              offset: 314
+              line: 8
+              column: 69
+          text: "# Commissioned composition and delivery of an original concert score"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27316
+              line: 435
+              column: 1
+            end:
+              offset: 27356
+              line: 435
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_45409"
+      family: "validation"
+      span:
+        start:
+          offset: 45409
+          line: 491
+          column: 1
+        end:
+          offset: 47429
+          line: 501
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_scope | compose_score, engrave_proof | Require identified commissioning party and original directed score creation. Reject a pre-existing score sale or license, separate arranging/recording, or a bundle for which the score work is not distinguishable. Do not derive market scope from payment forms alone. | unsd-cpc-composer, tmta-awarded-commissions, mtna-contract, yale-music-commission |\n| verify_gate | accepted_score_service, deliver_package | Confirm a unique accepted usable package and successful receipt of that version before/at closure. Require all required parts and same work identity. Do not count partial, failed or unapproved versions as delivered output. Premiere, awards and payment are separate milestones. | mtna-contract, mtna-commission-rules, yale-music-commission, musescore-notation-export |\n| verify_resources | compose_score, engrave_proof, support_assets | Require equivalent time and physical basis of each allocation, vendor boundary, device bill and supported positive duty denominators. Include closed-process retries, correct held work, device overlap and actual ingredient and waste routing. Do not turn physically unknown amounts into zero. | pef-physical-allocation, itu-l1410-score |\n| verify_storage_closure | local_store_grid, hosted_score_storage, score_wan_transfer | Inspect retention/export and replica coverage through the later of acceptance and successful receipt of the accepted version. Exclude subsequent publishing or archiving and avoid duplicate storage or network burdens. | itu-l1410-score, mtna-commission-rules |\n| verify_comparable_output | results | Require comparable commissioned workload scope, instrumentation, format, quality criteria, expected playing duration, proof/part requirements and delivery/support boundaries for comparisons. Distinguish an accepted score from an actual recording or performance. | yale-music-commission, unsd-cpc-composer |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 8
+              column: 1
+            end:
+              offset: 314
+              line: 8
+              column: 69
+          text: "# Commissioned composition and delivery of an original concert score"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 45409
+              line: 491
+              column: 1
+            end:
+              offset: 45431
+              line: 491
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_commission"
+      identity_kind: "explicit"
+      unit_id: "normative_7487"
+      source_span:
+        start:
+          offset: 8824
+          line: 75
+          column: 1
+        end:
+          offset: 9190
+          line: 75
+          column: 367
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_bundles"
+      identity_kind: "explicit"
+      unit_id: "normative_7487"
+      source_span:
+        start:
+          offset: 9191
+          line: 76
+          column: 1
+        end:
+          offset: 9656
+          line: 76
+          column: 466
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_7487"
+      source_span:
+        start:
+          offset: 9657
+          line: 77
+          column: 1
+        end:
+          offset: 10072
+          line: 77
+          column: 416
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_support"
+      identity_kind: "explicit"
+      unit_id: "normative_7487"
+      source_span:
+        start:
+          offset: 10073
+          line: 78
+          column: 1
+        end:
+          offset: 10437
+          line: 78
+          column: 365
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_project"
+      identity_kind: "explicit"
+      unit_id: "normative_27316"
+      source_span:
+        start:
+          offset: 27429
+          line: 439
+          column: 1
+        end:
+          offset: 27983
+          line: 439
+          column: 555
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_separable_tasks"
+      identity_kind: "explicit"
+      unit_id: "normative_27316"
+      source_span:
+        start:
+          offset: 27984
+          line: 440
+          column: 1
+        end:
+          offset: 28478
+          line: 440
+          column: 495
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_workspace"
+      identity_kind: "explicit"
+      unit_id: "normative_27316"
+      source_span:
+        start:
+          offset: 28479
+          line: 441
+          column: 1
+        end:
+          offset: 28986
+          line: 441
+          column: 508
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_life"
+      identity_kind: "explicit"
+      unit_id: "normative_27316"
+      source_span:
+        start:
+          offset: 28987
+          line: 442
+          column: 1
+        end:
+          offset: 29534
+          line: 442
+          column: 548
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocate_media"
+      identity_kind: "explicit"
+      unit_id: "normative_27316"
+      source_span:
+        start:
+          offset: 29535
+          line: 443
+          column: 1
+        end:
+          offset: 29981
+          line: 443
+          column: 447
+    - pointer: "/allocation_rules/5"
+      rule_id: "allocate_existing_material"
+      identity_kind: "explicit"
+      unit_id: "normative_27316"
+      source_span:
+        start:
+          offset: 29982
+          line: 444
+          column: 1
+        end:
+          offset: 30472
+          line: 444
+          column: 491
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_45409"
+      source_span:
+        start:
+          offset: 45504
+          line: 495
+          column: 1
+        end:
+          offset: 45903
+          line: 495
+          column: 400
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_45409"
+      source_span:
+        start:
+          offset: 45904
+          line: 496
+          column: 1
+        end:
+          offset: 46329
+          line: 496
+          column: 426
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_45409"
+      source_span:
+        start:
+          offset: 46330
+          line: 497
+          column: 1
+        end:
+          offset: 46733
+          line: 497
+          column: 404
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_storage_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_45409"
+      source_span:
+        start:
+          offset: 46734
+          line: 498
+          column: 1
+        end:
+          offset: 47081
+          line: 498
+          column: 348
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_comparable_output"
+      identity_kind: "explicit"
+      unit_id: "normative_45409"
+      source_span:
+        start:
+          offset: 47082
+          line: 499
+          column: 1
+        end:
+          offset: 47427
+          line: 499
+          column: 346
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7487"
+      source_span:
+        start:
+          offset: 7487
+          line: 60
+          column: 1
+        end:
+          offset: 7508
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7487"
+      source_span:
+        start:
+          offset: 7536
+          line: 64
+          column: 1
+        end:
+          offset: 8751
+          line: 71
+          column: 183
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27316"
+      source_span:
+        start:
+          offset: 27316
+          line: 435
+          column: 1
+        end:
+          offset: 27356
+          line: 435
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_45409"
+      source_span:
+        start:
+          offset: 45409
+          line: 491
+          column: 1
+        end:
+          offset: 45431
+          line: 491
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4d86541444f58503407595cebdadec9598845d609a30e24d5d0d692524e2fe10"
+  generated_content_sha256: "sha256:ce87c66855b617b261177020e53c7754e0cf812252e9898fa797bb016b8c3f23"

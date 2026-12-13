@@ -1,10 +1,1181 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96131"
-  title: "Audiovisual editing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.audiovisual-editing-services"
+  classification_refs: "CPC 3.0 96131 Audiovisual editing services; narrower contracted picture editorial"
+  covered_products: "Independent local nonlinear picture editing of client-supplied documentary footage to a verified accepted locked-cut package"
+  excluded_products: "Original filming/production, stand-alone transfers, copying, colour/restoration, effects, animation, captions, dedicated sound editing and separate encoding"
+  representative_product: "One authorized accepted and delivered cut with its relinkable timeline and matching reference picture"
+  production_route: "Inventory and ingest source → optional proxies and selects → assemble, review and recut → lock, relink-check and deliver"
+  market_state: "Completed contracted editorial handoff verified against declared approval and the received file version"
+functional_unit:
+  what: "Deliver the picture-locked edited sequence, with a relinkable agreed timeline interchange or native project and an exact corresponding timecoded reference picture"
+  how_much: "One accepted editorial service for one declared locked sequence scope"
+  how_well: "Approved shot order and frame timing, correct media/timecode mapping, complete agreed tracks and handles where relevant, playable reference and a validated import/relink in the recipient's declared workflow"
+  how_long_or_cycle: "From actual receipt of editable source to the later of first successful delivery and authorized acceptance; include processing, failed versions and storage or corrections between both endpoints"
+  reference_flow_link: "accepted_picture_edit"
+system_boundary:
+  rules:
+    - rule_id: boundary_ingest
+      applies_to: "customer and supplied footage"
+      rule: "Verify media identity, permission scope and source production stage. Trace actual transport or data transfer into local storage, copying, integrity checks, backup, proxy generation and logging. Include only new activities in the incremental editorial inventory. In a combined production model link the verified already-created source inventory once. Do not infer copyright clearance from technical access or treat an incurred permission fee as a physical inventory."
+      source_ids:
+        - story-client-footage-case
+        - adobe-ingest-proxy
+        - eu-pef-annex-i
+    - rule_id: boundary_edit
+      applies_to: "sequence selection and revision"
+      rule: "Account for actual assembly, rough/fine cuts, client/editor review, failed or superseded renders and corrections through the accepted sequence. Keep separate scopes for grading, effects, animation, captions, original soundtrack and release finishing. An incidental render or proxy serves the cut."
+      source_ids:
+        - newdoc-picture-editorial
+        - adobe-ingest-proxy
+        - unsd-cpc3-editing-2025
+    - rule_id: boundary_handoff
+      applies_to: "lock and closure"
+      rule: "Lock and validate one agreed version with a compatible recipient handoff. Record initial successful receipt and authorized acceptance separately, and use the later of both timestamps. Include related work, storage, access, retry/re-export and review until both are complete. Archiving after closure and downstream finishing/distribution are separate service stages."
+      source_ids:
+        - adobe-xml-turnover
+        - story-client-footage-case
+    - rule_id: boundary_ict
+      applies_to: "local and provider activity"
+      rule: "Trace local ingest/proxy/edit/render/verify and attributable display, storage, network endpoints and facility support. When hosted review/transfer is used, retain provider compute, occupancy and transport coverage and avoid duplication. Model applicable manufacturing, replacement and retirement of material equipment and any documented direct releases or source transport."
+      source_ids:
+        - itu-ict-lca-2024
+        - eu-pef-annex-i
+boundary_abstraction:
+  declared_starting_condition: "Contract, supplied existing footage and consent/use instructions are received for an editable documentary sequence"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Creative shot selection, ordering and timing of supplied footage with a verified picture-lock editorial handoff"
+  recursive_input_rule: "Link pre-existing source assets by provenance; retain accountable upstream burdens when modelling the combined audiovisual product, with no repeated filming inventory in the isolated editorial increment"
+  upstream_dataset_requirement: "Match actual electricity sources, workstations, monitors, storage, review/transfer and other relevant provider inventories with geography, allocation and lifespan evidence"
+  disclosure: "Source rights and owner, editor/finisher boundary, versions and scope, capture exclusions, electricity and ICT/provider scope, actual lock/delivery/acceptance dates and outstanding evidence"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted contracted documentary picture edit"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "service and approved sequence ID"
+    - "footage owner and permission scope"
+    - "input media IDs and source timecodes"
+    - "declared edited duration and sequence timebase"
+    - "native and proxy formats and link state"
+    - "revision and final lock version"
+    - "reference export and timeline interchange"
+    - "receiving system and relink test"
+    - "actual first successful delivery and acceptance times"
+    - "workstation and support sites and periods"
+    - "hosted transfer and retention scope"
+    - "shared equipment and service allocation"
+reference_flows:
+  []
+measurement_rules:
+  - id: unit_edit_output
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Use cp_accept for one actual accepted locked sequence package. Only a separately contracted and accepted sequence qualifies as another service."
+  - id: unit_power
+    applies_to: "editor and support electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Meter actual input or pair measured operating-state power with matched time. Convert kWh to MJ using 3.6 MJ/kWh if the linked supply requires it."
+  - id: unit_digital
+    applies_to: "file transfer and hosted service"
+    required_property_ref:
+      name: "Data volume and data volume time"
+      uuid: ""
+    required_unit: "GB; GB·h"
+    rule: "Declare decimal GB or convert GiB explicitly; maintain original, proxy, working cache, references, backup and provider replicas by scope and time. Do not use bytes or compute hours as energy."
+  - id: unit_timecode
+    applies_to: "incoming media and cut"
+    required_property_ref:
+      name: "Time and order"
+      uuid: ""
+    required_unit: "frame; timecode"
+    rule: "Retain source and sequence frame/clock basis, start timecode and drop-frame status and validate relink, duration and continuity without forcing fixed settings."
+process_map:
+  - id: ingest
+    name: "Receive, inventory and prepare source footage"
+    inclusion: "required"
+    inclusion_condition: "Actual supplied rights/media and any verified copies or proxies"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: cut
+    name: "Assemble, revise and lock the picture"
+    inclusion: "required"
+    inclusion_condition: "Local editorial computation, versions and checks"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: turnover
+    name: "Verify interchange and hand off the accepted cut"
+    inclusion: "required"
+    inclusion_condition: "Recipient compatibility, delivery and acceptance agree"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Attribute durable equipment and infrastructure"
+    inclusion: "required"
+    inclusion_condition: "Actual equipment and utilized linked provider scope"
+    role: "foreground_support"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: ingest
+    label: "Receive, inventory and prepare source footage"
+    inputs:
+      product:
+        - row_id: supplied_footage
+          role: "Existing client-supplied documentary footage set"
+          name: "Existing client-supplied documentary footage set"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Identify the source corpus by file/clip IDs, permission and custody, including rejected unusable clips. The incremental edit does not newly produce the footage."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_source
+              source_ids:
+                - adobe-ingest-proxy
+            ranges: []
+        - row_id: ingest_electricity
+          role: "Grid electricity for source ingest and local proxies"
+          name: "Grid electricity for source ingest and local proxies"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter data copying, checksum, local proxy and working storage during preparation. Retain failed copies and identify local endpoints."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power_ingest
+              source_ids:
+                - adobe-ingest-proxy
+            ranges: []
+        - row_id: source_courier
+          role: "Physical media carriage by petrol light van"
+          name: "Physical media carriage by petrol light van"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Use only when a matched petrol van physically transports source or delivery media. Verify whether the operation is already covered by a provider inventory or another service. Distinguish other modes/fuels and linked legs."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics_ingest
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: cut
+    label: "Assemble, revise and lock the picture"
+    inputs:
+      product:
+        - row_id: cut_electricity
+          role: "Grid electricity for picture edit and local revision renders"
+          name: "Grid electricity for picture edit and local revision renders"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Track workstation, display and in-scope local device power while editing and rendering. Include capture-free playback, failed or duplicate iterations and actual shared idle allocation."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power_cut
+              source_ids:
+                - itu-ict-lca-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: turnover
+    label: "Verify interchange and hand off the accepted cut"
+    inputs:
+      product:
+        - row_id: handoff_electricity
+          role: "Grid electricity for picture lock verification and turnover"
+          name: "Grid electricity for picture lock verification and turnover"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure actual import/relink testing, reference exports, local checks, storage and retries through the later of successful receipt and authorized acceptance. Meter only where not already included in the local edit-stage share."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power_turnover
+              source_ids:
+                - adobe-xml-turnover
+            ranges: []
+        - row_id: delivery_ssd
+          role: "External SSD transferred with the editorial package"
+          name: "External SSD transferred with the editorial package"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use only when actual physical media is supplied. Record one new item or a justified used-asset share; record actual ownership and separable packaging and transport."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics_turnover
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_picture_edit
+          role: "Accepted contracted documentary picture edit"
+          name: "Accepted contracted documentary picture edit"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "An authorized accepted and delivered picture-locked editorial timeline and matching reference picture constitutes one service. Temporary versions, transfer copies and separately contracted specialist finishing remain distinct."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_accept
+              source_ids:
+                - newdoc-picture-editorial
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Attribute durable equipment and infrastructure"
+    inputs:
+      product:
+        - row_id: network_transfer
+          role: "Fixed broadband audiovisual data transfer service"
+          name: "Fixed broadband audiovisual data transfer service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Use actual transferred volume for the identified provider and endpoints, including retries up to closure. Avoid double-counting covered cloud transfer and network equipment."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_data
+              source_ids:
+                - itu-ict-lca-2024
+            ranges: []
+        - row_id: hosted_review_storage
+          role: "Managed review video file storage service"
+          name: "Managed review video file storage service"
+          flow_type: "product"
+          property_unit: "Capacity time / GB·h"
+          description: "Trace actual hosted volumes and residence time for review copies and provider-hosted working originals. Account for actual provider replication in its inventory, with clear local/host separation."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_data
+              source_ids:
+                - story-client-footage-case
+            ranges: []
+        - row_id: hosted_review_compute
+          role: "Hosted review-video preview transcode service"
+          name: "Hosted review-video preview transcode service"
+          flow_type: "product"
+          property_unit: "Processor time / CPU·h"
+          description: "Record separately when it is a documented hosted preview workload of the editing review, with matched service and machine data. Shared accelerator routes need their own unit. Exclude an independently contracted final encoding service."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_data
+              source_ids:
+                - itu-ict-lca-2024
+            ranges: []
+        - row_id: lighting_electricity
+          role: "Grid electricity for editing room lighting"
+          name: "Grid electricity for editing room lighting"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include separately attributable measured lighting not already in stage meter totals. Allocate via traced zones and related sessions."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power_support
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+        - row_id: cooling_electricity
+          role: "Grid electricity for editing suite cooling"
+          name: "Grid electricity for editing suite cooling"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include separately attributable ventilation/cooling electricity based on actual thermal and facility scope. Separate any measured refrigerant release from purchased energy."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power_support
+              source_ids:
+                - itu-ict-lca-2024
+            ranges: []
+        - row_id: editor_workstation
+          role: "Desktop nonlinear editing workstation"
+          name: "Desktop nonlinear editing workstation"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Link the installed or rented configuration using comparable active/idle assigned device-hours. Count components separately only where the parent equipment inventory does not already include them."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-ict-lca-2024
+            ranges: []
+        - row_id: edit_monitor
+          role: "LCD picture editing monitor"
+          name: "LCD picture editing monitor"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Link the installed or rented configuration using actual operating display-hours and use. Count components separately only where the parent equipment inventory does not already include them."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-ict-lca-2024
+            ranges: []
+        - row_id: local_cache_ssd
+          role: "Solid-state drive for local edit cache"
+          name: "Solid-state drive for local edit cache"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Link the installed or rented configuration using supported storage capacity-time and read/write workload. Count components separately only where the parent equipment inventory does not already include them."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-ict-lca-2024
+            ranges: []
+        - row_id: media_backup_hdd
+          role: "External hard disk drive for editorial backups"
+          name: "External hard disk drive for editorial backups"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Link the installed or rented configuration using supported occupancy-time and write activity for all uses. Count components separately only where the parent equipment inventory does not already include them."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-ict-lca-2024
+            ranges: []
+        - row_id: site_router
+          role: "Fixed local-site broadband router"
+          name: "Fixed local-site broadband router"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Link the installed or rented configuration using recorded scoped active and shared occupancy time with justified physical driver. Count components separately only where the parent equipment inventory does not already include them."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-ict-lca-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_cache_ssd
+          role: "Discarded solid-state drive from editorial storage"
+          name: "Discarded solid-state drive from editorial storage"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the actual attributable retirement and real e-waste handling or defensible future path. A secure deletion or reused drive is not disposal. No second treatment if embodied asset inventory already includes it."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics_support
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_compute
+    applies_to: "local editing and shared workspace"
+    rule: "Subdivide power, runtimes and support by job before allocating. When shared, trace active/idle/standby using measured operating-state power and actual machine/device activity; use CPU/GPU records only where they match causal load. Reconcile editing, other work, idle and support to measured totals; separate zoned cooling/lighting and report material unallocated amounts."
+    source_ids:
+      - itu-ict-lca-2024
+      - eu-pef-annex-i
+  - rule_id: allocate_storage
+    applies_to: "media and hosted review"
+    rule: "Separate local and hosted working data, proxies, review copies and backup. Use recorded attributable occupied capacity and retention time, read/write/transfer activity, and supported service or energy profiles. Check whether storage/transfer records already include replication, host processing, network or facility overhead. Allocate linked review playback once when part of contract; include material gaps and do not multiply bytes by a universal factor."
+    source_ids:
+      - itu-ict-lca-2024
+      - story-client-footage-case
+  - rule_id: allocate_life
+    applies_to: "actual equipment"
+    rule: "Maintain persistent IDs and separate manufacture, repair, service and end-of-life boundaries. Allocate lifetime effects with physical workload such as comparable device-hours, storage capacity-time and validated active time with appropriate idle assignment. Include all jobs, other users, past and remaining life. Past and present attributed plus remainder must sum to 1; reconcile final realized cumulative shares to 1 at retirement and record justified sensitivity. Observation windows use their evidenced share only; never reset the asset."
+    source_ids:
+      - itu-ict-lca-2024
+      - eu-pef-annex-i
+  - rule_id: allocate_output
+    applies_to: "accepted cuts and reuse"
+    rule: "Assign attributable rejected or repeated work, shared sources and actual support to the contracted scope, and retain cancelled jobs without output. Subdivide unrelated bundled service activities. Document distinct contractual outputs where present and reconcile residual physical activity. The same source footage and locked sequence inventory must not be entered again as new physical production simply because the reference or delivery form changes."
+    source_ids:
+      - newdoc-picture-editorial
+      - eu-pef-annex-i
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_source
+      process_id: "ingest"
+      flow_role: "supplied_footage"
+      record_type: "Custody and version manifest"
+      raw_fields: "media ID and hashes; owner/licence scope; format, duration and timecodes; transfer type; verified native/proxy mappings"
+      collection_method: "Compare source IDs, scope and integrity; record copies, duplicates, missing files and permitted uses without publishing sensitive source content"
+      unit: "item; GB; frame"
+      frequency: "every incoming batch and substitution"
+      temporal_coverage: "actual receipt through final verified linkage"
+      site_scope: "client/editor file endpoints"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "source inventory, permission record and integrity check"
+    - protocol_id: cp_power_ingest
+      process_id: "ingest"
+      flow_role: "ingest_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for source ingest, checksum and proxy generation equipment, standby and supplier boundary"
+      collection_method: "Record actual electricity for source ingest, checksum and proxy generation equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Read each meter interval or log each discrete receipt, copy, checksum or proxy-generation task."
+      temporal_coverage: "Cover first source receipt, repeated transfers and integrity checks, ingest backups and proxy or linkage corrections until verified; retain any further ingest work attributable before closure."
+      site_scope: "Actual editor ingest stations, local storage and proxy equipment inputs or their metered circuits; identify the associated site and electricity supply."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration records for meters or power instruments; timestamped power traces matched to receipt, proxy and checksum logs; reconcile assigned ingest, standby and other loads to the parent total."
+    - protocol_id: cp_power_cut
+      process_id: "cut"
+      flow_role: "cut_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for editing workstation, display and project playback in actual cut states, standby and supplier boundary"
+      collection_method: "Record actual electricity for editing workstation, display and project playback in actual cut states using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Record each metered interval or work block for editing, playback or a draft export."
+      temporal_coverage: "Cover assembly, rough and fine cuts, review, idle or standby and failed or superseded exports through lock, including corrective editing before receipt and acceptance close."
+      site_scope: "Actual editing workstations, their displays and project playback equipment or circuits at the editing facilities used for the job."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated power traces or measured operating-state profiles; sequence and task logs identifying review, idle, correction and export attempts; reconcile measured totals and job allocations."
+    - protocol_id: cp_power_turnover
+      process_id: "turnover"
+      flow_role: "handoff_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for QC playback, eligible export and delivery/verification equipment, standby and supplier boundary"
+      collection_method: "Record actual electricity for QC playback, eligible export and delivery/verification equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Read each meter interval or log each compatibility check, eligible export, delivery or retry separately."
+      temporal_coverage: "Cover lock verification, eligible exports, playback and delivery activity until both successful initial receipt and authorized acceptance, retaining re-export, storage and review between those recorded endpoints."
+      site_scope: "Editor-controlled QC playback, export and transfer endpoint inputs or circuits at the actual turnover sites; identify linked supply and included provider scope."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration records and dated power traces; link to QC playback, export/retry logs and the receipt and acceptance records for the same version; close assigned totals to the shared meter where applicable."
+    - protocol_id: cp_power_support
+      process_id: "support"
+      flow_role: "lighting_electricity; cooling_electricity"
+      record_type: "Shared-site metering and load allocation"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for shared premises lighting and cooling loads distinct from direct editing devices, standby and supplier boundary"
+      collection_method: "Measure shared premises lighting and cooling loads distinct from direct editing devices by circuit. Reconcile the parent and child intervals once; close all directly assigned stages, shared attributable loads, losses and unrelated uses to the parent. Exclude already included provider supply."
+      unit: "kWh; W; h"
+      frequency: "Read each lighting or cooling meter interval and log each associated zone-use or operating-state interval used for allocation."
+      temporal_coverage: "Cover attributable lighting and cooling from ingest through the later of the recipient's initial successful receipt of the locked cut and authorized acceptance of the same version, including standby, rework and operations between those endpoints."
+      site_scope: "Actual editing premises and shared lighting and cooling zones; record facility parent and relevant lighting and cooling circuit meters separately from device loads."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration and interval traces for supply and branch meters; zoned occupancy and operating logs; reconcile stage, support, loss and unrelated shares against the common measured total and check the cutoff against matching-version receipt and acceptance records."
+    - protocol_id: cp_data
+      process_id: "support"
+      flow_role: "local and hosted occupancy and transfer"
+      record_type: "Storage and portal activity"
+      raw_fields: "capacity and job path IDs; primary/proxy/render/cache bytes and occupancy time; provider replicas and coverage; upload/download and reattempt sizes; host region and compute work"
+      collection_method: "Read job/source, provider storage, meter/transfer/compute logs. Trace occupied capacity/time and provider system boundary, recording whether indirect network/energy/hosting is already included Use one service-side ledger for local occupancy, inbound and outgoing transfers and temporary hosted work. Key copies by job, file version and endpoint, reconcile both ends to one transfer and distinguish provider electricity already included."
+      unit: "GB; GB·h; CPU·h"
+      frequency: "every transfer and status interval"
+      temporal_coverage: "Cover initial source receipt, review, transfer and temporary retention through the later of the recipient's initial successful receipt of the locked cut and authorized acceptance of the same version."
+      site_scope: "local storage and actual provider systems/endpoints"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Time and region logs, provider and source scope and transfer deduplication; match the successful receipt and authorized acceptance records for the delivered version to verify the retention cutoff."
+    - protocol_id: cp_assets
+      process_id: "support"
+      flow_role: "workstation, display, storage and network assets"
+      record_type: "Asset and end-of-life register"
+      raw_fields: "ID, installed configuration, all workloads, hours or capacity-time, manufacturing, repair, estimated/realized life, prior/current/remainder shares and retirements"
+      collection_method: "Reuse persistent ID and verify actual drivers, full-life scope and real lifetime evidence; link maintenance and disposal separately where outside the upstream boundary"
+      unit: "item; h; GB·h"
+      frequency: "each work period and asset event"
+      temporal_coverage: "actual full life or supported estimated life with reconciliation"
+      site_scope: "local or provider assets used"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset register, matching supplier scope and share total"
+    - protocol_id: cp_accept
+      process_id: "turnover"
+      flow_role: "accepted_picture_edit"
+      record_type: "Approval, delivery and playback manifest"
+      raw_fields: "locked sequence/version; scope, duration, tracks, handles and hashes; expected recipient system; result/issue logs; acceptance authority/time; successful receipt/time"
+      collection_method: "Check file checksum, import and relink against native sources, compare sample and critical cuts, exact runtime/timecodes and reference playback; log corrections until both endpoints"
+      unit: "item; frame"
+      frequency: "each handoff or rejection"
+      temporal_coverage: "until receipt and acceptance of same successful version"
+      site_scope: "editorial and recipient check endpoints"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "delivered file manifest, compatibility report and acceptance record"
+    - protocol_id: cp_logistics_ingest
+      process_id: "ingest"
+      flow_role: "source_courier"
+      record_type: "Shared physical-media vehicle transport ledger"
+      raw_fields: "Order, media/custody, trip and leg IDs; receipt, delivery, redelivery or related return; actual vehicle mode and fuel, loaded or empty status, distance, payload and provider inventory coverage"
+      collection_method: "Use one vehicle ledger for source-media receipt and editorial delivery or redelivery. Match each actual leg to its order and media or custody IDs. For source_courier, attribute only legs of a matching petrol light van, including job-caused empty and return legs. Record other modes and fuels separately. Count each physical leg once across both stages, and exclude mileage already covered by a carrier inventory or another service."
+      unit: "vehicle-km; tonne-km; item"
+      frequency: "Record each actual physical-media receipt, delivery and redelivery leg and each related empty or return leg."
+      temporal_coverage: "Cover transport from source-media dispatch through the later of initial successful receipt of the locked cut and authorized acceptance of the same version. Include attributable correction and redelivery within that window, and allocate any related return or empty leg triggered by those movements once, even if completed after closure."
+      site_scope: "Actual source dispatch and editor intake points, editor dispatch and recipient custody points, and the included transfer points and routes, including related empty or return routes."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Match order and media custody records to dispatch and recipient receipts, including failed attempts. Verify leg IDs, distances, mode/fuel, load and related return or empty legs against trip or carrier records, and reconcile the operator and provider inventories to one vehicle entry per physical leg."
+    - protocol_id: cp_logistics_turnover
+      process_id: "turnover"
+      flow_role: "delivery_ssd"
+      record_type: "Turnover SSD handoff ledger"
+      raw_fields: "Order, drive and version IDs, new/reused status, ownership, units issued and custody acknowledgement; shared transport ledger leg IDs when applicable"
+      collection_method: "Record each physical SSD by drive ID and link its version and custody to cp_accept. Distinguish a new item from documented attributable reuse. Link transport by order, media and leg IDs to cp_logistics_ingest. Repeated handoffs of the same SSD do not add an item, and SSD counts do not add vehicle trips or carrier activity."
+      unit: "item"
+      frequency: "Log each drive issue, physical transfer and return, including any replacement delivery of the locked cut."
+      temporal_coverage: "Cover preparation and transfer of physical delivery SSDs through the later of initial successful receipt and authorized acceptance of the same locked cut, including attributable redelivery. Use supported life for any reused drive share and the shared transport ledger for the coverage and attribution of linked vehicle legs."
+      site_scope: "Actual operator stocking and dispatch points, physical delivery routes and recipient custody or return points."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Media stock and custody records with drive and version IDs, ownership and new/reused evidence. Match recipient acknowledgement and acceptance to the successful version and reconcile any trip or carrier records to cp_logistics_ingest by leg ID."
+    - protocol_id: cp_logistics_support
+      process_id: "support"
+      flow_role: "retired_cache_ssd"
+      record_type: "Cache SSD retirement record"
+      raw_fields: "Persistent asset ID and configuration, retired units, tared net kg, measuring record or comparable exact-configuration net kg, separate components, receiver and provider treatment coverage"
+      collection_method: "Join the actual drive and retirement receipt to cp_assets. Verify net drive mass after excluding packaging and independent parts. Include only disjoint equipment and provider treatment, multiply net waste mass by the evidenced compatible lifetime share and divide once by the positive accepted picture-edit count."
+      unit: "kg; item"
+      frequency: "Record each cache-drive retirement, segregated weighing and handover to a receiver."
+      temporal_coverage: "Cover cache SSD use associated with the project up to service closure, linked to the actual retirement event and supported whole-life record used to allocate waste."
+      site_scope: "Facilities where the drive was used and retired, weighing or collection point, and actual waste receiver and treatment provider."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Persistent drive and asset IDs and lifetime share reconciliation; traceable tare and net mass for the exact configuration; stock retirement record, custody receipt and provider treatment proof."
+  calculation_rules:
+    - id: normalize_accepted
+      applies_to: "all inventory rows"
+      rule: "Sum exchanges assigned to the same scope, including rework and rejected drafts; divide by the count of comparable fully accepted and handed-off scopes only when multiple comparable jobs are combined. One accepted package represents one item. A cohort with no accepted package is incomplete."
+      inputs:
+        - cp_accept
+        - "attributed exchange totals"
+      output: "exchanges per reference flow"
+      source_ids:
+        - newdoc-picture-editorial
+        - eu-pef-annex-i
+    - id: reconcile_energy
+      applies_to: "local power"
+      rule: "Sum actual attributable timed meter use or matched measured-state power multiplied by state duration. Reconcile exclusive, shared, idle, support and unrelated use with observed totals; avoid counting on-site provider energy twice."
+      inputs:
+        - cp_power_ingest
+        - cp_power_cut
+        - cp_power_turnover
+        - cp_power_support
+        - cp_assets
+      output: "kWh per reference flow"
+      source_ids:
+        - itu-ict-lca-2024
+        - eu-pef-annex-i
+    - id: reconcile_data
+      applies_to: "storage, review and transfer"
+      rule: "Compute occupied capacity-time from actual intervals and sum transfers at consistent endpoints; separate primary and versions, retries and realized replica use. Use provider-supported service activity for electricity and infrastructure attribution when covered; quantities in GB alone do not establish environmental burdens."
+      inputs:
+        - cp_data
+        - cp_source
+        - cp_accept
+      output: "actual GB, GB·h and linked service inputs per reference flow"
+      source_ids:
+        - itu-ict-lca-2024
+        - story-client-footage-case
+    - id: reconcile_asset_use
+      applies_to: "owned and provider equipment"
+      rule: "Apply each verified attributable driver share to the matching supported lifetime denominator and inventory. Reconcile all cumulative and remaining shares, and disposal only once. Use prospective assumptions with sensitivity and subsequent correction."
+      inputs:
+        - cp_assets
+        - cp_logistics_ingest
+        - cp_logistics_turnover
+        - cp_logistics_support
+        - cp_power_ingest
+        - cp_power_cut
+        - cp_power_turnover
+        - cp_power_support
+      output: "durable quantities and waste per reference flow"
+      source_ids:
+        - itu-ict-lca-2024
+        - eu-pef-annex-i
+  data_quality_requirements:
+    - id: quality_scope
+      applies_to: "project and lock"
+      requirement: "Verify version lineage, permissions, technical editorial scope and closure; record source clips that do not resolve and any post-production activities separately."
+      evidence: "cp_source; cp_accept"
+    - id: quality_activity
+      applies_to: "energy, ICT and routes"
+      requirement: "Preserve measured intervals/sites and provider equipment, regions and boundaries. Report whether reviews, retries, idle and replicas are measured or estimated. Unknowns stay explicit."
+      evidence: "cp_power_ingest; cp_power_cut; cp_power_turnover; cp_power_support; cp_data; cp_assets; cp_logistics_ingest; cp_logistics_turnover; cp_logistics_support"
+    - id: quality_shares
+      applies_to: "durable allocations"
+      requirement: "Require complete attribution totals and remainder or full retirement reconciliation, source dates, uncertainty ranges for assumptions and matching upstream scopes."
+      evidence: "cp_assets; cp_power_ingest; cp_power_cut; cp_power_turnover; cp_power_support; itu-ict-lca-2024"
+validation_rules:
+  - rule_id: validate_editorial
+    applies_to: "eligible service"
+    rule: "Require independent contracted picture editorial using supplied footage and a shot selection/arrangement deliverable. Reject standalone duplication, encoding, grade/restoration, effects, animation, captions, sound-design/mixing, full production and unclear service scope."
+    source_ids:
+      - unsd-cpc3-editing-2025
+      - newdoc-picture-editorial
+  - rule_id: validate_inputs
+    applies_to: "supplied rights and data"
+    rule: "Require source IDs, permission for disclosed processing, native media and authenticated version linkage. Retain gaps and do not claim licensing approval, shared-provider coverage or a recreated source inventory without evidence."
+    source_ids:
+      - adobe-ingest-proxy
+      - eu-pef-annex-i
+  - rule_id: validate_lock
+    applies_to: "closed package"
+    rule: "Require correct accepted edit sequence, linked source or explicit handles, reference-file agreement and both receipt and acceptance timestamps. Reject mismatched versions, significant unresolved import/relink or continuity problems, individually counting review drafts, and using later archive or distribution as service output."
+    source_ids:
+      - adobe-xml-turnover
+      - story-client-footage-case
+  - rule_id: validate_attribution
+    applies_to: "power, assets and hosted services"
+    rule: "Reject nameplate or nominal storage size as measured usage, aggregate power without allocation, unsupported GB-to-energy or equally spread asset charges, reset lifetime shares and duplicate provider links. Incomplete material evidence prevents a complete footprint claim."
+    source_ids:
+      - itu-ict-lca-2024
+      - eu-pef-annex-i
+published_dataset_profile:
+  dataset_role: "contracted_documentary_picture_editing"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Link one closed, traceable picture-editing supply to an audiovisual production with matching creative stage, input and delivery boundary"
+  excluded_use: "Whole programme footprint, original capture, released master, specialized separate post-production, stock licence, distribution and permanent archive"
+  required_metadata: "Scope/qualifiers, source lineage, approved cut and delivery timeline, equipment and provider coverage and dates, disaggregated energy and allocation"
+  required_quality_disclosure: "Retried activity and storage, unsettled identities/shares, data or provider linkage gaps, attribution sensitivity and upstream dataset coverage"
+  update_trigger: "Different sequence scope, version or turnaround, workstation/host, electricity region, transfer route, data topology or verification/acceptance contract"
+data_sources:
+  - id: "unsd-cpc3-editing-2025"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Ver. 3.0 Explanatory Notes, 30 June 2025, PDF pp. 522–524, classes 9612–9613. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Classification of creative editing versus production, originals and specialized post-production"
+  - id: "newdoc-picture-editorial"
+    type: "literature"
+    reference: "New Doc Editing, editing service FAQ, “Does editing include other tasks such as color correction and sound mix?” and “What are the stages of your post-production?”. https://newdocediting.com/about/faq-about-our-editing-service/"
+    used_for: "Independent documentary editing offering, assembly, rough, fine and picture lock, excluding specialist grade/mix; no deadlines or resource values adopted"
+  - id: "story-client-footage-case"
+    type: "literature"
+    reference: "Story Productions, “Remote post-production: virtual business conference”, 2021, “Workflow and cloud-based tech”. https://www.storyproductions.com/remote-post-production-new-york-client"
+    used_for: "Actual isolated editing stages from supplied interviews, local edits, hosted review/revisions and handoff. Bundled animated graphics and translated subtitles are outside this PCR"
+  - id: "adobe-ingest-proxy"
+    type: "handbook"
+    reference: "Adobe Premiere, “Ingest and proxy workflows”, sections “Ingest workflow” and “Proxy workflow”. https://helpx.adobe.com/premiere/desktop/organize-media/ingest-proxy-workflow/ingest-and-proxy-workflow.html"
+    used_for: "Conditional copies, local cache and proxy association; software example without prescribed settings"
+  - id: "adobe-xml-turnover"
+    type: "handbook"
+    reference: "Adobe Premiere, “Export a project as a Final Cut Pro XML file”, “Before you begin” and “Export to XML”. https://helpx.adobe.com/uk/premiere/desktop/render-and-export/export-files/export-a-project-as-a-final-cut-pro-xml-file.html"
+    used_for: "One native/interchange route, linked media and verification of conversion losses; not a mandated file dialect"
+  - id: "itu-ict-lca-2024"
+    type: "standard"
+    reference: "ITU-T L.1410, November 2024, §§7.1.5, 7.2.3.5 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ICT equipment lifetime, life-cycle boundary, usage, data centre and provider allocation only; no universal energy intensity"
+  - id: "eu-pef-annex-i"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279, corrected Annex I §§4.2, 4.5, 4.6.5, PDF pp. 39–40, 87–88 and 100. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "General life-cycle scope, subdivisions, physical allocation and data quality"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:966c0192282e8ff74fb56558d91c698c1d8f821087443bc3b74a498773ce7bd7"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5835"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5835
+          line: 58
+          column: 1
+        end:
+          offset: 8904
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Contract, supplied existing footage and consent/use instructions are received for an editable documentary sequence |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Creative shot selection, ordering and timing of supplied footage with a verified picture-lock editorial handoff |\n| recursive_input_rule | Link pre-existing source assets by provenance; retain accountable upstream burdens when modelling the combined audiovisual product, with no repeated filming inventory in the isolated editorial increment |\n| upstream_dataset_requirement | Match actual electricity sources, workstations, monitors, storage, review/transfer and other relevant provider inventories with geography, allocation and lifespan evidence |\n| disclosure | Source rights and owner, editor/finisher boundary, versions and scope, capture exclusions, electricity and ICT/provider scope, actual lock/delivery/acceptance dates and outstanding evidence |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_ingest` | customer and supplied footage | Verify media identity, permission scope and source production stage. Trace actual transport or data transfer into local storage, copying, integrity checks, backup, proxy generation and logging. Include only new activities in the incremental editorial inventory. In a combined production model link the verified already-created source inventory once. Do not infer copyright clearance from technical access or treat an incurred permission fee as a physical inventory. | story-client-footage-case; adobe-ingest-proxy; eu-pef-annex-i |\n| `boundary_edit` | sequence selection and revision | Account for actual assembly, rough/fine cuts, client/editor review, failed or superseded renders and corrections through the accepted sequence. Keep separate scopes for grading, effects, animation, captions, original soundtrack and release finishing. An incidental render or proxy serves the cut. | newdoc-picture-editorial; adobe-ingest-proxy; unsd-cpc3-editing-2025 |\n| `boundary_handoff` | lock and closure | Lock and validate one agreed version with a compatible recipient handoff. Record initial successful receipt and authorized acceptance separately, and use the later of both timestamps. Include related work, storage, access, retry/re-export and review until both are complete. Archiving after closure and downstream finishing/distribution are separate service stages. | adobe-xml-turnover; story-client-footage-case |\n| `boundary_ict` | local and provider activity | Trace local ingest/proxy/edit/render/verify and attributable display, storage, network endpoints and facility support. When hosted review/transfer is used, retain provider compute, occupancy and transport coverage and avoid duplication. Model applicable manufacturing, replacement and retirement of material equipment and any documented direct releases or source transport. | itu-ict-lca-2024; eu-pef-annex-i |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 191
+              line: 8
+              column: 1
+            end:
+              offset: 249
+              line: 8
+              column: 59
+          text: "# Contract picture editing of supplied documentary footage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5835
+              line: 58
+              column: 1
+            end:
+              offset: 5856
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23143"
+      family: "allocation"
+      span:
+        start:
+          offset: 23143
+          line: 393
+          column: 1
+        end:
+          offset: 25444
+          line: 402
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_compute` | local editing and shared workspace | Subdivide power, runtimes and support by job before allocating. When shared, trace active/idle/standby using measured operating-state power and actual machine/device activity; use CPU/GPU records only where they match causal load. Reconcile editing, other work, idle and support to measured totals; separate zoned cooling/lighting and report material unallocated amounts. | itu-ict-lca-2024; eu-pef-annex-i |\n| `allocate_storage` | media and hosted review | Separate local and hosted working data, proxies, review copies and backup. Use recorded attributable occupied capacity and retention time, read/write/transfer activity, and supported service or energy profiles. Check whether storage/transfer records already include replication, host processing, network or facility overhead. Allocate linked review playback once when part of contract; include material gaps and do not multiply bytes by a universal factor. | itu-ict-lca-2024; story-client-footage-case |\n| `allocate_life` | actual equipment | Maintain persistent IDs and separate manufacture, repair, service and end-of-life boundaries. Allocate lifetime effects with physical workload such as comparable device-hours, storage capacity-time and validated active time with appropriate idle assignment. Include all jobs, other users, past and remaining life. Past and present attributed plus remainder must sum to 1; reconcile final realized cumulative shares to 1 at retirement and record justified sensitivity. Observation windows use their evidenced share only; never reset the asset. | itu-ict-lca-2024; eu-pef-annex-i |\n| `allocate_output` | accepted cuts and reuse | Assign attributable rejected or repeated work, shared sources and actual support to the contracted scope, and retain cancelled jobs without output. Subdivide unrelated bundled service activities. Document distinct contractual outputs where present and reconcile residual physical activity. The same source footage and locked sequence inventory must not be entered again as new physical production simply because the reference or delivery form changes. | newdoc-picture-editorial; eu-pef-annex-i |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 191
+              line: 8
+              column: 1
+            end:
+              offset: 249
+              line: 8
+              column: 59
+          text: "# Contract picture editing of supplied documentary footage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23143
+              line: 393
+              column: 1
+            end:
+              offset: 23183
+              line: 393
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_41657"
+      family: "validation"
+      span:
+        start:
+          offset: 41657
+          line: 437
+          column: 1
+        end:
+          offset: 43227
+          line: 446
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_editorial` | eligible service | Require independent contracted picture editorial using supplied footage and a shot selection/arrangement deliverable. Reject standalone duplication, encoding, grade/restoration, effects, animation, captions, sound-design/mixing, full production and unclear service scope. | unsd-cpc3-editing-2025; newdoc-picture-editorial |\n| `validate_inputs` | supplied rights and data | Require source IDs, permission for disclosed processing, native media and authenticated version linkage. Retain gaps and do not claim licensing approval, shared-provider coverage or a recreated source inventory without evidence. | adobe-ingest-proxy; eu-pef-annex-i |\n| `validate_lock` | closed package | Require correct accepted edit sequence, linked source or explicit handles, reference-file agreement and both receipt and acceptance timestamps. Reject mismatched versions, significant unresolved import/relink or continuity problems, individually counting review drafts, and using later archive or distribution as service output. | adobe-xml-turnover; story-client-footage-case |\n| `validate_attribution` | power, assets and hosted services | Reject nameplate or nominal storage size as measured usage, aggregate power without allocation, unsupported GB-to-energy or equally spread asset charges, reset lifetime shares and duplicate provider links. Incomplete material evidence prevents a complete footprint claim. | itu-ict-lca-2024; eu-pef-annex-i |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 191
+              line: 8
+              column: 1
+            end:
+              offset: 249
+              line: 8
+              column: 59
+          text: "# Contract picture editing of supplied documentary footage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 41657
+              line: 437
+              column: 1
+            end:
+              offset: 41679
+              line: 437
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_ingest"
+      identity_kind: "explicit"
+      unit_id: "normative_5835"
+      source_span:
+        start:
+          offset: 6975
+          line: 73
+          column: 1
+        end:
+          offset: 7560
+          line: 73
+          column: 586
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_edit"
+      identity_kind: "explicit"
+      unit_id: "normative_5835"
+      source_span:
+        start:
+          offset: 7561
+          line: 74
+          column: 1
+        end:
+          offset: 7984
+          line: 74
+          column: 424
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_5835"
+      source_span:
+        start:
+          offset: 7985
+          line: 75
+          column: 1
+        end:
+          offset: 8442
+          line: 75
+          column: 458
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_ict"
+      identity_kind: "explicit"
+      unit_id: "normative_5835"
+      source_span:
+        start:
+          offset: 8443
+          line: 76
+          column: 1
+        end:
+          offset: 8902
+          line: 76
+          column: 460
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_compute"
+      identity_kind: "explicit"
+      unit_id: "normative_23143"
+      source_span:
+        start:
+          offset: 23256
+          line: 397
+          column: 1
+        end:
+          offset: 23724
+          line: 397
+          column: 469
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_storage"
+      identity_kind: "explicit"
+      unit_id: "normative_23143"
+      source_span:
+        start:
+          offset: 23725
+          line: 398
+          column: 1
+        end:
+          offset: 24278
+          line: 398
+          column: 554
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_life"
+      identity_kind: "explicit"
+      unit_id: "normative_23143"
+      source_span:
+        start:
+          offset: 24279
+          line: 399
+          column: 1
+        end:
+          offset: 24897
+          line: 399
+          column: 619
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_23143"
+      source_span:
+        start:
+          offset: 24898
+          line: 400
+          column: 1
+        end:
+          offset: 25442
+          line: 400
+          column: 545
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_editorial"
+      identity_kind: "explicit"
+      unit_id: "normative_41657"
+      source_span:
+        start:
+          offset: 41752
+          line: 441
+          column: 1
+        end:
+          offset: 42120
+          line: 441
+          column: 369
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_inputs"
+      identity_kind: "explicit"
+      unit_id: "normative_41657"
+      source_span:
+        start:
+          offset: 42121
+          line: 442
+          column: 1
+        end:
+          offset: 42437
+          line: 442
+          column: 317
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_lock"
+      identity_kind: "explicit"
+      unit_id: "normative_41657"
+      source_span:
+        start:
+          offset: 42438
+          line: 443
+          column: 1
+        end:
+          offset: 42853
+          line: 443
+          column: 416
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_41657"
+      source_span:
+        start:
+          offset: 42854
+          line: 444
+          column: 1
+        end:
+          offset: 43225
+          line: 444
+          column: 372
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5835"
+      source_span:
+        start:
+          offset: 5835
+          line: 58
+          column: 1
+        end:
+          offset: 5856
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5835"
+      source_span:
+        start:
+          offset: 5884
+          line: 62
+          column: 1
+        end:
+          offset: 6902
+          line: 69
+          column: 207
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23143"
+      source_span:
+        start:
+          offset: 23143
+          line: 393
+          column: 1
+        end:
+          offset: 23183
+          line: 393
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_41657"
+      source_span:
+        start:
+          offset: 41657
+          line: 437
+          column: 1
+        end:
+          offset: 41679
+          line: 437
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:966c0192282e8ff74fb56558d91c698c1d8f821087443bc3b74a498773ce7bd7"
+  generated_content_sha256: "sha256:540f1179f7a9bdd4425ff9e03e1b565cc2e4d0426030c50113ef1376847f3e78"

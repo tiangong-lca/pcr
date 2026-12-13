@@ -1,10 +1,1043 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96910"
-  title: "Amusement park and similar attraction services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.amusement-park-and-similar-attraction-services"
+  classification_refs: "CPC 3.0 96910, narrower. A completed passenger carousel ride included in general amusement park admission."
+  covered_products: "One cycle actually delivered to one aboard passenger, with attributable setup, operation, waiting-to-dispatch availability, care and shared site support."
+  excluded_products: "Full park visit, non-motion visit, separately purchased carousel ride, coin-operated machine, gambling, unrelated entertainment, and manufacture or rental of amusement equipment as a separate product."
+  representative_product: "One passenger completes a cycle aboard an operator-dispatched electric platform carousel included in park admission."
+  production_route: "Verify park entitlement and prepare the machine → admit and board eligible passengers → dispatch and complete motion → allow exit → close the operator's cycle record."
+  market_state: "Park operator has actually supplied the qualifying ride to an eligible passenger."
+functional_unit:
+  what: "One eligible passenger's completed cycle aboard the operating electric platform carousel under bundled park admission."
+  how_much: "One item for one eligible actual passenger completing one cycle. Count repeat rides in separate completed cycles, and count an authorized accompanying rider only if aboard during the completed motion."
+  how_well: "Verify the identified machine, the park's entitlement, authorized boarding and applicable occupied positions, completed motion, safe exit and recorded cycle status. Record actual short, aborted and repeated runs distinctly. Compare only materially compatible operation and access conditions."
+  how_long_or_cycle: "One dispatched operating cycle from boarding through completed movement and disembarkation. Record motion time and total cycle time separately. Attribute preparation, availability and post-cycle activities by the allocation and collection rules."
+  reference_flow_link: "completed_carousel_ride"
+system_boundary:
+  rules:
+    - rule_id: park_ride_gate
+      applies_to: "completed_carousel_ride; shared_area_electricity"
+      rule: "Assess the ride itself from dedicated preparation and admission-linked access to cycle closeout, with documented support. Other benefits included in the park ticket stay with those services. A separately ticketed or coin-operated machine is outside this selected route."
+      source_ids:
+        - unsd-96910
+        - unsd-96930
+        - holiday-admission
+        - holiday-carousel
+        - glen-echo
+    - rule_id: actual_dispatch_and_availability
+      applies_to: "completed_carousel_ride; ride_drive_electricity; ride_lighting_electricity; ride_control_electricity; ride_sound_electricity; ride_feed_electricity"
+      rule: "Record attributable opening preparation, motion, idle readiness, closeout, inspection and failed runs during comparable operation. Include lighting, music and controls actually operated, distinguishing stationary access, tests, faults, cancellation and any quieter or shorter completed ride mode."
+      source_ids:
+        - holiday-access
+        - holiday-rules
+        - chance-spec
+        - glen-echo
+    - rule_id: tracked_care_and_assets
+      applies_to: "installed_carousel_asset; replacement_carousel_motor; replacement_carousel_light; carousel_coating; carousel_lubricant; carousel_cleaning_water; carousel_cleaning_wastewater; discarded_carousel_led_fixture; carousel_coating_residue; spent_carousel_lubricating_oil"
+      rule: "Include attributable commissioning and durable equipment as verified upstream scope, actual repair and surfaces maintained, and actual destination of separate wastes. For outsourced care record provider and job coverage and enter a complete purchased service or its disjoint components. Add any material observed waste or emission separately with its verified identity and receiving compartment or treatment."
+      source_ids:
+        - chance-platform
+        - chance-spec
+        - holiday-maintenance
+        - holiday-handbook
+boundary_abstraction:
+  declared_starting_condition: "Park admission entitles an eligible guest to use the operating carousel and the park assigns the installed machine and staff to deliver the ride."
+  starting_condition_role: "Admission defines access. Evidence of physical boarding, operated motion and exit defines output. The foreground includes attributable preparation and real usage, including eligible efforts without output."
+  product_classification_scope: "Operation of an included amusement-park attraction. Exclude other admission benefits, independent stand-alone play, gambling, and equipment production as the service output."
+  recursive_input_rule: "Link actual electricity, equipment and parts, consumables, treatment and any traceable purchased maintenance. Separate shared sources and exclude duplicate provider-system coverage. Record separately where identified physical exchanges occur upstream."
+  upstream_dataset_requirement: "Use site and period-specific electricity, installation and maintenance coverage of the identified asset, verified replacement and consumable specifications, and real receipt and treatment."
+  disclosure: "Declare responsibility, operating and allocation scope, actual occupancy and cycle outcomes, electrical metering, common facility allocation, historic and expected life use, intervention, waste destinations and data gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed bundled-admission carousel ride for one passenger"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Site and installed ride configuration"
+    - "bundled park entitlement"
+    - "cycle dates and matched reporting period"
+    - "actual occupied positions and completed passengers by cycle"
+    - "companion and accessible boarding rules"
+    - "measured motion and total cycle duration"
+    - "operating mode and interruptions"
+    - "electricity measurement boundary"
+    - "common-area drivers and asset life"
+    - "maintenance and waste fate."
+reference_flows:
+  []
+measurement_rules:
+  - id: observed_passenger_cycle
+    applies_to: "completed_carousel_ride"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each person once per actually completed dispatched cycle. Use observed headcount verified as aboard and actual exit or equivalent cycle closeout. Report available capacity and occupancy separately for each configuration. Exclude queues, unoccupied positions, admissions, test and empty cycles, and runs that failed or were canceled. Count a resumed cycle only when the operator confirms qualifying completion and exit on that same cycle."
+  - id: disjoint_ride_power
+    applies_to: "ride_drive_electricity; ride_lighting_electricity; ride_control_electricity; ride_sound_electricity; ride_feed_electricity; shared_area_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use reconciled interval kWh or measured real W and elapsed hours. Preserve total kWh once and label the covered loads when using one combined meter. Record load and operating states separately, including common services. Rated kW, apparent kVA and a published duration do not determine actual energy."
+  - id: asset_and_care_units
+    applies_to: "installed_carousel_asset; replacement_carousel_motor; replacement_carousel_light; carousel_coating; carousel_lubricant; carousel_cleaning_water; carousel_cleaning_wastewater; discarded_carousel_led_fixture; carousel_coating_residue; spent_carousel_lubricating_oil"
+    required_property_ref:
+      name: "Number of items, mass and volume"
+      uuid: ""
+    required_unit: "item; kg; m3"
+    rule: "Use evidenced fractional item shares for equipment. Use kg on actual formulation or weighed material basis and m3 for supply and wastewater. Use compatible measured density for conversion from litres to mass. Identify or separate materials, stocks and residues with different custody or fate."
+process_map:
+  - id: ride
+    name: "Carousel dispatch and delivered passenger ride"
+    inclusion: "required"
+    inclusion_condition: "Attributable dedicated electricity and operating states, real passengers, motion and exit."
+    role: "reference service"
+    quantitative_reference: "per reference flow"
+  - id: site
+    name: "Common park services supporting the ride"
+    inclusion: "conditional"
+    inclusion_condition: "Attribute only documented shared access or site load with a non-overlapping metering boundary and justified driver."
+    role: "measured shared support"
+    quantitative_reference: "per reference flow"
+  - id: care
+    name: "Ride asset, upkeep and physical waste"
+    inclusion: "required"
+    inclusion_condition: "Include effective lifetime allocation and attributable maintenance, actual withdrawals, wastes and treatment."
+    role: "asset and upkeep"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: ride
+    label: "Carousel dispatch and delivered passenger ride"
+    inputs:
+      product:
+        - row_id: ride_drive_electricity
+          role: "Electricity for carousel drive"
+          name: "Electricity for carousel drive"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record actual allocated kWh for the verified drive circuit, including eligible loaded and empty running, start-up, testing and readiness. Use the matching regional electricity mix. Use the separate whole-ride feed row if submetering cannot split loads."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - chance-spec
+                - holiday-carousel
+            ranges: []
+        - row_id: ride_lighting_electricity
+          role: "Electricity for carousel lighting"
+          name: "Electricity for carousel lighting"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use disjoint measured light circuit or evidenced subloads covered by the assessed ride, including instances when lighting stays on while the ride is stationary. Document the circuit and any scope included in a parent feed."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - chance-spec
+                - holiday-maintenance
+            ranges: []
+        - row_id: ride_control_electricity
+          role: "Electricity for carousel controls"
+          name: "Electricity for carousel controls"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record actual control-panel kWh, including verified powered readiness and checks. For nested meters enforce energy reconciliation before using a child amount."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - chance-spec
+            ranges: []
+        - row_id: ride_sound_electricity
+          role: "Electricity for carousel sound system"
+          name: "Electricity for carousel sound system"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "When a ride-specific sound system is actually operated, separate its measured or documented real load, distinguishing independent shared ambient entertainment and quiet sessions. Omit a separate sound exchange if it is already covered in the ride meter total."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - glen-echo
+            ranges: []
+        - row_id: ride_feed_electricity
+          role: "Electricity for combined carousel circuits"
+          name: "Electricity for combined carousel circuits"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use the actual whole-ride meter when component loads cannot be separated. Identify which circuits it covers and include only disjoint additional loads elsewhere. Preserve materially unmeasured remainder as a data gap."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - chance-spec
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_carousel_ride
+          role: "Completed bundled-admission carousel ride for one passenger"
+          name: "Completed bundled-admission carousel ride for one passenger"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one actual eligible passenger aboard for the completed operating cycle and exit. A person aboard in an authorized accompanying role counts if they complete motion. An empty seat, a person watching from the queue, access without rotation, an aborted ride or a park admission does not count."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_dispatch
+              source_ids:
+                - unsd-96910
+                - holiday-carousel
+                - holiday-access
+                - holiday-admission
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: site
+    label: "Common park services supporting the ride"
+    inputs:
+      product:
+        - row_id: shared_area_electricity
+          role: "Electricity for shared park areas serving the ride"
+          name: "Electricity for shared park areas serving the ride"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use the actually supported share of common entrance and shared circulation or lighting where causally required. For shared circuits deduct disjoint ride electricity already inventoried and retain all verified other users in the driver denominator."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_shared
+              source_ids:
+                - holiday-admission
+                - holiday-carousel
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: care
+    label: "Ride asset, upkeep and physical waste"
+    inputs:
+      product:
+        - row_id: installed_carousel_asset
+          role: "Installed electric platform carousel"
+          name: "Installed electric platform carousel"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate the observed installed unit's evidenced life inventory, recording actual surveyed configuration, included motors, lights and controls, and retained or replaced assemblies. Reconcile historic use when refurbished. A new catalog unit is not a substitute for verified composition or as-built identity."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - holiday-carousel
+                - chance-spec
+                - holiday-maintenance
+            ranges: []
+        - row_id: replacement_carousel_motor
+          role: "Replacement electric carousel drive motor"
+          name: "Replacement electric carousel drive motor"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include separately purchased replacement drive motor only for verified replacement and separate upstream coverage. Allocate by actual use and evidenced full component life. The originally installed motor remains in the as-built inventory if included there."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - chance-spec
+            ranges: []
+        - row_id: replacement_carousel_light
+          role: "Replacement carousel LED light fixture"
+          name: "Replacement carousel LED light fixture"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "For independently documented replacement fixtures use installed additions, part evidence and evidenced component life. Keep actual disposal separate only where no selected product or maintenance inventory contains it."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - chance-spec
+                - holiday-maintenance
+            ranges: []
+        - row_id: carousel_coating
+          role: "Finish coating applied to the carousel"
+          name: "Finish coating applied to the carousel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual coating product identity, formulation and wet mass dispensed net of unopened or reusable returned material. Distinguish shop painting from in-park painting. Record any measured loss, specific species emitted, and residues only when supported by product and work records. Capitalized refurbishment receives a documented useful interval."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care
+              source_ids:
+                - holiday-maintenance
+            ranges: []
+        - row_id: carousel_lubricant
+          role: "Lubricating oil used in the drive assembly"
+          name: "Lubricating oil used in the drive assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only separately evidenced actual liquid oil top-ups or changes for an applicable drive. Use actual product and stock-issued mass or a verified density for measured volume. Identify grease separately if observed, and reconcile material already in a purchased assembly or bundled maintenance inventory."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care
+              source_ids:
+                - chance-platform
+                - chance-spec
+            ranges: []
+        - row_id: carousel_cleaning_water
+          role: "Mains water for wet carousel surface cleaning"
+          name: "Mains water for wet carousel surface cleaning"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include only measured or supported cleaning water for the ride when the park actually applies wet cleaning. Keep other venue or staff use and embedded supply in a complete procured service disjoint."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care
+              source_ids:
+                - holiday-handbook
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: carousel_cleaning_wastewater
+          role: "Collected carousel surface-wash wastewater"
+          name: "Collected carousel surface-wash wastewater"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Enter only separately measured or evidenced liquid routed to the documented treatment or sewer. Separate water retained or evaporated and other mixing. Furnish actual composition evidence for any direct environmental release, using its actual receiving compartment."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care
+              source_ids:
+                - holiday-handbook
+            ranges: []
+        - row_id: discarded_carousel_led_fixture
+          role: "Discarded carousel LED light fixture"
+          name: "Discarded carousel LED light fixture"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the identified discarded article at withdrawal or use receiver-scale mass with matching scope. Require documented collection route and authorized recipient. Retained components, reuse and return to supplier have separate custody records."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - holiday-maintenance
+            ranges: []
+        - row_id: carousel_coating_residue
+          role: "Collected residue of carousel finish coating"
+          name: "Collected residue of carousel finish coating"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record captured coating residue at actual mass and documented product composition. Record its generator and treatment receiver. Track removed finish from an earlier coat separately from new coating input when it can be identified. Do not treat airborne loss or usable returned stock as collected residue."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care
+              source_ids:
+                - holiday-maintenance
+            ranges: []
+        - row_id: spent_carousel_lubricating_oil
+          role: "Spent carousel drive lubricating oil"
+          name: "Spent carousel drive lubricating oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include verified drained oil by actual mass and shipment or on-site treatment scope. Keep oil held in the drive, spills, returned stocks and embedded maintenance scope separate. The manufacturer specification does not establish oil use for a particular carousel."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care
+              source_ids:
+                - chance-platform
+                - chance-spec
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: attributed_states_and_retries
+    applies_to: "completed_carousel_ride; ride_drive_electricity; ride_lighting_electricity; ride_control_electricity; ride_sound_electricity; ride_feed_electricity"
+    rule: "Subdivide metered intervals and job records by measured use. Keep resources for program opening, downtime, empty or test movement, aborted attempts and retries serving the assessed ride. Attributable routine availability and unlinked or canceled activity stays in the compatible operating cohort. Link directly traceable retry burdens once to the corresponding later qualifying delivery and remove them from the originating pool when carried forward. If no delivery occurs in the period, keep the actual burdens and zero output separately until any documented transfer."
+    source_ids:
+      - holiday-carousel
+      - holiday-rules
+      - chance-spec
+      - glen-echo
+  - rule_id: split_common_park_sources
+    applies_to: "shared_area_electricity"
+    rule: "Separate any direct submetered loads from the parent total. Allocate only the eligible remainder by comparable observed activity, occupancy-time or served area-time and meter coverage for the actual shared function. The driver denominator includes all beneficiaries, and assigned and unassigned shares together equal the parent remainder. Report assumptions and sensitivity when a material allocation can change comparisons. Preserve any unassigned remainder. Ticket revenue, whole-park admission count and equal attraction shares are insufficient grounds."
+    source_ids:
+      - holiday-admission
+      - holiday-carousel
+      - holiday-rules
+  - rule_id: asset_life_and_repair
+    applies_to: "installed_carousel_asset; replacement_carousel_motor; replacement_carousel_light; discarded_carousel_led_fixture; carousel_coating; carousel_coating_residue"
+    rule: "Attribute the actual asset or task first, then use compatible duty within total evidenced useful life. Include historical duty where the assessed existing asset was used or rebuilt earlier and record separately physically retained or newly installed components. Use quantity and life shares for verified replacement assets and major refurbishment. Directly assign routine repairs to the matching period or equipment. Reused and reinstalled parts keep their traceable treatment and remaining service history. Keep only separately observed disposal outside an already inclusive dataset."
+    source_ids:
+      - holiday-carousel
+      - chance-spec
+      - holiday-maintenance
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_dispatch
+      process_id: "ride"
+      flow_role: "eligible completed passenger rides and operating states"
+      record_type: "operator dispatch, counters, interruption logs and contemporaneous observations"
+      raw_fields: "ride and cycle IDs, entitlement and access type, start and end, motion time, permitted capacity, physical boardings including companions, disembarkation, outcome, interruption, rerun ID and relevant operating mode"
+      collection_method: "Match a timestamped count or sampled physical boarding and exit observed against the dispatch record and eligibility. Distinguish actual passengers and occupied positions. If sampling, stratify by operating mode and loading pattern, document coverage, expansion and uncertainty, and confirm actual completed status."
+      unit: "item; min; h; cycles"
+      frequency: "each dispatch or validated representative sampling by mode, with exception log"
+      temporal_coverage: "opening preparation through closure and inspection, including recorded retry across reporting periods"
+      site_scope: "assessed carousel and actual passenger loading at its site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "cycle record and actual matched observations, permitted configuration and exception closeout"
+    - protocol_id: cp_power
+      process_id: "ride"
+      flow_role: "actual ride electrical load"
+      record_type: "meter interval, electrical measurement, circuit coverage and dispatch record"
+      raw_fields: "kWh or real W, interval time, circuit and meter IDs, parent relationships, power state, lights, controls, motion, sound, start, idle, test and stop"
+      collection_method: "Read calibrated energy meters. Where unresolved subloads matter obtain non-overlapping circuit measurements or validated operating-state real-power records with hours from matched timestamps. Reconcile child counts with parent energy and record unexplained balance or inability to split."
+      unit: "kWh; W; h"
+      frequency: "each matching interval or documented verified state sample"
+      temporal_coverage: "representative operating and readiness periods, inspection and closeout"
+      site_scope: "equipment circuits and unambiguously attributable upstream meter"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter logs, circuit scope and verified timing aligned with observation"
+    - protocol_id: cp_shared
+      process_id: "site"
+      flow_role: "eligible portion of shared site electricity"
+      record_type: "parent meter, facility coverage plan, observed common-area use or equivalent site service ledger"
+      raw_fields: "parent draw, directly measured subloads, time and purpose, beneficiaries including other attractions, measured driver numerator and denominator, circulation or serviced area, exclusions"
+      collection_method: "Identify physical service and demand relationship. Select appropriate common-area observation or compatible engineering allocation, reconcile with measured total and report uncertain or unassigned amounts. Track shifts or weather states that change facility use."
+      unit: "kWh; person-h; m²·h"
+      frequency: "each common meter or agreed sampling interval by service"
+      temporal_coverage: "same or matched representative site-use period as the ride cohort"
+      site_scope: "serving common facility and all actual served products"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "parent and residual meter balance, factor justification, activity records and alternate driver sensitivity"
+    - protocol_id: cp_assets
+      process_id: "care"
+      flow_role: "asset installation, component use and life treatment"
+      record_type: "as-built or surveyed asset, purchase and prior-use log, repair and disposal receipt"
+      raw_fields: "equipment and part IDs, design as installed, actual identified life start, prior duration, observed service and expected remaining comparable duty, work scope, purchases, retention, reuse, treatment, waste mass"
+      collection_method: "Reconcile asset and part sources, including refurbished stock and component timing, onto a common verified life-duty basis. Compare installed unit, outsourced work and actual successor parts against supplier scope. Weigh separately inventoried documented withdrawals and match handling."
+      unit: "item; h; cycles; kg"
+      frequency: "each acquisition, material intervention, retirement and reporting reconciliation"
+      temporal_coverage: "full life basis and actual duty in the report period"
+      site_scope: "assessed machine and its documented supply or treatment locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "serial or equivalent evidence, maintenance job and receiver record, service-life scenario and uncertainty"
+    - protocol_id: cp_care
+      process_id: "care"
+      flow_role: "actual materials and separately attributable waste from routine work or refurbishment"
+      record_type: "work order, stock movement, water meter, consumable evidence and waste handoff"
+      raw_fields: "component, work phase, actual product, wet and retained coating, old finish, lubricant supply and stock change, cleaner or rinse water, collected residues, separately observed species and mass, water discharge, destination and covered service"
+      collection_method: "Collect measured or reconciled quantities only for actual work performed. Match net material use, emissions, wastewater and residues to site, batch and receiving route. Distinguish inventory transfers, existing finish removed, spills, drying and reusable leftovers. Include relevant offsite work if responsibility and comparable upstream scope are recorded."
+      unit: "kg; m3; h"
+      frequency: "each actual care task, replacement job or fluid batch"
+      temporal_coverage: "preparation and cleanup included for the actual repair or maintenance round"
+      site_scope: "ride, shop and verified receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "attributable job evidence, purchase and stock logs, measurement or evidenced estimate and actual receiving/treatment records"
+  calculation_rules:
+    - id: normalize_completed_rides
+      applies_to: "completed_carousel_ride and all attributed exchange rows"
+      rule: "Compute N as the sum of passengers actually completing each qualifying cycle in the matched cohort. Document sample expansion where applicable. Divide each separately attributed compatible exchange amount by N only for positive N. Occupancy is the sum of occupied positions divided by sum of ordinary available positions over comparable verified cycles when a compatible position basis exists. Record accessible configuration and any authorized standing companion separately where they use a distinct position basis. Track low occupancy, faults and non-output consumption without assigning a capacity-based output."
+      inputs:
+        - cp_dispatch
+        - "actual cohorts and work or retry transfer records"
+      output: "one completed passenger ride and kWh, kg, m3 or fractional equipment items per completed passenger ride"
+      source_ids:
+        - holiday-carousel
+        - holiday-access
+        - holiday-admission
+        - holiday-rules
+    - id: reconcile_ride_and_shared_power
+      applies_to: "ride_drive_electricity; ride_lighting_electricity; ride_control_electricity; ride_sound_electricity; ride_feed_electricity; shared_area_electricity"
+      rule: "Sum disjoint calibrated interval kWh, or sum measured real W multiplied by matched hours and divide by 1,000. Record direct loads, shared remainder and all beneficiary shares. For a compatible measured common driver, multiply the eligible remaining kWh by the carousel's driver quantity divided by all served uses' driver quantities. Keep bundled measured ride electricity as one disjoint and labeled load if split unavailable, and record unsupported common ratios as gaps. Divide only allocated quantities by N."
+      inputs:
+        - cp_power
+        - cp_shared
+        - cp_dispatch
+        - "assigned intervals and mode"
+      output: "kWh per completed passenger ride and a reconciled parent meter balance"
+      source_ids:
+        - chance-spec
+        - holiday-admission
+        - holiday-rules
+        - glen-echo
+    - id: apportion_asset_life
+      applies_to: "installed_carousel_asset; replacement_carousel_motor; replacement_carousel_light; discarded_carousel_led_fixture"
+      rule: "Multiply the identified equipment quantity by period duty assigned to this use divided by total comparable evidenced lifetime duty across all uses. Where an allocated retirement is separately inventoried, apply the same compatible share to verified treatment mass, avoiding duplication with the equipment's lifecycle dataset. Use actual lifetime or documented evidence for consumed duty and remaining useful duty, including previous installations or reuse."
+      inputs:
+        - cp_assets
+        - cp_dispatch
+        - "refurbishment and manufacturer data scope"
+      output: "fractional asset items and separately treated kg per completed passenger ride"
+      source_ids:
+        - holiday-carousel
+        - chance-spec
+        - holiday-maintenance
+    - id: balance_maintenance_materials
+      applies_to: "carousel_coating; carousel_lubricant; carousel_cleaning_water; carousel_cleaning_wastewater; carousel_coating_residue; spent_carousel_lubricating_oil"
+      rule: "For compatible same-material scope reconcile starting stock plus receipts against ending stock, transferred reusable stock and net material transferred into the job. For the job separately reconcile transferred material with retained or applied stock, discard and releases. Keep prior coating or lubricants already in the equipment in the appropriate opening stock or separate removal ledger. Compare separately measured discharge against freshwater and other water inputs, retention, evaporation and reusable carryover. Document conversions, receiver and unreconciled differences, allocate major renovation over evidenced duty and divide attributed quantities by N."
+      inputs:
+        - cp_care
+        - cp_assets
+        - cp_dispatch
+        - "waste recipient and material records"
+      output: "physical intake and outgoing kg or m3 per completed passenger ride and documented balances"
+      source_ids:
+        - holiday-maintenance
+        - holiday-handbook
+        - chance-platform
+  data_quality_requirements:
+    - id: observed_eligible_rides
+      applies_to: "completed_carousel_ride"
+      requirement: "Show the bundled entitlement, actual occupancy, physical completion, assisted access as applicable, operating mode, same-period burden pool, lost/retried runs and source of observations. Facility specifications, park ticket sales and planned dispatches alone are insufficient."
+      evidence: "Operator rules and admission, observed counts or validated sample, dispatch logs and closeout"
+    - id: separated_and_complete_resources
+      applies_to: "ride, site and care exchanges"
+      requirement: "Reconcile measurement intervals and submeter boundaries across startup, loaded motion, no output, standby and shutdown, supported common drivers, asset life, maintenance quantities, reuse and real receiver. Disclose gaps, uncertainty and representativeness for local operation and new versus older assets."
+      evidence: "Circuit and meter records, duty and scope calculations, site operator and asset data, work orders and receiving records"
+validation_rules:
+  - rule_id: validate_eligible_delivery
+    applies_to: "completed_carousel_ride"
+    rule: "Require identified electric platform carousel, bundled admission, actual eligible people aboard and completed movement with recorded departure. Reject ticket, seat, unrotated access, test or failed run as an output. Distinguish quiet or shorter operating modes when materially different."
+    source_ids:
+      - unsd-96910
+      - unsd-96930
+      - holiday-admission
+      - holiday-carousel
+      - holiday-access
+      - glen-echo
+  - rule_id: validate_meter_and_shares
+    applies_to: "ride_drive_electricity; ride_lighting_electricity; ride_control_electricity; ride_sound_electricity; ride_feed_electricity; shared_area_electricity"
+    rule: "Require a positive compatible completion denominator for normalized results and check dedicated, common and no-output interval coverage. Reject duplicated meter scope, unexplained power-to-energy conversion, unsupported common share and use of manufacturer ratings as site activity values."
+    source_ids:
+      - chance-spec
+      - holiday-admission
+      - holiday-rules
+  - rule_id: validate_care_and_asset_trace
+    applies_to: "all asset, maintenance and waste exchanges"
+    rule: "Verify real identity, material and relevant lifetime and recipient evidence. Reject non-evidenced consumables, replacement counted in already inclusive inventory, discarded mass inferred from acquisitions alone and attribution of another asset or attraction. Report conditional rows only as applied, and flag unmeasured material data where the activity occurred."
+    source_ids:
+      - chance-platform
+      - chance-spec
+      - holiday-maintenance
+      - holiday-handbook
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Attributional study of an actual completed passenger ride on a bundled-admission electric park carousel."
+  allowed_use: "Compare similar carousel operations using actual passenger rides and compatible operating modes, asset, reporting and common-service boundaries."
+  excluded_use: "Whole park admission or visit, independently charged or coin-operated attraction, stationary access, unrelated entertainment and separate ride-equipment manufacture or rental."
+  required_metadata: "Identified site and as-built machine, admissions, actual ride duration and passenger counts, operating mode, accessibility, measurement coverage, age and use of assets, maintenance and destination."
+  required_quality_disclosure: "Occupancy and sampling uncertainty, outage, incomplete and repeated runs, scope of common utilities, lifetime scenarios, unmeasured loads or materials and treatment."
+  update_trigger: "Change in access or charging basis, equipment, ride cycle or accessibility, electrical feed or operating schedule, major refurbishment, or treatment and allocation boundary."
+data_sources:
+  - id: "unsd-96910"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, p. 529, 96910. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "CPC definition includes park and fun fair services and preserved railways. The method selects one ride."
+  - id: "unsd-96930"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, p. 530, 96930. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Separate coin-operated machines and rides. The note excludes rides bundled with park admission and refers those to 96910."
+  - id: "holiday-admission"
+    type: "extension_guidance"
+    reference: "Holiday World, Pick Your Date FAQ, included rides and changes. https://holidayworld.com/tickets-passes/pick-your-date-faq/"
+    used_for: "Real park entitlement for open eligible rides and separately provided amenities. No actual carousel boardings or allocating visitor data."
+  - id: "holiday-carousel"
+    type: "extension_guidance"
+    reference: "Holiday World, Star Spangled Carousel, More Ride Details and Attraction Access. https://holidayworld.com/rides/star-spangled-carousel/"
+    used_for: "Named installed carousel with animal or chariot positions, source maker and operator access. No measured outputs or as-built electrical load."
+  - id: "holiday-access"
+    type: "handbook"
+    reference: "Holiday World, 2026 Accessibility Guide, physical p. 19, right column Star Spangled Carousel. https://holidayworld.com/wp-content/uploads/2026/04/2026-Accessibility-Guide-v260326.pdf"
+    used_for: "Boarding, companion and wheelchair use requirements at this carousel. The left column covers another ride."
+  - id: "holiday-rules"
+    type: "extension_guidance"
+    reference: "Holiday World, Rules & Services, Rain & Storms, Ride Closures and Rides at Closing. https://holidayworld.com/park-info/rules-services/"
+    used_for: "Documents closing, temporary interruptions and possible later reopening even with valid park entry. No individual carousel dispatch."
+  - id: "holiday-handbook"
+    type: "handbook"
+    reference: "Holiday World & Splashin’ Safari, 2025 Seasonal Handbook, physical p. 9, Cornerstone #4. https://jobs.holidayworld.com/wp-content/uploads/sites/2/2025/03/2025-Seasonal-Handbook.pdf"
+    used_for: "Supports work-area and adjacent-area cleaning responsibility. Specific wet process, materials and discharges require actual work records."
+  - id: "chance-platform"
+    type: "extension_guidance"
+    reference: "Chance Rides, 36-Foot Carousel, Standard Features. https://chancerides.com/rides/carousels/36-foot-carousel/"
+    used_for: "Commercial variable-speed electric platform and lighting. The specified greaseless bearings illustrate that oil or grease cannot be assumed for individual components. Comparable current product, no confirmation of the case installation."
+  - id: "chance-spec"
+    type: "handbook"
+    reference: "Chance Rides, 36-Foot Carousel 2025 specification sheet, p. 2 specifications and power requirements. https://chancerides.com/wpcms/wp-content/uploads/2026/08/36-ft-Carousel-Spec-Sheet_2025.pdf"
+    used_for: "Separate drive, light and control ratings. Values belong to the described specification, and the engineering contract determines actual configuration."
+  - id: "holiday-maintenance"
+    type: "extension_guidance"
+    reference: "Holiday World Podcast, S2E6, 17 February 2020, All the King’s Horses, 16:18–16:28, 16:34–16:39 and 16:57–17:19. https://traffic.libsyn.com/secure/holidayworld/S2E6_-_The_One_with_the_Voyaging_Cheetah_Carousel.mp3"
+    used_for: "Historically reported electrical and light work, repainting and panels and figure refurbishment. No current equipment, measured quantities or waste fate."
+  - id: "glen-echo"
+    type: "extension_guidance"
+    reference: "Glen Echo Park, Dentzel Carousel, Admission and Sensory-Friendly Hours. https://glenechopark.org/carousel"
+    used_for: "Separate tickets and open stationary access versus altered motion, lighting and music. Adjacent case only."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:da5ccc58e1f43caadf68880187a4d8147472c892b52c14577fec26626c00ac1c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7521"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7521
+          line: 57
+          column: 1
+        end:
+          offset: 10842
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Park admission entitles an eligible guest to use the operating carousel and the park assigns the installed machine and staff to deliver the ride. |\n| starting_condition_role | Admission defines access. Evidence of physical boarding, operated motion and exit defines output. The foreground includes attributable preparation and real usage, including eligible efforts without output. |\n| product_classification_scope | Operation of an included amusement-park attraction. Exclude other admission benefits, independent stand-alone play, gambling, and equipment production as the service output. |\n| recursive_input_rule | Link actual electricity, equipment and parts, consumables, treatment and any traceable purchased maintenance. Separate shared sources and exclude duplicate provider-system coverage. Record separately where identified physical exchanges occur upstream. |\n| upstream_dataset_requirement | Use site and period-specific electricity, installation and maintenance coverage of the identified asset, verified replacement and consumable specifications, and real receipt and treatment. |\n| disclosure | Declare responsibility, operating and allocation scope, actual occupancy and cycle outcomes, electrical metering, common facility allocation, historic and expected life use, intervention, waste destinations and data gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `park_ride_gate` | `completed_carousel_ride`; `shared_area_electricity` | Assess the ride itself from dedicated preparation and admission-linked access to cycle closeout, with documented support. Other benefits included in the park ticket stay with those services. A separately ticketed or coin-operated machine is outside this selected route. | `unsd-96910`; `unsd-96930`; `holiday-admission`; `holiday-carousel`; `glen-echo` |\n| `actual_dispatch_and_availability` | `completed_carousel_ride`; `ride_drive_electricity`; `ride_lighting_electricity`; `ride_control_electricity`; `ride_sound_electricity`; `ride_feed_electricity` | Record attributable opening preparation, motion, idle readiness, closeout, inspection and failed runs during comparable operation. Include lighting, music and controls actually operated, distinguishing stationary access, tests, faults, cancellation and any quieter or shorter completed ride mode. | `holiday-access`; `holiday-rules`; `chance-spec`; `glen-echo` |\n| `tracked_care_and_assets` | `installed_carousel_asset`; `replacement_carousel_motor`; `replacement_carousel_light`; `carousel_coating`; `carousel_lubricant`; `carousel_cleaning_water`; `carousel_cleaning_wastewater`; `discarded_carousel_led_fixture`; `carousel_coating_residue`; `spent_carousel_lubricating_oil` | Include attributable commissioning and durable equipment as verified upstream scope, actual repair and surfaces maintained, and actual destination of separate wastes. For outsourced care record provider and job coverage and enter a complete purchased service or its disjoint components. Add any material observed waste or emission separately with its verified identity and receiving compartment or treatment. | `chance-platform`; `chance-spec`; `holiday-maintenance`; `holiday-handbook` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 8
+              column: 1
+            end:
+              offset: 265
+              line: 8
+              column: 57
+          text: "# Bundled park admission carousel ride for one passenger"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7521
+              line: 57
+              column: 1
+            end:
+              offset: 7542
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24834"
+      family: "allocation"
+      span:
+        start:
+          offset: 24834
+          line: 369
+          column: 1
+        end:
+          offset: 27307
+          line: 377
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `attributed_states_and_retries` | `completed_carousel_ride`; `ride_drive_electricity`; `ride_lighting_electricity`; `ride_control_electricity`; `ride_sound_electricity`; `ride_feed_electricity` | Subdivide metered intervals and job records by measured use. Keep resources for program opening, downtime, empty or test movement, aborted attempts and retries serving the assessed ride. Attributable routine availability and unlinked or canceled activity stays in the compatible operating cohort. Link directly traceable retry burdens once to the corresponding later qualifying delivery and remove them from the originating pool when carried forward. If no delivery occurs in the period, keep the actual burdens and zero output separately until any documented transfer. | `holiday-carousel`; `holiday-rules`; `chance-spec`; `glen-echo` |\n| `split_common_park_sources` | `shared_area_electricity` | Separate any direct submetered loads from the parent total. Allocate only the eligible remainder by comparable observed activity, occupancy-time or served area-time and meter coverage for the actual shared function. The driver denominator includes all beneficiaries, and assigned and unassigned shares together equal the parent remainder. Report assumptions and sensitivity when a material allocation can change comparisons. Preserve any unassigned remainder. Ticket revenue, whole-park admission count and equal attraction shares are insufficient grounds. | `holiday-admission`; `holiday-carousel`; `holiday-rules` |\n| `asset_life_and_repair` | `installed_carousel_asset`; `replacement_carousel_motor`; `replacement_carousel_light`; `discarded_carousel_led_fixture`; `carousel_coating`; `carousel_coating_residue` | Attribute the actual asset or task first, then use compatible duty within total evidenced useful life. Include historical duty where the assessed existing asset was used or rebuilt earlier and record separately physically retained or newly installed components. Use quantity and life shares for verified replacement assets and major refurbishment. Directly assign routine repairs to the matching period or equipment. Reused and reinstalled parts keep their traceable treatment and remaining service history. Keep only separately observed disposal outside an already inclusive dataset. | `holiday-carousel`; `chance-spec`; `holiday-maintenance` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 8
+              column: 1
+            end:
+              offset: 265
+              line: 8
+              column: 57
+          text: "# Bundled park admission carousel ride for one passenger"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24834
+              line: 369
+              column: 1
+            end:
+              offset: 24874
+              line: 369
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37699"
+      family: "validation"
+      span:
+        start:
+          offset: 37699
+          line: 405
+          column: 1
+        end:
+          offset: 39311
+          line: 413
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible_delivery` | `completed_carousel_ride` | Require identified electric platform carousel, bundled admission, actual eligible people aboard and completed movement with recorded departure. Reject ticket, seat, unrotated access, test or failed run as an output. Distinguish quiet or shorter operating modes when materially different. | `unsd-96910`; `unsd-96930`; `holiday-admission`; `holiday-carousel`; `holiday-access`; `glen-echo` |\n| `validate_meter_and_shares` | `ride_drive_electricity`; `ride_lighting_electricity`; `ride_control_electricity`; `ride_sound_electricity`; `ride_feed_electricity`; `shared_area_electricity` | Require a positive compatible completion denominator for normalized results and check dedicated, common and no-output interval coverage. Reject duplicated meter scope, unexplained power-to-energy conversion, unsupported common share and use of manufacturer ratings as site activity values. | `chance-spec`; `holiday-admission`; `holiday-rules` |\n| `validate_care_and_asset_trace` | all asset, maintenance and waste exchanges | Verify real identity, material and relevant lifetime and recipient evidence. Reject non-evidenced consumables, replacement counted in already inclusive inventory, discarded mass inferred from acquisitions alone and attribution of another asset or attraction. Report conditional rows only as applied, and flag unmeasured material data where the activity occurred. | `chance-platform`; `chance-spec`; `holiday-maintenance`; `holiday-handbook` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 8
+              column: 1
+            end:
+              offset: 265
+              line: 8
+              column: 57
+          text: "# Bundled park admission carousel ride for one passenger"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37699
+              line: 405
+              column: 1
+            end:
+              offset: 37721
+              line: 405
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "park_ride_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7521"
+      source_span:
+        start:
+          offset: 9041
+          line: 72
+          column: 1
+        end:
+          offset: 9471
+          line: 72
+          column: 431
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "actual_dispatch_and_availability"
+      identity_kind: "explicit"
+      unit_id: "normative_7521"
+      source_span:
+        start:
+          offset: 9472
+          line: 73
+          column: 1
+        end:
+          offset: 10035
+          line: 73
+          column: 564
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "tracked_care_and_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_7521"
+      source_span:
+        start:
+          offset: 10036
+          line: 74
+          column: 1
+        end:
+          offset: 10840
+          line: 74
+          column: 805
+    - pointer: "/allocation_rules/0"
+      rule_id: "attributed_states_and_retries"
+      identity_kind: "explicit"
+      unit_id: "normative_24834"
+      source_span:
+        start:
+          offset: 24947
+          line: 373
+          column: 1
+        end:
+          offset: 25782
+          line: 373
+          column: 836
+    - pointer: "/allocation_rules/1"
+      rule_id: "split_common_park_sources"
+      identity_kind: "explicit"
+      unit_id: "normative_24834"
+      source_span:
+        start:
+          offset: 25783
+          line: 374
+          column: 1
+        end:
+          offset: 26460
+          line: 374
+          column: 678
+    - pointer: "/allocation_rules/2"
+      rule_id: "asset_life_and_repair"
+      identity_kind: "explicit"
+      unit_id: "normative_24834"
+      source_span:
+        start:
+          offset: 26461
+          line: 375
+          column: 1
+        end:
+          offset: 27305
+          line: 375
+          column: 845
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligible_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_37699"
+      source_span:
+        start:
+          offset: 37794
+          line: 409
+          column: 1
+        end:
+          offset: 38245
+          line: 409
+          column: 452
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_meter_and_shares"
+      identity_kind: "explicit"
+      unit_id: "normative_37699"
+      source_span:
+        start:
+          offset: 38246
+          line: 410
+          column: 1
+        end:
+          offset: 38785
+          line: 410
+          column: 540
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_care_and_asset_trace"
+      identity_kind: "explicit"
+      unit_id: "normative_37699"
+      source_span:
+        start:
+          offset: 38786
+          line: 411
+          column: 1
+        end:
+          offset: 39309
+          line: 411
+          column: 524
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7521"
+      source_span:
+        start:
+          offset: 7521
+          line: 57
+          column: 1
+        end:
+          offset: 7542
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7521"
+      source_span:
+        start:
+          offset: 7570
+          line: 61
+          column: 1
+        end:
+          offset: 8968
+          line: 68
+          column: 239
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24834"
+      source_span:
+        start:
+          offset: 24834
+          line: 369
+          column: 1
+        end:
+          offset: 24874
+          line: 369
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37699"
+      source_span:
+        start:
+          offset: 37699
+          line: 405
+          column: 1
+        end:
+          offset: 37721
+          line: 405
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:da5ccc58e1f43caadf68880187a4d8147472c892b52c14577fec26626c00ac1c"
+  generated_content_sha256: "sha256:7857448ab403640df5797a4b36a4791b2237a18b8e3ca35914ea134d7db714bc"

@@ -85,7 +85,13 @@ export async function boundedSearchBytes(stream: ReadableStream<Uint8Array> | nu
 export const demandDigest = async (bytes: Uint8Array): Promise<string> => 'sha256:' + Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', Uint8Array.from(bytes).buffer)), byte => byte.toString(16).padStart(2, '0')).join('');
 export async function decodeDemandFile(file: DemandFile, bytes: Uint8Array): Promise<unknown> {
   if (bytes.length !== file.bytes || await demandDigest(bytes) !== file.sha256) throw Error('Search compressed integrity mismatch.');
-  const decoded = await boundedSearchBytes(new Blob([Uint8Array.from(bytes).buffer]).stream().pipeThrough(new DecompressionStream('gzip')), file.expandedBytes);
+  // The compressed bytes are already bounded and authenticated. Feed them directly:
+  // WebKit Workers can leave Blob.stream() pending during repeated gzip queries.
+  const compressed = new ReadableStream<Uint8Array<ArrayBuffer>>({start(controller) {
+    controller.enqueue(Uint8Array.from(bytes));
+    controller.close();
+  }});
+  const decoded = await boundedSearchBytes(compressed.pipeThrough(new DecompressionStream('gzip')), file.expandedBytes);
   if (decoded.length !== file.expandedBytes || await demandDigest(decoded) !== file.expandedSha256) throw Error('Search expanded integrity mismatch.');
   return JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(decoded)) as unknown;
 }

@@ -1,10 +1,1280 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96921"
-  title: "On-line gambling services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.on-line-gambling-services"
+  classification_refs: "CPC 3.0 96921 On-line gambling services, narrower candidate scope"
+  covered_products: "Operator's direct account-bound online registration and first confirmation of one specified lottery play for a single scheduled draw"
+  excluded_products: "Stand-alone deposits or withdrawals, retail and courier sales, lottery draw operation and prize disbursement, e-Instant or betting, subscriptions and marketing"
+  representative_product: "One valid electronic play for one specified draw committed by the authoritative lottery operator and first verifiably available to the authorized account"
+  production_route: "Receive and assess eligible request, handle actual account or payment work, authoritatively register, make confirmation available, reconcile disposition and physical resources"
+  market_state: "Active accepted authoritative single-play/draw record with previously available matched confirmation for the authorized account"
+functional_unit:
+  what: "Register one specific eligible electronic lottery play for one scheduled draw and provide its matching first confirmation to the authorized account"
+  how_much: "One valid delivered and accepted play/draw entry"
+  how_well: "Require a unique authorized single-play/draw record with accepted authoritative status at operational reconciliation and verifiable first availability of the matching confirmation. A payment, displayed order number or player activity history alone does not qualify."
+  how_long_or_cycle: "Begin with attributable online readiness. Close when authoritative registration, verified first confirmation availability and their initial operational reconciliation are complete for the eligible cohort. Include corrective work required to establish the final valid disposition. Independently scheduled draw, claims and post-closure archival stay separate."
+  reference_flow_link: "confirmed_single_draw_entry"
+system_boundary:
+  rules:
+    - rule_id: boundary_ingress
+      applies_to: "prepare_channel, record_entry"
+      rule: "Capture attributed channel readiness, verification and review work through the actual operator gate, including denied requests or operational retries serving the measured route. Separate prospective own-account registration work, e-Instant offers, accounts or other gaming operations on observed provider/meter scope."
+      source_ids:
+        - nh-online-draw-channel
+        - nh-ilottery-terms
+        - nh-fy25-operations
+        - itu-ict-service-model
+    - rule_id: boundary_payment_and_record
+      applies_to: "record_entry, external_payment_service"
+      rule: "Distinguish debit of existing account balance, authorizing funds, a separate external provider transaction actually undertaken, and authoritative valid play registration. A payment or its reversal cannot determine authoritative play status. Include an external payment component only for documented actual covered responsibility."
+      source_ids:
+        - nh-ilottery-terms
+        - pef-physical-allocation
+    - rule_id: boundary_confirmation
+      applies_to: "provide_confirmation, confirmed_single_draw_entry"
+      rule: "Identify exactly one authoritative entry/draw and verified first usable confirmation for the authorized account. Accumulate resource effort of committed but unavailable and failed/duplicate confirmations without claiming multiple delivered entries. Include operational reconciliation and do not use user screenshots or a mixed account history as authoritative evidence."
+      source_ids:
+        - nh-ilottery-terms
+        - nh-online-draw-channel
+    - rule_id: boundary_hosting_and_closure
+      applies_to: "reconcile_support, commit_host_compute, account_authority_storage, audit_replica_storage"
+      rule: "Split shared online channels, data-centre utility and hardware from distinct research, retail, later drawing, payout or post-closure archival. The same hosting, network/storage, facility energy and equipment duty can be charged only once on a documented provider boundary. Record actual pre-close regulatory or audit record duty where relevant without assuming a retention time."
+      source_ids:
+        - itu-ict-service-model
+        - nh-ilottery-terms
+        - pef-physical-allocation
+boundary_abstraction:
+  declared_starting_condition: "Operating lottery with an accountable online operator, documented authorized customer channel and authoritative record custody, responsible settlement and confirmation roles"
+  starting_condition_role: "Existing account and technical infrastructure enable delivery. Only measured service-specific duties and its physically attributable portion enter the service."
+  product_classification_scope: "Direct online recording and first account availability of an authoritative single entry for one scheduled lottery draw"
+  recursive_input_rule: "Link actual hosted or local compute, storage, networking, payment and account/eligibility duties, support electricity, assets and actual treatment once through documented responsibility."
+  upstream_dataset_requirement: "Actual workloads, deployment region, contracted supply interface, electricity boundary, storage/traffic coverage, equipment configuration and supported life, retirement routes."
+  disclosure: "Declare authoritative role and custody without account secrets or personal details, first availability and effective void/appeal handling, cohort information, included hosted facilities, upstream coverage and unresolved activity."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Authoritatively registered and confirmed online lottery play for one scheduled draw"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Responsible operator and channel"
+    - "game and scheduled draw"
+    - "indivisible entry and bundle mapping"
+    - "authoritative acceptable disposition"
+    - "authorized account first availability evidence"
+    - "retry/reissue and void treatment"
+    - "settlement and eligibility/control scope"
+    - "hosting region and electricity boundary"
+    - "period and resource driver coverage"
+    - "record and identity limitations"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_active_confirmations
+    applies_to: "confirmed_single_draw_entry"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count authorized single-play/draw records with authoritative acceptance and matching available confirmation once each in the reconciled cohort."
+  - id: measure_distinct_compute
+    applies_to: "channel_host_compute, commit_host_compute"
+    required_property_ref:
+      name: "Virtual compute time"
+      uuid: ""
+    required_unit: "vCPU h"
+    rule: "Confirm the hosted provider's measured processor allocation and comparable duty period for the route. Keep idle and allocated headroom supported by the documented responsibility and meters. Do not use CPU-hours as a fixed energy conversion."
+  - id: measure_gross_electricity
+    applies_to: "channel_operator_grid, commit_local_grid, local_cooling_grid"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Meter or derive scope-justified actual grid electricity for nonoverlapping duties. Electricity for cooling or power conversion is separately measured only if outside the total or matched upstream inventory."
+  - id: measure_storage_and_traffic
+    applies_to: "account_authority_storage, audit_replica_storage, confirmation_network_data"
+    required_property_ref:
+      name: "Capacity-time or transferred data as listed"
+      uuid: ""
+    required_unit: "GB h or GB as listed"
+    rule: "Sum actual stored occupancy for the delimited intervals and network bytes once at each included link boundary without overlapping package coverage. Distinguish logical, physical and provisioned storage and verification of actual replicas."
+  - id: measure_provider_and_asset_count
+    applies_to: "eligibility_check_service, external_payment_service, confirm_provider_message, channel_workstation_asset, commit_server_asset"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count actual provided provider duties or identified items on the listed physical definition. Keep verification, payment, message delivery and authorized records distinct. Allocate equipment according to measured supported life."
+  - id: track_retired_equipment
+    applies_to: "retired_server_waste, retired_workstation_waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Verify actual retired mass and recipient for unbundled lifecycle treatment, separate reuse and verify lifecycle fraction or treatment scope."
+process_map:
+  - id: prepare_channel
+    name: "Operate the online channel and assess requests"
+    inclusion: "required"
+    inclusion_condition: "Track support and readiness and actual requesting and verification work for the defined draw channel. Exclude unrelated site and account use."
+    role: "channel and eligibility operation"
+    quantitative_reference: "per reference flow"
+  - id: record_entry
+    name: "Register eligible entries in the authoritative record"
+    inclusion: "required"
+    inclusion_condition: "Verify effective entry key, custody and connection to supported actual payment responsibility. Reconcile retries or voided entries without equating payment with registration."
+    role: "authoritative record and account operations"
+    quantitative_reference: "per reference flow"
+  - id: provide_confirmation
+    name: "Make a matched confirmation available"
+    inclusion: "required"
+    inclusion_condition: "Verify first successful availability for the authorized account by entry key and retain failed and repeated delivery separately."
+    role: "reference service and linked confirmation"
+    quantitative_reference: "per reference flow"
+  - id: reconcile_support
+    name: "Reconcile technical scope, resources and retirement"
+    inclusion: "required"
+    inclusion_condition: "Close the operational cohort against actual disposition and standby, storage, allocated asset and recipient responsibilities."
+    role: "reconciliation and infrastructure accounting"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: prepare_channel
+    label: "Operate the online channel and assess requests"
+    inputs:
+      product:
+        - row_id: channel_host_compute
+          role: "Hosted virtual compute for lottery entry channel requests"
+          name: "Hosted virtual compute for lottery entry channel requests"
+          flow_type: "product"
+          property_unit: "Virtual compute time / vCPU h"
+          description: "Use attributed provider-supplied metered or documented allocated processor-hours, including actually served route readiness. Remove independent game traffic and do not repeat linked power or infrastructure. State compute boundary and processor performance class."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_channel_compute."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_channel_compute
+              source_ids:
+                - itu-ict-service-model
+            ranges: []
+        - row_id: eligibility_check_service
+          role: "Contracted electronic eligibility verification for draw entry requests"
+          name: "Contracted electronic eligibility verification for draw entry requests"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use one item as one actually performed covered verification under the actual supplier's defined unit. Confirm responsibility and scope through abstract non-identifying activity. Failed checks can consume actual supplier activity. Do not disclose verification implementation or assume an external provider."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_eligibility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_eligibility
+              source_ids:
+                - nh-ilottery-terms
+                - itu-ict-service-model
+            ranges: []
+        - row_id: channel_operator_grid
+          role: "Delivered grid electricity for operator draw-channel support devices"
+          name: "Delivered grid electricity for operator draw-channel support devices"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter actual operator work at dedicated or shared support devices and room circuits on disjoint boundaries. Only include duties specific to this route, such as necessary record/confirmation review. Separate supplier support, site utilities and general account activity."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_operator_grid."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operator_grid
+              source_ids:
+                - itu-ict-service-model
+            ranges: []
+        - row_id: channel_workstation_asset
+          role: "Operator workstation serving lottery entry support"
+          name: "Operator workstation serving lottery entry support"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Apply to confirmed individually modeled equipment on actual supported lifecycle and shared duties. Distinguish one workstation from separately provided displays, peripherals and hosted devices. Check treatment coverage and genuine replacement."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_workstation."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_workstation
+              source_ids:
+                - itu-ict-service-model
+                - pef-physical-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: record_entry
+    label: "Register eligible entries in the authoritative record"
+    inputs:
+      product:
+        - row_id: commit_host_compute
+          role: "Hosted virtual compute for authoritative draw-entry registration"
+          name: "Hosted virtual compute for authoritative draw-entry registration"
+          flow_type: "product"
+          property_unit: "Virtual compute time / vCPU h"
+          description: "Use measured provider register processing, reconciliation and relevant uptime on the real hosting boundary. Avoid repetition with channel host compute or separately modelled on-site equipment. No hardware configuration or location follows from the operator case."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_record_compute."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_record_compute
+              source_ids:
+                - nh-ilottery-terms
+                - itu-ict-service-model
+            ranges: []
+        - row_id: commit_local_grid
+          role: "Delivered grid electricity for operator-owned entry recording servers"
+          name: "Delivered grid electricity for operator-owned entry recording servers"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use for actual directly modelled own-site recording electricity or verified shared allocation. Subdivide unserved loads, separate direct IT and distinct cooling. Do not add if an included supplier process already accounts for the same load."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_record_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_record_power
+              source_ids:
+                - itu-ict-service-model
+                - pef-physical-allocation
+            ranges: []
+        - row_id: commit_server_asset
+          role: "Operator-owned rack server serving the authoritative entry record"
+          name: "Operator-owned rack server serving the authoritative entry record"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Identify actual owned device on the declared bill and attribute verified life duty. Exclude equivalent components or hosting hardware already present in a linked supplier process. Existing equipment age or cost is not actual life use."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_server."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_server
+              source_ids:
+                - itu-ict-service-model
+                - pef-physical-allocation
+            ranges: []
+        - row_id: external_payment_service
+          role: "External payment processing attributable to a lottery entry"
+          name: "External payment processing attributable to a lottery entry"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Apply only when a separately evidenced provider actually performed a compatible external payment operation tied to the measured entries. A pre-funded internal debit alone is not that service. If an actual shared funding event is included, split its physical service using evidenced covered activity and exclude unrelated transfers."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_external_payment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_external_payment
+              source_ids:
+                - nh-ilottery-terms
+                - pef-physical-allocation
+            ranges: []
+        - row_id: account_authority_storage
+          role: "Hosted primary authoritative entry record storage"
+          name: "Hosted primary authoritative entry record storage"
+          flow_type: "product"
+          property_unit: "Data storage capacity-time / GB h"
+          description: "Use occupied capacity over evidenced retention required through operational reconciliation. Verify measured physical or logical basis and supplier coverage. Subdivide record category, duplicated versions and unrelated commitments. Do not apply a generic retention term."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_primary_store."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_primary_store
+              source_ids:
+                - nh-ilottery-terms
+                - itu-ict-service-model
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: provide_confirmation
+    label: "Make a matched confirmation available"
+    inputs:
+      product:
+        - row_id: confirmation_network_data
+          role: "Network data transport for online lottery confirmation availability"
+          name: "Network data transport for online lottery confirmation availability"
+          flow_type: "product"
+          property_unit: "Transferred data volume / GB"
+          description: "Use actual data volume across the disjoint included network path. Include compatible delivery retries within the defined cohort. Subdivide traffic/physical gateway where known, and remove amounts already in hosting or contracted message service."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_network."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_network
+              source_ids:
+                - itu-ict-service-model
+            ranges: []
+        - row_id: confirm_provider_message
+          role: "Contracted electronic delivery of a lottery entry confirmation"
+          name: "Contracted electronic delivery of a lottery entry confirmation"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Model one event per actual documented covered supplier delivery operation when contracted. Count performed retries in input activity. Do not infer email, text or app provider, or assume this item supplies the authoritative register or creates another output. Remove overlaps with included data, compute and message charges."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_notification."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_notification
+              source_ids:
+                - nh-online-draw-channel
+                - itu-ict-service-model
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: confirmed_single_draw_entry
+          role: "Authoritatively registered and confirmed online lottery play for one scheduled draw"
+          name: "Authoritatively registered and confirmed online lottery play for one scheduled draw"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "One single play for a specified draw with authoritative accepted status and matched first confirmation available to the authorized account. Deduplicate repeated notices and reject failed or void versions by actual reconciliation. Do not represent spend or odds as output."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_entry
+              source_ids:
+                - unsd-cpc-online-lottery
+                - nh-online-draw-channel
+                - nh-ilottery-terms
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile_support
+    label: "Reconcile technical scope, resources and retirement"
+    inputs:
+      product:
+        - row_id: audit_replica_storage
+          role: "Hosted audit replica storage attributable to valid entry confirmation"
+          name: "Hosted audit replica storage attributable to valid entry confirmation"
+          flow_type: "product"
+          property_unit: "Data storage capacity-time / GB h"
+          description: "Where a distinct supplier activity exists, include actual accountable replicas or audit verification storage through the stated operational closure. Exclude copies already included in primary supplier service and future separate retention systems. Measure deployment basis before allocating."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_replica."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_replica
+              source_ids:
+                - nh-ilottery-terms
+                - itu-ict-service-model
+            ranges: []
+        - row_id: local_cooling_grid
+          role: "Delivered grid electricity for separated local recording equipment cooling"
+          name: "Delivered grid electricity for separated local recording equipment cooling"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure or physically approximate only if verified disjoint cooling not included in recording electric meter or in supplier inventory. Include all served equipment zones and state common-load attribution even when demand differs."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_cooling."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-ict-service-model
+                - pef-physical-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_server_waste
+          role: "Retired rack server equipment transferred to e-waste treatment"
+          name: "Retired rack server equipment transferred to e-waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use actual identified equipment and net mass sent to verified treatment if separate from an asset's lifecycle dataset. Retain verified refurbishing or reassignment separately. Do not place all retirement impacts in the last transaction window."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_server_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_server_waste
+              source_ids:
+                - itu-ict-service-model
+                - pef-physical-allocation
+            ranges: []
+        - row_id: retired_workstation_waste
+          role: "Retired operator workstation transferred to e-waste treatment"
+          name: "Retired operator workstation transferred to e-waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Account only for the actual cut under the disaggregated treatment boundary. Keep mass and component pickup, resale and waste documented and include the applicable share for the covered operator duty. No assumed recovery credit."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_workstation_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_workstation_waste
+              source_ids:
+                - itu-ict-service-model
+                - pef-physical-allocation
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: separate_functions
+    applies_to: "prepare_channel, record_entry, provide_confirmation, reconcile_support"
+    rule: "Split functions by actual operator, provider, task, technology, device, physical location and measurement windows before allocating any common remainder. Separate online draw route from e-Instant, retail, public advertising, ordinary wallet funding, draw conduct, payout and later archive. Assign bundled supplier processes or distinct component activities once."
+    source_ids:
+      - nh-fy25-operations
+      - nh-ilottery-terms
+      - itu-ict-service-model
+      - pef-physical-allocation
+  - rule_id: allocate_shared_resources
+    applies_to: "channel_host_compute, commit_host_compute, channel_operator_grid, commit_local_grid, local_cooling_grid"
+    rule: "Attribute dedicated measured loads first. Use relevant processed duty or measured compute segments for a genuinely common processor pool only under comparable performance and timing. Use actual electrical branch or served thermal duty for cooling, and compatible device time for common desk or readiness activity. Require an evidenced physical relationship and a positive full-user denominator. General transaction count is a fallback driver only after a documented comparable duty test."
+    source_ids:
+      - itu-ict-service-model
+      - pef-physical-allocation
+  - rule_id: allocate_external_transactions
+    applies_to: "eligibility_check_service, external_payment_service, confirm_provider_message, confirmation_network_data"
+    rule: "Include physically provided operations connected to the declared route and cohort, including observable failed work. Count distinct provider events once, confirm actual supplier unit equivalence, and split a common service by evidenced activity only. The amount debited or refunded is not a physical allocation driver. Use actual external provider operations and identified shared funding support, removing transport and hosting overlaps."
+    source_ids:
+      - nh-ilottery-terms
+      - itu-ict-service-model
+      - pef-physical-allocation
+  - rule_id: account_for_retries_and_failures
+    applies_to: "prepare_channel, record_entry, provide_confirmation, confirmed_single_draw_entry"
+    rule: "Include actual attempts, rechecks, cancellations, attributable ordinary standby and repeat delivery that support or arise within the closed operating cohort under the same resource basis. Keep ongoing or temporarily unresolved entries and unrelated system tasks separate. Reissued confirmation of the same entry adds no output, and genuine verified replacement is linked once to the final valid response."
+    source_ids:
+      - nh-ilottery-terms
+      - nh-online-draw-channel
+      - pef-physical-allocation
+  - rule_id: allocate_hosted_storage_and_assets
+    applies_to: "account_authority_storage, audit_replica_storage, channel_workstation_asset, commit_server_asset, retired_server_waste, retired_workstation_waste"
+    rule: "Use separately attributable occupied storage and time and physically assigned actual supplier infrastructure or item life duty on comparable units. For owned items match eligible duty and a positive all-use lifetime denominator. Verify placement of manufacturing, service, reconfiguration and end-of-life responsibility before separating them."
+    source_ids:
+      - itu-ict-service-model
+      - pef-physical-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_channel_compute
+      process_id: "prepare_channel"
+      flow_role: "Hosted virtual compute for lottery entry channel requests"
+      record_type: "Hosted channel activity statement"
+      raw_fields: "Provider period, claimed function, measured vCPU h, active and shared standby duty, overlaps"
+      collection_method: "Reconcile observed application resource totals and eligible traffic by region and scope. Tag other business or shared load, weigh verified physical duty and reserve coverage only if provided."
+      unit: "vCPU h"
+      frequency: "Per provider metering period"
+      temporal_coverage: "Readiness and activity through operational reconciliation"
+      site_scope: "Declared hosted resources and included supplier components"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Contract coverage, processor duty comparability and meter reconciliation"
+    - protocol_id: cp_eligibility
+      process_id: "prepare_channel"
+      flow_role: "Contracted electronic eligibility verification for draw entry requests"
+      record_type: "Aggregated verification service record"
+      raw_fields: "Non-identifying event key, charge unit, actual operation/duty, outcome class and linked supplier scope"
+      collection_method: "Count actual independently supplied activity for covered requests, including failed checks only where resources were used. Deduplicate reporting retries and exclude other applicants."
+      unit: "item"
+      frequency: "By verifiable duty event or provider batch"
+      temporal_coverage: "In-scope request checks and retries"
+      site_scope: "Documented supplier responsibility and aggregate statement"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual completed duty, destination and absence of duplicate operation"
+    - protocol_id: cp_operator_grid
+      process_id: "prepare_channel"
+      flow_role: "Delivered grid electricity for operator draw-channel support devices"
+      record_type: "Operator meter and activity diary"
+      raw_fields: "Meter/circuit, device, interval kWh, placement, direct/shared roles and supported operating/standby scope"
+      collection_method: "Measure actual attributable operator support and facility portion once. Cross-check whether external support or broader office energy is separately included."
+      unit: "kWh"
+      frequency: "Each justified period or device shift"
+      temporal_coverage: "From channel readiness through actual covered support"
+      site_scope: "Disjoint operator workstation and attached measured circuits"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated readings and compatible time/duty segregation"
+    - protocol_id: cp_workstation
+      process_id: "prepare_channel"
+      flow_role: "Operator workstation serving lottery entry support"
+      record_type: "Device inventory and usage record"
+      raw_fields: "Asset reference, supplier bundle, supported operating life, total/eligible use and reuse or treatment"
+      collection_method: "Observe actual work process, assign compatible eligible use over all-use life and verify equipment scope. Link retirement separately only if not already included."
+      unit: "item"
+      frequency: "Per relevant duty and recheck at replacement"
+      temporal_coverage: "Covered workload plus evidenced operational life"
+      site_scope: "Actual dedicated/shareable workstation"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset evidence and positive comparable life driver across all activities"
+    - protocol_id: cp_record_compute
+      process_id: "record_entry"
+      flow_role: "Hosted virtual compute for authoritative draw-entry registration"
+      record_type: "Authoritative-service aggregate usage records"
+      raw_fields: "Supplier meter, allocated vCPU h, service class/operation period, all related output functions and shared idle duty"
+      collection_method: "Measure recording and reconciliation attributable inside the host ownership boundary. Distinguish host supply and direct IT power, never allocate the same measured processor duty twice."
+      unit: "vCPU h"
+      frequency: "Per provider interval and closed cohort"
+      temporal_coverage: "Authoritative entry processing and matched reconciliation"
+      site_scope: "Declared hosted record process and region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source and disjoint workload separation supported by aggregate records"
+    - protocol_id: cp_record_power
+      process_id: "record_entry"
+      flow_role: "Delivered grid electricity for operator-owned entry recording servers"
+      record_type: "Local server meter and job scope"
+      raw_fields: "Meter ID, kWh, actual coverage, time overlap roles, power conversion and cooling tags"
+      collection_method: "Account actual local load at distinct measured branch or justified process allocation. Exclude hosting-covered or already metered electricity, and determine the cooling boundary."
+      unit: "kWh"
+      frequency: "Each measured interval"
+      temporal_coverage: "Covered recording, availability and closing operation"
+      site_scope: "Operator-owned installation boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Direct period proof, meter calibration and supplier reconciliation"
+    - protocol_id: cp_server
+      process_id: "record_entry"
+      flow_role: "Operator-owned rack server serving the authoritative entry record"
+      record_type: "Server asset and life log"
+      raw_fields: "Identified device/supplier, measured installation and uptime, actual used duty and life/retirement"
+      collection_method: "Use actual item and compatible full-lifetime unit across all supported server duties, including joint readiness. Check embedded provision and end-of-life once."
+      unit: "item"
+      frequency: "Deployment and per attributable use interval"
+      temporal_coverage: "All-use life and actual declared cohort support"
+      site_scope: "Owned rack-unit operator boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supported life and component/maintenance versus full unit overlap"
+    - protocol_id: cp_external_payment
+      process_id: "record_entry"
+      flow_role: "External payment processing attributable to a lottery entry"
+      record_type: "Payment-provider aggregate record"
+      raw_fields: "Actual settled provider service, distinct equivalent operation unit, specific scope, linked request class and overlaps"
+      collection_method: "Reconcile actual externally handled operations distinct from internal funds application and multiple notices. Record attributable shared funding qualified duty evidence if link exists."
+      unit: "item"
+      frequency: "Per attributed batch or documented operation"
+      temporal_coverage: "Actual payment provider activity through reconciliation"
+      site_scope: "Contracted external payment support boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified actual provider, unit and no duplication with wallet support"
+    - protocol_id: cp_primary_store
+      process_id: "record_entry"
+      flow_role: "Hosted primary authoritative entry record storage"
+      record_type: "Hosted primary record storage usage"
+      raw_fields: "Actual volume interval, logical or physical basis, storage unit, copies included and covered retention responsibility"
+      collection_method: "Measure time-integrated actual primary occupancy and use same reported GB basis across cohorts. Check included copies and separate unrelated or future archival use."
+      unit: "GB h"
+      frequency: "Per storage metering interval"
+      temporal_coverage: "Unique records through matched operational closure"
+      site_scope: "Actual primary service storage provider and scoped environment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Interval/role and physical versus logical coverage, duplicate procedures checked"
+    - protocol_id: cp_network
+      process_id: "provide_confirmation"
+      flow_role: "Network data transport for online lottery confirmation availability"
+      record_type: "Network provider transfer activity"
+      raw_fields: "Measured delivered and repeated volume, actual link boundary and geography, traffic classes and included services"
+      collection_method: "Aggregate observed traffic movements by nonoverlapping network links and compatible units. Verify parallel recordings, bundled service and noneligible network use."
+      unit: "GB"
+      frequency: "Each measured delivery and reconciliation period"
+      temporal_coverage: "Inside matched receipt delivery and actual support"
+      site_scope: "Declared provider network segment up to authorized availability"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Measured bytes and identified responsibility, traffic counted once at each included interface"
+    - protocol_id: cp_notification
+      process_id: "provide_confirmation"
+      flow_role: "Contracted electronic delivery of a lottery entry confirmation"
+      record_type: "External response delivery ledger"
+      raw_fields: "Supplier's actual output/duty, accepted or retried operation count and included digital/network services"
+      collection_method: "Collect actually supplied operations only if separated. Reconcile the output's eligibility from the separate operator evidence. Do not add an extra output count from messages."
+      unit: "item"
+      frequency: "Per supplier reconciliation period"
+      temporal_coverage: "From response generation through included reconciliation"
+      site_scope: "Confirmed independent delivery service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual scoped supplier data and matching delivered-availability evidence"
+    - protocol_id: cp_entry
+      process_id: "provide_confirmation"
+      flow_role: "Authoritatively registered and confirmed online lottery play for one scheduled draw"
+      record_type: "Authoritative acceptance and first availability aggregate"
+      raw_fields: "Pseudonymous operator/game/draw/single-entry key, effective status, first availability signal/timestamp, replacement links and reconciled disposition class"
+      collection_method: "Reconcile valid register and availability using authorized non-identifying records and closed status. Resolve retries, unauthorized/void and trailing uncertain conditions on recorded dispositions."
+      unit: "item"
+      frequency: "Per closed record cohort"
+      temporal_coverage: "Request and subsequent operator reconciliation"
+      site_scope: "Trusted record responsibility and authorized account-bound evidence"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "No private log required by PCR, documented one-to-one linkage, actually completed hold scope"
+    - protocol_id: cp_replica
+      process_id: "reconcile_support"
+      flow_role: "Hosted audit replica storage attributable to valid entry confirmation"
+      record_type: "Audit/copy storage usage statement"
+      raw_fields: "Replica or verification storage identifiers abstracted, recorded occupancy intervals, replication basis and parent coverage"
+      collection_method: "Account separately metered occupancy where actual authorized copies serve this phase. Exclude unrelated copies and retained archival after closed assignment unless separately declared study scope."
+      unit: "GB h"
+      frequency: "Per attributor or meter interval"
+      temporal_coverage: "Actual defined operational verification period"
+      site_scope: "Verified separately linked provider portion"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Logical/physical evidence and provider no-overlap"
+    - protocol_id: cp_cooling
+      process_id: "reconcile_support"
+      flow_role: "Delivered grid electricity for separated local recording equipment cooling"
+      record_type: "Local facility cooling branch record"
+      raw_fields: "kWh, clock time, cooling and co-served loads, unit readings and overlap"
+      collection_method: "Subdivide measured disjoint cooling support first then assign measured or tested physical use across all equipment/service spaces. No universal overhead factor."
+      unit: "kWh"
+      frequency: "Each modeled thermal/duty period"
+      temporal_coverage: "Actual current plant operation aligned to server load"
+      site_scope: "Disjoint cooling system/access boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Electrically disjoint metered power and all beneficiaries"
+    - protocol_id: cp_server_waste
+      process_id: "reconcile_support"
+      flow_role: "Retired rack server equipment transferred to e-waste treatment"
+      record_type: "Server retirement handoff record"
+      raw_fields: "Retired item identity, measured net mass, reuse path, treatment unit and measured scope"
+      collection_method: "Confirm actual waste treatment instead of transfer for reuse. Use applicable life-based share and check provider package physical coverage."
+      unit: "kg"
+      frequency: "Per equipment retirement transfer"
+      temporal_coverage: "Through verified receipt as lifecycle evidence"
+      site_scope: "Server assets and verified handler"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Confirmed receiving method, current device and life share match"
+    - protocol_id: cp_workstation_waste
+      process_id: "reconcile_support"
+      flow_role: "Retired operator workstation transferred to e-waste treatment"
+      record_type: "Workstation retirement material record"
+      raw_fields: "Measured outflow mass, separate items removed, downstream treatment or reuse and quantities"
+      collection_method: "Track actual recipient of retired workstation stock and check upstream inventory boundaries. Allocate verified terminal burden by same comparable life duty."
+      unit: "kg"
+      frequency: "Per e-waste handoff or stock transfer"
+      temporal_coverage: "Cohort-linked life activity and actual terminal disposition"
+      site_scope: "Operator's actual workstation management and waste facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "No duplicate purchase/treatment and confirmed route"
+  calculation_rules:
+    - id: compute_closed_entry_count
+      applies_to: "confirmed_single_draw_entry"
+      rule: "Let N be the integer count of distinct qualifying single-play/draw entries at closed operational reconciliation. Include only authoritative accepted final status and matched, verified first availability of confirmation. With genuine replacement reconcile superseded and surviving keys so the same fulfilled entry is reported once. Require N greater than zero."
+      inputs:
+        - "Authorized aggregate uniqueness and matched availability ledger"
+        - "status/void and replacement evidence"
+      output: "N delivered accepted entries or no normalized result"
+      source_ids:
+        - nh-ilottery-terms
+        - nh-online-draw-channel
+    - id: normalize_closed_operations
+      applies_to: "all inventory rows"
+      rule: "Divide quantities for each verified distinct exchange over the closed matched cohort by N. Include dedicated or documented shared readiness and relevant failed or repeated work. Keep final reconciliation, proved ineffective attempts and outstanding unresolved activity distinct. For closed periods without accepted outputs, report actual activity without a per-entry result. Hold a cohort estimate if material unresolved status prevents a defensible denominator unless its activities can be separated."
+      inputs:
+        - "All in-scope exchange amounts by disjoint boundary"
+        - "inclusive and excluded activities"
+        - N
+      output: "Physical amount for each exchange per delivered entry"
+      source_ids:
+        - pef-physical-allocation
+    - id: reconcile_scope_and_duty
+      applies_to: "channel_host_compute, commit_host_compute, channel_operator_grid, commit_local_grid, local_cooling_grid, eligibility_check_service, external_payment_service, confirm_provider_message"
+      rule: "Subtract directly assigned and independently excluded amounts from each relevant measured pool. Multiply common remainder by eligible physical duty divided by actual total duty for all users on a matched basis and positive denominator. Reconcile direct, assigned, excluded and unknown claims. Check actual provider coverage per component. An external payment, validation or message event must be a separate evidenced service, with materially dissimilar operations split or their shares tested."
+      inputs:
+        - "Actual meter totals and disjoint workload"
+        - "covered modes and provider records"
+        - "all-user driver set"
+      output: "Attributed actual compute, energy and service amounts without overlapping scope"
+      source_ids:
+        - nh-ilottery-terms
+        - itu-ict-service-model
+        - pef-physical-allocation
+    - id: reconcile_data_and_retention
+      applies_to: "account_authority_storage, audit_replica_storage, confirmation_network_data"
+      rule: "Sum the occupied GB for each disjoint storage interval times actual hours measured, with consistent decimal storage unit definition. Sum transferred bytes once per distinct included network link and convert once to the reported data unit on the provider's basis. Use actual role and transfer/retention scope. Do not infer electricity from transfer or storage alone or count intentionally redundant service logs as proof of additional entry output."
+      inputs:
+        - "Stored interval/replica occupancy and documented basis"
+        - "provider traffic and physical measurement boundaries"
+      output: "Attributable storage GB h and transferable data GB"
+      source_ids:
+        - itu-ict-service-model
+    - id: compute_asset_and_waste_share
+      applies_to: "channel_workstation_asset, commit_server_asset, retired_server_waste, retired_workstation_waste"
+      rule: "For a separately modelled asset use eligible documented duty divided by supported positive total life duty over all uses on the same basis. Multiply asset inventory and any known separate applicable retirement activity by this share, then normalize by N. Verify actual end route and supplier coverage before assigning unbundled waste. Model actual other distinct electricity, water use, backup energy or treatment when supported and material."
+      inputs:
+        - "Actual asset bill"
+        - "service logs"
+        - "supported life and life responsibility"
+        - "net retirement mass and verified treatment"
+      output: "Equipment-use share and distinct actual waste routing per entry"
+      source_ids:
+        - itu-ict-service-model
+        - pef-physical-allocation
+  data_quality_requirements:
+    - id: authority_and_delivery
+      applies_to: "service scope and verified entry"
+      requirement: "Record responsible operator and authorized delivery roles, evidence of final status and first availability, and exact unit allocation when a purchase contains more than one play or date. Review uncertainty and reversal cohorts."
+      evidence: "Authorized aggregate matching of pseudonymous entry and first-availability, status and scope signatures"
+    - id: closure_and_accumulation
+      applies_to: "attempts and requests"
+      requirement: "Preserve milestone times, successful handoff, retry/duplicate matching, list of cancelled, void, corrected and pending statuses and non-overlapping observation windows. Under duplicate or conflicting history do not infer accepted status without authoritative evidence."
+      evidence: "Closed cohort disposition and exception log, event-time matching and reconciliation"
+    - id: energy_data_and_scope
+      applies_to: "operator and provider/site resources"
+      requirement: "Document virtual and physical hardware duty, metered power, equipment life/reference basis, common user driver, provider region, disjoint copy/transport scope and uncertainty. Describe separately sourced environmental effects only where evidenced."
+      evidence: "Meter and provider statements, asset custody, time alignment and physical reconciliation"
+    - id: unresolved_records
+      applies_to: "limitations and confidentiality"
+      requirement: "Keep missing data, evidence-supported zero and out-of-scope activity distinct. Share necessary non-identifying evidence for validation. Do not substitute public financial totals, commercial illustrations or general IT ratios for measured service data."
+      evidence: "Verified aggregate quantities, gap list, intake control and evaluation evidence"
+validation_rules:
+  - rule_id: verify_channel_scope
+    applies_to: "prepare_channel, record_entry, confirmed_single_draw_entry"
+    rule: "Verify accountable operator role, actual direct online single-play/draw identification, published applicability and exact matching criteria. Reject e-Instant, retail/courier entries, independent wallet service, conducting the drawing or prize outcomes for this reference."
+    source_ids:
+      - unsd-cpc-online-lottery
+      - nh-online-draw-channel
+      - nh-ilottery-terms
+      - nh-fy25-operations
+  - rule_id: verify_closed_count
+    applies_to: "provide_confirmation, reconcile_support, confirmed_single_draw_entry"
+    rule: "Confirm independently authoritative acceptance and matched authorized first confirmation availability. Check last applicable reconciliation for confirmed void or replacement, and deduplicate repeated notifications. Evidence of purchase money, an order number, convenience account history or screenshots alone is insufficient. If later evidence corrects status within the modeled cohort, reopen or disclose the result revision."
+    source_ids:
+      - nh-ilottery-terms
+      - nh-online-draw-channel
+  - rule_id: verify_host_and_payment_splits
+    applies_to: "commit_host_compute, commit_local_grid, external_payment_service, account_authority_storage, audit_replica_storage, confirmation_network_data"
+    rule: "Require documented operator/provider overlap mapping, disjoint data/cooling/storage and charge coverage. Prove actual external payment or verification duty before adding such an item. Keep actual refund/action processing distinct from payments and delivered entries."
+    source_ids:
+      - nh-ilottery-terms
+      - itu-ict-service-model
+      - pef-physical-allocation
+  - rule_id: verify_allocations_and_retirement
+    applies_to: "channel_workstation_asset, commit_server_asset, local_cooling_grid, retired_server_waste, retired_workstation_waste"
+    rule: "Verify representative energy scope, positive whole-life or all-user denominators and actual responsibilities for supplier activity and retirement recipient. Distinguish verified reuse from waste. Do not infer power from equipment maximum rating or assume generic recovery."
+    source_ids:
+      - itu-ict-service-model
+      - pef-physical-allocation
+  - rule_id: verify_comparable_result
+    applies_to: "results"
+    rule: "Compare only compatible single-play/draw accounting, authoritative first-availability crossover, cohort closure, digital operating and settlement routes, verification and hosted/owned network/asset boundaries. Disclose differences in retries, measurement periods and work for entries that were not delivered."
+    source_ids:
+      - nh-ilottery-terms
+      - nh-fy25-operations
+      - itu-ict-service-model
+      - pef-physical-allocation
+published_dataset_profile:
+  dataset_role: "Foreground direct online lottery entry operation from covered request through authoritative record and first confirmation availability"
+  downstream_use: "Model an identifiable entry-channel contribution in a digital service study or compare compatible authority and delivery routes"
+  allowed_use: "Authorized and auditable equivalent single-play/draw entry and delivery status, linked actual environmental activities and reconciled resource boundaries"
+  excluded_use: "Retail sale, probability or value assessment, financial transaction-only inventory, actual draw and prize operation, generalized Internet usage"
+  required_metadata: "Accountable authority and recipient eligibility, cohort status and closure, retry/void assumptions, actual sites/provider and event/resource keys, allocation/life boundaries"
+  required_quality_disclosure: "Confidential source coverage, unresolved product or exchange identity, observation periods, operation assumptions and physical-basis uncertainty"
+  update_trigger: "Changed reference unit, effective entry and confirmation rules, hosting/activity or payment responsibility, actual measurements or equipment/storage basis"
+data_sources:
+  - id: "unsd-cpc-online-lottery"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, PDF p. 529 (96921 and 96929). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Classifies online gambling and distinguishes other gambling. The entry channel scope and exclusion of drawing are narrow method choices."
+  - id: "nh-online-draw-channel"
+    type: "literature"
+    reference: "New Hampshire Lottery, draw-games online purchase support, channel introduction and successful purchase indication. https://faq.nhlottery.com/support/solutions/articles/156000372557-how-do-i-purchase-draw-games-online-"
+    used_for: "Actual online draw entry availability and customer-facing acknowledgement. Illustration provides neither independent authoritative acceptance nor measured numbers."
+  - id: "nh-ilottery-terms"
+    type: "official_guidance"
+    reference: "New Hampshire Lottery, iLottery Terms & Conditions, VI Online Purchases (Transaction History), VII Purchasing Tickets (Purchases and Game Disputes). https://www.nhlottery.com/terms-and-conditions/ilottery"
+    used_for: "Authoritative validated ledger versus user-facing account history, optional request authorization or external payment distinction and disputed status. No technical or universal regulatory assumptions."
+  - id: "nh-fy25-operations"
+    type: "literature"
+    reference: "New Hampshire Lottery Commission, Annual Comprehensive Financial Report FY2025, physical PDF p. 40 (printed p. 38), management discussion on iLottery. https://gc.nh.gov/lba/AuditReports/FinancialReports/pdf/Lottery%20Annual%20Comprehensive%20Financial%20Report%202025.pdf"
+    used_for: "Actual listed online draw products separate from e-Instant product activities. No data-centre layout, accepted-entry quantities or operating rates taken from the financial reporting."
+  - id: "itu-ict-service-model"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), §§7.1.5, 7.2.3.5.1 and 7.3.3.9, PDF pp. 31, 45 and 59. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Actual operating life, ICT service systems and applicable physical allocations for data centres and network services. No per-transaction energy factor."
+  - id: "pef-physical-allocation"
+    type: "method_factor"
+    reference: "European Commission Recommendation (EU) 2021/2279 corrected consolidated text, Annex I §4.5, PDF pp. 87–88. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Subdivision first and documented underlying physical relationships for remaining joint activities."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:676c7b829cdc47110251da2c1e654882d28a9835c480ccbf391bd10551e0df9d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8616"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8616
+          line: 62
+          column: 1
+        end:
+          offset: 11972
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Operating lottery with an accountable online operator, documented authorized customer channel and authoritative record custody, responsible settlement and confirmation roles |\n| starting_condition_role | Existing account and technical infrastructure enable delivery. Only measured service-specific duties and its physically attributable portion enter the service. |\n| product_classification_scope | Direct online recording and first account availability of an authoritative single entry for one scheduled lottery draw |\n| recursive_input_rule | Link actual hosted or local compute, storage, networking, payment and account/eligibility duties, support electricity, assets and actual treatment once through documented responsibility. |\n| upstream_dataset_requirement | Actual workloads, deployment region, contracted supply interface, electricity boundary, storage/traffic coverage, equipment configuration and supported life, retirement routes. |\n| disclosure | Declare authoritative role and custody without account secrets or personal details, first availability and effective void/appeal handling, cohort information, included hosted facilities, upstream coverage and unresolved activity. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_ingress | prepare_channel, record_entry | Capture attributed channel readiness, verification and review work through the actual operator gate, including denied requests or operational retries serving the measured route. Separate prospective own-account registration work, e-Instant offers, accounts or other gaming operations on observed provider/meter scope. | nh-online-draw-channel, nh-ilottery-terms, nh-fy25-operations, itu-ict-service-model |\n| boundary_payment_and_record | record_entry, external_payment_service | Distinguish debit of existing account balance, authorizing funds, a separate external provider transaction actually undertaken, and authoritative valid play registration. A payment or its reversal cannot determine authoritative play status. Include an external payment component only for documented actual covered responsibility. | nh-ilottery-terms, pef-physical-allocation |\n| boundary_confirmation | provide_confirmation, confirmed_single_draw_entry | Identify exactly one authoritative entry/draw and verified first usable confirmation for the authorized account. Accumulate resource effort of committed but unavailable and failed/duplicate confirmations without claiming multiple delivered entries. Include operational reconciliation and do not use user screenshots or a mixed account history as authoritative evidence. | nh-ilottery-terms, nh-online-draw-channel |\n| boundary_hosting_and_closure | reconcile_support, commit_host_compute, account_authority_storage, audit_replica_storage | Split shared online channels, data-centre utility and hardware from distinct research, retail, later drawing, payout or post-closure archival. The same hosting, network/storage, facility energy and equipment duty can be charged only once on a documented provider boundary. Record actual pre-close regulatory or audit record duty where relevant without assuming a retention time. | itu-ict-service-model, nh-ilottery-terms, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 188
+              line: 8
+              column: 1
+            end:
+              offset: 266
+              line: 8
+              column: 79
+          text: "# Online operator registration and confirmation of a single lottery draw entry"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8616
+              line: 62
+              column: 1
+            end:
+              offset: 8637
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30234"
+      family: "allocation"
+      span:
+        start:
+          offset: 30234
+          line: 443
+          column: 1
+        end:
+          offset: 33982
+          line: 453
+          column: 1
+      markdown: "## 7. Allocation and Multifunctionality\n\n| rule_id | Applies to | Rule | Evidence | source_ids |\n| --- | --- | --- | --- | --- |\n| separate_functions | prepare_channel, record_entry, provide_confirmation, reconcile_support | Split functions by actual operator, provider, task, technology, device, physical location and measurement windows before allocating any common remainder. Separate online draw route from e-Instant, retail, public advertising, ordinary wallet funding, draw conduct, payout and later archive. Assign bundled supplier processes or distinct component activities once. | Provider scope/physical usage statements, disjoint measures, condition classes and reconciliation | nh-fy25-operations, nh-ilottery-terms, itu-ict-service-model, pef-physical-allocation |\n| allocate_shared_resources | channel_host_compute, commit_host_compute, channel_operator_grid, commit_local_grid, local_cooling_grid | Attribute dedicated measured loads first. Use relevant processed duty or measured compute segments for a genuinely common processor pool only under comparable performance and timing. Use actual electrical branch or served thermal duty for cooling, and compatible device time for common desk or readiness activity. Require an evidenced physical relationship and a positive full-user denominator. General transaction count is a fallback driver only after a documented comparable duty test. | Compatible load profiles and full metered interval, tested work ratios, shared occupants and exclusions, aggregate provider evidence | itu-ict-service-model, pef-physical-allocation |\n| allocate_external_transactions | eligibility_check_service, external_payment_service, confirm_provider_message, confirmation_network_data | Include physically provided operations connected to the declared route and cohort, including observable failed work. Count distinct provider events once, confirm actual supplier unit equivalence, and split a common service by evidenced activity only. The amount debited or refunded is not a physical allocation driver. Use actual external provider operations and identified shared funding support, removing transport and hosting overlaps. | Supplier boundary, scoped activity status records and compatible route-specific workload | nh-ilottery-terms, itu-ict-service-model, pef-physical-allocation |\n| account_for_retries_and_failures | prepare_channel, record_entry, provide_confirmation, confirmed_single_draw_entry | Include actual attempts, rechecks, cancellations, attributable ordinary standby and repeat delivery that support or arise within the closed operating cohort under the same resource basis. Keep ongoing or temporarily unresolved entries and unrelated system tasks separate. Reissued confirmation of the same entry adds no output, and genuine verified replacement is linked once to the final valid response. | Disposition reconciliation, non-identifying reference linkage, issue/void records and matched resource coverage | nh-ilottery-terms, nh-online-draw-channel, pef-physical-allocation |\n| allocate_hosted_storage_and_assets | account_authority_storage, audit_replica_storage, channel_workstation_asset, commit_server_asset, retired_server_waste, retired_workstation_waste | Use separately attributable occupied storage and time and physically assigned actual supplier infrastructure or item life duty on comparable units. For owned items match eligible duty and a positive all-use lifetime denominator. Verify placement of manufacturing, service, reconfiguration and end-of-life responsibility before separating them. | Actual asset/register lifecycle, operator and supplier storage coverage, technical life evidence and residual destinations | itu-ict-service-model, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 188
+              line: 8
+              column: 1
+            end:
+              offset: 266
+              line: 8
+              column: 79
+          text: "# Online operator registration and confirmation of a single lottery draw entry"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30234
+              line: 443
+              column: 1
+            end:
+              offset: 30273
+              line: 443
+              column: 40
+          text: "## 7. Allocation and Multifunctionality"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_51294"
+      family: "validation"
+      span:
+        start:
+          offset: 51294
+          line: 497
+          column: 1
+        end:
+          offset: 53841
+          line: 507
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_channel_scope | prepare_channel, record_entry, confirmed_single_draw_entry | Verify accountable operator role, actual direct online single-play/draw identification, published applicability and exact matching criteria. Reject e-Instant, retail/courier entries, independent wallet service, conducting the drawing or prize outcomes for this reference. | unsd-cpc-online-lottery, nh-online-draw-channel, nh-ilottery-terms, nh-fy25-operations |\n| verify_closed_count | provide_confirmation, reconcile_support, confirmed_single_draw_entry | Confirm independently authoritative acceptance and matched authorized first confirmation availability. Check last applicable reconciliation for confirmed void or replacement, and deduplicate repeated notifications. Evidence of purchase money, an order number, convenience account history or screenshots alone is insufficient. If later evidence corrects status within the modeled cohort, reopen or disclose the result revision. | nh-ilottery-terms, nh-online-draw-channel |\n| verify_host_and_payment_splits | commit_host_compute, commit_local_grid, external_payment_service, account_authority_storage, audit_replica_storage, confirmation_network_data | Require documented operator/provider overlap mapping, disjoint data/cooling/storage and charge coverage. Prove actual external payment or verification duty before adding such an item. Keep actual refund/action processing distinct from payments and delivered entries. | nh-ilottery-terms, itu-ict-service-model, pef-physical-allocation |\n| verify_allocations_and_retirement | channel_workstation_asset, commit_server_asset, local_cooling_grid, retired_server_waste, retired_workstation_waste | Verify representative energy scope, positive whole-life or all-user denominators and actual responsibilities for supplier activity and retirement recipient. Distinguish verified reuse from waste. Do not infer power from equipment maximum rating or assume generic recovery. | itu-ict-service-model, pef-physical-allocation |\n| verify_comparable_result | results | Compare only compatible single-play/draw accounting, authoritative first-availability crossover, cohort closure, digital operating and settlement routes, verification and hosted/owned network/asset boundaries. Disclose differences in retries, measurement periods and work for entries that were not delivered. | nh-ilottery-terms, nh-fy25-operations, itu-ict-service-model, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 188
+              line: 8
+              column: 1
+            end:
+              offset: 266
+              line: 8
+              column: 79
+          text: "# Online operator registration and confirmation of a single lottery draw entry"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 51294
+              line: 497
+              column: 1
+            end:
+              offset: 51316
+              line: 497
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_ingress"
+      identity_kind: "explicit"
+      unit_id: "normative_8616"
+      source_span:
+        start:
+          offset: 9994
+          line: 77
+          column: 1
+        end:
+          offset: 10453
+          line: 77
+          column: 460
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_payment_and_record"
+      identity_kind: "explicit"
+      unit_id: "normative_8616"
+      source_span:
+        start:
+          offset: 10454
+          line: 78
+          column: 1
+        end:
+          offset: 10903
+          line: 78
+          column: 450
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_confirmation"
+      identity_kind: "explicit"
+      unit_id: "normative_8616"
+      source_span:
+        start:
+          offset: 10904
+          line: 79
+          column: 1
+        end:
+          offset: 11397
+          line: 79
+          column: 494
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_hosting_and_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_8616"
+      source_span:
+        start:
+          offset: 11398
+          line: 80
+          column: 1
+        end:
+          offset: 11970
+          line: 80
+          column: 573
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_functions"
+      identity_kind: "explicit"
+      unit_id: "normative_30234"
+      source_span:
+        start:
+          offset: 30363
+          line: 447
+          column: 1
+        end:
+          offset: 31011
+          line: 447
+          column: 649
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_30234"
+      source_span:
+        start:
+          offset: 31012
+          line: 448
+          column: 1
+        end:
+          offset: 31821
+          line: 448
+          column: 810
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_external_transactions"
+      identity_kind: "explicit"
+      unit_id: "normative_30234"
+      source_span:
+        start:
+          offset: 31822
+          line: 449
+          column: 1
+        end:
+          offset: 32563
+          line: 449
+          column: 742
+    - pointer: "/allocation_rules/3"
+      rule_id: "account_for_retries_and_failures"
+      identity_kind: "explicit"
+      unit_id: "normative_30234"
+      source_span:
+        start:
+          offset: 32564
+          line: 450
+          column: 1
+        end:
+          offset: 33273
+          line: 450
+          column: 710
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocate_hosted_storage_and_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_30234"
+      source_span:
+        start:
+          offset: 33274
+          line: 451
+          column: 1
+        end:
+          offset: 33980
+          line: 451
+          column: 707
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_channel_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_51294"
+      source_span:
+        start:
+          offset: 51389
+          line: 501
+          column: 1
+        end:
+          offset: 51837
+          line: 501
+          column: 449
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_closed_count"
+      identity_kind: "explicit"
+      unit_id: "normative_51294"
+      source_span:
+        start:
+          offset: 51838
+          line: 502
+          column: 1
+        end:
+          offset: 52405
+          line: 502
+          column: 568
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_host_and_payment_splits"
+      identity_kind: "explicit"
+      unit_id: "normative_51294"
+      source_span:
+        start:
+          offset: 52406
+          line: 503
+          column: 1
+        end:
+          offset: 52921
+          line: 503
+          column: 516
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_allocations_and_retirement"
+      identity_kind: "explicit"
+      unit_id: "normative_51294"
+      source_span:
+        start:
+          offset: 52922
+          line: 504
+          column: 1
+        end:
+          offset: 53401
+          line: 504
+          column: 480
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_comparable_result"
+      identity_kind: "explicit"
+      unit_id: "normative_51294"
+      source_span:
+        start:
+          offset: 53402
+          line: 505
+          column: 1
+        end:
+          offset: 53839
+          line: 505
+          column: 438
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8616"
+      source_span:
+        start:
+          offset: 8616
+          line: 62
+          column: 1
+        end:
+          offset: 8637
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8616"
+      source_span:
+        start:
+          offset: 8665
+          line: 66
+          column: 1
+        end:
+          offset: 9921
+          line: 73
+          column: 247
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30234"
+      source_span:
+        start:
+          offset: 30234
+          line: 443
+          column: 1
+        end:
+          offset: 30273
+          line: 443
+          column: 40
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_51294"
+      source_span:
+        start:
+          offset: 51294
+          line: 497
+          column: 1
+        end:
+          offset: 51316
+          line: 497
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:676c7b829cdc47110251da2c1e654882d28a9835c480ccbf391bd10551e0df9d"
+  generated_content_sha256: "sha256:fdd33839c6cd24966cf615a9bdb3f00cac2aa4e43225fe4ee467036b0407034d"

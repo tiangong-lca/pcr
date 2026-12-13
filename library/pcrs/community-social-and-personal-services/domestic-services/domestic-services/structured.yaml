@@ -1,10 +1,1214 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "98000"
-  title: "Domestic services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.domestic-services.domestic-services"
+  classification_refs: "CPC 3.0 98000, Domestic services; narrower household-employed laundry subset"
+  covered_products: "Directly employed in-home machine washing and passive outdoor line drying of household-owned cotton clothing and linens"
+  excluded_products: "Independent textile cleaning, unpaid household production, disinfection, powered drying and other household duties or laundry routes"
+  representative_product: "Accepted washing and line-drying service for ordinary washable cotton clothing and linens returned ready for household use"
+  production_route: "Accept and sort used textiles → cold-water-fed front-loader wash, rinse and spin → outdoor line dry → fold, inspect and return"
+  market_state: "Completed service under a direct household employment relationship, evidenced by household acceptance and return"
+functional_unit:
+  what: "Wash, passively line dry and return the household's ordinary washable cotton clothing and linens ready for use"
+  how_much: "1 kg of accepted dry textile mass measured at return"
+  how_well: "Match the original item set, remove the agreed ordinary visible soil, leave no visible detergent residue and achieve the declared stable dry mass condition without damage attributable to the service"
+  how_long_or_cycle: "From acceptance of the soiled items to their dry return and acceptance, including any attributable waits and rework; declare actual elapsed time"
+  reference_flow_link: "accepted_laundry_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_employer
+      applies_to: "service eligibility"
+      rule: "Verify that the household is the employer and directs the laundry work. Agency referral can be compatible when the household is the actual employer. Independently provided textile cleaning remains a separate service even if performed in the same home."
+      source_ids:
+        - unsd-cpc3-domestic-2025
+        - ca-edd-household-employer
+    - rule_id: boundary_sequence
+      applies_to: "all foreground stages"
+      rule: "Include receipt, preparation, laundering, outdoor line drying, verification and return. Include attributable attempts, rewash, routine washer cleaning and maintenance, installation shares and service-dedicated travel actually used. Track starting stock and unfinished articles across periods. Subsequent use and soiling are outside the service."
+      source_ids:
+        - us-dol-domestic-laundry
+        - ornl-bern-washer-1998
+    - rule_id: boundary_textiles
+      applies_to: "intake and handover"
+      rule: "Track existing textiles in custody and their return or loss. Their pre-existing manufacture belongs to the textile life cycle; this service conveys no new textile manufacture or disposal credit. Record any service-caused damage and actual discard and treatment; disclose any replacement outside the service model."
+      source_ids:
+        - eu-pef-annex-i
+    - rule_id: boundary_utilities
+      applies_to: "washer operation and drying"
+      rule: "Assign metered power, mains water and sewer discharge. Distinguish internal electric water heating from supplied hot water, and discharged wastewater from water removed during line drying. Include collection, treatment and packaging disposal once; onsite direct release of raw effluent is outside this route."
+      source_ids:
+        - ornl-bern-washer-1998
+        - bosch-wak24270za-cold-feed
+        - eu-pef-annex-i
+    - rule_id: boundary_actual_exchanges
+      applies_to: "included assets, supplies and support"
+      rule: "Screen washer, basket, clothesline and pegs for installation, maintenance and retirement. Screen the real purchase, transport, residue and release paths; name additional exchanges individually. Include only service-attributable portions of shared facility utilities and trips. Household living, personal consumption and general building use outside the service have no automatic share."
+      source_ids:
+        - eu-pef-annex-i
+boundary_abstraction:
+  declared_starting_condition: "Household-owned, previously used washable cotton clothing and linens arrive at the home's sorting point with the employment relationship and intended use recorded"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "In-home laundry work produced by a private household as employer, limited to the declared route"
+  recursive_input_rule: "Treat existing textiles as a custody input at service entry; trace the upstream production of consumed supplies, delivered electricity and water, and attributable dedicated and shared laundry assets"
+  upstream_dataset_requirement: "Link geography- and route-matched inventories for electricity, water supply, detergent and packaging, equipment and actual support and transport; link downstream collection and treatment for the documented discharge and waste destinations"
+  disclosure: "State acceptance and handover endpoints, employment evidence, load linkage, energy and water boundaries, upstream and treatment coverage, asset and journey shares, and exclusions and missing data"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted household cotton washing and line-drying service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Household-employer status and work assignment"
+    - "household and site"
+    - "observation period"
+    - "textile articles and composition"
+    - "ordinary soil class"
+    - "washer model"
+    - "batch mass and loading"
+    - "wash/rinse/spin settings"
+    - "water source and external hot-feed status"
+    - "detergent formulation and dose"
+    - "outdoor drying conditions and elapsed time"
+    - "accepted stable dry mass protocol"
+    - "acceptance and return and rework counts"
+    - "electricity supply"
+    - "wastewater destination"
+    - "equipment-sharing and actual provider coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: dry_textile_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Weigh the tared accepted textiles under the declared conditioning and repeat-weigh criterion using cp_accept. Exclude wet mass, tare, missing or rejected items."
+  - id: detergent_mass
+    applies_to: "wash_detergent"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Measure as-dosed formulated product. Convert a recorded volume only with a product-specific verified density at the stated conditions. Do not substitute active ingredient mass."
+  - id: washer_energy_basis
+    applies_to: "wash_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Collect the measured appliance energy and assigned support energy on the same scope; internal heating is in the plug reading. Convert kWh to MJ by multiplying by 3.6 if required by the linked flow."
+  - id: sewer_quantity
+    applies_to: "wash_effluent"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "L"
+    rule: "Meter discharge; convert mass to volume only with a documented density, or use a documented and reconciled water balance. Record the sewer destination and distinguish evaporated or retained water."
+process_map:
+  - id: intake
+    name: "Receive, sort and identify household textiles"
+    inclusion: "required"
+    inclusion_condition: "Direct household employment and eligible textile intake"
+    role: "foreground_production"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: wash
+    name: "Dose, wash, rinse and spin"
+    inclusion: "required"
+    inclusion_condition: "Actual electric front-loading washer with municipal cold feed and sanitary sewer"
+    role: "foreground_production"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: handover
+    name: "Line dry, inspect, fold and return"
+    inclusion: "required"
+    inclusion_condition: "Outdoor passive drying and accepted dry handover"
+    role: "foreground_production"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: support
+    name: "Attribute laundry equipment, journeys and material treatment"
+    inclusion: "conditional"
+    inclusion_condition: "Asset, travel, packaging and residue records for actual support; equipment share applies whenever an asset is used"
+    role: "foreground_support"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: intake
+    label: "Receive, sort and identify household textiles"
+    inputs:
+      product:
+        - row_id: intake_textiles
+          role: "Household-owned used cotton textiles"
+          name: "Household-owned used cotton textiles"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The physical custody input is the household's existing cotton articles, registered by batch and article. Track intake moisture and tare; carry no new manufacture into this custody exchange."
+          amount:
+            expression: "Attributable tared intake mass with stated moisture condition per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - ornl-bern-washer-1998
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: wash
+    label: "Dose, wash, rinse and spin"
+    inputs:
+      product:
+        - row_id: wash_electricity
+          role: "Low-voltage grid electricity"
+          name: "Low-voltage grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include electricity for wash, rinse and spin, built-in heating, laundry-specific standby and metered support with the same supply. Use separate supply rows when their grid/provider identity differs."
+          amount:
+            expression: "Attributable metered electricity including repeats and washer care per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ornl-bern-washer-1998
+            ranges: []
+        - row_id: wash_mains_water
+          role: "Municipal potable tap water"
+          name: "Municipal potable tap water"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "The washer draws municipal potable water at the point of delivery. Include all eligible wash, rinse and care-cycle draws. Heat added by the appliance is counted in electricity."
+          amount:
+            expression: "Attributable metered inlet volume per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water_wash
+              source_ids:
+                - ornl-bern-washer-1998
+            ranges: []
+        - row_id: wash_detergent
+          role: "Formulated liquid laundry detergent"
+          name: "Formulated liquid laundry detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Meter or weigh the formulation actually dispensed, including rewash and spills attributable to the service. Keep different formulations and any additional named maintenance chemicals in separate exchanges."
+          amount:
+            expression: "Actual formulated product mass by formulation, including specifically reconciled losses per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supply_wash
+              source_ids:
+                - ornl-bern-washer-1998
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: wash_effluent
+          role: "Household laundry wastewater to sanitary sewer"
+          name: "Household laundry wastewater to sanitary sewer"
+          flow_type: "waste"
+          property_unit: "Volume / L"
+          description: "Connect the wash and rinse wastewater to the verified sewer and treatment route. Record relevant detergent and released fibre loads when measured; these remain in the wastewater passed to treatment. Sediment or lint physically caught and discarded has its own waste exchange."
+          amount:
+            expression: "Meter the actual drain volume or derive it from the reconciled water balance per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water_wash
+              source_ids:
+                - ornl-bern-washer-1998
+            ranges: []
+        - row_id: captured_cotton_lint
+          role: "Discarded captured cotton lint"
+          name: "Discarded captured cotton lint"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include when lint is physically captured in a filter or trap and sent to a documented waste route. Use a composition-specific additional row if the captured material differs. Keep lint carried by sewer discharge in the wastewater pathway."
+          amount:
+            expression: "Measured separately collected mass with moisture state and destination per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supply_wash
+              source_ids:
+                - ornl-bern-washer-1998
+            ranges: []
+      elementary:
+        []
+  - id: handover
+    label: "Line dry, inspect, fold and return"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_laundry_service
+          role: "Accepted household cotton washing and line-drying service"
+          name: "Accepted household cotton washing and line-drying service"
+          flow_type: "product"
+          property_unit: "Mass of textiles serviced / kg"
+          description: "Record service delivery on the tared dry mass of eligible textiles, which remain household property. One verified handover record per lot establishes service output."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_accept
+              source_ids:
+                - ornl-bern-washer-1998
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: drying_vapour
+          role: "Water vapour released to outdoor air"
+          name: "Water vapour released to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the actual moisture loss from outdoor line drying and verified compartment. Separately trace drips, rain input, retained moisture and any actual non-water species. Keep water loss and litre quantities linked through the water balance; no universal evaporation factor."
+          amount:
+            expression: "Supported mass released to outdoor air per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water_handover
+              source_ids:
+                - ornl-bern-washer-1998
+            ranges: []
+  - id: support
+    label: "Attribute laundry equipment, journeys and material treatment"
+    inputs:
+      product:
+        - row_id: laundry_car_trip
+          role: "Passenger travel by petrol car"
+          name: "Passenger travel by petrol car"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger·km"
+          description: "Conditional exchange for actual service-attributable passenger travel by petrol car. Document occupancy and use a different verified row for other modes or fuel types. Record the non-motorised or no-trip case without imputing vehicle travel."
+          amount:
+            expression: "Attributable actual passenger-distance after journey reconciliation per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_trip
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+        - row_id: washer_share
+          role: "Front-loading electric household washing machine"
+          name: "Front-loading electric household washing machine"
+          flow_type: "product"
+          property_unit: "Item count / item"
+          description: "Link one matched durable product equivalent based on measured eligible cycles, including repeats and wear-sensitive subdivision. Include relevant installation and shared maintenance without duplicating separately linked retirement."
+          amount:
+            expression: "Supported lifetime share of the actual asset, expressed per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+        - row_id: basket_share
+          role: "Reusable rigid laundry basket"
+          name: "Reusable rigid laundry basket"
+          flow_type: "product"
+          property_unit: "Item count / item"
+          description: "Link one matched durable product equivalent based on attributed basket trips. Include relevant installation and shared maintenance without duplicating separately linked retirement."
+          amount:
+            expression: "Supported lifetime share of the actual asset, expressed per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+        - row_id: line_share
+          role: "Outdoor laundry clothesline"
+          name: "Outdoor laundry clothesline"
+          flow_type: "product"
+          property_unit: "Item count / item"
+          description: "Link one matched durable product equivalent based on attributed occupied length-time. Include relevant installation and shared maintenance without duplicating separately linked retirement."
+          amount:
+            expression: "Supported lifetime share of the actual asset, expressed per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+        - row_id: peg_share
+          role: "Reusable clothes peg"
+          name: "Reusable clothes peg"
+          flow_type: "product"
+          property_unit: "Item count / item"
+          description: "Link one matched durable product equivalent based on attributed peg use events. Include relevant installation and shared maintenance without duplicating separately linked retirement."
+          amount:
+            expression: "Supported lifetime share of the actual asset, expressed per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_washer
+          role: "Discarded front-loading electric household washing machine"
+          name: "Discarded front-loading electric household washing machine"
+          flow_type: "waste"
+          property_unit: "Item count / item"
+          description: "Represent the verified retirement route with its attributable share only when treatment is outside the selected asset inventory. For a live asset document the evidence and uncertainty for its expected route; reconcile at retirement."
+          amount:
+            expression: "Supported allocated retired item equivalents, expressed per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+        - row_id: retired_basket
+          role: "Discarded reusable rigid laundry basket"
+          name: "Discarded reusable rigid laundry basket"
+          flow_type: "waste"
+          property_unit: "Item count / item"
+          description: "Represent the verified retirement route with its attributable share only when treatment is outside the selected asset inventory. For a live asset document the evidence and uncertainty for its expected route; reconcile at retirement."
+          amount:
+            expression: "Supported allocated retired item equivalents, expressed per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+        - row_id: retired_line
+          role: "Discarded outdoor laundry clothesline"
+          name: "Discarded outdoor laundry clothesline"
+          flow_type: "waste"
+          property_unit: "Item count / item"
+          description: "Represent the verified retirement route with its attributable share only when treatment is outside the selected asset inventory. For a live asset document the evidence and uncertainty for its expected route; reconcile at retirement."
+          amount:
+            expression: "Supported allocated retired item equivalents, expressed per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+        - row_id: retired_peg
+          role: "Discarded reusable clothes peg"
+          name: "Discarded reusable clothes peg"
+          flow_type: "waste"
+          property_unit: "Item count / item"
+          description: "Represent the verified retirement route with its attributable share only when treatment is outside the selected asset inventory. For a live asset document the evidence and uncertainty for its expected route; reconcile at retirement."
+          amount:
+            expression: "Supported allocated retired item equivalents, expressed per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+        - row_id: waste_bottle
+          role: "Discarded HDPE detergent bottle body"
+          name: "Discarded HDPE detergent bottle body"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Add only when the actual detergent pack has an HDPE body. Link separately measured components, such as the cap, and use the documented municipal treatment path. Count supplier-included packaging treatment once."
+          amount:
+            expression: "Measured body mass allocated by actual formulated detergent consumed per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supply_support
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+        - row_id: waste_textile
+          role: "Damaged discarded cotton household textile"
+          name: "Damaged discarded cotton household textile"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for household cotton textiles discarded following documented service-caused damage. Maintain the item disposition and actual waste routing; remove discarded textile mass from the accepted output."
+          amount:
+            expression: "Measured tared discarded mass at stated moisture per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supply_support
+              source_ids:
+                - eu-pef-annex-i
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_cycles
+    applies_to: "electricity, water, detergent and discharges"
+    rule: "Subdivide by appliance, load and site before allocating. Identify eligible paid-work cycles separately from unpaid household cycles and other services. Exclude mixed ineligible loads from the eligible dataset; trace all assigned and unassigned activity. Use measured power and recorded occupancy time for shared standby where justified, and separate volume or dosing records for shared support. Reconcile whole-meter and stock totals including non-study use."
+    source_ids:
+      - eu-pef-annex-i
+      - ornl-bern-washer-1998
+  - rule_id: allocation_acceptance
+    applies_to: "accepted return and rework"
+    rule: "Assign all initial, failed and repeat attempts for eligible work to its accepted service pool, with documented dispositions for unresolved or discarded textiles. Count accepted mass once on final return. Preserve failed-load burdens even if the window closes before completion; use linked cohort accounting or explicit opening and closing balances. Treat constituent textiles and sewer waste as custody items and residues without a co-product credit."
+    source_ids:
+      - eu-pef-annex-i
+  - rule_id: allocation_assets
+    applies_to: "each washer, basket, clothesline and peg"
+    rule: "Directly trace dedicated maintenance where possible. For indivisible manufacture, installation, shared maintenance and retirement, use actual active washer cycles, basket trips, clothesline occupied length-time and peg use events as asset-specific drivers. Substantiate their physical relationship, including differences in cycle wear, and adjust or subdivide when unequal use would distort the share. For each asset and burden ledger, divide eligible driver units by the supported lifetime driver total across eligible, other, idle/reserved capacity where physically relevant, and historic use. Record allocation across every use and period, with past assigned, current assigned and remaining shares summing to 1. At retirement reconcile final realized allocation across all users and periods. Disclose and test expected-life assumptions, retain signed adjustments and do not reset the fraction by study or owner."
+    source_ids:
+      - eu-pef-annex-i
+  - rule_id: allocation_journeys
+    applies_to: "attributable journeys"
+    rule: "Attribute dedicated trip distance directly. Split linked multi-stop routes using the documented service-induced distance and occupancy relevant to the transport inventory, and reconcile all use with the whole route. For unresolved material shared journeys, retain an explicit gap and quantify sensitivity when evidence permits. Do not substitute wages, revenues or paid hours."
+    source_ids:
+      - eu-pef-annex-i
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake
+      process_id: "intake"
+      flow_role: "intake_textiles"
+      record_type: "Employment and custody ledger"
+      raw_fields: "pseudonymous site and work assignment; employer relationship; batch and item IDs; composition; soil; intake mass, moisture and tare; opening/closing status"
+      collection_method: "Verify household employment and assignment; weigh the eligible batch and retain item IDs across sorting and return; separate mixed and ineligible batches"
+      unit: "kg"
+      frequency: "each intake and route exception"
+      temporal_coverage: "same cohort from receipt through final disposition"
+      site_scope: "private household at point of intake"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "work assignment or payroll record; item reconciliation; valid tare"
+    - protocol_id: cp_accept
+      process_id: "handover"
+      flow_role: "accepted_laundry_service"
+      record_type: "Handover and acceptance ledger"
+      raw_fields: "batch and item IDs; scale and tare; two or more dry weighings; spacing; temperature and humidity; stated stability limit; acceptance checklist/result and return date; rework link"
+      collection_method: "Declare comparable conditioning and drying endpoints; repeat tared weighing at the documented interval until the difference is within the justified tolerance and no dampness remains; verify all items, visible soil, residue and damage against the agreed criteria; count each accepted lot once"
+      unit: "kg"
+      frequency: "each accepted return and each reject"
+      temporal_coverage: "full receipt-through-return cohort and outstanding items"
+      site_scope: "handover at the same household"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "traceable scale and repeat readings; documented acceptance; unsuccessful first passes linked"
+    - protocol_id: cp_power
+      process_id: "wash"
+      flow_role: "wash_electricity"
+      record_type: "Appliance and support metering"
+      raw_fields: "appliance ID; timestamp; register; units; mode; cycles/settings; active, internal heat, standby and cleaning; overlapping use; supply"
+      collection_method: "Submeter intervals, calibrate meter and reconcile active, standby and support totals with batch and site records; avoid adding a separate heater to a plug reading that contains internal heating Link any attributable support activity to the appliance and site meter scope using meter and time keys. Close the appliance, support and unrelated shares to the source reading. If support has a distinct measured exchange, add a separate flow and stage protocol without duplicating appliance electricity."
+      unit: "kWh"
+      frequency: "every cycle and eligible support interval"
+      temporal_coverage: "full cohort plus all-use intervals for allocation"
+      site_scope: "washer supply and separately measured service points"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration; meter trace; interval and allocation checks"
+    - protocol_id: cp_water_wash
+      process_id: "wash"
+      flow_role: "wash_mains_water; wash_effluent"
+      record_type: "Wash supply and effluent meter log"
+      raw_fields: "Custody lot, washer and meter IDs, metered mains inflow and effluent, programme and rinse, rewash, measured postspin textile load mass and tare"
+      collection_method: "Measure washer supply and actual effluent, recording the water retained in the postspin textiles as an internal transfer to handover. Close inflow and discharge including retained moisture and residues. Do not use wash-throughput mass as service acceptance."
+      unit: "L; kg"
+      frequency: "For each batch, record supply and drainage for every wash, rinse and rewash cycle, and weigh at each post-spin transfer. Where continuous monitoring is impracticable, document representative measurement by programme, load and cycle type."
+      temporal_coverage: "From intake and sorting of the matched cohort, including its initial textile moisture, through all contributing wash and support cycles to the post-spin handoff to line drying"
+      site_scope: "Actual household washer mains inlet and drain measuring points, sorting and post-spin weighing stations, and the verified municipal sewer connection"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibrated water meters and scales, timed and tared readings by lot, programme and cycle, and verified sewer connection or provider proof. Apply a documented balance tolerance and match inflow, actual drainage, residues and retained moisture to the same batch and drying record."
+    - protocol_id: cp_water_handover
+      process_id: "handover"
+      flow_role: "drying_vapour"
+      record_type: "Line drying and moisture balance log"
+      raw_fields: "Custody lot, actual drying interval and conditions, postspin and endpoint mass/tare, observed rain, drips, drainage and interruptions"
+      collection_method: "Match incoming postspin moisture with actual drying and measured endpoint. Separate evaporated, drained and reintroduced rainwater by evidence, reconcile to the washer record and keep acceptance and its denominator in cp_accept."
+      unit: "kg; h"
+      frequency: "For each load, take paired measurements at post-spin receipt and the dry endpoint, and note every drying interval and material rain, drip or interruption. If sampled, document the representative weather and load conditions."
+      temporal_coverage: "From receipt of the same washed batch through its actual outdoor drying spans and pauses to the dry endpoint, retaining repeated drying after rewash or rewetting"
+      site_scope: "Actual household post-spin sorting and weighing point, the outdoor line, any observed drip or drainage point, and the endpoint weighing station"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibrated scale and paired tared readings with timestamps, lot and weather or interruption records, and evidence for drip, rain or solid-mass corrections. Reconcile to the washer-side record within the declared water balance tolerance and link the dry endpoint to cp_accept."
+    - protocol_id: cp_supply_wash
+      process_id: "wash"
+      flow_role: "wash_detergent; captured_cotton_lint"
+      record_type: "Detergent dosing and lint collection log"
+      raw_fields: "Load, programme and stock lot IDs, formulation and measured dose plus rewash amount, confirmed captured lint mass/basis and lot"
+      collection_method: "Measure actual issued dosage and captured lint separately by wash. Reconcile stock withdrawals and saved residues, link disposal by same waste-lot ID and avoid adding the measured dose as unusable packaging."
+      unit: "kg"
+      frequency: "At each detergent dose, including additional doses during rewash, and each removal or transfer of captured lint"
+      temporal_coverage: "For the matched wash cohort from stock receipt or opening balance through dosing and lint collection to reconciliation of any returned detergent or retained residues, using linked stock periods where necessary"
+      site_scope: "Actual household detergent store, washer dosing point, lint capture and tared weighing station, and the transfer point for the captured residue"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Labelled formulation and stock lot, measured dose record and verified density if converting volume, stock issue/return reconciliation, tared lint readings with declared wet or dry basis, and waste-lot linkage to the actual collection or destination record"
+    - protocol_id: cp_supply_support
+      process_id: "support"
+      flow_role: "waste_bottle; waste_textile"
+      record_type: "Discarded container and textile custody record"
+      raw_fields: "Household stock, load and waste-lot IDs, bottle and textile composition, tared net kg, returns and reuse, actual receiving or municipal route"
+      collection_method: "Weigh actual separately discarded bottles and textiles, reconciling stock issue and custody balance with wash and affected lots. Distinguish returned or usable articles from verified discards; avoid duplicating captured lint or treatment already covered by another exchange."
+      unit: "kg; item"
+      frequency: "At each bottle or textile return, reuse, discard or actual transfer to a collector, with stock reconciled at the close of each linked period"
+      temporal_coverage: "From household stock receipt or opening balance and issue to the matched cohort through return to usable stock or actual discard and handoff, including unresolved carryover"
+      site_scope: "Actual household storage and waste segregation or weighing points and the verified collector, municipal handoff or receiving point"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Dated material and custody records for each stock or waste lot, composition and component identification, tared net weights with wet or dry basis where applicable, stock reconciliation and collector or receiving evidence. Check matching wash records for the same lot to avoid duplicate packaging, lint or treatment."
+    - protocol_id: cp_asset
+      process_id: "support"
+      flow_role: "washer_share; basket_share; line_share; peg_share; retired_washer; retired_basket; retired_line; retired_peg"
+      record_type: "Asset usage and retirement ledger"
+      raw_fields: "persistent asset ID; model and configuration; manufacture/installation datasets; actual driver units by all users; prior, assigned and remaining fractions; expected/actual lifetime activity; repairs; retirement and route"
+      collection_method: "Inspect asset, purchase, use and repair records. Match asset-specific drivers and comparable physical use to evidence for lifetime totals. Retain asset versions and reconciliation across observation periods and owners. Verify retirement route; revise earlier estimates when actual retirement is known"
+      unit: "item; cycle; trip; m·h; peg use"
+      frequency: "each use event, repair and retirement or ledger revision"
+      temporal_coverage: "entire documented asset life or evidence-backed expected life with sensitivity and reconciliation"
+      site_scope: "home, prior use when known, installation and retirement providers"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "asset identity, dated and itemized activity and service life evidence; cumulative share and treatment checks"
+    - protocol_id: cp_trip
+      process_id: "support"
+      flow_role: "laundry_car_trip"
+      record_type: "Journey and provider ledger"
+      raw_fields: "mode, fuel, route, purpose, distance, occupancy, linked errands, seats assigned, provider and coverage"
+      collection_method: "Record dedicated or incremental travel; reconcile passenger-distance against occupancy and route; select the provider inventory matching fuel, geography and actual coverage"
+      unit: "passenger·km"
+      frequency: "each attributable trip"
+      temporal_coverage: "study cohort, including attributable procurement and travel to work"
+      site_scope: "actual origin, destination and intermediate stops"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "trip log and route evidence; no duplicated provider distance"
+  calculation_rules:
+    - id: normalize_laundry
+      applies_to: "all inventory rows"
+      rule: "Divide each attributable exchange total by the summed tared accepted dry kg of the same service cohort. Include eligible failed and repeat activity in the numerator, and count handover once. Calculate each actual stratum separately; for a combined comparable dataset use a ratio of sums, not an unweighted average of per-load ratios. Reference output is 1 kg."
+      inputs:
+        - cp_accept
+        - "all attributed exchange totals"
+      output: "exchange amount per 1 kg reference flow"
+      source_ids:
+        - ornl-bern-washer-1998
+    - id: reconcile_water
+      applies_to: "wash_mains_water; wash_effluent; drying_vapour"
+      rule: "Reconcile feed water, inlet textile moisture and any material water in detergent against sewer outflow, dry-return textile moisture, atmospheric loss and separately tracked drips, residues or other destinations. Estimate line evaporation from paired post-spin and final-scale masses only after accounting for drips, rain inputs and changes in dry solids; use a documented density to bridge mass and volume. An incomplete balance cannot establish discharge or evaporation."
+      inputs:
+        - cp_water_wash
+        - cp_water_handover
+        - cp_intake
+        - cp_accept
+        - cp_supply_wash
+        - cp_supply_support
+      output: "accountable water quantities by destination per 1 kg reference flow"
+      source_ids:
+        - ornl-bern-washer-1998
+    - id: apportion_assets
+      applies_to: "washer_share; basket_share; line_share; peg_share; retired_washer; retired_basket; retired_line; retired_peg"
+      rule: "Multiply each asset-level life-cycle burden or retired item count by its attributable supported lifetime share, then normalize. For a period-only record, apportion only the evidenced lifetime fraction attributed to that period. Sum historic, current and unassigned future fractions to 1; true up on retirement without resetting historical fractions. Count retirement only once, either in the selected asset inventory or in a separately linked treatment exchange."
+      inputs:
+        - cp_asset
+        - cp_accept
+      output: "attributable item equivalents per 1 kg reference flow"
+      source_ids:
+        - eu-pef-annex-i
+    - id: reconcile_supply
+      applies_to: "wash_detergent; waste_bottle; waste_textile; captured_cotton_lint"
+      rule: "Reconcile issued minus returned stock and measured dosing, residuals and actual waste. Allocate detergent packaging by actual packaged sale unit and measured attributed consumption; assign each package component separately and prevent duplicate waste linkage. Material left in sewer-bound effluent remains in the wastewater pathway."
+      inputs:
+        - cp_supply_wash
+        - cp_supply_support
+        - cp_water_wash
+        - cp_water_handover
+      output: "individually reconciled exchange amounts per 1 kg reference flow"
+      source_ids:
+        - eu-pef-annex-i
+  data_quality_requirements:
+    - id: quality_cohort
+      applies_to: "accepted service"
+      requirement: "Reconcile all in-scope attempts and processed batches to accepted, outstanding, rejected or discarded status. Retain actual cohort boundaries and record programme, loading, ambient drying conditions and service quality."
+      evidence: "cp_intake; cp_accept; cp_power"
+    - id: quality_meters
+      applies_to: "water and energy"
+      requirement: "Check calibration, timestamp alignment and tolerances. If sampling is used, cover the observed load sizes, settings, rework, weather, seasons and machine types represented and retain the basis and uncertainty. Meter absolute flows before normalizing."
+      evidence: "cp_power; cp_water_wash; cp_water_handover"
+    - id: quality_background
+      applies_to: "supplies, waste, travel and assets"
+      requirement: "Record upstream version, geography, coverage and foreground overlap, actual sewer and waste route, and missing flows. Historic home data supports collection design and route plausibility; it supplies no adopted rates. No undocumented default lifetime, detergent dose, water factor or trip distance."
+      evidence: "cp_supply_wash; cp_supply_support; cp_asset; cp_trip; ornl-bern-washer-1998; eu-pef-annex-i"
+validation_rules:
+  - rule_id: validate_eligibility
+    applies_to: "employment and route"
+    rule: "Reject an independent contractor, agency-employed service, unpaid household run, ineligible mixed load, external hot-feed route, powered drying or unsupported sewer destination. Missing employer or route evidence means eligibility is unresolved."
+    source_ids:
+      - unsd-cpc3-domestic-2025
+      - ca-edd-household-employer
+  - rule_id: validate_reference
+    applies_to: "accepted_laundry_service"
+    rule: "Require the reference row, 1 kg accepted dry textile mass, actual qualifying handover, all required qualifiers and a strictly positive verified cohort denominator. Reject paid hours, machine capacity, item count, wet mass, duplicated output and acceptance without the stipulated inspection."
+    source_ids:
+      - ornl-bern-washer-1998
+  - rule_id: validate_rework
+    applies_to: "all collected exchanges"
+    rule: "Verify cohort reconciliation and retain failed and repeat activity. Return incomplete work for correction if there are unlinked open items, unexplained rejections or missing material operating records. Missing data must remain explicitly unresolved."
+    source_ids:
+      - ornl-bern-washer-1998
+      - eu-pef-annex-i
+  - rule_id: validate_water
+    applies_to: "liquid and air pathways"
+    rule: "Reject entering full inlet water as sewer discharge when water loss or retention is known; reject undifferentiated raw effluent as an elementary emission to freshwater. Reconcile water destinations and treat only verified outdoor evaporation as water released to air. Require separate measured identity and quantity for a directly emitted constituent when observed; keep untreated constituents in the sewer flow before treatment."
+    source_ids:
+      - ornl-bern-washer-1998
+  - rule_id: validate_allocation
+    applies_to: "shared equipment, utilities and travel"
+    rule: "Reject repeated full machine burdens, unreconciled fractions, default lifetimes without evidence, or allocation by pay or work hours alone. Require observed or supported denominators and reconcile every asset's whole ledger and all shared meters and journeys."
+    source_ids:
+      - eu-pef-annex-i
+  - rule_id: validate_completeness
+    applies_to: "life-cycle reuse"
+    rule: "Require actual supply, treatment, asset and travel coverage; isolate missing or mismatched identities, locations, units, dataset routes and providers. Withhold a complete life-cycle dataset claim when a material link or attribution is missing. A valid inventory does not establish hygiene, regulatory compliance or comparative equivalence."
+    source_ids:
+      - eu-pef-annex-i
+published_dataset_profile:
+  dataset_role: "household_employed_laundry_service"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Model the declared laundry service or link it once to repeated textile use in a household scenario with matching service quality, water and electricity supply, drying route, scope and geography"
+  excluded_use: "Generic domestic-worker hours, childcare, commercial laundry, other textile or drying routes, manufacture of the washed item, sanitation claims and comparisons based on mass alone"
+  required_metadata: "All reference qualifiers; batch, site and date boundaries; measured and estimated fractions; accepted dry endpoint; supply and disposal datasets; actual allocation and asset ledgers"
+  required_quality_disclosure: "Failed/rewash and open-cohort accounting; route and sampling limits; upstream/treatment gaps; allocation and lifetime sensitivities; departure from comparable textile composition, soil, finishing or turnaround"
+  update_trigger: "Change of employer model, machine or loading, programmes, utilities, formulation, wastewater destination, drying or handover method, asset or provider mix, or service population"
+data_sources:
+  - id: "unsd-cpc3-domestic-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC Ver. 3.0 Explanatory Notes, 30 June 2025, PDF pp. 531 and 534, subclasses 97130 and 98000. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Distinguishes household-employer production and independent textile cleaning; no technical or inventory factors"
+  - id: "ca-edd-household-employer"
+    type: "official_guidance"
+    reference: "California Employment Development Department, Household Employer, “What Is a Household Employer?” and “Who Qualifies as a Household Employee?”. https://edd.ca.gov/en/payroll_taxes/household_employer/"
+    used_for: "Primary public example listing laundry workers among household employees and workers provided by independent businesses separately; California example, not jurisdiction-independent legal advice"
+  - id: "us-dol-domestic-laundry"
+    type: "official_guidance"
+    reference: "U.S. Department of Labor, Dictionary of Occupational Titles, “Launderers, Private Family”, occupation 302.685-010. https://www.dol.gov/agencies/oalj/PUBLIC/DOT/REFERENCES/DOT03A"
+    used_for: "Domestic machine laundry operations: sorting, setting and washing, measuring detergent, and folding; reports powered drying and ironing too, which are excluded here"
+  - id: "ornl-bern-washer-1998"
+    type: "literature"
+    reference: "J. J. Tomlinson and D. T. Rizy, Bern H-Axis Clothes Washer Study, ORNL/M-6382, 1998, sections 3.5–3.6 and 4.10–4.11, Figures 3.9, 4.14 and 5.8, and Appendix C. https://www.energystar.gov/ia/partners/manuf_res/bernstudy.pdf"
+    used_for: "Household field evidence of metering, tare, load logs and clothesline-only drying; historical study with mixed routes, reported drying choice and partly model-estimated energy; no adopted consumption factors or employment evidence"
+  - id: "eu-pef-annex-i"
+    type: "official_guidance"
+    reference: "European Commission, Recommendation (EU) 2021/2279, corrected Annex I, sections 4.2, 4.5 and 4.6.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Life-cycle boundary, collection quality and preference for subdivision and causal physical allocation; asset drivers and site rules here are explicit methodological choices"
+  - id: "bosch-wak24270za-cold-feed"
+    type: "handbook"
+    reference: "Bosch WAK24270ZA Instruction Manual and Installation Instructions, 9001287718 A, p. 33, “Water inlet”. https://media3.bosch-home.com/Documents/9001287718_A.pdf ; matching front-loader product designation https://www.bosch-home.com/za/en/product/WAK24270ZA"
+    used_for: "One compatible model specified for cold mains water only; no default inventory quantity, operations performance or market prevalence"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:cba8e795341847206b7793dbd7ad397fac7578bd4285bd6cd0bfd4916b7ed320"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5906"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5906
+          line: 58
+          column: 1
+        end:
+          offset: 9235
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Household-owned, previously used washable cotton clothing and linens arrive at the home's sorting point with the employment relationship and intended use recorded |\n| starting_condition_role | foreground_start |\n| product_classification_scope | In-home laundry work produced by a private household as employer, limited to the declared route |\n| recursive_input_rule | Treat existing textiles as a custody input at service entry; trace the upstream production of consumed supplies, delivered electricity and water, and attributable dedicated and shared laundry assets |\n| upstream_dataset_requirement | Link geography- and route-matched inventories for electricity, water supply, detergent and packaging, equipment and actual support and transport; link downstream collection and treatment for the documented discharge and waste destinations |\n| disclosure | State acceptance and handover endpoints, employment evidence, load linkage, energy and water boundaries, upstream and treatment coverage, asset and journey shares, and exclusions and missing data |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_employer` | service eligibility | Verify that the household is the employer and directs the laundry work. Agency referral can be compatible when the household is the actual employer. Independently provided textile cleaning remains a separate service even if performed in the same home. | unsd-cpc3-domestic-2025; ca-edd-household-employer |\n| `boundary_sequence` | all foreground stages | Include receipt, preparation, laundering, outdoor line drying, verification and return. Include attributable attempts, rewash, routine washer cleaning and maintenance, installation shares and service-dedicated travel actually used. Track starting stock and unfinished articles across periods. Subsequent use and soiling are outside the service. | us-dol-domestic-laundry; ornl-bern-washer-1998 |\n| `boundary_textiles` | intake and handover | Track existing textiles in custody and their return or loss. Their pre-existing manufacture belongs to the textile life cycle; this service conveys no new textile manufacture or disposal credit. Record any service-caused damage and actual discard and treatment; disclose any replacement outside the service model. | eu-pef-annex-i |\n| `boundary_utilities` | washer operation and drying | Assign metered power, mains water and sewer discharge. Distinguish internal electric water heating from supplied hot water, and discharged wastewater from water removed during line drying. Include collection, treatment and packaging disposal once; onsite direct release of raw effluent is outside this route. | ornl-bern-washer-1998; bosch-wak24270za-cold-feed; eu-pef-annex-i |\n| `boundary_actual_exchanges` | included assets, supplies and support | Screen washer, basket, clothesline and pegs for installation, maintenance and retirement. Screen the real purchase, transport, residue and release paths; name additional exchanges individually. Include only service-attributable portions of shared facility utilities and trips. Household living, personal consumption and general building use outside the service have no automatic share. | eu-pef-annex-i |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 154
+              line: 8
+              column: 1
+            end:
+              offset: 198
+              line: 8
+              column: 45
+          text: "# Household-employed washing and line drying"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5906
+              line: 58
+              column: 1
+            end:
+              offset: 5927
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25018"
+      family: "allocation"
+      span:
+        start:
+          offset: 25018
+          line: 411
+          column: 1
+        end:
+          offset: 27678
+          line: 420
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_cycles` | electricity, water, detergent and discharges | Subdivide by appliance, load and site before allocating. Identify eligible paid-work cycles separately from unpaid household cycles and other services. Exclude mixed ineligible loads from the eligible dataset; trace all assigned and unassigned activity. Use measured power and recorded occupancy time for shared standby where justified, and separate volume or dosing records for shared support. Reconcile whole-meter and stock totals including non-study use. | eu-pef-annex-i; ornl-bern-washer-1998 |\n| `allocation_acceptance` | accepted return and rework | Assign all initial, failed and repeat attempts for eligible work to its accepted service pool, with documented dispositions for unresolved or discarded textiles. Count accepted mass once on final return. Preserve failed-load burdens even if the window closes before completion; use linked cohort accounting or explicit opening and closing balances. Treat constituent textiles and sewer waste as custody items and residues without a co-product credit. | eu-pef-annex-i |\n| `allocation_assets` | each washer, basket, clothesline and peg | Directly trace dedicated maintenance where possible. For indivisible manufacture, installation, shared maintenance and retirement, use actual active washer cycles, basket trips, clothesline occupied length-time and peg use events as asset-specific drivers. Substantiate their physical relationship, including differences in cycle wear, and adjust or subdivide when unequal use would distort the share. For each asset and burden ledger, divide eligible driver units by the supported lifetime driver total across eligible, other, idle/reserved capacity where physically relevant, and historic use. Record allocation across every use and period, with past assigned, current assigned and remaining shares summing to 1. At retirement reconcile final realized allocation across all users and periods. Disclose and test expected-life assumptions, retain signed adjustments and do not reset the fraction by study or owner. | eu-pef-annex-i |\n| `allocation_journeys` | attributable journeys | Attribute dedicated trip distance directly. Split linked multi-stop routes using the documented service-induced distance and occupancy relevant to the transport inventory, and reconcile all use with the whole route. For unresolved material shared journeys, retain an explicit gap and quantify sensitivity when evidence permits. Do not substitute wages, revenues or paid hours. | eu-pef-annex-i |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 154
+              line: 8
+              column: 1
+            end:
+              offset: 198
+              line: 8
+              column: 45
+          text: "# Household-employed washing and line drying"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25018
+              line: 411
+              column: 1
+            end:
+              offset: 25058
+              line: 411
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_41203"
+      family: "validation"
+      span:
+        start:
+          offset: 41203
+          line: 453
+          column: 1
+        end:
+          offset: 43614
+          line: 464
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligibility` | employment and route | Reject an independent contractor, agency-employed service, unpaid household run, ineligible mixed load, external hot-feed route, powered drying or unsupported sewer destination. Missing employer or route evidence means eligibility is unresolved. | unsd-cpc3-domestic-2025; ca-edd-household-employer |\n| `validate_reference` | accepted_laundry_service | Require the reference row, 1 kg accepted dry textile mass, actual qualifying handover, all required qualifiers and a strictly positive verified cohort denominator. Reject paid hours, machine capacity, item count, wet mass, duplicated output and acceptance without the stipulated inspection. | ornl-bern-washer-1998 |\n| `validate_rework` | all collected exchanges | Verify cohort reconciliation and retain failed and repeat activity. Return incomplete work for correction if there are unlinked open items, unexplained rejections or missing material operating records. Missing data must remain explicitly unresolved. | ornl-bern-washer-1998; eu-pef-annex-i |\n| `validate_water` | liquid and air pathways | Reject entering full inlet water as sewer discharge when water loss or retention is known; reject undifferentiated raw effluent as an elementary emission to freshwater. Reconcile water destinations and treat only verified outdoor evaporation as water released to air. Require separate measured identity and quantity for a directly emitted constituent when observed; keep untreated constituents in the sewer flow before treatment. | ornl-bern-washer-1998 |\n| `validate_allocation` | shared equipment, utilities and travel | Reject repeated full machine burdens, unreconciled fractions, default lifetimes without evidence, or allocation by pay or work hours alone. Require observed or supported denominators and reconcile every asset's whole ledger and all shared meters and journeys. | eu-pef-annex-i |\n| `validate_completeness` | life-cycle reuse | Require actual supply, treatment, asset and travel coverage; isolate missing or mismatched identities, locations, units, dataset routes and providers. Withhold a complete life-cycle dataset claim when a material link or attribution is missing. A valid inventory does not establish hygiene, regulatory compliance or comparative equivalence. | eu-pef-annex-i |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 154
+              line: 8
+              column: 1
+            end:
+              offset: 198
+              line: 8
+              column: 45
+          text: "# Household-employed washing and line drying"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 41203
+              line: 453
+              column: 1
+            end:
+              offset: 41225
+              line: 453
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_employer"
+      identity_kind: "explicit"
+      unit_id: "normative_5906"
+      source_span:
+        start:
+          offset: 7147
+          line: 73
+          column: 1
+        end:
+          offset: 7499
+          line: 73
+          column: 353
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_sequence"
+      identity_kind: "explicit"
+      unit_id: "normative_5906"
+      source_span:
+        start:
+          offset: 7500
+          line: 74
+          column: 1
+        end:
+          offset: 7943
+          line: 74
+          column: 444
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_textiles"
+      identity_kind: "explicit"
+      unit_id: "normative_5906"
+      source_span:
+        start:
+          offset: 7944
+          line: 75
+          column: 1
+        end:
+          offset: 8322
+          line: 75
+          column: 379
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_utilities"
+      identity_kind: "explicit"
+      unit_id: "normative_5906"
+      source_span:
+        start:
+          offset: 8323
+          line: 76
+          column: 1
+        end:
+          offset: 8756
+          line: 76
+          column: 434
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_actual_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_5906"
+      source_span:
+        start:
+          offset: 8757
+          line: 77
+          column: 1
+        end:
+          offset: 9233
+          line: 77
+          column: 477
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_cycles"
+      identity_kind: "explicit"
+      unit_id: "normative_25018"
+      source_span:
+        start:
+          offset: 25131
+          line: 415
+          column: 1
+        end:
+          offset: 25702
+          line: 415
+          column: 572
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_25018"
+      source_span:
+        start:
+          offset: 25703
+          line: 416
+          column: 1
+        end:
+          offset: 26229
+          line: 416
+          column: 527
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_25018"
+      source_span:
+        start:
+          offset: 26230
+          line: 417
+          column: 1
+        end:
+          offset: 27230
+          line: 417
+          column: 1001
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_journeys"
+      identity_kind: "explicit"
+      unit_id: "normative_25018"
+      source_span:
+        start:
+          offset: 27231
+          line: 418
+          column: 1
+        end:
+          offset: 27676
+          line: 418
+          column: 446
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_41203"
+      source_span:
+        start:
+          offset: 41298
+          line: 457
+          column: 1
+        end:
+          offset: 41648
+          line: 457
+          column: 351
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_41203"
+      source_span:
+        start:
+          offset: 41649
+          line: 458
+          column: 1
+        end:
+          offset: 42017
+          line: 458
+          column: 369
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_41203"
+      source_span:
+        start:
+          offset: 42018
+          line: 459
+          column: 1
+        end:
+          offset: 42357
+          line: 459
+          column: 340
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_water"
+      identity_kind: "explicit"
+      unit_id: "normative_41203"
+      source_span:
+        start:
+          offset: 42358
+          line: 460
+          column: 1
+        end:
+          offset: 42860
+          line: 460
+          column: 503
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_41203"
+      source_span:
+        start:
+          offset: 42861
+          line: 461
+          column: 1
+        end:
+          offset: 43206
+          line: 461
+          column: 346
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_41203"
+      source_span:
+        start:
+          offset: 43207
+          line: 462
+          column: 1
+        end:
+          offset: 43612
+          line: 462
+          column: 406
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5906"
+      source_span:
+        start:
+          offset: 5906
+          line: 58
+          column: 1
+        end:
+          offset: 5927
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5906"
+      source_span:
+        start:
+          offset: 5955
+          line: 62
+          column: 1
+        end:
+          offset: 7074
+          line: 69
+          column: 213
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25018"
+      source_span:
+        start:
+          offset: 25018
+          line: 411
+          column: 1
+        end:
+          offset: 25058
+          line: 411
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_41203"
+      source_span:
+        start:
+          offset: 41203
+          line: 453
+          column: 1
+        end:
+          offset: 41225
+          line: 453
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:cba8e795341847206b7793dbd7ad397fac7578bd4285bd6cd0bfd4916b7ed320"
+  generated_content_sha256: "sha256:3bbc9b38ff9d9fb93369ef5d183e182851687a945c17c1e93d5cbd965577b7a5"

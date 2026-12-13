@@ -1,10 +1,971 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96411"
-  title: "Museum services except for historical sites and buildings"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.museum-services-except-for-historical-sites-and-buildings"
+  classification_refs: "CPC 3.0 96411 Museum services except for historical sites and buildings (narrower)."
+  covered_products: "Actual access to open permanent indoor physical displays at a museum facility."
+  excluded_products: "Temporary-only and travelling displays, independent collection management and conservation, commercial displays and sales, and historical building tours as the delivered service."
+  representative_product: "A public visit to a permanent art collection shown in conditioned and lit indoor gallery space."
+  production_route: "Prepare and monitor the designated permanent displays, open serviceable galleries, support actual public access and reconcile attendance, utilities and associated operations."
+  market_state: "On-site visit completed, regardless of ticket price or use of a paper or electronic ticket."
+functional_unit:
+  what: "One person receives on-site access to the designated open indoor permanent museum collection during one visit episode."
+  how_much: "One completed eligible visitor episode at one defined site. Repeated doors, several eligible galleries, and concurrent temporary visits do not multiply the reference count."
+  how_well: "Identify the permanent galleries available for access, visitor rights to enter and evidence that the person actually accessed an open eligible display. Declare the configuration, temporary closures and actual or sampled dwell bands. Do not impose a generic minimum dwell time."
+  how_long_or_cycle: "From admission or walk-in at the site to end of that visit episode, with support in the matching operating cohort including opening tasks, applicable closed-hour display support and closeout. A new eligible arrival after an ended visit is a new episode. Resolve short gaps within the same authorized visit using the site's documented reconciliation rule."
+  reference_flow_link: "completed_collection_visit"
+system_boundary:
+  rules:
+    - rule_id: b_display
+      applies_to: "Preparing and keeping this display available"
+      rule: "Include actual gallery preparation and lighting, operation of admission and security for this route, environment and display protection attributable to these displayed objects, fit-out support, attributable cleaning and closeout, including their necessary closed-hour consumption in the same cohort. Include moves and maintenance of the display only to the extent they serve this availability."
+      source_ids:
+        - tate-annual-museum
+        - cci-heritage-facilities
+    - rule_id: b_protection
+      applies_to: "Shared building operation and collections"
+      rule: "Include the portion of shared air conditioning, structure and services that serves the documented permanent display and its public access, including display-directed storage or preparation where physically traceable. Independent reserves, archives, scientific research, loans and major preservation or restoration for other collection functions stay outside. Keep collection protection in occupied galleries visible separately from visitor-driven increment."
+      source_ids:
+        - cci-heritage-facilities
+        - ec-pef-museum-allocation
+    - rule_id: b_excluded
+      applies_to: "Mixed use and visit boundary"
+      rule: "Exclude visitor transport to the site, temporary-only galleries and their installation, standalone historic-site operation, offices and outward services unrelated to the display, restaurants and retail. Include their verified shares as distinct beneficiaries in the applicable common resource denominator. Use no site-wide visit total unless its counting boundary demonstrably equals eligible episodes."
+      source_ids:
+        - mbam-admission
+        - tate-annual-museum
+        - unsd-museum-collection
+boundary_abstraction:
+  declared_starting_condition: "An identified indoor permanent display with documented available collection, approved physical gallery access and an operator-controlled museum site and reporting cohort."
+  starting_condition_role: "Standing collection and display configuration, opening and operating prerequisites."
+  product_classification_scope: "Visitor service of displaying a permanent collection within CPC 96411."
+  recursive_input_rule: "Link actual upstream utilities, materials, infrastructure and documented treatment by measured physical service shares once."
+  upstream_dataset_requirement: "Match site, period, grid/fuel/water technology, capital condition and contracted service scope, maintaining an auditable meter/supplier coverage map."
+  disclosure: "Record gallery/route/closure map, artifact and comfort environmental targets, access counting method, period bounds, other beneficiaries, shared allocation uncertainty, and omissions by reason."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed on-site visit to an indoor permanent museum collection"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Site and permanent gallery boundaries"
+    - "eligible display configuration and opening windows"
+    - "admission mode and episode definition"
+    - "observed access and deduplication evidence"
+    - "joint-purpose visits and actual or sampled dwell"
+    - "collection climate and accessible space zones"
+    - "measurement cohort and exclusions."
+reference_flows:
+  []
+measurement_rules:
+  - id: m_visits
+    applies_to: "Eligible visits"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Record distinct completed visit episodes. Keep tickets issued, admissions, gallery crossings and visitor-hours as separate observations or drivers. Counts and modeled uncertainty reflect the same open and closed windows as the inventory."
+  - id: m_energy
+    applies_to: "Site electricity and heating"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh for electrical supply and MJ LHV for purchased gas"
+    rule: "Keep electricity, fuels and any purchased heat separate. Use fuel bill volume with site-specific reference conditions and LHV, or a verified conversion from the billing calorific value basis. Use 1 kWh = 3.6 MJ when conversion is required."
+  - id: m_water
+    applies_to: "Water supply and sewer flow"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m³"
+    rule: "Keep measured mains, alternative supplies and wastewater separate. Reconcile inflows with retained, evaporated or discharged quantities. Do not treat rainwater and mains use as the same exchange."
+  - id: m_assets
+    applies_to: "Durable exhibit fit-out, paper and waste"
+    required_property_ref:
+      name: "Number of items or mass by exchange"
+      uuid: ""
+    required_unit: "attributable item-equivalent or kg"
+    rule: "Record full asset counts and allocate unit-equivalents by useful service. For mass-based supplies and waste, apply measured weight or verified unit mass consistently and retain the actual transfer/treatment route."
+process_map:
+  - id: maintain_display
+    name: "Prepare and protect permanent display"
+    inclusion: "required"
+    inclusion_condition: "Protection of documented displays and their attributable shared facilities, also during covered closures."
+    role: "foreground_production"
+    quantitative_reference: "Allocated exchange per eligible visit."
+  - id: deliver_access
+    name: "Admit visitor and deliver display access"
+    inclusion: "required"
+    inclusion_condition: "Site admission and actual access to eligible open permanent displays with reconciliation of non-visit and closure activity."
+    role: "foreground_production"
+    quantitative_reference: "completed_collection_visit"
+process_inventory:
+  - id: maintain_display
+    label: "Prepare and protect permanent display"
+    inputs:
+      product:
+        - row_id: climate_electricity
+          role: "Permanent-display protection electricity"
+          name: "Purchased grid electricity for permanent gallery environmental control"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include electricity for display-protection environmental control and actually allocated shared plant components, including needed unoccupied intervals. Exclude duplicate supply already measured at gallery loads or included as purchased heating or cooling."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_climate_electricity
+              source_ids:
+                - cci-heritage-facilities
+                - tate-annual-museum
+                - doe-museum-metering
+                - nist-museum-energy
+            ranges: []
+        - row_id: boiler_natural_gas
+          role: "Purchased natural gas burned in site boiler"
+          name: "Natural gas delivered to museum boiler"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include only if actual natural gas supplies the onsite boiler serving the permanent display areas. Model fuel supply and actual combustion once, with gas quantity on LHV basis and attributed across the documented thermal demand users."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_boiler_natural_gas
+              source_ids:
+                - tate-annual-museum
+                - cci-heritage-facilities
+                - ec-pef-museum-allocation
+            ranges: []
+        - row_id: glazed_display_case
+          role: "Reuse of enclosed glazed display case"
+          name: "Reusable glazed museum display case"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include the life-cycle share of a case dedicated to these collections, using its inventory or an applicable verified component build. Apply documented service-life inventory, use occupancy and material components. Use separate treatment for leased pieces where the supplier inventory does not cover it."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_glazed_display_case
+              source_ids:
+                - cci-heritage-facilities
+                - ec-pef-museum-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: onsite_fossil_co2
+          role: "Fossil CO₂ from onsite natural gas combustion"
+          name: "Carbon dioxide, fossil, emission to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify fossil stack CO₂ only from actual onsite gas use with a verified site-compatible emission factor or carbon balance. Attribute using the same fuel coverage split. If adding a linked combustion dataset, use its compatible emissions inventory and do not also add a duplicated explicit row."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_onsite_fossil_co2
+              source_ids:
+                - tate-annual-museum
+                - ec-pef-museum-allocation
+            ranges: []
+  - id: deliver_access
+    label: "Admit visitor and deliver display access"
+    inputs:
+      product:
+        - row_id: access_electricity
+          role: "Electricity for display lighting and access operation"
+          name: "Purchased grid electricity for museum permanent-display access"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include distinct lighting, public-access and actually attributable public-operation ventilation and security electricity. Log display lighting standby and actual closures. Partition any shared plant once. Exclude its part already assigned under display-protection climate electricity."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_access_electricity
+              source_ids:
+                - tate-annual-museum
+                - cci-heritage-facilities
+                - doe-museum-metering
+            ranges: []
+        - row_id: public_mains_water
+          role: "Mains water for visitor-facing facilities"
+          name: "Municipal potable water for museum public facilities"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Attribute the distinct drawn mains water supporting eligible public restrooms and route cleaning. Submeter or use validated service allocation for shared restrooms. Separate rainwater, storage changes and other supplies if present."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_public_mains_water
+              source_ids:
+                - tate-annual-museum
+                - doe-museum-metering
+            ranges: []
+        - row_id: printed_gallery_guide
+          role: "Printed gallery brochure"
+          name: "Paper museum gallery brochure"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include attributable paper gallery guides placed out or handed over for use and the share of necessary stock loss, reconciling remaining reusable stock. Undertake printing/production once per actual item, regardless of repeated borrowing."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_printed_gallery_guide
+              source_ids:
+                - louvre-map-distribution
+                - ec-pef-museum-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_collection_visit
+          role: "Completed actual permanent-collection access"
+          name: "Completed on-site visit to an indoor permanent museum collection"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one once for each eligible and completed actual gallery visit episode. Count open gallery access with evidence and deduplicate re-entry and repeat doors. Include mixed-purpose participants once for the permanent visit itself."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_completed_collection_visit
+              source_ids:
+                - mbam-admission
+                - louvre-room-attendance
+                - mbam-permanent-displays
+                - unsd-museum-collection
+            ranges: []
+      waste:
+        - row_id: visitor_sewer
+          role: "Wastewater sent to municipal sewer"
+          name: "Domestic-type wastewater to municipal treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m³"
+          description: "Collect the attributable volume from visitor restrooms and cleaning where sewer discharge is the actual route. Reconcile drain volume against measured supplies, evaporation, storage, reuse and other disposals. Match treatment separately where the service provider does not include it."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_visitor_sewer
+              source_ids:
+                - tate-annual-museum
+                - ec-pef-museum-allocation
+            ranges: []
+        - row_id: discarded_gallery_paper
+          role: "Paper guides discarded at the museum"
+          name: "Discarded paper visitor brochure"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Count guide paper only when collected for an evidenced onsite discard route. Record reuse and visitor take-away separately and do not automatically turn every procured guide into museum waste."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_discarded_gallery_paper
+              source_ids:
+                - tate-annual-museum
+                - louvre-map-distribution
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_space_meter
+    applies_to: "Site resources with direct and shared service"
+    rule: "First subdivide by physically disjoint circuit, equipment, water fixture or cleaning route. Retain the attributable existing-building portion where material. Use verified supplier coverage plus uncovered components, or reconstruct a jointly complete set of disjoint physical exchanges. Include a third-party utility or operation in only one pathway. Conditioned zone service or occupied-use record takes precedence over institution-wide attendance or costs."
+    source_ids:
+      - doe-museum-metering
+      - cci-heritage-facilities
+      - ec-pef-museum-allocation
+  - rule_id: a_climate
+    applies_to: "Collection baseline and visitor-driven demand"
+    rule: "Separate measured or calibrated collection-target demand and visitor-driven increment (conditioning and outside-air delivery) before allocation. Stratify comparison by weather, occupied hours, equipment mode and legitimate conservation targets. Assign the base demand only to actual supported uses in each period. A permanent gallery's attributable conservation share can continue while closed. Collections kept solely for external loans, archives or non-display storage and unrelated rooms retain their own shares. Partition common residuals using measured delivered heat or airflow and measured load drivers. Use conditioned area-time only when zone intensity differences are measured or shown immaterial. Reconcile all patrons including temporary exhibitions and other identified users."
+    source_ids:
+      - cci-heritage-facilities
+      - doe-museum-metering
+      - ec-pef-museum-allocation
+  - rule_id: a_access
+    applies_to: "Common access and visit cohorts"
+    rule: "For shared entry, visitor facilities and circulation, use measured visits, visitor-time or serviced area according to the actual driver for that activity, including non-permanent uses. For mixed itineraries use attendance once for the service item and allocate common loads by actual services used without counting the person twice as an eligible denominator. Retain empty sessions, maintenance gaps and aborted openings needed for this display in the proper operational cohort where supported, with zero visits in that interval. Separate unusual closures or asset work that serves other periods; carry unfinished preparation through its actual service cohort once, avoiding period-mismatched numerator and denominator."
+    source_ids:
+      - louvre-room-attendance
+      - mbam-admission
+      - ec-pef-museum-allocation
+  - rule_id: a_asset
+    applies_to: "Long-life fit-out, plant and building"
+    rule: "Use verified whole-life physical capacity for each facility or asset across zones, users and periods. Assign measured case display-days, plant delivered service or attributable building occupancy/conditioned area-time as physically justified for the service received. Overlapping uses require a split within each interval. Base shares on actual use to date plus documented expected remaining use, disclose future unassigned share and uncertainty, and reconcile to cumulative share 1 across all beneficiaries at verified retirement. Keep construction, maintenance and disposal that are present in linked rental/building services out of component duplicates. The accessioned collection itself is not fit-out."
+    source_ids:
+      - ec-pef-museum-allocation
+      - cci-heritage-facilities
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_climate_electricity
+      process_id: "maintain_display"
+      flow_role: "climate_electricity"
+      record_type: "Interval meter or matched device state"
+      raw_fields: "Site, meter topology, interval kWh, condition/plant schedules with occupancy and weather, zone loads and recoverable heat coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kWh"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_boiler_natural_gas
+      process_id: "maintain_display"
+      flow_role: "boiler_natural_gas"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Metered gas and reported volume condition or MJ, billing heating-value basis, boiler and served zone, partition denominator"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "MJ"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_glazed_display_case
+      process_id: "maintain_display"
+      flow_role: "glazed_display_case"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Case ID and design, assigned zones, installation and useful display days across all deployments, procurement or bill of materials, planned residual service"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_onsite_fossil_co2
+      process_id: "maintain_display"
+      flow_role: "onsite_fossil_co2"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Fuel use, fuel carbon basis, emission calculation source, operating records by meter, check counted pollutants against linked dataset"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_access_electricity
+      process_id: "deliver_access"
+      flow_role: "access_electricity"
+      record_type: "Interval meter or matched device state"
+      raw_fields: "Lighting/branch meter kWh, site and operation zone, energized hours/device state, measured merged circuit coverage, access and closure schedule"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kWh"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_public_mains_water
+      process_id: "deliver_access"
+      flow_role: "public_mains_water"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Mains and public operation zone meter, remainder/spatial coverage, installed water reuse identity, cleaning and use logs"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "m³"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_printed_gallery_guide
+      process_id: "deliver_access"
+      flow_role: "printed_gallery_guide"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Brochure lot, allocated inbound/issued/remaining quantities, measured representative unit mass, loss or transfer records"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_completed_collection_visit
+      process_id: "deliver_access"
+      flow_role: "completed_collection_visit"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Unique anonymized episode or weighted observations, entry and completed eligible route, date/site, closure and other beneficiary flags"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_visitor_sewer
+      process_id: "deliver_access"
+      flow_role: "visitor_sewer"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Discharge meter or verified site balance, line/zone, water sources and removals, wastewater destination and its included treatment"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "m³"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_discarded_gallery_paper
+      process_id: "deliver_access"
+      flow_role: "discarded_gallery_paper"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Weighed source-separated brochure mass or audited waste composition, collection slip and actual treatment/recycling"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+  calculation_rules:
+    - id: c_denominator
+      applies_to: "Actually attended visits and cohort"
+      rule: "N = total unique eligible visit episodes closed within the defined site and measurement cohort. For sampled counting, sum by stratum the reconciled actual on-site episodes multiplied by the validated sampled share with eligible access, preserving joint itinerary and duplicate adjustments with uncertainty. Never multiply independently guessed attendance and visitation rates. Use the same N for every physical exchange and disclose discarded observations. Where N = 0, keep measured activity and report no per-visit quotient. For partial periods reconcile starting and ending unfinished preparation and included allocations once at the attributable cohort."
+      inputs:
+        - "Site visit eligibility and episode rules"
+        - "anonymous observation or validated counters with joint samples"
+        - "coverage by open/closed zones"
+        - "WIP and cohort records"
+      output: "item and each distinct allocated exchange per item"
+      source_ids:
+        - mbam-admission
+        - louvre-room-attendance
+        - louvre-visitor-study
+        - ec-pef-museum-allocation
+    - id: c_heat_electricity
+      applies_to: "Energy at branch meter and plant"
+      rule: "For each site, interval and carrier use the disjoint dedicated exchange plus its justified share of the shared residual, calculated by subtracting all disjoint child readings from the meter total. Split permanent display baseline and visitor increment without re-adding the same circuit. If direct readings are missing, test actual state measurements or calibrated building model against matched open and closed hours, other users, weather and conservation requirements. Reconcile kWh or MJ by carrier and divide attributed quantities by N. For onsite gas show fuel conversion to LHV basis and matched direct emission record or compatible combustion inventory once."
+      inputs:
+        - "Site meter map"
+        - "submeter/bill reads"
+        - "climate and occupancy diagnostic"
+        - "allocation drivers"
+        - "assigned fuel calorific basis and emission boundary"
+      output: "kWh, MJ and verified kilograms of individual direct emissions per eligible visit, kept separately"
+      source_ids:
+        - doe-museum-metering
+        - cci-heritage-facilities
+        - nist-museum-energy
+    - id: c_water_paper
+      applies_to: "Actual supply, use and disposal"
+      rule: "Balance mains and other water supplies against routed wastewater, losses, retained or recycled quantities. Sum only actual sourced and handled quantities allocated to the service. Reconcile opening paper stock plus receipts with closing stock, outgoing issues, transfers, measured waste and other documented disposition. Reusable guides that return to stock are not outgoing issues. Use representative measured unit mass as needed. Do not convert distributed brochures into measured waste. Retain destination and treatment coverage, then divide each distinct exchange by N."
+      inputs:
+        - "Measured water/effluent and reuse records"
+        - "stock and guide weights"
+        - "routing evidence"
+        - "treatment records"
+      output: "m³ of each applicable water exchange and kg of each material or waste per visit"
+      source_ids:
+        - tate-annual-museum
+        - louvre-map-distribution
+        - ec-pef-museum-allocation
+    - id: c_life
+      applies_to: "Actual asset share"
+      rule: "Physical asset share = attributable service units in the modeled cohort ÷ documented whole-life service units per asset. Multiply by a compatible unit inventory and divide by N. Use an actual area and building-service boundary for an area-basis asset. Reconcile life changes and provider coverage. No forward lifetime or area coefficient may be taken from a visitor number or exhibition cost."
+      inputs:
+        - "Display case/site inventory"
+        - "commissioning and reuse schedule"
+        - "degradation and replacement record"
+        - "end-of-life route and compatible supplier inventory"
+      output: "item-equivalent asset shares or matched physical quantities per visit with life consistency"
+      source_ids:
+        - cci-heritage-facilities
+        - ec-pef-museum-allocation
+  data_quality_requirements:
+    - id: dq_episode
+      applies_to: "Actual attendance and availability"
+      requirement: "Confirm the set of available permanent galleries, site itinerary and closure flags, count/sampling protocol, and coverage including free groups and mixed visits. Check observed proportions against the exact sampling strata and record error. Do not require person names or device IDs in the dataset."
+      evidence: "Map and window roster, anonymous visit evidence and sampling audit, reconciliation to physically observed entry/exit"
+    - id: dq_zone
+      applies_to: "Operation and conservation boundary"
+      requirement: "Use actual collection and comfort conditions, time-stamped control devices and zone evidence rather than transplanting prescriptive targets. Records should cover representative seasonal loads and closures within the selected period. Identify suppliers and shared resources, with separate uncertainty where the climate and access split is modeled."
+      evidence: "Meter and mode records, zone map with humidity and temperature records, supplier coverage and calibrated allocation"
+    - id: dq_no_default
+      applies_to: "Quantities and transferability"
+      requirement: "Report sample/site, uncertainty of numerator and visit count, reporting period and data sources. Case attendance, design temperatures and organizational kWh per visitor are not compatible default ranges for a completed permanent-collection visit."
+      evidence: "Geographic/temporal data quality statement and record of unmatched foreground evidence"
+validation_rules:
+  - rule_id: v_visits
+    applies_to: "Counting the reference flow"
+    rule: "Verify that actual qualifying access has occurred, deduplicate re-entry into eligible zones in the same episode, exclude building-only or temporary-only traffic and reconcile paid/free or unticketed admissions. Keep a mixed visit as one only when real permanent-gallery access is supported."
+    source_ids:
+      - mbam-admission
+      - louvre-room-attendance
+      - unsd-museum-collection
+  - rule_id: v_shares
+    applies_to: "Meters, suppliers and asset ledger"
+    rule: "Reconcile all physical users of shared services and the tracked use/decommissioning of each capital asset. Reject negative or double-counted residues and unexplained closed-hours reassignment. Check the material end-of-life route and use of the same cohort N for all exchanges."
+    source_ids:
+      - doe-museum-metering
+      - cci-heritage-facilities
+      - ec-pef-museum-allocation
+  - rule_id: v_compare
+    applies_to: "Before reuse or comparison"
+    rule: "Verify functional equivalence of collection availability, route/site and normal opening and closure mix, site-specific utility assignment and geographic boundaries. Unresolved identity, missing site/visit denominator or unavailable reconcilable allocation must remain explicit review items."
+    source_ids:
+      - tate-annual-museum
+      - louvre-visitor-study
+      - ec-pef-museum-allocation
+published_dataset_profile:
+  dataset_role: "Candidate unit process for the operation and support of actual permanent-collection visits."
+  downstream_use: "Foreground or secondary input for a compatible museum or cultural program study using the same site activity and visit basis."
+  required_metadata: "Eligible display footprint, access roster and counting method, study cohort, meter/supplier/room boundaries, measured availability, shared allocations and life assumptions."
+  required_quality_disclosure: "Observed versus allocated quantities, sampling uncertainty, exclusions, unshared and shared collection operations and outstanding identity gaps."
+  allowed_use: "Comparable on-site access to identified and open indoor permanent collection displays."
+  excluded_use: "Organizational footprint, museums' trade or non-visit conservation outputs, or visits to temporary or historic attractions alone."
+  update_trigger: "Change to permanent gallery footprint, counted access, building system, operating season or collection requirements, or material relocation or supplier changes."
+data_sources:
+  - id: "unsd-museum-collection"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, PDF p. 527](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Museum display within 96411, with commercial gallery and historic-site exclusions."
+  - id: "mbam-admission"
+    type: "extension_guidance"
+    reference: "[Montreal Museum of Fine Arts, Visitor Guide and Policies, opening hours and visit FAQ](https://www.mbam.qc.ca/en/information/visitor-guide-and-policies/)"
+    used_for: "First-party permanent gallery closures within a temporary exhibition admission window and free tickets still requiring entry records."
+  - id: "mbam-permanent-displays"
+    type: "extension_guidance"
+    reference: "[Montreal Museum of Fine Arts, Sunday free visits reopen (1 October 2021)](https://www.mbam.qc.ca/en/news/first-sunday-of-every-month/)"
+    used_for: "Identifies specific indoor pavilions and collection galleries accessible under the permanent-collection admission, separately from temporary displays. Historical opening example."
+  - id: "louvre-room-attendance"
+    type: "literature"
+    reference: "[Musée du Louvre, Reopening of the Newly Renovated Salle des États (2019), Viewing the Mona Lisa and room panel](https://presse.louvre.fr/reopening-of-the-newly-renovated-salle-des-etatsbr-the-emmona-lisa-em-back-in-its-rightful-place/?lang=en)"
+    used_for: "Operator describes observed room access and viewing patterns for its displays. Use this for gallery observation and route mechanics only. This original does not distinguish historic-building attendance from museum display attendance at site level."
+  - id: "louvre-visitor-study"
+    type: "literature"
+    reference: "[Yoshimura et al., An Analysis of Visitors' Behavior in the Louvre Museum, sections 2–3, author archive PDF](https://arxiv.org/pdf/1605.02227)"
+    used_for: "Actual sampled route measurements and coverage limitations distinguish individual visitor episodes and trajectories from building entries."
+  - id: "louvre-map-distribution"
+    type: "extension_guidance"
+    reference: "[Musée du Louvre, Map, entrances and directions, Museum map](https://www.louvre.fr/en/visit/map-entrances-directions)"
+    used_for: "On-site issuance of a museum map and information on gallery closures. No issue counts or material quantities adopted."
+  - id: "tate-annual-museum"
+    type: "official_guidance"
+    reference: "[Board of Trustees of the Tate Gallery, Annual Report and Accounts 2024–25, PDF pp. 19, 30 and 34–35](https://assets.publishing.service.gov.uk/media/68da610f49e17d00a56ffb4e/E03315170_HC_1055_Tate_Gallery_ARA_2024-25_Accessible.pdf)"
+    used_for: "Operational relationships between electricity, fuel, water, reuse, waste and multiple kinds of actual visits. Organizational totals do not yield the reference visit or compatible ranges."
+  - id: "cci-heritage-facilities"
+    type: "official_guidance"
+    reference: "[CCI, Design Considerations for Preventive Conservation in New Heritage Collection Facilities, §§1.3, 3.1, 6.1–6.3 and 7](https://www.canada.ca/content/dam/cci-icc/documents/services/preventive-conservation/design-considerations/design-considerations-en.pdf)"
+    used_for: "Distinguish conservation and comfort, light and circulation, climate and sensor zones, and storage from gallery operation. Adapt role and evidence conditions without adopting design target values."
+  - id: "ec-pef-museum-allocation"
+    type: "official_guidance"
+    reference: "[EC Recommendation (EU) 2021/2279, corrected Annex I §§3.2.1, 4.4.4 and 4.5, PDF pp. 32, 59 and 87](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230)"
+    used_for: "Functional unit, capital relevance and physically justified subdivision and allocation adapted to the museum use case."
+  - id: "doe-museum-metering"
+    type: "official_guidance"
+    reference: "[U.S. DOE FEMP O&M Best Practices Guide, Chapter 8, §§8.3–8.4 and 8.8](https://www1.eere.energy.gov/femp/pdfs/OM_8.pdf)"
+    used_for: "Utility meter/reconciliation structure sufficient to separate equipment and site submeter coverage."
+  - id: "nist-museum-energy"
+    type: "official_guidance"
+    reference: "[NIST SP 811, Appendix B.9, Energy](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9)"
+    used_for: "kWh to MJ conversion."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:5bfdaab2c6c0820ff967db1669efff824de51e4254f42d8b136df740de831e1d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6391"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6391
+          line: 58
+          column: 1
+        end:
+          offset: 9106
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identified indoor permanent display with documented available collection, approved physical gallery access and an operator-controlled museum site and reporting cohort. |\n| starting_condition_role | Standing collection and display configuration, opening and operating prerequisites. |\n| product_classification_scope | Visitor service of displaying a permanent collection within CPC 96411. |\n| recursive_input_rule | Link actual upstream utilities, materials, infrastructure and documented treatment by measured physical service shares once. |\n| upstream_dataset_requirement | Match site, period, grid/fuel/water technology, capital condition and contracted service scope, maintaining an auditable meter/supplier coverage map. |\n| disclosure | Record gallery/route/closure map, artifact and comfort environmental targets, access counting method, period bounds, other beneficiaries, shared allocation uncertainty, and omissions by reason. |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_display | Preparing and keeping this display available | Include actual gallery preparation and lighting, operation of admission and security for this route, environment and display protection attributable to these displayed objects, fit-out support, attributable cleaning and closeout, including their necessary closed-hour consumption in the same cohort. Include moves and maintenance of the display only to the extent they serve this availability. | tate-annual-museum; cci-heritage-facilities |\n| b_protection | Shared building operation and collections | Include the portion of shared air conditioning, structure and services that serves the documented permanent display and its public access, including display-directed storage or preparation where physically traceable. Independent reserves, archives, scientific research, loans and major preservation or restoration for other collection functions stay outside. Keep collection protection in occupied galleries visible separately from visitor-driven increment. | cci-heritage-facilities; ec-pef-museum-allocation |\n| b_excluded | Mixed use and visit boundary | Exclude visitor transport to the site, temporary-only galleries and their installation, standalone historic-site operation, offices and outward services unrelated to the display, restaurants and retail. Include their verified shares as distinct beneficiaries in the applicable common resource denominator. Use no site-wide visit total unless its counting boundary demonstrably equals eligible episodes. | mbam-admission; tate-annual-museum; unsd-museum-collection |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 276
+              line: 8
+              column: 57
+          text: "# On-site visit to an indoor permanent museum collection"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6391
+              line: 58
+              column: 1
+            end:
+              offset: 6412
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18621"
+      family: "allocation"
+      span:
+        start:
+          offset: 18621
+          line: 260
+          column: 1
+        end:
+          offset: 21910
+          line: 269
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_space_meter | Site resources with direct and shared service | First subdivide by physically disjoint circuit, equipment, water fixture or cleaning route. Retain the attributable existing-building portion where material. Use verified supplier coverage plus uncovered components, or reconstruct a jointly complete set of disjoint physical exchanges. Include a third-party utility or operation in only one pathway. Conditioned zone service or occupied-use record takes precedence over institution-wide attendance or costs. | doe-museum-metering; cci-heritage-facilities; ec-pef-museum-allocation |\n| a_climate | Collection baseline and visitor-driven demand | Separate measured or calibrated collection-target demand and visitor-driven increment (conditioning and outside-air delivery) before allocation. Stratify comparison by weather, occupied hours, equipment mode and legitimate conservation targets. Assign the base demand only to actual supported uses in each period. A permanent gallery's attributable conservation share can continue while closed. Collections kept solely for external loans, archives or non-display storage and unrelated rooms retain their own shares. Partition common residuals using measured delivered heat or airflow and measured load drivers. Use conditioned area-time only when zone intensity differences are measured or shown immaterial. Reconcile all patrons including temporary exhibitions and other identified users. | cci-heritage-facilities; doe-museum-metering; ec-pef-museum-allocation |\n| a_access | Common access and visit cohorts | For shared entry, visitor facilities and circulation, use measured visits, visitor-time or serviced area according to the actual driver for that activity, including non-permanent uses. For mixed itineraries use attendance once for the service item and allocate common loads by actual services used without counting the person twice as an eligible denominator. Retain empty sessions, maintenance gaps and aborted openings needed for this display in the proper operational cohort where supported, with zero visits in that interval. Separate unusual closures or asset work that serves other periods; carry unfinished preparation through its actual service cohort once, avoiding period-mismatched numerator and denominator. | louvre-room-attendance; mbam-admission; ec-pef-museum-allocation |\n| a_asset | Long-life fit-out, plant and building | Use verified whole-life physical capacity for each facility or asset across zones, users and periods. Assign measured case display-days, plant delivered service or attributable building occupancy/conditioned area-time as physically justified for the service received. Overlapping uses require a split within each interval. Base shares on actual use to date plus documented expected remaining use, disclose future unassigned share and uncertainty, and reconcile to cumulative share 1 across all beneficiaries at verified retirement. Keep construction, maintenance and disposal that are present in linked rental/building services out of component duplicates. The accessioned collection itself is not fit-out. | ec-pef-museum-allocation; cci-heritage-facilities |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 276
+              line: 8
+              column: 57
+          text: "# On-site visit to an indoor permanent museum collection"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18621
+              line: 260
+              column: 1
+            end:
+              offset: 18661
+              line: 260
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33246"
+      family: "validation"
+      span:
+        start:
+          offset: 33246
+          line: 303
+          column: 1
+        end:
+          offset: 34551
+          line: 311
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_visits | Counting the reference flow | Verify that actual qualifying access has occurred, deduplicate re-entry into eligible zones in the same episode, exclude building-only or temporary-only traffic and reconcile paid/free or unticketed admissions. Keep a mixed visit as one only when real permanent-gallery access is supported. | mbam-admission; louvre-room-attendance; unsd-museum-collection |\n| v_shares | Meters, suppliers and asset ledger | Reconcile all physical users of shared services and the tracked use/decommissioning of each capital asset. Reject negative or double-counted residues and unexplained closed-hours reassignment. Check the material end-of-life route and use of the same cohort N for all exchanges. | doe-museum-metering; cci-heritage-facilities; ec-pef-museum-allocation |\n| v_compare | Before reuse or comparison | Verify functional equivalence of collection availability, route/site and normal opening and closure mix, site-specific utility assignment and geographic boundaries. Unresolved identity, missing site/visit denominator or unavailable reconcilable allocation must remain explicit review items. | tate-annual-museum; louvre-visitor-study; ec-pef-museum-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 276
+              line: 8
+              column: 57
+          text: "# On-site visit to an indoor permanent museum collection"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33246
+              line: 303
+              column: 1
+            end:
+              offset: 33268
+              line: 303
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_display"
+      identity_kind: "explicit"
+      unit_id: "normative_6391"
+      source_span:
+        start:
+          offset: 7517
+          line: 73
+          column: 1
+        end:
+          offset: 8019
+          line: 73
+          column: 503
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_protection"
+      identity_kind: "explicit"
+      unit_id: "normative_6391"
+      source_span:
+        start:
+          offset: 8020
+          line: 74
+          column: 1
+        end:
+          offset: 8592
+          line: 74
+          column: 573
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_excluded"
+      identity_kind: "explicit"
+      unit_id: "normative_6391"
+      source_span:
+        start:
+          offset: 8593
+          line: 75
+          column: 1
+        end:
+          offset: 9104
+          line: 75
+          column: 512
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_space_meter"
+      identity_kind: "explicit"
+      unit_id: "normative_18621"
+      source_span:
+        start:
+          offset: 18734
+          line: 264
+          column: 1
+        end:
+          offset: 19332
+          line: 264
+          column: 599
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_climate"
+      identity_kind: "explicit"
+      unit_id: "normative_18621"
+      source_span:
+        start:
+          offset: 19333
+          line: 265
+          column: 1
+        end:
+          offset: 20259
+          line: 265
+          column: 927
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_access"
+      identity_kind: "explicit"
+      unit_id: "normative_18621"
+      source_span:
+        start:
+          offset: 20260
+          line: 266
+          column: 1
+        end:
+          offset: 21095
+          line: 266
+          column: 836
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_asset"
+      identity_kind: "explicit"
+      unit_id: "normative_18621"
+      source_span:
+        start:
+          offset: 21096
+          line: 267
+          column: 1
+        end:
+          offset: 21908
+          line: 267
+          column: 813
+    - pointer: "/validation_rules/0"
+      rule_id: "v_visits"
+      identity_kind: "explicit"
+      unit_id: "normative_33246"
+      source_span:
+        start:
+          offset: 33341
+          line: 307
+          column: 1
+        end:
+          offset: 33741
+          line: 307
+          column: 401
+    - pointer: "/validation_rules/1"
+      rule_id: "v_shares"
+      identity_kind: "explicit"
+      unit_id: "normative_33246"
+      source_span:
+        start:
+          offset: 33742
+          line: 308
+          column: 1
+        end:
+          offset: 34144
+          line: 308
+          column: 403
+    - pointer: "/validation_rules/2"
+      rule_id: "v_compare"
+      identity_kind: "explicit"
+      unit_id: "normative_33246"
+      source_span:
+        start:
+          offset: 34145
+          line: 309
+          column: 1
+        end:
+          offset: 34549
+          line: 309
+          column: 405
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6391"
+      source_span:
+        start:
+          offset: 6391
+          line: 58
+          column: 1
+        end:
+          offset: 6412
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6391"
+      source_span:
+        start:
+          offset: 6440
+          line: 62
+          column: 1
+        end:
+          offset: 7444
+          line: 69
+          column: 211
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18621"
+      source_span:
+        start:
+          offset: 18621
+          line: 260
+          column: 1
+        end:
+          offset: 18661
+          line: 260
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33246"
+      source_span:
+        start:
+          offset: 33246
+          line: 303
+          column: 1
+        end:
+          offset: 33268
+          line: 303
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:5bfdaab2c6c0820ff967db1669efff824de51e4254f42d8b136df740de831e1d"
+  generated_content_sha256: "sha256:2112fc95cc86230adcdda79407917b30982bbf7ea9990c90200fccdfc3c414f9"

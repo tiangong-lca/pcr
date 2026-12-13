@@ -1,10 +1,1420 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96421"
-  title: "Botanical and zoological garden services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.botanical-and-zoological-garden-services"
+  classification_refs: "CPC 3.0 96421 Botanical and zoological garden services, narrower candidate scope"
+  covered_products: "Operator-provided public access to the living collection of one designated indoor tropical botanical display greenhouse"
+  excluded_products: "Whole-garden visit with no component entry proof, outdoor-only garden visits, trees or plants as retail goods, independent nursery or research, zoological or aquarium operations, reserve access and standalone tours"
+  representative_product: "One verified admitted visitor with actual access to the declared, usable greenhouse display"
+  production_route: "Display conditioning and readiness, physical admission and site circulation, upkeep and opening/closing operations, resource and residual tracking"
+  market_state: "Actual delivered public greenhouse visit with the ordinary operative route and covered display"
+functional_unit:
+  what: "Make the specified living plant display safely available to one admitted visitor in the defined indoor tropical greenhouse and documented operating conditions"
+  how_much: "One delivered admitted visit to that specified greenhouse"
+  how_well: "Actual entry and use are attributable to the declared public route while it is open and operable, with available access, an identifiable living display, ordinary interpretation and verified site admission controls. Declare any curtailed access and the accepted route before including it. Log closures and rejected admissions."
+  how_long_or_cycle: "Track an individual visit from physical greenhouse admission through departure, with readiness, pre-opening, out-of-hours plant support and reset attributed over the matched operating period. Retain verified inclusion of sampled exit patterns and same-visit re-entry."
+  reference_flow_link: "accepted_greenhouse_visit"
+system_boundary:
+  rules:
+    - rule_id: boundary_public_visit
+      applies_to: "open_and_visit"
+      rule: "Begin attributable operating work with display readiness/pre-opening activity and count visits only through actual access to usable display. Record verification of physical entries, closures or restricted parts, ordinary condition and exit window. A park pass, paid add-on or greenhouse marketing description is insufficient to infer entries."
+      source_ids:
+        - unsd-cpc-botanical-visits
+        - eden-rainforest-display
+        - eden-general-access
+    - rule_id: boundary_heat
+      applies_to: "control_climate, share_assets"
+      rule: "Separate actual delivered heat from external or shared plants, electrical fans/control and onsite backup. Meter across supply and zone interfaces with actual time and plant origins; exclude retail, offices, education and other non-study served spaces from the eligible measured share. Avoid charging generation and delivered heat twice."
+      source_ids:
+        - eden-geothermal-supply
+        - pef-physical-allocation
+    - rule_id: boundary_living_collections
+      applies_to: "control_climate, care_display"
+      rule: "Attribute routine conditioning, preparation, plant care and replacement linked to the visited display even when outside visitor hours. Record independent research, nursery, conservation collections and actual shared activities. Subdivide by responsible areas, species batches or interventions, then allocate any physically joint resource supported by feeder/zone or documented growing-unit measurements. Unknown shares remain unresolved."
+      source_ids:
+        - eden-living-landscapes
+        - eden-nursery
+        - pef-physical-allocation
+    - rule_id: boundary_water
+      applies_to: "care_display, control_climate"
+      rule: "Record metered actual rain, mains or other water, treatment, delivery and end fate. Isolate humidification and soil irrigation, drains, storage and recirculation. Link wastewater and waste treatment by observed recipient; measure or estimate actual water vapor and other relevant direct releases on documented physical balances. No source mandates current rainwater use or zero environmental burden."
+      source_ids:
+        - eden-historic-water
+        - eden-living-landscapes
+    - rule_id: boundary_assets
+      applies_to: "share_assets"
+      rule: "Include attributable plant stock, building systems, configured enclosure and lifecycle treatment on agreed study scope. Active research-only stock, retail products, long-term conservation-only programmes, commercial nursery outputs, other visitor amenities and independent maintenance not supporting this display remain separate. Justify any base building fabric cutoff."
+      source_ids:
+        - unsd-cpc-botanical-visits
+        - eden-envelope
+        - eden-nursery
+        - pef-physical-allocation
+boundary_abstraction:
+  declared_starting_condition: "Existing botanical display enclosure and a defined public route served by an operator, with connections, living plant inventory, controls and measured operating periods."
+  starting_condition_role: "The existing living display and space are service-enabling stock. Restoration, long-term collections and plant propagation that serve other functions are separately assigned."
+  product_classification_scope: "Actual public admission and ongoing tropical botanical greenhouse display operation"
+  recursive_input_rule: "Connect site/provider utilities, horticultural inputs, attributable living stock, controlled climate, collection/treatment systems and capital goods. Track internal recirculation and joint provider processes once."
+  upstream_dataset_requirement: "Match actual supply/cargo and resource region, delivery heat/pumping boundary, watering/plant products, verified building envelope configuration, maintenance periods and waste recipient."
+  disclosure: "State cohort, opening extent, actual admission evidence, operative and closed hours, plant-care beneficiaries, onsite/externally supplied sources, reservoirs and environmental routes, allocation and gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered admitted tropical botanical display greenhouse visit"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Site and designated enclosure"
+    - "accessible route and display class"
+    - "public cohort and visit-window definition"
+    - "entry evidence and directional/re-entry controls"
+    - "admission and closure status"
+    - "temperature and humidity ranges observed on the site"
+    - "exact resource measurement and elapsed periods"
+    - "shared water and energy branches"
+    - "beneficiaries of plant maintenance"
+    - "material and residual routes and uncertainty"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_greenhouse_visits
+    applies_to: "accepted_greenhouse_visit"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Reconcile actual physical accesses for unique qualifying visit windows. Require evidence of the usable public route and actual visit status. Correct for double counting, staff passages and failed access."
+  - id: measure_site_energy
+    applies_to: "geothermal_heat, grid_climate, grid_irrigation, grid_humid_mist, grid_public_route, grid_shared_site"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh as listed, MJ for delivered heat"
+    rule: "Use paired actual measures over matching periods. Preserve heat at delivery and mains electricity as different carriers; distinguish power kW, plant design capacity and energy kWh/MJ."
+  - id: water_ledger_units
+    applies_to: "supply_rainwater, supply_mains_display_water, supply_mains_route_water, sewer_drainage, evaporated_display_water"
+    required_property_ref:
+      name: "Volume or mass as listed"
+      uuid: ""
+    required_unit: "m3 or kg as listed"
+    rule: "Reconcile reservoir/medium changes, net dispensed or drained volume, actual losses and water recipient on a matching interval. Convert measured volume to mass once by actual or supported density if needed. Internal recovered water recirculation is counted only in pumping/treatment at this gate."
+  - id: solid_material_units
+    applies_to: "media_peatfree, npk_display_feed, spent_growth_medium, green_prunings"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Keep actual product formulation, as-used or as-collected moisture and scope. Tare waste containers and record what is retained, returned, transferred or disposed."
+process_map:
+  - id: open_and_visit
+    name: "Greenhouse opening, physical admission and visit"
+    inclusion: "required"
+    inclusion_condition: "Confirm readiness and operating conditions, actual qualifying entrance and exit, and track partial restrictions and rejected access."
+    role: "reference visitor service"
+    quantitative_reference: "per reference flow"
+  - id: control_climate
+    name: "Display climate control and humidification"
+    inclusion: "required"
+    inclusion_condition: "Meter actual independently supplied heat and relevant mechanical/electrical climate services, including plant support out of hours and shared beneficiary controls."
+    role: "environmental conditions and heat/water support"
+    quantitative_reference: "per reference flow"
+  - id: care_display
+    name: "Living display care, watering and separate residuals"
+    inclusion: "required"
+    inclusion_condition: "Track actual supply, use, plant stock and wastewater/material disposition in the facilitated display. Identify separate nursery, exhibition, research and general site uses."
+    role: "living stock and consumable care"
+    quantitative_reference: "per reference flow"
+  - id: share_assets
+    name: "Capital, shared circulation and supplied-site support"
+    inclusion: "required"
+    inclusion_condition: "Reconcile shared circuit/utility beneficiaries and actual plant and equipment life and lifecycle waste boundaries."
+    role: "shared service and long-lived assets"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: open_and_visit
+    label: "Greenhouse opening, physical admission and visit"
+    inputs:
+      product:
+        - row_id: grid_public_route
+          role: "Delivered grid electricity for greenhouse public access and circulation"
+          name: "Delivered grid electricity for greenhouse public access and circulation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter actual gate, accessible circulation, path lighting and display assistance equipment when covered. Partition public access from unrelated site events or other visit routes and reconcile the common circuits."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_route_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_route_power
+              source_ids:
+                - eden-rainforest-display
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_greenhouse_visit
+          role: "Delivered admitted tropical botanical display greenhouse visit"
+          name: "Delivered admitted tropical botanical display greenhouse visit"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one verified delivered visit per admitted visitor and eligible same-visit window. Show actual designated enclosure access and ordinarily usable route. Remove staff/research trips, repeated passages and no-shows. A site ticket screen alone is insufficient."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_visits
+              source_ids:
+                - unsd-cpc-botanical-visits
+                - eden-rainforest-display
+                - eden-general-access
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: control_climate
+    label: "Display climate control and humidification"
+    inputs:
+      product:
+        - row_id: geothermal_heat
+          role: "Geothermal heat supplied to the botanical display greenhouse"
+          name: "Geothermal heat supplied to the botanical display greenhouse"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record actual delivered geothermal heat where present, using the supply/return meter at the operator's interface or a verified share of the supplying network. A producer's well output, heat loss, transport and metered system acquisition must be reconciled. Do not combine the same supplier operation with separate boiler or plant energy already included."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_geo."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_geo
+              source_ids:
+                - eden-geothermal-supply
+            ranges: []
+        - row_id: grid_climate
+          role: "Delivered grid electricity for greenhouse mechanical climate control"
+          name: "Delivered grid electricity for greenhouse mechanical climate control"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure actual fans, pumps, controls, heat pumps and cooling when used. Include necessary out-of-hours plant protection apportioned by served zone; keep electrical scope outside purchased heat components already modelled."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_climate."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_climate
+              source_ids:
+                - eden-geothermal-supply
+                - eden-living-landscapes
+            ranges: []
+        - row_id: grid_humid_mist
+          role: "Delivered grid electricity for powered greenhouse humidification mist"
+          name: "Delivered grid electricity for powered greenhouse humidification mist"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include measured humidifier/nozzle pressure supply where separately powered and not already in climate or irrigation power. Keep supplied water quantity separate from power. Capture actual humidity control during opening and plant care cycles."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mist."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mist
+              source_ids:
+                - eden-historic-water
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: evaporated_display_water
+          role: "Water evaporated from greenhouse display to air"
+          name: "Water evaporated from greenhouse display to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include when actually emitted to air across the declared boundary. Estimate only with documented compatible water balance and evidence covering humidifier loss, planting evapotranspiration and any other inflow/outflow. Separate internal condensation and returned water from actual released vapour."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_vapour."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_vapour
+              source_ids:
+                - eden-historic-water
+            ranges: []
+  - id: care_display
+    label: "Living display care, watering and separate residuals"
+    inputs:
+      product:
+        - row_id: supply_rainwater
+          role: "Site-collected rainwater supplied to greenhouse irrigation and mist"
+          name: "Site-collected rainwater supplied to greenhouse irrigation and mist"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use when harvested rainwater is actually sent to this greenhouse. Meter the supplied share, use separate branch records for irrigation and humidification, keep groundwater and mains distinct, and link collection/storage/treatment energy if applicable. Internal recovered water is reconciled without entering as fresh supply."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_rain."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rain
+              source_ids:
+                - eden-historic-water
+            ranges: []
+        - row_id: supply_mains_display_water
+          role: "Mains water supplied for greenhouse display plant care"
+          name: "Mains water supplied for greenhouse display plant care"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Where potable mains supplies plant areas or humidification, record actual draw and verify its separate metered boundary. Keep any treated or non-potable source in a physically distinct row."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mains_plants."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mains_plants
+              source_ids:
+                - eden-living-landscapes
+            ranges: []
+        - row_id: supply_mains_route_water
+          role: "Mains water for public greenhouse route cleaning"
+          name: "Mains water for public greenhouse route cleaning"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use only for actual potable supply used to clean this public route or required included fixtures. Attribute using measured event and service areas. Do not include outside food, retail and general amenities' uses."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mains_route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mains_route
+              source_ids: []
+            ranges: []
+        - row_id: grid_irrigation
+          role: "Delivered grid electricity for greenhouse irrigation pumping"
+          name: "Delivered grid electricity for greenhouse irrigation pumping"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record actual pump and related treatment power in the declared greenhouse's irrigation scope only, including internal recirculation electricity. Exclude power already modelled by source capture or humidification provider boundary."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_watering."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_watering
+              source_ids:
+                - eden-historic-water
+                - eden-living-landscapes
+            ranges: []
+        - row_id: display_tropical_plant
+          role: "Living potted tropical display plant transferred to the greenhouse"
+          name: "Living potted tropical display plant transferred to the greenhouse"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use actual supplied eligible specimens where procured or transferred in, with species or size class and linked previous propagation burden. Distinguish borrowed/reused plants and in-house transfers. Attribute repeated display service over documented plant service life and include external facilities where used for this stock only."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_living_plants."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_living_plants
+              source_ids:
+                - eden-nursery
+                - eden-living-landscapes
+            ranges: []
+        - row_id: media_peatfree
+          role: "Peat-free growing medium for greenhouse display"
+          name: "Peat-free growing medium for greenhouse display"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the actual supplied formulation and net used stock only when matched to this media type. Track replacement/retained stock and pot media already contained in a purchased plant so no resource is counted twice."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_soil_media."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_soil_media
+              source_ids:
+                - eden-nursery
+                - eden-living-landscapes
+            ranges: []
+        - row_id: npk_display_feed
+          role: "Granular compound NPK fertilizer for botanical display plants"
+          name: "Granular compound NPK fertilizer for botanical display plants"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when the actual formulation is identified and applied. Record net formulated product mass, not combined added active nutrient mass, and actual supplement records. Separate all other formulations if used."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_plant_feed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_plant_feed
+              source_ids:
+                - eden-living-landscapes
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: sewer_drainage
+          role: "Greenhouse wastewater transferred to sanitary sewer"
+          name: "Greenhouse wastewater transferred to sanitary sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record wastewater actually draining to the sewer. Separate treated reuse, retention, overflow, separately treated effluent and other actual drainage pathways. Determine delivered volume plus any evidenced constituents; a site water-use total does not establish an outlet."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_drain."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_drain
+              source_ids:
+                - eden-historic-water
+            ranges: []
+        - row_id: green_prunings
+          role: "Separately collected horticultural plant clippings from the greenhouse"
+          name: "Separately collected horticultural plant clippings from the greenhouse"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for actual collected vegetation after removal, and document wet/dry condition and verified handler. Distinguish actual internal mulching or continued retained live stock. No automatic credit for composting or temporary carbon uptake."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_prunings."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prunings
+              source_ids:
+                - eden-living-landscapes
+            ranges: []
+        - row_id: spent_growth_medium
+          role: "Spent greenhouse growing medium transferred to a waste handler"
+          name: "Spent greenhouse growing medium transferred to a waste handler"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Count net actual exhausted medium on disposal. Track still-used and recovered/returned amounts separately. Where mixed with pruning debris, model one real mixed outbound flow and no duplicate separated fractions."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_spent_media."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_spent_media
+              source_ids:
+                - eden-living-landscapes
+            ranges: []
+      elementary:
+        []
+  - id: share_assets
+    label: "Capital, shared circulation and supplied-site support"
+    inputs:
+      product:
+        - row_id: grid_shared_site
+          role: "Delivered grid electricity for attributable shared botanical garden functions"
+          name: "Delivered grid electricity for attributable shared botanical garden functions"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Subtract all directly assigned venue and other-user circuits from the utility total. Attribute only measured or evidenced common services enabling the studied greenhouse. Note actual receipt desk, common path and ticket infrastructure loads and all other beneficiaries."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_shared."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_shared
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+        - row_id: etfe_cushion_asset
+          role: "Installed ETFE cushion for a botanical display enclosure"
+          name: "Installed ETFE cushion for a botanical display enclosure"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Apply when actual enclosed shell includes an identified ETFE cushion. Tag envelope area and life, repair and replacement configuration. Use wear/covered service opportunity over matching useful life, then allocate actual greenhouse share. Use corresponding verified other material configurations separately."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_envelope_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_envelope_life
+              source_ids:
+                - eden-envelope
+                - pef-physical-allocation
+            ranges: []
+        - row_id: ventilation_asset
+          role: "Installed greenhouse ventilation fan"
+          name: "Installed greenhouse ventilation fan"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Attribute actual installed powered ventilation equipment by documented service-duty share and full comparable life. Match region and actual impeller/motor package, repairs and treatment. Ventilation that uses opening panels alone adds no fan asset without proof."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_fan_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_fan_life
+              source_ids:
+                - eden-living-landscapes
+                - pef-physical-allocation
+            ranges: []
+        - row_id: garden_pump_asset
+          role: "Standalone pump installed for display greenhouse irrigation"
+          name: "Standalone pump installed for display greenhouse irrigation"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use actual pump life and documented operating time or measured volume-through-life for the same duty. Avoid a duplicate with supplier rainwater system if that equipment is covered in source profile."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_pump_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pump_life
+              source_ids:
+                - eden-living-landscapes
+                - pef-physical-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_subdivide
+    applies_to: "open_and_visit, control_climate, care_display, share_assets"
+    rule: "Subdivide public access, plant-display maintenance and separate services by measured feeder, valve, responsible work order and stock batch before sharing common burdens. Keep the metered total and inventory assignments for every participating function. If a physical driver cannot represent the actual common process and its beneficiaries, identify the amount as unallocated and hold the affected comparison."
+    source_ids:
+      - pef-physical-allocation
+  - rule_id: allocate_delivered_heat
+    applies_to: "geothermal_heat, grid_climate"
+    rule: "Attribute direct heat and electrical branches first. Split common heat by net energy delivered over matched time to the rooms, both greenhouses where relevant, nursery, education and offices. Account for shared distribution losses on a documented network basis. For unmatched branches use a tested physical heat-demand model that reflects actual supplied flow, temperatures, schedules and restrictions. Shared staff/visitor counts or ticket revenue do not determine climate plant heat."
+    source_ids:
+      - eden-geothermal-supply
+      - pef-physical-allocation
+  - rule_id: allocate_display_care
+    applies_to: "care_display, display_tropical_plant, supply_rainwater"
+    rule: "Assign watering, canopy maintenance, environmental protection and replacement to the live display where those operations maintain its public service, including necessary closed hours. Separate independently managed research, conservation holdings, nursery production, crop/retail stock and off-display work. For remaining truly shared work use measured delivered volumes, served growing-space by time under matched care needs, or disjoint logged work units appropriate to the input. Allocate actual nursery activities only through transferred batches, accounting for growing requirements and output to all destinations."
+    source_ids:
+      - unsd-cpc-botanical-visits
+      - eden-living-landscapes
+      - eden-nursery
+      - pef-physical-allocation
+  - rule_id: allocate_gate_and_care_assets
+    applies_to: "grid_shared_site, etfe_cushion_asset, ventilation_asset, garden_pump_asset"
+    rule: "Preserve direct service-zone and equipment attribution first. For genuinely shared loads use actual metered duties, comparable lit route area-time, or measured traffic only where it drives that load. Split plant equipment or fabric by physically served area, air flow, hydraulic duty or another evidenced lifetime basis. If visitor operation and unrelated plant functions share the same space, tag the service duty or duration separately before applying a common physical driver."
+    source_ids:
+      - eden-envelope
+      - eden-geothermal-supply
+      - pef-physical-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_route_power
+      process_id: "open_and_visit"
+      flow_role: "Delivered grid electricity for greenhouse public access and circulation"
+      record_type: "route circuit and open status logs"
+      raw_fields: "Enclosure and entrance, labelled circuit, demand, occupancy time, warm-up or reset, scope of interactive utilities"
+      collection_method: "Meter actual route loads across eligible use and necessary setup/reset. Split general ticket desks, independent features and special tours."
+      unit: "kWh"
+      frequency: "Per opening cycle and recorded circuit interval"
+      temporal_coverage: "Matched actual public access and related idle/reset"
+      site_scope: "Designated enclosure/route and assigned operations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "As-operated routine, circuit map and meter receipt"
+    - protocol_id: cp_visits
+      process_id: "open_and_visit"
+      flow_role: "Delivered admitted tropical botanical display greenhouse visit"
+      record_type: "controlled gate, direction and visit reconciliation"
+      raw_fields: "Visitor anonymized event, route, time and direction, role, group entrants, route availability, repeated entry and evidence coverage"
+      collection_method: "Count actual verified entry/use and link to permitted route window/log of conditions. For counter-based totals, record two-way calibration and observed ordinary visits, and explain classification and uncertainty. Reject unsupported counts."
+      unit: "item"
+      frequency: "Per public access slot or sampled confirmed visitor window"
+      temporal_coverage: "Opening changes, closed/restricted periods and normal visits"
+      site_scope: "Physical entry to named greenhouse only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Observed count, gate and personnel reconciliation, route status"
+    - protocol_id: cp_geo
+      process_id: "control_climate"
+      flow_role: "Geothermal heat supplied to the botanical display greenhouse"
+      record_type: "supplier heat interface and zone metering"
+      raw_fields: "Measured MJ or conversion basis, heat source, timestamps, supply and return if applicable, actual beneficiary feeds"
+      collection_method: "Read net boundary heat meter, independently measure zone shares or prove physical split against plant deliveries and actual users. Separate external producer and utility obligations."
+      unit: "MJ"
+      frequency: "Per synchronized meter/delivery interval"
+      temporal_coverage: "Include relevant seasons, store changes, open/closed climate"
+      site_scope: "Building heat interface with all linked users"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Heat meter calibration, supplier receipts, topology and shares"
+    - protocol_id: cp_climate
+      process_id: "control_climate"
+      flow_role: "Delivered grid electricity for greenhouse mechanical climate control"
+      record_type: "electrical and environmental control metering"
+      raw_fields: "Circuit, device, control target, served zone, weather, operation and standby, supply interface"
+      collection_method: "Measure actual auxiliary electricity and justify physical attribution of real mixed plant and other control duty. Separate provided heat and each co-user."
+      unit: "kWh"
+      frequency: "Per meter period and physical setpoint observations"
+      temporal_coverage: "Actual heating/cooling, closed operation and cycle changes"
+      site_scope: "Scope of named in-use greenhouse circuit/zone"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Controller/thermohygrometer checks, topology and utility relevance"
+    - protocol_id: cp_mist
+      process_id: "control_climate"
+      flow_role: "Delivered grid electricity for powered greenhouse humidification mist"
+      record_type: "humidifier and pump circuit ledger"
+      raw_fields: "Meter, duty, activated equipment, humidification zone/targets, supply water and meter scope"
+      collection_method: "Submeter actual mechanical humidifier operation and verify scopes against air and water pumps. Log actual control states and supplier coverage."
+      unit: "kWh"
+      frequency: "Per active and inactive humidification cycle"
+      temporal_coverage: "Weather and open/closed seasonal variation"
+      site_scope: "Installed humidification device and supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual metered function, control logs and scope exclusion"
+    - protocol_id: cp_vapour
+      process_id: "control_climate"
+      flow_role: "Water evaporated from greenhouse display to air"
+      record_type: "water balance and boundary air transfer observations"
+      raw_fields: "Gross source, condensed/returned water, substrate moisture and tank stocks, other water routes, environmental evidence"
+      collection_method: "Use measured vapour exchange or an evidence-backed physical water balance with supported air and inventory changes. Keep residual uncertainty explicit. Report actual water body/air recipient where relevant."
+      unit: "kg"
+      frequency: "Per representative control and water observation cycle"
+      temporal_coverage: "Matching climatic and reservoir conditions"
+      site_scope: "Specific greenhouse outer air interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Paired water/climate measurement evidence and justified conversion"
+    - protocol_id: cp_rain
+      process_id: "care_display"
+      flow_role: "Site-collected rainwater supplied to greenhouse irrigation and mist"
+      record_type: "water source and supplied meter"
+      raw_fields: "Tank/inlet/outlet, captured and supplied water, treatment, humidity/irrigation, recirculation, stock"
+      collection_method: "Measure true net harvested supply and branches. Reconcile other user withdrawals, recoveries and actual delivery energy where within scope."
+      unit: "m3"
+      frequency: "Per metered supply interval"
+      temporal_coverage: "All representative seasons and closure support"
+      site_scope: "Site rainwater to eligible display/agreed branches only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and tank balance, actual water origins and branching"
+    - protocol_id: cp_mains_plants
+      process_id: "care_display"
+      flow_role: "Mains water supplied for greenhouse display plant care"
+      record_type: "meter and irrigation/mist activity"
+      raw_fields: "Source, pipe/meter, actual charge, recirculation and use areas"
+      collection_method: "Meter net potable source feeding display. Split separately actual water demand and supply paths and compare against utility totals."
+      unit: "m3"
+      frequency: "Per supply event or meter period"
+      temporal_coverage: "Actual same demand/utility period"
+      site_scope: "Separate plant care supply only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated calibrated reading, supply proof and branch map"
+    - protocol_id: cp_mains_route
+      process_id: "care_display"
+      flow_role: "Mains water for public greenhouse route cleaning"
+      record_type: "route-cleaning water use"
+      raw_fields: "Water source, fixtures/area, cleaning runs, timed draw and meter"
+      collection_method: "Directly meter water to eligible cleaning or use onsite documented flow and duration with validation. Exclude additive uses outside declared route."
+      unit: "m3"
+      frequency: "Per cleaning run or meter period"
+      temporal_coverage: "Matched reset and public access use periods"
+      site_scope: "Named enclosure route cleaning points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Draw test, cleaning area and verified allocations"
+    - protocol_id: cp_watering
+      process_id: "care_display"
+      flow_role: "Delivered grid electricity for greenhouse irrigation pumping"
+      record_type: "pump energy, irrigation and circulation log"
+      raw_fields: "Pump/device and status, water batches, controls, assigned resource scope, metered duty"
+      collection_method: "Use actual pump/treatment readings and test allocation against measured branch operation. Reconcile reused water pump loads separately from fresh source supply."
+      unit: "kWh"
+      frequency: "Per irrigation cycle or circuit window"
+      temporal_coverage: "Matched water and mechanical observation cycles"
+      site_scope: "Irrigation supply and supporting plant"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated meter, operation cycle and no duplicated load"
+    - protocol_id: cp_living_plants
+      process_id: "care_display"
+      flow_role: "Living potted tropical display plant transferred to the greenhouse"
+      record_type: "specimen procurement, transfer and life ledger"
+      raw_fields: "Batch/specimen, supplier, propagation and location, size, life and actual display uses"
+      collection_method: "Identify actual procured or transferred stock and assign retained plant lifecycle demand to this display once. Reconcile nursery handoff and off-display uses."
+      unit: "item"
+      frequency: "Per specimen/batch transfer and periodic asset check"
+      temporal_coverage: "Datasets, stocks and supported life cycle"
+      site_scope: "Plants actually used by eligible display"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Plant accession records, nursery inventory and life evidence"
+    - protocol_id: cp_soil_media
+      process_id: "care_display"
+      flow_role: "Peat-free growing medium for greenhouse display"
+      record_type: "growing media purchase and used quantity"
+      raw_fields: "Stock, composition, used or held as wet/dry, packaging and previous nursery plant transfer"
+      collection_method: "Determine actual net used media through tared weighing, preserving stock changes and subtracting any duplicate already in plant supply."
+      unit: "kg"
+      frequency: "Per potting/replacement batch"
+      temporal_coverage: "Actual work generating replenishment and later retained media"
+      site_scope: "Only actual eligible greenhouse display inputs"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier formulation, batch weights, plant boundary and return"
+    - protocol_id: cp_plant_feed
+      process_id: "care_display"
+      flow_role: "Granular compound NPK fertilizer for botanical display plants"
+      record_type: "actual feed label and net issue ledger"
+      raw_fields: "Formulation, application record, concentration, crop/bed, net mass and leftover"
+      collection_method: "Weigh actual formulated product net of packaging and record bed allocation. Link elemental nutrient loads and fate if salient by documented conditions."
+      unit: "kg"
+      frequency: "Per application batch"
+      temporal_coverage: "Relevant cultivation cycle and carryover"
+      site_scope: "Display-only actual fertilizers selected"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier label, calibrated balance and verified application"
+    - protocol_id: cp_drain
+      process_id: "care_display"
+      flow_role: "Greenhouse wastewater transferred to sanitary sewer"
+      record_type: "drain metering and sewer confirmation"
+      raw_fields: "Outlet, physical volume, treatment provider, other irrigation drain fate, condensate and storage"
+      collection_method: "Measure actual outbound sewer discharge or establish compatible physical balance with route confirmation. Keep direct environmental flow independent when applicable."
+      unit: "m3"
+      frequency: "Per actual collection/discharge period"
+      temporal_coverage: "Matching supply, storage and operation durations"
+      site_scope: "Verified sewer outlet serving eligible display"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Outlet map, metering and actual receiver"
+    - protocol_id: cp_prunings
+      process_id: "care_display"
+      flow_role: "Separately collected horticultural plant clippings from the greenhouse"
+      record_type: "net green material collection and treatment"
+      raw_fields: "Origin batch, storage and moisture, disposed or composted, transfer weight and handler"
+      collection_method: "Weigh actual separate pruning waste net of container. Reconcile in-place mulch, storage and downstream receiver or actual internal treatment."
+      unit: "kg"
+      frequency: "Per collection and actual shipment"
+      temporal_coverage: "Care, retained stock and removal event windows"
+      site_scope: "Greenhouse display prunings actually collected"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Tare records and waste management route"
+    - protocol_id: cp_spent_media
+      process_id: "care_display"
+      flow_role: "Spent greenhouse growing medium transferred to a waste handler"
+      record_type: "exhausted media and treatment tracking"
+      raw_fields: "Media type/mass/moisture, retained or emptied share, actual receiver and mixing"
+      collection_method: "Take tared mass for physically isolated waste batch. Keep mixed treatment on one linked route and record reuse and retained quantity separately."
+      unit: "kg"
+      frequency: "Per media replacement or pickup"
+      temporal_coverage: "Actual media cycle and waste transfer"
+      site_scope: "Attributable display bed or container medium"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Procurement and mass-balance records, disposal receipt"
+    - protocol_id: cp_shared
+      process_id: "share_assets"
+      flow_role: "Delivered grid electricity for attributable shared botanical garden functions"
+      record_type: "site meter and physical beneficiary allocation"
+      raw_fields: "Site and co-use boundaries, measured shares already direct, common demand and accepted beneficiary windows"
+      collection_method: "Balance all meter branches including other spaces, then identify supporting common activities and validate resource relationship over same window."
+      unit: "kWh"
+      frequency: "Per site meter interval and event window"
+      temporal_coverage: "Normal service, closed plant-support and other simultaneous activity"
+      site_scope: "Only real public display common support"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Main/branch reconciliation and physical driver evidence"
+    - protocol_id: cp_envelope_life
+      process_id: "share_assets"
+      flow_role: "Installed ETFE cushion for a botanical display enclosure"
+      record_type: "enclosure inventory and condition history"
+      raw_fields: "Enclosure material and ID, coverage, installation, technical life, renewal and actual conditions"
+      collection_method: "Track actual structure, documented lifespan and shared service. Verify covered fraction and separately recorded replacement/end-of-life."
+      unit: "item"
+      frequency: "Per installation, maintenance or replacement"
+      temporal_coverage: "Actual environmental and compatibility history through life"
+      site_scope: "Specific greenhouse cover, no blanket material assumptions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier/bill/condition and retirement evidence"
+    - protocol_id: cp_fan_life
+      process_id: "share_assets"
+      flow_role: "Installed greenhouse ventilation fan"
+      record_type: "ventilation asset register and duty"
+      raw_fields: "Fan assembly, associated zones, maintained hours/load, installation/services, retirement"
+      collection_method: "Use observed fan service and retained model life records on same duty basis. Apply documented shares and avoid component/disposal duplicates."
+      unit: "item"
+      frequency: "Per checked asset duty and renewal"
+      temporal_coverage: "Assigned participating use and life"
+      site_scope: "Installed mechanical ventilation equipment actually used"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset ID, roster and maintenance records"
+    - protocol_id: cp_pump_life
+      process_id: "share_assets"
+      flow_role: "Standalone pump installed for display greenhouse irrigation"
+      record_type: "pumping asset and availability history"
+      raw_fields: "Unit model, active duties, compatible lifetime support, supplier and overlapping installation"
+      collection_method: "Record actual water service against pump physical use and useful life. Reconcile any supplier assembly or prior burden already modelled."
+      unit: "item"
+      frequency: "Per observation and repair/replacement"
+      temporal_coverage: "Complete documented lives or disclosed comparable scenario"
+      site_scope: "Standalone site pumps for qualifying enclosure"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Pump supply record, duty, repair and retirement"
+  calculation_rules:
+    - id: eligible_visits
+      applies_to: "accepted_greenhouse_visit"
+      rule: "Let N equal the integer count of whole eligible visitor windows in the reconciled reporting period. Count only each verified eligible visitor and visit window with admission to the usable display. Require N greater than zero for normalization."
+      inputs:
+        - "Matched entry and exit logs"
+        - "sampling checks"
+        - "closure and failure log"
+        - "unique person-window criteria"
+      output: "N completed visits"
+      source_ids:
+        - unsd-cpc-botanical-visits
+        - eden-rainforest-display
+        - eden-general-access
+    - id: normalization
+      applies_to: "all inventory rows"
+      rule: "Calculate each separately attributable foreground and linked provider quantity divided by N. Include direct and justified allocated readiness, committed failures and routine care that support the same eligible service over the representative window. Reconcile atypical closed periods to the supported service over an explicitly matched period where justified, or separate their evidenced functions. With no eligible visits and no verified matched delivery window, report the held activity or separate function without a per-visit result."
+      inputs:
+        - "Exchange ledger"
+        - "eligible visits"
+        - "near-term readiness and continuing care"
+        - "closure decisions"
+        - "physical attribution"
+      output: "Actual quantity per delivered visit"
+      source_ids:
+        - pef-physical-allocation
+    - id: joint_reconciliation
+      applies_to: "geothermal_heat, grid_climate, grid_humid_mist, grid_irrigation, grid_public_route, grid_shared_site"
+      rule: "Subtract directly assigned and otherwise isolated loads from a compatible measured total. Multiply the physically common remainder by eligible driver units divided by all user units on the identical measurement and time basis. Require a positive total driver and reconcile direct, allocated, excluded and unresolved amounts. For hot-water networks, derive net delivered energy from measured flow and supply/return conditions on compatible intervals. Record onsite fuel or bought alternatives separately where used."
+      inputs:
+        - "Actual heat and electrical meters"
+        - "loading intervals"
+        - "interacting zones and beneficiaries"
+        - "temperature/flow"
+        - "boundary assumptions tested"
+      output: "Net delivered heat by source and disjoint device/site electricity"
+      source_ids:
+        - eden-geothermal-supply
+        - pef-physical-allocation
+    - id: water_stock_fate
+      applies_to: "supply_rainwater, supply_mains_display_water, supply_mains_route_water, sewer_drainage, evaporated_display_water"
+      rule: "Reconcile external water and liquid inputs plus opening tank and relevant plant/substrate water with actual sewer volume, direct discharge by receiving environment where present, moisture exported in removed stock, verified net vapour release, and closing stock. Register physically distinct groundwater, water treatment and actual relevant aqueous contaminant exchanges if present. Treat onsite rainwater as a supplied product only from a separately delimited collection/supply process. Reconcile that linked process with the site's intake and collection energy, with the resource basis stated once. Water re-circulated internally or condensed and returned is neither a new input nor a direct release. Never force a missing balance residual into a specific release. Match wastewater foreground to its actual operator and remove overlapping treatment inventory."
+      inputs:
+        - "Metered source/circulation/drain flows"
+        - "opening and closing stocks"
+        - "spray/evaporation evidence"
+        - "moisture studies"
+        - "treatment and recipient verification"
+      output: "Net measured intake, distinct actual residual transfers/releases and balance closure or documented uncertainty"
+      source_ids:
+        - eden-historic-water
+        - pef-physical-allocation
+    - id: lifetime_shares
+      applies_to: "display_tropical_plant, etfe_cushion_asset, ventilation_asset, garden_pump_asset"
+      rule: "Multiply each verified supplying or capital item burden by its eligible contribution in the covered period divided by that same item's supported total lifetime contribution on the same basis. Use display specimen-days, equivalent covered area-time or actual duty for each applicable item. Check positive lifetime denominator, actual transfers and life evidence. Keep lifetime production/treatment coverage consistent with links and assign each upstream purchase or internally propagated replacement, and each end-of-life route, once."
+      inputs:
+        - "Supplier/plant accession files"
+        - "flow history"
+        - "beginning and ending stock"
+        - "component bill"
+        - "duty and replacement cases"
+      output: "Life-attributed plant or equipment fraction per study period"
+      source_ids:
+        - eden-nursery
+        - eden-envelope
+        - pef-physical-allocation
+    - id: materials_residuals
+      applies_to: "media_peatfree, npk_display_feed, green_prunings, spent_growth_medium"
+      rule: "Reconcile kept, newly added, internally reused and externally removed stock with actual recipient and treatment. Keep materials, removed biomass/water and direct environmental releases distinct. If composition indicates actual material emissions across environmental boundaries, identify the discharged substance and inventory basis separately with evidence. No default biogenic removal, fertiliser loss, composting share or avoided-treatment credit can substitute for it."
+      inputs:
+        - "Product/stock records"
+        - "tare and data basis"
+        - "measurement of relevant emissions"
+        - "documented destination"
+      output: "Actual per-period material intake and residual exchanges before normalization"
+      source_ids:
+        - eden-living-landscapes
+        - pef-physical-allocation
+  data_quality_requirements:
+    - id: visits_and_display
+      applies_to: "admitted cohort and enclosure"
+      requirement: "Retain the declared entry and eligible route, operating envelope, actual opportunity to use the living display, reasons for closure or denial, and the uniqueness validation. Compare counting controls against observed traffic and disclose error and missing days."
+      evidence: "Route plan, opening/closure records, calibrated admissions or sampling, days and condition coverage"
+    - id: representative_period
+      applies_to: "care, environment and utilities"
+      requirement: "Demonstrate covered seasons, open and out-of-hours plant support, utility/window alignment and unusual operating restrictions. Record actual microclimate and route settings and account for absent or supplemental water and heat sources."
+      evidence: "Climate control records and observations, separate actual utility and operator logs, local season data"
+    - id: living_collections_and_assets
+      applies_to: "plants and durable stock"
+      requirement: "Distinguish display from independent conservation, nursery destinations and site work. Document condition, species/size when material, process-aligned stock/lifetime, inter-zone duties, maintained boundaries and asset scope. Reconcile stock and replacements."
+      evidence: "Work plans, transfers, life and weather impacts, inventory/maintenance records and documented cutoff"
+    - id: residuals
+      applies_to: "direct and upstream water/material effects"
+      requirement: "Identify actual transfer destination, water source, onsite and external treatment boundary and applicable environment releases. State verified missing identity, less certain quantities and unresolved balances."
+      evidence: "Matched meters, samples, physical checks, waste tickets and operator evidence"
+validation_rules:
+  - rule_id: verify_visit_boundary
+    applies_to: "open_and_visit, accepted_greenhouse_visit"
+    rule: "Verify actual usable designated indoor live plant display access and documented count controls, with no ticket-holder shortcut. Reject counts of whole-garden sales without verified greenhouse allocation, duplicates, separate guided products, closures, non-qualifying restrictions and staff movements."
+    source_ids:
+      - unsd-cpc-botanical-visits
+      - eden-rainforest-display
+      - eden-general-access
+  - rule_id: verify_plant_beneficiaries
+    applies_to: "care_display, display_tropical_plant, share_assets"
+    rule: "Verify plant-stock transactions, normal closed-hours supported display care and positive equivalent lifetime duty. Separately evidence any independent conservation, research, retail production and nursery output serving other facilities. Where inseparable, hold unsupported attribution."
+    source_ids:
+      - eden-nursery
+      - eden-living-landscapes
+      - eden-envelope
+      - pef-physical-allocation
+  - rule_id: verify_heat_delivery
+    applies_to: "geothermal_heat, grid_climate, grid_shared_site"
+    rule: "Validate unique output and power meter boundaries, fuel types, delivered heat and all recipients on the matched operating period. Check that common utility losses and provider overlaps are reconciled. No operator headline savings, design figures or temperature advice substitute for actual resource evidence."
+    source_ids:
+      - eden-geothermal-supply
+      - eden-rainforest-display
+      - pef-physical-allocation
+  - rule_id: verify_water_recipient
+    applies_to: "supply_rainwater, supply_mains_display_water, supply_mains_route_water, evaporated_display_water, sewer_drainage, green_prunings, spent_growth_medium"
+    rule: "Verify actual source-specific supplies, recirculation, tank and media changes, sewer connection/treatment or actual air/water environmental recipient. Preserve physical bases and any measured emissions. Waste onsite treatment and exported waste treatment are separate. A historic site table or unidentified mass-balance difference does not establish a greenhouse source mix or discharge."
+    source_ids:
+      - eden-historic-water
+      - eden-living-landscapes
+      - pef-physical-allocation
+  - rule_id: verify_comparability
+    applies_to: "results"
+    rule: "Require stated and comparable enclosure and plant display type, visitor accessibility and interpretation, seasonal and conditioning scope, operational state, eligible visitors and allocable common services before comparison. Disclose actual visit duration and service conditions as qualifiers when available."
+    source_ids:
+      - unsd-cpc-botanical-visits
+      - eden-rainforest-display
+      - eden-general-access
+      - pef-physical-allocation
+published_dataset_profile:
+  dataset_role: "Destination-operated tropical greenhouse living plant display and actual public admission"
+  downstream_use: "Model an independently identified visit element in a defined study, or compare compatible display visits under stated conditions"
+  allowed_use: "Same or comparable enclosure, living exhibit, admission, time boundary and service condition with supported physical flows"
+  excluded_use: "Generic zoo or reserve, whole-garden ticket, plant nursery sales, unrelated conservation/research, premium attractions or travel footprint"
+  required_metadata: "Site/enclosure, declared public route, count period and evidence, actual envelope/climate and water, plant beneficiaries, meter boundaries, lifecycle scope and treatment"
+  required_quality_disclosure: "Missing actual activity and identities, meter/counter quality, allocating criteria and all-beneficiary coverage, unmatched data, time and season conditions"
+  update_trigger: "Substantial change in measured access, enclosure or living display, provider, irrigation/climate system, conservation use or study scope"
+data_sources:
+  - id: "unsd-cpc-botanical-visits"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, PDF p. 527 (96421–96422). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Operations, access/visiting and conservation or maintenance in garden services and separate reserve activity."
+  - id: "eden-rainforest-display"
+    type: "literature"
+    reference: "Eden Project, “Rainforest Biome”, Inside the Biome and accessibility/visitor conditions. https://www.edenproject.com/whats-here/rainforest-biome"
+    used_for: "Actual indoor public botanical walk, living collection and designated optional route conditions. Visitor guidance is no universal thermal target or actual count."
+  - id: "eden-general-access"
+    type: "literature"
+    reference: "Eden Project, “Book”, admission and Rainforest Biome add-on terms. https://www.edenproject.com/book"
+    used_for: "Whole-site admission and optional premium activity. Does not establish actual component-level admissions or public aggregate thresholds."
+  - id: "eden-geothermal-supply"
+    type: "literature"
+    reference: "Eden Project, “Geothermal energy heats the Eden Project in UK first since 1986”, 22 May 2024, first winter and network recipients. https://www.edenproject.com/media-relations/geothermal-energy-heats-the-eden-project-in-uk-first-since-1986"
+    used_for: "Actual delivered heat from one system to multiple separately named beneficiaries. No fuel or emissions defaults or transferable network share."
+  - id: "eden-historic-water"
+    type: "literature"
+    reference: "Eden Project, Sustainability Report 2010/11, PDF p. 32, water sources and use. https://www.edenproject.com/sites/default/files/2021-06/eden-project-sustainability-report-2010-11.pdf"
+    used_for: "Historic operation used rainwater for display planting irrigation and humidification. Site-level values and historic sourcing are not current flow quantities."
+  - id: "eden-living-landscapes"
+    type: "literature"
+    reference: "Eden Project, Director of Horticulture recruitment pack, November 2024, PDF p. 14, horticultural area and role responsibilities. https://www.edenproject.com/sites/default/files/2024-11/Director%20of%20Horticulture%20Nov%202024%20Final.pdf"
+    used_for: "Identifies plant husbandry and separate operating systems/areas at one organisation. No step frequency, growth material/fertiliser recipe or consumption factor."
+  - id: "eden-nursery"
+    type: "literature"
+    reference: "Eden Project, “Growing Point plant nursery”, heat and nursery different output uses. https://www.edenproject.com/projects/nature-and-conservation/growing-point-plant-nursery"
+    used_for: "Replenishment and transfers to multiple garden locations and other uses. No delivered display share or service life inferred."
+  - id: "eden-envelope"
+    type: "literature"
+    reference: "Eden Project, “Architecture”, the Biomes and enclosure specification. https://www.edenproject.com/about-us/architecture"
+    used_for: "Actual ETFE enclosure example for capital inventory applicability. No mandatory material, quantity or useful life."
+  - id: "pef-physical-allocation"
+    type: "method_factor"
+    reference: "European Commission Recommendation (EU) 2021/2279 corrected consolidated version, Annex I §4.5, PDF pp. 87–88. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Subdivide joint production first and use defensible physical relationships for remaining multiple served functions."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:610aaaaf7ab5c86c7c5e294259ea290548946349f807d45c32ae76e7b7873ffa"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8017"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8017
+          line: 60
+          column: 1
+        end:
+          offset: 11842
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Existing botanical display enclosure and a defined public route served by an operator, with connections, living plant inventory, controls and measured operating periods. |\n| starting_condition_role | The existing living display and space are service-enabling stock. Restoration, long-term collections and plant propagation that serve other functions are separately assigned. |\n| product_classification_scope | Actual public admission and ongoing tropical botanical greenhouse display operation |\n| recursive_input_rule | Connect site/provider utilities, horticultural inputs, attributable living stock, controlled climate, collection/treatment systems and capital goods. Track internal recirculation and joint provider processes once. |\n| upstream_dataset_requirement | Match actual supply/cargo and resource region, delivery heat/pumping boundary, watering/plant products, verified building envelope configuration, maintenance periods and waste recipient. |\n| disclosure | State cohort, opening extent, actual admission evidence, operative and closed hours, plant-care beneficiaries, onsite/externally supplied sources, reservoirs and environmental routes, allocation and gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_public_visit | open_and_visit | Begin attributable operating work with display readiness/pre-opening activity and count visits only through actual access to usable display. Record verification of physical entries, closures or restricted parts, ordinary condition and exit window. A park pass, paid add-on or greenhouse marketing description is insufficient to infer entries. | unsd-cpc-botanical-visits, eden-rainforest-display, eden-general-access |\n| boundary_heat | control_climate, share_assets | Separate actual delivered heat from external or shared plants, electrical fans/control and onsite backup. Meter across supply and zone interfaces with actual time and plant origins; exclude retail, offices, education and other non-study served spaces from the eligible measured share. Avoid charging generation and delivered heat twice. | eden-geothermal-supply, pef-physical-allocation |\n| boundary_living_collections | control_climate, care_display | Attribute routine conditioning, preparation, plant care and replacement linked to the visited display even when outside visitor hours. Record independent research, nursery, conservation collections and actual shared activities. Subdivide by responsible areas, species batches or interventions, then allocate any physically joint resource supported by feeder/zone or documented growing-unit measurements. Unknown shares remain unresolved. | eden-living-landscapes, eden-nursery, pef-physical-allocation |\n| boundary_water | care_display, control_climate | Record metered actual rain, mains or other water, treatment, delivery and end fate. Isolate humidification and soil irrigation, drains, storage and recirculation. Link wastewater and waste treatment by observed recipient; measure or estimate actual water vapor and other relevant direct releases on documented physical balances. No source mandates current rainwater use or zero environmental burden. | eden-historic-water, eden-living-landscapes |\n| boundary_assets | share_assets | Include attributable plant stock, building systems, configured enclosure and lifecycle treatment on agreed study scope. Active research-only stock, retail products, long-term conservation-only programmes, commercial nursery outputs, other visitor amenities and independent maintenance not supporting this display remain separate. Justify any base building fabric cutoff. | unsd-cpc-botanical-visits, eden-envelope, eden-nursery, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 203
+              line: 8
+              column: 1
+            end:
+              offset: 263
+              line: 8
+              column: 61
+          text: "# Public visiting at a tropical botanical display greenhouse"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8017
+              line: 60
+              column: 1
+            end:
+              offset: 8038
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32652"
+      family: "allocation"
+      span:
+        start:
+          offset: 32652
+          line: 499
+          column: 1
+        end:
+          offset: 35779
+          line: 508
+          column: 1
+      markdown: "## 7. Allocation and Multifunctionality\n\n| rule_id | Applies to | Rule | Evidence | source_ids |\n| --- | --- | --- | --- | --- |\n| allocate_subdivide | open_and_visit, control_climate, care_display, share_assets | Subdivide public access, plant-display maintenance and separate services by measured feeder, valve, responsible work order and stock batch before sharing common burdens. Keep the metered total and inventory assignments for every participating function. If a physical driver cannot represent the actual common process and its beneficiaries, identify the amount as unallocated and hold the affected comparison. | Matched submeter and work records, stock batches and all-beneficiary ledger | pef-physical-allocation |\n| allocate_delivered_heat | geothermal_heat, grid_climate | Attribute direct heat and electrical branches first. Split common heat by net energy delivered over matched time to the rooms, both greenhouses where relevant, nursery, education and offices. Account for shared distribution losses on a documented network basis. For unmatched branches use a tested physical heat-demand model that reflects actual supplied flow, temperatures, schedules and restrictions. Shared staff/visitor counts or ticket revenue do not determine climate plant heat. | Supply and return enthalpy, zone delivery meters, zone operating schedule, network losses and attribution reconciliation | eden-geothermal-supply, pef-physical-allocation |\n| allocate_display_care | care_display, display_tropical_plant, supply_rainwater | Assign watering, canopy maintenance, environmental protection and replacement to the live display where those operations maintain its public service, including necessary closed hours. Separate independently managed research, conservation holdings, nursery production, crop/retail stock and off-display work. For remaining truly shared work use measured delivered volumes, served growing-space by time under matched care needs, or disjoint logged work units appropriate to the input. Allocate actual nursery activities only through transferred batches, accounting for growing requirements and output to all destinations. | Water branch volumes, bed schedules, plant labels, destination transfers, order records and allocation checks | unsd-cpc-botanical-visits, eden-living-landscapes, eden-nursery, pef-physical-allocation |\n| allocate_gate_and_care_assets | grid_shared_site, etfe_cushion_asset, ventilation_asset, garden_pump_asset | Preserve direct service-zone and equipment attribution first. For genuinely shared loads use actual metered duties, comparable lit route area-time, or measured traffic only where it drives that load. Split plant equipment or fabric by physically served area, air flow, hydraulic duty or another evidenced lifetime basis. If visitor operation and unrelated plant functions share the same space, tag the service duty or duration separately before applying a common physical driver. | Operating modes, body/submeter register, plant specifications, verified useful duty and all-use denominator | eden-envelope, eden-geothermal-supply, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 203
+              line: 8
+              column: 1
+            end:
+              offset: 263
+              line: 8
+              column: 61
+          text: "# Public visiting at a tropical botanical display greenhouse"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32652
+              line: 499
+              column: 1
+            end:
+              offset: 32691
+              line: 499
+              column: 40
+          text: "## 7. Allocation and Multifunctionality"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_55993"
+      family: "validation"
+      span:
+        start:
+          offset: 55993
+          line: 557
+          column: 1
+        end:
+          offset: 58534
+          line: 567
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_visit_boundary | open_and_visit, accepted_greenhouse_visit | Verify actual usable designated indoor live plant display access and documented count controls, with no ticket-holder shortcut. Reject counts of whole-garden sales without verified greenhouse allocation, duplicates, separate guided products, closures, non-qualifying restrictions and staff movements. | unsd-cpc-botanical-visits, eden-rainforest-display, eden-general-access |\n| verify_plant_beneficiaries | care_display, display_tropical_plant, share_assets | Verify plant-stock transactions, normal closed-hours supported display care and positive equivalent lifetime duty. Separately evidence any independent conservation, research, retail production and nursery output serving other facilities. Where inseparable, hold unsupported attribution. | eden-nursery, eden-living-landscapes, eden-envelope, pef-physical-allocation |\n| verify_heat_delivery | geothermal_heat, grid_climate, grid_shared_site | Validate unique output and power meter boundaries, fuel types, delivered heat and all recipients on the matched operating period. Check that common utility losses and provider overlaps are reconciled. No operator headline savings, design figures or temperature advice substitute for actual resource evidence. | eden-geothermal-supply, eden-rainforest-display, pef-physical-allocation |\n| verify_water_recipient | supply_rainwater, supply_mains_display_water, supply_mains_route_water, evaporated_display_water, sewer_drainage, green_prunings, spent_growth_medium | Verify actual source-specific supplies, recirculation, tank and media changes, sewer connection/treatment or actual air/water environmental recipient. Preserve physical bases and any measured emissions. Waste onsite treatment and exported waste treatment are separate. A historic site table or unidentified mass-balance difference does not establish a greenhouse source mix or discharge. | eden-historic-water, eden-living-landscapes, pef-physical-allocation |\n| verify_comparability | results | Require stated and comparable enclosure and plant display type, visitor accessibility and interpretation, seasonal and conditioning scope, operational state, eligible visitors and allocable common services before comparison. Disclose actual visit duration and service conditions as qualifiers when available. | unsd-cpc-botanical-visits, eden-rainforest-display, eden-general-access, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 203
+              line: 8
+              column: 1
+            end:
+              offset: 263
+              line: 8
+              column: 61
+          text: "# Public visiting at a tropical botanical display greenhouse"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 55993
+              line: 557
+              column: 1
+            end:
+              offset: 56015
+              line: 557
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_public_visit"
+      identity_kind: "explicit"
+      unit_id: "normative_8017"
+      source_span:
+        start:
+          offset: 9383
+          line: 75
+          column: 1
+        end:
+          offset: 9844
+          line: 75
+          column: 462
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_heat"
+      identity_kind: "explicit"
+      unit_id: "normative_8017"
+      source_span:
+        start:
+          offset: 9845
+          line: 76
+          column: 1
+        end:
+          offset: 10283
+          line: 76
+          column: 439
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_living_collections"
+      identity_kind: "explicit"
+      unit_id: "normative_8017"
+      source_span:
+        start:
+          offset: 10284
+          line: 77
+          column: 1
+        end:
+          offset: 10851
+          line: 77
+          column: 568
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_water"
+      identity_kind: "explicit"
+      unit_id: "normative_8017"
+      source_span:
+        start:
+          offset: 10852
+          line: 78
+          column: 1
+        end:
+          offset: 11350
+          line: 78
+          column: 499
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_8017"
+      source_span:
+        start:
+          offset: 11351
+          line: 79
+          column: 1
+        end:
+          offset: 11840
+          line: 79
+          column: 490
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_32652"
+      source_span:
+        start:
+          offset: 32781
+          line: 503
+          column: 1
+        end:
+          offset: 33380
+          line: 503
+          column: 600
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_delivered_heat"
+      identity_kind: "explicit"
+      unit_id: "normative_32652"
+      source_span:
+        start:
+          offset: 33381
+          line: 504
+          column: 1
+        end:
+          offset: 34101
+          line: 504
+          column: 721
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_display_care"
+      identity_kind: "explicit"
+      unit_id: "normative_32652"
+      source_span:
+        start:
+          offset: 34102
+          line: 505
+          column: 1
+        end:
+          offset: 35009
+          line: 505
+          column: 908
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_gate_and_care_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_32652"
+      source_span:
+        start:
+          offset: 35010
+          line: 506
+          column: 1
+        end:
+          offset: 35777
+          line: 506
+          column: 768
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_visit_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_55993"
+      source_span:
+        start:
+          offset: 56088
+          line: 561
+          column: 1
+        end:
+          offset: 56534
+          line: 561
+          column: 447
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_plant_beneficiaries"
+      identity_kind: "explicit"
+      unit_id: "normative_55993"
+      source_span:
+        start:
+          offset: 56535
+          line: 562
+          column: 1
+        end:
+          offset: 56986
+          line: 562
+          column: 452
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_heat_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_55993"
+      source_span:
+        start:
+          offset: 56987
+          line: 563
+          column: 1
+        end:
+          offset: 57447
+          line: 563
+          column: 461
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_water_recipient"
+      identity_kind: "explicit"
+      unit_id: "normative_55993"
+      source_span:
+        start:
+          offset: 57448
+          line: 564
+          column: 1
+        end:
+          offset: 58087
+          line: 564
+          column: 640
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_comparability"
+      identity_kind: "explicit"
+      unit_id: "normative_55993"
+      source_span:
+        start:
+          offset: 58088
+          line: 565
+          column: 1
+        end:
+          offset: 58532
+          line: 565
+          column: 445
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8017"
+      source_span:
+        start:
+          offset: 8017
+          line: 60
+          column: 1
+        end:
+          offset: 8038
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8017"
+      source_span:
+        start:
+          offset: 8066
+          line: 64
+          column: 1
+        end:
+          offset: 9310
+          line: 71
+          column: 222
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32652"
+      source_span:
+        start:
+          offset: 32652
+          line: 499
+          column: 1
+        end:
+          offset: 32691
+          line: 499
+          column: 40
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_55993"
+      source_span:
+        start:
+          offset: 55993
+          line: 557
+          column: 1
+        end:
+          offset: 56015
+          line: 557
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:610aaaaf7ab5c86c7c5e294259ea290548946349f807d45c32ae76e7b7873ffa"
+  generated_content_sha256: "sha256:c5b93f6e65290284e051b80ece6b43bd247408e283a0c708dce46082e131e6d3"

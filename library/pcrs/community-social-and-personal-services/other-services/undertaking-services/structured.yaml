@@ -1,10 +1,1211 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "97320"
-  title: "Undertaking services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.other-services.undertaking-services"
+  classification_refs: "CPC 3.0 97320, narrower. Undertaker provides a completed body-present attended funeral ceremony in an existing chapel."
+  covered_products: "Actual arranged attending ceremony, attributable hall and program support, and separately evidenced contracted ordinary custody, preparation and transfer."
+  excluded_products: "Technical interment/exhumation, cremation or cemetery management, memorial products, subsequent ashes handling, embalming, unrelated viewing, reception, aftercare and independent travel."
+  representative_product: "One arranged and completed body-present ceremony in an existing undertaker-operated or controlled chapel, with actual mourners and documented closure."
+  production_route: "Agree ceremony and duty split → arrange actual custody and preparation if supplied → prepare existing chapel → deliver the attended ceremony → close the event and verify contracted handoff to the separately responsible provider."
+  market_state: "Ceremony actually held as arranged and recorded complete. Any included custody transfer has an evidenced handover."
+functional_unit:
+  what: "One arranged funeral ceremony actually provided by the undertaker at an existing chapel, with the deceased present and mourners physically in attendance."
+  how_much: "One item for a completed ceremony with recorded closure. Count one event regardless of attendee count, duration or separate transport legs. Record required in-scope custody or movement separately."
+  how_well: "Verify commissioner-confirmed arrangements, documented actual attendees without personal identifiers, prescribed ceremony elements for the agreed format, the appropriate room and actual completion. When custody is contracted, verify respectful handling and signed or otherwise traced transfer to the responsible receiver. Record material deviations and approval or incomplete state."
+  how_long_or_cycle: "From accepted ceremony preparations and any actually contracted pre-disposition support through actual ceremony and closeout. Extend through contracted handover once; tally ordinary hold times, room use and travel as separate measures, and exclude the external disposition process itself."
+  reference_flow_link: "completed_attended_chapel_funeral"
+system_boundary:
+  rules:
+    - rule_id: existing_attended_chapel_gate
+      applies_to: "completed_attended_chapel_funeral; contracted_funeral_officiant; printed_funeral_program; funeral_pre_service_tea; funeral_pre_service_coffee; funeral_pre_service_drinking_water"
+      rule: "Deliver the actual agreed body-present chapel service with mourners and a verified finish. Include actual required refreshments or materials when part of the selected ceremony. Separate webcast, stand-alone viewing, memorial-only events, catered reception and ceremony delivered at a crematorium or burial site from the selected service."
+      source_ids:
+        - unsd-97320
+        - gseller-chapel
+        - gseller-service
+        - gseller-prices
+        - gseller-attended
+    - rule_id: custody_and_disposition_interface
+      applies_to: "funeral_custody_refrigeration_electricity; funeral_collection_vehicle_km; funeral_hearse_vehicle_km; funeral_purchase_oak_veneer_coffin; funeral_provider_cotton_gown"
+      rule: "Distinguish actual collection, contracted ordinary custody, non-invasive preparation, viewed or placed coffin, ceremony transfer and verified receipt. Do not assign cremation or physical interment to the chapel service merely because the undertaker collected payment or physically delivered the deceased. Keep separately instructed embalming, graveside work and handling of ashes outside."
+      source_ids:
+        - unsd-97320
+        - unsd-97310
+        - gseller-service
+        - gseller-prices
+        - gfg-hinckley
+        - hinckley-cemetery
+        - dignity-price
+        - cma-market
+    - rule_id: bounded_resource_and_care_scope
+      applies_to: "chapel_lighting_electricity; chapel_audio_electricity; chapel_hvac_electricity; chapel_combined_electricity; chapel_purchased_thermal_energy; chapel_lighting_asset_share; existing_chapel_asset_share; funeral_hall_cleaning_water; funeral_hall_surface_cleaner; funeral_chapel_cleaning_wastewater; discarded_coffin_supply_cardboard"
+      rule: "Measure or allocate actual auxiliary facilities, preconditioning and turnover in the eligible use. Keep whole-facility standing demand, other booked activities and third-party service coverage disjoint. Include only actual ordinary waste and measured discharges from this boundary with traced media or receiver. Keep any material distinct emissions or waste streams separately identifiable."
+      source_ids:
+        - gseller-chapel
+        - gfg-hinckley
+        - gseller-prices
+boundary_abstraction:
+  declared_starting_condition: "Undertaker accepts the attended existing-chapel ceremony assignment and establishes the requested program and actual operational responsibilities before disposition."
+  starting_condition_role: "An accepted commission starts attributable work. Physical delivery, actual attendance and validated closure establish output, including documented receiver handoff for any contracted custody."
+  product_classification_scope: "Undertaker-arranged body-present attended funeral ceremony operated in an existing chapel. It does not extend to technical cremation or burial, another provider's own ceremony, cemetery management or optional distinct memorial, embalming and reception services."
+  recursive_input_rule: "Attribute own or procured hall, electricity and heat, qualified ordinary custody and actual transport, ceremony articles, maintenance and the waste actually accepted. Do not repeat product components or supplier scopes."
+  upstream_dataset_requirement: "Match actual venue scope and allocation, observed heat source and electrical feeds, equipment, custody support, verified coffin/garment or paper delivery, ordinary cleaning, actual transport and treatment."
+  disclosure: "Document anonymous case linkage, arrangement and completion, contracted/prepared/delivered variation, attended program, custody and recipient role, actual loads, durations, life basis and waste route."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed attended undertaking ceremony in an existing chapel"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Undertaker and existing chapel"
+    - "confirmed ceremony type and scope"
+    - "actual in-person attendance and completion"
+    - "room preparation and actual occupation"
+    - "ordinary custody duration or excluded provision"
+    - "actual collection and hearse legs"
+    - "contracted handover and independent disposition"
+    - "electrical and thermal supply coverage"
+    - "material procurement use and disposition"
+    - "failures and cancellations or rescheduling."
+reference_flows:
+  []
+measurement_rules:
+  - id: count_completed_attended_ceremony
+    applies_to: "completed_attended_chapel_funeral; contracted_funeral_officiant; printed_funeral_program"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Verify one actual completed ceremony, with actual in-person mourners and deceased present. Identify officiant and paper quantities independently, including actual use and unused stock. Price list, appointment, event length and anticipated attendance cannot establish reference quantity."
+  - id: separate_venue_and_refrigeration_energy
+    applies_to: "chapel_lighting_electricity; chapel_audio_electricity; chapel_hvac_electricity; chapel_combined_electricity; chapel_purchased_thermal_energy; funeral_custody_refrigeration_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh; MJ"
+    rule: "Use actual kWh or evidenced real watts and time and separate site heat source. Use measured delivered heat only where physically purchased or distinctly allocated. Convert 1 kWh = 3.6 MJ only on a matching energy basis. Exclude energy already counted in another measured load or procured service."
+  - id: custody_mobility_and_material_basis
+    applies_to: "funeral_collection_vehicle_km; funeral_hearse_vehicle_km; funeral_purchase_oak_veneer_coffin; funeral_provider_cotton_gown; chapel_lighting_asset_share; existing_chapel_asset_share; funeral_pre_service_tea; funeral_pre_service_coffee; funeral_pre_service_drinking_water; funeral_hall_cleaning_water; funeral_hall_surface_cleaner; funeral_chapel_cleaning_wastewater; discarded_coffin_supply_cardboard"
+    required_property_ref:
+      name: "Distance, items, area, mass and volume"
+      uuid: ""
+    required_unit: "vehicle-km; item; m2; kg; m3"
+    rule: "Report actual non-duplicated vehicle legs, compatible counts and useful-life asset shares, formulation kg and measured supply and output volumes. Human remains move through documented custody and are neither a manufactured reference product nor an inventoried waste."
+process_map:
+  - id: chapel
+    name: "Ceremony arrangement, hall operation and completed event"
+    inclusion: "required"
+    inclusion_condition: "Verify the actual agreed ceremony, attendance and closeout, and physically appropriate room burden and actual support."
+    role: "reference service"
+    quantitative_reference: "per reference flow"
+  - id: custody
+    name: "Attributable pre-disposition custody and ordinary preparation"
+    inclusion: "conditional"
+    inclusion_condition: "Identify care responsibility and actual scope, including optional cold custody, coffin and garment provision."
+    role: "non-invasive custody support"
+    quantitative_reference: "per reference flow"
+  - id: transport
+    name: "Contracted conveyance and independent receiver handoff"
+    inclusion: "conditional"
+    inclusion_condition: "Attribute only actual operated or purchased compatible trip portions and evidenced turnover if contracted."
+    role: "physical transport and custody interface"
+    quantitative_reference: "per reference flow"
+  - id: care
+    name: "Attributable physical housekeeping and separate wastes"
+    inclusion: "conditional"
+    inclusion_condition: "Model actual service preparation, cleaning and verified disposal only within the selected gate."
+    role: "facility care and treatment"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: chapel
+    label: "Ceremony arrangement, hall operation and completed event"
+    inputs:
+      product:
+        - row_id: chapel_lighting_electricity
+          role: "Electricity for funeral chapel lighting"
+          name: "Electricity for funeral chapel lighting"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure disjoint lighting loads actually serving hall preparation, arrivals, ceremony and turnover. If included in the validated combined electricity amount, use that combined row once instead of the child load."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - gseller-chapel
+                - gfg-hinckley
+            ranges: []
+        - row_id: chapel_audio_electricity
+          role: "Electricity for the funeral chapel sound system"
+          name: "Electricity for the funeral chapel sound system"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Identify sound actually used for the agreed program, sound check and shutdown. Separate ordered recording or broadcast scope and record actual terminal and room equipment coverage without repeating included electrical load."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - gseller-chapel
+                - gseller-prices
+            ranges: []
+        - row_id: chapel_hvac_electricity
+          role: "Electricity for funeral chapel heating, ventilation and air conditioning"
+          name: "Electricity for funeral chapel heating, ventilation and air conditioning"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use verified actual electric air conditioning, heat or ventilation at the chapel, including matched conditioning before and after attendance. Keep custody equipment and non-ceremony facilities disjoint. Metered thermal energy is not additional electricity."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - gfg-hinckley
+                - gseller-chapel
+            ranges: []
+        - row_id: chapel_combined_electricity
+          role: "Electricity for combined funeral chapel circuits"
+          name: "Electricity for combined funeral chapel circuits"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use a verified combined metered quantity when dedicated loads cannot be split. Explicitly record coverage of audio, lights, accessible lift and included pre-event beverage service. Put only independently evidenced disjoint loads in other rows."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - gseller-chapel
+                - gfg-hinckley
+            ranges: []
+        - row_id: chapel_purchased_thermal_energy
+          role: "Externally delivered heat for the funeral chapel"
+          name: "Externally delivered heat for the funeral chapel"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include only verified purchased and metered thermal energy and appropriate shared basis for the hall's actual temperature control. Keep actual heat carrier and covered losses explicit. Do not add generated local heat when electricity or fuel supplying it is already counted."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - gfg-hinckley
+                - gseller-chapel
+            ranges: []
+        - row_id: chapel_lighting_asset_share
+          role: "Installed funeral chapel lighting fixture"
+          name: "Installed funeral chapel lighting fixture"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use attributable installed fixture type and compatible lifetime service or operating time. Exclude equipment counted in an inclusive building inventory and identify reusable, changed or retired pieces from records."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - gseller-chapel
+                - gfg-hinckley
+            ranges: []
+        - row_id: existing_chapel_asset_share
+          role: "Existing ceremony chapel building space"
+          name: "Existing ceremony chapel building space"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Use actual measured portion of the existing ceremony facility and compatible whole-life area-time service. Match relevant historic construction/renewal scenario and building system coverage. Exclude venue area serving a different activity and standalone rent already covering the same capital input."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - gseller-chapel
+                - gfg-hinckley
+            ranges: []
+        - row_id: contracted_funeral_officiant
+          role: "Contracted officiant for a completed funeral ceremony"
+          name: "Contracted officiant for a completed funeral ceremony"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include the actual third-party officiant entrusted by the service provider. Verify scoped program, preparatory/onsite roles and whether resources are already in the purchased service. An independently arranged officiant remains outside the provider purchase, and its presence is documented in the quality record."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ceremony
+              source_ids:
+                - gseller-service
+                - gseller-prices
+            ranges: []
+        - row_id: printed_funeral_program
+          role: "Printed funeral order of service"
+          name: "Printed funeral order of service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the actual printed order-of-service run attributable to this ceremony, including reported preparation waste where required, and its supplier, substrate and specifications. Do not count delivered print stock again as raw paper. Keep optional later printing separate."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care_chapel
+              source_ids:
+                - gseller-prices
+            ranges: []
+        - row_id: funeral_pre_service_tea
+          role: "Dry tea for provided pre-ceremony refreshments"
+          name: "Dry tea for provided pre-ceremony refreshments"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only include actual net prepared tea ingredient where the chapel offer covers pre-ceremony refreshment. Use verified unused return and served preparation, not nominal attendance. Separate packaged food, reception and purchased ready beverage boundary."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care_chapel
+              source_ids:
+                - gseller-chapel
+                - gseller-prices
+            ranges: []
+        - row_id: funeral_pre_service_coffee
+          role: "Ground coffee for provided pre-ceremony refreshments"
+          name: "Ground coffee for provided pre-ceremony refreshments"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual consumed type and mass if prepared by the provider. Leave a separately procured ready beverage with its verified provider coverage. Compare unused product and actual waste against dosing records."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care_chapel
+              source_ids:
+                - gseller-chapel
+                - gseller-prices
+            ranges: []
+        - row_id: funeral_pre_service_drinking_water
+          role: "Potable water for provided pre-ceremony drinks"
+          name: "Potable water for provided pre-ceremony drinks"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use actual potable water dispensed for included drinks, keeping water embedded in a purchased ready drink and separately measured cleaning water outside this exchange. Record collected leftovers or preparation waste when material."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care_chapel
+              source_ids:
+                - gseller-chapel
+                - gseller-prices
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_attended_chapel_funeral
+          role: "Completed attended undertaking ceremony in an existing chapel"
+          name: "Completed attended undertaking ceremony in an existing chapel"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one verified completed arranged funeral ceremony with the deceased present and at least one mourner physically attending. Use the approved program and closure and confirm custody handoff where contracted. Extra attendees, online viewers and later committal never multiply the item."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_ceremony
+              source_ids:
+                - unsd-97320
+                - gseller-chapel
+                - gseller-service
+                - gseller-prices
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: custody
+    label: "Attributable pre-disposition custody and ordinary preparation"
+    inputs:
+      product:
+        - row_id: funeral_custody_refrigeration_electricity
+          role: "Electricity for refrigerated funeral custody"
+          name: "Electricity for refrigerated funeral custody"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Where delivered, record real cold equipment meter and necessary standing use. Allocate across all case slots and separately identified services by actual compatible compartment-hours or measured occupancy and state. Stock age, nameplate and generic cold-room duty are not measured energy."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_custody
+              source_ids:
+                - gfg-hinckley
+                - gseller-service
+                - cma-care
+            ranges: []
+        - row_id: funeral_purchase_oak_veneer_coffin
+          role: "Purchased oak-veneered coffin for the funeral"
+          name: "Purchased oak-veneered coffin for the funeral"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use the supplied actual product when shown to be this construction, with matching substrate, lining, handles and supplier coverage. Other confirmed coffin materials need their own suitable identity. A coffin accompanies custody transfer and is not chapel waste, even when final disposition is outside the gate."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_custody
+              source_ids:
+                - gseller-service
+                - gseller-prices
+            ranges: []
+        - row_id: funeral_provider_cotton_gown
+          role: "Provider-supplied cotton dressing gown for the deceased"
+          name: "Provider-supplied cotton dressing gown for the deceased"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Only include a new garment of verified cotton identity issued by the funeral director when contracted and actually used. Customer-provided existing items have their own origin and do not imply a provider purchase. Reassess if the clothing is supplied by a documented complete coffin or care process."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_custody
+              source_ids:
+                - gseller-service
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: transport
+    label: "Contracted conveyance and independent receiver handoff"
+    inputs:
+      product:
+        - row_id: funeral_collection_vehicle_km
+          role: "Actual van collection service under funeral director responsibility"
+          name: "Actual van collection service under funeral director responsibility"
+          flow_type: "product"
+          property_unit: "Distance / vehicle-km"
+          description: "Use actual applicable van leg(s) for moving the deceased initially into contracted care. Verify mode, operation, positioning/return and provider boundary. Treat other vehicle technologies with their measured matching inventory. Do not use a listed radius as a traveled distance."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_trip
+              source_ids:
+                - gseller-service
+                - gseller-prices
+                - cma-market
+            ranges: []
+        - row_id: funeral_hearse_vehicle_km
+          role: "Actual motor hearse service for the chapel funeral and receiver transfer"
+          name: "Actual motor hearse service for the chapel funeral and receiver transfer"
+          flow_type: "product"
+          property_unit: "Distance / vehicle-km"
+          description: "Use actual identified event and relevant receiver legs. Count loaded and attributable empty return once and distinguish a separate passenger limousine service. Stops and third-party receipt document the gate; technical cremation or ground work is outside it."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_trip
+              source_ids:
+                - gseller-service
+                - gseller-prices
+                - hinckley-cemetery
+                - dignity-price
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: care
+    label: "Attributable physical housekeeping and separate wastes"
+    inputs:
+      product:
+        - row_id: funeral_hall_cleaning_water
+          role: "Mains water for attributable chapel and ordinary care cleaning"
+          name: "Mains water for attributable chapel and ordinary care cleaning"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record actual water for in-scope fixture and room cleaning and contracted ordinary care when used, disjoint from the actual drinks line. Allocate shared cleaning across uses and exclude independently provided mortuary care or reception."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care_care
+              source_ids:
+                - gseller-service
+                - gfg-hinckley
+            ranges: []
+        - row_id: funeral_hall_surface_cleaner
+          role: "Cleaner for funeral chapel hard surfaces"
+          name: "Cleaner for funeral chapel hard surfaces"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure actually applied formulated product by job and documented surface identity. Do not infer chemicals or dose from a venue description. Keep preparation or medical products distinct."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care_care
+              source_ids:
+                - gfg-hinckley
+                - gseller-chapel
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: funeral_chapel_cleaning_wastewater
+          role: "Collected wastewater from ordinary funeral chapel cleaning"
+          name: "Collected wastewater from ordinary funeral chapel cleaning"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use verified sewer or defined treatment of actual separately recorded nonhazardous cleaning discharge. Keep any documented different treatment or specialist care liquid separate and use its confirmed route. Do not infer collected wastewater from all purchased water."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care_care
+              source_ids:
+                - gfg-hinckley
+                - gseller-service
+            ranges: []
+        - row_id: discarded_coffin_supply_cardboard
+          role: "Discarded cardboard packaging of a supplied coffin"
+          name: "Discarded cardboard packaging of a supplied coffin"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Count only actual identified cardboard from an included coffin supply if the provider retrieves and sends it to evidenced waste treatment. Verify material and mass. Keep supplier take-back or retained packaging and any foreign materials separate."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care_care
+              source_ids:
+                - gseller-service
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: assign_cases_and_failed_work
+    applies_to: "completed_attended_chapel_funeral; contracted_funeral_officiant; printed_funeral_program; funeral_pre_service_tea; funeral_pre_service_coffee; funeral_pre_service_drinking_water"
+    rule: "Assign individualized records first, including actual preparations and cleanup for cancellations, unaccepted variations, rescheduling and repeated work. Attribute a traceable retry to its later qualifying ceremony once and remove transferred burdens from the original pool. Retain other attributable failed work with the comparable service cohort and disclose failure counts. A canceled event produces no reference item. Price, receipt of deposit and online views are not measures of completed attendance."
+    source_ids:
+      - gseller-service
+      - gseller-prices
+      - gseller-chapel
+      - gseller-disclosure
+  - rule_id: allocate_shared_venue_and_ordinary_custody
+    applies_to: "chapel_lighting_electricity; chapel_audio_electricity; chapel_hvac_electricity; chapel_combined_electricity; chapel_purchased_thermal_energy; funeral_custody_refrigeration_electricity; funeral_hall_cleaning_water; funeral_hall_surface_cleaner; funeral_chapel_cleaning_wastewater"
+    rule: "Use dedicated meter intervals or measured job amounts first. For eligible common building loads use actual physically served zone-time, room occurrence, measured person-time or other matching observation across all served uses. For a shared cold cabinet, attribute variable load by measured duty where possible and allocate necessary common refrigeration over all physically served compatible occupied compartment-hours or a justified alternative, including normal standby. Separate an independently provided cold room and its contracted physical service boundary. No charge shares, licensed room capacity or full premise expenditure is an adequate substitute."
+    source_ids:
+      - gseller-chapel
+      - gfg-hinckley
+      - cma-care
+      - cma-market
+  - rule_id: apportion_chapel_assets_and_mobility
+    applies_to: "chapel_lighting_asset_share; existing_chapel_asset_share; funeral_collection_vehicle_km; funeral_hearse_vehicle_km; funeral_purchase_oak_veneer_coffin; funeral_provider_cotton_gown; discarded_coffin_supply_cardboard"
+    rule: "Use documented size, asset life, historic uses, actual renewal and all relevant beneficiaries. Attribute deadhead and return movement on the actual supported duty; disaggregate shared round trips by leg and actual service activity, across all trips' responsible uses. Count supplied personal items and care materials only once against the matching case, and record any actually unused stock, retained goods and packaging fate. Do not base shares on third-party disposition charges."
+    source_ids:
+      - gseller-service
+      - gseller-prices
+      - gseller-chapel
+      - gfg-hinckley
+      - hinckley-cemetery
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_ceremony
+      process_id: "chapel"
+      flow_role: "actual commissioned attended ceremony and acceptance"
+      record_type: "agreed program, anonymous work order, actual event and signed or equivalent closeout"
+      raw_fields: "case key, provider, actual chapel, confirmation, attendees count and actual presence of the deceased, officiant responsibility, venue format, accepted program and amendments, actual start/end, completion, optional components, cancellation and linked repetition or handoff"
+      collection_method: "Reconcile approved arrangement with evidence of actual event, attendance and completion. Record deviations, actual third-party activities and documented handover as relevant using nonpersonal keys."
+      unit: "item; person; h"
+      frequency: "each ceremony, material change and cancellation or repeat"
+      temporal_coverage: "acceptance through event completion and custody provision when contracted"
+      site_scope: "actual existing chapel and responsible operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "anonymous accepted order, verified actual event record and operator or buyer completion confirmation"
+    - protocol_id: cp_venue
+      process_id: "chapel"
+      flow_role: "disjoint ceremony facility energy and supporting loads"
+      record_type: "circuit and room records, electric/heat meter, actual venue service schedule"
+      raw_fields: "energy source, feeds and scope, actual meter and real-load readings, dates and observed duration of lighting/ventilation/AV/lift or common fixtures, preconditioned and occupied times, turnover, comparable space and all beneficiaries"
+      collection_method: "Meter dedicated electricity and verified delivered external heat. If based on real power use measured draw and corresponding run hours. Mark overlapping total or child feeds, distinguish ambient conditioning before and after, share eligible common fixtures with other timely uses and leave untraceable amounts disclosed."
+      unit: "kWh; MJ; W; h; m²·h; person-h"
+      frequency: "each match-use interval or documented sampled condition"
+      temporal_coverage: "preparations, arrivals, actual ceremony and clean-out, failed or idle periods where attributable"
+      site_scope: "actual chapel, eligible ancillary spaces and evidenced utility provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibrated meter and circuits/fuel scope, separate reception, office or other ceremony loads, actual occupation or area-time"
+    - protocol_id: cp_custody
+      process_id: "custody"
+      flow_role: "ordinary care, coffin/garment supply and actual cold hold"
+      record_type: "accepted custody, activity time log, facility meter, procurement and handoff receipt"
+      raw_fields: "anonymized case/key and room responsibility, ordinary care and actual hold, duration, compatible used slots and units, cold meter and service coverage, actual coffin and dressing materials, declared supplier, documented separate services and handoff"
+      collection_method: "Match times of actual custody entry and release, measured refrigeration or evidence of contracted scope, slot driver and all supported cases, and separately verified purchased items. Do not assume refrigeration for all cases or report sensitive room access details."
+      unit: "item; kg; h; compartment-h; kWh"
+      frequency: "each actual intake, release, operations interval and supplier order"
+      temporal_coverage: "from actual accepted custody through release or verified receiver transfer"
+      site_scope: "contracted operator space or separately identified supplier and actual recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "traceable transfers, actual duty and comparable occupancy, provider coverage, product receipt and any return or material handoff record"
+    - protocol_id: cp_trip
+      process_id: "transport"
+      flow_role: "actual movement under funeral director responsibility"
+      record_type: "actual vehicle work log, supplier movement receipt and anonymized receiving record"
+      raw_fields: "mode and technology, actual individual pickup/arrival/return paths and distances, loaded/unloaded state, vehicle duty and other uses, temporary holding transfer, actual receiver and agreed duty point"
+      collection_method: "Measure actual travelled distance from verified odometer/trip or provider record. Assign real out and return segments including eligible shared duty. Reconcile documented collection and hearse boundaries, outsourced transport coverage, actor and cutoff point."
+      unit: "vehicle-km; h"
+      frequency: "each vehicle segment and transfer"
+      temporal_coverage: "individual collection and ceremony to agreed custody release, including actual attributable return"
+      site_scope: "case pickup, chapel, real provider and receiver route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "physical trip and custody record without unnecessary private identifiers"
+    - protocol_id: cp_assets
+      process_id: "chapel"
+      flow_role: "existing chapel fabric, capital share and planned extensions"
+      record_type: "as-built/observed asset, original and replacement inventory, operator use history"
+      raw_fields: "area and space, asset or party coverage, installation and actual use/renovation history, current and projected compatible useful duty, actual other uses, reuse and end treatment"
+      collection_method: "Check room or fixture coverage follows real inventory and past operation. Capture evidence-backed equivalent functional area or IDs. Distinguish lighting fixture and building coverage before assigning a comparable life-based share."
+      unit: "item; m2; h; m²·h"
+      frequency: "each major improvement or retirement and period reconciliation"
+      temporal_coverage: "full comparable life-duty basis for existing retained assets and current period use"
+      site_scope: "actual operating venue and relevant supporting components"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "surveyed asset, quantity basis, life and maintenance assumptions with source and uncertainty"
+    - protocol_id: cp_care_chapel
+      process_id: "chapel"
+      flow_role: "printed_funeral_program; funeral_pre_service_tea; funeral_pre_service_coffee; funeral_pre_service_drinking_water"
+      record_type: "Ceremony supplies issue and consumption ledger"
+      raw_fields: "Anonymous event ID, actual print, tea, coffee and drinking-water issues, count or measured mass/volume, attendance context, returned stock and provider scope"
+      collection_method: "Trace actual programme and separate refreshments consumed for the ceremony. Reconcile issues and returns by stock/event ID and pass only actual residuals to routine cleanup. Link to the ceremony closeout without duplicating attendance or accepted outputs."
+      unit: "item; kg; L"
+      frequency: "At each purchase or stock receipt, issue of programmes or refreshments, actual consumption and return of unused items for the case"
+      temporal_coverage: "From procurement or opening stock and pre-ceremony preparation to actual use and case closeout, including attributable preparatory issues for a rescheduled or repeated ceremony and documented carryovers"
+      site_scope: "Actual chapel stationery store and issue desk, pre-service refreshment serving point within the ceremony scope, and the supplier delivery or stock-return point"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Anonymous event and stock IDs, itemized supplier and receipt records, actual programme counts and separately measured tea, coffee and water quantities, and issue, return and closing-stock reconciliation. Check provider coverage and link only actual residuals to the matching cleanup record."
+    - protocol_id: cp_care_care
+      process_id: "care"
+      flow_role: "funeral_hall_cleaning_water; funeral_hall_surface_cleaner; funeral_chapel_cleaning_wastewater; discarded_coffin_supply_cardboard"
+      record_type: "Cleaning dose and sorted waste receiver ledger"
+      raw_fields: "Anonymous event/cleaning and material IDs, measured water and formulation dose, wastewater volume/destination, discarded packaging tared mass, actual supplier and receiver coverage"
+      collection_method: "Measure job-specific cleaning inputs and discharges, trace actual segregated cardboard and waste to receivers, reconcile stock/destination against chapel issues and supplier coverage. Keep attributed cleaning and waste distinct from refreshments and supplier-included operations."
+      unit: "L; kg"
+      frequency: "Record each cleaning or repeat cleanup task and actual dose, each wastewater discharge, and each sorted cardboard handoff"
+      temporal_coverage: "From preparation of the attributable care supplies through cleanup and any corrective work to final discharge or collection, reconciling opening, returned and carried-forward stocks at closeout"
+      site_scope: "Actual chapel and eligible on-site care areas, cleaning-water and dosing measurement points, the verified drain and wastewater receiver, and the sorted cardboard pickup or delivery point"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated anonymous work orders, formulation and stock/return records, measured dose and water use, matched drainage volume or documented balance, tared cardboard weights and actual treatment or collection receipts. Reconcile to facility and supplier coverage so refreshments and supplier-included treatment are counted once."
+  calculation_rules:
+    - id: normalize_completed_attended_events
+      applies_to: "completed_attended_chapel_funeral and all eligible attributed exchanges"
+      rule: "N equals qualifying ceremonies actually held and documented complete within the matching service cohort, with the deceased and actual mourners present. Verify the included handoff when the case contract requires it. Split traceable carries, repeats, charge-only and abandoned cases, transferring actual earlier burdens or retained goods once. For N positive divide the accounted attributable quantities by N. With no completed events, record physical burdens and zero output separately."
+      inputs:
+        - cp_ceremony
+        - cp_custody
+        - cp_trip
+        - "eligible matching scope and carryover"
+      output: "one completed ceremony and attributed amounts per completion"
+      source_ids:
+        - gseller-chapel
+        - gseller-service
+        - gseller-prices
+        - gseller-disclosure
+    - id: reconcile_venue_and_custody_energy
+      applies_to: "chapel_lighting_electricity; chapel_audio_electricity; chapel_hvac_electricity; chapel_combined_electricity; chapel_purchased_thermal_energy; funeral_custody_refrigeration_electricity"
+      rule: "Sum disjoint kWh by actual mode and meter, or measured real W multiplied by corresponding hours divided by 1,000. Use compatible separately delivered MJ with matched provider scope and actual distribution evidence. For allocated shared service, multiply eligible residual consumption after direct assignment by the case driver's quantity divided by the same driver summed for all eligible uses, including justified cold-custody compartment-hours. Keep readiness, preparation, closeout and actual holding and cleaning compatible within the selected period. Count verified heat source and delivered energy once."
+      inputs:
+        - cp_venue
+        - cp_custody
+        - cp_ceremony
+        - "parent residual scope and shared drivers"
+      output: "kWh and independently delivered MJ per completed ceremony"
+      source_ids:
+        - gseller-chapel
+        - gfg-hinckley
+        - cma-care
+    - id: sum_actual_director_legs
+      applies_to: "funeral_collection_vehicle_km; funeral_hearse_vehicle_km"
+      rule: "Sum actual distance for each eligible operated leg, including required documented empty positioning and return. For a shared leg assign only the physically justified share across all served activities or cases. Match a purchased vehicle-service data record to the same duty boundary when used. Do not simultaneously count its embodied drives or fuel in the same scope. Keep independent mourner transport outside."
+      inputs:
+        - cp_trip
+        - cp_custody
+        - cp_ceremony
+        - "eligible entrusted driver/route scope"
+      output: "separate collection and hearse vehicle-km per completed ceremony"
+      source_ids:
+        - gseller-service
+        - gseller-prices
+        - hinckley-cemetery
+        - cma-market
+    - id: apportion_existing_asset_use
+      applies_to: "existing_chapel_asset_share; chapel_lighting_asset_share"
+      rule: "For each identified room fabric area or separate installed fixture, multiply the actual area or fixture quantity by the attributable case or period duty divided by its documented compatible whole-life duty across all use. Use actual use or equivalent allocated area-time on the same basis, not residual accounting book value or number of hired seats. Separate actual renewal components from already covered fabric or fixture values. Divide each identified eligible item or area share by N."
+      inputs:
+        - cp_assets
+        - cp_venue
+        - cp_ceremony
+        - "physical scope and comparable lifetime evidence"
+      output: "allocated m2 and item fractions per completed ceremony"
+      source_ids:
+        - gseller-chapel
+        - gfg-hinckley
+    - id: balance_actual_ceremony_materials
+      applies_to: "printed_funeral_program; funeral_pre_service_tea; funeral_pre_service_coffee; funeral_pre_service_drinking_water; funeral_purchase_oak_veneer_coffin; funeral_provider_cotton_gown; funeral_hall_cleaning_water; funeral_hall_surface_cleaner; funeral_chapel_cleaning_wastewater; discarded_coffin_supply_cardboard"
+      rule: "Reconcile receipt and opening stocks with ending usable stock, case issue or physical transfer and any verified adjustments. Reconcile the separately identified consumption stage to used, retained, collected and independently quantified released quantities. Distinguish actual known component inputs and receiver treatment from outsourced complete supplies. Compare actual supply and ordinary wastewater in equal physical boundary with evaporation, retention and other flows; never infer wastewater from all water supplied. Report composition, actual treatment and uncertainty before normalizing by N."
+      inputs:
+        - cp_care_chapel
+        - cp_care_care
+        - cp_custody
+        - cp_ceremony
+        - "actual final receiving inventory"
+      output: "item, kg and m3 per completed ceremony by applicable material and destination"
+      source_ids:
+        - gseller-chapel
+        - gseller-service
+        - gseller-prices
+        - gfg-hinckley
+  data_quality_requirements:
+    - id: actual_completed_with_received_custody
+      applies_to: "completed_attended_chapel_funeral"
+      requirement: "Require actual completed body-present ceremony and mourners, anonymous commissioning, agreed program, actual completed milestones and any contracted receiver acknowledgment. Treat postponement, memorial without body, private viewing, payment-only or separate disposition as a distinct state."
+      evidence: "Accepted arrangements, real event and participant evidence, actual completion confirmation, relevant handoff"
+    - id: closed_reporting_period_and_coverage
+      applies_to: "all venue, custody, transport and care support"
+      requirement: "Report case attendance and venue scope, actual equipment and duty, condition and duration of cold custody when applicable, separate journey legs, water/material stocks and verified waste, with sensitivity for significant common shares and lifetime. Verify supplier coverage and disclose evidentiary gaps."
+      evidence: "Site and equipment records, utility and journey logs, provider scopes and receipt and actual treatment records"
+validation_rules:
+  - rule_id: validate_event_and_handoff
+    applies_to: "completed_attended_chapel_funeral; funeral_collection_vehicle_km; funeral_hearse_vehicle_km; funeral_custody_refrigeration_electricity"
+    rule: "Verify that the selected existing chapel is operated or controlled by the organizing undertaking service, with actual in-person funeral and verified closure. Confirm responsibility of actual custody, transport and separate receiving provider rather than inferring from an itemized invoice. Verify included transfer and reject technical burial or cremation as part of the reference service."
+    source_ids:
+      - unsd-97320
+      - unsd-97310
+      - gseller-chapel
+      - gseller-service
+      - gseller-attended
+      - gseller-prices
+      - cma-market
+      - hinckley-cemetery
+  - rule_id: validate_resources_and_allocation
+    applies_to: "all physically attributed exchanges"
+    rule: "Check disjoint electricity and heat, venue versus non-venue, refrigeration or reception coverage, asset life and actual facility and time bases, transport leg shares, separate care materials and treatment. Reject duplicate retention/removal, assumed costs or times used as physical values, and separate supplier disposition flows intermingled with the event."
+    source_ids:
+      - gseller-chapel
+      - gseller-prices
+      - gfg-hinckley
+      - dignity-price
+      - cma-care
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Attributional model of an actually completed attended body-present ceremony arranged by an undertaker at an existing controlled chapel."
+  allowed_use: "Compare materially compatible event obligations, actual ceremony process and support, venue energy, any ordinary custody, supplier boundary, and handoff."
+  excluded_use: "Direct cremation or burial as an output, cemetery maintenance, separately purchased memorial or hospitality, funeral without attending mourners, stand-alone live stream, embalming, and separate viewing or transport as a complete event."
+  required_metadata: "Real provider, venue, approved program, actual start/end and attendance, undertaken custody and transfer, preparation, useful life, shared facilities and energy allocation, goods and receiving records."
+  required_quality_disclosure: "Rescheduling and failed work, observed versus estimated scope and quantities, supplier separability, custody handover, shared service life and disposition limits, uncertainty and any unresolved exchange identity."
+  update_trigger: "Change in event type, control or location of chapel, entrusted custody, care procedure or transport, included support, independent receiver or material source and treatment."
+data_sources:
+  - id: "unsd-97320"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, p. 533, 97320. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Undertaking includes arrangements, funeral parlour and carriage, and also interment and disinterment. This method covers only an existing-chapel ceremony and attributable support."
+  - id: "unsd-97310"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, p. 533, 97310. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Separately identifies cemetery management and maintenance and cremation."
+  - id: "gseller-disclosure"
+    type: "extension_guidance"
+    reference: "G. Seller & Co Ltd, Disclosure of Interests and terms of business, p. 1. https://g-seller.lon1.digitaloceanspaces.com/page-files/Disclosure-of-Intertest-2026.pdf"
+    used_for: "Company owner disclosure and documented contractual categories. Requires actual accepted order to determine service scope."
+  - id: "gseller-chapel"
+    type: "extension_guidance"
+    reference: "G. Seller, The Barsby Service Chapel, service and event facilities. https://www.gseller.co.uk/arranging-a-funeral/the-barsby-service-chapel"
+    used_for: "Named existing on-site service chapel, sound, accessibility, pre-event tea/coffee and optional separate reception. No operating meter or individual attendance record."
+  - id: "gseller-service"
+    type: "extension_guidance"
+    reference: "G. Seller, The Barsby Service, Professional Services, Preparation & Presentation, Conveyance, Motor Hearse, Personalisation Options and Third-Party Charges. https://www.gseller.co.uk/arranging-a-funeral/the-barsby-service"
+    used_for: "Actual undertaker arrangement, contracted conveyance, coffin choice, ordinary care, distinct rooms, stationery and handoff route. Offered optional items need actual work evidence."
+  - id: "gseller-prices"
+    type: "extension_guidance"
+    reference: "G. Seller, 2026 funeral-services price list, physical pp. 2 and 5, The Barsby Service Chapel and illustrative cremation/burial examples. https://g-seller.lon1.digitaloceanspaces.com/page-files/G-Seller-Price-List-2026.pdf"
+    used_for: "Separates venue and arrangement, pre-service refreshments, actual advertised offerings, officiant, hearse and destination-side providers. Prices and illustrative packages are not foreground life cycle quantities."
+  - id: "gseller-interview"
+    type: "extension_guidance"
+    reference: "Joseph Barsby interview, answer on service chapel and cremation or burial, published by Seker. https://seker.co.uk/interview-with-a-funeral-director-joseph-barsby-g-seller/"
+    used_for: "First-person managing director's account of the undertaking business and its own operated service chapel. No actual work-order reconciliation."
+  - id: "gfg-hinckley"
+    type: "extension_guidance"
+    reference: "Good Funeral Guide, G. Seller (Hinckley), firsthand observance of premises and their operation. https://directory.goodfuneralguide.co.uk/funeral-directors/g-seller/"
+    used_for: "Physical site showing chapel, separate reception, arranging space and prior observed custody/cold-care areas. No actual present-day quantities or universal case route."
+  - id: "gseller-attended"
+    type: "extension_guidance"
+    reference: "G. Seller, Attended Funeral. https://www.gseller.co.uk/arranging-a-funeral/attended-funeral"
+    used_for: "Contrasting attended offering at the burial or cremation event itself, with separate conveyance and viewing. The selected existing chapel route differs."
+  - id: "cma-market"
+    type: "official_guidance"
+    reference: "UK Competition and Markets Authority, Funeral directors and crematorium operators guidance, funeral director and crematorium categories. https://www.gov.uk/government/publications/working-with-the-funerals-market-investigation-order/funeral-directors-and-crematorium-operators-guidance"
+    used_for: "Distinguishes funeral director from crematorium responsibilities and pricing, attendance and third-party services. Provides no specific physical flows or operational numbers."
+  - id: "cma-care"
+    type: "literature"
+    reference: "UK Competition and Markets Authority, The quality of back-of-house funeral director services, physical p. 27, paragraph 63(b). https://assets.publishing.service.gov.uk/media/5e32d27de5274a08ee6ac9d1/Back_of_house_FD_Quality.pdf"
+    used_for: "Examples from operator research describing refrigerated custody. None determines the assessed case's cold-holding, time or measured use."
+  - id: "hinckley-cemetery"
+    type: "official_guidance"
+    reference: "Hinckley & Bosworth Borough Council, About Hinckley Cemetery, Cemetery operator and Cars and parking. https://www.hinckley-bosworth.gov.uk/info/200403/cemeteries/390/about_hinckley_cemetery"
+    used_for: "Council-managed separate burial provider with authorized cemetery control after entry. No case-assigned receipt or universal handoff location assumed."
+  - id: "dignity-price"
+    type: "extension_guidance"
+    reference: "Heart of England Crematorium, operator Price Information, physical p. 1, Other Cremation Fees. https://assets.dignityfunerals.co.uk/cmg-price-list/Heart%20of%20England%20Price%20List.pdf"
+    used_for: "Named crematorium's physical cremation and own chapel are separate offerings and responsibilities. The source does not establish a recipient or fee for any studied funeral."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ecb2cadaf5d51ca98926dd4d308311fb116d559ed0328405720914660c2d9c06"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8408"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8408
+          line: 57
+          column: 1
+        end:
+          offset: 12225
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Undertaker accepts the attended existing-chapel ceremony assignment and establishes the requested program and actual operational responsibilities before disposition. |\n| starting_condition_role | An accepted commission starts attributable work. Physical delivery, actual attendance and validated closure establish output, including documented receiver handoff for any contracted custody. |\n| product_classification_scope | Undertaker-arranged body-present attended funeral ceremony operated in an existing chapel. It does not extend to technical cremation or burial, another provider's own ceremony, cemetery management or optional distinct memorial, embalming and reception services. |\n| recursive_input_rule | Attribute own or procured hall, electricity and heat, qualified ordinary custody and actual transport, ceremony articles, maintenance and the waste actually accepted. Do not repeat product components or supplier scopes. |\n| upstream_dataset_requirement | Match actual venue scope and allocation, observed heat source and electrical feeds, equipment, custody support, verified coffin/garment or paper delivery, ordinary cleaning, actual transport and treatment. |\n| disclosure | Document anonymous case linkage, arrangement and completion, contracted/prepared/delivered variation, attended program, custody and recipient role, actual loads, durations, life basis and waste route. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `existing_attended_chapel_gate` | `completed_attended_chapel_funeral`; `contracted_funeral_officiant`; `printed_funeral_program`; `funeral_pre_service_tea`; `funeral_pre_service_coffee`; `funeral_pre_service_drinking_water` | Deliver the actual agreed body-present chapel service with mourners and a verified finish. Include actual required refreshments or materials when part of the selected ceremony. Separate webcast, stand-alone viewing, memorial-only events, catered reception and ceremony delivered at a crematorium or burial site from the selected service. | `unsd-97320`; `gseller-chapel`; `gseller-service`; `gseller-prices`; `gseller-attended` |\n| `custody_and_disposition_interface` | `funeral_custody_refrigeration_electricity`; `funeral_collection_vehicle_km`; `funeral_hearse_vehicle_km`; `funeral_purchase_oak_veneer_coffin`; `funeral_provider_cotton_gown` | Distinguish actual collection, contracted ordinary custody, non-invasive preparation, viewed or placed coffin, ceremony transfer and verified receipt. Do not assign cremation or physical interment to the chapel service merely because the undertaker collected payment or physically delivered the deceased. Keep separately instructed embalming, graveside work and handling of ashes outside. | `unsd-97320`; `unsd-97310`; `gseller-service`; `gseller-prices`; `gfg-hinckley`; `hinckley-cemetery`; `dignity-price`; `cma-market` |\n| `bounded_resource_and_care_scope` | `chapel_lighting_electricity`; `chapel_audio_electricity`; `chapel_hvac_electricity`; `chapel_combined_electricity`; `chapel_purchased_thermal_energy`; `chapel_lighting_asset_share`; `existing_chapel_asset_share`; `funeral_hall_cleaning_water`; `funeral_hall_surface_cleaner`; `funeral_chapel_cleaning_wastewater`; `discarded_coffin_supply_cardboard` | Measure or allocate actual auxiliary facilities, preconditioning and turnover in the eligible use. Keep whole-facility standing demand, other booked activities and third-party service coverage disjoint. Include only actual ordinary waste and measured discharges from this boundary with traced media or receiver. Keep any material distinct emissions or waste streams separately identifiable. | `gseller-chapel`; `gfg-hinckley`; `gseller-prices` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 154
+              line: 8
+              column: 1
+            end:
+              offset: 223
+              line: 8
+              column: 70
+          text: "# Undertaker-provided attended funeral ceremony in an existing chapel"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8408
+              line: 57
+              column: 1
+            end:
+              offset: 8429
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31335"
+      family: "allocation"
+      span:
+        start:
+          offset: 31335
+          line: 453
+          column: 1
+        end:
+          offset: 34186
+          line: 461
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `assign_cases_and_failed_work` | `completed_attended_chapel_funeral`; `contracted_funeral_officiant`; `printed_funeral_program`; `funeral_pre_service_tea`; `funeral_pre_service_coffee`; `funeral_pre_service_drinking_water` | Assign individualized records first, including actual preparations and cleanup for cancellations, unaccepted variations, rescheduling and repeated work. Attribute a traceable retry to its later qualifying ceremony once and remove transferred burdens from the original pool. Retain other attributable failed work with the comparable service cohort and disclose failure counts. A canceled event produces no reference item. Price, receipt of deposit and online views are not measures of completed attendance. | `gseller-service`; `gseller-prices`; `gseller-chapel`; `gseller-disclosure` |\n| `allocate_shared_venue_and_ordinary_custody` | `chapel_lighting_electricity`; `chapel_audio_electricity`; `chapel_hvac_electricity`; `chapel_combined_electricity`; `chapel_purchased_thermal_energy`; `funeral_custody_refrigeration_electricity`; `funeral_hall_cleaning_water`; `funeral_hall_surface_cleaner`; `funeral_chapel_cleaning_wastewater` | Use dedicated meter intervals or measured job amounts first. For eligible common building loads use actual physically served zone-time, room occurrence, measured person-time or other matching observation across all served uses. For a shared cold cabinet, attribute variable load by measured duty where possible and allocate necessary common refrigeration over all physically served compatible occupied compartment-hours or a justified alternative, including normal standby. Separate an independently provided cold room and its contracted physical service boundary. No charge shares, licensed room capacity or full premise expenditure is an adequate substitute. | `gseller-chapel`; `gfg-hinckley`; `cma-care`; `cma-market` |\n| `apportion_chapel_assets_and_mobility` | `chapel_lighting_asset_share`; `existing_chapel_asset_share`; `funeral_collection_vehicle_km`; `funeral_hearse_vehicle_km`; `funeral_purchase_oak_veneer_coffin`; `funeral_provider_cotton_gown`; `discarded_coffin_supply_cardboard` | Use documented size, asset life, historic uses, actual renewal and all relevant beneficiaries. Attribute deadhead and return movement on the actual supported duty; disaggregate shared round trips by leg and actual service activity, across all trips' responsible uses. Count supplied personal items and care materials only once against the matching case, and record any actually unused stock, retained goods and packaging fate. Do not base shares on third-party disposition charges. | `gseller-service`; `gseller-prices`; `gseller-chapel`; `gfg-hinckley`; `hinckley-cemetery` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 154
+              line: 8
+              column: 1
+            end:
+              offset: 223
+              line: 8
+              column: 70
+          text: "# Undertaker-provided attended funeral ceremony in an existing chapel"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31335
+              line: 453
+              column: 1
+            end:
+              offset: 31375
+              line: 453
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_48410"
+      family: "validation"
+      span:
+        start:
+          offset: 48410
+          line: 492
+          column: 1
+        end:
+          offset: 49736
+          line: 499
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_event_and_handoff` | `completed_attended_chapel_funeral`; `funeral_collection_vehicle_km`; `funeral_hearse_vehicle_km`; `funeral_custody_refrigeration_electricity` | Verify that the selected existing chapel is operated or controlled by the organizing undertaking service, with actual in-person funeral and verified closure. Confirm responsibility of actual custody, transport and separate receiving provider rather than inferring from an itemized invoice. Verify included transfer and reject technical burial or cremation as part of the reference service. | `unsd-97320`; `unsd-97310`; `gseller-chapel`; `gseller-service`; `gseller-attended`; `gseller-prices`; `cma-market`; `hinckley-cemetery` |\n| `validate_resources_and_allocation` | all physically attributed exchanges | Check disjoint electricity and heat, venue versus non-venue, refrigeration or reception coverage, asset life and actual facility and time bases, transport leg shares, separate care materials and treatment. Reject duplicate retention/removal, assumed costs or times used as physical values, and separate supplier disposition flows intermingled with the event. | `gseller-chapel`; `gseller-prices`; `gfg-hinckley`; `dignity-price`; `cma-care` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 154
+              line: 8
+              column: 1
+            end:
+              offset: 223
+              line: 8
+              column: 70
+          text: "# Undertaker-provided attended funeral ceremony in an existing chapel"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 48410
+              line: 492
+              column: 1
+            end:
+              offset: 48432
+              line: 492
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "existing_attended_chapel_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8408"
+      source_span:
+        start:
+          offset: 9986
+          line: 72
+          column: 1
+        end:
+          offset: 10643
+          line: 72
+          column: 658
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "custody_and_disposition_interface"
+      identity_kind: "explicit"
+      unit_id: "normative_8408"
+      source_span:
+        start:
+          offset: 10644
+          line: 73
+          column: 1
+        end:
+          offset: 11386
+          line: 73
+          column: 743
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "bounded_resource_and_care_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_8408"
+      source_span:
+        start:
+          offset: 11387
+          line: 74
+          column: 1
+        end:
+          offset: 12223
+          line: 74
+          column: 837
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_cases_and_failed_work"
+      identity_kind: "explicit"
+      unit_id: "normative_31335"
+      source_span:
+        start:
+          offset: 31448
+          line: 457
+          column: 1
+        end:
+          offset: 32260
+          line: 457
+          column: 813
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_venue_and_ordinary_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_31335"
+      source_span:
+        start:
+          offset: 32261
+          line: 458
+          column: 1
+        end:
+          offset: 33332
+          line: 458
+          column: 1072
+    - pointer: "/allocation_rules/2"
+      rule_id: "apportion_chapel_assets_and_mobility"
+      identity_kind: "explicit"
+      unit_id: "normative_31335"
+      source_span:
+        start:
+          offset: 33333
+          line: 459
+          column: 1
+        end:
+          offset: 34184
+          line: 459
+          column: 852
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_event_and_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_48410"
+      source_span:
+        start:
+          offset: 48505
+          line: 496
+          column: 1
+        end:
+          offset: 49213
+          line: 496
+          column: 709
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_resources_and_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_48410"
+      source_span:
+        start:
+          offset: 49214
+          line: 497
+          column: 1
+        end:
+          offset: 49734
+          line: 497
+          column: 521
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8408"
+      source_span:
+        start:
+          offset: 8408
+          line: 57
+          column: 1
+        end:
+          offset: 8429
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8408"
+      source_span:
+        start:
+          offset: 8457
+          line: 61
+          column: 1
+        end:
+          offset: 9913
+          line: 68
+          column: 218
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31335"
+      source_span:
+        start:
+          offset: 31335
+          line: 453
+          column: 1
+        end:
+          offset: 31375
+          line: 453
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_48410"
+      source_span:
+        start:
+          offset: 48410
+          line: 492
+          column: 1
+        end:
+          offset: 48432
+          line: 492
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ecb2cadaf5d51ca98926dd4d308311fb116d559ed0328405720914660c2d9c06"
+  generated_content_sha256: "sha256:958eaa75c8d997353e9e2ab957d59c7ee6df813d9885f123728d157e0b04b189"

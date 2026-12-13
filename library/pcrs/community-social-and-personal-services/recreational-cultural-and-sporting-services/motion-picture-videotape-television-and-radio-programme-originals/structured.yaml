@@ -1,10 +1,1244 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96123"
-  title: "Motion picture, videotape, television and radio programme originals"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.motion-picture-videotape-television-and-radio-programme-originals"
+  classification_refs: "CPC 3.0 96123, narrower"
+  covered_products: "Own-account digitally captured documentary feature original created for prospective outright sale with its attendant property rights"
+  excluded_products: "Commissioned movies/television/radio, pre-completion acquisition commitments, incomplete projects and rough cuts, licensed uses, footage alone, fiction, archive-only compilation, copies and exhibition"
+  representative_product: "One first completed verified documentary original with picture and assembled soundtrack plus required master components"
+  production_route: "Producer-initiated development → actual original filming and sound acquisition → edit, conform, colour, sound and finish → verify and deposit first completed master"
+  market_state: "First completed master in documented custody, with evidence of producer risk and intended original-and-rights sale independent of actual closing date"
+functional_unit:
+  what: "Complete and place in verified custody one first audiovisual master that embodies an eligible own-account documentary original"
+  how_much: "One title and first approved version, containing its complete picture/sound presentation and required supporting components"
+  how_well: "Actual producer and custodian criteria for picture, soundtrack, synchronization, subtitles where required, integrity and rights documentation"
+  how_long_or_cycle: "Documented own-account development to later of final original approval and verified first master custody, with intervening work included"
+  reference_flow_link: "completed_documentary_original"
+system_boundary:
+  rules:
+    - rule_id: establish_own_account
+      applies_to: "foreground_system_boundary"
+      rule: "Document producer risk and control, contemporaneous whole-original sale objective, other finance/approval obligations and absence of a prior production or acquisition contract for this master. Distinguish preliminary interest, component service procurement, co-production and actual pre-completion ownership obligations. Do not infer the absence of a contract from later acquisition or festival paperwork."
+      source_ids:
+        - unsd-cpc3-film-originals
+        - sundance-unrest-case
+        - sec-documentary-rights-sale
+    - rule_id: make_documentary
+      applies_to: "foreground_system_boundary"
+      rule: "Include story research, access scouting, rights/consent and editorial preparation, attributable field and remote capture of picture and sound, crew and gear movement, ingest, assembly and rework through picture lock, grade and conform, sound edit and mix, actual accessibility components and final quality review. Include actual failed development paths, unused shoots and render repeats that serve the same original."
+      source_ids:
+        - pbs-unrest-interview
+        - bafta-albert-accelerate-2025
+        - oecd-film-originals
+    - rule_id: account_custody
+      applies_to: "foreground_system_boundary"
+      rule: "Document first approved complete master and first verified custody as separate events. Custody may be inside the producer's secure storage or with a designated master repository. Include attributable temporary backup, conformance repair and required first master transfer until both have occurred. A later distributor handoff, market servicing, licence, conversion or ongoing retention after both events is separate."
+      source_ids:
+        - dci-digital-master-142
+        - oecd-film-originals
+    - rule_id: bind_suppliers
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable mains and direct fuel, travel/accommodation, materials, screening utilities, asset equipment use, occupational facilities, and actual waste across all production actors. Use one reconciled inventory for each purchased operation or actor-executed task. Separate downstream cinema playout, replicating or packaging distribution copies, promotion and audience travel/viewing."
+      source_ids:
+        - bafta-albert-accelerate-2025
+        - ec-pef-allocation-2021
+boundary_abstraction:
+  declared_starting_condition: "Producer starts attributable own-account development for an identified documentary project. Declare existing diary, footage, music, equipment and facilities with their provenance."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Digitally captured documentary feature original with first completed version, technical and editorial approval and verified initial master custody, created for full original-and-rights sale without contract manufacture for another actor"
+  recursive_input_rule: "Use a scoped upstream source inventory for externally made picture, independently made score or recording and contracted services when available. Internal new footage remains in this foreground. Link one evidenced attributable share and preserve the boundary between work, clips and carriers."
+  upstream_dataset_requirement: "Match actual equipment, facility, transport, digital services, energy and materials by supply, period, scope and units. Retain missing source inventory as uncertainty; licences do not supply exchange amounts."
+  disclosure: "Declare the role of independent producers, investors, prospective buyers and suppliers, finance/contract chronology, footage genealogy, master components and rights restrictions, custody and cutoff, and excluded downstream stages."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed own-account digital documentary feature original"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "production entity and title ID"
+    - "version and running time"
+    - "field/remote acquisition and sites"
+    - "master picture and sound and subtitle composition"
+    - "own-account role with responsibility and risk"
+    - "financing and any pre-completion obligations"
+    - "dated whole-original sale objective and rights chain"
+    - "producer approval and first verified master custody times"
+    - "initial custody and storage scope"
+    - "source content and supplier attribution"
+reference_flows:
+  []
+measurement_rules:
+  - id: original_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Use cp_master to count the unique title and first accepted master after content approval and verified custody. Retain outtakes, failed renders and revisions in the same project's relevant inventory."
+  - id: record_energy
+    applies_to: "actual electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Keep source, voltage, stage, meter and original kWh. Convert attributable kWh to MJ by multiplying by 3.6. Internal generation and energy drawn from previously charged batteries must reconcile with their actual source."
+  - id: shot_and_device_time
+    applies_to: "production and assets"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Capture equipment states and actual occupation. Separately record filming time, standby, edit, render and archiving. Finished runtime is descriptive and cannot alone indicate any stage energy."
+  - id: custody_units
+    applies_to: "data or physical custody"
+    required_property_ref:
+      name: "Data volume, capacity-time or measured mass"
+      uuid: ""
+    required_unit: "GB, GB·h or kg"
+    rule: "Record actual stored and transferred bytes and actual media mass separately. Declare decimal/binary convention. No generic conversion from bytes or storage-media mass to electricity."
+process_map:
+  - id: develop_original
+    name: "Develop first documentary original"
+    inclusion: "required"
+    inclusion_condition: "Actual independent story development, research, access and preparation"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: acquire_documentary
+    name: "Capture field or remote picture and sound"
+    inclusion: "required"
+    inclusion_condition: "New digital live-action picture, associated sound and related operations"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: finish_original
+    name: "Edit, conform, grade and mix the first master"
+    inclusion: "required"
+    inclusion_condition: "Actual picture, soundtrack, programme components and production finishing"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: secure_original
+    name: "Verify and establish initial master custody"
+    inclusion: "required"
+    inclusion_condition: "Final approved original and verified first custody, including work before the later event"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: develop_original
+    label: "Develop first documentary original"
+    inputs:
+      product:
+        - row_id: development_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Assign actual research, access-planning and location logging workstation load plus attributable shared room power."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - bafta-albert-accelerate-2025
+            ranges: []
+        - row_id: source_diary_footage
+          role: "Existing identified digital video diary clip"
+          name: "Existing identified digital video diary clip"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "For episodes of video originally recorded before the defined film starts, record the independently identified clip, actual chronology and verified attributable original activity if available. Keep footage newly made for this film in foreground."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - unrest-director-kit
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: acquire_documentary
+    label: "Capture field or remote picture and sound"
+    inputs:
+      product:
+        - row_id: capture_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Measure the actual capture and remote coordination load including field battery charging at the supplying point. Reconcile any studio or network provider coverage and keep generator output internal."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - bafta-albert-accelerate-2025
+            ranges: []
+        - row_id: generator_diesel
+          role: "Petroleum diesel"
+          name: "Petroleum diesel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If actually used in a film site generator, reconcile primary fuel supply and generator load records. Link combustion only once and keep the stationary process distinct from vehicle activity."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site
+              source_ids:
+                - bafta-albert-accelerate-2025
+            ranges: []
+        - row_id: crew_train
+          role: "Passenger rail transport service"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Passenger-distance / person·km"
+          description: "Use for actual production-related purchased rail travel. Retain route legs, passenger IDs and attributable round trips and use a compatible upstream service inventory."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trip
+              source_ids:
+                - bafta-albert-accelerate-2025
+            ranges: []
+        - row_id: equipment_van_service
+          role: "Diesel light-van freight service"
+          name: "Diesel light-van freight service"
+          flow_type: "product"
+          property_unit: "Freight movement / tonne·km"
+          description: "For bought gear freight of this mode, record actual payload and loaded sections. Identify empty repositioning or return operation and split only if supplier scope requires it."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trip
+              source_ids:
+                - bafta-albert-accelerate-2025
+            ranges: []
+        - row_id: field_lodging
+          role: "Hotel guest-room lodging service"
+          name: "Hotel guest-room lodging service"
+          flow_type: "product"
+          property_unit: "Occupied room-night / room-night"
+          description: "Where filming causes lodging, record actual occupied room nights and party share. Link a compatible supplier inventory and avoid treating participant travel and accommodation as one exchange."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trip
+              source_ids:
+                - bafta-albert-accelerate-2025
+            ranges: []
+        - row_id: documentary_camera
+          role: "Digital cinema camera body"
+          name: "Digital cinema camera body"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Allocate each owned, borrowed or rented body by traceable use, including rehearsals and unused shots, over supported comparable lifetime use. Confirm optics and rigs included in the upstream kit."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: field_sound_recorder
+          role: "Portable digital audio recorder"
+          name: "Portable digital audio recorder"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "If used for synchronized or separate interview audio, retain recording-kit serial and lifetime share, reconciling any bundled microphone or supplier component."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: remote_interview_display
+          role: "Tablet computer"
+          name: "Tablet computer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "If deployed as a remote interview monitor or guide, attribute actual use and lifetime share on the relevant recording or interviewer side. Account distinct network or endpoint operation only as evidenced."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - pbs-unrest-interview
+            ranges: []
+        - row_id: portable_led_share
+          role: "LED video luminaire"
+          name: "LED video luminaire"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Account for an actual owned or hired light by its appropriate lifetime share. Its current load belongs to capture electricity or the actual generator input."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: generator_fossil_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "If an operated fossil-fuel generator emits this species, use verified carbon balance or direct emissions evidence and avoid repeating the same separate combustion dataset. Screen each other emission separately."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site
+              source_ids:
+                - bafta-albert-accelerate-2025
+            ranges: []
+  - id: finish_original
+    label: "Edit, conform, grade and mix the first master"
+    inputs:
+      product:
+        - row_id: finishing_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include actual edit, sync, colour, sound edit, noise cleanup, render, review and redo loads until approval. Distinguish post-house power already included in supplier coverage."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - bafta-albert-accelerate-2025
+            ranges: []
+        - row_id: edit_workstation_share
+          role: "Digital video editing workstation computer"
+          name: "Digital video editing workstation computer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Allocate the physical edit workstation and supported lifetime maintenance and retirement. Where used to develop, edit and verify, consolidate in one serial ledger."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: licensed_archive_clip
+          role: "Licensed archival moving-image excerpt"
+          name: "Licensed archival moving-image excerpt"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "When used, identify exact excerpt ranges and archived version, record the legal scope separately and use one supported share of upstream original production. Never infer resources from the royalty."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - oecd-film-originals
+            ranges: []
+        - row_id: contract_colour_grade
+          role: "Contract audiovisual colour grading service"
+          name: "Contract audiovisual colour grading service"
+          flow_type: "product"
+          property_unit: "Service time / h"
+          description: "If bought, link actual supplier suite and processing workloads, including rerenders caused by this version. Reconcile infrastructure and energy with the producer’s own ending stages."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - bafta-albert-accelerate-2025
+            ranges: []
+        - row_id: finishing_solid_state_drive
+          role: "External solid-state drive"
+          name: "External solid-state drive"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Account for actual local project storage on this media. Attribute lifetime occupancy for shared and reused drives, or charge a dedicated physically retained drive once if retained with the master."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_solid_state_drive
+          role: "Discarded external solid-state drive"
+          name: "Discarded external solid-state drive"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If retired, record actual discarded drive mass and destination. Deduplicate compatible equipment life-cycle and separately documented waste inventories."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_finishing_ssd_retirement
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+      elementary:
+        []
+  - id: secure_original
+    label: "Verify and establish initial master custody"
+    inputs:
+      product:
+        - row_id: custody_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Measure attributable playback, integrity testing, re-render support and local data handoff until approval and initial custody are both confirmed."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - bafta-albert-accelerate-2025
+            ranges: []
+        - row_id: master_hosted_storage
+          role: "Hosted digital video storage service"
+          name: "Hosted digital video storage service"
+          flow_type: "product"
+          property_unit: "Capacity-time / GB·h"
+          description: "If employed, record only actual project files, copies and separately attributable custody support until both milestones. Identify included network services and exclude later archival operation."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_custody
+              source_ids:
+                - dci-digital-master-142
+            ranges: []
+        - row_id: initial_master_transfer
+          role: "Managed digital video-file transfer service"
+          name: "Managed digital video-file transfer service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "If used to move first original components into designated custody, record actual separate one-to-one data and retries. Exclude distribution DCP traffic and avoid overlapping hosting assignments."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_custody
+              source_ids:
+                - dci-digital-master-142
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_documentary_original
+          role: "Completed own-account digital documentary feature original"
+          name: "Completed own-account digital documentary feature original"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "One verified complete approved documentary original in documented first custody, with retained dated evidence of risk, scope and whole-rights sale objective."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_master
+              source_ids:
+                - oecd-film-originals
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_production
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide by title, shot batch, production log and supplier task where possible. Allocate together only remaining shared physical effort, using traceable on-location use, recorded footage acquisition/production effort, or measured post workload as appropriate. Conserve each pool and document failed projects, outtakes and unused work."
+    source_ids:
+      - bafta-albert-accelerate-2025
+      - ec-pef-allocation-2021
+  - rule_id: single_original
+    applies_to: "foreground_burden_allocation"
+    rule: "Picture, soundtrack, required subtitles, first-custody formats and backup copies associated with this first approved version represent one original. Distinguish an external work used as a component by version and upstream share. Reuse the same creation inventory if later derivative work or a distribution transaction references this original."
+    source_ids:
+      - oecd-film-originals
+      - dci-digital-master-142
+  - rule_id: conserve_asset
+    applies_to: "foreground_burden_allocation"
+    rule: "Attribute equipment manufacture, major repairs and retirement via consistent positive evidenced lifetime hours, uses, occupied capacity-time or equivalent facility driver. Preserve all other beneficiaries and unallocated or unresolved shares. A whole drive transferred into continuing dedicated custody counts once, with its subsequent operation outside the boundary after closure."
+    source_ids:
+      - ec-pef-allocation-2021
+  - rule_id: divide_actor_work
+    applies_to: "foreground_burden_allocation"
+    rule: "Reconcile date, site, itinerary, equipment ID, actor and boundary. Where a supplier includes underlying equipment, studio utilities, travel or render activity, link that supplier exchange or its measured components once. Keep different trip carriers or fuel species separate. Use physical rather than monetary relationships."
+    source_ids:
+      - bafta-albert-accelerate-2025
+      - ec-pef-allocation-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_rights
+      process_id: "develop_original"
+      flow_role: "original eligibility and sale objective"
+      record_type: "producer authority and finance chronology"
+      raw_fields: "dated greenlight, risk owner, governing contracts, commissioner/prospect role, approvals, production obligations, copyright scope and sale intent"
+      collection_method: "Examine executed terms and date-stamped producer records. Document the decision for financing, prospects, work-for-hire, limited licensing and full ownership transfer separately. Record verified absence of an earlier commissioning or acquisition obligation."
+      unit: "document or evidence record"
+      frequency: "at start and each rights or financing change"
+      temporal_coverage: "before production through initial master custody"
+      site_scope: "producer and actual financing/rights actors"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dated plan, executed instruments, project records and confidential evidence reference"
+    - protocol_id: cp_master
+      process_id: "secure_original"
+      flow_role: "completed-original count"
+      record_type: "master manifest and approvals"
+      raw_fields: "title and version, principal duration, components and checksums, QC, producer approval, recorded initial custody, rights decision, discarded status"
+      collection_method: "Verify the first completed version and acceptance. Match recorded picture, sound, optional accessibility components and checksums with the first approved conforming master and its actual custodial receipt or verified in-house custody record."
+      unit: "item"
+      frequency: "each cut, final approval and custody"
+      temporal_coverage: "complete project to both final approval and first custody"
+      site_scope: "production entity and designated initial custodian"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "master manifest, producer/technical signoff and verified receipt/log"
+    - protocol_id: cp_energy
+      process_id: "acquire_documentary"
+      flow_role: "electricity"
+      record_type: "site, interval and device ledgers"
+      raw_fields: "meter parent and end-use, timestamps, site and voltage, kWh, measured device power, operating state, charge source, shared room driver"
+      collection_method: "Map office, shoot, remote unit, suite and initial storage/transfer electricity. Measure circuits and use measured state power multiplied by actual time when necessary. Reconcile grid, local batteries and generators, assigning primary supply once."
+      unit: "kWh, kW, h"
+      frequency: "each interval, shoot and finishing stage"
+      temporal_coverage: "full project and support until both final events, common meter periods included"
+      site_scope: "all actual production actors and sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration, invoice, load log, stage times and meter reconciliation"
+    - protocol_id: cp_trip
+      process_id: "acquire_documentary"
+      flow_role: "location and goods travel"
+      record_type: "schedules, telemetry and invoices"
+      raw_fields: "trip and segment IDs, responsible actor, mode, occupancy, mass hauled, distance, fuel or charge boundary, lodging and empty legs"
+      collection_method: "Join itinerary, camera/crew logs, freight and room invoices. Identify attributable remote-unit and travel movements. Document treatment of co-travel, rentals and supplier-contained trip loads."
+      unit: "km, person·km, tonne·km or room-night"
+      frequency: "each trip, leg and stay"
+      temporal_coverage: "production, reshoots and initial custody support"
+      site_scope: "all actual filming units and providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "movement records, ticket/dispatch, payload and lodging statements"
+    - protocol_id: cp_site
+      process_id: "acquire_documentary"
+      flow_role: "generator_diesel; generator_fossil_co2"
+      record_type: "Generator fuel and emission ledger"
+      raw_fields: "generator ID; opening and closing stock; delivered, returned and combusted fuel; measured kg or L and verified fuel density if needed; timestamp and project; carbon content or matched direct CO₂ and method; other users and stock differences"
+      collection_method: "Reconcile opening stock plus delivered fuel to returns, closing stock, measured losses and fuel combusted. Match the same generator and period to measured fossil CO₂ or an evidenced fuel-carbon balance, document the carbon basis and residual, and attribute fuel and releases to the same scoped job shares. Record supplier diesel production and self-generated electricity separately for scope and avoid a second purchased-electricity exchange."
+      unit: "kg; L"
+      frequency: "each delivery, operating interval and return"
+      temporal_coverage: "attributed field operation and its matched fuel/carbon balance"
+      site_scope: "field generator, fuel supply and release points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "invoices and tank or supply meters, generator logs, documented carbon evidence or direct emissions, reconciled custody and shared loads"
+    - protocol_id: cp_finishing_ssd_retirement
+      process_id: "finish_original"
+      flow_role: "retired_solid_state_drive"
+      record_type: "Retired drive and receiver ledger"
+      raw_fields: "persistent drive/assembly ID, model and configuration; number discarded; net kg, tare, calibration and original mass record; separately handled components; receiver, route and receipt; overlap with equipment and supplier treatment"
+      collection_method: "Join the drive and component record to cp_asset. Weigh the segregated drive net of container, unrelated material and separately treated components, or use traceable net mass for the exact configuration and documented count. Reconcile disjoint component and whole-assembly mass to the actual disposal lot. Verify custody transfer and include treatment only where it is absent from the equipment, component or service-provider inventory."
+      unit: "kg; item"
+      frequency: "each retirement and handoff"
+      temporal_coverage: "recorded drive life and treatment transfer"
+      site_scope: "finishing site and documented receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset and component register, tared weighing or exact-configuration mass evidence, receiver proof and supplier scope reconciliation"
+    - protocol_id: cp_asset
+      process_id: "acquire_documentary"
+      flow_role: "equipment and infrastructure shares"
+      record_type: "serial and facility inventory"
+      raw_fields: "asset and kit ID, model, actual use and mode, estimated and known lifetime totals, repairs, replacement, other users, retirement or retained-media custody"
+      collection_method: "Match component inventories and retained items. Match finishing SSD serial and component IDs to cp_finishing_ssd_retirement, excluding treatment already in equipment or provider inventories. Trace both remote sides and all local devices that serve the same title. Reconcile shared use across other titles and usable lifetimes, and test sensitive forecast assumptions."
+      unit: "item, h, m²·h or GB·h"
+      frequency: "each actual use, repair or retirement"
+      temporal_coverage: "entire asset life and actual project use"
+      site_scope: "all owned, loaned, rented and third-party equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "deployment record, manufacturer/owner data, service/retirement evidence"
+    - protocol_id: cp_supplier
+      process_id: "finish_original"
+      flow_role: "sourced content and purchased operations"
+      record_type: "work orders and source ledger"
+      raw_fields: "actor, source/clip identities, version and range, relevant rights, grade or other finishing scope, service time, equipment/energy/travel boundaries, overlap"
+      collection_method: "Verify which acquisition or finishing operations actually contributed. Match compatible service and source inventories. Assign independently evidenced shares without copying embedded fuel, people movement or equipment."
+      unit: "h, item or verified supplier unit"
+      frequency: "each contract, source asset or service revision"
+      temporal_coverage: "documented film and source activity window"
+      site_scope: "co-producers, remote crew and actual post vendors"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "contracts, clip manifests, operator logs and supplier coverage"
+    - protocol_id: cp_custody
+      process_id: "secure_original"
+      flow_role: "initial custody storage and transfer"
+      record_type: "file and supplier activity logs"
+      raw_fields: "file and checksum, retained bytes and copies, transfer bytes, retries, verified approval and custody timestamps, actor/supplier coverage"
+      collection_method: "Join project file hashes to actual storage intervals and handoff logs. Include corrections and support before the later of master approval and verified first custody. Reconcile local drive, host and managed network boundaries."
+      unit: "GB, GB·h or h"
+      frequency: "each custody interval, upload and verification"
+      temporal_coverage: "active production files through the later event"
+      site_scope: "producer, designated master custodian and provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "check manifest, utilization and provider interface evidence, first receipt"
+  calculation_rules:
+    - id: normalize_title
+      applies_to: "all inventory rows"
+      rule: "N equals the distinct count of qualifying first completed originals in the comparable study group with verified approval, custody and eligibility. N is positive and equals one for one qualifying title. Sum attributable exchange amounts across the matched original cycles and divide by N. Include unused material, retakes and repeats within those title cycles. Record cancelled independent projects separately and disclose any supported allocation of genuinely shared development."
+      inputs:
+        - cp_rights
+        - cp_master
+        - "attributed project totals"
+      output: "quantity per reference flow"
+      source_ids:
+        - oecd-film-originals
+        - ec-pef-allocation-2021
+    - id: stage_electricity
+      applies_to: "development_power, capture_power, finishing_power, custody_power"
+      rule: "For each site and stage, add its disjoint attributable measured load. A residual after subtracting distinct child meter loads is assigned by measured device power × actual use or verified conditioned area-time for comparable support. Reconcile all other uses and losses before applying 3.6 MJ/kWh and normalize_title. Exclude duplicate downstream charging and self-generated output."
+      inputs:
+        - cp_energy
+        - cp_site
+        - "stage meter map"
+      output: "MJ per reference flow by stage"
+      source_ids:
+        - bafta-albert-accelerate-2025
+        - ec-pef-allocation-2021
+        - nist-si-energy
+    - id: physical_asset_life
+      applies_to: "documentary_camera, field_sound_recorder, remote_interview_display, portable_led_share, edit_workstation_share, finishing_solid_state_drive, retired_solid_state_drive"
+      rule: "Multiply the represented physical quantity or matching inventory by evidenced project use divided by supported positive whole-lifetime use in the same unit. Track assigned, remaining and unresolved fractions whose sum equals one. Match realized retirement treatment once or retain an explicitly supported forecast, then apply normalize_title. Retained dedicated physical media has one identified owner and one inventory entry."
+      inputs:
+        - cp_asset
+        - cp_finishing_ssd_retirement
+        - cp_supplier
+        - "actual asset inventory"
+      output: "represented-equivalent asset amount and net retirement kg per reference flow"
+      source_ids:
+        - ec-pef-allocation-2021
+    - id: travel_and_custody
+      applies_to: "crew_train, equipment_van_service, field_lodging, master_hosted_storage, initial_master_transfer"
+      rule: "Derive passenger-distance from actual rider × segment distance, freight movement from actual payload × segment distance, and lodging from used occupied room nights. For digital custody integrate attributable capacity over time and sum transferred bytes separately. Resolve shared legs, transfer retries, energy and overlapping actor coverage before normalize_title."
+      inputs:
+        - cp_trip
+        - cp_custody
+        - cp_supplier
+      output: "distinct activity per reference flow"
+      source_ids:
+        - bafta-albert-accelerate-2025
+        - ec-pef-allocation-2021
+  data_quality_requirements:
+    - id: dq_eligibility
+      applies_to: "own-account original"
+      requirement: "Retain dated non-commission evidence, production risk, whole-property sale objective and all limitations in relevant rights. A late media licence or a completed copy does not provide those facts."
+      evidence: "producer records, contract/rights chronology and master manifest"
+    - id: dq_completion
+      applies_to: "first approved master"
+      requirement: "Inspect actual completeness, synchronization, integrity, version and custody. Reflect rights-bearing original and carrier/component distinctions in linkages."
+      evidence: "signed QC/producer acceptance, technical file record, checksums and first receipt"
+    - id: dq_physical_ledger
+      applies_to: "production resources"
+      requirement: "Verify coordinated unit, range, time, actor, share and disposal, keeping data gaps and unused/off-system load separate. Report uncertainty and lifetime sensitivity."
+      evidence: "actual meters, movement, equipment, supplier and custody records"
+    - id: dq_retirement_ssd
+      applies_to: "retired_solid_state_drive"
+      requirement: "Verify the same persistent drive/component, mass basis and custody transfer across the equipment, waste and provider records. Keep treatment coverage disjoint and use the same lifetime share and positive qualifying-original count."
+      evidence: "cp_finishing_ssd_retirement, cp_asset, cp_supplier, cp_master"
+    - id: dq_reuse
+      applies_to: "pre-existing media and shared production"
+      requirement: "Verify precisely scoped earlier recordings, continuation films and actor boundaries. Match contributor records and technical components across title versions."
+      evidence: "project logs, budgets as scope evidence only, shot logs, source IDs and linked upstream dataset"
+validation_rules:
+  - rule_id: valid_original_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject commissioned work, incomplete title, buyer-imposed pre-completion obligation and unverified own-account or whole-rights sale objective. Do not qualify a title merely from a proposed or completed distribution licence, prospective interest, awarded funding or a file labelled master."
+    source_ids:
+      - unsd-cpc3-film-originals
+      - sundance-unrest-case
+      - sec-documentary-rights-sale
+  - rule_id: valid_title_count
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject zero/duplicate qualifying original counts, unapproved or unverified versions or master copies treated as original. Require actual QC approval and custody evidence, and link full project activity to both events."
+    source_ids:
+      - oecd-film-originals
+      - dci-digital-master-142
+  - rule_id: valid_inventory
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject invalid units, double count of bought and measured operations, unexplained residual, boundary-excluded downstream activity, unfounded lifetime or an asset ledger that fails to conserve fractions. Include all in-scope revisions and energy/travel incurred to close the original."
+    source_ids:
+      - bafta-albert-accelerate-2025
+      - ec-pef-allocation-2021
+  - rule_id: valid_completeness
+    applies_to: "foreground_dataset_conformance"
+    rule: "Report incomplete where actual emissions, untracked consumption, unsupported source-share or missing upstream provider coverage could be material. Document actual absence or an explicitly justified exclusion per applicable study method."
+    source_ids:
+      - ec-pef-allocation-2021
+published_dataset_profile:
+  dataset_role: "Original creation unit process for one eligible own-account completed digital documentary feature"
+  downstream_use: "Connect one attributable title inventory to studies of the original, rights-holder production or documented subsequent exploitation without duplicating stages"
+  allowed_use: "Compare plainly scoped first-completed documentary originals only after aligning production routes, degree of new shooting, delivered version and study limits"
+  excluded_use: "Deem a rights assignment legally valid, model commissioning services, estimate library value, report distribution or exhibition, or infer career or asset lifetime"
+  required_metadata: "Reference qualifiers, contract and rights scope chronology, principal master components, stage/site and contract coverage, cutoff and matched measurement bases"
+  required_quality_disclosure: "Actual resource gaps, alternative providers, attribution uncertainty, reused source shares, noncompletion and supported asset lifetime sensitivity"
+  update_trigger: "Changed ownership scope, verified version or custody corrections, updated key measurement, equipment or work routes, or material change in title coverage"
+data_sources:
+  - id: "unsd-cpc3-film-originals"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p. 522, 96121–96123. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Original for outright sale with attendant property rights, separate from production contracted by others"
+  - id: "sundance-unrest-case"
+    type: "literature"
+    reference: "Sundance Institute, Distribution Case Study: Unrest, Development and Financing and festival deal chronology. https://www.sundance.org/case-studies/creative-distribution/unrest"
+    used_for: "Actual project development and funding and distinct release windows. Does not prove an outright sale objective for Unrest."
+  - id: "pbs-unrest-interview"
+    type: "literature"
+    reference: "PBS Independent Lens, January 4, 2018, Jennifer Brea interview, remote and on-location filming answers. https://www.pbs.org/independentlens/blog/filmmaker-with-chronic-fatigue-investigates-her-own-medical-mystery-in-unrest/"
+    used_for: "Actual self-recorded diary, remote direction and location cinematography workflow; no energy or travel factors"
+  - id: "sec-documentary-rights-sale"
+    type: "literature"
+    reference: "Midnight Movies Entertainment and Lux Digital Pictures, 14 April 2008 Asset Purchase Agreement, SEC-filed Exhibit 10.1, Schedule D Recital A and §§1, 4 and 6. https://www.sec.gov/Archives/edgar/data/1442376/000144237609000017/ex10_1.htm"
+    used_for: "Actual documentary project rights assignment and associated copyright/source material wording. Both projects were partly complete at the time."
+  - id: "oecd-film-originals"
+    type: "official_guidance"
+    reference: "OECD, Handbook on Deriving Capital Measures of Intellectual Property Products (2010), Chapter V, §§32 and 33.3, PDF pp. 151–153. https://www.oecd.org/content/dam/oecd/en/publications/reports/2009/12/handbook-on-deriving-capital-measures-of-intellectual-property-products_g1ghbe74/9789264079205-en.pdf"
+    used_for: "Recognition of completed edited film as the original instead of uncoupled shots or material copies. No valuation applied."
+  - id: "dci-digital-master-142"
+    type: "standard"
+    reference: "Digital Cinema Initiatives, Digital Cinema System Specification 1.4.2, §§3.1.1–3.1.3, PDF pp. 23–24. https://dcss.dcimovies.com/0c0cff34d231b516cb89ae3fad352d5cf37a9515/dcss.pdf"
+    used_for: "Digital source master, picture/audio/subtitle components, and transformation to distribution packages. No universal delivery format implied."
+  - id: "bafta-albert-accelerate-2025"
+    type: "literature"
+    reference: "BAFTA Albert, ACCELERATE 2025, printed pp. 2–3, 12–13, 22–23, 28–29, 32–33 and 42–43. https://baftaalbert.org/wp-content/uploads/2026/04/ACCELERATE-2025-BAFTA-albert-report.pdf"
+    used_for: "Film and TV production energy, travel, materials and waste categories. Sector data mostly self-reported and unaudited; no transferred amounts."
+  - id: "ec-pef-allocation-2021"
+    type: "official_guidance"
+    reference: "Commission Recommendation (EU) 2021/2279 Annex I, §§3.2.1, 4.4.4 and 4.5, corrected PDF pp. 32, 59 and 87. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Functional reference, relevant capital and physical attribution hierarchy"
+  - id: "nist-si-energy"
+    type: "standard"
+    reference: "NIST SP 811, Appendix B.9, Energy (includes Work). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
+    used_for: "Exact kWh-to-MJ conversion"
+  - id: "unrest-director-kit"
+    type: "literature"
+    reference: "Unrest press kit, Director’s Statement, PDF pp. 3–4, May 2017 edition. https://www.thefilmcollaborative.org/films/img/epk/Press_Kit_Unrest_052317.pdf"
+    used_for: "Firsthand account of prior personal video diary developing into film production and actual on-location/remote acquisition. Separate case evidence from eligibility."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:62df2199e5be4b4e4423b8f20fef9be1a623d914b736a1957a3bfbd49affa1e4"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7326"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7326
+          line: 60
+          column: 1
+        end:
+          offset: 10982
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Producer starts attributable own-account development for an identified documentary project. Declare existing diary, footage, music, equipment and facilities with their provenance. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Digitally captured documentary feature original with first completed version, technical and editorial approval and verified initial master custody, created for full original-and-rights sale without contract manufacture for another actor |\n| recursive_input_rule | Use a scoped upstream source inventory for externally made picture, independently made score or recording and contracted services when available. Internal new footage remains in this foreground. Link one evidenced attributable share and preserve the boundary between work, clips and carriers. |\n| upstream_dataset_requirement | Match actual equipment, facility, transport, digital services, energy and materials by supply, period, scope and units. Retain missing source inventory as uncertainty; licences do not supply exchange amounts. |\n| disclosure | Declare the role of independent producers, investors, prospective buyers and suppliers, finance/contract chronology, footage genealogy, master components and rights restrictions, custody and cutoff, and excluded downstream stages. |\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `establish_own_account` | Before linking a dataset to this reference | Document producer risk and control, contemporaneous whole-original sale objective, other finance/approval obligations and absence of a prior production or acquisition contract for this master. Distinguish preliminary interest, component service procurement, co-production and actual pre-completion ownership obligations. Do not infer the absence of a contract from later acquisition or festival paperwork. | unsd-cpc3-film-originals, sundance-unrest-case, sec-documentary-rights-sale |\n| `make_documentary` | Actual development, capture and finishing | Include story research, access scouting, rights/consent and editorial preparation, attributable field and remote capture of picture and sound, crew and gear movement, ingest, assembly and rework through picture lock, grade and conform, sound edit and mix, actual accessibility components and final quality review. Include actual failed development paths, unused shoots and render repeats that serve the same original. | pbs-unrest-interview, bafta-albert-accelerate-2025, oecd-film-originals |\n| `account_custody` | Closing the first reference original | Document first approved complete master and first verified custody as separate events. Custody may be inside the producer's secure storage or with a designated master repository. Include attributable temporary backup, conformance repair and required first master transfer until both have occurred. A later distributor handoff, market servicing, licence, conversion or ongoing retention after both events is separate. | dci-digital-master-142, oecd-film-originals |\n| `bind_suppliers` | Actual shared or outsourced operation | Include attributable mains and direct fuel, travel/accommodation, materials, screening utilities, asset equipment use, occupational facilities, and actual waste across all production actors. Use one reconciled inventory for each purchased operation or actor-executed task. Separate downstream cinema playout, replicating or packaging distribution copies, promotion and audience travel/viewing. | bafta-albert-accelerate-2025, ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 297
+              line: 8
+              column: 70
+          text: "# Own-account digital documentary feature originals for outright sale"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7326
+              line: 60
+              column: 1
+            end:
+              offset: 7347
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27631"
+      family: "allocation"
+      span:
+        start:
+          offset: 27631
+          line: 459
+          column: 1
+        end:
+          offset: 29625
+          line: 468
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_production` | Shared story research, locations, footage or supplier job | Subdivide by title, shot batch, production log and supplier task where possible. Allocate together only remaining shared physical effort, using traceable on-location use, recorded footage acquisition/production effort, or measured post workload as appropriate. Conserve each pool and document failed projects, outtakes and unused work. | bafta-albert-accelerate-2025, ec-pef-allocation-2021 |\n| `single_original` | Components, formats or subsequent use | Picture, soundtrack, required subtitles, first-custody formats and backup copies associated with this first approved version represent one original. Distinguish an external work used as a component by version and upstream share. Reuse the same creation inventory if later derivative work or a distribution transaction references this original. | oecd-film-originals, dci-digital-master-142 |\n| `conserve_asset` | Shared equipment, facility or local media | Attribute equipment manufacture, major repairs and retirement via consistent positive evidenced lifetime hours, uses, occupied capacity-time or equivalent facility driver. Preserve all other beneficiaries and unallocated or unresolved shares. A whole drive transferred into continuing dedicated custody counts once, with its subsequent operation outside the boundary after closure. | ec-pef-allocation-2021 |\n| `divide_actor_work` | Overlapping crew, co-producer, facility, digital or travel supply | Reconcile date, site, itinerary, equipment ID, actor and boundary. Where a supplier includes underlying equipment, studio utilities, travel or render activity, link that supplier exchange or its measured components once. Keep different trip carriers or fuel species separate. Use physical rather than monetary relationships. | bafta-albert-accelerate-2025, ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 297
+              line: 8
+              column: 70
+          text: "# Own-account digital documentary feature originals for outright sale"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27631
+              line: 459
+              column: 1
+            end:
+              offset: 27671
+              line: 459
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_42026"
+      family: "validation"
+      span:
+        start:
+          offset: 42026
+          line: 503
+          column: 1
+        end:
+          offset: 43590
+          line: 512
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `valid_original_scope` | Candidate for this reference | Reject commissioned work, incomplete title, buyer-imposed pre-completion obligation and unverified own-account or whole-rights sale objective. Do not qualify a title merely from a proposed or completed distribution licence, prospective interest, awarded funding or a file labelled master. | unsd-cpc3-film-originals, sundance-unrest-case, sec-documentary-rights-sale |\n| `valid_title_count` | Reference output and version | Reject zero/duplicate qualifying original counts, unapproved or unverified versions or master copies treated as original. Require actual QC approval and custody evidence, and link full project activity to both events. | oecd-film-originals, dci-digital-master-142 |\n| `valid_inventory` | Stage, shared and lifetime records | Reject invalid units, double count of bought and measured operations, unexplained residual, boundary-excluded downstream activity, unfounded lifetime or an asset ledger that fails to conserve fractions. Include all in-scope revisions and energy/travel incurred to close the original. | bafta-albert-accelerate-2025, ec-pef-allocation-2021 |\n| `valid_completeness` | Assertion of complete dataset | Report incomplete where actual emissions, untracked consumption, unsupported source-share or missing upstream provider coverage could be material. Document actual absence or an explicitly justified exclusion per applicable study method. | ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 297
+              line: 8
+              column: 70
+          text: "# Own-account digital documentary feature originals for outright sale"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 42026
+              line: 503
+              column: 1
+            end:
+              offset: 42048
+              line: 503
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "establish_own_account"
+      identity_kind: "explicit"
+      unit_id: "normative_7326"
+      source_span:
+        start:
+          offset: 8823
+          line: 75
+          column: 1
+        end:
+          offset: 9381
+          line: 75
+          column: 559
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "make_documentary"
+      identity_kind: "explicit"
+      unit_id: "normative_7326"
+      source_span:
+        start:
+          offset: 9382
+          line: 76
+          column: 1
+        end:
+          offset: 9942
+          line: 76
+          column: 561
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "account_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7326"
+      source_span:
+        start:
+          offset: 9943
+          line: 77
+          column: 1
+        end:
+          offset: 10468
+          line: 77
+          column: 526
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "bind_suppliers"
+      identity_kind: "explicit"
+      unit_id: "normative_7326"
+      source_span:
+        start:
+          offset: 10469
+          line: 78
+          column: 1
+        end:
+          offset: 10980
+          line: 78
+          column: 512
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_production"
+      identity_kind: "explicit"
+      unit_id: "normative_27631"
+      source_span:
+        start:
+          offset: 27743
+          line: 463
+          column: 1
+        end:
+          offset: 28221
+          line: 463
+          column: 479
+    - pointer: "/allocation_rules/1"
+      rule_id: "single_original"
+      identity_kind: "explicit"
+      unit_id: "normative_27631"
+      source_span:
+        start:
+          offset: 28222
+          line: 464
+          column: 1
+        end:
+          offset: 28675
+          line: 464
+          column: 454
+    - pointer: "/allocation_rules/2"
+      rule_id: "conserve_asset"
+      identity_kind: "explicit"
+      unit_id: "normative_27631"
+      source_span:
+        start:
+          offset: 28676
+          line: 465
+          column: 1
+        end:
+          offset: 29149
+          line: 465
+          column: 474
+    - pointer: "/allocation_rules/3"
+      rule_id: "divide_actor_work"
+      identity_kind: "explicit"
+      unit_id: "normative_27631"
+      source_span:
+        start:
+          offset: 29150
+          line: 466
+          column: 1
+        end:
+          offset: 29623
+          line: 466
+          column: 474
+    - pointer: "/validation_rules/0"
+      rule_id: "valid_original_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_42026"
+      source_span:
+        start:
+          offset: 42120
+          line: 507
+          column: 1
+        end:
+          offset: 42546
+          line: 507
+          column: 427
+    - pointer: "/validation_rules/1"
+      rule_id: "valid_title_count"
+      identity_kind: "explicit"
+      unit_id: "normative_42026"
+      source_span:
+        start:
+          offset: 42547
+          line: 508
+          column: 1
+        end:
+          offset: 42867
+          line: 508
+          column: 321
+    - pointer: "/validation_rules/2"
+      rule_id: "valid_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_42026"
+      source_span:
+        start:
+          offset: 42868
+          line: 509
+          column: 1
+        end:
+          offset: 43267
+          line: 509
+          column: 400
+    - pointer: "/validation_rules/3"
+      rule_id: "valid_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_42026"
+      source_span:
+        start:
+          offset: 43268
+          line: 510
+          column: 1
+        end:
+          offset: 43588
+          line: 510
+          column: 321
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7326"
+      source_span:
+        start:
+          offset: 7326
+          line: 60
+          column: 1
+        end:
+          offset: 7347
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7326"
+      source_span:
+        start:
+          offset: 7375
+          line: 64
+          column: 1
+        end:
+          offset: 8751
+          line: 71
+          column: 248
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27631"
+      source_span:
+        start:
+          offset: 27631
+          line: 459
+          column: 1
+        end:
+          offset: 27671
+          line: 459
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_42026"
+      source_span:
+        start:
+          offset: 42026
+          line: 503
+          column: 1
+        end:
+          offset: 42048
+          line: 503
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:62df2199e5be4b4e4423b8f20fef9be1a623d914b736a1957a3bfbd49affa1e4"
+  generated_content_sha256: "sha256:7c872147f174bdc9a1b71ebd0bcbe4396b2f9df49f25c280fbf03f989e0b7795"

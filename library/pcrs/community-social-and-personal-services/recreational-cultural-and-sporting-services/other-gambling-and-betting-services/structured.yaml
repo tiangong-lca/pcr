@@ -1,10 +1,1017 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96929"
-  title: "Other gambling and betting services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.other-gambling-and-betting-services"
+  classification_refs: "CPC 3.0 96929 Other gambling and betting services (narrower)."
+  covered_products: "Paid one-play one-draw lottery sale completed by a licensed staffed retailer issuing a matching paper ticket."
+  excluded_products: "Online customer purchase, unattended machine, multi-play or multi-draw tickets, scratch-off, printing alone, lottery draw operation and prize handling."
+  representative_product: "One paid single-play single-draw sale at a licensed counter, registered by its central system and delivered on one paper ticket."
+  production_route: "Request and take payment, confirm central registration, print matching ticket, hand it to the customer, and reconcile closure and printing exceptions."
+  market_state: "Completed in-person counter transaction and physical handoff for one future drawing, with matching valid central registration."
+functional_unit:
+  what: "The retail selling service for one paid lottery play for one draw delivered on one matching authorized paper ticket."
+  how_much: "One eligible paid sale. Count each entitlement once after matching confirmed payment, accepted central registration and physical handoff. Count physical print attempts and paper consumption independently."
+  how_well: "Verify eligible place and channel, one play and one draw, issuance for the scheduled draw, and legible usable data aligned with permitted central information and the paid order. Document discrepancies and authorized dispositions. Draw outcomes, win status and prize approval do not assess the sale gate."
+  how_long_or_cycle: "From attributable terminal and stock readiness and handling of the specific request to confirmed payment, central record and actual paper handoff, all reconciled. Include the attributable end-of-shift closing and physical handling required to document and reconcile this sale."
+  reference_flow_link: "paid_draw_ticket_sale"
+system_boundary:
+  rules:
+    - rule_id: b_sale_support
+      applies_to: "Retail printed-sale gate and dependent central support"
+      rule: "Include terminal and printer readiness, counter intake and payment, sales-specific central request and registration, matched physical issuance, routine closure, paper replenishment and authorized handling of sale faults and waste. Log physical energy and materials separately from accepted transaction states."
+      source_ids:
+        - pa-terminal-definitions
+        - pa-ticket-purchase
+        - pa-ticket-validity
+        - pa-retailer-hardware
+    - rule_id: b_other_outputs
+      applies_to: "Separate lottery and store uses"
+      rule: "Distinguish a terminal-backed premises retailer from a customer buying over the web. Keep other games and nonqualifying paper purchases separate as recipients of the shared device. Exclude lottery programme administration, drawing and random draw machinery, prize validation and payout, advertising, customer travel and unrelated shopping. Office logs for the sales stage remain within scope only to the attributable extent."
+      source_ids:
+        - unsd-retail-lottery
+        - pa-terminal-definitions
+        - pa-ticket-validity
+        - pa-retailer-hardware
+    - rule_id: b_replace_scope
+      applies_to: "Ticket replacement and secure paper handling"
+      rule: "Include directly attributable printing defects, retries and deferred issuance correction in the original sales cohort. Keep a replacement responding to a later prize dispute outside the sale activity and never count it as a paid sale merely because new paper is printed. Follow the authorized actual physical hold, return or treatment path, keeping unsuccessful transactions and defective or unsold prints auditable without assuming that a recorded sale has been voided."
+      source_ids:
+        - pa-ticket-purchase
+        - pa-ticket-validity
+boundary_abstraction:
+  declared_starting_condition: "A licensed staffed retail counter with declared game, draw, connected terminal and paper issuance route. Separate common equipment, payment channel and central sales services by actual scope."
+  starting_condition_role: "Available games and authorized terminals enable the sale. The case includes the connected system for recording that sale and required counter and paper operations."
+  product_classification_scope: "In-person paper draw-lottery selling, narrower than CPC 96929."
+  recursive_input_rule: "Link purchased actual paper/printing consumables, equipment, shared shop power, attributable network and center operations and treatment once by physical boundary."
+  upstream_dataset_requirement: "Match paper grade and any coating, printer and payment route, electrical region and time, measured remote service allocation, and authorized secure scrap disposition."
+  disclosure: "State scope coverage for premises, equipment, terminal and central network and ledger; include stock/print state variation, foreseeable rejection and exceptions, waste destinations and uncertainty without disclosing protected codes."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed paid retail sale of a single-play single-draw paper lottery ticket"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Jurisdiction and declared game draw and study period"
+    - "licensed premises and staffed service channel"
+    - "one play one draw one matching paper ticket"
+    - "matched payment and central acceptance state and documented physical handoff"
+    - "device and stock and print technology"
+    - "observed exception and replacement states"
+    - "allocation and treatment coverage."
+reference_flows:
+  []
+measurement_rules:
+  - id: m_sale
+    applies_to: "Eligible reference sale"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Use one confirmed paid single-play single-draw sale with paper handoff and matching central registration. Count print actions, screen accepts, ticket records, settlements and corrections as separate evidence streams."
+  - id: m_ticket_paper
+    applies_to: "Ticket stock and each waste type"
+    required_property_ref:
+      name: "Mass or number of items by exchange"
+      uuid: ""
+    required_unit: "kg or item"
+    rule: "Measure net usable stock and actual scrap separately. Record roll widths and measured per-ticket cut length or measured piece mass if using counts to estimate paper mass. Exclude cores from net ticket substrate and report their own balance."
+  - id: m_power_assets
+    applies_to: "Electricity and installed equipment"
+    required_property_ref:
+      name: "Energy or Number of items by exchange"
+      uuid: ""
+    required_unit: "kWh or item-equivalent"
+    rule: "Use metered or observed mode energy including powered idle and supply switches, and a verified complete all-user life for physical assets. Record technology and sourcing and check vendor inventory scope."
+  - id: m_center
+    applies_to: "Network and computer workloads"
+    required_property_ref:
+      name: "Data quantity or measured processing time"
+      uuid: ""
+    required_unit: "GB or allocated compute-hours"
+    rule: "Use matching provider workloads, never substitute entire lottery turnover or total tickets scanned for sales-specific activity. Keep provider electricity, hosting, storage and network transport coverage distinct."
+process_map:
+  - id: sell_and_issue
+    name: "Operate the counter and issue paper tickets"
+    inclusion: "required"
+    inclusion_condition: "Licensed attended terminal and attributable paper, equipment, payment, electricity and physical issuance."
+    role: "foreground_production"
+    quantitative_reference: "paid_draw_ticket_sale"
+  - id: reconcile_center
+    name: "Process and reconcile central sales support"
+    inclusion: "required"
+    inclusion_condition: "Allocate the actual network and central transaction support necessary for the issued ticket and its resolved release."
+    role: "foreground_production"
+    quantitative_reference: "Attributable central activities per completed eligible sale."
+process_inventory:
+  - id: sell_and_issue
+    label: "Operate the counter and issue paper tickets"
+    inputs:
+      product:
+        - row_id: lottery_ticket_roll
+          role: "Net ticket paper from supply rolls"
+          name: "Net ticket paper from supply rolls"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify actual roll stock grade, construction, width and compatibility with the installed printer. Exclude the core from net substrate. Count a roll's stock only as consumed for the attributed sale group, including startup, retries and lost usable substrate. Keep measurable unused rolls and partial rolls in closing stock or returns. Count suppliers' included packaging and covered transports once."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lottery_ticket_roll
+              source_ids:
+                - pa-ticket-purchase
+                - pa-retailer-hardware
+            ranges: []
+        - row_id: lottery_ribbon
+          role: "Replacement ribbon for ribbon-fed ticket printer"
+          name: "Replacement ribbon for ribbon-fed ticket printer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use only on a measured print route with a separately consumed ribbon. Record device and consumable type, attributable duty and leftover quantity. For a documented thermal or distinct print route model the supplied stock and actual consumables applicable there. Do not add an assumed ribbon or coating."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lottery_ribbon
+              source_ids:
+                - pa-retailer-hardware
+            ranges: []
+        - row_id: lottery_counter_grid
+          role: "Purchased counter electricity for attended terminal printing"
+          name: "Purchased counter electricity for attended terminal printing"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure interval electricity at the actual venue feeding the terminal, printer, payment device and attributable standby/control and counter lighting. Separate circuits serving other categories where possible; log power by idle, active printing, reporting and cashing modes. If the customer sale uses a different verified power source, add its separate appropriate energy exchange."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lottery_counter_grid
+              source_ids:
+                - pa-terminal-definitions
+                - pa-retailer-hardware
+            ranges: []
+        - row_id: lottery_retail_terminal
+          role: "Reusable attended retail lottery terminal"
+          name: "Reusable attended retail lottery terminal"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Attribute observed duty or occupied operational capacity of the exact installed model and covered assemblies over all its uses. The operating provider may be different from the retailer; use physical coverage, service and contract evidence. Count the printer or payment peripheral separately only if outside the terminal bill."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lottery_retail_terminal
+              source_ids:
+                - pa-terminal-definitions
+                - pa-retailer-hardware
+            ranges: []
+        - row_id: lottery_ticket_printer
+          role: "Reusable retail lottery ticket printer"
+          name: "Reusable retail lottery ticket printer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Attribute actual standalone print device component by device-matched total life usage including other lottery products and reporting. Keep starter or replacement assemblies and any included printer in an integrated terminal dataset from overlapping. Nameplate voltage is not energy."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lottery_ticket_printer
+              source_ids:
+                - pa-terminal-definitions
+                - pa-retailer-hardware
+            ranges: []
+        - row_id: lottery_pin_pad
+          role: "Reusable cashless payment PIN pad"
+          name: "Reusable cashless payment PIN pad"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include the attributable installed peripheral for eligible cashless sales, only where used and only outside a purchased payment bundle that already includes it. For cash and unrelated goods assign their actual device use separately. Use configured payment share supported by terminal or accounting logs, without card data."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lottery_pin_pad
+              source_ids:
+                - pa-retailer-hardware
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: paid_draw_ticket_sale
+          role: "Completed paid retail sale of a single-play single-draw paper lottery ticket"
+          name: "Completed paid retail sale of a single-play single-draw paper lottery ticket"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count a separately verified paid unit once with one authorized drawing and one play, central record and actual matching paper delivery. Use opaque reconciled order reference and timestamp evidence. Do not disclose credentials, security markings, play selections, customer or payment data in the study."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paid_draw_ticket_sale
+              source_ids:
+                - unsd-retail-lottery
+                - pa-terminal-definitions
+                - pa-ticket-purchase
+                - pa-ticket-validity
+                - pa-brookville-retail-case
+            ranges: []
+      waste:
+        - row_id: lottery_print_waste
+          role: "Authorized discarded printed draw lottery tickets"
+          name: "Authorized discarded printed draw lottery tickets"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use actual spoiled, unusable or retained prints eventually surrendered to an evidenced authorized waste route. Hold and return under applicable authority coverage until custody/disposal is recorded. Do not treat pending held ticket stock or handed-off customer tickets as the retailer's disposed waste. Exclude unprinted waste and returned core mass."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lottery_print_waste
+              source_ids:
+                - pa-ticket-purchase
+                - pa-ticket-validity
+            ranges: []
+        - row_id: lottery_unused_paper_waste
+          role: "Discarded unprinted lottery paper trimmings"
+          name: "Discarded unprinted lottery paper trimmings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Separate weighed unused unsalvageable stock or unprinted trimmings from returned usable paper and controlled printed records. Match actual substrate and coating and waste operator acceptance before assigning treatment."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lottery_unused_paper_waste
+              source_ids:
+                - pa-ticket-purchase
+                - pa-retailer-hardware
+            ranges: []
+        - row_id: lottery_paper_core_waste
+          role: "Discarded paperboard ticket-roll core"
+          name: "Discarded paperboard ticket-roll core"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record paperboard cores only if actually made from paperboard and discarded by the counter. Count recoverable supplier returns separately; add distinct plastic or other actual material exchange when applicable. Do not add core material twice if embedded in supplied roll packaging."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lottery_paper_core_waste
+              source_ids:
+                - pa-retailer-hardware
+            ranges: []
+      elementary:
+        []
+  - id: reconcile_center
+    label: "Process and reconcile central sales support"
+    inputs:
+      product:
+        - row_id: lottery_central_sale_compute
+          role: "Allocated central compute for point-of-sale lottery registration"
+          name: "Allocated computing service for central lottery point-of-sale registration"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Use provider records of computing duration allocated to sales registrations and their processing such as confirmation, synchronized ledger updates and order reconciliation. Use a matched equipment instance and workload basis where linking hours. Storage for the defined gate, network, payment processing, equipment, power and waste each follow the actual coverage; count embedded components only once. Exclude volumes for online purchases, winning draws and prize approvals."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lottery_central_sale_compute
+              source_ids:
+                - pa-terminal-definitions
+                - pa-ticket-validity
+                - pa-retailer-hardware
+            ranges: []
+        - row_id: lottery_sale_data_transfer
+          role: "Network data transfer attributable to staffed lottery sales"
+          name: "Network data transfer attributable to staffed lottery sales"
+          flow_type: "product"
+          property_unit: "Data quantity / GB"
+          description: "Use measured send and receive loads for eligible sale actions and associated retries, only in directions and boundaries supported by the network dataset. Keep the communications for other retail and lottery functions distinct. If the central registration bundle already contains relevant traffic, add outside transport only where physically distinct and measured."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lottery_sale_data_transfer
+              source_ids:
+                - pa-terminal-definitions
+                - pa-ticket-validity
+                - pa-retailer-hardware
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_terminal
+    applies_to: "Shared retail terminal, counter and peripheral equipment"
+    rule: "Directly assign dedicated equipment, consumed ticket paper and readings before allocating shared circuits, payment devices and area. Use measured active or reserved time, distinct mode energy or an evidenced area-and-time basis for common light where causal. Include all functions in denominators, including other games, scratch-ticket stock, reports, prize payment and ordinary shopping where they use the pool. Allocate branch and parent readings without overlap."
+    source_ids:
+      - pa-terminal-definitions
+      - pa-retailer-hardware
+  - rule_id: a_full_life
+    applies_to: "Installed hardware and replacement parts over all beneficiaries"
+    rule: "Assign a device's verified manufacturing, maintenance and retirement scope by eligible use or reserved capacity-time divided by the corresponding full all-use life. Include past, current and remaining future beneficiaries and estimate the uncertainty of the remainder. Across all users and periods, reconcile the cumulative shares to one at retirement. Within a supplier bundle, add only uncovered documented parts or substitute a fully disjoint reconstruction."
+    source_ids:
+      - pa-retailer-hardware
+  - rule_id: a_center
+    applies_to: "Shared network, payment and central lottery services"
+    rule: "Use individualized provider metering or task trace first. For sales-only operations use measured compute, communication or occupied capacity and partition common fixed duties by causal consumption or reservation across all supported channels or processes. Link a relevant verified provider bundle and fill its uncovered components once, or build a complete disjoint replacement inventory. Match storage time and measured workload; neither fee revenue nor counts including payout requests establish the sales share."
+    source_ids:
+      - pa-terminal-definitions
+      - pa-ticket-validity
+      - pa-retailer-hardware
+  - rule_id: a_exceptions
+    applies_to: "Pending, failed, duplicate/replacement and completed sales"
+    rule: "Assign attributable retries and authorized issuance correction to the original order once. Hold opening and closing pending records to resolve once to the eventual completed or failed group. If estimating ordinary provision through a comparable completed cohort, assign unrecovered burdens of permanently failed orders only when supported by a causal and compatible grouping. Otherwise segregate failed burdens and disclose that they are not normalized into the completed outputs. Do not reclassify a replacement as a paid sale without a genuinely new paid transaction and a complete handoff gate."
+    source_ids:
+      - pa-ticket-purchase
+      - pa-ticket-validity
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_lottery_ticket_roll
+      process_id: "sell_and_issue"
+      flow_role: "lottery_ticket_roll"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Paper specification and receipts, scale/roll mass and core weight, opening/closing and returned lengths or mass, actual print counts/cut lengths and spoilage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_lottery_ribbon
+      process_id: "sell_and_issue"
+      flow_role: "lottery_ribbon"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Installed printer identity, procurement record, actual ribbon changes/cycles, partial stock, provider materials scope"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_lottery_counter_grid
+      process_id: "sell_and_issue"
+      flow_role: "lottery_counter_grid"
+      record_type: "Interval meter or matched device state"
+      raw_fields: "Retail meter/interval, observed device states and runtime, circuited devices or parent meter, mix of sales and other uses, actual grid and charging boundaries"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kWh"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_lottery_retail_terminal
+      process_id: "sell_and_issue"
+      flow_role: "lottery_retail_terminal"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Site, make/identifier, serial or secure asset surrogate, functions, respective measured use, coverage and complete service life"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_lottery_ticket_printer
+      process_id: "sell_and_issue"
+      flow_role: "lottery_ticket_printer"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Printer model and included components; item count, mode or attributable print cycles, expected lifetime and maintenance"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_lottery_pin_pad
+      process_id: "sell_and_issue"
+      flow_role: "lottery_pin_pad"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Installed payment device coverage and model, anonymized activity and mode totals, utilization across sale types, lifetime"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_lottery_print_waste
+      process_id: "sell_and_issue"
+      flow_role: "lottery_print_waste"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Controlled category, reconciled print ledger, held opening/closing mass, authorized physical release and weight, disposition date, treatment coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_lottery_unused_paper_waste
+      process_id: "sell_and_issue"
+      flow_role: "lottery_unused_paper_waste"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Unused and trim categories, scale readings and coating or grade, rolling stock balance and matching destination"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_lottery_paper_core_waste
+      process_id: "sell_and_issue"
+      flow_role: "lottery_paper_core_waste"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Core material and count and sampled mass, supplier returns, whether included in roll, collected waste tickets and actual route"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_paid_draw_ticket_sale
+      process_id: "sell_and_issue"
+      flow_role: "paid_draw_ticket_sale"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Anonymized order surrogate, one play and one draw, accepted central state, actual handoff evidence, payment state, reconciliation, authorized exception or remedy flag"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_lottery_central_sale_compute
+      process_id: "reconcile_center"
+      flow_role: "lottery_central_sale_compute"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Actual provider and instance type, accepted/retried request totals or processing seconds by task, metering period, storage and energy/facility coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "h"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_lottery_sale_data_transfer
+      process_id: "reconcile_center"
+      flow_role: "lottery_sale_data_transfer"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Verified traffic counters, byte unit and transfer path, ownership, state-machine activity allocation and supplier bundle inclusion"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "GB"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+  calculation_rules:
+    - id: c_gate
+      applies_to: "Reference units and reconciliation cutoffs"
+      rule: "Join unique paid order and matched qualified central one-play one-draw record with verified actual handoff, then count once at the point all three are evidenced. Protect confidential identifiers through opaque references and count nonidentifying aggregates. Reconcile each cohort of opening unfinished plus new activity less still-open balances to eventual eligible or failed records, including issued-to-hold or selected secure print statuses. Never count a soft accept, payment alone or a different game replacement as completion."
+      inputs:
+        - cp_paid_draw_ticket_sale
+        - "payment and center status"
+        - "issued paper receipts and actual handoff evidence"
+        - "pending and authorized remedy registers"
+      output: "Positive reconciled qualifying sales, kept separate from raw printed counts"
+      source_ids:
+        - pa-terminal-definitions
+        - pa-ticket-purchase
+        - pa-ticket-validity
+        - pa-brookville-retail-case
+    - id: c_paper
+      applies_to: "Ticket paper stock and separate waste materials"
+      rule: "Reconcile opening plus received net substrate mass less closing usable stock and unused supplier returns to delivered substrate, actual classified trim and printed rejects, net changes in printed hold, and documented other accountable loss or discrepancy. Derive net cut mass from verified width, length and basis weight or from weighed matching sample when mass not logged. Cross-check printed signaled counts against actual pieces and yield once. Track and balance roll cores by material independently."
+      inputs:
+        - cp_lottery_ticket_roll
+        - cp_lottery_print_waste
+        - cp_lottery_unused_paper_waste
+        - cp_lottery_paper_core_waste
+        - "stock and disposal records"
+      output: "Physically reconciled quantities by condition, treatment and timing cohort"
+      source_ids:
+        - pa-ticket-purchase
+        - pa-ticket-validity
+        - pa-retailer-hardware
+    - id: c_energy
+      applies_to: "Electric and remote sales services"
+      rule: "Use interval meter difference or sum measured mode power multiplied by times, resolving meter hierarchy. Allocate matched sales, reporting, prize and other loads across their actual beneficiaries. Use supplier-covered energy within a complete remote service, or measured electrical and facility portions in a full matched reconstruction, but do not recount the same compute or network service with energy it embeds."
+      inputs:
+        - cp_lottery_counter_grid
+        - cp_lottery_central_sale_compute
+        - cp_lottery_sale_data_transfer
+        - "mode power and duration"
+        - "provider supply-share records"
+      output: "Cohort physical energy or nonoverlapping matched remote service"
+      source_ids:
+        - pa-terminal-definitions
+        - pa-retailer-hardware
+    - id: c_normalize
+      applies_to: "All attributed foreground exchanges"
+      rule: "After comparing material, electricity, equipment and service coverage, divide each closed and attributed cohort quantity once by qualifying paid sales in that same group. Disclose included rejected work and explain differences between units sold, tickets printed, closed central records and actions in the period. A nonpositive or unverifiable denominator yields no per-sale result."
+      inputs:
+        - "Cohort inventories"
+        - "positive accepted sale count and allocation and balance records"
+      output: "Attributed quantity per reference flow"
+      source_ids:
+        - unsd-retail-lottery
+        - pa-terminal-definitions
+        - pa-ticket-purchase
+        - pa-ticket-validity
+  data_quality_requirements:
+    - id: q_gate_state
+      applies_to: "Payment, central and paperwork evidence"
+      requirement: "Retain matched approved records, anonymous delivery observations or reconciliations showing these gates separately, not screenshots of secure ticket details. Document sampling or allocation and unresolved event rate."
+      evidence: "Auditable context-preserving summaries, exceptions and dated records"
+    - id: q_print_material
+      applies_to: "Printer supply and material composition"
+      requirement: "Verify actual printer and consumed paper and waste in the modeled location/range. Do not infer the printer action, paper coating, retailer material mass or actual equipment electricity from the official terminal model example."
+      evidence: "Site observation, material documentation, equipment/roll inventory, measured energy and local treatment audit"
+    - id: q_centre
+      applies_to: "Remote supply and inventory coverage"
+      requirement: "Require provider or service-account logs that separate covered sales registration from common store support, draw computation, prize service and the remote online channel. If data are missing, flag scope and uncertainty instead of using gross transaction sales as electricity."
+      evidence: "Provider coverage documentation and traced measured workload allocation"
+validation_rules:
+  - rule_id: v_gate
+    applies_to: "Reference eligibility and output closure"
+    rule: "Check one paid single-play single-draw and matching accepted central record and physical handoff. Validate disposition of duplicate print, erroneous print, pending and correction separately; a later authorized award/payment outcome does not determine an earlier sale's inventory. Restrict assertion of jurisdiction-specific rules to documented coverage."
+    source_ids:
+      - pa-terminal-definitions
+      - pa-ticket-purchase
+      - pa-ticket-validity
+      - pa-brookville-retail-case
+  - rule_id: v_balance
+    applies_to: "Observed exchanges and shared service allocations"
+    rule: "Check paper and core segregation, pending secure tickets and actual waste custody; check assumptions about printer stock, device composition and lifetime all-user shares; measure event-period mode/idle power and ensure equivalent central/data/payment systems counted once by terms. Keep compatible measurement evidence."
+    source_ids:
+      - pa-terminal-definitions
+      - pa-ticket-purchase
+      - pa-ticket-validity
+      - pa-retailer-hardware
+  - rule_id: v_compare
+    applies_to: "Comparison, traceability and confidentiality"
+    rule: "Compare only in equivalent declared game-draw selling conditions, with compatible print/articles, actual burden scope, outcome-independent delivery, periods, exceptional treatment and shared facilities. Disclose missing binding or data. Do not export credentials, validation strings, full customer identifiers or confidential program logic."
+    source_ids:
+      - unsd-retail-lottery
+      - pa-terminal-definitions
+      - pa-ticket-purchase
+      - pa-ticket-validity
+      - pa-retailer-hardware
+      - pa-brookville-retail-case
+published_dataset_profile:
+  dataset_role: "Candidate unit process for completed in-person single-play single-draw paper ticket sale."
+  downstream_use: "Link one eligible terminal selling service into a compatible lottery retail study."
+  required_metadata: "Jurisdiction, game/draw, physical staffed terminal, actual stock and equipment, three matched gate records, sale-period coverage, relevant remote operations and treatment."
+  required_quality_disclosure: "Issued vs recorded and handed-off, real measured inputs vs allocation, unresolved quantities or UUIDs, no implied transfer of neighboring services."
+  allowed_use: "Completed single paid draw entry physically issued and handed over in the declared licensed retail channel."
+  excluded_use: "Multi-play, multi-draw, online or unattended output, scratch-off services, independent ticket printing, draw and prize operations."
+  update_trigger: "Changes in jurisdictional route, payment or central registration rule, paper or printing system, or material device and coverage."
+data_sources:
+  - id: "unsd-retail-lottery"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, PDF p. 529, subclass 96929](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Includes selling services of lotteries. Only the declared retail paper-ticket subset is modelled."
+  - id: "pa-terminal-definitions"
+    type: "official_guidance"
+    reference: "[61 Pa. Code §875.3, Definitions for central system, retailer, play and terminal-based ticket](https://www.pacodeandbulletin.gov/secure/pacode/data/061/chapter875/s875.3.html)"
+    used_for: "Distinguishes authorized physical retailer, centralized registration, a play and a ticket with possibly multiple plays. It does not require the one-play study limit."
+  - id: "pa-ticket-purchase"
+    type: "official_guidance"
+    reference: "[61 Pa. Code §875.8(a)–(c), Terminal-based lottery game purchase and ticket characteristics](https://www.pacodeandbulletin.gov/secure/pacode/data/061/chapter875/s875.8.html)"
+    used_for: "Printed ticket sale evidence and printed-error non-cancellation within Pennsylvania. No universal cancellation or secure disposal rule inferred."
+  - id: "pa-ticket-validity"
+    type: "official_guidance"
+    reference: "[61 Pa. Code §875.10(a)(5),(8),(10) and (b)(1)–(3), Ticket validation and requirements](https://www.pacodeandbulletin.gov/secure/pacode/data/061/chapter875/s875.10.html)"
+    used_for: "Licensed issue, matching pre-draw record and processability, distinction from authorized replacement and downstream prize validation. No confidential mechanism used."
+  - id: "pa-retailer-hardware"
+    type: "official_guidance"
+    reference: "[Pennsylvania Lottery Retailer Equipment Quick Reference Guide, PDF p. 1, WAVE 8 Terminal and Peripherals](https://www.palottery.pa.gov/PaLotteryWebSite/media/Retailer-Documents/QRG/Retailer-Equipment_QRG_10-31-2025.pdf)"
+    used_for: "Local example provides distinct printer, terminal and other-use equipment evidence. No listed dimensions, voltage, paper type or environmental coefficient assumed."
+  - id: "pa-brookville-retail-case"
+    type: "literature"
+    reference: "[Pennsylvania Lottery SalesMaker Summer 2025, PDF p. 5, Making Waves / Treasure Hunt](https://www.palottery.pa.gov/PaLotteryWebSite/media/Retailer-Documents/News/SalesMaker_Summer2025.pdf)"
+    used_for: "Observed draw ticket sold through named Brookville premises. Neither ticket configuration, completed gate records nor measured resources are verified by the story."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b6f7000f8763b8c485d1eba851e6949e51decc03d029a31adfe8d2330846d492"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6467"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6467
+          line: 58
+          column: 1
+        end:
+          offset: 9409
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A licensed staffed retail counter with declared game, draw, connected terminal and paper issuance route. Separate common equipment, payment channel and central sales services by actual scope. |\n| starting_condition_role | Available games and authorized terminals enable the sale. The case includes the connected system for recording that sale and required counter and paper operations. |\n| product_classification_scope | In-person paper draw-lottery selling, narrower than CPC 96929. |\n| recursive_input_rule | Link purchased actual paper/printing consumables, equipment, shared shop power, attributable network and center operations and treatment once by physical boundary. |\n| upstream_dataset_requirement | Match paper grade and any coating, printer and payment route, electrical region and time, measured remote service allocation, and authorized secure scrap disposition. |\n| disclosure | State scope coverage for premises, equipment, terminal and central network and ledger; include stock/print state variation, foreseeable rejection and exceptions, waste destinations and uncertainty without disclosing protected codes. |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_sale_support | Retail printed-sale gate and dependent central support | Include terminal and printer readiness, counter intake and payment, sales-specific central request and registration, matched physical issuance, routine closure, paper replenishment and authorized handling of sale faults and waste. Log physical energy and materials separately from accepted transaction states. | pa-terminal-definitions; pa-ticket-purchase; pa-ticket-validity; pa-retailer-hardware |\n| b_other_outputs | Separate lottery and store uses | Distinguish a terminal-backed premises retailer from a customer buying over the web. Keep other games and nonqualifying paper purchases separate as recipients of the shared device. Exclude lottery programme administration, drawing and random draw machinery, prize validation and payout, advertising, customer travel and unrelated shopping. Office logs for the sales stage remain within scope only to the attributable extent. | unsd-retail-lottery; pa-terminal-definitions; pa-ticket-validity; pa-retailer-hardware |\n| b_replace_scope | Ticket replacement and secure paper handling | Include directly attributable printing defects, retries and deferred issuance correction in the original sales cohort. Keep a replacement responding to a later prize dispute outside the sale activity and never count it as a paid sale merely because new paper is printed. Follow the authorized actual physical hold, return or treatment path, keeping unsuccessful transactions and defective or unsold prints auditable without assuming that a recorded sale has been voided. | pa-ticket-purchase; pa-ticket-validity |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 8
+              column: 1
+            end:
+              offset: 260
+              line: 8
+              column: 63
+          text: "# Attended retail terminal sale of a paper draw-lottery ticket"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6467
+              line: 58
+              column: 1
+            end:
+              offset: 6488
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21579"
+      family: "allocation"
+      span:
+        start:
+          offset: 21579
+          line: 286
+          column: 1
+        end:
+          offset: 24224
+          line: 295
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_terminal | Shared retail terminal, counter and peripheral equipment | Directly assign dedicated equipment, consumed ticket paper and readings before allocating shared circuits, payment devices and area. Use measured active or reserved time, distinct mode energy or an evidenced area-and-time basis for common light where causal. Include all functions in denominators, including other games, scratch-ticket stock, reports, prize payment and ordinary shopping where they use the pool. Allocate branch and parent readings without overlap. | pa-terminal-definitions; pa-retailer-hardware |\n| a_full_life | Installed hardware and replacement parts over all beneficiaries | Assign a device's verified manufacturing, maintenance and retirement scope by eligible use or reserved capacity-time divided by the corresponding full all-use life. Include past, current and remaining future beneficiaries and estimate the uncertainty of the remainder. Across all users and periods, reconcile the cumulative shares to one at retirement. Within a supplier bundle, add only uncovered documented parts or substitute a fully disjoint reconstruction. | pa-retailer-hardware |\n| a_center | Shared network, payment and central lottery services | Use individualized provider metering or task trace first. For sales-only operations use measured compute, communication or occupied capacity and partition common fixed duties by causal consumption or reservation across all supported channels or processes. Link a relevant verified provider bundle and fill its uncovered components once, or build a complete disjoint replacement inventory. Match storage time and measured workload; neither fee revenue nor counts including payout requests establish the sales share. | pa-terminal-definitions; pa-ticket-validity; pa-retailer-hardware |\n| a_exceptions | Pending, failed, duplicate/replacement and completed sales | Assign attributable retries and authorized issuance correction to the original order once. Hold opening and closing pending records to resolve once to the eventual completed or failed group. If estimating ordinary provision through a comparable completed cohort, assign unrecovered burdens of permanently failed orders only when supported by a causal and compatible grouping. Otherwise segregate failed burdens and disclose that they are not normalized into the completed outputs. Do not reclassify a replacement as a paid sale without a genuinely new paid transaction and a complete handoff gate. | pa-ticket-purchase; pa-ticket-validity |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 8
+              column: 1
+            end:
+              offset: 260
+              line: 8
+              column: 63
+          text: "# Attended retail terminal sale of a paper draw-lottery ticket"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21579
+              line: 286
+              column: 1
+            end:
+              offset: 21619
+              line: 286
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35986"
+      family: "validation"
+      span:
+        start:
+          offset: 35986
+          line: 331
+          column: 1
+        end:
+          offset: 37601
+          line: 339
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_gate | Reference eligibility and output closure | Check one paid single-play single-draw and matching accepted central record and physical handoff. Validate disposition of duplicate print, erroneous print, pending and correction separately; a later authorized award/payment outcome does not determine an earlier sale's inventory. Restrict assertion of jurisdiction-specific rules to documented coverage. | pa-terminal-definitions; pa-ticket-purchase; pa-ticket-validity; pa-brookville-retail-case |\n| v_balance | Observed exchanges and shared service allocations | Check paper and core segregation, pending secure tickets and actual waste custody; check assumptions about printer stock, device composition and lifetime all-user shares; measure event-period mode/idle power and ensure equivalent central/data/payment systems counted once by terms. Keep compatible measurement evidence. | pa-terminal-definitions; pa-ticket-purchase; pa-ticket-validity; pa-retailer-hardware |\n| v_compare | Comparison, traceability and confidentiality | Compare only in equivalent declared game-draw selling conditions, with compatible print/articles, actual burden scope, outcome-independent delivery, periods, exceptional treatment and shared facilities. Disclose missing binding or data. Do not export credentials, validation strings, full customer identifiers or confidential program logic. | unsd-retail-lottery; pa-terminal-definitions; pa-ticket-purchase; pa-ticket-validity; pa-retailer-hardware; pa-brookville-retail-case |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 8
+              column: 1
+            end:
+              offset: 260
+              line: 8
+              column: 63
+          text: "# Attended retail terminal sale of a paper draw-lottery ticket"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35986
+              line: 331
+              column: 1
+            end:
+              offset: 36008
+              line: 331
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_sale_support"
+      identity_kind: "explicit"
+      unit_id: "normative_6467"
+      source_span:
+        start:
+          offset: 7781
+          line: 73
+          column: 1
+        end:
+          offset: 8256
+          line: 73
+          column: 476
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_other_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_6467"
+      source_span:
+        start:
+          offset: 8257
+          line: 74
+          column: 1
+        end:
+          offset: 8826
+          line: 74
+          column: 570
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_replace_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_6467"
+      source_span:
+        start:
+          offset: 8827
+          line: 75
+          column: 1
+        end:
+          offset: 9407
+          line: 75
+          column: 581
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_terminal"
+      identity_kind: "explicit"
+      unit_id: "normative_21579"
+      source_span:
+        start:
+          offset: 21692
+          line: 290
+          column: 1
+        end:
+          offset: 22281
+          line: 290
+          column: 590
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_full_life"
+      identity_kind: "explicit"
+      unit_id: "normative_21579"
+      source_span:
+        start:
+          offset: 22282
+          line: 291
+          column: 1
+        end:
+          offset: 22850
+          line: 291
+          column: 569
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_center"
+      identity_kind: "explicit"
+      unit_id: "normative_21579"
+      source_span:
+        start:
+          offset: 22851
+          line: 292
+          column: 1
+        end:
+          offset: 23503
+          line: 292
+          column: 653
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_exceptions"
+      identity_kind: "explicit"
+      unit_id: "normative_21579"
+      source_span:
+        start:
+          offset: 23504
+          line: 293
+          column: 1
+        end:
+          offset: 24222
+          line: 293
+          column: 719
+    - pointer: "/validation_rules/0"
+      rule_id: "v_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_35986"
+      source_span:
+        start:
+          offset: 36081
+          line: 335
+          column: 1
+        end:
+          offset: 36583
+          line: 335
+          column: 503
+    - pointer: "/validation_rules/1"
+      rule_id: "v_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_35986"
+      source_span:
+        start:
+          offset: 36584
+          line: 336
+          column: 1
+        end:
+          offset: 37059
+          line: 336
+          column: 476
+    - pointer: "/validation_rules/2"
+      rule_id: "v_compare"
+      identity_kind: "explicit"
+      unit_id: "normative_35986"
+      source_span:
+        start:
+          offset: 37060
+          line: 337
+          column: 1
+        end:
+          offset: 37599
+          line: 337
+          column: 540
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6467"
+      source_span:
+        start:
+          offset: 6467
+          line: 58
+          column: 1
+        end:
+          offset: 6488
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6467"
+      source_span:
+        start:
+          offset: 6516
+          line: 62
+          column: 1
+        end:
+          offset: 7708
+          line: 69
+          column: 250
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21579"
+      source_span:
+        start:
+          offset: 21579
+          line: 286
+          column: 1
+        end:
+          offset: 21619
+          line: 286
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35986"
+      source_span:
+        start:
+          offset: 35986
+          line: 331
+          column: 1
+        end:
+          offset: 36008
+          line: 331
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b6f7000f8763b8c485d1eba851e6949e51decc03d029a31adfe8d2330846d492"
+  generated_content_sha256: "sha256:33afbfde67ea438da0aacd7e4547237daadb1e4584559ea921e862340341bd55"

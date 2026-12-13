@@ -1,10 +1,1902 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "97120"
-  title: "Dry-cleaning services (including fur product cleaning services)"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.other-services.dry-cleaning-services-including-fur-product-cleaning-services"
+  classification_refs: "CPC 3.0 97120, narrower. UNSD includes dry cleaning of apparel and other textile, fur and leather articles."
+  covered_products: "Attended garment dry-cleaning service using perchloroethylene in a single closed-loop machine with refrigerated condensation and non-vented secondary carbon adsorption."
+  excluded_products: "Aqueous wet cleaning, separate pressing, other solvents or machine control designs, fur/leather and other out-of-scope article types, untreated outlet of process contact water, and stand-alone offsite cleaning or delivery."
+  representative_product: "One accepted garment service cohort for PCE-compatible ordinary fabric apparel, such as eligible woven trousers and jackets, with documented treatment and release criteria."
+  production_route: "Receipt and care/condition check → eligible sorting and actual spotting → closed-loop PCE cleaning, spin extraction and drying → solvent recovery and residue handling → quality check, necessary finishing, and garment handover."
+  market_state: "Completed service at the operator's handover point for customer-owned garments, already handed back to the customer or its nominated agent. Waiting garments are tracked as unfinished stock."
+functional_unit:
+  what: "Return PCE-cleaned apparel to the contracted garment-care condition at the operator's declared handover point."
+  how_much: "Service for 1 kg of accepted apparel on its observed dry intake mass basis before processing, net of hangers and carriers."
+  how_well: "Confirm care compatibility before processing. On completion, inspect for agreed stain outcome, dryness, garment integrity and necessary shape/appearance restoration, and record accepted exceptions and actual release. Use garment-specific checks with controlled basis for material or trim changes. The presence of an end-of-cycle vapor signal identifies a control state. It does not establish cleanliness or garment solvent residue."
+  how_long_or_cycle: "One documented order history from inspection and weighing through release including actual pretreatment, drying/finishing, recleaning and time held on site. Attribute aborted or rejected jobs to the contemporaneous route burden without counting them as service output."
+  reference_flow_link: "accepted_apparel_service"
+system_boundary:
+  rules:
+    - rule_id: garment_route_boundary
+      applies_to: "all eligible jobs"
+      rule: "Include intake sort, affinity and stain check, documented pre-spotting, manual handling, one enclosed cleaning/extraction/drying route, recovery, release assessment, actual necessary steam or pressing, packaging and onsite holding pending handover. Include attributed retries and failures. Verify solvent compatibility for garment fabric, dyes, trims and care label. Exclude consumer travel, unrelated repair/alteration, manufacture and use of the garments and separate pressing/wet cleaning."
+      source_ids:
+        - unsd-cpc3-drycleaning
+        - habib-pce-field
+        - iso-pce-care
+    - rule_id: closed_loop_cut
+      applies_to: "process circulation and utilities"
+      rule: "Trace the in-machine loop from cleaning/extraction to filtration or still purification, from drying to condenser, and from vapor polishing/desorption to recovered liquid and the phase separator where installed. Match recovered PCE mass and quality at the relevant internal return, and confirm actual operation of each control. Declare separate steam demand, cooled-water makeup, refrigeration, standby and no-load conditioning. Total circulating solvent is throughput only and the recurring return offsets matching internal withdrawals in the service inventory."
+      source_ids:
+        - epa-pce-process
+        - epa-pce-technology
+        - niosh-depot
+    - rule_id: site_air_cut
+      applies_to: "air from spotting, machine, holding and finish"
+      rule: "Follow PCE from fill/transfer, machine seals and door events, still and waste handling, spot treatment, pressing and garment holding to actual outdoor release. Include captured hood or enclosure exhaust, diffuse exit routes and abnormal releases if they occurred in the reporting period. Internal vapor before treatment and workplace or breathing-zone concentrations are diagnostic observations. Report air mass crossing the facility boundary once per named species and split independently observed distinct outlets. Count residual PCE leaving on released garments as product carryout, separate from measured onsite air."
+      source_ids:
+        - epa-pce-process
+        - epa-pce-technology
+        - niosh-depot
+        - epa-fabric-retention
+    - rule_id: contained_residue_cut
+      applies_to: "PCE-bearing contact water and residues"
+      rule: "Weigh still bottoms, spent filter cartridges, filter cake, carbon media, contaminated lint and any liquid solvent sent out individually when generated. Count the aqueous PCE from washer/dryer condensate separation or carbon regeneration only once in the measured contact-water stream, including actual contained spot runoff using a separate stream where handled apart. Link classified wastes and receiving record to specific treatment, reclamation or disposal with transport. Keep gross waste and its measured PCE content separate. The eligible route uses contained collection and offsite treatment of PCE-bearing contact water. Uncontrolled direct releases require documented receiving media and evaluation against applicability."
+      source_ids:
+        - epa-pce-waste
+        - epa-pce-process
+    - rule_id: ancillary_and_extension_cut
+      applies_to: "capital, supporting materials and unlisted exchanges"
+      rule: "Include allocated manufacture, installation, repair, replacement and retirement of the cleaner, condenser, adsorption/recovery equipment, finishing equipment and site infrastructure, avoiding nested component duplicates. Include actual packaging return/waste, ventilation and work consumables. Add a separately identified flow and quantity method for each verified material solvent, spotting constituent, refrigerant, packaging component and environmental release absent from the illustrations. Follow actual incidental PCE releases to each environmental compartment if in scope and disclose any contamination or remediation outside the routine service boundary."
+      source_ids:
+        - ilcd-allocation
+        - epa-pce-technology
+        - epa-pce-waste
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned, dry-as-received fabric apparel identified on receipt and checked against the selected PCE route and documented release criterion."
+  starting_condition_role: "Establishes the order, garment class, net intake basis and any incoming contaminant or solvent carry-in. The cleaning service allocates no upstream clothing manufacture to the reused article."
+  product_classification_scope: "Attended solvent dry cleaning of eligible apparel, including integrated preparation and necessary finishing, in an evidenced non-vented dry-to-dry control configuration."
+  recursive_input_rule: "Recleaning the same article is a repeat processing event within the route. An externally cleaned batch is a separately performed service; this PCR requires in-house traceability of the core cycle and must segregate any such outsourcing."
+  upstream_dataset_requirement: "Link actual solvent grade, treatment additives, utility and material supplies, equipment manufacture and replacement, and waste transport with documented disposal or recovery. Track PCE mass that accompanies garment return for consistent downstream fate."
+  disclosure: "Facility, period, garment care and intake and exit conditions, recovery and vapor control coverage, net solvent and stock basis, product carryout, air and waste analyte coverage, receiving treatment, exclusions and failed-job allocation."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed closed-loop perchloroethylene apparel dry-cleaning service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Site and operating interval"
+    - "article and fibre class"
+    - "care and soil conditions"
+    - "dry-intake mass and tare method"
+    - "batch and order tracking"
+    - "PCE grade and delivered quantities"
+    - "machine model and refrigerant"
+    - "condenser and carbon control state"
+    - "operating and repeat cycles"
+    - "actual spotting and finish"
+    - "garment release condition and holding time"
+    - "air outlet and retained garment solvent measures"
+    - "contact water and residue destination"
+    - "asset lifetime attribution and data coverage."
+reference_flows:
+  []
+measurement_rules:
+  - id: intake_and_acceptance
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use a calibrated scale before solvent, steam or spot treatment and subtract measured carriers and tags if part of the tare. Use dry-as-received garments with the documented ambient or conditioning convention. Identify any stock held across periods and use the linked intake weights of the same released articles, counting each only once. Any damp, pre-soaked or untraceable intake belongs outside the accepted cohort."
+  - id: liquid_identity_and_mass
+    applies_to: "solvent, spot chemicals, separator water and residues"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use tetrachloroethylene (PCE, CAS 127-18-4) as species identity. If only volume is available, convert using documented liquid density at the measured condition. For waste use weighed stream mass or the measured volume and matched composition/density, then calculate its PCE content from representative concentration on the same wet basis. Never substitute the weight of waste for its solvent mass or group PCE with trichloroethylene."
+  - id: air_basis
+    applies_to: "solvent and other airborne emissions"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Integrate mass concentration against matching net exhaust or other documented release volume and time. Convert any volume-based gas concentration using its measured gas conditions and molecular identity. Normalize mass, not ppm or personal exposure. Separate incoming outdoor background where relevant and retain uncertainty and below-detection handling."
+  - id: utility_basis
+    applies_to: "heat, steam and electrical equipment"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Convert delivered electricity at exactly 3.6 MJ/kWh. For supplied steam determine net delivered enthalpy from metered steam and measured supply/return conditions. Where the plant makes steam, count its generation utilities and water and use internal heat only as an allocation/activity measure. Record measured utility evidence rather than installed nameplate power."
+process_map:
+  - id: receive
+    name: "Intake, inspection and localized spot treatment"
+    inclusion: "required"
+    inclusion_condition: "Inspect every eligible order. Spot-treat only with evidence of stain, garment and actual product used."
+    role: "foreground preparation"
+    quantitative_reference: "per reference flow"
+  - id: cycle
+    name: "Single-drum PCE wash, extraction and controlled dry"
+    inclusion: "required"
+    inclusion_condition: "Use one eligible closed-loop machine with operating condenser and carbon device. Include repeats and startup."
+    role: "foreground garment treatment"
+    quantitative_reference: "per reference flow"
+  - id: reclaim
+    name: "Solvent purification, reuse and controlled residue handoff"
+    inclusion: "required"
+    inclusion_condition: "Verify actual liquid filtration, distillation, condensate separation and subsequent return. Characterize residues at the disposal boundary."
+    role: "solvent loop and waste separation"
+    quantitative_reference: "per reference flow"
+  - id: finish
+    name: "Acceptance, finishing and release"
+    inclusion: "required"
+    inclusion_condition: "Verify actual release; include steam or shaping only where performed and correlate hold time with PCE carryout."
+    role: "foreground reference output"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Whole-site air, enabling utilities and capital"
+    inclusion: "required"
+    inclusion_condition: "Attribute real air losses and site utilities to the declared service; record the asset service life scope."
+    role: "foreground environmental release and capital"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: receive
+    label: "Intake, inspection and localized spot treatment"
+    inputs:
+      product:
+        - row_id: incoming_apparel
+          role: "Dry-as-received customer fabric apparel"
+          name: "Dry-as-received customer fabric apparel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh identifiable garments before spot treatments or steam, net of carriers. Record carry-in PCE separately if the garments have identifiable residuals."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_orders."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_orders
+              source_ids:
+                - unsd-cpc3-drycleaning
+                - habib-pce-field
+            ranges: []
+        - row_id: spot_water
+          role: "Supplied tap water"
+          name: "Supplied tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count only measured water from an actual localized spotting or pad-rinse operation. Trace captured runoff."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_supplies."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplies
+              source_ids:
+                - habib-pce-field
+            ranges: []
+        - row_id: spot_aqueous_formulation
+          role: "Aqueous textile spot-remover formulation"
+          name: "Aqueous textile spot-remover formulation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record each actually applied formulation by supplier and product. If its upstream is compiled from constituents, record each known substance with composition evidence and reconcile to the same dose."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_supplies."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplies
+              source_ids:
+                - habib-pce-field
+            ranges: []
+        - row_id: spot_pce
+          role: "Tetrachloroethylene spot-cleaning solvent"
+          name: "Tetrachloroethylene spot-cleaning solvent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only when actual spotting uses this identified compound. Measure net transfer from supply stock and separate internal dosing from new site purchases."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_solvent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_solvent
+              source_ids:
+                - epa-pce-phaseout
+                - habib-pce-field
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: sorted_apparel_out
+          role: "Apparel cleared for PCE cleaning"
+          name: "Apparel cleared for PCE cleaning"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Carry traceable prechecked or spot-treated garments into the specific eligible batch, linked to the dry intake and any actual measured transfer weight."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_orders."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_orders
+              source_ids:
+                - habib-pce-field
+            ranges: []
+      waste:
+        - row_id: spot_pce_rinse
+          role: "PCE-bearing spotting rinse liquid"
+          name: "PCE-bearing spotting rinse liquid"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When collected separately from separator water, measure this waste and its PCE content and confirm the contained treatment destination."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residue."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residue
+              source_ids:
+                - epa-pce-waste
+            ranges: []
+      elementary:
+        []
+  - id: cycle
+    label: "Single-drum PCE wash, extraction and controlled dry"
+    inputs:
+      product:
+        - row_id: sorted_apparel_in
+          role: "Apparel cleared for PCE cleaning"
+          name: "Apparel cleared for PCE cleaning"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Match sorted_apparel_out for the same garments and batch, including documented reprocessing identities without doubling intake weights."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_orders."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_orders
+              source_ids:
+                - habib-pce-field
+            ranges: []
+        - row_id: recirculated_pce_in
+          role: "Recovered tetrachloroethylene"
+          name: "Recovered tetrachloroethylene"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Match uniquely metered or otherwise documented recovery return to reclaim_pce_out. Exclude repeatedly circulated quantities from purchased PCE."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_solvent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_solvent
+              source_ids:
+                - epa-pce-process
+            ranges: []
+        - row_id: cycle_electricity
+          role: "Delivered grid electricity"
+          name: "Delivered grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter actually attached drum, pumps, control, fans and refrigerated condensation, including idle and no-load conditioning when applicable. Separate other equipment meters."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_utility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - epa-pce-technology
+                - niosh-depot
+            ranges: []
+        - row_id: cycle_steam
+          role: "Purchased process steam"
+          name: "Purchased process steam"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include purchased steam only where delivered for the same drum's actual heat duty. Account for measured steam state and return; locally generated steam stays internal."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_utility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - epa-pce-process
+            ranges: []
+        - row_id: cycle_charge_water
+          role: "Supplied tap water"
+          name: "Supplied tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure water deliberately dosed as part of the solvent charge; separate process, cooling and utility water."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_supplies."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplies
+              source_ids:
+                - epa-pce-process
+            ranges: []
+        - row_id: cycle_detergent
+          role: "PCE-compatible dry-cleaning detergent formulation"
+          name: "PCE-compatible dry-cleaning detergent formulation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure actual dose of each identifiable formulation including later top-up. Segregate water/solvent components in the formulation and avoid duplicate purchase inventory."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_supplies."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplies
+              source_ids:
+                - epa-pce-process
+            ranges: []
+        - row_id: pce_makeup_in
+          role: "Dry-cleaning grade tetrachloroethylene"
+          name: "Dry-cleaning grade tetrachloroethylene"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Account for actual virgin solvent drawn for the cleaning system, separately from spotting use. Reconcile all site supplier receipts, allocated draw and stock. Fresh and externally recycled sources with different production origins use separate inventory rows; internally recovered solvent never enters this row."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_solvent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_solvent
+              source_ids:
+                - epa-pce-process
+                - epa-pce-technology
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: extracted_pce_out
+          role: "Extracted PCE cleaning liquor"
+          name: "Extracted PCE cleaning liquor"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Track extracted cleaning liquor to measured or reconciled filtration/still feed in the actual circulation loop. Identify carrier liquid and PCE fraction."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_solvent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_solvent
+              source_ids:
+                - epa-pce-process
+                - habib-pce-field
+            ranges: []
+        - row_id: dryer_condensate_out
+          role: "PCE-bearing dryer-recovery condensate"
+          name: "PCE-bearing dryer-recovery condensate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Track condenser-recovered liquid delivered to the separation train. When carbon desorption condensate takes a separate route, record it as a separate transfer with its measured solvent content."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_solvent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_solvent
+              source_ids:
+                - epa-pce-process
+                - epa-pce-technology
+            ranges: []
+        - row_id: dry_cleaned_apparel_out
+          role: "PCE-cleaned apparel from the drum"
+          name: "PCE-cleaned apparel from the drum"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record transferred garment quantity and identity on unloading, including the dry cycle and any hold or second process. Track physical mass with associated solvent sampling where needed."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_orders."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_orders
+              source_ids:
+                - habib-pce-field
+                - epa-fabric-retention
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: reclaim
+    label: "Solvent purification, reuse and controlled residue handoff"
+    inputs:
+      product:
+        - row_id: extracted_pce_in
+          role: "Extracted PCE cleaning liquor"
+          name: "Extracted PCE cleaning liquor"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Match extracted_pce_out at the filtration or purification boundary and account for short-term vessel stocks."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_solvent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_solvent
+              source_ids:
+                - epa-pce-process
+                - epa-pce-waste
+            ranges: []
+        - row_id: dryer_condensate_in
+          role: "PCE-bearing dryer-recovery condensate"
+          name: "PCE-bearing dryer-recovery condensate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Match dryer_condensate_out before water separation and distinguish free solvent and aqueous transfer."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_solvent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_solvent
+              source_ids:
+                - epa-pce-process
+            ranges: []
+        - row_id: reclaim_power
+          role: "Delivered grid electricity"
+          name: "Delivered grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter recovery and separation equipment, including distillation or adsorber regeneration if separately powered. Do not duplicate integrated cycle equipment."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_utility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - epa-pce-process
+            ranges: []
+        - row_id: reclaim_steam
+          role: "Purchased process steam"
+          name: "Purchased process steam"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Where used, identify actual imported steam for still or carbon regeneration. Reconcile with utility allocations and condensate route."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_utility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - epa-pce-process
+            ranges: []
+        - row_id: adsorber_carbon
+          role: "Activated carbon"
+          name: "Activated carbon"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use documented fresh carbon replacement mass and installation period. Retain regenerations and any service-provider allocation record."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_supplies."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplies
+              source_ids:
+                - epa-pce-technology
+                - epa-pce-waste
+            ranges: []
+        - row_id: filter_cartridge_input
+          role: "Dry-cleaning solvent filter cartridge"
+          name: "Dry-cleaning solvent filter cartridge"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Audit each installed cartridge for actual configuration and weigh or recover net supplier mass. Keep adsorbent or other media separately when supplied independently."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_supplies."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplies
+              source_ids:
+                - epa-pce-waste
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reclaim_pce_out
+          role: "Recovered tetrachloroethylene"
+          name: "Recovered tetrachloroethylene"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure the purified solvent returned to the cycle system on the same PCE composition basis as recirculated_pce_in. Attribute any newly purchased makeup separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_solvent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_solvent
+              source_ids:
+                - epa-pce-process
+                - epa-pce-waste
+            ranges: []
+      waste:
+        - row_id: pce_separator_water
+          role: "PCE-bearing separator contact water"
+          name: "PCE-bearing separator contact water"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure post-separator aqueous stream, including any verified condensate routed to it. Verify contained offsite transfer and use wet-basis PCE assay; record free solvent phase separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residue."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residue
+              source_ids:
+                - epa-pce-process
+                - epa-pce-waste
+            ranges: []
+        - row_id: pce_still_residue
+          role: "PCE-bearing distillation still bottoms"
+          name: "PCE-bearing distillation still bottoms"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh withdrawn still bottoms with a content result representative of the removed lot, transfer and treatment record. Avoid counting material recirculated inside the still."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residue."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residue
+              source_ids:
+                - epa-pce-process
+                - epa-pce-waste
+            ranges: []
+        - row_id: pce_filter_cake
+          role: "PCE-bearing solvent filter cake"
+          name: "PCE-bearing solvent filter cake"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include separately collected muck or filter cake actually discharged. When recovered before collection, use the retained residue after recovery and reconcile separated solvent."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residue."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residue
+              source_ids:
+                - epa-pce-waste
+            ranges: []
+        - row_id: pce_spent_filter
+          role: "Spent PCE-bearing filter cartridge"
+          name: "Spent PCE-bearing filter cartridge"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record drained spent cartridges separately from separated filter solids, using actual weighing and PCE characterization."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residue."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residue
+              source_ids:
+                - epa-pce-waste
+            ranges: []
+        - row_id: pce_spent_carbon
+          role: "Spent PCE-bearing activated carbon"
+          name: "Spent PCE-bearing activated carbon"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record spent carbon only as it leaves the system for verified replacement or reclamation. Regeneration that returns carbon to operation remains internal."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residue."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residue
+              source_ids:
+                - epa-pce-technology
+                - epa-pce-waste
+            ranges: []
+        - row_id: pce_contaminated_lint
+          role: "PCE-bearing garment lint"
+          name: "PCE-bearing garment lint"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh lint removed from the trap as its own collected stream where separated. Retain any measured PCE fraction and document aggregation if packaged with another residue."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residue."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residue
+              source_ids:
+                - epa-pce-waste
+            ranges: []
+        - row_id: pce_spent_solvent
+          role: "Spent liquid tetrachloroethylene cleaning solvent"
+          name: "Spent liquid tetrachloroethylene cleaning solvent"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh actual liquid that leaves for external treatment or reclamation. Retain composition and recovery destination. Recorded in-process purified solvent stays internal."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residue."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residue
+              source_ids:
+                - epa-pce-waste
+            ranges: []
+      elementary:
+        []
+  - id: finish
+    label: "Acceptance, finishing and release"
+    inputs:
+      product:
+        - row_id: dry_cleaned_apparel_in
+          role: "PCE-cleaned apparel from the drum"
+          name: "PCE-cleaned apparel from the drum"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Match dry_cleaned_apparel_out by job and processing history. Link any failed finishing outcome to later repeat or rejection."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_orders."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_orders
+              source_ids:
+                - habib-pce-field
+            ranges: []
+        - row_id: press_power
+          role: "Delivered grid electricity"
+          name: "Delivered grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter actually used equipment, vacuum and pressing auxiliaries. Allocate attributable standby; exclude separately sold pressing activity."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_utility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - habib-pce-field
+                - niosh-depot
+            ranges: []
+        - row_id: press_steam
+          role: "Purchased finishing steam"
+          name: "Purchased finishing steam"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter actual purchased steam for finishing linked to the cleaned items. Allocate onsite steam as internal with generating resources recorded at supply."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_utility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - habib-pce-field
+            ranges: []
+        - row_id: garment_bag
+          role: "Low-density polyethylene garment bag"
+          name: "Low-density polyethylene garment bag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only if material identity is verified and actually supplied to the customer. Record net weight issued and treat returned reusable packaging on its demonstrated use basis."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_supplies."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplies
+              source_ids:
+                - habib-pce-field
+            ranges: []
+        - row_id: handover_hanger
+          role: "Steel wire clothes hanger"
+          name: "Steel wire clothes hanger"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Model the issued steel wire hanger on its weighed mass, with actual return/reuse basis. Other material or component identities require separate rows."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_supplies."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplies
+              source_ids:
+                - habib-pce-field
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_apparel_service
+          role: "Completed closed-loop perchloroethylene apparel dry-cleaning service"
+          name: "Completed closed-loop perchloroethylene apparel dry-cleaning service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reference amount 1 kg of the accepted linked garment cohort measured dry at intake. Retain pickup evidence and any documented solvent carryout on these garments as a quantity attribute."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_orders
+              source_ids:
+                - unsd-cpc3-drycleaning
+                - iso-pce-care
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Whole-site air, enabling utilities and capital"
+    inputs:
+      product:
+        - row_id: facility_power
+          role: "Delivered grid electricity"
+          name: "Delivered grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record actual attributable local exhaust, general ventilation, lighting, cooling water pumps and shop control after subtracting separately metered equipment."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_utility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - niosh-depot
+                - ilcd-allocation
+            ranges: []
+        - row_id: plant_makeup_water
+          role: "Supplied tap water"
+          name: "Supplied tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure makeup for actual separate cooling or steam production on its own supply branch. Verify clean utility water outflow and distinguish any cross-contamination."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_utility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - epa-pce-process
+            ranges: []
+        - row_id: dry_to_dry_asset
+          role: "Closed-loop perchloroethylene dry-to-dry machine"
+          name: "Closed-loop perchloroethylene dry-to-dry machine"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual configured machine mass and evidenced lifetime driver. Integrated condenser, solvent still and carbon vessels follow the same asset boundary unless separately replaced."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - epa-pce-technology
+                - ilcd-allocation
+            ranges: []
+        - row_id: press_asset
+          role: "Commercial garment steam press"
+          name: "Commercial garment steam press"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual equipment inventory and physical lifetime share for the associated finishing route, including other uses in the denominator."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - habib-pce-field
+                - ilcd-allocation
+            ranges: []
+        - row_id: separate_still_asset
+          role: "Standalone dry-cleaning solvent still"
+          name: "Standalone dry-cleaning solvent still"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include where installed separately, using actual configuration and evidenced lifetime solvent processed. Reconcile against integrated machine asset scope."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - epa-pce-process
+                - ilcd-allocation
+            ranges: []
+        - row_id: steam_generator_power
+          role: "Delivered grid electricity"
+          name: "Delivered grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "If the steam supply is an onsite electric generator, separately meter actual electricity and allocate the delivered steam loads without counting the internal steam as purchased supply."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_utility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - epa-pce-process
+            ranges: []
+        - row_id: steam_generator_gas
+          role: "Piped natural gas"
+          name: "Piped natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "For locally made steam with piped gas, match measured fuel and metering conditions to supplier's period-specific lower heating value and declared allocation. Keep combustion emissions distinct from gas supply."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_utility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - epa-pce-process
+                - epa-ap42-gas
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: cooling_blowdown
+          role: "Non-contact cooling water blowdown to sewer"
+          name: "Non-contact cooling water blowdown to sewer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where separately discharged and proven free of process contact, account for actual cooling blowdown and treatment. Investigate cross-contamination before classifying."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_utility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - epa-pce-process
+            ranges: []
+      elementary:
+        - row_id: pce_to_air
+          role: "Tetrachloroethylene to outdoor air"
+          name: "Tetrachloroethylene to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured environmental boundary release or an evidenced same-route site model. Track process and service event source contributions without adding internal or personal concentrations as emissions. Include pre-handover off-gassing."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - niosh-depot
+                - epa-pce-technology
+                - epa-pce-process
+            ranges: []
+        - row_id: pce_to_soil
+          role: "Tetrachloroethylene to soil"
+          name: "Tetrachloroethylene to soil"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only when separately evidenced as a release occurring during the scoped operating interval; do not count captured spill material or historical cleanup in this release."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residue."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residue
+              source_ids:
+                - epa-pce-waste
+            ranges: []
+        - row_id: pce_to_groundwater
+          role: "Tetrachloroethylene to groundwater"
+          name: "Tetrachloroethylene to groundwater"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use solely for measured or evidenced direct site entry into groundwater, without duplicating PCE already assigned to soil and later modelled as fate. Investigate scope and historical attribution."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residue."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residue
+              source_ids:
+                - epa-pce-waste
+            ranges: []
+        - row_id: support_gas_co2
+          role: "Fossil carbon dioxide to outdoor air"
+          name: "Fossil carbon dioxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired steam generator, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: support_gas_ch4
+          role: "Methane to outdoor air"
+          name: "Methane to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired steam generator, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: support_gas_n2o
+          role: "Nitrous oxide to outdoor air"
+          name: "Nitrous oxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired steam generator, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: support_gas_nox
+          role: "Nitrogen oxides as nitrogen dioxide equivalents to outdoor air"
+          name: "Nitrogen oxides as nitrogen dioxide equivalents to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired steam generator, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: support_gas_co
+          role: "Carbon monoxide to outdoor air"
+          name: "Carbon monoxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired steam generator, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: support_gas_so2
+          role: "Sulfur dioxide to outdoor air"
+          name: "Sulfur dioxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired steam generator, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: support_gas_pm25
+          role: "Fine combustion particulate matter below 2.5 micrometres to outdoor air"
+          name: "Fine combustion particulate matter below 2.5 micrometres to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired steam generator, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+allocation_rules:
+  - rule_id: physical_subdivision
+    applies_to: "shared shop and equipment"
+    rule: "Subdivide by actual meters, solvent tanks and batch or job links first. For remaining shared solvent loss and recovery, choose evidenced activity by solvent or quantified loss source, such as observed door events by load class, metered circulating solvent processed or analyzed residue PCE. Use measured heat or steam duty for common thermal supply and observed airflow and equipment duty for ventilation. Use measured physical timing for idle support; use area and time only for premises loads causally driven by footprint and occupation. Include all uses, losses and excluded service lines in the allocation pool and close the shares. Revenue, solvent purchases alone, and staffing count cannot establish a physical allocation."
+    source_ids:
+      - ilcd-allocation
+      - niosh-depot
+  - rule_id: attempts_and_recovery
+    applies_to: "failed jobs, repeat processes and recovered solvent"
+    rule: "Link each attempt to a traceable order and garment or explicit homogeneous service cohort. Attribute all cleaning, repeated spotting, redo pressing and rejected or aborted cycle inputs and release to the same eligible route where caused. The reference denominator counts each ultimately accepted returned garment once, even after multiple attempts. Recovered internal PCE is physically returned and has no market coproduct or avoided production credit. Offsite recovery is a measured waste treatment with its actual destination; disclose any selected compatible programme's separate allocation approach without counting an avoided solvent twice."
+    source_ids:
+      - ilcd-allocation
+      - epa-pce-waste
+  - rule_id: capital_service_share
+    applies_to: "machine, vapor recovery, still, press and premises"
+    rule: "For each physical asset apply the attributed period activity divided by the asset's complete lifetime activity for identically bounded use. Use evidenced equipment cycles or hours for the dry-to-dry machine, actual circulated or distilled solvent activity for a separate still, actual pressing/steam duty for presses, and documented serviced area-time for premises infrastructure where causal. Include other products, standby or downtime charges where causally appropriate, legacy duty and forecast remaining activity. Apply the fraction to the same configuration's manufacturing, installation and retirement inventory. Reconcile distinct parts and repair events, nonoverlapping periods and route shares cumulatively to one at end of life. Support remaining-life estimates with commissioning, counters and documented service history; unknown lifetime totals leave evidence incomplete."
+    source_ids:
+      - ilcd-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_orders
+      process_id: "finish"
+      flow_role: "intake, transfer, handover and product carryout"
+      record_type: "calibrated mass, order and controlled sampling"
+      raw_fields: "order and item IDs, dry intake gross and tare, fibre/trim, care instruction, stains and prior treatment, each attempt and cycle ID, exit condition, holding time, acceptance and handover, exit net mass and sampled PCE content"
+      collection_method: "Weigh and link actual garment or identifiable weighed subcohort. Assess accepted outcome from the order and condition inspection. Sample solvent carry-in and release when material using a validated method and strata that represent fibre and finish/hold state. Reconcile pending inventory and retain exposure/equipment diagnostics separately. Aggregate each matching garment's dry intake mass once and normalize attributable resources and product attributes to this total."
+      unit: "kg, min, mg/kg"
+      frequency: "each order and transfer; representative matched garment assays"
+      temporal_coverage: "same reporting interval with opening/closing unfinished cohort reconciliation"
+      site_scope: "individual documented facility, garment/finish cohorts and actual handover"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Scale and assay calibration, garment identifiers, approved condition check and actual handover evidence."
+    - protocol_id: cp_solvent
+      process_id: "reclaim"
+      flow_role: "pure solvent purchase and internal transfers"
+      record_type: "supplier receipt, inventory and liquid-phase readings"
+      raw_fields: "solvent grade and batch, received and dispensed volume and temperature, density, purity, tank and still contents, returned stream, spot use, carbon charge and media inventory, condenser/recovery station status"
+      collection_method: "Weigh liquid or combine calibrated metering/gauges with supplier density and actual phase composition. Use matching opening and closing physical boundaries for free liquid, media and retained solvent stocks. Reconcile fresh receipts against stock and actual treatment/cohort allocation, and cancel matched internal transfers. Normalize measured PCE on the scoped service denominator."
+      unit: "kg, L, mass fraction, °C"
+      frequency: "event and meter interval, with reconciled opening and closing inventory"
+      temporal_coverage: "common reporting period with balanced cutoff"
+      site_scope: "machine, cleaner, supply room, spotting bench, still, adsorption and recovery units"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Receipt and gauge match, uncertainty, recovery topology and PCE-specific composition proof."
+    - protocol_id: cp_supplies
+      process_id: "receive"
+      flow_role: "additives, packaging, carbon and filter purchases"
+      record_type: "supply record, dosage or material inspection"
+      raw_fields: "product and relevant ingredient identifiers, certified composition, density, tare, sample dose, pack unit and mass, restock and return, filter or media lot/serial"
+      collection_method: "Measure or reconcile actual purchases and consumption against stock and distribution. Match applicable ingredient fractions to the actual batch and avoid counting the complete formulation plus each upstream constituent. Reconcile return and waste logs. Use only scoped route supplies and normalize on matching accepted mass."
+      unit: "kg, L, mass fraction"
+      frequency: "receipt, dose/change and period closure"
+      temporal_coverage: "matching period with stock change"
+      site_scope: "point of dosing, staff, equipment/spares and packing"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Supplier safety data or other composition documentation, weighing and calibrated applicator, pack material and return history."
+    - protocol_id: cp_utility
+      process_id: "support"
+      flow_role: "heat, refrigeration, ventilation and water"
+      record_type: "submeter, runtime, supplier statement"
+      raw_fields: "meter and utility type, steam mass and state, condensate return and state, electricity, water stream, gas quantity/reference conditions and lower heating value, runtime/idle, other shop uses"
+      collection_method: "Map actual process, stage and recovery equipment to submeters or validated estimates. Reconcile purchased totals after allocating standby; measure actual utility consumption and discharge by route. Keep external steam separate from onsite generation. Normalize measured physical attribution on matching accepted mass."
+      unit: "kWh, MJ, kg, m³, min, °C"
+      frequency: "each duty interval plus invoice and service events"
+      temporal_coverage: "site reporting period with matching loads"
+      site_scope: "named machines, pressing, recovery and shared supply/ventilation by site"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Meter calibration, delivered/return records, actual allocation weights and balance."
+    - protocol_id: cp_air
+      process_id: "support"
+      flow_role: "net airborne solvent, combustion or other releases"
+      record_type: "measured outlet, enclosure estimate and branch event log"
+      raw_fields: "species, outdoor background, concentration/time basis and capture fraction, gas volume and conditions, outlet, event type, local exhaust overlap, control state, fuel where applicable, detection/uncertainty"
+      collection_method: "Map all actual exits. Measure outlet concentration and gas volume in the same operating states, or substantiate an equivalent facility measurement/partition model. Cover loading, air release at unloading, leaks, maintenance, pressing, spotting and storage/standby. Require a justified evidence method for events concealed by shared outlets. Normalize solely actual outdoor or defined environmental boundary releases on the matched service mass."
+      unit: "kg, mg/m³, m³, min"
+      frequency: "sampled study intervals spanning representative operations and abnormal events"
+      temporal_coverage: "aligned with reported events, operating hours and service cohort"
+      site_scope: "facility envelope and identifiable independent outlets"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Instrument calibration, sampling point and representativeness, ventilation balance, detection limits, extrapolation and uncertainty."
+    - protocol_id: cp_residue
+      process_id: "reclaim"
+      flow_role: "solids, water and liquid solvent shipments, and non-air incidents"
+      record_type: "weighing and assay, receiver and incident record"
+      raw_fields: "waste identity, gross/tare, wet mass or volume/density, PCE wet fraction, analyte method and limit, lot, date, contents of held containers, shipment and final destination, recorded receiving compartment if released"
+      collection_method: "Individually characterize collected wastes and treatment/transport destinations, reconcile accumulation to shipping without counting the same lot twice. Separate captured spills from environmental releases. Use matched PCE concentration and waste mass. Normalize attributable stream and species quantities on matching garment accepted mass."
+      unit: "kg, L, mg/L, mg/kg"
+      frequency: "each collection, representative assay or incident and each shipment"
+      temporal_coverage: "common operation period and closing storage reconciliation"
+      site_scope: "solids containers, contact-water tank, filter/coolant servicing, identifiable receiving media"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Assay and uncertainty, manifest and offsite acceptance, separate handling of lots and receiving compartment."
+    - protocol_id: cp_assets
+      process_id: "support"
+      flow_role: "dedicated and shared equipment/capital"
+      record_type: "asset and maintenance history"
+      raw_fields: "device serial/configuration, supplier inventory, net mass, dates installed and retired, measured duty and all use groups, changes, remaining supported usage estimates"
+      collection_method: "Verify physical boundaries and integration of equipment and maintenance replacements. Track causal activity through linked cycle/thermal/throughput records and use consistent lifetime denominators across all periods and services. Derive allocated asset quantities before normalization to accepted mass."
+      unit: "kg and asset driver unit"
+      frequency: "commissioning, each renewal/repair event, reporting close and retirement"
+      temporal_coverage: "entire service life and nonoverlapping report subsets"
+      site_scope: "each site asset, separately metered equipment and defensible common infrastructure"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Historical duty, bounded forecast and supplier records, route/time reconciliation and avoided duplication."
+  calculation_rules:
+    - id: normalize_service
+      applies_to: "all inventory rows"
+      rule: "Divide each directly measured or physically allocated service exchange by the summed net dry intake kg of the unique garments accepted and handed back in the same cohort. Include attributions for failed jobs, repeats and cross-period unfinished stock using consistent cutoffs. If measured subsamples are expanded, document all strata, actual job counts and the allowed mass equivalence before applying the ratio."
+      inputs:
+        - cp_orders
+        - "same-cohort attributable activity"
+      output: "Exchange quantity in its stated unit per 1 kg reference flow"
+      source_ids:
+        - niosh-depot
+    - id: site_pce_balance
+      applies_to: "PCE whole-site ledger"
+      rule: "Opening PCE stock plus received pure PCE and relevant measured PCE carry-in equals closing PCE stock plus PCE in outgoing waste and transfers, residual PCE on outgoing garments, onsite environmental release by compartment, and a signed unexplained difference. Use stocks for tanks, still, bound media, stored wastes and held garments. Boundary flows include PCE content from incoming mixtures. Count fresh receipts, external regenerated solvent and delivered formulation PCE separately. Internal returns and withdrawals cancel. Record the mismatch explicitly against uncertainty. A residual may bound a missing destination but does not prove an air release or other pathway."
+      inputs:
+        - cp_solvent
+        - cp_orders
+        - cp_residue
+        - cp_air
+        - cp_supplies
+      output: "Closed PCE mass ledger with unexplained difference and separate pathway estimates"
+      source_ids:
+        - epa-pce-process
+        - epa-pce-waste
+        - epa-fabric-retention
+    - id: pce_waste_contents
+      applies_to: "each PCE-bearing residue and contact-water exit"
+      rule: "Multiply weighed gross stream mass in kg net of its container by analyzed wet-basis PCE mass fraction. For a measured liquid volume and mg/L result, multiply matched L and mg/L and divide by 1,000,000 for kg PCE, preserving phase separation. Independently link the entire waste mass to its actual transfer and destination."
+      inputs:
+        - cp_residue
+        - cp_solvent
+      output: "Gross waste mass and conserved species-specific content in kg"
+      source_ids:
+        - epa-pce-waste
+        - epa-pce-process
+    - id: net_air_release
+      applies_to: "outdoor releases"
+      rule: "For each independent exit, sum concentration excess over matched background times the actual corresponding airflow and interval, with conversion to kg. Use a representative test or mass-flux model with evidence of net escape, representativeness and known overlaps. An equivalent aggregate may replace those sub-outlet measurements if it covers the same exit space once. The result excludes garment carryout and in-room accumulation still within the declared reporting interval."
+      inputs:
+        - cp_air
+        - cp_orders
+        - cp_utility
+      output: "Mass by named species and environmental outlet"
+      source_ids:
+        - niosh-depot
+        - epa-pce-process
+    - id: lifetime_attribution
+      applies_to: "capital exchange rows"
+      rule: "Multiply the nonoverlapping service-driver fraction for eligible work by the identical asset system's inventory or measured asset mass. Total lifetime driver includes all users and attributable age-driven nonproduction; reconcile lifetime assigned and forecast shares before reference normalization."
+      inputs:
+        - cp_assets
+        - cp_orders
+        - cp_solvent
+        - cp_utility
+      output: "Service-attributable equipment mass or supplier inventory and full share reconciliation"
+      source_ids:
+        - ilcd-allocation
+  data_quality_requirements:
+    - id: equipment_and_batch_binding
+      applies_to: "applicability and reference"
+      requirement: "Require linked garment, solvent, machine and batch evidence; verify the exact installed closed-loop equipment and functioning controls rather than the equipment generation label alone. Record accepted condition and actual handover; no releases inferred from drum sensors, stains or receipts alone."
+      evidence: "Equipment record, control activity, garment tracking and acceptance log."
+    - id: chemical_pathway_coverage
+      applies_to: "mass/compartment completeness"
+      requirement: "Represent all named PCE pathways for the declared boundary, including residual garments, both ends of actual internal transfers, onsite air, each mass of outbound waste, any accidental releases and inventory change. Non-detects require analytical limits and sensitivity assessment; unobserved pathways require evidence or a gap, not a zero."
+      evidence: "Exact assay/meter window, opening/closing ledger, paired streams, recipient records and disclosure of uncertainties."
+    - id: full_service_pool
+      applies_to: "cofactors, attempts and capital"
+      requirement: "Reconcile matched site records and all concurrent uses, including failed attempts and ancillary/asset lifetime share. A forecast asset life requires evidence and closure at retirement; plant data must describe uncertainty and relevant time and technology coverage."
+      evidence: "Meter and load trace, causal pool reconciliation, installed capital record and life activity estimate."
+validation_rules:
+  - rule_id: validate_route
+    applies_to: "dataset applicability"
+    rule: "Reject unidentified or mixed solvent without separate evidence, excluded garment care, transfer-machine or open-cycle data, wrong vapor controls, absence of the actual contained disposal route, or absence of original eligibility evidence for the site and period. A study of modern uptake or future eligibility must independently verify its scenario."
+    source_ids:
+      - unsd-cpc3-drycleaning
+      - epa-pce-technology
+      - epa-pce-phaseout
+      - epa-pce-waste
+  - rule_id: validate_service
+    applies_to: "output and all exchanges"
+    rule: "Reject a missing, nonfinite or nonpositive accepted-mass denominator, substituted rated machine weight, unsupported tare, missing acceptance or pickup, or repeated garment IDs in the output. Verify repeat and failure quantities, lot and interval alignment, and accepted material and endpoint."
+    source_ids:
+      - habib-pce-field
+      - iso-pce-care
+  - rule_id: validate_solvent_closure
+    applies_to: "PCE mass and destinations"
+    rule: "Reject duplicated circulation as new solvent, omitted opening or closing stocks, air identified solely from workplace ppm, waste masses treated as pure PCE, undocumented destination, or crediting unverified avoided production. Reject mass difference beyond measured uncertainty without documented resolution; missing or unresolved material species or compartment evidence makes an inventory incomplete."
+    source_ids:
+      - epa-pce-process
+      - epa-pce-waste
+      - niosh-depot
+      - epa-fabric-retention
+  - rule_id: validate_allocation
+    applies_to: "allocation and capital"
+    rule: "Reject shares borne wholly by the scoped route without segregating other uses, unsupported allocation drivers, nonpositive lifetime denominators, overlapping intervals or component inventories, and shares outside reconciled physical totals. Verify follow-up reconciliation of estimated remaining lifetime activity when actual data arrives."
+    source_ids:
+      - ilcd-allocation
+  - rule_id: validate_comparison
+    applies_to: "comparisons and public claims"
+    rule: "Compare only compatible article classes, cleaning and finish outcomes, reference mass conventions, emission and carryout scope, treatment geography, historical eligibility, asset boundaries and datasets. For later garment emissions connect the documented carryout to a declared fate scenario separately. This method does not certify care, workplace exposure or compliance."
+    source_ids:
+      - iso-pce-care
+      - epa-fabric-retention
+      - epa-pce-phaseout
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Represent evidenced attended closed-loop PCE apparel cleaning in the named equipment, service interval, end state and geography."
+  allowed_use: "Process and product-system modelling for eligible comparable garments when the solvent, actual controls, declared handover, wastewater and residue treatment, and PCE fate boundary match the intended case."
+  excluded_use: "Projected or future operations without eligibility verification; workplace or household safety claims; solvent substitutes, wet cleaning or pressing-only comparisons without matching the actual agreed function or adding independently evidenced stages."
+  required_metadata: "Reference qualifiers, reporting interval and site, scope of installed vapor and solvent recovery controls, garment denominator and care state, sizing/cycle/finishing and recovery evidence, fate and lifetime allocation."
+  required_quality_disclosure: "Record PCE-specific pathway and stock closure, all significant omitted or estimated rows and their uncertainties, cutoff and carryout, treatment data, sampling coverage and material restrictions for applicable periods."
+  update_trigger: "Change in solvent, machine, vapor cutoff and controls, recovery/residue or finishing route, relevant site/date eligibility, goods cared for, or changed evidence of PCE pathway and asset boundary."
+data_sources:
+  - id: "unsd-cpc3-drycleaning"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, printed pp. 530–531, subclasses 97110, 97120, 97130 and 97140. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=531"
+    used_for: "Classifies apparel dry cleaning and separates wet washing, coin-operated laundry and pressing-only services. The PCR further restricts articles and equipment."
+  - id: "niosh-depot"
+    type: "literature"
+    reference: "Burroughs, NIOSH ECTB 240-15, In-depth survey report at Dry Cleaning Depot, New York, November 1999, printed pp. 1–4 and 5–7. https://doi.org/10.26616/NIOSHECTB24015"
+    used_for: "Field evidence for actual dry-to-dry operation, reported carbon recirculation, spotting/pressing exhaust, garment load and emission-event tracing. Occupational concentrations do not give facility releases per kg."
+  - id: "habib-pce-field"
+    type: "literature"
+    reference: "Habib, Ahmed, Al-Muhairi and Ziad, Journal of Environmental and Public Health, 2018, Article 1732906, §§2.1–2.3 and Fig. 1. https://doi.org/10.1155/2018/1732906"
+    used_for: "Four surveyed PCE shops and description of actual inspection, spotting, closed-loop cleaning, distillation and steam pressing. The study does not quantify mass releases, product residues or specific secondary carbon configurations."
+  - id: "epa-pce-process"
+    type: "official_guidance"
+    reference: "U.S. EPA, Locating and Estimating Air Emissions from Sources of Perchloroethylene and Trichloroethylene, EPA-450/2-89-013, August 1989, Dry Cleaning, printed pp. 85–89 and Fig. 12. https://www.epa.gov/sites/default/files/2020-11/documents/perchloroethylene-trichloroethylene.pdf#page=96"
+    used_for: "Supports solvent washing/extraction/drying, filtered or distilled solvent return, phase separation and multiple release paths. Diagram includes alternative older pathways outside this scope and historical emission factors are not applied."
+  - id: "epa-pce-technology"
+    type: "official_guidance"
+    reference: "U.S. EPA, National Perchloroethylene Air Emission Standards for Dry Cleaning Facilities Technology Review, signed technical prepublication text 20 December 2024, pp. 9–10. https://www.epa.gov/system/files/documents/2024-12/san-8391_final-rule-perc_drycleaning-mact-gact-tr-12.09.2024.admin__1.pdf#page=10"
+    used_for: "Distinguishes closed-loop refrigerated condensation with secondary carbon treatment and variants with vapor monitoring. Technology description only; no uniform concentration or regulatory compliance assumption."
+  - id: "epa-pce-waste"
+    type: "official_guidance"
+    reference: "U.S. EPA, RCRA in Focus: Dry Cleaning, EPA530-K-99-005, June 1999, printed pp. 4, 7 and 11–13. https://www.epa.gov/sites/default/files/2015-01/documents/dryclean.pdf#page=9"
+    used_for: "Distinguishes liquid solvent return, contaminated media, still bottoms, wastewater and material sent for managed treatment. Do not generalize historical legal codes or treatment quantities."
+  - id: "epa-fabric-retention"
+    type: "literature"
+    reference: "U.S. EPA, Evaluation of Perchloroethylene Emissions from Dry Cleaned Fabrics, EPA-600/2-88-061, October 1988, §§3.A, 3.C and 5.B–E, printed pp. 10, 13 and 37. https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100C58S.TXT"
+    used_for: "Fabric chamber and test-house measurements establish post-pickup release and show variation with fabric and handling. The study reports that its direct residual-extraction data were unreliable. No residue value, holding time or release factor transferred."
+  - id: "epa-pce-phaseout"
+    type: "official_guidance"
+    reference: "U.S. EPA, Risk Management for Perchloroethylene under TSCA, “Managing Risks from PCE” and dry-cleaning uses, accessed 3 December 2026. https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/risk-management-perchloroethylene-pce"
+    used_for: "Documents the U.S. PCE dry-cleaning phaseout and changing regulatory context. Separately verify actual date and location eligibility; this PCR does not establish legal compliance."
+  - id: "iso-pce-care"
+    type: "standard"
+    reference: "ISO 3175-2:2017, edition 3 with December 2019 correction. ISO standard page https://www.iso.org/standard/65154.html?browse=tc Official ISO public abstract https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/06/51/65154.html?browse=ics"
+    used_for: "The public abstract confirms only the scope of commercial-machine dry cleaning with tetrachloroethene (perchloroethylene) for fabrics and garments made of normal and sensitive materials. Localized staining and stain removal are outside that scope. The full text was not verified. No test values were adopted and no conformity is claimed."
+  - id: "ilcd-allocation"
+    type: "official_guidance"
+    reference: "European Commission JRC, ILCD Handbook General Guide for Life Cycle Assessment, detailed guidance, March 2010, §§7.9.2–7.9.3, printed pp. 255–257 and 263–268. https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf#page=275"
+    used_for: "Supports subdivision before physical allocation for attributional use. Drivers and lifetime reconciliation remain foreground requirements."
+  - id: "epa-ap42-gas"
+    type: "method_factor"
+    reference: "U.S. EPA AP-42, Fifth Edition, Vol. 1, §1.4 Natural Gas Combustion, October 2026, §§1.4.1–1.4.3 and Tables 1.4-1–1.4-3. https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf"
+    used_for: "Species and activity basis for gas-fired steam generation only when equipment category and monitoring apply; no default factor is adopted."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:983c81a7add90f9f56f79feb947f2a220b4adccb26de523e6af7e169b7acce64"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7755"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7755
+          line: 56
+          column: 1
+        end:
+          offset: 13033
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned, dry-as-received fabric apparel identified on receipt and checked against the selected PCE route and documented release criterion. |\n| starting_condition_role | Establishes the order, garment class, net intake basis and any incoming contaminant or solvent carry-in. The cleaning service allocates no upstream clothing manufacture to the reused article. |\n| product_classification_scope | Attended solvent dry cleaning of eligible apparel, including integrated preparation and necessary finishing, in an evidenced non-vented dry-to-dry control configuration. |\n| recursive_input_rule | Recleaning the same article is a repeat processing event within the route. An externally cleaned batch is a separately performed service; this PCR requires in-house traceability of the core cycle and must segregate any such outsourcing. |\n| upstream_dataset_requirement | Link actual solvent grade, treatment additives, utility and material supplies, equipment manufacture and replacement, and waste transport with documented disposal or recovery. Track PCE mass that accompanies garment return for consistent downstream fate. |\n| disclosure | Facility, period, garment care and intake and exit conditions, recovery and vapor control coverage, net solvent and stock basis, product carryout, air and waste analyte coverage, receiving treatment, exclusions and failed-job allocation. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `garment_route_boundary` | all eligible jobs | Include intake sort, affinity and stain check, documented pre-spotting, manual handling, one enclosed cleaning/extraction/drying route, recovery, release assessment, actual necessary steam or pressing, packaging and onsite holding pending handover. Include attributed retries and failures. Verify solvent compatibility for garment fabric, dyes, trims and care label. Exclude consumer travel, unrelated repair/alteration, manufacture and use of the garments and separate pressing/wet cleaning. | `unsd-cpc3-drycleaning`; `habib-pce-field`; `iso-pce-care` |\n| `closed_loop_cut` | process circulation and utilities | Trace the in-machine loop from cleaning/extraction to filtration or still purification, from drying to condenser, and from vapor polishing/desorption to recovered liquid and the phase separator where installed. Match recovered PCE mass and quality at the relevant internal return, and confirm actual operation of each control. Declare separate steam demand, cooled-water makeup, refrigeration, standby and no-load conditioning. Total circulating solvent is throughput only and the recurring return offsets matching internal withdrawals in the service inventory. | `epa-pce-process`; `epa-pce-technology`; `niosh-depot` |\n| `site_air_cut` | air from spotting, machine, holding and finish | Follow PCE from fill/transfer, machine seals and door events, still and waste handling, spot treatment, pressing and garment holding to actual outdoor release. Include captured hood or enclosure exhaust, diffuse exit routes and abnormal releases if they occurred in the reporting period. Internal vapor before treatment and workplace or breathing-zone concentrations are diagnostic observations. Report air mass crossing the facility boundary once per named species and split independently observed distinct outlets. Count residual PCE leaving on released garments as product carryout, separate from measured onsite air. | `epa-pce-process`; `epa-pce-technology`; `niosh-depot`; `epa-fabric-retention` |\n| `contained_residue_cut` | PCE-bearing contact water and residues | Weigh still bottoms, spent filter cartridges, filter cake, carbon media, contaminated lint and any liquid solvent sent out individually when generated. Count the aqueous PCE from washer/dryer condensate separation or carbon regeneration only once in the measured contact-water stream, including actual contained spot runoff using a separate stream where handled apart. Link classified wastes and receiving record to specific treatment, reclamation or disposal with transport. Keep gross waste and its measured PCE content separate. The eligible route uses contained collection and offsite treatment of PCE-bearing contact water. Uncontrolled direct releases require documented receiving media and evaluation against applicability. | `epa-pce-waste`; `epa-pce-process` |\n| `ancillary_and_extension_cut` | capital, supporting materials and unlisted exchanges | Include allocated manufacture, installation, repair, replacement and retirement of the cleaner, condenser, adsorption/recovery equipment, finishing equipment and site infrastructure, avoiding nested component duplicates. Include actual packaging return/waste, ventilation and work consumables. Add a separately identified flow and quantity method for each verified material solvent, spotting constituent, refrigerant, packaging component and environmental release absent from the illustrations. Follow actual incidental PCE releases to each environmental compartment if in scope and disclose any contamination or remediation outside the routine service boundary. | `ilcd-allocation`; `epa-pce-technology`; `epa-pce-waste` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 195
+              line: 8
+              column: 1
+            end:
+              offset: 250
+              line: 8
+              column: 56
+          text: "# Closed-loop perchloroethylene dry cleaning of apparel"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7755
+              line: 56
+              column: 1
+            end:
+              offset: 7776
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_56264"
+      family: "allocation"
+      span:
+        start:
+          offset: 56264
+          line: 1025
+          column: 1
+        end:
+          offset: 58955
+          line: 1033
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `physical_subdivision` | shared shop and equipment | Subdivide by actual meters, solvent tanks and batch or job links first. For remaining shared solvent loss and recovery, choose evidenced activity by solvent or quantified loss source, such as observed door events by load class, metered circulating solvent processed or analyzed residue PCE. Use measured heat or steam duty for common thermal supply and observed airflow and equipment duty for ventilation. Use measured physical timing for idle support; use area and time only for premises loads causally driven by footprint and occupation. Include all uses, losses and excluded service lines in the allocation pool and close the shares. Revenue, solvent purchases alone, and staffing count cannot establish a physical allocation. | `ilcd-allocation`; `niosh-depot` |\n| `attempts_and_recovery` | failed jobs, repeat processes and recovered solvent | Link each attempt to a traceable order and garment or explicit homogeneous service cohort. Attribute all cleaning, repeated spotting, redo pressing and rejected or aborted cycle inputs and release to the same eligible route where caused. The reference denominator counts each ultimately accepted returned garment once, even after multiple attempts. Recovered internal PCE is physically returned and has no market coproduct or avoided production credit. Offsite recovery is a measured waste treatment with its actual destination; disclose any selected compatible programme's separate allocation approach without counting an avoided solvent twice. | `ilcd-allocation`; `epa-pce-waste` |\n| `capital_service_share` | machine, vapor recovery, still, press and premises | For each physical asset apply the attributed period activity divided by the asset's complete lifetime activity for identically bounded use. Use evidenced equipment cycles or hours for the dry-to-dry machine, actual circulated or distilled solvent activity for a separate still, actual pressing/steam duty for presses, and documented serviced area-time for premises infrastructure where causal. Include other products, standby or downtime charges where causally appropriate, legacy duty and forecast remaining activity. Apply the fraction to the same configuration's manufacturing, installation and retirement inventory. Reconcile distinct parts and repair events, nonoverlapping periods and route shares cumulatively to one at end of life. Support remaining-life estimates with commissioning, counters and documented service history; unknown lifetime totals leave evidence incomplete. | `ilcd-allocation` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 195
+              line: 8
+              column: 1
+            end:
+              offset: 250
+              line: 8
+              column: 56
+          text: "# Closed-loop perchloroethylene dry cleaning of apparel"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 56264
+              line: 1025
+              column: 1
+            end:
+              offset: 56304
+              line: 1025
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_71500"
+      family: "validation"
+      span:
+        start:
+          offset: 71500
+          line: 1065
+          column: 1
+        end:
+          offset: 73906
+          line: 1075
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_route` | dataset applicability | Reject unidentified or mixed solvent without separate evidence, excluded garment care, transfer-machine or open-cycle data, wrong vapor controls, absence of the actual contained disposal route, or absence of original eligibility evidence for the site and period. A study of modern uptake or future eligibility must independently verify its scenario. | `unsd-cpc3-drycleaning`; `epa-pce-technology`; `epa-pce-phaseout`; `epa-pce-waste` |\n| `validate_service` | output and all exchanges | Reject a missing, nonfinite or nonpositive accepted-mass denominator, substituted rated machine weight, unsupported tare, missing acceptance or pickup, or repeated garment IDs in the output. Verify repeat and failure quantities, lot and interval alignment, and accepted material and endpoint. | `habib-pce-field`; `iso-pce-care` |\n| `validate_solvent_closure` | PCE mass and destinations | Reject duplicated circulation as new solvent, omitted opening or closing stocks, air identified solely from workplace ppm, waste masses treated as pure PCE, undocumented destination, or crediting unverified avoided production. Reject mass difference beyond measured uncertainty without documented resolution; missing or unresolved material species or compartment evidence makes an inventory incomplete. | `epa-pce-process`; `epa-pce-waste`; `niosh-depot`; `epa-fabric-retention` |\n| `validate_allocation` | allocation and capital | Reject shares borne wholly by the scoped route without segregating other uses, unsupported allocation drivers, nonpositive lifetime denominators, overlapping intervals or component inventories, and shares outside reconciled physical totals. Verify follow-up reconciliation of estimated remaining lifetime activity when actual data arrives. | `ilcd-allocation` |\n| `validate_comparison` | comparisons and public claims | Compare only compatible article classes, cleaning and finish outcomes, reference mass conventions, emission and carryout scope, treatment geography, historical eligibility, asset boundaries and datasets. For later garment emissions connect the documented carryout to a declared fate scenario separately. This method does not certify care, workplace exposure or compliance. | `iso-pce-care`; `epa-fabric-retention`; `epa-pce-phaseout` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 195
+              line: 8
+              column: 1
+            end:
+              offset: 250
+              line: 8
+              column: 56
+          text: "# Closed-loop perchloroethylene dry cleaning of apparel"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 71500
+              line: 1065
+              column: 1
+            end:
+              offset: 71522
+              line: 1065
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "garment_route_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_7755"
+      source_span:
+        start:
+          offset: 9324
+          line: 71
+          column: 1
+        end:
+          offset: 9928
+          line: 71
+          column: 605
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "closed_loop_cut"
+      identity_kind: "explicit"
+      unit_id: "normative_7755"
+      source_span:
+        start:
+          offset: 9929
+          line: 72
+          column: 1
+        end:
+          offset: 10607
+          line: 72
+          column: 679
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "site_air_cut"
+      identity_kind: "explicit"
+      unit_id: "normative_7755"
+      source_span:
+        start:
+          offset: 10608
+          line: 73
+          column: 1
+        end:
+          offset: 11379
+          line: 73
+          column: 772
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "contained_residue_cut"
+      identity_kind: "explicit"
+      unit_id: "normative_7755"
+      source_span:
+        start:
+          offset: 11380
+          line: 74
+          column: 1
+        end:
+          offset: 12218
+          line: 74
+          column: 839
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "ancillary_and_extension_cut"
+      identity_kind: "explicit"
+      unit_id: "normative_7755"
+      source_span:
+        start:
+          offset: 12219
+          line: 75
+          column: 1
+        end:
+          offset: 13031
+          line: 75
+          column: 813
+    - pointer: "/allocation_rules/0"
+      rule_id: "physical_subdivision"
+      identity_kind: "explicit"
+      unit_id: "normative_56264"
+      source_span:
+        start:
+          offset: 56377
+          line: 1029
+          column: 1
+        end:
+          offset: 57198
+          line: 1029
+          column: 822
+    - pointer: "/allocation_rules/1"
+      rule_id: "attempts_and_recovery"
+      identity_kind: "explicit"
+      unit_id: "normative_56264"
+      source_span:
+        start:
+          offset: 57199
+          line: 1030
+          column: 1
+        end:
+          offset: 57965
+          line: 1030
+          column: 767
+    - pointer: "/allocation_rules/2"
+      rule_id: "capital_service_share"
+      identity_kind: "explicit"
+      unit_id: "normative_56264"
+      source_span:
+        start:
+          offset: 57966
+          line: 1031
+          column: 1
+        end:
+          offset: 58953
+          line: 1031
+          column: 988
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_route"
+      identity_kind: "explicit"
+      unit_id: "normative_71500"
+      source_span:
+        start:
+          offset: 71595
+          line: 1069
+          column: 1
+        end:
+          offset: 72076
+          line: 1069
+          column: 482
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_service"
+      identity_kind: "explicit"
+      unit_id: "normative_71500"
+      source_span:
+        start:
+          offset: 72077
+          line: 1070
+          column: 1
+        end:
+          offset: 72457
+          line: 1070
+          column: 381
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_solvent_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_71500"
+      source_span:
+        start:
+          offset: 72458
+          line: 1071
+          column: 1
+        end:
+          offset: 72997
+          line: 1071
+          column: 540
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_71500"
+      source_span:
+        start:
+          offset: 72998
+          line: 1072
+          column: 1
+        end:
+          offset: 73410
+          line: 1072
+          column: 413
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_71500"
+      source_span:
+        start:
+          offset: 73411
+          line: 1073
+          column: 1
+        end:
+          offset: 73904
+          line: 1073
+          column: 494
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7755"
+      source_span:
+        start:
+          offset: 7755
+          line: 56
+          column: 1
+        end:
+          offset: 7776
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7755"
+      source_span:
+        start:
+          offset: 7804
+          line: 60
+          column: 1
+        end:
+          offset: 9251
+          line: 67
+          column: 255
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_56264"
+      source_span:
+        start:
+          offset: 56264
+          line: 1025
+          column: 1
+        end:
+          offset: 56304
+          line: 1025
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_71500"
+      source_span:
+        start:
+          offset: 71500
+          line: 1065
+          column: 1
+        end:
+          offset: 71522
+          line: 1065
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:983c81a7add90f9f56f79feb947f2a220b4adccb26de523e6af7e169b7acce64"
+  generated_content_sha256: "sha256:49d41e47b251bde18bcd9be28f50c9edb09a3a98de7e75e6ef2e2ea458cd9912"

@@ -1,10 +1,1194 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96133"
-  title: "Colour correction and digital restoration services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.colour-correction-and-digital-restoration-services"
+  classification_refs: "CPC 3.0 96133, narrower"
+  covered_products: "Commissioned electronic picture colour grading of one pre-conformed digital live-action sequence to one accepted full-resolution graded version"
+  excluded_products: "Shot assembly or timing changes, VFX and compositing, digital restoration, original audiovisual production, standalone conversion or duplication, and distribution"
+  representative_product: "One accepted grade of an identified pre-conformed sequence preserving its frame order, shot boundaries, raster and playback cadence"
+  production_route: "Ingest and checks, colour management and reference monitoring, shot adjustment, review rounds, final render and output QC, verified handoff and acceptance"
+  market_state: "File-based contracted colour service completed and accepted"
+functional_unit:
+  what: "Electronic colour grading of one client-supplied pre-conformed live-action sequence under one contract scope, evidenced by one complete delivered and accepted graded version"
+  how_much: "One item of accepted colour grading service for the specified sequence and delivery colour target"
+  how_well: "Preserved frame order, shot boundaries, raster and cadence. Grade and output decode conform to the agreed look and target colour configuration; documented checks of transform, encoded signal and file integrity plus client sign-off."
+  how_long_or_cycle: "Project-specific intake, setup and any project media transfer through both the first successful handoff of the conforming grade and authorized acceptance, including intervening fixes. Record service calendar time and picture duration."
+  reference_flow_link: "accepted_grade"
+system_boundary:
+  rules:
+    - rule_id: b_setup
+      applies_to: "foreground_system_boundary"
+      rule: "Include versioned file receipt, storage and integrity checks, grade briefing, and configuration of the source-to-working-to-output transforms and preview target. Log separately supplier networking and on-premises endpoint power."
+      source_ids:
+        - peachykeen-jbl
+        - blackmagic-colour
+    - rule_id: b_grade
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual workstation and grading display use, verified reference setting and actual condition checks, and any required calibration, display measurement device and local room controls. Record preview/cache writes, grading operations including primary and secondary colour adjustment, and energy during booked review and retained support. Track reserved standby and any premises lighting or cooling causally tied to the job."
+      source_ids:
+        - blackmagic-colour
+        - ebu-reference-monitor
+        - doe-metering-2010
+    - rule_id: b_close
+      applies_to: "foreground_system_boundary"
+      rule: "Include working exports, streamed review activity required by the commission, receiving-side checks needed for acceptance, final encode/write and output QC, transfer/retransfer and temporary storage until both authorized acceptance and actual first successful handoff of the final version. If feedback precedes definitive file receipt, continue coverage through successful handoff. Post-completion distribution, audience playback and continuing archival storage are downstream."
+      source_ids:
+        - peachykeen-jbl
+        - blackmagic-colour
+        - ec-pef-allocation-2021
+    - rule_id: b_physical
+      applies_to: "foreground_system_boundary"
+      rule: "Include identifiable shares of equipment manufacture, maintenance and end-of-life, attributable facility utility and measured losses, and required travel, consumption and waste on their actual routes when present. Collect each material, heating utility or fuel, direct loss and treatment as a separate exchange if material. Separate creative editing, VFX processing and unrelated room activity from the grade, and reconcile every provider's coverage to avoid duplicating foreground device and energy burdens."
+      source_ids:
+        - ec-pef-allocation-2021
+        - doe-metering-2010
+        - peachykeen-jbl
+boundary_abstraction:
+  declared_starting_condition: "Client-provided locked live-action picture file plus source identifier, graded target brief and delivery requirements"
+  starting_condition_role: "Existing picture and cut are inherited. Start with actual project preparation or first project media traffic, whichever begins first. Count inbound traffic but attribute no original filming or editorial production burden to this service."
+  product_classification_scope: "CPC 3.0 96133 electronic colour adjustment, restricted to the specified digital live-action sequence grade"
+  recursive_input_rule: "Link equipment supply and treatment shares, measured electricity supply, necessary consumables and transport, and scoped data services. Reconcile hosting, network, room and customer endpoint coverage in every included exchange."
+  upstream_dataset_requirement: "Match timestamp, geography, equipment configuration, cutoff and lifetime conditions, and the supplied service's processing, energy, hardware and workload coverage. Identify unresolved flow identities."
+  disclosure: "Record reference qualifiers, calibration and render conditions, actor/site boundaries, metering and provider coverage, WIP, failure burdens and excluded services."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted digital colour grading service for one pre-conformed live-action sequence"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "commission scope and exact source sequence identity"
+    - "frame count and duration and shot count"
+    - "source and output raster and cadence"
+    - "source and working and delivery colour configurations"
+    - "accepted look and reference display state"
+    - "output codec and container and bit depth and signal range"
+    - "review rounds and failed or reworked runs"
+    - "accepted version and integrity and receipt and sign-off"
+    - "site and delivery mode and project window"
+reference_flows:
+  []
+measurement_rules:
+  - id: m_output
+    applies_to: "Accepted grade"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Each commissioned sequence and delivery colour target yields one service item on verified first handoff and actual acceptance. Preserve denominators for accepted service and picture minutes separately."
+  - id: m_energy
+    applies_to: "Electricity by operating state"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use metered energy or measured kW multiplied by time in matching states. Only convert for an energy-based dataset, 1 kWh = 3.6 MJ (nist-si-energy)."
+  - id: m_devices
+    applies_to: "Equipment embodied burden"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Assign fractional use of a particular physical item over its complete beneficial life. Use observed or model-specific verified mass only when a linked dataset requires kg."
+  - id: m_data
+    applies_to: "Bought storage and transmission"
+    required_property_ref:
+      name: "Information-time and information per separate exchange"
+      uuid: ""
+    required_unit: "GB·h and GB per separate exchange"
+    rule: "Use 1 GB = 10^9 bytes. Separate actual provisioned/hot replica capacity over time from actual data transferred on a stated leg. Neither supplies power by itself."
+  - id: m_waste
+    applies_to: "Discarded apparatus or consumed supplies"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use measured mass or documented item count and verified model-specific net mass and identify treatment. Retired device fractions follow consistent asset and treatment cutoffs."
+process_map:
+  - id: receive_sequence
+    name: "Receive and prepare locked sequence"
+    inclusion: "required"
+    inclusion_condition: "Project setup and receipt of the incoming picture and grade brief"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: grade_sequence
+    name: "Grade and review the existing picture"
+    inclusion: "required"
+    inclusion_condition: "Interactive grading, in-session verification, required reviews and corrections"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: finish_grade
+    name: "Render, verify and hand off agreed colour grade"
+    inclusion: "required"
+    inclusion_condition: "Working/finish renders and verification, required review and delivery support, successful final handoff and actual acceptance"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: receive_sequence
+    label: "Receive and prepare locked sequence"
+    inputs:
+      product:
+        - row_id: ingest_electricity
+          role: "Ingest electricity"
+          name: "Purchased grid electricity for locked sequence intake"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter the local endpoint receiving and decoding the supplied version and checking frame count, cut boundaries and source colour interpretation. Scope includes copying and attributable staging setup. Remove any processing measured at later stages."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ingest_electricity
+              source_ids:
+                - peachykeen-jbl
+                - blackmagic-colour
+                - doe-metering-2010
+                - nist-si-energy
+            ranges: []
+        - row_id: grade_network
+          role: "Purchased media transmission"
+          name: "Purchased network transmission of commissioned grade project media"
+          flow_type: "product"
+          property_unit: "Information / GB"
+          description: "Record incoming assets, required review streams, uploaded previews, the delivered grade and failed transfers by direction, provider leg and geography. Split distinct transmission exchanges if the provider, technology or inventory coverage differs. Do not add local endpoint electricity if the purchased dataset already includes it."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_grade_network
+              source_ids:
+                - peachykeen-jbl
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: grade_sequence
+    label: "Grade and review the existing picture"
+    inputs:
+      product:
+        - row_id: interactive_electricity
+          role: "Interactive grading electricity"
+          name: "Purchased grid electricity for interactive colour grading"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include workstation, active reference output/display, signal analysis, panel equipment and local preview or cache power for grading and calibration, with actual active and booked standby states. Measure the reference display under the job's selected configuration and representative content instead of deriving watts from pixel count or peak luminance."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_interactive_electricity
+              source_ids:
+                - blackmagic-colour
+                - ebu-reference-monitor
+                - doe-metering-2010
+                - nist-si-energy
+            ranges: []
+        - row_id: suite_electricity
+          role: "Grading room support electricity"
+          name: "Purchased grid electricity for grading room support"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include the attributable facility electrical share, such as room bias illumination or electrically powered cooling in the booked zone. Reconcile overlapping parent and device meters. Record separately metered non-electric utilities and material attributable direct coolant losses as actual distinct exchanges."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_suite_electricity
+              source_ids:
+                - ebu-reference-monitor
+                - doe-metering-2010
+                - ec-pef-allocation-2021
+                - nist-si-energy
+            ranges: []
+        - row_id: grading_workstation
+          role: "Grading workstation"
+          name: "Digital colour grading workstation computer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Assign actual asset manufacture and use of replaced components over the physically supported work, including activity using this same machine for final renders. Add a separately tracked GPU only if outside the workstation inventory, and account for all-purpose lifetime usage."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_grading_workstation
+              source_ids:
+                - blackmagic-colour
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: reference_monitor
+          role: "Grading reference monitor"
+          name: "Professional video reference monitor for critical colour grading"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate the actual reference monitor across all sessions including non-grading uses. Relate use log to its colour target, measured display state and any QC on the same device. Distinguish controller displays or client review screens when material and separately supplied."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_reference_monitor
+              source_ids:
+                - ebu-reference-monitor
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: display_colorimeter
+          role: "Display calibration colorimeter"
+          name: "Display measurement colorimeter used for grading reference calibration"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Where an actual colorimeter is used, allocate the share of device life to its job-specific calibration or its common calibration for the benefiting sessions. A documented valid shared check can serve multiple jobs without charging a complete calibrator or calibration to each. Track a different physical meter separately."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_display_colorimeter
+              source_ids:
+                - ebu-reference-monitor
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_reference_monitor
+          role: "Discarded grading reference monitor"
+          name: "Spent professional video reference monitor sent for electronic waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this waste exchange only if the monitor's treatment is separately modelled. Allocate observed or model-matched net disposal mass by the same relevant lifetime share as the capital item. Record actual treatment and screen separately retired unbundled equipment case by case."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_retired_reference_monitor
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+      elementary:
+        []
+  - id: finish_grade
+    label: "Render, verify and hand off agreed colour grade"
+    inputs:
+      product:
+        - row_id: render_electricity
+          role: "Render, readback and final verification electricity"
+          name: "Purchased grid electricity for colour grade rendering and QC"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure actual preview export and final encode, scratch writes and readback, recomputation, failed exports and technical QC. Separate render and QC states already measured at the grading workstation or included in verified purchased processing. Use per-job counters in shared concurrent render queues."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_render_electricity
+              source_ids:
+                - blackmagic-colour
+                - peachykeen-jbl
+                - doe-metering-2010
+                - nist-si-energy
+            ranges: []
+        - row_id: receiving_electricity
+          role: "Acceptance endpoint electricity"
+          name: "Purchased grid electricity for required local review and acceptance endpoints"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure sending and receiving endpoint activity for contracted preview review and successful grade handoff and acceptance. Include necessary redelivery and checks before both events. A required client's own review is in scope when it is the acceptance activity. Exclude later public or client playback and check supplier coverage."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_receiving_electricity
+              source_ids:
+                - peachykeen-jbl
+                - doe-metering-2010
+                - nist-si-energy
+            ranges: []
+        - row_id: dedicated_render_node
+          role: "Separately tracked rendering computer"
+          name: "Dedicated grade rendering computer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Apply only when a separate render computer is actually used and separately inventoried. Allocate by the workload or actual reserved device hours and include all non-grading users in the device denominator. Verify whether a supplier already embeds the equipment."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_dedicated_render_node
+              source_ids:
+                - blackmagic-colour
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: local_staging_ssd
+          role: "Separate solid-state staging drive"
+          name: "Solid-state drive for local grade project and cache staging"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate separately tracked local storage hardware where used. Use capacity-time for provisioned storage or actual writes for evidenced write-limited life and the identical full-life quantity. Do not repeat a drive already included in a workstation, render node or hosting dataset, or count one lifecycle share twice with capacity and writes."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_local_staging_ssd
+              source_ids:
+                - blackmagic-colour
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: temporary_grade_hosting
+          role: "Temporary hosted project media storage"
+          name: "Purchased temporary grade project file hosting"
+          flow_type: "product"
+          property_unit: "Information-time / GB·h"
+          description: "Use supplier storage only for source, working reviews, replicated working copies and final files through first successful handoff and acceptance, when its service was used. Count the replicas justified by the supplier unit or boundary once, and remove embedded network, facility, device and energy exchanges from any duplicate model."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_temporary_grade_hosting
+              source_ids:
+                - peachykeen-jbl
+                - blackmagic-colour
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_grade
+          role: "Accepted digital colour grade service"
+          name: "Accepted digital colour grading service for one pre-conformed live-action sequence"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record one unique commissioned grade after both the actual handoff and authorized acceptance of the conforming full-resolution file. Keep source-to-output version and check manifest. Do not count previews, partial approvals, duplicate delivery files or failed and retried renders as output."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_accepted_grade
+              source_ids:
+                - unsd-cpc3-colour
+                - peachykeen-jbl
+                - blackmagic-colour
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_subdivide
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign actual activity to its project and scoped version first using order, timeline, render or file IDs. Split unrelated creative editing, VFX, restoration, alternate grades, optional distribution deliverables and independent project work off first. Allocate unavoidable common use using the physical relationship for that pool. Holding copies and required review versions remain intermediate."
+    source_ids:
+      - peachykeen-jbl
+      - ec-pef-allocation-2021
+  - rule_id: a_pool
+    applies_to: "foreground_burden_allocation"
+    rule: "Use measured system or component loads where possible. Assign a grading workstation and display by logged occupied time if states are homogeneous or by measured state-weighted use. For common calibrations use benefiting session occupation. Allocate each render node by measured job resource use or attributable reservation. Allocate shared facility residual by metered physical zone demand or demonstrated area with occupied time. Include all other benefiting jobs in each denominator and partition concurrent use."
+    source_ids:
+      - doe-metering-2010
+      - ebu-reference-monitor
+      - ec-pef-allocation-2021
+  - rule_id: a_life
+    applies_to: "foreground_burden_allocation"
+    rule: "For each physical asset use one evidenced driver over total all-user beneficial life, allowing for owned or leased, refurbished and replacement components within their documented supply boundaries. Include reserve capacity only for the work requiring that provision; record unused capacity and remaining-use estimate with uncertainty during service. At retirement reconcile total actual use across periods and customers so the cumulative shares of each included lifecycle burden equal one. Allocate separate disposal mass on the same relevant share basis when it is outside the dataset's treatment coverage."
+    source_ids:
+      - ec-pef-allocation-2021
+      - blackmagic-colour
+  - rule_id: a_completed_pool
+    applies_to: "foreground_burden_allocation"
+    rule: "Charge a rejected grade, faulty export, rerender and resubmitted file to the originating job. Retain finally failed commission burdens in the numerator for a representative homogeneous closed cohort. Track all unclosed work by order and activity IDs in opening and closing work-in-progress ledgers and carry its accumulated burdens once to its cohort at final acceptance or final failure. Reopenings reverse previously closed count and associated burdens before booking at final closure. A stand-alone failed job may disclose its burdens without a normalized service output."
+    source_ids:
+      - peachykeen-jbl
+      - blackmagic-colour
+      - ec-pef-allocation-2021
+  - rule_id: a_coverage
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign one owner per activity and identify provider tier, relevant period, sites and covered devices and work. Use a verified bundled service inventory and add only physical exchanges confirmed to be outside its coverage. Alternatively reconstruct the entire service from nonoverlapping physical exchanges that together cover the full boundary. Origin, hosting, data transmission and remote review locations can differ. Record material unknown coverage explicitly and test impact using supported alternatives where possible."
+    source_ids:
+      - peachykeen-jbl
+      - doe-metering-2010
+      - ec-pef-allocation-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_ingest_electricity
+      process_id: "receive_sequence"
+      flow_role: "ingest_electricity"
+      record_type: "Interval meter or recorded operating state"
+      raw_fields: "Site/meter/asset identifiers, timestamps, copy and inspection states, measured kWh or kW and hours"
+      collection_method: "Use interval submeter or measured state power joined to intake logs."
+      unit: "kWh"
+      frequency: "Each job, state interval or asset event"
+      temporal_coverage: "Actual service window through both completion events"
+      site_scope: "Actual site, supplier or recipient endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable versions, timestamped records and matched equipment or measurement scope"
+    - protocol_id: cp_grade_network
+      process_id: "receive_sequence"
+      flow_role: "grade_network"
+      record_type: "Provider activity and boundaries"
+      raw_fields: "Version IDs, volumes by content and direction, retries, technology, region and actual supplier coverage"
+      collection_method: "Export metered actual transfers or equivalent log; reconcile hosted review supplier coverage and local endpoints."
+      unit: "GB"
+      frequency: "Each job, state interval or asset event"
+      temporal_coverage: "Actual service window through both completion events"
+      site_scope: "Actual site, supplier or recipient endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable versions, timestamped records and matched equipment or measurement scope"
+    - protocol_id: cp_interactive_electricity
+      process_id: "grade_sequence"
+      flow_role: "interactive_electricity"
+      record_type: "Interval meter or recorded operating state"
+      raw_fields: "Circuit and device IDs, settings and reference target, cache activity, active and standby intervals, measured kWh or kW and hours"
+      collection_method: "Submeter the desk/monitor chain or record states with actual power and timestamps, then reconcile shared circuits."
+      unit: "kWh"
+      frequency: "Each job, state interval or asset event"
+      temporal_coverage: "Actual service window through both completion events"
+      site_scope: "Actual site, supplier or recipient endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable versions, timestamped records and matched equipment or measurement scope"
+    - protocol_id: cp_suite_electricity
+      process_id: "grade_sequence"
+      flow_role: "suite_electricity"
+      record_type: "Interval meter or recorded operating state"
+      raw_fields: "Meter hierarchy, submeter overlap, occupied area and time or service-specific load, other zone beneficiaries, residual origin"
+      collection_method: "Deduct overlapping measured end uses and allocate only the relevant measured residual with a documented physical driver."
+      unit: "kWh"
+      frequency: "Each job, state interval or asset event"
+      temporal_coverage: "Actual service window through both completion events"
+      site_scope: "Actual site, supplier or recipient endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable versions, timestamped records and matched equipment or measurement scope"
+    - protocol_id: cp_grading_workstation
+      process_id: "grade_sequence"
+      flow_role: "grading_workstation"
+      record_type: "Serial asset and usage/lifetime record"
+      raw_fields: "Model and serial, configured components and inventory coverage, attributed hours, complete lifetime driver and retirement evidence"
+      collection_method: "Join serial-tagged checkout and machine records to job states including concurrent use; reconcile included components."
+      unit: "item"
+      frequency: "Each job, state interval or asset event"
+      temporal_coverage: "Study period plus full asset life"
+      site_scope: "Actual site, supplier or recipient endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable versions, timestamped records and matched equipment or measurement scope"
+    - protocol_id: cp_reference_monitor
+      process_id: "grade_sequence"
+      flow_role: "reference_monitor"
+      record_type: "Serial asset and usage/lifetime record"
+      raw_fields: "Monitor model and serial, selected viewing mode and calibration evidence, attributed hours, lifetime use by all users"
+      collection_method: "Join asset ledger, booking and actual monitoring records including checks on already measured states."
+      unit: "item"
+      frequency: "Each job, state interval or asset event"
+      temporal_coverage: "Study period plus full asset life"
+      site_scope: "Actual site, supplier or recipient endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable versions, timestamped records and matched equipment or measurement scope"
+    - protocol_id: cp_display_colorimeter
+      process_id: "grade_sequence"
+      flow_role: "display_colorimeter"
+      record_type: "Serial asset and usage/lifetime record"
+      raw_fields: "Instrument identification, configuration, calibration and check timestamps, known beneficiary jobs, all-life measurement use"
+      collection_method: "Use probe record and verified booking/beneficiary log; apportion the recorded common calibration before normalizing."
+      unit: "item"
+      frequency: "Each job, state interval or asset event"
+      temporal_coverage: "Study period plus full asset life"
+      site_scope: "Actual site, supplier or recipient endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable versions, timestamped records and matched equipment or measurement scope"
+    - protocol_id: cp_retired_reference_monitor
+      process_id: "grade_sequence"
+      flow_role: "retired_reference_monitor"
+      record_type: "Serial asset and usage/lifetime record"
+      raw_fields: "Retired device identity and net mass, attributed lifetime share, route and treatment scope"
+      collection_method: "Match serial/collection receipt and treatment supplier dataset against upstream included life stages."
+      unit: "kg"
+      frequency: "Each job, state interval or asset event"
+      temporal_coverage: "Study period plus full asset life"
+      site_scope: "Actual site, supplier or recipient endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable versions, timestamped records and matched equipment or measurement scope"
+    - protocol_id: cp_render_electricity
+      process_id: "finish_grade"
+      flow_role: "render_electricity"
+      record_type: "Interval meter or recorded operating state"
+      raw_fields: "Render job ID, processor or node and site, measured state/interval power, cache and whole output records, duplicate scopes"
+      collection_method: "Join export and playback logs to metering; allocate node loads with measured job time or active resource use."
+      unit: "kWh"
+      frequency: "Each job, state interval or asset event"
+      temporal_coverage: "Actual service window through both completion events"
+      site_scope: "Actual site, supplier or recipient endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable versions, timestamped records and matched equipment or measurement scope"
+    - protocol_id: cp_receiving_electricity
+      process_id: "finish_grade"
+      flow_role: "receiving_electricity"
+      record_type: "Interval meter or recorded operating state"
+      raw_fields: "Order and media IDs, endpoint sites, preview/signoff activity, meter or measured state times, embedded energy coverage"
+      collection_method: "Match required review minutes and file transfers to calibrated readings or measured device state profiles."
+      unit: "kWh"
+      frequency: "Each job, state interval or asset event"
+      temporal_coverage: "Actual service window through both completion events"
+      site_scope: "Actual site, supplier or recipient endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable versions, timestamped records and matched equipment or measurement scope"
+    - protocol_id: cp_dedicated_render_node
+      process_id: "finish_grade"
+      flow_role: "dedicated_render_node"
+      record_type: "Serial asset and usage/lifetime record"
+      raw_fields: "Node ID, configured hardware, job driver, all-purpose lifetime driver including reservation, independently supplied scope"
+      collection_method: "Read queue and asset logs and reconcile ownership and asset boundary before allocating."
+      unit: "item"
+      frequency: "Each job, state interval or asset event"
+      temporal_coverage: "Study period plus full asset life"
+      site_scope: "Actual site, supplier or recipient endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable versions, timestamped records and matched equipment or measurement scope"
+    - protocol_id: cp_local_staging_ssd
+      process_id: "finish_grade"
+      flow_role: "local_staging_ssd"
+      record_type: "Serial asset and usage/lifetime record"
+      raw_fields: "Serial, host inclusion, provisioned bytes/time or write volume, matched all-user lifespan basis, asset retirements"
+      collection_method: "Read local storage activity and match asset model and measured capacity or wear history."
+      unit: "item"
+      frequency: "Each job, state interval or asset event"
+      temporal_coverage: "Study period plus full asset life"
+      site_scope: "Actual site, supplier or recipient endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable versions, timestamped records and matched equipment or measurement scope"
+    - protocol_id: cp_temporary_grade_hosting
+      process_id: "finish_grade"
+      flow_role: "temporary_grade_hosting"
+      record_type: "Provider activity and boundaries"
+      raw_fields: "Service tier, region, active bytes or provisioned capacity, copy policy, time, processing and transmission boundary"
+      collection_method: "Read host object occupancy and order support time; capture supplier coverage through both events."
+      unit: "GB·h"
+      frequency: "Each job, state interval or asset event"
+      temporal_coverage: "Actual service window through both completion events"
+      site_scope: "Actual site, supplier or recipient endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable versions, timestamped records and matched equipment or measurement scope"
+    - protocol_id: cp_accepted_grade
+      process_id: "finish_grade"
+      flow_role: "accepted_grade"
+      record_type: "Verified acceptance linked to version"
+      raw_fields: "Contract ID, input/cut identity, colour brief, final file ID and hash, QC fields, verified first receipt and acceptance"
+      collection_method: "Match unique grade to approved look and technical file at first confirmed successful handoff and actual acceptance."
+      unit: "item"
+      frequency: "Each job, state interval or asset event"
+      temporal_coverage: "Actual service window through both completion events"
+      site_scope: "Actual site, supplier or recipient endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable versions, timestamped records and matched equipment or measurement scope"
+  calculation_rules:
+    - id: c_closed
+      applies_to: "Exchange quantities and finished-service count"
+      rule: "For each exchange, closed amount equals attributed opening work in progress plus this period's recorded activity minus closing work in progress for the same study cohort, reconciling reopened jobs once. N counts distinct contract/sequence/target combinations finally accepted with successful first handoff, with closed failures contributing activity and no items. Divide closed exchange amount by N only if positive."
+      inputs:
+        - "Unique order and activity IDs"
+        - "open/closed ledger"
+        - "final receipt/sign-off"
+        - failures
+      output: "Attributed amount per accepted service item"
+      source_ids:
+        - peachykeen-jbl
+        - ec-pef-allocation-2021
+    - id: c_energy
+      applies_to: "Metered or supported operating energy"
+      rule: "Sum measured kWh by nonoverlapping site, circuit and time window. For unmetered intervals multiply measured state kW by matching hours. In a parent meter subtract only submeter energy on overlapping intervals and loads. Distribute the relevant residual with a causal same-period all-user driver. Close each cohort and divide attributed kWh by N. Convert if required."
+      inputs:
+        - "Device and utility meter map"
+        - "actual intervals and kW where relevant"
+        - "cohort ledger and allocation denominator"
+      output: "kWh per service item"
+      source_ids:
+        - doe-metering-2010
+        - nist-si-energy
+        - ec-pef-allocation-2021
+    - id: c_assets
+      applies_to: "Physical asset supply and nonoverlapping treatment"
+      rule: "For one actual asset, multiply one item by this cohort's recorded use divided by the total same-driver all-user life use, then divide by N. Assign maintenance and replacements only within their actual life and separate inventory coverage. Convert via per-model verified mass only for mass-based datasets. Where separately linked disposal is necessary multiply the final fraction by actual or evidenced net treated mass and preserve actual collection and treatment evidence."
+      inputs:
+        - "Asset model and serial"
+        - "beneficial share and total-life time/capacity/wear"
+        - "disposal record and supplier scope"
+      output: "Equipment items and distinct treatment mass per service item"
+      source_ids:
+        - ec-pef-allocation-2021
+        - blackmagic-colour
+    - id: c_digital
+      applies_to: "Data hosting and transfer pools"
+      rule: "Sum each occupied or provisioned replica GB times its traced hours through both completion events in an applicable service tier. Convert bytes consistently and sum actual transferred GB by actual route including retries and required streams. Normalize each separate total by N. Use matched supplier inventories or measured facility activity with evidenced physical allocation. Reconcile identity, electricity, hosting, computing, network and endpoint coverage before combining."
+      inputs:
+        - "File and replica logs"
+        - "route-specific byte counters and endpoint boundaries"
+        - "supplier coverage and site/region"
+      output: "Separate GB·h and GB per service item"
+      source_ids:
+        - peachykeen-jbl
+        - blackmagic-colour
+        - ec-pef-allocation-2021
+  data_quality_requirements:
+    - id: dq_sequence
+      applies_to: "Sequence lock and applicability"
+      requirement: "Trace supplied and final sequence ID and versions. Keep an unchanged cut by checking frames, shot boundaries, time base and raster before and after. Examine full output for render faults and image continuity; picture content must differ only through the contract colour adjustments. Disclose track pass-through if present."
+      evidence: "Contract brief, ingest/finish manifests, decoded output QC and cut comparison"
+    - id: dq_colour
+      applies_to: "Reference viewing and delivered configuration"
+      requirement: "Use a calibrated or recently verified reference configuration whose gamut, transfer function and luminance are suitable for the agreed target. Identify check date and monitor setting, scope readings, transform and output tags/range and documented inspection of decoded final output. A consumer or remote review screen can support feedback on the look but cannot on its own replace documented technical output checks."
+      evidence: "Display state log/calibration evidence, grade notes, scopes and export/decode inspection"
+    - id: dq_delivery
+      applies_to: "Review and first successful handoff"
+      requirement: "Record authorized visual feedback, accepted version, times and format, actual final receipt and integrity verification by checksum or verified equivalent. If look approval used a proxy, check linkage to the final graded rendition and final file's technical conformity. A link posted without verified receipt is insufficient."
+      evidence: "Approved notes, manifest/hash, confirmed download or client receipt/acceptance"
+    - id: dq_inventory
+      applies_to: "Representative inventory and sensitivity"
+      requirement: "Record device state, test date, actual meter locations and power coverage, site grid geography, all-user lifetime and remaining use estimates, actual locations of hosted/network process and actors, direct waste and treatment. Test sensitivity to monitor use and room energy, render and review effort, failed jobs, lifetime allocation and supplier omissions where material. Explain unavailable supplier or equivalent data."
+      evidence: "Evidence-linked meters and asset logs, matched datasets, disclosed gaps and sensitivity"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require one accepted colour grade of the contracted pre-conformed live-action sequence at the defined full-resolution colour target. Check that shot boundaries, frame order and output raster and cadence are unchanged and excluded services are not charged."
+    source_ids:
+      - unsd-cpc3-colour
+      - peachykeen-jbl
+      - blackmagic-colour
+  - rule_id: v_full_gate
+    applies_to: "foreground_dataset_conformance"
+    rule: "Count one accepted unit only after both authorized acceptance and successful final-grade handoff. Check opening and closing WIP, failed runs, booked standby, corrections and final receipt once. Staged copies and preview renditions do not increase N."
+    source_ids:
+      - peachykeen-jbl
+      - blackmagic-colour
+      - ec-pef-allocation-2021
+  - rule_id: v_balance
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile device, parent and residual utility energy by covered interval/location. Require every shared driver to have matched units and a common all-beneficiary denominator. Reject unsupported negative residuals, duplicate hosting/endpoint power and untraceable exclusions."
+    source_ids:
+      - doe-metering-2010
+      - ec-pef-allocation-2021
+  - rule_id: v_supply
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check that each included asset covers specific accountable usage and that all beneficiary lifetime shares are conserved. Check each material waste or emission against actual fate, mass units and embedded-treatment exclusions. Keep unresolved bindings explicit."
+    source_ids:
+      - ec-pef-allocation-2021
+  - rule_id: v_compare
+    applies_to: "foreground_dataset_conformance"
+    rule: "Compare only matched cut length, picture and processing profile, quality requirements, coverage of review, delivery and capital goods, geography and evidence. Treat a different delivery target, codec or workload as a stated difference and review its materiality. Do not take training timings or case file size as normalization."
+    source_ids:
+      - peachykeen-jbl
+      - blackmagic-colour
+      - ebu-reference-monitor
+      - ec-pef-allocation-2021
+published_dataset_profile:
+  dataset_role: "Candidate unit process or suitable aggregate for commissioned colour grading of a locked digital live-action sequence"
+  downstream_use: "Service input to a post-production model needing a comparable accepted grade"
+  allowed_use: "Same service scope, functional reference, picture configuration, targets and compared data quality"
+  excluded_use: "Shared editing or enterprise overhead without allocation, grading of changing cuts, digital restoration, media solely transferred or distributed"
+  required_metadata: "Reference qualifiers, actors, energy and asset scopes, supplier and receiver coverage, QC and final receipts, same-scope denominator"
+  required_quality_disclosure: "Work in progress and failed activity closure, data representativeness, sensitivities, unmet data and identity evidence"
+  update_trigger: "Change in locked sequence or the qualifying service gate, colour or display configuration, active sites, data services, asset regimen or electricity"
+data_sources:
+  - id: "unsd-cpc3-colour"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, PDF p. 523, 96131–96134](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Electronic colour adjustment branch, also distinguishing editing, format transfer, digital restoration and visual effects."
+  - id: "peachykeen-jbl"
+    type: "literature"
+    reference: "[Peachy Keen Colour, JBL Quantum Guide Play Case Study, 13 May 2024, Process through Results](https://peachykeencolour.com.au/jbl-quantum-guide-play-case-study/)"
+    used_for: "The grader records client booking, pre-conformed incoming media, independent grade, preview, feedback and final file upload. The account does not establish download receipt, display and colour specification, power, or inventory quantities."
+  - id: "blackmagic-colour"
+    type: "handbook"
+    reference: "[Blackmagic Design, The Colorist Guide to DaVinci Resolve 20, PDF pp. 71, 95, 197, 445, 449 and 470](https://documents.blackmagicdesign.com/UserManuals/DaVinci-Resolve-20-Colorist-Guide.pdf)"
+    used_for: "Colour continuity, scope checks, separate input/working/output targets, remote review and rendering/export. Software examples do not prescribe hardware, energy or accepted format."
+  - id: "ebu-reference-monitor"
+    type: "standard"
+    reference: "[EBU Tech 3320 v4.1, §§1.1 and 2.1, pp. 8 and 21](https://tech.ebu.ch/docs/tech/tech3320v4_1.pdf)"
+    used_for: "Professional reference monitor roles for critical judgement. Cited for technical principles and separate display state, with no EBU conformity, project target or consumption inferred."
+  - id: "ec-pef-allocation-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, corrected Annex I §§3.2.1, 4.4.4 and 4.5, PDF pp. 32, 59 and 87](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230)"
+    used_for: "Adapted functional unit, relevant capital goods and subdivision/physical attribution. No vendor, intensity or grade-specific allocation coefficients."
+  - id: "doe-metering-2010"
+    type: "official_guidance"
+    reference: "[US DOE FEMP Operations & Maintenance Best Practices Guide, Release 3.0, Chapter 8 §§8.4.5, 8.5.1 and 8.8](https://www1.eere.energy.gov/femp/pdfs/OM_8.pdf)"
+    used_for: "Meter planning and hierarchy. Adapted scope separation and timing, without reference display/device power or assumptions about local and supplier load."
+  - id: "nist-si-energy"
+    type: "standard"
+    reference: "[NIST SP 811 Appendix B.9, Energy, kilowatt hour to megajoule](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9)"
+    used_for: "Physical conversion of 1 kWh to 3.6 MJ only."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0a2d77a49bf2a900617e372bdf50fae318c0d525a4366bc3337d908aa9fb2a35"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6837"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6837
+          line: 59
+          column: 1
+        end:
+          offset: 10274
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Client-provided locked live-action picture file plus source identifier, graded target brief and delivery requirements |\n| starting_condition_role | Existing picture and cut are inherited. Start with actual project preparation or first project media traffic, whichever begins first. Count inbound traffic but attribute no original filming or editorial production burden to this service. |\n| product_classification_scope | CPC 3.0 96133 electronic colour adjustment, restricted to the specified digital live-action sequence grade |\n| recursive_input_rule | Link equipment supply and treatment shares, measured electricity supply, necessary consumables and transport, and scoped data services. Reconcile hosting, network, room and customer endpoint coverage in every included exchange. |\n| upstream_dataset_requirement | Match timestamp, geography, equipment configuration, cutoff and lifetime conditions, and the supplied service's processing, energy, hardware and workload coverage. Identify unresolved flow identities. |\n| disclosure | Record reference qualifiers, calibration and render conditions, actor/site boundaries, metering and provider coverage, WIP, failure burdens and excluded services. |\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_setup | Commissioned intake | Include versioned file receipt, storage and integrity checks, grade briefing, and configuration of the source-to-working-to-output transforms and preview target. Log separately supplier networking and on-premises endpoint power. | peachykeen-jbl; blackmagic-colour |\n| b_grade | Colour grade and viewing | Include actual workstation and grading display use, verified reference setting and actual condition checks, and any required calibration, display measurement device and local room controls. Record preview/cache writes, grading operations including primary and secondary colour adjustment, and energy during booked review and retained support. Track reserved standby and any premises lighting or cooling causally tied to the job. | blackmagic-colour; ebu-reference-monitor; doe-metering-2010 |\n| b_close | Review, render and handoff | Include working exports, streamed review activity required by the commission, receiving-side checks needed for acceptance, final encode/write and output QC, transfer/retransfer and temporary storage until both authorized acceptance and actual first successful handoff of the final version. If feedback precedes definitive file receipt, continue coverage through successful handoff. Post-completion distribution, audience playback and continuing archival storage are downstream. | peachykeen-jbl; blackmagic-colour; ec-pef-allocation-2021 |\n| b_physical | Physical support, facilities and outsourced work | Include identifiable shares of equipment manufacture, maintenance and end-of-life, attributable facility utility and measured losses, and required travel, consumption and waste on their actual routes when present. Collect each material, heating utility or fuel, direct loss and treatment as a separate exchange if material. Separate creative editing, VFX processing and unrelated room activity from the grade, and reconcile every provider's coverage to avoid duplicating foreground device and energy burdens. | ec-pef-allocation-2021; doe-metering-2010; peachykeen-jbl |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 213
+              line: 8
+              column: 1
+            end:
+              offset: 290
+              line: 8
+              column: 78
+          text: "# Commissioned digital colour grading of a pre-conformed live-action sequence"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6837
+              line: 59
+              column: 1
+            end:
+              offset: 6858
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23479"
+      family: "allocation"
+      span:
+        start:
+          offset: 23479
+          line: 326
+          column: 1
+        end:
+          offset: 26796
+          line: 336
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | Dedicated or physically separable documentable tasks | Assign actual activity to its project and scoped version first using order, timeline, render or file IDs. Split unrelated creative editing, VFX, restoration, alternate grades, optional distribution deliverables and independent project work off first. Allocate unavoidable common use using the physical relationship for that pool. Holding copies and required review versions remain intermediate. | peachykeen-jbl; ec-pef-allocation-2021 |\n| a_pool | Shared suite, equipment or render queue | Use measured system or component loads where possible. Assign a grading workstation and display by logged occupied time if states are homogeneous or by measured state-weighted use. For common calibrations use benefiting session occupation. Allocate each render node by measured job resource use or attributable reservation. Allocate shared facility residual by metered physical zone demand or demonstrated area with occupied time. Include all other benefiting jobs in each denominator and partition concurrent use. | doe-metering-2010; ebu-reference-monitor; ec-pef-allocation-2021 |\n| a_life | Asset manufacture, repair and retirement | For each physical asset use one evidenced driver over total all-user beneficial life, allowing for owned or leased, refurbished and replacement components within their documented supply boundaries. Include reserve capacity only for the work requiring that provision; record unused capacity and remaining-use estimate with uncertainty during service. At retirement reconcile total actual use across periods and customers so the cumulative shares of each included lifecycle burden equal one. Allocate separate disposal mass on the same relevant share basis when it is outside the dataset's treatment coverage. | ec-pef-allocation-2021; blackmagic-colour |\n| a_completed_pool | Rework, unreleased and reopened jobs | Charge a rejected grade, faulty export, rerender and resubmitted file to the originating job. Retain finally failed commission burdens in the numerator for a representative homogeneous closed cohort. Track all unclosed work by order and activity IDs in opening and closing work-in-progress ledgers and carry its accumulated burdens once to its cohort at final acceptance or final failure. Reopenings reverse previously closed count and associated burdens before booking at final closure. A stand-alone failed job may disclose its burdens without a normalized service output. | peachykeen-jbl; blackmagic-colour; ec-pef-allocation-2021 |\n| a_coverage | Purchased lab, render, hosted review or transfer | Assign one owner per activity and identify provider tier, relevant period, sites and covered devices and work. Use a verified bundled service inventory and add only physical exchanges confirmed to be outside its coverage. Alternatively reconstruct the entire service from nonoverlapping physical exchanges that together cover the full boundary. Origin, hosting, data transmission and remote review locations can differ. Record material unknown coverage explicitly and test impact using supported alternatives where possible. | peachykeen-jbl; doe-metering-2010; ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 213
+              line: 8
+              column: 1
+            end:
+              offset: 290
+              line: 8
+              column: 78
+          text: "# Commissioned digital colour grading of a pre-conformed live-action sequence"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23479
+              line: 326
+              column: 1
+            end:
+              offset: 23519
+              line: 326
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_40353"
+      family: "validation"
+      span:
+        start:
+          offset: 40353
+          line: 375
+          column: 1
+        end:
+          offset: 42345
+          line: 385
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | Comparable unit is claimed | Require one accepted colour grade of the contracted pre-conformed live-action sequence at the defined full-resolution colour target. Check that shot boundaries, frame order and output raster and cadence are unchanged and excluded services are not charged. | unsd-cpc3-colour; peachykeen-jbl; blackmagic-colour |\n| v_full_gate | Candidate order extends across versions or periods | Count one accepted unit only after both authorized acceptance and successful final-grade handoff. Check opening and closing WIP, failed runs, booked standby, corrections and final receipt once. Staged copies and preview renditions do not increase N. | peachykeen-jbl; blackmagic-colour; ec-pef-allocation-2021 |\n| v_balance | Meter and coverage reconciliation | Reconcile device, parent and residual utility energy by covered interval/location. Require every shared driver to have matched units and a common all-beneficiary denominator. Reject unsupported negative residuals, duplicate hosting/endpoint power and untraceable exclusions. | doe-metering-2010; ec-pef-allocation-2021 |\n| v_supply | Equipment and waste claims | Check that each included asset covers specific accountable usage and that all beneficiary lifetime shares are conserved. Check each material waste or emission against actual fate, mass units and embedded-treatment exclusions. Keep unresolved bindings explicit. | ec-pef-allocation-2021 |\n| v_compare | Comparison or transfer of method | Compare only matched cut length, picture and processing profile, quality requirements, coverage of review, delivery and capital goods, geography and evidence. Treat a different delivery target, codec or workload as a stated difference and review its materiality. Do not take training timings or case file size as normalization. | peachykeen-jbl; blackmagic-colour; ebu-reference-monitor; ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 213
+              line: 8
+              column: 1
+            end:
+              offset: 290
+              line: 8
+              column: 78
+          text: "# Commissioned digital colour grading of a pre-conformed live-action sequence"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 40353
+              line: 375
+              column: 1
+            end:
+              offset: 40375
+              line: 375
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_setup"
+      identity_kind: "explicit"
+      unit_id: "normative_6837"
+      source_span:
+        start:
+          offset: 8222
+          line: 74
+          column: 1
+        end:
+          offset: 8522
+          line: 74
+          column: 301
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_grade"
+      identity_kind: "explicit"
+      unit_id: "normative_6837"
+      source_span:
+        start:
+          offset: 8523
+          line: 75
+          column: 1
+        end:
+          offset: 9054
+          line: 75
+          column: 532
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_close"
+      identity_kind: "explicit"
+      unit_id: "normative_6837"
+      source_span:
+        start:
+          offset: 9055
+          line: 76
+          column: 1
+        end:
+          offset: 9635
+          line: 76
+          column: 581
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_6837"
+      source_span:
+        start:
+          offset: 9636
+          line: 77
+          column: 1
+        end:
+          offset: 10272
+          line: 77
+          column: 637
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_23479"
+      source_span:
+        start:
+          offset: 23591
+          line: 330
+          column: 1
+        end:
+          offset: 24099
+          line: 330
+          column: 509
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_23479"
+      source_span:
+        start:
+          offset: 24100
+          line: 331
+          column: 1
+        end:
+          offset: 24736
+          line: 331
+          column: 637
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_life"
+      identity_kind: "explicit"
+      unit_id: "normative_23479"
+      source_span:
+        start:
+          offset: 24737
+          line: 332
+          column: 1
+        end:
+          offset: 25444
+          line: 332
+          column: 708
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_completed_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_23479"
+      source_span:
+        start:
+          offset: 25445
+          line: 333
+          column: 1
+        end:
+          offset: 26141
+          line: 333
+          column: 697
+    - pointer: "/allocation_rules/4"
+      rule_id: "a_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_23479"
+      source_span:
+        start:
+          offset: 26142
+          line: 334
+          column: 1
+        end:
+          offset: 26794
+          line: 334
+          column: 653
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_40353"
+      source_span:
+        start:
+          offset: 40447
+          line: 379
+          column: 1
+        end:
+          offset: 40799
+          line: 379
+          column: 353
+    - pointer: "/validation_rules/1"
+      rule_id: "v_full_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_40353"
+      source_span:
+        start:
+          offset: 40800
+          line: 380
+          column: 1
+        end:
+          offset: 41180
+          line: 380
+          column: 381
+    - pointer: "/validation_rules/2"
+      rule_id: "v_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_40353"
+      source_span:
+        start:
+          offset: 41181
+          line: 381
+          column: 1
+        end:
+          offset: 41551
+          line: 381
+          column: 371
+    - pointer: "/validation_rules/3"
+      rule_id: "v_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_40353"
+      source_span:
+        start:
+          offset: 41552
+          line: 382
+          column: 1
+        end:
+          offset: 41881
+          line: 382
+          column: 330
+    - pointer: "/validation_rules/4"
+      rule_id: "v_compare"
+      identity_kind: "explicit"
+      unit_id: "normative_40353"
+      source_span:
+        start:
+          offset: 41882
+          line: 383
+          column: 1
+        end:
+          offset: 42343
+          line: 383
+          column: 462
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6837"
+      source_span:
+        start:
+          offset: 6837
+          line: 59
+          column: 1
+        end:
+          offset: 6858
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6837"
+      source_span:
+        start:
+          offset: 6886
+          line: 63
+          column: 1
+        end:
+          offset: 8150
+          line: 70
+          column: 180
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23479"
+      source_span:
+        start:
+          offset: 23479
+          line: 326
+          column: 1
+        end:
+          offset: 23519
+          line: 326
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_40353"
+      source_span:
+        start:
+          offset: 40353
+          line: 375
+          column: 1
+        end:
+          offset: 40375
+          line: 375
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0a2d77a49bf2a900617e372bdf50fae318c0d525a4366bc3337d908aa9fb2a35"
+  generated_content_sha256: "sha256:c844455635feca6cb28ed938084dc0cec8919cd6661307fe27c323825fa8feca"

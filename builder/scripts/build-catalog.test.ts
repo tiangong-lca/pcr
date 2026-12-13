@@ -159,13 +159,14 @@ test("catalog generator emits the current material index and complete CPC covera
   assert.equal(barleyOther.mapping.acceptance.decision_ref, "docs/adr/cpc-01152.md");
   assert.equal(barleyOther.legacy_reference, null);
 
-  // The retired physical pilot remains known-unmapped; authored coverage elsewhere
-  // must not manufacture methodology or follow its terminal legacy locator.
-  const retiredPilot = coverage.entries.find((entry) => entry.code === "99000");
-  assert.ok(retiredPilot);
-  assert.equal(retiredPilot.coverage_status, "unmapped");
-  assert.equal(retiredPilot.mapping, null);
-  assert.equal(retiredPilot.legacy_reference, null);
+  const restored = coverage.entries.find((entry) => entry.code === "99000");
+  assert.ok(restored?.mapping);
+  assert.equal(restored.coverage_status, "mapped");
+  assert.equal(restored.mapping.pcr_id,
+    "pcr.community-social-and-personal-services.services-provided-by-extraterritorial-organizations-and-bodies.services-provided-by-extraterritorial-organizations-and-bodies");
+  assert.equal(restored.mapping.mapping_type, "narrower");
+  assert.equal(restored.mapping.acceptance.status, "accepted");
+  assert.equal(restored.legacy_reference, null);
 });
 
 test("catalog alias projection fails closed for missing, empty, omitted, or stale aliases", async (t) => {

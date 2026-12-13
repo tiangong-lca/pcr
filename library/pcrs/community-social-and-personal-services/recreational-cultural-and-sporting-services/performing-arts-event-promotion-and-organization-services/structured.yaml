@@ -1,10 +1,995 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96210"
-  title: "Performing arts event promotion and organization services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.performing-arts-event-promotion-and-organization-services"
+  classification_refs: "CPC 3.0 96210, narrower"
+  covered_products: "Commissioned public concert promotion and artist/date booking administration through accepted promoter deliverables"
+  excluded_products: "Venue operation, audience and performer movement, performance, show production, standalone advertising and artist representation"
+  representative_product: "One accepted promoter service for one individually identified public live concert"
+  production_route: "Confirm date, venue and performers, coordinate authorization and onsale, execute agreed publicity and verify promoter handoff"
+  market_state: "Commission completed and accepted for the identified concert"
+functional_unit:
+  what: "An externally commissioned booking-administration and promotion service for one public live concert, evidenced by verified booking, executed publicity and completion records"
+  how_much: "One accepted service for the commissioned concert, with all required channel and administrative work covered"
+  how_well: "The performer and venue/date commitments are authorized. Published assets and onsale details match the approved scope. The client receives and accepts the complete deliverable set and any expressly contracted closeout"
+  how_long_or_cycle: "From the first commission-specific work or authorized early hold to both successful first handoff of the final agreed package and client acceptance, including correction and any agreed later settlement work"
+  reference_flow_link: "accepted_concert_promotion"
+system_boundary:
+  rules:
+    - rule_id: b_book
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual inquiries, holds, approvals, confirmations and calendar/ticket liaison assigned to the promoter. Include only promoter business travel to carry out included tasks. Keep artist fees, ticket proceeds or remittances as financial records rather than physical inventory."
+      source_ids:
+        - trocadero-booking
+        - prs-promoter-guide
+    - rule_id: b_campaign
+      applies_to: "foreground_system_boundary"
+      rule: "Include preparation and handling of concert-specific creative assets and agreed campaign placements, print and actual distribution, plus actual in-scope digital campaign operations. Separate independently supplied ads, production and distribution with distinct boundaries. Do not include patron journey, concert performance or venue access services."
+      source_ids:
+        - trocadero-booking
+        - spokane-mammoth
+        - baa-concert-campaign
+        - prs-promoter-guide
+    - rule_id: b_close
+      applies_to: "foreground_system_boundary"
+      rule: "Include linking confirmed booking and executed publicity to actual first verified receipt and authorization of the promoter package, revisions, and any contracted settlement or cancellation messaging through both events. Acceptance of a draft or mere advertising release is insufficient. Exclude continuing brand marketing and passive public availability after the service."
+      source_ids:
+        - prs-promoter-guide
+        - ec-pef-allocation-2021
+    - rule_id: b_reconcile
+      applies_to: "foreground_system_boundary"
+      rule: "Subdivide promoter office, artwork/print, buying, placement and ticket administration from show production, artist operations and venue management. Use an evidenced bundled provider inventory plus only proven uncovered exchanges, or reconstruct the whole covered activity from disjoint components. Identify disclosed unsupported material loads."
+      source_ids:
+        - trocadero-booking
+        - ec-pef-allocation-2021
+        - doe-metering-2010
+boundary_abstraction:
+  declared_starting_condition: "Traceable external commission, identified public live concert and allocation of responsibilities among client, promoter, artists, venue and suppliers"
+  starting_condition_role: "Inherit performer, venue and rights-holder activities. Include actual project admin and held dates under the commission, changes and publicity planning."
+  product_classification_scope: "CPC 3.0 96210 concert promotion and organization limited to contracted public concert booking administration and promotion"
+  recursive_input_rule: "Link measured office power and relevant office asset supply/end-of-life, printing and media suppliers, travel, handling and treatment, and purchased admin services once."
+  upstream_dataset_requirement: "Match actual venue/customer and promoter responsibility, location/time, paid media format and delivered activity, equipment lifetime and print substrate or travel mode."
+  disclosure: "Report authorized obligations, published channels and scope, failed or changed orders, final receipt and acceptance, actor boundaries, parcel/ticket records where included and unresolved evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted commissioned public live concert promotion and booking administration service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "client and commission and unique concert identifier"
+    - "venue and date and performer booking scope"
+    - "public access and approved campaign scope and actual channels"
+    - "ticketing and settlement responsibilities"
+    - "authorized approvals and proof of publication"
+    - "completed deliverable and verified handoff and acceptance"
+    - "actual sites and service window and excluded actor activities"
+reference_flows:
+  []
+measurement_rules:
+  - id: m_item
+    applies_to: "Complete promoter commission"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one completed and accepted concert promotion service, independently of ticket, media and artist counts."
+  - id: m_office
+    applies_to: "Metered end use and facility support"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use nonoverlapping observed energy or measured state kW and h. Convert if needed, 1 kWh = 3.6 MJ (nist-si-energy)."
+  - id: m_travel
+    applies_to: "Necessary promoter business trips"
+    required_property_ref:
+      name: "Passenger-distance"
+      uuid: ""
+    required_unit: "passenger-km"
+    rule: "Use actual itinerary, distances, modes and assignment share. Keep business road and rail distinct. Use actual fuel with disjoint coverage if modelling an owned vehicle."
+  - id: m_print
+    applies_to: "Print supply and material fate"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Measure each actual print substrate and remaining stock/waste separately or use actual item counts and verified component mass."
+  - id: m_media
+    applies_to: "Bought promotion and ticket administration"
+    required_property_ref:
+      name: "Delivered activity and matched supplier basis"
+      uuid: ""
+    required_unit: "actual impressions, screen-hours or transactions in separate units"
+    rule: "Record actual delivered campaign activity. Use matching supplier activity and boundary evidence to relate each unit to its physical inputs. Count accepted output separately."
+process_map:
+  - id: book_and_advance
+    name: "Confirm bookings and advance promoter work"
+    inclusion: "required"
+    inclusion_condition: "Assigned administrative project planning, confirmations and associated activities"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: promote_and_close
+    name: "Execute concert publicity and close the commission"
+    inclusion: "required"
+    inclusion_condition: "Actual work on agreed media, required revisions and accepted promoter package"
+    role: "foreground_production"
+    quantitative_reference: "accepted_concert_promotion"
+process_inventory:
+  - id: book_and_advance
+    label: "Confirm bookings and advance promoter work"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Office and assigned workstation electricity"
+          name: "Purchased grid electricity for concert promotion administration"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual booking, permissions, artwork revisions, ticket liaison and final reporting use on promoter-owned or allocated premises. Use separate energy for distinct locations and keep only the actual attributable device and facility shares."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_office_electricity
+              source_ids:
+                - prs-promoter-guide
+                - ec-pef-allocation-2021
+                - doe-metering-2010
+                - nist-si-energy
+            ranges: []
+        - row_id: office_laptop
+          role: "Promoter administrative laptop"
+          name: "Laptop computer used for concert promotion administration"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include separately inventoried manufacture and retirement shares for the actual identified computer, covering all users and non-concert work in the life denominator. No separate link if included in another work or managed office inventory."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_office_laptop
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: petrol_car_business_trip
+          role: "Purchased petrol-car business transport"
+          name: "Purchased petrol passenger-car travel for promoter business"
+          flow_type: "product"
+          property_unit: "Passenger-distance / passenger-km"
+          description: "Include only documented paid trips for this promoter duty in the specific fuel/vehicle mode. If the same trip serves several concerts, allocate shared legs by evidence and include other beneficiaries. No artist, audience or routine commuting legs enter this row."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_petrol_car_business_trip
+              source_ids:
+                - prs-promoter-guide
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: rail_business_trip
+          role: "Purchased rail business transport"
+          name: "Purchased rail travel for promoter business"
+          flow_type: "product"
+          property_unit: "Passenger-distance / passenger-km"
+          description: "Include actual purchased rail travel for contract coordination, authorized campaign work or client handoff when used. Split journeys by mode and actual parties so the same mileage does not enter another profile."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rail_business_trip
+              source_ids:
+                - prs-promoter-guide
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: promote_and_close
+    label: "Execute concert publicity and close the commission"
+    inputs:
+      product:
+        - row_id: printed_poster
+          role: "Contracted paper concert poster"
+          name: "Printed paper poster for the commissioned concert campaign"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual finished poster mass including defective and replacement posters the job consumed. If a bought poster inventory covers printing and substrate, avoid adding both; inventory different media such as flyers on their actual physical basis. Track where posters went and identifiable take-back or unused copies."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_printed_poster
+              source_ids:
+                - trocadero-booking
+                - prs-promoter-guide
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: paid_social_ad
+          role: "Purchased social display placement"
+          name: "Purchased paid social display advertisement for the concert"
+          flow_type: "product"
+          property_unit: "Number of items / impression"
+          description: "Count actual delivered paid impressions only for this placement type, with platform, geography, creative format and placement scope. Where a supplier inventory includes serving, transmission or viewer device stages, match the actual boundary and avoid duplicating it. Treat unrelated media channels and distinct campaign services separately, and unknown lifecycle data as a gap."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paid_social_ad
+              source_ids:
+                - trocadero-booking
+                - prs-promoter-guide
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: digital_screen_placement
+          role: "Bought digital outdoor screen placement"
+          name: "Purchased outdoor digital display advertising for the concert"
+          flow_type: "product"
+          property_unit: "Screen exposure time / screen-hour"
+          description: "Use the contracted screen function only where actually delivered. Record distinct screens, operating site and actual play-out duration allocated to the concert. Shared display hardware and operating electricity may already be included in the purchased service. Measure screen time and count duplicated playouts once per actual screen and event."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_digital_screen_placement
+              source_ids:
+                - baa-concert-campaign
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: ticket_admin
+          role: "Bought booking transaction administration"
+          name: "Purchased online ticket reservation transaction administration for the concert"
+          flow_type: "product"
+          property_unit: "Number of items / transaction"
+          description: "Use only for administrative transactions in the promoter commission. Actual reservations, corrections and refunds are activity records. Document which provider handles processing and exclude separately purchased admission control or venue staffing. Do not infer workload from face values."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ticket_admin
+              source_ids:
+                - trocadero-booking
+                - prs-promoter-guide
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_concert_promotion
+          role: "Accepted concert promotion administration"
+          name: "Accepted commissioned public live concert promotion and booking administration service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count once for one externally commissioned concert with recorded confirmations, actually executed authorized publicity and both verified receipt and client acceptance of the complete agreed promoter package. Ticket or publicity metrics do not add service items."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_accepted_concert_promotion
+              source_ids:
+                - unsd-cpc3-concert-promotion
+                - trocadero-booking
+                - spokane-mammoth
+                - baa-concert-campaign
+                - prs-promoter-guide
+            ranges: []
+      waste:
+        - row_id: waste_paper_posters
+          role: "Discarded paper campaign posters"
+          name: "Waste printed paper posters from concert promotion"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record segregated actually discarded paper in promoter custody, including unissued, unsuited or collected copies. Document separate actual treatment and avoid duplicating treatment included in the supplier contract. Do not turn distributed copies or digital file deletion into observed waste."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_paper_posters
+              source_ids:
+                - prs-promoter-guide
+                - ec-pef-allocation-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "foreground_burden_allocation"
+    rule: "Join project-specific organization time, transport, print and ad procurement and deliverable activity to one concert and supplier role. Segregate production and venue teams before allocating. Fees, ticket revenues and commission percentages describe business arrangements and do not proxy physical shares."
+    source_ids:
+      - trocadero-booking
+      - baa-concert-campaign
+      - ec-pef-allocation-2021
+  - rule_id: a_common
+    applies_to: "foreground_burden_allocation"
+    rule: "Use measured end-use loads where possible. Allocate the relevant office remainder by logged workload time or occupied zone hours, with matching all-beneficiary denominators. Separate measured print units from common print setup, then allocate setup using actual print-work or same stock mass. For multiple show assets in a campaign allocate actual share of delivered ad time, placements or traceable activity. Use attributable passenger distances for separately measured shared trips and stated causal share for indivisible trips. Include the actual all-user lifetime driver for each asset, recording unused/remaining life and uncertainty, then reconcile its cumulative shares to one at retirement."
+    source_ids:
+      - prs-promoter-guide
+      - baa-concert-campaign
+      - doe-metering-2010
+      - ec-pef-allocation-2021
+  - rule_id: a_failed
+    applies_to: "foreground_burden_allocation"
+    rule: "Retain allocated holds, changes, obsolete media, cancellation notices and refiling including work without payment. Reconcile opening and closing WIP by unique order and activity IDs; carry each open activity once to the finally accepted or failed cohort. Close failed orders of comparable scope as active burden with zero service count. Reverse earlier count and attributed activity before reopening and rebooking."
+    source_ids:
+      - prs-promoter-guide
+      - ec-pef-allocation-2021
+  - rule_id: a_vendor
+    applies_to: "foreground_burden_allocation"
+    rule: "Identify provider boundaries by campaign, ticketing task and order actual. Use a verified supplier inventory plus only demonstrated uncovered physical exchanges, or reconstruct the full scope with disjoint components. Separate electronic impression serving from print provision, administrative ticket services and unrelated venue processing. Keep unsupported significant quantities as gaps."
+    source_ids:
+      - trocadero-booking
+      - baa-concert-campaign
+      - prs-promoter-guide
+      - ec-pef-allocation-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_office_electricity
+      process_id: "book_and_advance"
+      flow_role: "office_electricity"
+      record_type: "Interval meter or matched device state"
+      raw_fields: "Site and device/circuit, observed kWh or matched kW and h, office allocation pool and work IDs"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kWh"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_office_laptop
+      process_id: "book_and_advance"
+      flow_role: "office_laptop"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Serial/model, job time, total beneficial life and replacement/treatment coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_petrol_car_business_trip
+      process_id: "book_and_advance"
+      flow_role: "petrol_car_business_trip"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Reason, mode and fuel identification, route and passenger distance, other jobs and occupancy"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "passenger-km"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_rail_business_trip
+      process_id: "book_and_advance"
+      flow_role: "rail_business_trip"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Ticket/itinerary with route, actual distance and job allocation, carrier scope"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "passenger-km"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_printed_poster
+      process_id: "promote_and_close"
+      flow_role: "printed_poster"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Print batch, sheet count and measured or documented unit mass, substrate, used/left/waste and supplier terms"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_paid_social_ad
+      process_id: "promote_and_close"
+      flow_role: "paid_social_ad"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Campaign IDs, formats and audience regions, observed impressions and run dates, provider operating and hardware coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "impression"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_digital_screen_placement
+      process_id: "promote_and_close"
+      flow_role: "digital_screen_placement"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Media supplier, screen and site IDs, executed slots and seconds, repetition and included hardware/electricity"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "screen-hour"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_ticket_admin
+      process_id: "promote_and_close"
+      flow_role: "ticket_admin"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Assigned ticket profile and actual reservation/adjustment counts, provider and workflow boundaries"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "transaction"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_waste_paper_posters
+      process_id: "promote_and_close"
+      flow_role: "waste_paper_posters"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Count and measured or matched net mass, remaining stock and treatment receipt"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_accepted_concert_promotion
+      process_id: "promote_and_close"
+      flow_role: "accepted_concert_promotion"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Commission and venue/date ID, executed booking or approvals, campaign and delivery/acceptance evidence"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+  calculation_rules:
+    - id: c_closed
+      applies_to: "Accepted items and comparable closed cohort"
+      rule: "N is the count of unique commissioned concert packages with full agreed booking, publicity and both successful handoff and authorized acceptance. Reconcile opening allocated activity plus new activity less closing WIP, including final failures and reopening reversals once. Divide same-cohort attributed totals by positive N only. Report separately any standalone final failure with no eligible concert service."
+      inputs:
+        - "Order and concert IDs"
+        - "obligations and WIP"
+        - "executed media proof"
+        - "authorized receipt and acceptance"
+      output: "Accepted items and attributed exchanges per item"
+      source_ids:
+        - unsd-cpc3-concert-promotion
+        - trocadero-booking
+        - baa-concert-campaign
+        - prs-promoter-guide
+        - ec-pef-allocation-2021
+    - id: c_office
+      applies_to: "Actual local office energy and assets"
+      rule: "Sum disjoint measured kWh or measured state kW times hours. Match child and parent scope/time before subtracting overlaps, and allocate only the relevant residual by physical driver and all beneficiaries. Multiply one actual asset item by its assigned use over total same-basis all-user useful life. Include separate verified treatment share only when uncovered. Divide quantities by N."
+      inputs:
+        - "Meter hierarchy"
+        - "device kWh or states"
+        - "booking work-hour and asset/retirement records"
+      output: "kWh and fractional asset items per service"
+      source_ids:
+        - doe-metering-2010
+        - nist-si-energy
+        - ec-pef-allocation-2021
+    - id: c_media_stock
+      applies_to: "Campaign print and measured media"
+      rule: "Reconcile opening printed stock plus actual goods received against placed or issued copies, closing usable stock and measured waste or other documented disposition. Convert counts to mass using representative measured unit mass before reconciling mass or applying mass-based treatment. Obtain actual media placement records. For purchased digital screens sum attributable executed seconds by separate screen/site and divide by 3600 for screen-hours. Retain paid social impressions and ticketing transactions as separate quantities and apply each verified supplier boundary. Divide each attributable exchange by N."
+      inputs:
+        - Stock
+        - copies
+        - "unit mass and waste treatment"
+        - "actual slot logs or campaign records"
+        - "ticketing system"
+      output: "kg and specific placement or transaction activity per accepted service"
+      source_ids:
+        - prs-promoter-guide
+        - baa-concert-campaign
+        - ec-pef-allocation-2021
+    - id: c_trip
+      applies_to: "Promoter trips only"
+      rule: "For each trip, record actual travel mode and distance for each included person to calculate passenger-distance by leg. Allocate shared legs to evidenced beneficiaries without repeating the entire trip. Where a covered transport inventory already includes energy or equipment, do not add them separately. Divide by N."
+      inputs:
+        - "Dated purpose"
+        - "traveller and distance"
+        - mode
+        - "associated concerts and provider"
+      output: "Mode-specific passenger-km per accepted service"
+      source_ids:
+        - prs-promoter-guide
+        - ec-pef-allocation-2021
+  data_quality_requirements:
+    - id: dq_close
+      applies_to: "Booking, release and promoter handoff"
+      requirement: "Require the confirmed scope of the artist/date and venue, approved public-facing details, actual release evidence and verified actual receipt with client acceptance for the promoter's package. For a cancelled event confirm no partial booking or campaign is counted. An event-promotion case without the booking obligation or vice versa is only route evidence."
+      evidence: "Dated contract, responsibilities and approved documents, publication copies, receipt and sign-off"
+    - id: dq_ad
+      applies_to: "Campaign and ticket activity"
+      requirement: "Verify actual platform activity and separate delivered from planned placements, impressions from unique reach and ticket transactions from attended audience. Document real print composition, stage-independent promotion duties, actual use, unused copies and treatment."
+      evidence: "Provider report and agreements, inventory counts and buyer-side reconciliations"
+    - id: dq_resource
+      applies_to: "Energy, geography and comparability"
+      requirement: "Report actual office and provider regions, utility boundaries, work and travel clocks, and significant data gaps. Compare only like contract lengths, channels and delivery completeness. Sensitivity-test office occupancy, media mix and contractor coverage when important and preserve source limitations."
+      evidence: "Meter, asset, travel and procurement records with coverage and assumptions"
+validation_rules:
+  - rule_id: v_gate
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check unique commissioned concert, verified booking commitments, actual approved public release and scope-complete promoter package as handed off and accepted. Verify that added revision or settlement authority belongs to the same scope. Reject counts of ticket, attendance, impression, supplier or campaign assets as service outputs."
+    source_ids:
+      - unsd-cpc3-concert-promotion
+      - trocadero-booking
+      - spokane-mammoth
+      - baa-concert-campaign
+      - prs-promoter-guide
+  - rule_id: v_actor
+    applies_to: "foreground_dataset_conformance"
+    rule: "Ensure the receipt identifies the buyer and actual provider. Distinguish artist contract administration from artist delivery and attendee travel, and promotional office work from shared physical event production. Verify power scope and no duplicate vendor or internal operations, including in the office and paid media."
+    source_ids:
+      - trocadero-booking
+      - baa-concert-campaign
+      - doe-metering-2010
+      - ec-pef-allocation-2021
+  - rule_id: v_ledger
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile print stock, treatment and campaign units, all-use shares, WIP and actual accepted output. Reject case attendances or money as energy data and independently verify unmatched UUIDs or retain their gap. Do not attribute a rejected or solely announced concert as a complete promoter item."
+    source_ids:
+      - spokane-mammoth
+      - baa-concert-campaign
+      - prs-promoter-guide
+      - ec-pef-allocation-2021
+published_dataset_profile:
+  dataset_role: "Candidate unit process for commissioned public concert promotion and booking administration"
+  downstream_use: "Promoter service input in an applicable concert or production study"
+  allowed_use: "Comparable promoter commission with identifiable advertising and booking scope"
+  excluded_use: "Venue delivery, attendance, performer operations or general advertising not linked to a specified concert"
+  required_metadata: "Scope, actual campaign and booking records, final delivery and acceptance, location and supplier coverage"
+  required_quality_disclosure: "Material and supplier coverage, allocated shared resources and any failure or unmatched binding"
+  update_trigger: "Change in the campaign work, artist/date administration or settlement, sourcing or delivery scope"
+data_sources:
+  - id: "unsd-cpc3-concert-promotion"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes p. 525, 96210](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Concert promotion and organization included. No generalized promoter footprint."
+  - id: "trocadero-booking"
+    type: "official_guidance"
+    reference: "[U.S. District Court, Joon Associates v. House of Blues, Doc. 8 (2006), PDF p. 2, Factual Background](https://www.govinfo.gov/content/pkg/USCOURTS-paed-2_06-cv-01632/pdf/USCOURTS-paed-2_06-cv-01632-0.pdf)"
+    used_for: "Court's account of an actual booking and marketing agreement with separate venue operations. No disputed fees or concert acceptance adopted."
+  - id: "spokane-mammoth"
+    type: "literature"
+    reference: "[Mammoth Northwest, Cody Jinks & The Tonedeaf Hippies at Gesa Pavilion, published event listing for 18 June 2027](https://mammothnw.com/event/cody-jinks-the-tonedeaf-hippies-the-working-man-tour-2/gesa-pavilion/spokane-washington/)"
+    used_for: "Named public release and onsale link issued by co-presenter. No actual occurrence, supplier data or promoter acceptance inferred."
+  - id: "baa-concert-campaign"
+    type: "literature"
+    reference: "[Booking Artist Agency, Black Coffee: concert PR and promotion, Polor Studio campaign, Our role and Black Coffee across the city](https://www.bookingartistagency.com/en/work/black-coffee-pr-promotion/)"
+    used_for: "Actual event-specific client publicity work, media purchasing, digital outdoor placements and delivery coordination. Does not evidence the agency's performer booking or supply environmental quantities."
+  - id: "prs-promoter-guide"
+    type: "handbook"
+    reference: "[PRS Foundation, The Early Career Promoter Guide (2025), PDF pp. 4 and 16, printed spreads pp. 6–7 and 30–31](https://prsfoundation.com/wp-content/uploads/2025/11/ECPF-ToolKit-19-Nov-HowTo_A4_MagFormat.pdf)"
+    used_for: "Booking and advancing, publicity selections, onsale and settlement. Apply only contracted activities. The source supplies no environmental quantities."
+  - id: "ec-pef-allocation-2021"
+    type: "official_guidance"
+    reference: "[EC Recommendation (EU) 2021/2279, corrected Annex I §§3.2.1, 4.4.4 and 4.5, PDF pp. 32, 59 and 87](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230)"
+    used_for: "Adapted functional reference, capital relevance and physical allocation hierarchy."
+  - id: "doe-metering-2010"
+    type: "official_guidance"
+    reference: "[US DOE FEMP O&M Best Practices Guide, Release 3.0 chapter 8 §§8.4.5, 8.5.1 and 8.8](https://www1.eere.energy.gov/femp/pdfs/OM_8.pdf)"
+    used_for: "Site meter hierarchy and attribution, with no equipment factor."
+  - id: "nist-si-energy"
+    type: "standard"
+    reference: "[NIST SP 811 Appendix B.9 Energy, kilowatt hour to megajoule](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9)"
+    used_for: "Unit conversion only."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:8f55462ca4223a2200526f8ebbe3c8a316847af6426f44413bd3503ee315b60d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6854"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6854
+          line: 61
+          column: 1
+        end:
+          offset: 9941
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Traceable external commission, identified public live concert and allocation of responsibilities among client, promoter, artists, venue and suppliers |\n| starting_condition_role | Inherit performer, venue and rights-holder activities. Include actual project admin and held dates under the commission, changes and publicity planning. |\n| product_classification_scope | CPC 3.0 96210 concert promotion and organization limited to contracted public concert booking administration and promotion |\n| recursive_input_rule | Link measured office power and relevant office asset supply/end-of-life, printing and media suppliers, travel, handling and treatment, and purchased admin services once. |\n| upstream_dataset_requirement | Match actual venue/customer and promoter responsibility, location/time, paid media format and delivered activity, equipment lifetime and print substrate or travel mode. |\n| disclosure | Report authorized obligations, published channels and scope, failed or changed orders, final receipt and acceptance, actor boundaries, parcel/ticket records where included and unresolved evidence. |\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_book | Authorized date, venue and performer work | Include actual inquiries, holds, approvals, confirmations and calendar/ticket liaison assigned to the promoter. Include only promoter business travel to carry out included tasks. Keep artist fees, ticket proceeds or remittances as financial records rather than physical inventory. | trocadero-booking; prs-promoter-guide |\n| b_campaign | Media and audience-facing information | Include preparation and handling of concert-specific creative assets and agreed campaign placements, print and actual distribution, plus actual in-scope digital campaign operations. Separate independently supplied ads, production and distribution with distinct boundaries. Do not include patron journey, concert performance or venue access services. | trocadero-booking; spokane-mammoth; baa-concert-campaign; prs-promoter-guide |\n| b_close | Handoff and contracted closeout | Include linking confirmed booking and executed publicity to actual first verified receipt and authorization of the promoter package, revisions, and any contracted settlement or cancellation messaging through both events. Acceptance of a draft or mere advertising release is insufficient. Exclude continuing brand marketing and passive public availability after the service. | prs-promoter-guide; ec-pef-allocation-2021 |\n| b_reconcile | Shared parties or bundled supplies | Subdivide promoter office, artwork/print, buying, placement and ticket administration from show production, artist operations and venue management. Use an evidenced bundled provider inventory plus only proven uncovered exchanges, or reconstruct the whole covered activity from disjoint components. Identify disclosed unsupported material loads. | trocadero-booking; ec-pef-allocation-2021; doe-metering-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 299
+              line: 8
+              column: 80
+          text: "# Commissioned promotion and booking administration for one public live concert"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6854
+              line: 61
+              column: 1
+            end:
+              offset: 6875
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19341"
+      family: "allocation"
+      span:
+        start:
+          offset: 19341
+          line: 259
+          column: 1
+        end:
+          offset: 21788
+          line: 268
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | Separable and directly measured work | Join project-specific organization time, transport, print and ad procurement and deliverable activity to one concert and supplier role. Segregate production and venue teams before allocating. Fees, ticket revenues and commission percentages describe business arrangements and do not proxy physical shares. | trocadero-booking; baa-concert-campaign; ec-pef-allocation-2021 |\n| a_common | Shared office, print run, campaign and travel | Use measured end-use loads where possible. Allocate the relevant office remainder by logged workload time or occupied zone hours, with matching all-beneficiary denominators. Separate measured print units from common print setup, then allocate setup using actual print-work or same stock mass. For multiple show assets in a campaign allocate actual share of delivered ad time, placements or traceable activity. Use attributable passenger distances for separately measured shared trips and stated causal share for indivisible trips. Include the actual all-user lifetime driver for each asset, recording unused/remaining life and uncertainty, then reconcile its cumulative shares to one at retirement. | prs-promoter-guide; baa-concert-campaign; doe-metering-2010; ec-pef-allocation-2021 |\n| a_failed | Unfinished, cancelled or reopened promoter orders | Retain allocated holds, changes, obsolete media, cancellation notices and refiling including work without payment. Reconcile opening and closing WIP by unique order and activity IDs; carry each open activity once to the finally accepted or failed cohort. Close failed orders of comparable scope as active burden with zero service count. Reverse earlier count and attributed activity before reopening and rebooking. | prs-promoter-guide; ec-pef-allocation-2021 |\n| a_vendor | Overlapping media and booking packages | Identify provider boundaries by campaign, ticketing task and order actual. Use a verified supplier inventory plus only demonstrated uncovered physical exchanges, or reconstruct the full scope with disjoint components. Separate electronic impression serving from print provision, administrative ticket services and unrelated venue processing. Keep unsupported significant quantities as gaps. | trocadero-booking; baa-concert-campaign; prs-promoter-guide; ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 299
+              line: 8
+              column: 80
+          text: "# Commissioned promotion and booking administration for one public live concert"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19341
+              line: 259
+              column: 1
+            end:
+              offset: 19381
+              line: 259
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31927"
+      family: "validation"
+      span:
+        start:
+          offset: 31927
+          line: 302
+          column: 1
+        end:
+          offset: 33395
+          line: 310
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_gate | Reference service acceptance | Check unique commissioned concert, verified booking commitments, actual approved public release and scope-complete promoter package as handed off and accepted. Verify that added revision or settlement authority belongs to the same scope. Reject counts of ticket, attendance, impression, supplier or campaign assets as service outputs. | unsd-cpc3-concert-promotion; trocadero-booking; spokane-mammoth; baa-concert-campaign; prs-promoter-guide |\n| v_actor | Boundary with performance and venue | Ensure the receipt identifies the buyer and actual provider. Distinguish artist contract administration from artist delivery and attendee travel, and promotional office work from shared physical event production. Verify power scope and no duplicate vendor or internal operations, including in the office and paid media. | trocadero-booking; baa-concert-campaign; doe-metering-2010; ec-pef-allocation-2021 |\n| v_ledger | Quantities, shares and failures | Reconcile print stock, treatment and campaign units, all-use shares, WIP and actual accepted output. Reject case attendances or money as energy data and independently verify unmatched UUIDs or retain their gap. Do not attribute a rejected or solely announced concert as a complete promoter item. | spokane-mammoth; baa-concert-campaign; prs-promoter-guide; ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 299
+              line: 8
+              column: 80
+          text: "# Commissioned promotion and booking administration for one public live concert"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31927
+              line: 302
+              column: 1
+            end:
+              offset: 31949
+              line: 302
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_book"
+      identity_kind: "explicit"
+      unit_id: "normative_6854"
+      source_span:
+        start:
+          offset: 8146
+          line: 76
+          column: 1
+        end:
+          offset: 8523
+          line: 76
+          column: 378
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_campaign"
+      identity_kind: "explicit"
+      unit_id: "normative_6854"
+      source_span:
+        start:
+          offset: 8524
+          line: 77
+          column: 1
+        end:
+          offset: 9009
+          line: 77
+          column: 486
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_close"
+      identity_kind: "explicit"
+      unit_id: "normative_6854"
+      source_span:
+        start:
+          offset: 9010
+          line: 78
+          column: 1
+        end:
+          offset: 9476
+          line: 78
+          column: 467
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_reconcile"
+      identity_kind: "explicit"
+      unit_id: "normative_6854"
+      source_span:
+        start:
+          offset: 9477
+          line: 79
+          column: 1
+        end:
+          offset: 9939
+          line: 79
+          column: 463
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_19341"
+      source_span:
+        start:
+          offset: 19453
+          line: 263
+          column: 1
+        end:
+          offset: 19878
+          line: 263
+          column: 426
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_common"
+      identity_kind: "explicit"
+      unit_id: "normative_19341"
+      source_span:
+        start:
+          offset: 19879
+          line: 264
+          column: 1
+        end:
+          offset: 20726
+          line: 264
+          column: 848
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_failed"
+      identity_kind: "explicit"
+      unit_id: "normative_19341"
+      source_span:
+        start:
+          offset: 20727
+          line: 265
+          column: 1
+        end:
+          offset: 21253
+          line: 265
+          column: 527
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_vendor"
+      identity_kind: "explicit"
+      unit_id: "normative_19341"
+      source_span:
+        start:
+          offset: 21254
+          line: 266
+          column: 1
+        end:
+          offset: 21786
+          line: 266
+          column: 533
+    - pointer: "/validation_rules/0"
+      rule_id: "v_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_31927"
+      source_span:
+        start:
+          offset: 32021
+          line: 306
+          column: 1
+        end:
+          offset: 32507
+          line: 306
+          column: 487
+    - pointer: "/validation_rules/1"
+      rule_id: "v_actor"
+      identity_kind: "explicit"
+      unit_id: "normative_31927"
+      source_span:
+        start:
+          offset: 32508
+          line: 307
+          column: 1
+        end:
+          offset: 32964
+          line: 307
+          column: 457
+    - pointer: "/validation_rules/2"
+      rule_id: "v_ledger"
+      identity_kind: "explicit"
+      unit_id: "normative_31927"
+      source_span:
+        start:
+          offset: 32965
+          line: 308
+          column: 1
+        end:
+          offset: 33393
+          line: 308
+          column: 429
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6854"
+      source_span:
+        start:
+          offset: 6854
+          line: 61
+          column: 1
+        end:
+          offset: 6875
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6854"
+      source_span:
+        start:
+          offset: 6903
+          line: 65
+          column: 1
+        end:
+          offset: 8074
+          line: 72
+          column: 214
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19341"
+      source_span:
+        start:
+          offset: 19341
+          line: 259
+          column: 1
+        end:
+          offset: 19381
+          line: 259
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31927"
+      source_span:
+        start:
+          offset: 31927
+          line: 302
+          column: 1
+        end:
+          offset: 31949
+          line: 302
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:8f55462ca4223a2200526f8ebbe3c8a316847af6426f44413bd3503ee315b60d"
+  generated_content_sha256: "sha256:18dd516e4e3346c9f04ffdf901023a5fc50adabb8cb0a3aef1707c83ad96654c"
