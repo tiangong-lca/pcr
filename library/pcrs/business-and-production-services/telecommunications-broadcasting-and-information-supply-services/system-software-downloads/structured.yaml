@@ -1,10 +1,2815 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "84341"
-  title: "System software downloads"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.telecommunications-broadcasting-and-information-supply-services.system-software-downloads"
+  classification_refs: "CPC3.0 84341; unsd-cpc3-2025"
+  covered_products: "Local-storable published system-software distributions across OS, network/middleware, DBMS and development/runtime functions, actual full and incremental releases"
+  excluded_products: "Application-only files84342; online-executed software84392; standalone hosting83152, physical media and standalone IP licensing/custom development"
+  representative_product: "One specified full or baseline-dependent package successfully stored, with its actual rights/support; installation/access term are distinct declared profiles"
+  production_route: "Original/acquired code → build/test/sign/release → repository/rights/cache/network → local complete storage → mandatory support; declared installation/execution extensions separately"
+  market_state: "Published electronic system-software files, specified version/architecture/edition/licence and declared dependencies"
+functional_unit:
+  what: "One selected profile_full_download, profile_increment_download, profile_installed_extension or profile_term_access; full/delta, rights, installation and runtime are not interchangeable"
+  how_much: "1 profile-specific service unit; D is unique eligible completed packages/install states or homogeneous term-equivalent access"
+  how_well: "System function, exact release/source/binary/build/architecture/edition/language, digest/manifest, dependencies and delta baseline, local endpoint integrity, rights/activation and promised support, installed/use scope"
+  how_long_or_cycle: "Declared request/cohort outcome and mandatory support closure, actual support term; access uses actual calendar term/W; execution only as specified extension scenario"
+  reference_flow_link: "software_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_development
+      applies_to: "original and incremental software"
+      rule: "Include actual design/coding/review, acquired/reused components, build/test/security verification, signing/packaging, documentation, release/update/remediation and support infrastructure/travel. First build each historical original/increment B_c using its true development-window meters, dated asset stock/calendar life/EOL and activities, then allocate across all versions/products/beneficiaries. Old/free/open-source software is not zero; do not multiply full original development by each download, code line or target architecture."
+      source_ids:
+        - itu-l1410-2024
+    - rule_id: boundary_release
+      applies_to: "release practices"
+      rule: "NIST SSDF1.1 supplies contextual practices for release integrity/provenance and archiving, reused components, build tools, testing and vulnerability response. Use actual release records to identify work and mandatory promises; this PCR does not assert SSDF certification, require one signing protocol or adopt security/energy factors from it."
+      source_ids:
+        - nist-ssdf11-2022
+    - rule_id: boundary_support
+      applies_to: "required versus optional local use"
+      rule: "Main scope always includes support/resources necessary to fulfil the selected promised function: rights/key/activation or prerequisite delivery and contracted update/help obligations as applicable, even after file transfer. Their missing closure blocks complete claims. Download-only does not promise installation/execution; declared installed extension adds required build/install/reboot/acceptance operation. Arbitrary subsequent execution, user workloads and retention are separately labelled extensions with actual period/hardware/workload/idle scenario; they cannot hide required support outside the main result. System software and applications share hardware/power: justify allocation versus all other workloads, no default100%OS or zero system burden, and distinguish integrated-computing function from download."
+      source_ids:
+        - itu-l1410-2024
+    - rule_id: boundary_pools
+      applies_to: "pre-request and inter-request resources"
+      rule: "Include held source/releases/patches, repositories/mirrors, cache fill/refresh, build infrastructure, rights/update availability and idle/reserved capacity. Partition every disjoint calendar pool conservatively to actual request/access cohorts, other functions and explicit unfinished/future/unresolved buckets by complete evidenced capacity/content/reservation-time weights. Assigned baseline enters the selected numerator before D once; zero downloads do not erase it. Unresolved material residual blocks completeness, not moved outside all results or eliminated by invented future downloads/infinite software life. Failed/retried/corrupt/unused-prefetch work stays attributable numerator, not completed packages."
+      source_ids:
+        - itu-l1410-2024
+        - rfc9111-2022
+    - rule_id: boundary_supply
+      applies_to: "supplied stages and actual assets"
+      rule: "Choose compatible full development/component/hosting/CDN/access lifecycle OR documented disjoint stages/resources, retaining native units and idle. Full packages substitute embedded local hardware, energy/cooling/software/network/EOL once; invoices are not lifecycle inventories. Capture actual OS/network/DBMS/toolchain test routes and compatible receiving devices, not every example for all products. Add one atomic card per actual omitted device/chemical/fuel/waste/pollutant and medium. Cooling/backup and physical retirement remain when owned; no unsupported complete-life or avoided-hardware/recycling claim."
+      source_ids:
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "Specified system-software function/release, baseline, rights and request/access profile with actual provider/owned resources"
+  starting_condition_role: "Foreground download service linked to full development, distribution and declared local lifecycle"
+  product_classification_scope: "CPC3.0 84341"
+  recursive_input_rule: "Actual same-category acquired component enters once with version/stage/scope; no duplicated owned original or provider development"
+  upstream_dataset_requirement: "Compatible code/component development, build/test/sign, hosting/CDN/access, physical hardware/facilities, electricity/utilities, maintenance and matched retirement"
+  disclosure: "Profile/baseline/mandatory support and optional installed/use boundaries; historic original/update and idle pools; ownership/native units/calendar/fate and gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "System-software download service, declared functional profile"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "profile/temporal mode"
+    - "system function and application/online boundary"
+    - "package/version/architecture/edition/format/digest/manifest"
+    - "exact required prerequisites versus optional components"
+    - "baseline and patch target"
+    - "recipient/local storage endpoint"
+    - "completion/dedup rule"
+    - "rights/keys/activation and mandatory support scope/term"
+    - "offered-term/calendar stratum"
+    - "W/cohort/resource windows"
+    - "original/update reuse and idle pools"
+    - "install/use/virtualization/hardware/workload boundary"
+    - "lifecycle/fate gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: profile_full_download
+    applies_to: "software_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "One complete declared full-release distribution set stored at the named local endpoint and verified against the trusted release manifest/integrity evidence, with necessary rights/key/download support fulfilled. D counts unique package-version-architecture-edition-recipient eligible completions under declared repeat policy. A multi-file/source/image/container package is one declared set, not one output per file, chunk or mirror. Declare exact functional scope and required pre-existing prerequisites versus supplied dependencies; do not call a partial component the entire OS/DBMS. Installation/execution is not inferred from storage."
+  - id: profile_increment_download
+    applies_to: "software_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "One complete identified delta/patch/update package at local storage, with integrity/rights/support and evidenced specified baseline/version/configuration prerequisite for the promised target. D counts eligible unique increment-baseline-target-recipient completions. It is not a full-release copy and download does not prove application/upgrade. Multi-stage update sets and required prerequisite downloads are traced once; no invented byte-ratio conversion to a full release. Unknown/unavailable baseline blocks the promised usable-update claim, not assumed compatible."
+  - id: profile_installed_extension
+    applies_to: "software_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Explicit extension: one specified full release installed, or one specified increment applied to a validated baseline, at a named actual hardware/VM configuration and successful agreed usable-state checkpoint, including required local build, restart, activation/dependencies/support. Keep full-install versus patch-apply strata distinct. D counts unique evidenced target installed-state outcomes; installer start/exit or file receipt alone is insufficient, failed/rollback/retry work remains numerator. Installation is not indefinite execution; required acceptance operation belongs here, arbitrary later workload is a separate declared use scenario. This extended function cannot be compared with a download-only unit."
+  - id: profile_term_access
+    applies_to: "software_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Conditional actual download-access/readiness bundle, not standalone copyright licensing or SaaS: one seat/catalogue/quality offer with one homogeneous actual sold-term definition and duration/calendar convention. D=sum eligible same-seat same-term interval unions inside W/actual contract term duration. Do not mix month/year offers as equal1; natural calendar-month/year date-length differences within the same convention retain actual endpoints, no fixed365days. Include reserved no-download readiness and mandatory support due for these eligible W intervals. Numerator matches the same W intervals plus attributed development share, not whole-contract resources over fractional D. Downloads/installations are separate functions, not assumed."
+  - id: event_temporal_modes
+    applies_to: "event profiles"
+    required_property_ref:
+      name: "Profile-specific count"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Declare complete_cohort or period_throughput. Complete cohort C contains all admitted eligible requests/grants started in W or a fully specified bounded cohort, including failed/no-output attempts; D is its own total eligible completions across all periods and numerator its matched original/update, pre-request holding, delivery/local and mandatory promised-support resources. Every member needs a real evidenced terminal outcome and every mandatory support obligation within the promised function must close. Cutoff is not failure/completion; open/censored/unknown outcomes or unclosed required support permit only explicitly partial/period/scenario results, never complete by disclosure. Period throughput uses only same-W resource inventory and completions, with carry-in/out/in-progress and failed work bridge; label partial period ratio, not complete lifecycle per request. Never annual numerator/multi-period D."
+  - id: measurement_identity
+    applies_to: "all profiles"
+    required_property_ref:
+      name: "Function/version/quality strata"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Choose one profile and homogeneous system function/scope, full versus increment, baseline/target, architecture/edition/rights/endpoint and temporal convention. No generic file count across unlike products, no HTTP200/304/cache hit as local complete set or installed state. Reassemble retries/range chunks with version/validator/integrity consistency; keep actual failed/prefetch/mirror/replica work. Installation/runtime quantities require independent records, not bytes or licence counts."
+  - id: measurement_units
+    applies_to: "traffic and energy"
+    required_property_ref:
+      name: "Actual physical quantities"
+      uuid: ""
+    required_unit: "GB; kWh"
+    rule: "1GB=10^9bytes,GiB=2^30bytes,1byte=8bits. Preserve native layer/interface/headers/compression/retry/reset; stored GB-month is not traffic GB. Actual AC end-use voltage/geography/mix qualified; energy native MJ1,kWh3.6 converted once. No universal kWh/GB, code-line/build-count/installed-copy or runtime-energy factor; do not duplicate IT/device/charging/facility or grid/generator boundaries."
+process_map:
+  - id: development
+    name: "System-software design, development and maintenance"
+    inclusion: "required"
+    inclusion_condition: "Actual original/reused/update development, owned or acquired"
+    role: "Foreground or compatible provider lifecycle"
+    quantitative_reference: "per reference flow"
+  - id: build_test
+    name: "Build, compatibility test and release preparation"
+    inclusion: "required"
+    inclusion_condition: "Actual source/binary/delta release route and test matrix"
+    role: "Foreground or compatible provider lifecycle"
+    quantitative_reference: "per reference flow"
+  - id: distribution
+    name: "Release rights, hosting and download delivery"
+    inclusion: "required"
+    inclusion_condition: "Actual distribution and selected reference service"
+    role: "Foreground or compatible provider lifecycle"
+    quantitative_reference: "per reference flow"
+  - id: receiving
+    name: "Local receiving, required support and declared installation/use"
+    inclusion: "required"
+    inclusion_condition: "Actual receiving endpoint and selected extension, with mandatory promised support in main scope"
+    role: "Foreground or compatible provider lifecycle"
+    quantitative_reference: "per reference flow"
+  - id: facilities
+    name: "Facilities, cooling and maintenance"
+    inclusion: "conditional"
+    inclusion_condition: "Actual attributable offices/sites and own cooling/power not embedded in provider supply"
+    role: "Foreground or compatible provider lifecycle"
+    quantitative_reference: "per reference flow"
+  - id: retirement
+    name: "Matched equipment and facility retirement"
+    inclusion: "conditional"
+    inclusion_condition: "Actual owned lifecycle fate outside supplied packages"
+    role: "Foreground or compatible provider lifecycle"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: development
+    label: "System-software design, development and maintenance"
+    inputs:
+      product:
+        - row_id: development_electricity
+          role: "System-software development electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Actual AC end-use, matched true development/service window and non-overlapping interval/mode measurements; include attributable standby/idle/cooling/power losses once; calc_energy."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_development_electricity)"
+                upper: "max(H_development_electricity)"
+                unit: "kWh"
+                basis: "Per reference flow, independently screened by qa_matched_records for development_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: developer_laptop
+          role: "Software developer laptop computer"
+          name: "Software developer laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual design/coding/review/documentation workstation; no extra machine per software role. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: developer_desktop
+          role: "Software developer desktop computer"
+          name: "Software developer desktop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual separate desktop, shared with other products by evidenced use. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: kernel_component
+          role: "Licensed system-software kernel component supply service"
+          name: "Licensed system-software kernel component supply service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "One identified component/version and licence scope with upstream development/build/support; free/open-source is not zero burden. Only actual kernel route; calc_software."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_software
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: middleware_component
+          role: "Licensed network middleware component supply service"
+          name: "Licensed network middleware component supply service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual identified network/middleware component/version, not an alternative name for an entire OS; calc_software."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_software
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: database_component
+          role: "Licensed database-engine component supply service"
+          name: "Licensed database-engine component supply service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual identified DBMS engine component/version, separately from unrelated stored user data; calc_software."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_software
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: runtime_component
+          role: "Licensed programming-language runtime component supply service"
+          name: "Licensed programming-language runtime component supply service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual identified compiler/runtime/development-tool component/version and function; full acquired development is not duplicated locally; calc_software."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_software
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: contract_development
+          role: "Contracted system-software development service"
+          name: "Contracted system-software development service"
+          flow_type: "product"
+          property_unit: "Development service duration / h"
+          description: "Only actual provider-native development hours with project/team/resource and full lifecycle scope; do not convert fees to electricity or add embedded local development resources; calc_suppliers."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_suppliers
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_contract_development)"
+                upper: "max(H_contract_development)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for contract_development"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: development_rail
+          role: "Passenger rail transport service"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "Actual attributable development/support travel, not one journey per download; calc_transport."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: development_road
+          role: "Passenger car transport service"
+          name: "Passenger car transport service"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Actual vehicle route/propulsion/occupancy, no full transport plus embedded fuel duplication; calc_transport."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_development_road)"
+                upper: "max(H_development_road)"
+                unit: "vehicle-km"
+                basis: "Per reference flow, independently screened by qa_matched_records for development_road"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: build_test
+    label: "Build, compatibility test and release preparation"
+    inputs:
+      product:
+        - row_id: build_electricity
+          role: "System-software build and test electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Actual AC end-use, matched true development/service window and non-overlapping interval/mode measurements; include attributable standby/idle/cooling/power losses once; calc_energy."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_build_electricity)"
+                upper: "max(H_build_electricity)"
+                unit: "kWh"
+                basis: "Per reference flow, independently screened by qa_matched_records for build_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: build_server
+          role: "Software build and test server"
+          name: "Software build and test server"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual CI/build/test server assembly; virtual runners/containers do not each create a physical server. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: test_switch
+          role: "System-software network test switch"
+          name: "System-software network test switch"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual separate network/security/middleware compatibility test hardware. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: test_storage
+          role: "Database and system-software test storage appliance"
+          name: "Database and system-software test storage appliance"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual separate database/storage test assembly, not drives already in complete server inventory. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: test_board
+          role: "Embedded system-software test board"
+          name: "Embedded system-software test board"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Conditional actual hardware/driver/firmware test platform satisfying the system-software function; not every release requires it. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: test_phone
+          role: "System-software test smartphone"
+          name: "System-software test smartphone"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual mobile OS/runtime test device, not the same developer or receiving phone counted twice. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: signing_module
+          role: "Software code-signing hardware security module"
+          name: "Software code-signing hardware security module"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual separate signing device only; hosted signing package substitutes embedded hardware. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_signing_module)"
+                upper: "max(H_signing_module)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for signing_module"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: distribution
+    label: "Release rights, hosting and download delivery"
+    inputs:
+      product:
+        - row_id: distribution_electricity
+          role: "System-software distribution electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Actual AC end-use, matched true development/service window and non-overlapping interval/mode measurements; include attributable standby/idle/cooling/power losses once; calc_energy."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_distribution_electricity)"
+                upper: "max(H_distribution_electricity)"
+                unit: "kWh"
+                basis: "Per reference flow, independently screened by qa_matched_records for distribution_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: origin_server
+          role: "Software distribution origin server"
+          name: "Software distribution origin server"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual self-managed repository/rights/activation/update server; shared roles do not multiply stock. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cache_server
+          role: "Software distribution cache server"
+          name: "Software distribution cache server"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual separate mirror/edge cache outside a complete CDN package. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cache_server)"
+                upper: "max(H_cache_server)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for cache_server"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: release_storage
+          role: "Software release storage appliance"
+          name: "Software release storage appliance"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual separately inventoried release/source/patch archive storage, excluding embedded drives. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: distribution_router
+          role: "Software distribution site router"
+          name: "Software distribution site router"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual own network device not embedded in provider lifecycle. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: site_cable
+          role: "Software distribution site Ethernet cable"
+          name: "Software distribution site Ethernet cable"
+          flow_type: "product"
+          property_unit: "Length / m"
+          description: "Actual physical cable length/configuration, not route distance or strand-length sum. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: hosted_compute
+          role: "Reserved software-distribution virtual-machine service"
+          name: "Reserved software-distribution virtual-machine service"
+          flow_type: "product"
+          property_unit: "Instance reservation duration / instance-h"
+          description: "Actual native instance-h and vCPU/memory/region/class, preserving idle and full or disjoint lifecycle; calc_suppliers."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_suppliers
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: hosted_storage
+          role: "Hosted software release object storage service"
+          name: "Hosted software release object storage service"
+          flow_type: "product"
+          property_unit: "Stored data duration / GB-month"
+          description: "Actual native GB-month, replica/retention/class and true partial-calendar-month convention; pre-request holding is retained, not transferred GB; calc_suppliers."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_suppliers
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cdn_delivery
+          role: "CDN software file delivery service"
+          name: "CDN software file delivery service"
+          flow_type: "product"
+          property_unit: "Data quantity / GB"
+          description: "Actual native CDN GB/layer/region and cache-fill/requests/idle scope; source egress is not completed local download; calc_suppliers."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_suppliers
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: build_execution
+          role: "Software build execution service"
+          name: "Software build execution service"
+          flow_type: "product"
+          property_unit: "Execution count / execution"
+          description: "Actual provider-native build/sign/test job unit and configuration, including failed/rerun work, disjoint from whole compute package; calc_suppliers."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_suppliers
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_build_execution)"
+                upper: "max(H_build_execution)"
+                unit: "execution"
+                basis: "Per reference flow, independently screened by qa_matched_records for build_execution"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: reserved_platform
+          role: "Reserved software delivery and support platform service"
+          name: "Reserved software delivery and support platform service"
+          flow_type: "product"
+          property_unit: "Platform reservation duration / h"
+          description: "Actual platform-hours and capacity, including zero-download rights/activation/update readiness and mandatory support; calc_suppliers."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_suppliers
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: transit
+          role: "Software distribution Internet transit transport service"
+          name: "Software distribution Internet transit transport service"
+          flow_type: "product"
+          property_unit: "Data quantity / GB"
+          description: "Actual native transit data only outside overlapping hosting/CDN/access stages; calc_suppliers."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_suppliers
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: reserved_link
+          role: "Software distribution Internet link reservation service"
+          name: "Software distribution Internet link reservation service"
+          flow_type: "product"
+          property_unit: "Reservation duration / h"
+          description: "Actual native reserved link-hours with endpoint/bandwidth/quality and idle baseline; calc_suppliers."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_suppliers
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: software_service
+          role: "System-software download service, declared functional profile"
+          name: "System-software download service, declared functional profile"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "One selected full-release download, baseline-specific incremental download, explicitly extended installed result, or homogeneous download-access term. These are distinct functions under the normative profiles."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              collection_protocol_id: cp_package
+              source_ids:
+                - unsd-cpc3-2025
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: receiving
+    label: "Local receiving, required support and declared installation/use"
+    inputs:
+      product:
+        - row_id: receiving_electricity
+          role: "Software local receiving and declared installation electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Actual AC end-use, matched true development/service window and non-overlapping interval/mode measurements; include attributable standby/idle/cooling/power losses once; calc_energy."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_receiving_electricity)"
+                upper: "max(H_receiving_electricity)"
+                unit: "kWh"
+                basis: "Per reference flow, independently screened by qa_matched_records for receiving_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: client_desktop
+          role: "System-software client desktop computer"
+          name: "System-software client desktop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual receiving/installation/use endpoint as declared; no full computer per file. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: client_laptop
+          role: "System-software client laptop computer"
+          name: "System-software client laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual laptop and matching configuration, separating unrelated use. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: client_server
+          role: "System-software client server"
+          name: "System-software client server"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual server/VM-host hardware for server OS/DBMS/network/runtime; virtual machines share real stock. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: client_phone
+          role: "System-software client smartphone"
+          name: "System-software client smartphone"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual mobile system-software endpoint, distinct from unrelated application downloads. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: client_embedded
+          role: "System-software embedded client computer"
+          name: "System-software embedded client computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Conditional actual embedded system endpoint, with hardware/function classification evidence. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: external_drive
+          role: "Software download external solid-state storage drive"
+          name: "Software download external solid-state storage drive"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Only actual separate local storage, not duplicated internal/complete-device storage. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: client_router
+          role: "Software receiving premises router"
+          name: "Software receiving premises router"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual CPE outside complete purchased access lifecycle, no duplicate device per session. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: fixed_access
+          role: "Software fixed Internet access reservation service"
+          name: "Software fixed Internet access reservation service"
+          flow_type: "product"
+          property_unit: "Reservation duration / h"
+          description: "Actual fixed connection-hours/capacity/quality with justified software share and idle baseline; full package replaces embedded CPE/network/EOL; calc_suppliers."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_suppliers
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_fixed_access)"
+                upper: "max(H_fixed_access)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for fixed_access"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: mobile_access
+          role: "Software mobile data transport service"
+          name: "Software mobile data transport service"
+          flow_type: "product"
+          property_unit: "Data quantity / GB"
+          description: "Actual mobile provider-native GB/interface/quality and lifecycle, not allowance or completed package count; calc_suppliers."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_suppliers
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_mobile_access)"
+                upper: "max(H_mobile_access)"
+                unit: "GB"
+                basis: "Per reference flow, independently screened by qa_matched_records for mobile_access"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: mobile_reservation
+          role: "Software mobile access reservation service"
+          name: "Software mobile access reservation service"
+          flow_type: "product"
+          property_unit: "Reservation duration / h"
+          description: "Conditional native access-hours with actual reserved capacity/coverage/readiness; only disjoint from full mobile data lifecycle; calc_suppliers."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_suppliers
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: facilities
+    label: "Facilities, cooling and maintenance"
+    inputs:
+      product:
+        - row_id: site_steel
+          role: "Structural steel for software facilities"
+          name: "Structural steel for software facilities"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual facility structural net stock, not complete-building duplicate. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: site_concrete
+          role: "Concrete for software foundations"
+          name: "Concrete for software foundations"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual attributable foundation net stock. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: backup_battery
+          role: "Stationary lead-acid backup battery"
+          name: "Stationary lead-acid backup battery"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual lead-acid backup chemistry/net stock; other chemistries need distinct cards. Use measured physical stock and evidenced calendar life at the actual resource window; calc_assets."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: maintenance_transport
+          role: "Light commercial vehicle transport service"
+          name: "Light commercial vehicle transport service"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Actual initial asset deployment, observation-period maintenance and recovery stages recorded separately; calc_transport."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: backup_diesel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual backup generator diesel from fuel balance, disjoint from purchased generated electricity; calc_utilities."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_backup_diesel)"
+                upper: "max(H_backup_diesel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for backup_diesel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cooling_water
+          role: "Tap water for software cooling"
+          name: "Tap water for software cooling"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual external makeup water, preserve whole solution mass and evidenced water-component fraction; calc_cooling."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_water)"
+                upper: "max(H_cooling_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a_input
+          role: "1,1,1,2-Tetrafluoroethane refrigerant (R134a)"
+          name: "1,1,1,2-Tetrafluoroethane refrigerant (R134a)"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only separately purchased bulk R134a makeup or a separately evidenced equipment-stage charge excluded from the equipment LCI. Factory precharge already embodied in complete equipment LCI is a contained-stock import, not another bulk input here. Other refrigerants are distinct cards; calc_cooling."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - epa-refrigerant-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: r134a_product
+          role: "Recovered usable R134a refrigerant"
+          name: "Recovered usable R134a refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only externally transferred product with evidenced usable specification and recipient; classify once rather than waste, no automatic avoided-production credit; calc_cooling."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - epa-refrigerant-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_product)"
+                upper: "max(H_r134a_product)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_product"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        - row_id: cooling_blowdown
+          role: "Cooling blowdown wastewater to external treatment"
+          name: "Cooling blowdown wastewater to external treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Waste solution transferred to identified external wastewater treatment only; direct environmental discharge is not this waste flow; calc_cooling."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_blowdown)"
+                upper: "max(H_cooling_blowdown)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_blowdown"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a_waste
+          role: "Waste R134a refrigerant for recovery"
+          name: "Waste R134a refrigerant for recovery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual external waste batch for recovery, not the same batch as usable returned product or internal recovery; calc_cooling."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - epa-refrigerant-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_waste)"
+                upper: "max(H_r134a_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: combustion_co2
+          role: "Carbon dioxide, fossil, to air"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual fossil combustion to air measured or evidenced fuel-carbon balance; 44/12 is derived CO2/C mass stoichiometry, not an ITU emission factor; calc_utilities."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_combustion_co2)"
+                upper: "max(H_combustion_co2)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for combustion_co2"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: water_vapour
+          role: "Water vapour to air from cooling"
+          name: "Water vapour to air from cooling"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual water-component evaporation to air, distinct from entrained liquid drift; calc_cooling."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water_vapour)"
+                upper: "max(H_water_vapour)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water_vapour"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: water_drift
+          role: "Liquid water to air from cooling drift"
+          name: "Liquid water to air from cooling drift"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual drift water-component kg to air; solutes need separate actual elementary cards, not hidden in water mass; calc_cooling."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water_drift)"
+                upper: "max(H_water_drift)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water_drift"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: water_discharge
+          role: "Liquid water to surface freshwater from cooling"
+          name: "Liquid water to surface freshwater from cooling"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual evidenced direct release to surface freshwater in water-component kg, irrespective of permission/compliance status, including unauthorized or accidental releases. Record compliance separately if relevant. Unknown amount or receiving compartment stays an explicit unresolved release/balance gap, never zero or automatically this freshwater flow. Other receiving bodies and actual solutes/pollutants need separate elementary cards; external wastewater treatment transfer remains a waste flow; calc_cooling."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water_discharge)"
+                upper: "max(H_water_discharge)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water_discharge"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a_air
+          role: "1,1,1,2-Tetrafluoroethane (R134a) to air"
+          name: "1,1,1,2-Tetrafluoroethane (R134a) to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual measured/balanced R134a release to air over the full equipment-plus-cylinder boundary; calc_cooling."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - epa-refrigerant-2020
+            ranges: []
+  - id: retirement
+    label: "Matched equipment and facility retirement"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_developer_laptop
+          role: "Retired software developer laptop computer"
+          name: "Retired software developer laptop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_developer_laptop)"
+                upper: "max(H_retired_developer_laptop)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_developer_laptop"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_developer_desktop
+          role: "Retired software developer desktop computer"
+          name: "Retired software developer desktop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_developer_desktop)"
+                upper: "max(H_retired_developer_desktop)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_developer_desktop"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_build_server
+          role: "Retired software build and test server"
+          name: "Retired software build and test server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_build_server)"
+                upper: "max(H_retired_build_server)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_build_server"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_test_switch
+          role: "Retired system-software network test switch"
+          name: "Retired system-software network test switch"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_test_switch)"
+                upper: "max(H_retired_test_switch)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_test_switch"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_test_storage
+          role: "Retired database and system-software test storage appliance"
+          name: "Retired database and system-software test storage appliance"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_test_storage)"
+                upper: "max(H_retired_test_storage)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_test_storage"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_test_board
+          role: "Retired embedded system-software test board"
+          name: "Retired embedded system-software test board"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_test_board)"
+                upper: "max(H_retired_test_board)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_test_board"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_test_phone
+          role: "Retired system-software test smartphone"
+          name: "Retired system-software test smartphone"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_test_phone)"
+                upper: "max(H_retired_test_phone)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_test_phone"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_signing_module
+          role: "Retired software code-signing hardware security module"
+          name: "Retired software code-signing hardware security module"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_signing_module)"
+                upper: "max(H_retired_signing_module)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_signing_module"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_origin_server
+          role: "Retired software distribution origin server"
+          name: "Retired software distribution origin server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_origin_server)"
+                upper: "max(H_retired_origin_server)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_origin_server"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_cache_server
+          role: "Retired software distribution cache server"
+          name: "Retired software distribution cache server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_cache_server)"
+                upper: "max(H_retired_cache_server)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_cache_server"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_release_storage
+          role: "Retired software release storage appliance"
+          name: "Retired software release storage appliance"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_release_storage)"
+                upper: "max(H_retired_release_storage)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_release_storage"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_distribution_router
+          role: "Retired software distribution site router"
+          name: "Retired software distribution site router"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_distribution_router)"
+                upper: "max(H_retired_distribution_router)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_distribution_router"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_site_cable
+          role: "Retired software distribution site Ethernet cable"
+          name: "Retired software distribution site Ethernet cable"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_site_cable)"
+                upper: "max(H_retired_site_cable)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_site_cable"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_client_desktop
+          role: "Retired system-software client desktop computer"
+          name: "Retired system-software client desktop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_client_desktop)"
+                upper: "max(H_retired_client_desktop)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_client_desktop"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_client_laptop
+          role: "Retired system-software client laptop computer"
+          name: "Retired system-software client laptop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_client_laptop)"
+                upper: "max(H_retired_client_laptop)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_client_laptop"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_client_server
+          role: "Retired system-software client server"
+          name: "Retired system-software client server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_client_server)"
+                upper: "max(H_retired_client_server)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_client_server"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_client_phone
+          role: "Retired system-software client smartphone"
+          name: "Retired system-software client smartphone"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_client_phone)"
+                upper: "max(H_retired_client_phone)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_client_phone"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_client_embedded
+          role: "Retired system-software embedded client computer"
+          name: "Retired system-software embedded client computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_client_embedded)"
+                upper: "max(H_retired_client_embedded)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_client_embedded"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_external_drive
+          role: "Retired software download external solid-state storage drive"
+          name: "Retired software download external solid-state storage drive"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_external_drive)"
+                upper: "max(H_retired_external_drive)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_external_drive"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_client_router
+          role: "Retired software receiving premises router"
+          name: "Retired software receiving premises router"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_client_router)"
+                upper: "max(H_retired_client_router)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_client_router"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_site_steel
+          role: "Retired structural steel for software facilities"
+          name: "Retired structural steel for software facilities"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_site_steel)"
+                upper: "max(H_retired_site_steel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_site_steel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_site_concrete
+          role: "Retired concrete for software foundations"
+          name: "Retired concrete for software foundations"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_site_concrete)"
+                upper: "max(H_retired_site_concrete)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_site_concrete"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_backup_battery
+          role: "Retired stationary lead-acid backup battery"
+          name: "Retired stationary lead-acid backup battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Matched asset/cohort only; measured native mass bridge and coherent calendar/event fate mode; calc_retirement."
+          amount:
+            expression: "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_backup_battery)"
+                upper: "max(H_retired_backup_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_backup_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_development
+    applies_to: "original, reusable and incremental code"
+    rule: "Use direct project/version work records first. Historical B_c is actual development/build/test/support physical inventory before reuse allocation. Resource-to-project and project-to-version/product/beneficiary partitions each use their own complete totals once; combined attribution enters each final physical row and D once. Software reuse shares are not hardware life fractions. Purchased whole components/development replace overlapping owned work. Code lines, file size, fees and download counts do not alone measure development effort or environmental burden; any justified proxy needs uncertainty/sensitivity."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: allocation_pools
+    applies_to: "readiness, failure and mandatory support"
+    rule: "Partition complete pre-request/inter-request source/release holding, mirrors, cache, build, rights/activation/update and idle pools across all actual cohorts/other functions/unfinished or unresolved buckets. Assigned baseline remains in numerator at zero variable use; preserve failed/rerun/retry/corrupt/prefetch and support work. Do not allocate only successful download bytes, invent future copies or silently discard residuals. Main obligatory support is not optional runtime."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: allocation_lifecycle
+    applies_to: "provider, device and physical fate"
+    rule: "Full supplied stages substitute embedded hardware/energy/cooling/network/software/EOL once. Physical stock uses actual in-service calendar intersections and evidenced life, while use/virtualization/workload shares are distinct justified partitions versus all other work. Installed software deletion is not physical hardware retirement; actual assets follow measured mass/fate modes, no automatic one computer discarded per uninstall. Internal recovered refrigerant cancels, no automatic recovered-product/recycling/avoided-physical-media credit. Match profiles and mandatory/optional support/use boundaries before comparison."
+    source_ids:
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_package
+      process_id: "distribution_receiving"
+      flow_role: "download, baseline, installed and term outcome"
+      record_type: "trusted release manifests, local package/installation logs and rights/support records"
+      raw_fields: "profile/mode; functional system scope; package/version/architecture/edition/format; manifest/digest/validator; required dependencies and actual pre-existing baseline; recipient/local store; all admitted requests including failure/open/censoring; reassembly/retry/prefetch; installation/build/restart/activation/rollback/acceptance state if selected; promised support obligations and real closure per member; homogeneous sold-term/calendar/seat/catalogue/quality and actual intervals; W/UTC; D"
+      collection_method: "Reconcile complete local distribution sets with manifest/trusted integrity evidence and prerequisite/version records; deduplicate chunk/mirror/range copies but retain work. Record true installation checkpoint separately. All member outcomes and required support must be evidenced closed for complete cohorts; cutoff is not failure, unknown/open is partial/scenario only. Actual access W interval unions use one offered-term stratum"
+      unit: "Item(s); actual calendar time"
+      frequency: "each request/transfer/state/support event and term change"
+      temporal_coverage: "True historical development and selected profile windows: complete all-period cohort or partial same-W throughput/eligible term intervals; disclose samples/gaps"
+      site_scope: "All selected project/product/profile and actual owned/provider/client resources"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original records, definitions, calibrated measurements, complete pool/cohort and provider scope reconciliation"
+    - protocol_id: cp_software
+      process_id: "development_build_test_distribution"
+      flow_role: "historical software original/update and beneficiaries"
+      record_type: "project/code/component/release and dated resource records"
+      raw_fields: "original/reused/update component/project/version; actual development/build/test/sign/security/support window; meters/asset dates/stock/life/EOL/travel; source/binary/architecture test matrices and failed builds; acquired component/provider lifecycle; all products/versions/reuse beneficiaries and weights; effort versus physical units"
+      collection_method: "Build B_c at actual historic production windows before reuse assignment, never clip to current download W. Separate original plus increment, third-party whole component and own work, required promised maintenance versus unrelated future development. Effort-hours and money are records/proxies, not emissions/energy"
+      unit: "Item(s); effort-h; physical units"
+      frequency: "each project/component/build/release/update and source window"
+      temporal_coverage: "True historical development and selected profile windows: complete all-period cohort or partial same-W throughput/eligible term intervals; disclose samples/gaps"
+      site_scope: "All selected project/product/profile and actual owned/provider/client resources"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original records, definitions, calibrated measurements, complete pool/cohort and provider scope reconciliation"
+    - protocol_id: cp_energy
+      process_id: "development_build_test_distribution_receiving"
+      flow_role: "electricity and actual optional execution"
+      record_type: "calibrated interval/mode metering and hardware/workload records"
+      raw_fields: "resource/device/site/AC supply; actual profile resource windows; kWh/mode-hours/stock; historical development meters; local download/build/install/restart/mandatory acceptance; optional execution scenario boot/idle/application mix/period/virtualization; other beneficiaries, idle pools and share; charging/cooling/backup inclusion"
+      collection_method: "Reconcile non-overlapping device/site/grid/generator/provider meters and actual mode samples. Required support/acceptance stays main scope; arbitrary later use separate. Account shared OS/app/hypervisor workloads on complete physical bases, not default whole-system assignment or nameplate energy"
+      unit: "kWh; h"
+      frequency: "interval/mode/season over true matched windows"
+      temporal_coverage: "True historical development and selected profile windows: complete all-period cohort or partial same-W throughput/eligible term intervals; disclose samples/gaps"
+      site_scope: "All selected project/product/profile and actual owned/provider/client resources"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original records, definitions, calibrated measurements, complete pool/cohort and provider scope reconciliation"
+    - protocol_id: cp_assets
+      process_id: "development_build_test_distribution_receiving_facilities"
+      flow_role: "physical stock and calendar life"
+      record_type: "asset/configuration/cohort/engineering records"
+      raw_fields: "asset/model/assembly; native Item(s)/kg/physical m; installation/retirement/hold dates; disjoint stock changes; actual historic development or profile resource window; calendar in-service intersection T and evidenced life L; all beneficiaries/shares; complete provider overlap"
+      collection_method: "Reconcile actual installed stock, reused/rented resources and assemblies; VMs/runners do not create additional physical units. Calendar includes powered-off/sleep/idle, not active hours or historic age. Historical B_c equipment uses true development dates; software reuse is separate from hardware life"
+      unit: "Item(s); kg; m; calendar time"
+      frequency: "every stock change and true source/service window"
+      temporal_coverage: "True historical development and selected profile windows: complete all-period cohort or partial same-W throughput/eligible term intervals; disclose samples/gaps"
+      site_scope: "All selected project/product/profile and actual owned/provider/client resources"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original records, definitions, calibrated measurements, complete pool/cohort and provider scope reconciliation"
+    - protocol_id: cp_suppliers
+      process_id: "development_distribution_receiving"
+      flow_role: "native supplied lifecycle and holding baseline"
+      record_type: "primary provider inventory/contracts/reservations and counters"
+      raw_fields: "specific provider/stage/version/project/region; native development h/instance-h/GB-month/GB/platform h/execution; capacity/quality/replica and actual calendar month; original layer/interface/retries; whole/partial development/hardware/energy/cooling/network/support/EOL; zero-use/pre-request/inter-request pools and all weights; actual resource window"
+      collection_method: "Verify actual provider-native units and stage lifecycle, then whole supply OR disjoint baseline/variable/stages. Preserve contracted idle/support and all holding pools, not only successful bytes. Bills alone do not establish inventory; other native units need a specific atomic card/conversion evidence"
+      unit: "h; instance-h; GB-month; GB; execution"
+      frequency: "each contract/reservation/use/month and full pool"
+      temporal_coverage: "True historical development and selected profile windows: complete all-period cohort or partial same-W throughput/eligible term intervals; disclose samples/gaps"
+      site_scope: "All selected project/product/profile and actual owned/provider/client resources"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original records, definitions, calibrated measurements, complete pool/cohort and provider scope reconciliation"
+    - protocol_id: cp_transport
+      process_id: "development_facilities"
+      flow_role: "development, deployment, repairs and recovery"
+      record_type: "dated travel/work orders and matched asset routes"
+      raw_fields: "stage/date/asset/cohort; native passenger/vehicle-km; route/class/occupancy/propulsion; historic/current actual resource windows; initial lifetime deployment/recovery and associated T/L; true maintenance versus replacement deployment; supplier overlap/share"
+      collection_method: "Actual development/support and repair journeys direct in their true windows; initial capital and annual-equivalent recovery follow associated asset/cohort T/L; actual event recovery needs consistent manufacture/EOL mode. Keep passenger/vehicle units distinct, no complete transport plus fuel duplicate"
+      unit: "passenger-km; vehicle-km"
+      frequency: "each dated journey/stage"
+      temporal_coverage: "True historical development and selected profile windows: complete all-period cohort or partial same-W throughput/eligible term intervals; disclose samples/gaps"
+      site_scope: "All selected project/product/profile and actual owned/provider/client resources"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original records, definitions, calibrated measurements, complete pool/cohort and provider scope reconciliation"
+    - protocol_id: cp_utilities
+      process_id: "facilities"
+      flow_role: "backup fuel and emissions"
+      record_type: "fuel stock, generator meter and stack/carbon evidence"
+      raw_fields: "opening/receipts/closing/external transfers; diesel kg; generated electricity boundary; fossil carbon fraction/oxidation or measured stack kg; share Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. Opening and closing stock by fuel lot, external movements, metered burner feed, measured pre-combustion leakage and discard by destination, prior supply postings."
+      collection_method: "Reconcile all stock transfers and measured use, no assumed emission/carbon fractions. Generated electricity is not added again as purchased supply Reconcile source-specific releases with the net total on the same boundary."
+      unit: "kg; kWh"
+      frequency: "each fuel/use event and matched resource-window balance"
+      temporal_coverage: "True historical development and selected profile windows: complete all-period cohort or partial same-W throughput/eligible term intervals; disclose samples/gaps"
+      site_scope: "All selected project/product/profile and actual owned/provider/client resources"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original records, definitions, calibrated measurements, complete pool/cohort and provider scope reconciliation"
+    - protocol_id: cp_cooling
+      process_id: "facilities"
+      flow_role: "water-component and chemical stocks"
+      record_type: "meters, composition/density and whole-system charge/transfer records"
+      raw_fields: "all inlets/outlets/stocks; solution kg or original m3; actual temperature/composition/density kg/m3; water fraction; water-component kg; vapour/drift/blowdown/direct freshwater and pollutants; equipment+cylinder R134a opening/closing, separately purchased bulk versus equipment-contained precharge, equipment LCI charge coverage/gaps, charge-inside-equipment imports/exports versus recovered bulk usable/waste batches and recipient, internal recovery; share"
+      collection_method: "One complete equipment-plus-store boundary. Convert m3 to solution kg once by evidenced finite positive density, then water kg by evidenced finite water fraction[0,1]; balances use water-component kg, waste solution flow retains full mass. Equipment-contained charge included in equipment LCI enters stock reconciliation only, not a second bulk purchase. Trace each exported batch as charge still inside equipment OR separately recovered usable/waste bulk, never both. Internal chemical recovery/recharge cancels, never subtract twice"
+      unit: "kg"
+      frequency: "each transfer/service; monthly/W balance"
+      temporal_coverage: "True historical development and selected profile windows: complete all-period cohort or partial same-W throughput/eligible term intervals; disclose samples/gaps"
+      site_scope: "All selected project/product/profile and actual owned/provider/client resources"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original records, definitions, calibrated measurements, complete pool/cohort and provider scope reconciliation"
+    - protocol_id: cp_retirement
+      process_id: "retirement"
+      flow_role: "asset/cohort mass and fate"
+      record_type: "calibrated net weights, cohort and treatment ledgers"
+      raw_fields: "asset/cohort/model/configuration; count or actual physical cable m; matched measured kg/Item(s) or kg/m; native structural/battery kg; net batch weighing; packaging/contained parts; annual-equivalent T/L or actual dated resource-window events; external waste/usable/in-situ/unknown fate fractions; destination/treatment and supplier coverage; share"
+      collection_method: "Match each waste card to its asset and choose one measured native mass bridge. Keep modelled lifecycle EOL versus actual resource-window event ledger separate and coherent with manufacturing/cohort time. Unknown/unrecovered fate not silently collected waste or zero"
+      unit: "kg; Item(s); physical m; calendar time"
+      frequency: "each measured batch/event and matched cohort"
+      temporal_coverage: "True historical development and selected profile windows: complete all-period cohort or partial same-W throughput/eligible term intervals; disclose samples/gaps"
+      site_scope: "All selected project/product/profile and actual owned/provider/client resources"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original records, definitions, calibrated measurements, complete pool/cohort and provider scope reconciliation"
+  calculation_rules:
+    - id: calc_package
+      applies_to: "software_service"
+      rule: "D counts eligible unique full-release sets, baseline-specific increments, or selected extended installed-state outcomes; do not mix profiles/versions/functional scope. For homogeneous access term, D=sum same-seat eligible W interval unions/actual offered-term duration with true calendar endpoints, no mixed month/year equivalents or fixed365days. Event complete_cohort uses all admitted attempts including failed/no-output, its own all-period completions/resources and real terminal plus mandatory-support closure per member; unresolved/censored/cutoff is partial/period/scenario only. Period throughput uses same-W inventory and completions with carry-over/in-progress bridge, never full per-request lifecycle. Output fixed1Item(s)."
+      inputs:
+        - cp_package
+      output: "one declared functional unit"
+      source_ids:
+        - unsd-cpc3-2025
+        - itu-l1410-2024
+    - id: calc_software
+      applies_to: "kernel_component; middleware_component; database_component; runtime_component; development/build resources"
+      rule: "Build each original/increment B_c first using actual historic development/build/test/support meters, dated physical stock×true source-window calendar T/L, travel and matching EOL, before current service D. Partition resource-to-project and project-to-all reuse beneficiaries once each on complete totals; final combined attribution/D once. Whole acquired development/components versus identical owned work are alternatives. Complete cohort includes matched all-period B_c and required support; term access assigns evidenced content share to eligible W function; period-throughput only same-W resources and explicit historic omission, not full lifecycle. No second hardware amortization or duplicate B_c-covered current meter."
+      inputs:
+        - cp_software
+        - cp_assets
+        - cp_energy
+        - cp_package
+      output: "specific software/physical inputs per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_energy
+      applies_to: "development_electricity; build_electricity; distribution_electricity; receiving_electricity"
+      rule: "Each row=sum(non-overlapping actual interval kWh×one final attributable share)/D; measured mode power×actual population/mode hours may precede sharing. Use true historic B_c windows before reuse, all-period complete request/support/holding windows, eligible W access intervals or same-W partial throughput as applicable. Assigned pre-request/inter-request idle pools, failures/retries/build reruns and mandatory activation/support enter main numerator once. Installation/acceptance only as required/selected; arbitrary later runtime scenario separately with actual hardware/workload/idle/software-layer allocation. No current-W clipping of historic production, duplicate B_c meters or grid/provider/facility losses."
+      inputs:
+        - cp_energy
+        - cp_software
+        - cp_package
+      output: "kWh per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_assets
+      applies_to: "developer_laptop; developer_desktop; build_server; test_switch; test_storage; test_board; test_phone; signing_module; origin_server; cache_server; release_storage; distribution_router; site_cable; client_desktop; client_laptop; client_server; client_phone; client_embedded; external_drive; client_router; site_steel; site_concrete; backup_battery"
+      rule: "Input=sum_s(net physical Item(s)/kg/m stock in disjoint slice s×T_s/L_s×one final attributable share)/D. T_s is in-service calendar intersection with actual historic development window, full event/mandatory-support resource windows, eligible W access intervals or same-W partial throughput; L_s is evidenced calendar useful life in identical units. Include off/sleep/idle, not historical total age/active hours. Reconcile stock changes/integrated kits/VM shared hosts. Software reuse/life is not equipment life; B_c already contains its asset factor, never re-amortize. Software uninstall does not retire hardware."
+      inputs:
+        - cp_assets
+        - cp_software
+        - cp_package
+      output: "native asset input per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_suppliers
+      applies_to: "contract_development; distribution; fixed_access; mobile_access; mobile_reservation"
+      rule: "Each specific native h/instance-h/GB-month/GB/execution input=actual quantity in matching windows×one attributable share/D. Retain actual provider resource class/capacity/region/calendar-month and content/support stages. Reconcile whole calendar holding/idle/reserved pools and zero-variable baselines to all beneficiaries; full package OR disjoint components, no embedded own energy/hardware/cooling/network/EOL again. Provider bill/jobs/traffic/cost do not prove package completion, installed state or runtime. Other native units need a separate atomic card and evidence, no arbitrary conversion."
+      inputs:
+        - cp_suppliers
+        - cp_package
+      output: "native supplier input per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_transport
+      applies_to: "development_rail; development_road; maintenance_transport"
+      rule: "Actual development/support/repair native journey distance in true source/service windows×one share/D, no second T/L. Initial capital deployment=lifetime matched route×associated asset/cohort calendar T/L×share/D; replacement deployment follows replacement asset. Recovery uses matched lifetime route×annual-equivalent T/L OR actual dated route under coherent manufacture/actual-event EOL mode, not both. Count actual return/mobilization once, no complete transport plus embedded fuel; passenger/vehicle distance remain distinct."
+      inputs:
+        - cp_transport
+        - cp_assets
+        - cp_retirement
+        - cp_package
+      output: "native distance per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_utilities
+      applies_to: "backup_diesel; combustion_co2"
+      rule: "Fuel use=opening+external receipts-closing-external transfers - pre-combustion leakage and discard, reconciled to actual generator use. Diesel input=(fuel use + pre-combustion losses)×one share/D. FossilCO2=(measured stack kg OR fuel kg×evidenced fossil-carbon mass fraction×evidenced oxidation fraction×44/12)×one share/D; choose one method.44/12 follows CO2/C molecular-mass balance, not a sourced ITU default emission factor. Other actual combustion pollutants require separate cards/evidence. No fuel-plus-purchased-generated-electricity overlap. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission."
+      inputs:
+        - cp_utilities
+        - cp_package
+      output: "kg per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_cooling
+      applies_to: "all cooling cards"
+      rule: "For every water inlet/outlet/stock convert measured m3 once to solution kg by actual evidenced temperature/composition density>0, then component-water kg=solution kg×evidenced water fraction[0,1]. Water balance: component opening+all component inputs=component closing+vapour+liquid drift+water in treatment blowdown+direct-water discharge+other evidenced water outlets; all terms kg. Waste solution product/waste amount retains whole solution kg, not only water. Record every actual water/pollutant release irrespective of permit/compliance status, including unauthorized or accidental releases; compliance is separate metadata and cannot remove physical balance terms. Unknown amount/medium remains an explicit unresolved release/balance gap, never zero or an assumed freshwater destination. Pollutant/solute outputs and actual other receiving bodies need separate elementary cards; external-treatment wastewater is a waste transfer, not direct freshwater discharge. R134a release=opening equipment+cylinder stock+all external receipts/precharged imports-closing stock-external precharged exports-waste exports-usable-product exports-other evidenced external transfers. Factory precharge already represented in equipment manufacture LCI appears only as contained-charge stock movement, never a second R134a purchase; independently modelled missing charge must have evidence of equipment-stage non-overlap. External precharged equipment exports include only charge still inside equipment; separately recovered gas goes to usable-product OR waste bulk export once, not also that equipment export. Internal recovery/recharge cancels; classify every physical batch once. Each actual exchange×one share/D; negative/unclosed/unknown residual remains review, no default loss fractions/credits."
+      inputs:
+        - cp_cooling
+        - cp_package
+      output: "specific kg exchange per reference flow"
+      source_ids:
+        - itu-l1410-2024
+        - epa-refrigerant-2020
+    - id: calc_retirement
+      applies_to: "retirement"
+      rule: "First match asset/cohort and choose one mutually exclusive net-mass bridge: direct calibrated net batch kg; equipment Item(s)×matched measured kg/Item(s); physical site-cable m×matched measured kg/m; native steel/concrete/lead-acid stock kg directly. No fixed device weights, route/strand length substitute or double contained parts. Annual-equivalent lifecycle EOL: sum(net stock mass×actual resource-window calendar T/L×evidenced external-waste fate fraction×one share)/D, same slices/life as manufacture; it models eventual fate, not actual resource-window disposal. Keep usable recovery, in-situ/unrecovered and unknown fates separate, fractions reconciled to full stock fate. Actual dated W retirement ledger enters only with explicit coherent manufacturing/cohort/temporal reconciliation and measured event mass×fate×one share/D, no second T/L. Never add both modes or supplier-included EOL; zero actual retirements does not erase modelled lifetime EOL. Treatment destination and usable versus waste status require evidence."
+      inputs:
+        - cp_retirement
+        - cp_assets
+        - cp_package
+      output: "each matched waste kg per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: quality_function
+      applies_to: "software_service"
+      requirement: "Choose one homogeneous profile/function/release scope/rights/quality/architecture/endpoint/baseline and actual term convention where relevant. Full release, increment, installed extension and term access are non-additive functions; neither installed nor entitlement counts may merge with download D or convert unconditionally to delivered copies. Compare only matched function, version/target/prerequisites, rights/support, quality, temporal mode and local/use boundary. Separate indicators have separate denominators and reconciled resource attribution, not one common Item(s) pool."
+      evidence: "unsd-cpc3-2025; itu-l1410-2024"
+    - id: quality_windows
+      applies_to: "historical software, cohort and support"
+      requirement: "Historical B_c uses real development meters/assets/life/EOL before reuse, never current delivery W. Complete cohorts need every real outcome and required promised support evidenced closed; unknown/open/censored/cutoff or support gaps allow only partial/period/scenario reporting. Partial same-W throughput retains carry-in/out/in-progress/failed resources; access uses only eligible W intervals plus content share, no whole term numerator over fractional D. Required support remains main, arbitrary later use explicitly separate."
+      evidence: "itu-l1410-2024"
+    - id: quality_accounts
+      applies_to: "resource pools, utilities and fate"
+      requirement: "Reconcile complete resource/project/reuse and calendar idle/holding/reservation pools with all beneficiaries and unresolved residuals; assigned baseline enters unit numerator once. Distinguish measured/modelled/absent/missing. Whole provider stages, native units and actual stock/window/life/mass/EOL modes must be traceable. Water-component versus solution and full actual equipment-plus-store chemical charges require closed physical accounts; unknown is not zero or a complete result."
+      evidence: "itu-l1410-2024; epa-refrigerant-2020"
+    - id: quality_identity
+      applies_to: "identity and evidence scope"
+      requirement: "Direct official identity/type/property/unit responses and local integrity receipts permit compatible UUID use only, not new online authentication or scientific approval. Count does not establish this software service identity. Download integrity is not proof of installation, secure operation, efficiency or overall software certification. Keep unverified flows, unsupported parameters and promised-support/optional-runtime gaps explicit; no default software life/reuse/weight/energy factor."
+      evidence: "Official direct evidence and study primary records"
+validation_rules:
+  - rule_id: validate_function
+    applies_to: "software_service and profiles"
+    rule: "Require fixed1Item(s), one non-additive profile and all reference qualifiers. Verify system versus application/online function, full package set and local trusted integrity, baseline/target eligibility, or actual installed checkpoint as selected. No chunks/files/mirrors/HTTP/bytes/license-to-download/install inference. Term access requires homogeneous sold-term/calendar/seat/catalogue/quality and actual eligible W unions/term denominator, no mixed month/year equivalents or fixed365days. Separate profiles/extended functions retain their own D and matched comparison conditions."
+    source_ids:
+      - unsd-cpc3-2025
+      - itu-l1410-2024
+  - rule_id: validate_temporal
+    applies_to: "cohort, support and original work"
+    rule: "Every complete-cohort member needs a real terminal outcome and required promised support closed, not arbitrary cutoff or disclosure as failure/completion. Unknown/censored/open/support gaps are partial/period/scenario only. Match all-period numerator/D versus same-W partial ratio; keep carry-in/out/in-progress. Historical B_c first uses actual original/update windows and physical life factors, then reuse once; no current-W clipping or duplicate amortization. Reconcile every pre-request/inter-request calendar pool to all beneficiaries/residuals; material unresolved pool prevents complete claims."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: validate_finite
+    applies_to: "all calculations"
+    rule: "All raw physical quantities finite nonnegative; every resource/reuse/water/carbon/oxidation/fate share finite[0,1] and complete totals reconcile. D, all actual windows/terms/months/years, useful calendar lives, measured density and kg/Item(s) or kg/m bridges, allocation weight totals and every divisor finite strictly positive. Missing/nonfinite/zero-negative divisors or unsupported mass/unit/time/functional conversion fail or remain explicit review, never default/pass."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: validate_lifecycle
+    applies_to: "supplier, hardware, utility and claims"
+    rule: "Verify full supplier substitution once, actual capital calendar intersection and native measured EOL mass/cohort/time mode, initial deployment versus true repair/recovery, no uninstall-as-e-waste. Keep water component kg versus whole solution, vapour/drift/direct receiving water/pollutants versus external-treatment waste distinct. Actual evidenced releases are included regardless of permit/compliance, including unauthorized/accidental events; compliance metadata cannot filter the inventory. Unknown amount/medium remains an unresolved balance/flow gap, not zero or automatically surface freshwater. Whole R134a equipment-plus-store balance counts factory precharge embodied in equipment LCI only as stock, not second bulk input; equipment-contained export and recovered usable/waste bulk are mutually exclusive, internal transfer cancels. Negative/unclosed/unknown balances do not pass. No universal kWh/GB/LOC/copy, automatic avoided media/hardware/recycling or scientific approval from mechanical checks."
+    source_ids:
+      - itu-l1410-2024
+      - epa-refrigerant-2020
+  - rule_id: verify_fossil_origin
+    applies_to: "combustion_co2"
+    rule: "PCR-defined check. Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids: []
+  - rule_id: verify_fuel_draw
+    applies_to: "backup_diesel"
+    rule: "PCR-defined check. Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Attributional system-software download/readiness or explicitly extended installation inventory"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Matched system function/release/baseline/rights/quality/profile and temporal/support/local-use boundary"
+  excluded_use: "Application/SaaS/standalone licence substitution; mixing full/increment/install/access outputs; generic byte/code/copy-energy factors, unsupported complete support/runtime"
+  required_metadata: "All qualifiers, actual package/manifest/baseline and outcome/support ledger, temporal mode/D, historic original/update reuse and idle pools, native supplier/hardware life/fate and installation/use scope"
+  required_quality_disclosure: "Actual/modelled/partial resource/support/optional-runtime coverage; failed/open/censored outcomes, cache/prefetch/rerun/idle, provider overlaps, native mass/life/chemical balance and unverified identities"
+  update_trigger: "Function/release/version/baseline/architecture/dependency/right/support change; new cohort/window/term; provider/hardware/use or life/fate/allocation change"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC3.0 Explanatory Notes,30June2025,PDF262–263,418–419,441–442. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "84341 whole definition and adjacent online/application/hosting boundaries;4781/4782 functional semantic context, not physical-packaged identity substitution"
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "ITU-T L.1410(11/2024),§§7.2.2.4,7.2.3.5,7.3.2.3,7.3.3.1,7.3.3.8–7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ICT software/service/goods lifecycle, actual scenarios, calendar capital and allocation. Package/cohort/holding/support/native physical formulas are authored application; no supplied global factors"
+  - id: "nist-ssdf11-2022"
+    type: "official_guidance"
+    reference: "NIST SP800-218 SSDF Version1.1,February2022,PS.2–PS.3,PW.4.1,PW.6,PW.8,RV.1.1. https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf"
+    used_for: "Scoped development/release record context only, no security certification, mandatory implementation protocol or LCA coefficient"
+  - id: "rfc9111-2022"
+    type: "standard"
+    reference: "RFC9111 HTTP Caching,June2022,§§2,3.3–3.4,4.3.3. https://www.rfc-editor.org/rfc/rfc9111.txt"
+    used_for: "Conditional cache/variant/range/incomplete/304 semantics, not local full package/install/runtime proof or energy factor"
+  - id: "epa-refrigerant-2020"
+    type: "official_guidance"
+    reference: "U.S.EPA Direct Fugitive Emissions from Refrigeration,Air Conditioning,Fire Suppression,and Industrial Gases,December2020,§§2.3,3.3. https://19january2021snapshot.epa.gov/sites/static/files/2020-12/documents/fugitiveemissions.pdf"
+    used_for: "Chemical stock/acquisition/disposition record principles only; full actual contained-stock/precharge and water-component methods authored, no default leak/GWP factors"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:43a62653625fb2ceb0c812b34120582c9f7cfaac4c1562fb9ecba9fc1401d689"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_10236"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 10236
+          line: 63
+          column: 1
+        end:
+          offset: 14701
+          line: 85
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Specified system-software function/release, baseline, rights and request/access profile with actual provider/owned resources |\n| starting_condition_role | Foreground download service linked to full development, distribution and declared local lifecycle |\n| product_classification_scope | CPC3.0 84341 |\n| recursive_input_rule | Actual same-category acquired component enters once with version/stage/scope; no duplicated owned original or provider development |\n| upstream_dataset_requirement | Compatible code/component development, build/test/sign, hosting/CDN/access, physical hardware/facilities, electricity/utilities, maintenance and matched retirement |\n| disclosure | Profile/baseline/mandatory support and optional installed/use boundaries; historic original/update and idle pools; ownership/native units/calendar/fate and gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_development` | original and incremental software | Include actual design/coding/review, acquired/reused components, build/test/security verification, signing/packaging, documentation, release/update/remediation and support infrastructure/travel. First build each historical original/increment B_c using its true development-window meters, dated asset stock/calendar life/EOL and activities, then allocate across all versions/products/beneficiaries. Old/free/open-source software is not zero; do not multiply full original development by each download, code line or target architecture. | `itu-l1410-2024` |\n| `boundary_release` | release practices | NIST SSDF1.1 supplies contextual practices for release integrity/provenance and archiving, reused components, build tools, testing and vulnerability response. Use actual release records to identify work and mandatory promises; this PCR does not assert SSDF certification, require one signing protocol or adopt security/energy factors from it. | `nist-ssdf11-2022` |\n| `boundary_support` | required versus optional local use | Main scope always includes support/resources necessary to fulfil the selected promised function: rights/key/activation or prerequisite delivery and contracted update/help obligations as applicable, even after file transfer. Their missing closure blocks complete claims. Download-only does not promise installation/execution; declared installed extension adds required build/install/reboot/acceptance operation. Arbitrary subsequent execution, user workloads and retention are separately labelled extensions with actual period/hardware/workload/idle scenario; they cannot hide required support outside the main result. System software and applications share hardware/power: justify allocation versus all other workloads, no default100%OS or zero system burden, and distinguish integrated-computing function from download. | `itu-l1410-2024` |\n| `boundary_pools` | pre-request and inter-request resources | Include held source/releases/patches, repositories/mirrors, cache fill/refresh, build infrastructure, rights/update availability and idle/reserved capacity. Partition every disjoint calendar pool conservatively to actual request/access cohorts, other functions and explicit unfinished/future/unresolved buckets by complete evidenced capacity/content/reservation-time weights. Assigned baseline enters the selected numerator before D once; zero downloads do not erase it. Unresolved material residual blocks completeness, not moved outside all results or eliminated by invented future downloads/infinite software life. Failed/retried/corrupt/unused-prefetch work stays attributable numerator, not completed packages. | `itu-l1410-2024`; `rfc9111-2022` |\n| `boundary_supply` | supplied stages and actual assets | Choose compatible full development/component/hosting/CDN/access lifecycle OR documented disjoint stages/resources, retaining native units and idle. Full packages substitute embedded local hardware, energy/cooling/software/network/EOL once; invoices are not lifecycle inventories. Capture actual OS/network/DBMS/toolchain test routes and compatible receiving devices, not every example for all products. Add one atomic card per actual omitted device/chemical/fuel/waste/pollutant and medium. Cooling/backup and physical retirement remain when owned; no unsupported complete-life or avoided-hardware/recycling claim. | `itu-l1410-2024` |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 202
+              line: 8
+              column: 1
+            end:
+              offset: 229
+              line: 8
+              column: 28
+          text: "# System software downloads"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 10236
+              line: 63
+              column: 1
+            end:
+              offset: 10257
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_100896"
+      family: "allocation"
+      span:
+        start:
+          offset: 100896
+          line: 1751
+          column: 1
+        end:
+          offset: 102998
+          line: 1760
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_development` | original, reusable and incremental code | Use direct project/version work records first. Historical B_c is actual development/build/test/support physical inventory before reuse allocation. Resource-to-project and project-to-version/product/beneficiary partitions each use their own complete totals once; combined attribution enters each final physical row and D once. Software reuse shares are not hardware life fractions. Purchased whole components/development replace overlapping owned work. Code lines, file size, fees and download counts do not alone measure development effort or environmental burden; any justified proxy needs uncertainty/sensitivity. | `itu-l1410-2024` |\n| `allocation_pools` | readiness, failure and mandatory support | Partition complete pre-request/inter-request source/release holding, mirrors, cache, build, rights/activation/update and idle pools across all actual cohorts/other functions/unfinished or unresolved buckets. Assigned baseline remains in numerator at zero variable use; preserve failed/rerun/retry/corrupt/prefetch and support work. Do not allocate only successful download bytes, invent future copies or silently discard residuals. Main obligatory support is not optional runtime. | `itu-l1410-2024` |\n| `allocation_lifecycle` | provider, device and physical fate | Full supplied stages substitute embedded hardware/energy/cooling/network/software/EOL once. Physical stock uses actual in-service calendar intersections and evidenced life, while use/virtualization/workload shares are distinct justified partitions versus all other work. Installed software deletion is not physical hardware retirement; actual assets follow measured mass/fate modes, no automatic one computer discarded per uninstall. Internal recovered refrigerant cancels, no automatic recovered-product/recycling/avoided-physical-media credit. Match profiles and mandatory/optional support/use boundaries before comparison. | `itu-l1410-2024` |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 202
+              line: 8
+              column: 1
+            end:
+              offset: 229
+              line: 8
+              column: 28
+          text: "# System software downloads"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 100896
+              line: 1751
+              column: 1
+            end:
+              offset: 100936
+              line: 1751
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_128636"
+      family: "validation"
+      span:
+        start:
+          offset: 128636
+          line: 1801
+          column: 1
+        end:
+          offset: 132140
+          line: 1813
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | software_service and profiles | Require fixed1Item(s), one non-additive profile and all reference qualifiers. Verify system versus application/online function, full package set and local trusted integrity, baseline/target eligibility, or actual installed checkpoint as selected. No chunks/files/mirrors/HTTP/bytes/license-to-download/install inference. Term access requires homogeneous sold-term/calendar/seat/catalogue/quality and actual eligible W unions/term denominator, no mixed month/year equivalents or fixed365days. Separate profiles/extended functions retain their own D and matched comparison conditions. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `validate_temporal` | cohort, support and original work | Every complete-cohort member needs a real terminal outcome and required promised support closed, not arbitrary cutoff or disclosure as failure/completion. Unknown/censored/open/support gaps are partial/period/scenario only. Match all-period numerator/D versus same-W partial ratio; keep carry-in/out/in-progress. Historical B_c first uses actual original/update windows and physical life factors, then reuse once; no current-W clipping or duplicate amortization. Reconcile every pre-request/inter-request calendar pool to all beneficiaries/residuals; material unresolved pool prevents complete claims. | `itu-l1410-2024` |\n| `validate_finite` | all calculations | All raw physical quantities finite nonnegative; every resource/reuse/water/carbon/oxidation/fate share finite[0,1] and complete totals reconcile. D, all actual windows/terms/months/years, useful calendar lives, measured density and kg/Item(s) or kg/m bridges, allocation weight totals and every divisor finite strictly positive. Missing/nonfinite/zero-negative divisors or unsupported mass/unit/time/functional conversion fail or remain explicit review, never default/pass. | `itu-l1410-2024` |\n| `validate_lifecycle` | supplier, hardware, utility and claims | Verify full supplier substitution once, actual capital calendar intersection and native measured EOL mass/cohort/time mode, initial deployment versus true repair/recovery, no uninstall-as-e-waste. Keep water component kg versus whole solution, vapour/drift/direct receiving water/pollutants versus external-treatment waste distinct. Actual evidenced releases are included regardless of permit/compliance, including unauthorized/accidental events; compliance metadata cannot filter the inventory. Unknown amount/medium remains an unresolved balance/flow gap, not zero or automatically surface freshwater. Whole R134a equipment-plus-store balance counts factory precharge embodied in equipment LCI only as stock, not second bulk input; equipment-contained export and recovered usable/waste bulk are mutually exclusive, internal transfer cancels. Negative/unclosed/unknown balances do not pass. No universal kWh/GB/LOC/copy, automatic avoided media/hardware/recycling or scientific approval from mechanical checks. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n| verify_fossil_origin | combustion_co2 | PCR-defined check. Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. |  |\n| verify_fuel_draw | backup_diesel | PCR-defined check. Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved. |  |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 202
+              line: 8
+              column: 1
+            end:
+              offset: 229
+              line: 8
+              column: 28
+          text: "# System software downloads"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 128636
+              line: 1801
+              column: 1
+            end:
+              offset: 128658
+              line: 1801
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_development"
+      identity_kind: "explicit"
+      unit_id: "normative_10236"
+      source_span:
+        start:
+          offset: 11259
+          line: 78
+          column: 1
+        end:
+          offset: 11877
+          line: 78
+          column: 619
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_release"
+      identity_kind: "explicit"
+      unit_id: "normative_10236"
+      source_span:
+        start:
+          offset: 11878
+          line: 79
+          column: 1
+        end:
+          offset: 12286
+          line: 79
+          column: 409
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_support"
+      identity_kind: "explicit"
+      unit_id: "normative_10236"
+      source_span:
+        start:
+          offset: 12287
+          line: 80
+          column: 1
+        end:
+          offset: 13188
+          line: 80
+          column: 902
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_pools"
+      identity_kind: "explicit"
+      unit_id: "normative_10236"
+      source_span:
+        start:
+          offset: 13189
+          line: 81
+          column: 1
+        end:
+          offset: 14004
+          line: 81
+          column: 816
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_10236"
+      source_span:
+        start:
+          offset: 14005
+          line: 82
+          column: 1
+        end:
+          offset: 14698
+          line: 82
+          column: 694
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_development"
+      identity_kind: "explicit"
+      unit_id: "normative_100896"
+      source_span:
+        start:
+          offset: 101009
+          line: 1755
+          column: 1
+        end:
+          offset: 101716
+          line: 1755
+          column: 708
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_pools"
+      identity_kind: "explicit"
+      unit_id: "normative_100896"
+      source_span:
+        start:
+          offset: 101717
+          line: 1756
+          column: 1
+        end:
+          offset: 102284
+          line: 1756
+          column: 568
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_lifecycle"
+      identity_kind: "explicit"
+      unit_id: "normative_100896"
+      source_span:
+        start:
+          offset: 102285
+          line: 1757
+          column: 1
+        end:
+          offset: 102995
+          line: 1757
+          column: 711
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_function"
+      identity_kind: "explicit"
+      unit_id: "normative_128636"
+      source_span:
+        start:
+          offset: 128731
+          line: 1805
+          column: 1
+        end:
+          offset: 129408
+          line: 1805
+          column: 678
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_temporal"
+      identity_kind: "explicit"
+      unit_id: "normative_128636"
+      source_span:
+        start:
+          offset: 129409
+          line: 1806
+          column: 1
+        end:
+          offset: 130091
+          line: 1806
+          column: 683
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_finite"
+      identity_kind: "explicit"
+      unit_id: "normative_128636"
+      source_span:
+        start:
+          offset: 130092
+          line: 1807
+          column: 1
+        end:
+          offset: 130627
+          line: 1807
+          column: 536
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_lifecycle"
+      identity_kind: "explicit"
+      unit_id: "normative_128636"
+      source_span:
+        start:
+          offset: 130628
+          line: 1808
+          column: 1
+        end:
+          offset: 131750
+          line: 1808
+          column: 1123
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_128636"
+      source_span:
+        start:
+          offset: 131751
+          line: 1809
+          column: 1
+        end:
+          offset: 131928
+          line: 1809
+          column: 178
+    - pointer: "/validation_rules/5"
+      rule_id: "verify_fuel_draw"
+      identity_kind: "explicit"
+      unit_id: "normative_128636"
+      source_span:
+        start:
+          offset: 131929
+          line: 1810
+          column: 1
+        end:
+          offset: 132137
+          line: 1810
+          column: 209
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_10236"
+      source_span:
+        start:
+          offset: 10236
+          line: 63
+          column: 1
+        end:
+          offset: 10257
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_10236"
+      source_span:
+        start:
+          offset: 10285
+          line: 67
+          column: 1
+        end:
+          offset: 11186
+          line: 74
+          column: 178
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_100896"
+      source_span:
+        start:
+          offset: 100896
+          line: 1751
+          column: 1
+        end:
+          offset: 100936
+          line: 1751
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_128636"
+      source_span:
+        start:
+          offset: 128636
+          line: 1801
+          column: 1
+        end:
+          offset: 128658
+          line: 1801
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:43a62653625fb2ceb0c812b34120582c9f7cfaac4c1562fb9ecba9fc1401d689"
+  generated_content_sha256: "sha256:9d9bec400c2c888918f279646958a45ec31dbe92c622a69f60bc382794e8fb05"

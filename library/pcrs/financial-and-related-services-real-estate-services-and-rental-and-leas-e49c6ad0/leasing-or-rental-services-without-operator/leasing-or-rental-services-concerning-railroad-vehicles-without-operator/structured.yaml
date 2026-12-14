@@ -1,10 +1,2069 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "73113"
-  title: "Leasing or rental services concerning railroad vehicles without operator"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.leasing-or-rental-services-without-operator.leasing-or-rental-services-concerning-railroad-vehicles-without-operator"
+  classification_refs: "CPC 3.0:73113"
+  covered_products: "Commercial locomotive/rolling-stock/subway/light-rail/streetcar rental, powered/unpowered, passenger/freight, all providers."
+  excluded_products: "Financial leasing; rail transport with operator; separately sold repair as reference output."
+  representative_product: "One declared compatible rail vehicle availability-hour; no branded train represents the category."
+  production_route: "Acquire/manufacture stock → deliver availability → maintain and actually use → return/refurbish → evidenced end of life."
+  market_state: "Contractually usable commercial rail vehicle with recorded condition and responsibility split."
+functional_unit:
+  what: "Maintained contractual availability of a specified compatible railroad vehicle without an operator."
+  how_much: "1 service item, defined as one vehicle for one elapsed hour; Q is the collected count of those service items."
+  how_well: "Contract duty, gauge/traction and capacity compatible; delivered acceptance and suspension records verify maintained usability."
+  how_long_or_cycle: "3600 elapsed seconds per item; UTC half-open [start,end) intervals clipped to declared observation window. Calendar/leap days use actual elapsed seconds; no assumed 365-day or month conversion."
+  reference_flow_link: "reference_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_lifecycle
+      applies_to: "foreground_system_boundary"
+      rule: "Declare one horizon: observed-period lifecycle share, completed full life, or prospective full lifecycle. A period inventory retains allocated manufacture and responsible future maintenance/refurbishment/end-of-life obligations; it is not a claim that all future work has occurred. For prospective work document configuration, geography, remaining life/capacity, frequency and route evidence with uncertainty. Completed-life claims reconcile the full original stock and every period. Missing future evidence blocks a complete lifecycle claim; keep a bounded scenario/gap instead of assigning zero. Actual later treatment replaces its scenario or posts a versioned reconciliation delta, never adds a second full burden."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: boundary_use
+      applies_to: "foreground_system_boundary"
+      rule: "Include manufacture/refurbishment capital, depot and attributable administration, delivery/repositioning, traction and auxiliaries used by lessee, actual maintenance and end-of-life. Missing operator data is a gap, not an exemption. Freight wagon traction, powered passenger climate loads and depot idle burdens remain attributable. Rail track/station/electrification allocations use actual use and evidenced infrastructure datasets; absent evidence is an explicit gap. Independent passenger/cargo production, unrelated travel and financial principal are outside this service; document required incremental participant activity."
+      source_ids:
+        - ghg-product-2011
+        - unife-rolling-stock-eol-2025
+    - rule_id: boundary_atomic
+      applies_to: "foreground_system_boundary"
+      rule: "These cards are explicit conditional candidates, not an exhaustive universal recipe. Reconcile every actual BOM, purchase, waste and emission; add concrete exact cards for any real omitted chemistry/configuration, including hydrogen/battery auxiliaries, coatings, brake wear fractions and non-listed retirement vehicles. No conditional absence without evidence, no bundle, no implicit zero."
+      source_ids:
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Original vehicle configuration, asset ownership and prior posting state; neither a free used vehicle nor zero-burden depot is assumed."
+  starting_condition_role: "Lifecycle attribution starting condition for rental availability, including asset stock and future obligations."
+  product_classification_scope: "CPC 3.0:73113"
+  recursive_input_rule: "A same-category sublease is one purchased availability service with verified scope and reference; expand once and exclude overlapping owned vehicle stock/use."
+  upstream_dataset_requirement: "Supplier vectors must specify original configuration, reference R, geography, life stages and cutoffs. Manufacture-only stock, use and treatment are disjoint; a complete supplier lifecycle vector replaces its covered components."
+  disclosure: "Report horizon, lease/user/maintainer responsibility matrix, infrastructure allocation, supplier inclusions, data gaps and scenarios."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Rail vehicle rental availability service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "vehicle configuration and roster"
+    - "passenger or freight duty"
+    - "powered or unpowered traction"
+    - "gauge and capacity"
+    - "contract quality and acceptance"
+    - "bundled responsibilities"
+    - "actual use and infrastructure ownership"
+    - "geography and observation window"
+    - "lifecycle horizon and capacity evidence"
+    - "supplier boundary and recycling method"
+reference_flows:
+  []
+measurement_rules:
+  - id: availability_count
+    applies_to: "reference output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Q=sum unioned accepted vehicle seconds/3600 per service item. Trainset count and vehicle count must reconcile; no passenger-distance conversion."
+  - id: electricity_conversion
+    applies_to: "electricity cards"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "MJ=3.6*kWh; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66. Import/export and supplier loss boundary explicit, no grid factor inferred."
+  - id: typed_native
+    applies_to: "all inventory"
+    required_property_ref:
+      name: "matching native quantity"
+      uuid: ""
+    required_unit: "card unit"
+    rule: "Convert raw data to native units, attribute once, then B/Q once. Capital and service counts are never obtained by inverting an environmental vector. Volume-to-mass requires measured density/configuration; no inferred machine mass."
+process_map:
+  - id: asset
+    name: "Vehicle and enabling capital"
+    inclusion: "required"
+    inclusion_condition: "Attributable actual or responsible lifecycle share; route-specific rows conditional."
+    role: "Native inventory owner"
+    quantitative_reference: "Q"
+  - id: rental
+    name: "Rental delivery and administration"
+    inclusion: "required"
+    inclusion_condition: "Attributable actual or responsible lifecycle share; route-specific rows conditional."
+    role: "Native inventory owner"
+    quantitative_reference: "Q"
+  - id: use
+    name: "Actual assigned vehicle use"
+    inclusion: "required"
+    inclusion_condition: "Attributable actual or responsible lifecycle share; route-specific rows conditional."
+    role: "Native inventory owner"
+    quantitative_reference: "Q"
+  - id: maint
+    name: "Maintenance and refurbishment"
+    inclusion: "required"
+    inclusion_condition: "Attributable actual or responsible lifecycle share; route-specific rows conditional."
+    role: "Native inventory owner"
+    quantitative_reference: "Q"
+  - id: eol
+    name: "End-of-life and waste treatment"
+    inclusion: "required"
+    inclusion_condition: "Attributable actual or responsible lifecycle share; route-specific rows conditional."
+    role: "Native inventory owner"
+    quantitative_reference: "Q"
+process_inventory:
+  - id: asset
+    label: "Vehicle and enabling capital"
+    inputs:
+      product:
+        - row_id: electric_loco
+          role: "Electric locomotive"
+          name: "Electric locomotive"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Native B=N0*f*d/C in original asset Item(s), with finite N0>0, 0<=f<=1, C>0 and 0<=d<=C. Original configuration supplier vector V has R>0 Item(s); expand I=B*V/(Q*R) once. Original asset size, not leased fraction, defines V/R. No second trip/availability share."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: diesel_loco
+          role: "Diesel locomotive"
+          name: "Diesel locomotive"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Native B=N0*f*d/C in original asset Item(s), with finite N0>0, 0<=f<=1, C>0 and 0<=d<=C. Original configuration supplier vector V has R>0 Item(s); expand I=B*V/(Q*R) once. Original asset size, not leased fraction, defines V/R. No second trip/availability share."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel_loco)"
+                upper: "max(H_diesel_loco)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel_loco"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: diesel_railcar
+          role: "Diesel passenger railcar"
+          name: "Diesel passenger railcar"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Native B=N0*f*d/C in original asset Item(s), with finite N0>0, 0<=f<=1, C>0 and 0<=d<=C. Original configuration supplier vector V has R>0 Item(s); expand I=B*V/(Q*R) once. Original asset size, not leased fraction, defines V/R. No second trip/availability share."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel_railcar)"
+                upper: "max(H_diesel_railcar)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel_railcar"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: electric_railcar
+          role: "Electric passenger railcar"
+          name: "Electric passenger railcar"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Native B=N0*f*d/C in original asset Item(s), with finite N0>0, 0<=f<=1, C>0 and 0<=d<=C. Original configuration supplier vector V has R>0 Item(s); expand I=B*V/(Q*R) once. Original asset size, not leased fraction, defines V/R. No second trip/availability share."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: passenger_coach
+          role: "Unpowered railway passenger coach"
+          name: "Unpowered railway passenger coach"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Native B=N0*f*d/C in original asset Item(s), with finite N0>0, 0<=f<=1, C>0 and 0<=d<=C. Original configuration supplier vector V has R>0 Item(s); expand I=B*V/(Q*R) once. Original asset size, not leased fraction, defines V/R. No second trip/availability share."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: freight_wagon
+          role: "Unpowered railway freight wagon"
+          name: "Unpowered railway freight wagon"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Native B=N0*f*d/C in original asset Item(s), with finite N0>0, 0<=f<=1, C>0 and 0<=d<=C. Original configuration supplier vector V has R>0 Item(s); expand I=B*V/(Q*R) once. Original asset size, not leased fraction, defines V/R. No second trip/availability share."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: subway_car
+          role: "Subway motor car"
+          name: "Subway motor car"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Native B=N0*f*d/C in original asset Item(s), with finite N0>0, 0<=f<=1, C>0 and 0<=d<=C. Original configuration supplier vector V has R>0 Item(s); expand I=B*V/(Q*R) once. Original asset size, not leased fraction, defines V/R. No second trip/availability share."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: light_rail_car
+          role: "Light rail motor car"
+          name: "Light rail motor car"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Native B=N0*f*d/C in original asset Item(s), with finite N0>0, 0<=f<=1, C>0 and 0<=d<=C. Original configuration supplier vector V has R>0 Item(s); expand I=B*V/(Q*R) once. Original asset size, not leased fraction, defines V/R. No second trip/availability share."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: streetcar
+          role: "Streetcar motor car"
+          name: "Streetcar motor car"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Native B=N0*f*d/C in original asset Item(s), with finite N0>0, 0<=f<=1, C>0 and 0<=d<=C. Original configuration supplier vector V has R>0 Item(s); expand I=B*V/(Q*R) once. Original asset size, not leased fraction, defines V/R. No second trip/availability share."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: depot
+          role: "Railway maintenance depot building"
+          name: "Railway maintenance depot building"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Native B=N0*f*d/C in original asset Item(s), with finite N0>0, 0<=f<=1, C>0 and 0<=d<=C. Original configuration supplier vector V has R>0 Item(s); expand I=B*V/(Q*R) once. Original asset size, not leased fraction, defines V/R. No second trip/availability share."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: rental
+    label: "Rental delivery and administration"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native MJ; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rental
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_office_electricity)"
+                upper: "max(H_office_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for office_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cloud_compute
+          role: "Cloud virtual machine compute service"
+          name: "Cloud virtual machine compute service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native h; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rental
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: insurance_servicing
+          role: "Rail vehicle insurance policy servicing"
+          name: "Rail vehicle insurance policy servicing"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native Item(s); B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rental
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: positioning
+          role: "Railway vehicle positioning by locomotive"
+          name: "Railway vehicle positioning by locomotive"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native vehicle-km; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rental
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_service
+          role: "Rail vehicle rental availability service"
+          name: "Rail vehicle rental availability service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One evidenced compatible vehicle for one elapsed hour of maintained contractual availability. Q is counted under calc_q; normalized output=1 Item(s). The reference output is excluded from inventory expansion."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rental
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: use
+    label: "Actual assigned vehicle use"
+    inputs:
+      product:
+        - row_id: traction_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native MJ; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_traction_electricity)"
+                upper: "max(H_traction_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for traction_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: diesel_fuel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native kg; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel_fuel)"
+                upper: "max(H_diesel_fuel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel_fuel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: hydrogen_fuel
+          role: "Compressed gaseous hydrogen"
+          name: "Compressed gaseous hydrogen"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native kg; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: haulage
+          role: "Rail freight wagon haulage service"
+          name: "Rail freight wagon haulage service"
+          flow_type: "product"
+          property_unit: "Freight wagon distance / wagon-km"
+          description: "Unpowered freight stock when traction is supplied as this service; never duplicate its contained traction energy, locomotive capital or emissions. Passenger stock and other haulage require exact matching added cards."
+          amount:
+            expression: "Convert raw record to native wagon-km; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_haulage)"
+                upper: "max(H_haulage)"
+                unit: "wagon-km"
+                basis: "Per reference flow, independently screened by qa_matched_records for haulage"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: co2
+          role: "Carbon dioxide, fossil, to air"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "B is directly measured or evidence-calculated assigned emission mass, never upstream purchased fuel mass. Report E=B/Q once; no supplier expansion. Exclude supplier-contained exhaust. For CO2 use carbon actually oxidized to CO2 times44/12, or measured net exhaust, with no second capture subtraction."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_co2)"
+                upper: "max(H_co2)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for co2"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: ch4
+          role: "Methane, fossil, to air"
+          name: "Methane, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "B is directly measured or evidence-calculated assigned emission mass, never upstream purchased fuel mass. Report E=B/Q once; no supplier expansion. Exclude supplier-contained exhaust. For CO2 use carbon actually oxidized to CO2 times44/12, or measured net exhaust, with no second capture subtraction."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_ch4)"
+                upper: "max(H_ch4)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for ch4"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: n2o
+          role: "Dinitrogen monoxide, to air"
+          name: "Dinitrogen monoxide, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "B is directly measured or evidence-calculated assigned emission mass, never upstream purchased fuel mass. Report E=B/Q once; no supplier expansion. Exclude supplier-contained exhaust. For CO2 use carbon actually oxidized to CO2 times44/12, or measured net exhaust, with no second capture subtraction."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_n2o)"
+                upper: "max(H_n2o)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for n2o"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: nox
+          role: "Nitrogen oxides, to air"
+          name: "Nitrogen oxides, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence. Use one reporting path in kg NO2 equivalent for this row."
+          amount:
+            expression: "B is directly measured or evidence-calculated assigned emission mass, never upstream purchased fuel mass. Report E=B/Q once; no supplier expansion. Exclude supplier-contained exhaust. For CO2 use carbon actually oxidized to CO2 times44/12, or measured net exhaust, with no second capture subtraction."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_nox)"
+                upper: "max(H_nox)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for nox"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: co
+          role: "Carbon monoxide, fossil, to air"
+          name: "Carbon monoxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "B is directly measured or evidence-calculated assigned emission mass, never upstream purchased fuel mass. Report E=B/Q once; no supplier expansion. Exclude supplier-contained exhaust. For CO2 use carbon actually oxidized to CO2 times44/12, or measured net exhaust, with no second capture subtraction."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_co)"
+                upper: "max(H_co)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for co"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: pm25
+          role: "Particulates, less than 2.5 um, to air"
+          name: "Particulates, less than 2.5 um, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "B is directly measured or evidence-calculated assigned emission mass, never upstream purchased fuel mass. Report E=B/Q once; no supplier expansion. Exclude supplier-contained exhaust. For CO2 use carbon actually oxidized to CO2 times44/12, or measured net exhaust, with no second capture subtraction."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_pm25)"
+                upper: "max(H_pm25)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for pm25"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: maint
+    label: "Maintenance and refurbishment"
+    inputs:
+      product:
+        - row_id: wheelset
+          role: "Railway steel wheelset"
+          name: "Railway steel wheelset"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native Item(s); B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: brakepad
+          role: "Railway friction brake pad"
+          name: "Railway friction brake pad"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native kg; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: lube
+          role: "Lubricating oil"
+          name: "Lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native kg; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native kg; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water)"
+                upper: "max(H_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: detergent
+          role: "Sodium hydroxide"
+          name: "Sodium hydroxide"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native kg; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: r134a_supply
+          role: "1,1,1,2-Tetrafluoroethane"
+          name: "1,1,1,2-Tetrafluoroethane"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence. For R134a only, follow calc_refrigerant and cp_maint: P_U, P_R and bypass-stock P_I are disjoint external receipt routes. Attribute first-posting supply only to consumed unposted child quantities and unposted irreversible loss/discard; partial unused stock retains its tags/burden. Paired internal recovery/recharge and asset-covered charged-equipment transfers are not additional gas manufacture; external reclaimed gas still requires its actual supplier-processing data."
+          amount:
+            expression: "Convert raw record to native kg; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: lead_battery
+          role: "Lead-acid battery"
+          name: "Lead-acid battery"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native kg; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: lithium_battery
+          role: "Lithium iron phosphate traction battery"
+          name: "Lithium iron phosphate traction battery"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only a LiFePO4 cathode/graphite-anode traction battery in the evidenced pack configuration uses this card. Supplier manufacture, replacement and retirement boundaries must match the actual complete pack and chemistry. Other lithium chemistries remain covered but require separate chemistry-specific product/waste/treatment cards and identity gaps before use."
+          amount:
+            expression: "Convert raw record to native kg; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_lithium_battery)"
+                upper: "max(H_lithium_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for lithium_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: reprofiling
+          role: "Railway wheelset reprofiling service"
+          name: "Railway wheelset reprofiling service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native Item(s); B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: maint_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Convert raw record to native MJ; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_maint_electricity)"
+                upper: "max(H_maint_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for maint_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: steel_scrap
+          role: "Waste steel wheelset"
+          name: "Waste steel wheelset"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Measured native mass dispatched is a ledger only, optionally reported B/Q; no supplier expansion or emission here. Stock reconciliation does not adjust weighed dispatch again. Treatment owner uses actual treated mass separately; pending treatment is scenario/gap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_steel_scrap)"
+                upper: "max(H_steel_scrap)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for steel_scrap"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: used_oil
+          role: "Waste lubricating oil"
+          name: "Waste lubricating oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Measured native mass dispatched is a ledger only, optionally reported B/Q; no supplier expansion or emission here. Stock reconciliation does not adjust weighed dispatch again. Treatment owner uses actual treated mass separately; pending treatment is scenario/gap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_used_oil)"
+                upper: "max(H_used_oil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for used_oil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_battery
+          role: "Waste lead-acid battery"
+          name: "Waste lead-acid battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Measured native mass dispatched is a ledger only, optionally reported B/Q; no supplier expansion or emission here. Stock reconciliation does not adjust weighed dispatch again. Treatment owner uses actual treated mass separately; pending treatment is scenario/gap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_battery)"
+                upper: "max(H_waste_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_lithium
+          role: "Waste lithium iron phosphate traction battery"
+          name: "Waste lithium iron phosphate traction battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measured discarded LiFePO4 cathode/graphite-anode traction battery pack only, matching lithium_battery configuration and prior supplier coverage. Dispatch does not establish recycling or a treatment route; other chemistries require their own cards."
+          amount:
+            expression: "Measured native mass dispatched is a ledger only, optionally reported B/Q; no supplier expansion or emission here. Stock reconciliation does not adjust weighed dispatch again. Treatment owner uses actual treated mass separately; pending treatment is scenario/gap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_lithium)"
+                upper: "max(H_waste_lithium)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_lithium"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: spent_r134a
+          role: "Waste 1,1,1,2-tetrafluoroethane"
+          name: "Waste 1,1,1,2-tetrafluoroethane"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence. D_U, D_I and D_R are separate weighed nonair dispatches of waste R134a, not air or internal recovered stock. Preserve child origin/prior-posting and dispatch IDs. Dispatch needs custody/weight evidence; actual treatment and pending scenario are tracked separately."
+          amount:
+            expression: "Measured native mass dispatched is a ledger only, optionally reported B/Q; no supplier expansion or emission here. Stock reconciliation does not adjust weighed dispatch again. Treatment owner uses actual treated mass separately; pending treatment is scenario/gap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_spent_r134a)"
+                upper: "max(H_spent_r134a)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for spent_r134a"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: washwater
+          role: "Alkaline vehicle wash wastewater"
+          name: "Alkaline vehicle wash wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Measured native mass dispatched is a ledger only, optionally reported B/Q; no supplier expansion or emission here. Stock reconciliation does not adjust weighed dispatch again. Treatment owner uses actual treated mass separately; pending treatment is scenario/gap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_washwater)"
+                upper: "max(H_washwater)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for washwater"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: r134a_air
+          role: "1,1,1,2-Tetrafluoroethane, to air"
+          name: "1,1,1,2-Tetrafluoroethane, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence. Record separately evidenced A_U+A_I+A_R from the three mass boundaries, with no supplier expansion. Each measured air term is subtracted in its own balance before epsilon; unexplained residual remains unresolved and cannot be called an emission."
+          amount:
+            expression: "B is directly measured or evidence-calculated assigned emission mass, never upstream purchased fuel mass. Report E=B/Q once; no supplier expansion. Exclude supplier-contained exhaust. For CO2 use carbon actually oxidized to CO2 times44/12, or measured net exhaust, with no second capture subtraction."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maint
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_air)"
+                upper: "max(H_r134a_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: eol
+    label: "End-of-life and waste treatment"
+    inputs:
+      product:
+        - row_id: steel_recycling
+          role: "Electric arc furnace remelting service for waste steel railway wheelset"
+          name: "Electric arc furnace remelting service for waste steel railway wheelset"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual route: identified steel railway wheelset scrap, after documented removal of oils/coatings and incompatible attachments, is sorted and remelted in an electric arc furnace. Supplier grade/alloy, scrap composition and original treated kg reference must match; another furnace or mechanical-only preparation requires a separate exact card/gap. This is a candidate route definition, not evidence of its occurrence or prevalence."
+          amount:
+            expression: "Native B is actual treated mass of this exact matching waste/route, disjoint from dispatch and other routes. Allocate lifetime obligation to responsible beneficiaries first when relevant; expand I=B*V/(Q*R) once with finite matching R>0. One owner includes downstream residues in supplier scope; uncovered residues need own exact card/gap. Scenario replacement prevents double posting."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_eol
+              source_ids:
+                - ghg-product-2011
+                - unife-rolling-stock-eol-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_steel_recycling)"
+                upper: "max(H_steel_recycling)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for steel_recycling"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: oil_rerefining
+          role: "Waste lubricating oil rerefining service"
+          name: "Waste lubricating oil rerefining service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Native B is actual treated mass of this exact matching waste/route, disjoint from dispatch and other routes. Allocate lifetime obligation to responsible beneficiaries first when relevant; expand I=B*V/(Q*R) once with finite matching R>0. One owner includes downstream residues in supplier scope; uncovered residues need own exact card/gap. Scenario replacement prevents double posting."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_eol
+              source_ids:
+                - ghg-product-2011
+                - unife-rolling-stock-eol-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_oil_rerefining)"
+                upper: "max(H_oil_rerefining)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for oil_rerefining"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: oil_incineration
+          role: "Waste lubricating oil hazardous incineration service"
+          name: "Waste lubricating oil hazardous incineration service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Native B is actual treated mass of this exact matching waste/route, disjoint from dispatch and other routes. Allocate lifetime obligation to responsible beneficiaries first when relevant; expand I=B*V/(Q*R) once with finite matching R>0. One owner includes downstream residues in supplier scope; uncovered residues need own exact card/gap. Scenario replacement prevents double posting."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_eol
+              source_ids:
+                - ghg-product-2011
+                - unife-rolling-stock-eol-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_oil_incineration)"
+                upper: "max(H_oil_incineration)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for oil_incineration"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: lead_recycling
+          role: "Mechanical breaking, desulfurization and rotary-furnace secondary-lead smelting service for waste lead-acid battery"
+          name: "Mechanical breaking, desulfurization and rotary-furnace secondary-lead smelting service for waste lead-acid battery"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual route: a documented lead-acid rail auxiliary battery is mechanically broken, electrolyte/paste are separated and desulfurized, and the lead-bearing fraction undergoes rotary-furnace secondary smelting. Match flooded/AGM/gel battery construction, electrolyte/lead mass and supplier whole-battery versus lead-fraction reference; no silent kg equivalence. Other furnace or paste-processing routes need exact separate cards/gaps."
+          amount:
+            expression: "Native B is actual treated mass of this exact matching waste/route, disjoint from dispatch and other routes. Allocate lifetime obligation to responsible beneficiaries first when relevant; expand I=B*V/(Q*R) once with finite matching R>0. One owner includes downstream residues in supplier scope; uncovered residues need own exact card/gap. Scenario replacement prevents double posting."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_eol
+              source_ids:
+                - ghg-product-2011
+                - unife-rolling-stock-eol-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_lead_recycling)"
+                upper: "max(H_lead_recycling)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for lead_recycling"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: lithium_recycling
+          role: "Aqueous acid-leaching and lithium-salt precipitation recycling service for waste lithium iron phosphate traction battery"
+          name: "Aqueous acid-leaching and lithium-salt precipitation recycling service for waste lithium iron phosphate traction battery"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual route: the matching LiFePO4/graphite traction pack is safely discharged/dismantled, mechanically prepared, then aqueous acid-leached and lithium-salt precipitated. Verify actual chemistry, pretreatment, reagent route, pack-to-treated-fraction mass conversion and supplier R; a supplier for another cathode chemistry or pyrometallurgy is incompatible and requires its own exact card/gap."
+          amount:
+            expression: "Native B is actual treated mass of this exact matching waste/route, disjoint from dispatch and other routes. Allocate lifetime obligation to responsible beneficiaries first when relevant; expand I=B*V/(Q*R) once with finite matching R>0. One owner includes downstream residues in supplier scope; uncovered residues need own exact card/gap. Scenario replacement prevents double posting."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_eol
+              source_ids:
+                - ghg-product-2011
+                - unife-rolling-stock-eol-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_lithium_recycling)"
+                upper: "max(H_lithium_recycling)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for lithium_recycling"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a_reclaim
+          role: "Waste 1,1,1,2-tetrafluoroethane reclamation service"
+          name: "Waste 1,1,1,2-tetrafluoroethane reclamation service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence. Only actual R134a reclamation matching the waste purity/contamination and measured treated mass; match dispatch IDs without equating dispatch to treatment. Prior-posted gas is not manufactured again; reclamation processing is expanded once. Pending mass remains a distinct scenario/gap, and treatment residues need supplier closure or specific gaps."
+          amount:
+            expression: "Native B is actual treated mass of this exact matching waste/route, disjoint from dispatch and other routes. Allocate lifetime obligation to responsible beneficiaries first when relevant; expand I=B*V/(Q*R) once with finite matching R>0. One owner includes downstream residues in supplier scope; uncovered residues need own exact card/gap. Scenario replacement prevents double posting."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_eol
+              source_ids:
+                - ghg-product-2011
+                - unife-rolling-stock-eol-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_reclaim)"
+                upper: "max(H_r134a_reclaim)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_reclaim"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a_destroy
+          role: "Waste 1,1,1,2-tetrafluoroethane thermal destruction service"
+          name: "Waste 1,1,1,2-tetrafluoroethane thermal destruction service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence. Only actual thermal destruction of the matching waste R134a; measured treated mass is distinct from D_U/D_I/D_R dispatch. Do not treat unexplained refrigerant residual as dispatched waste. Actual destruction replaces its pending scenario; supplier destruction exhaust and residues have one owner and are not duplicated as direct refrigerant-air emission."
+          amount:
+            expression: "Native B is actual treated mass of this exact matching waste/route, disjoint from dispatch and other routes. Allocate lifetime obligation to responsible beneficiaries first when relevant; expand I=B*V/(Q*R) once with finite matching R>0. One owner includes downstream residues in supplier scope; uncovered residues need own exact card/gap. Scenario replacement prevents double posting."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_eol
+              source_ids:
+                - ghg-product-2011
+                - unife-rolling-stock-eol-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_destroy)"
+                upper: "max(H_r134a_destroy)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_destroy"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: wash_treatment
+          role: "Physicochemical neutralization and precipitation treatment service for sodium-hydroxide rail-vehicle wash wastewater"
+          name: "Physicochemical neutralization and precipitation treatment service for sodium-hydroxide rail-vehicle wash wastewater"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual route: measured sodium-hydroxide rail-vehicle wash wastewater undergoes physicochemical pH neutralization and metal/hydroxide precipitation with solid-liquid separation. Match measured pH, alkalinity, dissolved metals, oil/COD and wet treated kg basis to supplier acceptance and coverage; biological-only treatment or another wash chemistry needs its own exact card/gap. Effluent and precipitation sludge/residues must be included by the one treatment owner or remain explicit uncovered specific streams/gaps."
+          amount:
+            expression: "Native B is actual treated mass of this exact matching waste/route, disjoint from dispatch and other routes. Allocate lifetime obligation to responsible beneficiaries first when relevant; expand I=B*V/(Q*R) once with finite matching R>0. One owner includes downstream residues in supplier scope; uncovered residues need own exact card/gap. Scenario replacement prevents double posting."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_eol
+              source_ids:
+                - ghg-product-2011
+                - unife-rolling-stock-eol-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_wash_treatment)"
+                upper: "max(H_wash_treatment)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for wash_treatment"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: wagon_dismantling
+          role: "Retired steel railway freight wagon dismantling service"
+          name: "Retired steel railway freight wagon dismantling service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Native B is actual treated mass of this exact matching waste/route, disjoint from dispatch and other routes. Allocate lifetime obligation to responsible beneficiaries first when relevant; expand I=B*V/(Q*R) once with finite matching R>0. One owner includes downstream residues in supplier scope; uncovered residues need own exact card/gap. Scenario replacement prevents double posting."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_eol
+              source_ids:
+                - ghg-product-2011
+                - unife-rolling-stock-eol-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_wagon_dismantling)"
+                upper: "max(H_wagon_dismantling)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for wagon_dismantling"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: residue_landfill
+          role: "Rail vehicle shredder residue landfill service"
+          name: "Rail vehicle shredder residue landfill service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Native B is actual treated mass of this exact matching waste/route, disjoint from dispatch and other routes. Allocate lifetime obligation to responsible beneficiaries first when relevant; expand I=B*V/(Q*R) once with finite matching R>0. One owner includes downstream residues in supplier scope; uncovered residues need own exact card/gap. Scenario replacement prevents double posting."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_eol
+              source_ids:
+                - ghg-product-2011
+                - unife-rolling-stock-eol-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_residue_landfill)"
+                upper: "max(H_residue_landfill)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for residue_landfill"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_wagon
+          role: "Retired steel railway freight wagon"
+          name: "Retired steel railway freight wagon"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When this exact configuration occurs; otherwise document absence."
+          amount:
+            expression: "Measured native mass dispatched is a ledger only, optionally reported B/Q; no supplier expansion or emission here. Stock reconciliation does not adjust weighed dispatch again. Treatment owner uses actual treated mass separately; pending treatment is scenario/gap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_eol
+              source_ids:
+                - ghg-product-2011
+                - unife-rolling-stock-eol-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_wagon)"
+                upper: "max(H_retired_wagon)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_wagon"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_disjoint
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide before sharing. Direct and already-attributed quantities bypass shares. A positive common pool requires finite nonnegative drivers for every beneficiary including failed work, non-rental activity and idle capacity, positive sum and target bounded by sum. Zero pool bypasses division; unknown positive pool stays unresolved. Money, rent and asset price are not default physical drivers. Consist traction uses evidenced resistance/energy/capacity relations, never duplicates vehicle-distance and passenger-distance."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: capital_conserve
+    applies_to: "foreground_burden_allocation"
+    rule: "Phase opening residual f and remaining capacity C are jointly frozen. Current allocations sum N0*f*d/C across disjoint beneficiaries; unallocated phase residual=N0*f-sum(current-phase postings). Life revision starts a new phase from that residual and revised remaining raw capacity, or restates all history consistently. Do not subtract previous-phase history from an already residual phase again. Retirement subtracts every current-phase posting before residual closure; whole-history reconciliation independently sums original native N0."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: recovery_no_credit
+    applies_to: "foreground_burden_allocation"
+    rule: "Keep reusable products, recyclable dispatch, recovery potential and actual treatment distinct. No default avoided-production credit or UNIFE recovery factor. Declare one recycled-content/closed-loop method with explicit ownership and actual secondary-output quality/function. Supplier-contained treatment and components are excluded from duplicate foreground cards."
+    source_ids:
+      - ghg-product-2011
+      - unife-rolling-stock-eol-2025
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_asset
+      process_id: "asset"
+      flow_role: "capital"
+      record_type: "Asset original configuration and phase-capacity ledger"
+      raw_fields: "asset_id; configuration; original_quantity_N0; original_size; original_burden_basis; phase_id; residual_fraction_f; phase_capacity_C; all_beneficiary_capacity_time_d; idle; prior_and_current_postings; retirement; supplier_R; supplier_scope"
+      collection_method: "Inspect original BOM, commissioning, depot drawings, capacity/life evidence, previous postings and supplier dataset; freeze residual and remaining-capacity denominator together. Mandatory derivation and reconciliation before delivery: N0*f*d/C is native B; direct original assets use appropriate full-life capacity; sum all beneficiaries, failed work and idle <= C; retirement closes current residual after all current-phase postings. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); h; dimensionless"
+      frequency: "Per event plus period reconciliation"
+      temporal_coverage: "Observed window plus explicit full-life scenarios"
+      site_scope: "Every attributable vehicle, depot and supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original signed/metered records, scope matrix, uncertainty and independent stock/route reconciliation."
+    - protocol_id: cp_rental
+      process_id: "rental"
+      flow_role: "delivery"
+      record_type: "Vehicle roster, rental handover and service-procurement records"
+      raw_fields: "vehicle_id; stratum; contract_id; duty_slot_id; substitution_id; actual_start_end_UTC; suspension; overlap; quality_acceptance; observation_window; meter_quantity; procurement_amount; supplier_R; shared_pool; all_driver; prior_inclusion"
+      collection_method: "Union accepted intervals within each compatible contractual duty slot, clip to window, exclude failed/suspended availability; map every interval to the actual vehicle. Substitute/spare overlap cannot create a second output for one slot, and one vehicle cannot satisfy overlapping incompatible slots. Join procurement invoices, cloud billing and meter records. Mandatory derivation and reconciliation before delivery: Q=sum accepted elapsed seconds/3600 divided by one hour per service item; zero-use available stock counts. Purchases convert to native units, attribute once and expand B/(Q*R). Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "s; h; MJ; vehicle-km; Item(s)"
+      frequency: "Per event plus period reconciliation"
+      temporal_coverage: "Observed window plus explicit full-life scenarios"
+      site_scope: "Every attributable vehicle, depot and supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original signed/metered records, scope matrix, uncertainty and independent stock/route reconciliation."
+    - protocol_id: cp_use
+      process_id: "use"
+      flow_role: "operation"
+      record_type: "Vehicle meters, consist, fuel-lot and exhaust records"
+      raw_fields: "vehicle_id; consist_id; trip_id; duty; meter_import_export; fuel_open_receipt_close_return; lot_prior_posted; burned_mass; spill_mass; carbon_oxidized_to_CO2; carbon_in_CH4_CO_residue_capture; measured_exhaust; all_beneficiary_driver; supplier_scope Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. Separate NO and NO2 masses or aggregate NOx, original reporting basis, units, covered interval and conversion evidence."
+      collection_method: "Read traction/auxiliary meters and fuel stocks; separate storage losses from burned fuel, electric braking export and regenerated energy; reconcile consist allocation and laboratory exhaust evidence. Mandatory derivation and reconciliation before delivery: B is direct assigned quantity or one measured pool times target/complete driver sum. Unpowered stock retains assigned external traction. Net supply=burned+irreversible unused loss after stock and paired transfers; opening lot posting state governs upstream supply. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. Reconcile source-specific releases with the net total on the same boundary. Report NOx as kg NO2 equivalent. For separate NO and NO2 on the same boundary use kg NO × 46/30 + kg NO2. Alternatively multiply NOx reported as kg N by 46/14. Ratios use nominal molar masses. Use amounts already expressed as NO2 equivalents directly. Exclude N2O."
+      unit: "kWh; MJ; kg; vehicle-km"
+      frequency: "Per event plus period reconciliation"
+      temporal_coverage: "Observed window plus explicit full-life scenarios"
+      site_scope: "Every attributable vehicle, depot and supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original signed/metered records, scope matrix, uncertainty and independent stock/route reconciliation."
+    - protocol_id: cp_maint
+      process_id: "maint"
+      flow_role: "maintenance"
+      record_type: "Component replacement, unused stock and refrigerant mass records"
+      raw_fields: "vehicle_id; job_id; component_chemistry; lot_id; child_consumed; unposted_loss; prior_posting; unused_stock_open_receipt_close_return; installed_charge_open_close; charged_equipment_in_out; recovered_open_close; internal_transfers; direct_charge; measured_air_loss; dispatch_mass; treatment_owner; projected_life_obligation; U0; U1; I0; I1; R0; R1; P_U; P_R; P_I; T_UI; T_IR; T_RI; T_UR; E_in; E_out; Ret_U; Ret_R; D_U; D_I; D_R; A_U; A_I; A_R; epsilon_U; epsilon_I; epsilon_R; partial_child_prior_posting; cathode_anode_chemistry; pack_to_fraction_mass; furnace_route; wastewater_pH_alkalinity_metals_oil_COD"
+      collection_method: "Reconcile BOM with work orders, weighed deliveries and stock; segregate unused refrigerant, charged equipment and recovered gas; record each internal transfer in both ledgers. Weigh the three boundaries, external bypass-stock charge and paired internal transfers under calc_refrigerant; establish air independently before residual calculation. Verify actual supplier treatment technology and chemistry rather than infer a route from a name. Mandatory derivation and reconciliation before delivery: B supply includes consumed child quantity and previously unposted irreversible loss/discard; retain unused unposted child burden. Paired prior-posted recovery is no virgin purchase. Dispatch primary, stock balance reconciles without changing measured dispatch. Compute separate U/I/R epsilons with matched event pairs; stock charge T_UI and recovered recharge T_RI both enter I, measured air is subtracted first and epsilon stays unresolved. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; Item(s); MJ"
+      frequency: "Per event plus period reconciliation"
+      temporal_coverage: "Observed window plus explicit full-life scenarios"
+      site_scope: "Every attributable vehicle, depot and supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original signed/metered records, scope matrix, uncertainty and independent stock/route reconciliation. Child prior-posting state, both transfer-side masses, independent air evidence and actual furnace/chemistry/wastewater acceptance parameters."
+    - protocol_id: cp_eol
+      process_id: "eol"
+      flow_role: "treatment"
+      record_type: "Waste custody, actual route and supplier-boundary records"
+      raw_fields: "vehicle_id; waste_id; chemistry; dispatch_id; measured_dispatch; storage; actual_treated_mass; treatment_date; route; operator; residue_destination; scenario_version; supplier_R; supplier_scope; treatment_owner; lifetime_driver; steel_grade_alloy; battery_construction; cathode_anode_chemistry; original_pack_mass; treated_fraction_mass; furnace_type; wastewater_pH_alkalinity_metals_oil_COD; sludge_effluent_scope"
+      collection_method: "Read weight tickets, transfer notes and actual treatment certificates independently; dispatch does not require a completed treatment certificate. Obtain configuration-specific dismantling evidence including batteries, oils, refrigerants, electronics and residues. Match each card to EAF steel grade, lead-acid breaking/desulfurization/rotary furnace, LiFePO4-graphite aqueous acid-leaching/lithium-salt precipitation, and NaOH washwater physicochemical neutralization/precipitation acceptance conditions. Mandatory derivation and reconciliation before delivery: Keep generation, storage, dispatch and actual treatment separate. Route-owned B actual treated once; pending treatment remains a tagged scenario/gap. Allocate full-life obligations to all responsible beneficiaries before each Q. Original whole-pack/wheelset kg and actually treated fraction kg require measured conversion; identical kg labels do not establish the same object. One route owner closes downstream effluent, sludge and slag, otherwise retain exact streams/gaps. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; Item(s)"
+      frequency: "Per event plus period reconciliation"
+      temporal_coverage: "Observed window plus explicit full-life scenarios"
+      site_scope: "Every attributable vehicle, depot and supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original signed/metered records, scope matrix, uncertainty and independent stock/route reconciliation."
+  calculation_rules:
+    - id: calc_q
+      applies_to: "reference_service"
+      rule: "Q=sum_i duration(union accepted non-suspended compatible duty-slot intervals_i intersect window)/3600. Q>0 finite; each term is seconds, Q is counted one-hour vehicle service items."
+      inputs:
+        - "Vehicle roster"
+        - "accepted interval endpoints"
+        - window
+      output: "Q"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_capital
+      applies_to: "asset cards"
+      rule: "B=N0*f*d/C; native asset units only. Supplier expansion I=B*V/(Q*R). f and C frozen together; N0,R,C>0 finite, d in[0,C], f in[0,1], complete nonnegative capacity ledger."
+      inputs:
+        - N0
+        - f
+        - d
+        - C
+        - Q
+        - R
+        - V
+      output: "B; I"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_supply
+      applies_to: "purchased products"
+      rule: "B=converted_direct OR converted_pool*d/sum(all_d); no additional share for direct/already attributed B. I=B*V/(Q*R), supplier reference units identical to B; expanded I never becomes native B. Lifetime obligation B is first attributed to all responsible beneficiaries and then paired with their matching Q."
+      inputs:
+        - raw
+        - "native conversion"
+        - all_d
+        - R
+        - V
+        - Q
+      output: "B; I"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_carbon
+      applies_to: "direct fossil CO2"
+      rule: "E_CO2=measured net CO2 OR C_oxidized_to_CO2*44/12; reconcile fuel carbon separately to CH4, CO, other carbon, residuals and capture. Complete oxidation needs evidence; measured net exhaust is not reduced again. Upstream supply mass and burned mass are distinct. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
+      inputs:
+        - "measured exhaust"
+        - "oxidized carbon"
+        - "full carbon ledger"
+      output: "E_CO2 kg"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_refrigerant
+      applies_to: "R134a cards"
+      rule: "Unused U, installed I and recovered R are mutually exclusive measured kg boundaries. Every paired transfer has one event ID, same mass, opposite signs and the same child prior-posting state. T_UI is unused-stock charge into installed equipment, T_IR installed extraction to recovered stock, T_RI recovered recharge, T_UR unused stock sent to recovery. External P_U enters unused stock, P_R enters recovered stock, P_I is external direct charge bypassing both stocks; these purchase terms are disjoint. E_in/E_out are refrigerant contained in imported/exported charged equipment and are not gas purchases again. Ret_U/Ret_R are external stock returns, D_U/D_I/D_R measured nonair waste dispatch, A_U/A_I/A_R independently evidenced air emissions, and epsilon terms unexplained residuals. All opening/closing terms are measured stock/charge: epsilon_U=U0+P_U-U1-T_UI-T_UR-Ret_U-D_U-A_U; epsilon_I=I0+P_I+T_UI+T_RI+E_in-I1-T_IR-E_out-D_I-A_I; epsilon_R=R0+P_R+T_IR+T_UR-R1-T_RI-Ret_R-D_R-A_R. Subtract measured air before calculating each epsilon; never relabel epsilon as air. Cross-boundary transfers beyond these terms need explicitly paired additional terms. Preserve consumed-child, unposted-loss/discard and partial closing-stock state: transfer alone is not new manufacture, first consumption or irreversible loss/discard posts only the previously unposted child quantity; posted recovered reuse never posts virgin supply again. External reclaimed supply still requires its actual supplier-processing boundary. Dispatch is not actual treatment; route-owned actual treatment is separate and pending mass is scenario/gap."
+      inputs:
+        - U0
+        - U1
+        - I0
+        - I1
+        - R0
+        - R1
+        - P_U
+        - P_R
+        - P_I
+        - T_UI
+        - T_IR
+        - T_RI
+        - T_UR
+        - E_in
+        - E_out
+        - Ret_U
+        - Ret_R
+        - D_U
+        - D_I
+        - D_R
+        - A_U
+        - A_I
+        - A_R
+        - child_prior_posting
+      output: "separate native ledgers; direct emission"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_final
+      applies_to: "all lifecycle vectors"
+      rule: "I_total=sum_disjoint_purchases B_j*V_j/(Q*R_j)+sum_owned_actual_treatment T_k*W_k/(Q*S_k)+E_direct/Q+H_expanded_perQ. Purchased and treatment sets exclude each other and inherited H; E has no supplier expansion; H is already expanded and normalized on this Q and is not divided again. Reference output and dispatch ledger excluded. Missing coverage is explicit; actual treatment replaces pending scenario/version delta."
+      inputs:
+        - "disjoint B"
+        - T
+        - "matching R"
+        - "S>0"
+        - V
+        - W
+        - "direct E"
+        - "inherited H"
+        - Q
+      output: "I_total per service item"
+      source_ids:
+        - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_identity
+      applies_to: "all exact cards"
+      requirement: "Reference product and unverified cards remain unresolved; verified electricity/count support establishes only named identity, not supplier performance or rail technology."
+      evidence: "Official original flow/property/unit chain and supplier scope."
+    - id: dq_complete
+      applies_to: "all strata and horizon"
+      requirement: "Every actual component/route and future obligation must have occurrence/absence evidence, exact flow and uncertainty; unknown future treatment is not zero."
+      evidence: "BOM; responsibility matrix; event and lifecycle-capacity ledgers."
+    - id: dq_eol
+      applies_to: "all treatment"
+      requirement: "Design recoverability is not actual recovery; route/residue owner and scenario replacement independently checked."
+      evidence: "Weighing, custody and route certificates; supply boundary."
+validation_rules:
+  - rule_id: validate_reference
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require complete qualifiers, finite Q>0, no duplicated same-duty/substitute availability or double-booked vehicle, accepted function/quality and correct original trainset conversion."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_typed
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check raw/native/attribution/B/Q/R/vector stage units, finite bounded all-beneficiary shares, phase residual conservation and no duplicate supplier coverage. Check direct emissions, inherited vectors and waste ledgers separately."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_evidence
+    applies_to: "foreground_dataset_conformance"
+    rule: "Unresolved identity, missing actual-use/infrastructure/future route evidence or unsupported measurement relationships remain findings/manual review and block complete-use claims. Structural check does not establish scientific approval, translation review or all-impact LCA conformity."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: verify_fossil_origin
+    applies_to: "foreground_dataset_conformance"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: verify_nox_basis
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject combining NOx totals with their components. Keep unresolved any amount whose species or mass basis prevents conversion."
+    source_ids:
+      - ghg-product-2011
+published_dataset_profile:
+  dataset_role: "Foreground railroad-vehicle rental availability lifecycle inventory."
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Only declared compatible vehicle strata and documented lifecycle boundary/horizon."
+  excluded_use: "Transport passenger/freight efficiency comparison without additional functional modelling; financing; universal train model; complete-life claims with unresolved evidence."
+  required_metadata: "All required qualifiers, Q interval evidence, ownership/phase ledger, supplier R and stage inclusion, geographic/temporal scope."
+  required_quality_disclosure: "Identity gaps, source limits, actual versus scenario shares, omissions and uncertainty, performed/skipped checks and completeness."
+  update_trigger: "Configuration/duty/contract changes, new measured usage or future evidence, life revision/retirement, supplier-scope or treatment-route change."
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Ver.3.0 Explanatory Notes, 30 June2025, PDF396–398. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Division73/parent731/7311 and full73113 inclusion/exclusion. Parent financial-leasing cross-reference71140 differs from leaf71152; no inferred identity substitution."
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), PDF29–32,37–40,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Function/reference, lifecycle transparency, physical allocation and44/12 conversion context only. Product GHG source; capital inclusion and phase accounting are authored category rules, not source requirement. No default horizon or all-impact authority adopted."
+  - id: "unife-rolling-stock-eol-2025"
+    type: "handbook"
+    reference: "UNIFE guidelines for ISO21106:2019 railway applications: recyclability and recoverability calculation method for rolling stock, version2025-04-07, PDF1,2,5,8–13. https://www.unife.org/wp-content/uploads/2026/01/2025-04-UNIFE-Guidelines-for-Train-Recycling.pdf"
+    used_for: "As-delivered rolling-stock end-of-life route/BOM and pretreatment/dismantling/shredding/residue checks. Not ISO full text, actual recovery evidence or full lifecycle authority. Maintenance exclusions not imported; no lifespan/recovery factors/credits adopted."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b2c75c11ef9da62d21d19994c946237218d8a197f53efbd79fb73d6daad4ea98"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6288"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6288
+          line: 60
+          column: 1
+        end:
+          offset: 9284
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Original vehicle configuration, asset ownership and prior posting state; neither a free used vehicle nor zero-burden depot is assumed. |\n| starting_condition_role | Lifecycle attribution starting condition for rental availability, including asset stock and future obligations. |\n| product_classification_scope | CPC 3.0:73113 |\n| recursive_input_rule | A same-category sublease is one purchased availability service with verified scope and reference; expand once and exclude overlapping owned vehicle stock/use. |\n| upstream_dataset_requirement | Supplier vectors must specify original configuration, reference R, geography, life stages and cutoffs. Manufacture-only stock, use and treatment are disjoint; a complete supplier lifecycle vector replaces its covered components. |\n| disclosure | Report horizon, lease/user/maintainer responsibility matrix, infrastructure allocation, supplier inclusions, data gaps and scenarios. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| boundary_lifecycle | Declare one horizon: observed-period lifecycle share, completed full life, or prospective full lifecycle. A period inventory retains allocated manufacture and responsible future maintenance/refurbishment/end-of-life obligations; it is not a claim that all future work has occurred. For prospective work document configuration, geography, remaining life/capacity, frequency and route evidence with uncertainty. Completed-life claims reconcile the full original stock and every period. Missing future evidence blocks a complete lifecycle claim; keep a bounded scenario/gap instead of assigning zero. Actual later treatment replaces its scenario or posts a versioned reconciliation delta, never adds a second full burden. | `ghg-product-2011` |\n| boundary_use | Include manufacture/refurbishment capital, depot and attributable administration, delivery/repositioning, traction and auxiliaries used by lessee, actual maintenance and end-of-life. Missing operator data is a gap, not an exemption. Freight wagon traction, powered passenger climate loads and depot idle burdens remain attributable. Rail track/station/electrification allocations use actual use and evidenced infrastructure datasets; absent evidence is an explicit gap. Independent passenger/cargo production, unrelated travel and financial principal are outside this service; document required incremental participant activity. | `ghg-product-2011`; `unife-rolling-stock-eol-2025` |\n| boundary_atomic | These cards are explicit conditional candidates, not an exhaustive universal recipe. Reconcile every actual BOM, purchase, waste and emission; add concrete exact cards for any real omitted chemistry/configuration, including hydrogen/battery auxiliaries, coatings, brake wear fractions and non-listed retirement vehicles. No conditional absence without evidence, no bundle, no implicit zero. | `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 316
+              line: 9
+              column: 1
+            end:
+              offset: 369
+              line: 9
+              column: 54
+          text: "# Commercial railroad vehicle rental without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6288
+              line: 60
+              column: 1
+            end:
+              offset: 6309
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_75365"
+      family: "allocation"
+      span:
+        start:
+          offset: 75365
+          line: 1240
+          column: 1
+        end:
+          offset: 77057
+          line: 1248
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocate_disjoint | Subdivide before sharing. Direct and already-attributed quantities bypass shares. A positive common pool requires finite nonnegative drivers for every beneficiary including failed work, non-rental activity and idle capacity, positive sum and target bounded by sum. Zero pool bypasses division; unknown positive pool stays unresolved. Money, rent and asset price are not default physical drivers. Consist traction uses evidenced resistance/energy/capacity relations, never duplicates vehicle-distance and passenger-distance. | `ghg-product-2011` |\n| capital_conserve | Phase opening residual f and remaining capacity C are jointly frozen. Current allocations sum N0*f*d/C across disjoint beneficiaries; unallocated phase residual=N0*f-sum(current-phase postings). Life revision starts a new phase from that residual and revised remaining raw capacity, or restates all history consistently. Do not subtract previous-phase history from an already residual phase again. Retirement subtracts every current-phase posting before residual closure; whole-history reconciliation independently sums original native N0. | `ghg-product-2011` |\n| recovery_no_credit | Keep reusable products, recyclable dispatch, recovery potential and actual treatment distinct. No default avoided-production credit or UNIFE recovery factor. Declare one recycled-content/closed-loop method with explicit ownership and actual secondary-output quality/function. Supplier-contained treatment and components are excluded from duplicate foreground cards. | `ghg-product-2011`; `unife-rolling-stock-eol-2025` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 316
+              line: 9
+              column: 1
+            end:
+              offset: 369
+              line: 9
+              column: 54
+          text: "# Commercial railroad vehicle rental without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 75365
+              line: 1240
+              column: 1
+            end:
+              offset: 75405
+              line: 1240
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_98111"
+      family: "validation"
+      span:
+        start:
+          offset: 98111
+          line: 1286
+          column: 1
+        end:
+          offset: 99350
+          line: 1296
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_reference | Require complete qualifiers, finite Q>0, no duplicated same-duty/substitute availability or double-booked vehicle, accepted function/quality and correct original trainset conversion. | `ghg-product-2011` |\n| validate_typed | Check raw/native/attribution/B/Q/R/vector stage units, finite bounded all-beneficiary shares, phase residual conservation and no duplicate supplier coverage. Check direct emissions, inherited vectors and waste ledgers separately. | `ghg-product-2011` |\n| validate_evidence | Unresolved identity, missing actual-use/infrastructure/future route evidence or unsupported measurement relationships remain findings/manual review and block complete-use claims. Structural check does not establish scientific approval, translation review or all-impact LCA conformity. | `ghg-product-2011` |\n| verify_fossil_origin | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | `ghg-product-2011` |\n| verify_nox_basis | Reject combining NOx totals with their components. Keep unresolved any amount whose species or mass basis prevents conversion. | `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 316
+              line: 9
+              column: 1
+            end:
+              offset: 369
+              line: 9
+              column: 54
+          text: "# Commercial railroad vehicle rental without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 98111
+              line: 1286
+              column: 1
+            end:
+              offset: 98133
+              line: 1286
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_lifecycle"
+      identity_kind: "explicit"
+      unit_id: "normative_6288"
+      source_span:
+        start:
+          offset: 7383
+          line: 75
+          column: 1
+        end:
+          offset: 8147
+          line: 75
+          column: 765
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_use"
+      identity_kind: "explicit"
+      unit_id: "normative_6288"
+      source_span:
+        start:
+          offset: 8148
+          line: 76
+          column: 1
+        end:
+          offset: 8848
+          line: 76
+          column: 701
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_atomic"
+      identity_kind: "explicit"
+      unit_id: "normative_6288"
+      source_span:
+        start:
+          offset: 8849
+          line: 77
+          column: 1
+        end:
+          offset: 9282
+          line: 77
+          column: 434
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_disjoint"
+      identity_kind: "explicit"
+      unit_id: "normative_75365"
+      source_span:
+        start:
+          offset: 75459
+          line: 1244
+          column: 1
+        end:
+          offset: 76027
+          line: 1244
+          column: 569
+    - pointer: "/allocation_rules/1"
+      rule_id: "capital_conserve"
+      identity_kind: "explicit"
+      unit_id: "normative_75365"
+      source_span:
+        start:
+          offset: 76028
+          line: 1245
+          column: 1
+        end:
+          offset: 76611
+          line: 1245
+          column: 584
+    - pointer: "/allocation_rules/2"
+      rule_id: "recovery_no_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_75365"
+      source_span:
+        start:
+          offset: 76612
+          line: 1246
+          column: 1
+        end:
+          offset: 77055
+          line: 1246
+          column: 444
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_98111"
+      source_span:
+        start:
+          offset: 98187
+          line: 1290
+          column: 1
+        end:
+          offset: 98415
+          line: 1290
+          column: 229
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_typed"
+      identity_kind: "explicit"
+      unit_id: "normative_98111"
+      source_span:
+        start:
+          offset: 98416
+          line: 1291
+          column: 1
+        end:
+          offset: 98687
+          line: 1291
+          column: 272
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_98111"
+      source_span:
+        start:
+          offset: 98688
+          line: 1292
+          column: 1
+        end:
+          offset: 99017
+          line: 1292
+          column: 330
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_98111"
+      source_span:
+        start:
+          offset: 99018
+          line: 1293
+          column: 1
+        end:
+          offset: 99177
+          line: 1293
+          column: 160
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_nox_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_98111"
+      source_span:
+        start:
+          offset: 99178
+          line: 1294
+          column: 1
+        end:
+          offset: 99348
+          line: 1294
+          column: 171
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6288"
+      source_span:
+        start:
+          offset: 6288
+          line: 60
+          column: 1
+        end:
+          offset: 6309
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6288"
+      source_span:
+        start:
+          offset: 6337
+          line: 64
+          column: 1
+        end:
+          offset: 7329
+          line: 71
+          column: 151
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_75365"
+      source_span:
+        start:
+          offset: 75365
+          line: 1240
+          column: 1
+        end:
+          offset: 75405
+          line: 1240
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_98111"
+      source_span:
+        start:
+          offset: 98111
+          line: 1286
+          column: 1
+        end:
+          offset: 98133
+          line: 1286
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b2c75c11ef9da62d21d19994c946237218d8a197f53efbd79fb73d6daad4ea98"
+  generated_content_sha256: "sha256:03f5be42ab297bbd171500c4a4b76a19d25aa0b9abffee71539451009f03413b"

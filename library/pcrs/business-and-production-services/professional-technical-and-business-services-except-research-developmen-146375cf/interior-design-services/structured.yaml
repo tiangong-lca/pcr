@@ -1,10 +1,1369 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "83911"
-  title: "Interior design services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.professional-technical-and-business-services-except-research-developmen-146375cf.interior-design-services"
+  classification_refs: "CPC 3.0 83911"
+  covered_products: "Interior space planning/design; decorating designs; actual interior decorating including windows and stalls"
+  excluded_products: "Fundamental room-alteration interior architecture; industrial product design; other specialty design; own-account originals"
+  representative_product: "One explicitly specified accepted interior service package; no universal area or bill of materials"
+  production_route: "Brief/survey; design/specification; conditional physical decorating/logistics; acceptance; finite contracted follow-up and actual residual handling"
+  market_state: "Delivered service with explicit scope, quality, period and remaining finite duties"
+functional_unit:
+  what: "Specified interior planning/design or physical decorating service of one declared functional stratum"
+  how_much: "One accepted package with actual subject/use, measured area if relevant, room/window/stall count and extent; collect original cohort Q compatible packages"
+  how_well: "Contracted deliverables, finish/performance specifications, acceptance criteria, revisions and responsibilities"
+  how_long_or_cycle: "Actual contracted delivery period, actual display duration when part of function and finite follow-up deadline; no universal lifetime"
+  reference_flow_link: "service_output"
+system_boundary:
+  rules:
+    - rule_id: b_scope
+      applies_to: "foreground_system_boundary"
+      rule: "All providers and all compatible design and physical decorating strata are covered. Split bundles at evidenced obligations; fundamental room alteration belongs to architectural services and is excluded here. UN is classification evidence only."
+      source_ids:
+        - un-cpc-3-2025
+    - rule_id: b_resources
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual attributable survey/design/coordination, physical decorating, transport, temporary frame use, actual waste and finite contracted follow-up resources. Audit existing interior assets and preserve their original manufacturing histories; commissioning this service does not reset their manufacture. Missing identity/quantity/route is an explicit coverage gap, never zero."
+      source_ids:
+        - ghg-product-2011
+        - biid-circular-2026
+    - rule_id: b_limits
+      applies_to: "foreground_system_boundary"
+      rule: "This service-delivery inventory is not the client building whole-life inventory. Future occupied-space energy savings, longer life, displacement and recycling credits require a separately justified goal/scope and counterfactual assessment; no automatic credit or fixed future duration. The general GHG framework does not prescribe the candidate asset/custody/event algorithms here."
+      source_ids:
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Actual brief/scope and surveyed existing interior/stock/asset conditions at service entry; preserve parent histories"
+  starting_condition_role: "Disclosure of inherited physical and accounting states, not manufacture reset or automatic cut-off"
+  product_classification_scope: "Full interior design and physical decorating category including window/stall dressing; exclude fundamental room alteration"
+  recursive_input_rule: "Same-category purchased input needs its own compatible supplier reference and declared scope; subdivide own work, do not recursively invent a second package"
+  upstream_dataset_requirement: "Match actual property AND unit, supplier S AND inclusions, geography AND time, actual process AND supplier scope; unknown compatibility blocks expansion"
+  disclosure: "Separate service delivery, existing interior history, additional client construction/use study, actual/pending treatment and finite events; no implicit whole-building result"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Specified interior design and decorating service package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "functional stratum"
+    - "actual subject and use"
+    - "measured extent and area basis if relevant"
+    - "actual room/window/stall count and dimensions"
+    - "deliverable versions and quality and acceptance"
+    - "delivery and display period"
+    - "finite duties and deadline"
+    - "original cohort ID and Q"
+    - "actual material and reusable-asset boundaries"
+reference_flows:
+  []
+measurement_rules:
+  - id: m_reference
+    applies_to: "service_output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Reference output is 1 Item(s); original cohort Q is finite positive and traceable to compatible accepted packages; raw quantities retain original cohort until final calc_total."
+  - id: m_energy
+    applies_to: "design_electricity; decor_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Meter kWh and use 1 kWh=3.6 MJ; validated power-time W*h/1000 gives kWh. Supplier S must match energy property and delivery scope."
+  - id: m_mass
+    applies_to: "paint_input; plywood_input; paint_residue; plywood_waste; washwater_waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Wet formulation, dry substrate and gross waste are different bases; measure actual density/composition where conversion is required; no default mass per area or device."
+  - id: m_reporting_interface
+    applies_to: "all inventory rows and owned protocols"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Collection protocol raw_fields retain original cohort ID and original Q; protocol unit is the exchange numerator physical unit. The exchange protocols’ per-reference aggregation_rule applies only to separately stored derived display a_display=a_cohort/Q_original and does not relabel raw collection as normalized data. Original aggregation operations remain verbatim in the same-ID collection_method, original amount instructions remain verbatim in the same-row mandatory description, and every original rule, row scope, operand and guard remains mandatory. The primary accounting order is unchanged: collect and allocate native cohort quantities, expand only eligible upstream input q_native/S, post direct/carried/own-prior vectors once each, then divide original Q only once at the end. Never feed display records back as native quantities or divide Q twice; reference output stays one and nonexchange events stay nonexchange."
+process_map:
+  - id: p_design
+    name: "Brief, survey, design, delivery and finite follow-up"
+    inclusion: "required"
+    inclusion_condition: "Actual commissioned obligations; follow-up only to contractual finite deadline"
+    role: "service delivery and actual own resources"
+    quantitative_reference: "service_output"
+  - id: p_decor
+    name: "Physical decorating and temporary dressing"
+    inclusion: "conditional"
+    inclusion_condition: "Actual physical service included, including window/stall dressing"
+    role: "actual materials, assets and logistics"
+    quantitative_reference: "service_output"
+  - id: p_residual
+    name: "Actual residual custody and completed route"
+    inclusion: "conditional"
+    inclusion_condition: "Actual waste generation or inherited original waste or actual treatment"
+    role: "original generating responsibility retained"
+    quantitative_reference: "service_output"
+process_inventory:
+  - id: p_design
+    label: "Brief, survey, design, delivery and finite follow-up"
+    inputs:
+      product:
+        - row_id: design_electricity
+          role: "Electricity, alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual design, survey processing and finite own follow-up loads, including allocated standby; no assumed supply mix. Original cohort quantity and guard instruction (mandatory, retained verbatim): Cohort-native E_design from cp_design_power; apply calc_power and calc_total. Do not divide E_design by Q before upstream expansion. This row must execute calculation rules calc_power, calc_total under owned protocol cp_design_power; every original calculation-table scope and operand remains mandatory. These are ordinary cohort-numerator accounting and guard rules, not item-to-mass conversion; the finite measurement check does not automatically verify these complex formulas or scientific applicability."
+          amount:
+            expression: "Derived per-reference exchange display a_display=a_cohort/Q_original, where a_cohort is only this card’s eligible cohort physical numerator; carried environmental vectors post directly and do not become this physical input. Native quantities and guards follow this row’s mandatory description and owned protocol; never feed the display back into native supplier expansion or divide Q again."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_design_power
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_design_electricity)"
+                upper: "max(H_design_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for design_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: desktop_input
+          role: "Desktop computer"
+          name: "Desktop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Actual desktop and included configuration used for design or internal follow-up. Other actual device configurations require their own atomic cards; no default mass or life. Original cohort quantity and guard instruction (mandatory, retained verbatim): Eligible native manufacturing D=R*d/C only after calc_asset guards; carried vector posts directly; finalized physical use makes zero new supplier calls. Apply calc_total. This row must execute calculation rules calc_asset, calc_total under owned protocol cp_desktop; every original calculation-table scope and operand remains mandatory. These are ordinary cohort-numerator accounting and guard rules, not item-to-mass conversion; the finite measurement check does not automatically verify these complex formulas or scientific applicability."
+          amount:
+            expression: "Derived per-reference exchange display a_display=a_cohort/Q_original, where a_cohort is only this card’s eligible cohort physical numerator; carried environmental vectors post directly and do not become this physical input. Native quantities and guards follow this row’s mandatory description and owned protocol; never feed the display back into native supplier expansion or divide Q again."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_desktop
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: host_input
+          role: "Remote virtual CPU compute service"
+          name: "Remote virtual CPU compute service"
+          flow_type: "product"
+          property_unit: "Compute time / vCPU*h"
+          description: "Only actual remote compute with declared configuration. Storage-only and other services need separate cards or explicit gaps; no purchase does not establish absence. Original cohort quantity and guard instruction (mandatory, retained verbatim): Actual allocated cohort-native vCPU-hours; apply calc_pool then calc_total with compatible supplier S and explicit memory/storage/energy/hardware/network inclusions. This row must execute calculation rules calc_pool, calc_total under owned protocol cp_host; every original calculation-table scope and operand remains mandatory. These are ordinary cohort-numerator accounting and guard rules, not item-to-mass conversion; the finite measurement check does not automatically verify these complex formulas or scientific applicability."
+          amount:
+            expression: "Derived per-reference exchange display a_display=a_cohort/Q_original, where a_cohort is only this card’s eligible cohort physical numerator; carried environmental vectors post directly and do not become this physical input. Native quantities and guards follow this row’s mandatory description and owned protocol; never feed the display back into native supplier expansion or divide Q again."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_host
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_host_input)"
+                upper: "max(H_host_input)"
+                unit: "vCPU*h"
+                basis: "Per reference flow, independently screened by qa_matched_records for host_input"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: network_input
+          role: "Fixed-line IP data transfer service"
+          name: "Fixed-line IP data transfer service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Actual fixed-line transfer for survey/design/delivery/follow-up; other access paths remain explicit gaps until split. Original cohort quantity and guard instruction (mandatory, retained verbatim): Actual allocated cohort-native transferred GB; apply calc_pool and calc_total, exclude transfer already included in host_input. This row must execute calculation rules calc_pool, calc_total under owned protocol cp_network; every original calculation-table scope and operand remains mandatory. These are ordinary cohort-numerator accounting and guard rules, not item-to-mass conversion; the finite measurement check does not automatically verify these complex formulas or scientific applicability."
+          amount:
+            expression: "Derived per-reference exchange display a_display=a_cohort/Q_original, where a_cohort is only this card’s eligible cohort physical numerator; carried environmental vectors post directly and do not become this physical input. Native quantities and guards follow this row’s mandatory description and owned protocol; never feed the display back into native supplier expansion or divide Q again."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_network
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: service_output
+          role: "Specified interior design and decorating service package"
+          name: "Specified interior design and decorating service package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One declared functional stratum and compatible extent/quality/duration/duties. A design-only package is not equivalent to physical window/stall dressing."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_reference
+              source_ids:
+                - un-cpc-3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_decor
+    label: "Physical decorating and temporary dressing"
+    inputs:
+      product:
+        - row_id: decor_electricity
+          role: "Electricity, alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual installation, decorating and temporary dressing power when undertaken. Original cohort quantity and guard instruction (mandatory, retained verbatim): Cohort-native E_decor from cp_decor_power; apply calc_power and calc_total; do not include supplier-included tool energy twice. This row must execute calculation rules calc_power, calc_total under owned protocol cp_decor_power; every original calculation-table scope and operand remains mandatory. These are ordinary cohort-numerator accounting and guard rules, not item-to-mass conversion; the finite measurement check does not automatically verify these complex formulas or scientific applicability."
+          amount:
+            expression: "Derived per-reference exchange display a_display=a_cohort/Q_original, where a_cohort is only this card’s eligible cohort physical numerator; carried environmental vectors post directly and do not become this physical input. Native quantities and guards follow this row’s mandatory description and owned protocol; never feed the display back into native supplier expansion or divide Q again."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_decor_power
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_decor_electricity)"
+                upper: "max(H_decor_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for decor_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: paint_input
+          role: "Waterborne acrylic interior emulsion paint"
+          name: "Waterborne acrylic interior emulsion paint"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual matching waterborne acrylic paint; no universal paint chemistry, wet-to-dry ratio or VOC emission assumption. Original cohort quantity and guard instruction (mandatory, retained verbatim): Cohort-native unexpanded wet paint portions in useful application U plus process spoilage P plus irreversible unused loss L; apply calc_stock and calc_total. Previously posted movements do not call manufacture again. This row must execute calculation rules calc_stock, calc_total under owned protocol cp_paint; every original calculation-table scope and operand remains mandatory. These are ordinary cohort-numerator accounting and guard rules, not item-to-mass conversion; the finite measurement check does not automatically verify these complex formulas or scientific applicability. The carried-consumable operation is also mandatory: classify every actual useful/spoiled/irreversibly lost original physical portion by its exclusive manufacturing state; only its pre-existing attributable carried vector may enter this beneficiary, with the unconsumed quantity/vector retained. Execute the complete carried subportion guards, mapping and residual/transfer operation under this owned protocol and calc_stock; unknown attribution prevents a complete result. Previously finalized still-stocked histories remain immutable. Consumptive plywood and reusable panel/frame accounts are distinct."
+          amount:
+            expression: "Derived per-reference exchange display a_display=a_cohort/Q_original, where a_cohort is only this card’s eligible cohort physical numerator; carried environmental vectors post directly and do not become this physical input. Native quantities and guards follow this row’s mandatory description and owned protocol; never feed the display back into native supplier expansion or divide Q again. The mandatory description and this row’s named protocol additionally bind actual carried consumed/lost original portions to only their existing attributable vector and retained/transfer physical and vector balances; carried vectors are never a second native physical input or supplier call. Unknown portion attribution prevents a complete result."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paint
+              source_ids:
+                - ghg-product-2011
+                - biid-circular-2026
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paint_input)"
+                upper: "max(H_paint_input)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paint_input"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: plywood_input
+          role: "Uncoated birch plywood decorative panel"
+          name: "Uncoated birch plywood decorative panel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual nonstructural decorating panel of this identity; other timber/species/laminated/painted products need distinct atomic cards, no per-area mass default. Original cohort quantity and guard instruction (mandatory, retained verbatim): Cohort-native eligible unexpanded U+P+L on measured compatible substrate basis; apply calc_stock and calc_total. Actual reusable plywood panels need a distinct asset card/protocol and remain a coverage gap; preserve parent stock lineage and never treat withdrawal alone as full manufacture. This row must execute calculation rules calc_stock, calc_total under owned protocol cp_plywood; every original calculation-table scope and operand remains mandatory. These are ordinary cohort-numerator accounting and guard rules, not item-to-mass conversion; the finite measurement check does not automatically verify these complex formulas or scientific applicability. The carried-consumable operation is also mandatory: classify every actual useful/spoiled/irreversibly lost original physical portion by its exclusive manufacturing state; only its pre-existing attributable carried vector may enter this beneficiary, with the unconsumed quantity/vector retained. Execute the complete carried subportion guards, mapping and residual/transfer operation under this owned protocol and calc_stock; unknown attribution prevents a complete result. Previously finalized still-stocked histories remain immutable. Consumptive plywood and reusable panel/frame accounts are distinct."
+          amount:
+            expression: "Derived per-reference exchange display a_display=a_cohort/Q_original, where a_cohort is only this card’s eligible cohort physical numerator; carried environmental vectors post directly and do not become this physical input. Native quantities and guards follow this row’s mandatory description and owned protocol; never feed the display back into native supplier expansion or divide Q again. The mandatory description and this row’s named protocol additionally bind actual carried consumed/lost original portions to only their existing attributable vector and retained/transfer physical and vector balances; carried vectors are never a second native physical input or supplier call. Unknown portion attribution prevents a complete result."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_plywood
+              source_ids:
+                - ghg-product-2011
+                - biid-circular-2026
+            ranges: []
+        - row_id: frame_input
+          role: "Reusable aluminium display frame"
+          name: "Reusable aluminium display frame"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Actual reusable frame used for interior window/stall dressing; retain original serial/model and all prior responsibility. Other reused fixtures require exact additional cards or explicit gaps. Original cohort quantity and guard instruction (mandatory, retained verbatim): Guarded actual frame native D=R*d/C, or separate carried D_V=V*d/C, under calc_asset. Stock withdrawal alone is not a manufacturing draw; apply calc_total once. This row must execute calculation rules calc_asset, calc_total under owned protocol cp_frame; every original calculation-table scope and operand remains mandatory. These are ordinary cohort-numerator accounting and guard rules, not item-to-mass conversion; the finite measurement check does not automatically verify these complex formulas or scientific applicability."
+          amount:
+            expression: "Derived per-reference exchange display a_display=a_cohort/Q_original, where a_cohort is only this card’s eligible cohort physical numerator; carried environmental vectors post directly and do not become this physical input. Native quantities and guards follow this row’s mandatory description and owned protocol; never feed the display back into native supplier expansion or divide Q again."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_frame
+              source_ids:
+                - ghg-product-2011
+                - biid-circular-2026
+            ranges: []
+        - row_id: freight_input
+          role: "Road freight transport by diesel rigid truck"
+          name: "Road freight transport by diesel rigid truck"
+          flow_type: "product"
+          property_unit: "Transport service / t*km"
+          description: "Actual inbound/decorating/return logistics not already included upstream. Other modes and survey passenger journeys are explicit gaps until separately collected. Original cohort quantity and guard instruction (mandatory, retained verbatim): Cohort-native actual allocated tonne-km from cp_freight; supplier S and energy/empty-trip/manufacture scope must match; apply calc_total. This row must execute calculation rules calc_total under owned protocol cp_freight; every original calculation-table scope and operand remains mandatory. These are ordinary cohort-numerator accounting and guard rules, not item-to-mass conversion; the finite measurement check does not automatically verify these complex formulas or scientific applicability."
+          amount:
+            expression: "Derived per-reference exchange display a_display=a_cohort/Q_original, where a_cohort is only this card’s eligible cohort physical numerator; carried environmental vectors post directly and do not become this physical input. Native quantities and guards follow this row’s mandatory description and owned protocol; never feed the display back into native supplier expansion or divide Q again."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_freight
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_freight_input)"
+                upper: "max(H_freight_input)"
+                unit: "t*km"
+                basis: "Per reference flow, independently screened by qa_matched_records for freight_input"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: water_input
+          role: "Mains potable tap water"
+          name: "Mains potable tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Only actual supplied potable-water washing or cleaning; do not infer wastewater mass from supplied volume alone. Original cohort quantity and guard instruction (mandatory, retained verbatim): Cohort-native metered allocated m3; apply calc_pool and calc_total with compatible volume supplier S. This row must execute calculation rules calc_pool, calc_total under owned protocol cp_water; every original calculation-table scope and operand remains mandatory. These are ordinary cohort-numerator accounting and guard rules, not item-to-mass conversion; the finite measurement check does not automatically verify these complex formulas or scientific applicability."
+          amount:
+            expression: "Derived per-reference exchange display a_display=a_cohort/Q_original, where a_cohort is only this card’s eligible cohort physical numerator; carried environmental vectors post directly and do not become this physical input. Native quantities and guards follow this row’s mandatory description and owned protocol; never feed the display back into native supplier expansion or divide Q again."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water_input)"
+                upper: "max(H_water_input)"
+                unit: "m3"
+                basis: "Per reference flow, independently screened by qa_matched_records for water_input"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_residual
+    label: "Actual residual custody and completed route"
+    inputs:
+      product:
+        - row_id: plywood_shredding
+          role: "Dry mechanical shredding of uncoated birch plywood offcuts"
+          name: "Dry mechanical shredding of uncoated birch plywood offcuts"
+          flow_type: "product"
+          property_unit: "Completed gross input mass / kg"
+          description: "Conditional actual dry sorting and mechanical size reduction, with electricity and dust collection scope declared; separated chips/rejects/dust outputs and downstream routes disclosed. No default yield, pulping, avoided burden or assumed complete recycling. Original cohort quantity and guard instruction (mandatory, retained verbatim): Actual incremental completed-input F from cp_shred; expand compatible F/S once and settle matched pending scope using calc_settlement and calc_total. Receipt is not completion. This row must execute calculation rules calc_settlement, calc_total under owned protocol cp_shred; every original calculation-table scope and operand remains mandatory. These are ordinary cohort-numerator accounting and guard rules, not item-to-mass conversion; the finite measurement check does not automatically verify these complex formulas or scientific applicability."
+          amount:
+            expression: "Derived per-reference exchange display a_display=a_cohort/Q_original, where a_cohort is only this card’s eligible cohort physical numerator; carried environmental vectors post directly and do not become this physical input. Native quantities and guards follow this row’s mandatory description and owned protocol; never feed the display back into native supplier expansion or divide Q again."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_shred
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_plywood_shredding)"
+                upper: "max(H_plywood_shredding)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for plywood_shredding"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: paint_residue
+          role: "Wet waterborne acrylic paint residue"
+          name: "Wet waterborne acrylic paint residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual discarded wet residue; retained paint is stock. Actual treatment technology remains a named gap until evidenced and separately carded. Original cohort quantity and guard instruction (mandatory, retained verbatim): Cohort-native new generation G from cp_paint_residue under calc_custody; supplier calls=0 for this waste output. Opening waste and custody transfers are not new generation. Final original-Q normalization only once. This row must execute calculation rules calc_custody under owned protocol cp_paint_residue; every original calculation-table scope and operand remains mandatory. These are ordinary cohort-numerator accounting and guard rules, not item-to-mass conversion; the finite measurement check does not automatically verify these complex formulas or scientific applicability."
+          amount:
+            expression: "Derived reference-flow waste-generation display a_display=G/Q_original, using the original generating cohort Q_original; this output makes zero upstream supplier calls. Native cohort G and custody operations follow this row’s mandatory description and owned protocol; never feed the display back into native accounting or divide Q again."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paint_residue
+              source_ids:
+                - ghg-product-2011
+                - biid-circular-2026
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paint_residue)"
+                upper: "max(H_paint_residue)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paint_residue"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: plywood_waste
+          role: "Uncoated birch plywood offcut waste"
+          name: "Uncoated birch plywood offcut waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual discarded uncoated gross offcuts; do not substitute substrate mass for mixed/painted gross waste. Original cohort quantity and guard instruction (mandatory, retained verbatim): Cohort-native new generation G from cp_plywood_waste under calc_custody; supplier calls=0 for this waste output. Opening waste and custody transfers are not new generation. Final original-Q normalization only once. This row must execute calculation rules calc_custody under owned protocol cp_plywood_waste; every original calculation-table scope and operand remains mandatory. These are ordinary cohort-numerator accounting and guard rules, not item-to-mass conversion; the finite measurement check does not automatically verify these complex formulas or scientific applicability."
+          amount:
+            expression: "Derived reference-flow waste-generation display a_display=G/Q_original, using the original generating cohort Q_original; this output makes zero upstream supplier calls. Native cohort G and custody operations follow this row’s mandatory description and owned protocol; never feed the display back into native accounting or divide Q again."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_plywood_waste
+              source_ids:
+                - ghg-product-2011
+                - biid-circular-2026
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_plywood_waste)"
+                upper: "max(H_plywood_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for plywood_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: washwater_waste
+          role: "Waterborne acrylic paint washing wastewater"
+          name: "Waterborne acrylic paint washing wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual paint-tool washwater; other wastewater needs separate identity. Treatment and any direct discharge species remain unresolved unless actually established. Original cohort quantity and guard instruction (mandatory, retained verbatim): Cohort-native new generation G from cp_washwater under calc_custody; supplier calls=0 for this waste output. Opening waste and custody transfers are not new generation. Final original-Q normalization only once. This row must execute calculation rules calc_custody under owned protocol cp_washwater; every original calculation-table scope and operand remains mandatory. These are ordinary cohort-numerator accounting and guard rules, not item-to-mass conversion; the finite measurement check does not automatically verify these complex formulas or scientific applicability."
+          amount:
+            expression: "Derived reference-flow waste-generation display a_display=G/Q_original, using the original generating cohort Q_original; this output makes zero upstream supplier calls. Native cohort G and custody operations follow this row’s mandatory description and owned protocol; never feed the display back into native accounting or divide Q again."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_washwater
+              source_ids:
+                - ghg-product-2011
+                - biid-circular-2026
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_washwater_waste)"
+                upper: "max(H_washwater_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for washwater_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_rule_1
+    applies_to: "foreground_burden_allocation"
+    rule: "The GHG source supports subdivision/physical relationships and transparent alternatives in general. The exact native/carried/history/capacity/settlement controls below are authored candidate accounting rules, not a quotation or empirically validated mandatory algorithm. No recoverable material, design proposal or presumed future saving creates an automatic coproduct credit."
+    source_ids: []
+  - rule_id: a_pool
+    applies_to: "foreground_burden_allocation"
+    rule: "First subdivide processes. If sharing remains, allocate native q by measured complete all-beneficiary physical driver a_c/sum(a_j), including failed/idle/rework responsibility to actual responsible accepted cohorts. Drivers must be finite nonnegative with a positive total for positive pools; an evidenced zero pool bypasses division, unknown is not zero. Disclose other justified allocation and sensitivity rather than invent drivers."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_asset
+    applies_to: "foreground_burden_allocation"
+    rule: "Candidate bookkeeping: validate finite nonnegative N0,R,C,d, 0<=R<=N0 and 0<=d<=C plus reconciled immutable histories and finite signed V before every branch. Native R and carried V are mutually exclusive representations of the same portion. For d=0 preserve all balances and history without division even C=0. Positive d requires C>0. Native D=R*d/C and R_next=R-D, or carried D_V=V*d/C and V_next=V-D_V; C_next=C-d. Known zero burden/vector bypasses division after guards while positive use still consumes capacity. Only eligible native manufacturing INPUT D calls compatible supplier S; carried vectors post directly once."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_history
+    applies_to: "foreground_burden_allocation"
+    rule: "Capacity revision changes evidenced future C only, retaining N0, R, every V component and finalized quantities/vectors/beneficiary IDs/original Q/posting keys. Stock-to-asset transfer maps the same parent quantity without cloning R. Actual retirement settles remaining R or V once to evidenced responsible cohorts; unknown responsibility blocks a complete total. Prior postings belonging to the reporting cohort enter its cumulative total once with zero new supplier calls; another cohort history is not imported. Unknown historical factor/version/basis prevents a cumulative total."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_normalize
+    applies_to: "foreground_burden_allocation"
+    rule: "One operation: allocate cohort-native input q/D first; expand only eligible upstream product/service INPUT q_native/S with finite positive compatible supplier reference S; add direct elementary and carried and reporting-cohort historical-prior vectors each once; divide the final cohort vector by original accepted Q once. Reference output is one. Waste generation outputs, physical transfers and direct elementary outputs make zero upstream supplier calls. Separate actual treatment is its own input. All amount cards use reference_flow as final reporting basis while retaining raw cohort quantities."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_reference
+      process_id: "p_design"
+      flow_role: "accepted service package"
+      record_type: "contract and acceptance register"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; unique package IDs; design-only or physical-decorating or temporary-display stratum; subject and use; measured area and boundaries and measurement method when area is relevant; actual room/window/stall count and dimensions; deliverable list and versions; agreed quality and acceptance tests; contract period and finite follow-up duties and deadlines; current deliverable acceptance and original cohort ID and Q"
+      collection_method: "Reconcile signed scope and acceptance documents; measure relevant extent; collect cancellation and failure responsibility without counting unaccepted outputs."
+      unit: "Item(s)"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "One reference output; retain original cohort-native accepted Q for the single final division."
+      quality_evidence: "Signed scope and acceptance; package identity reconciliation."
+    - protocol_id: cp_design_power
+      process_id: "p_design"
+      flow_role: "design and finite follow-up electricity"
+      record_type: "calibrated meter or validated power-time log"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; compatible supplier reference S and property and unit; supplier dataset and version; geography and time; actual process and supplier inclusions and exclusions; upstream expansion or carried or already-posted status; original beneficiary ID and Q; prior unique posting key and original quantity and signed vector and factor basis and version; opening and closing kWh meter readings; meter serial and calibration; interval equipment loads and actual power W and hours h if integrating; occupied and idle circuits; event IDs and nonoverlapping time segments; supplier S in MJ; supply voltage and provider and region and delivery losses scope; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version"
+      collection_method: "Submeter actual resources; reconcile W*h/1000 with meter if used. Include shared office/lighting/HVAC only with an explicit pool and beneficiary census. Original cohort aggregation operation (mandatory, retained verbatim): Retain cohort-native E=3.6*kWh allocated by actual complete drivers; supplier expansion occurs before final original Q division. The aggregation column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; this protocol unit remains the physical numerator unit. Raw a_cohort is not divided by Q before collection or supplier expansion; calc_power, calc_total and their original exact scopes are mandatory. Only eligible native inputs expand q_native/S; add direct, carried and reporting-cohort prior vectors before the single final original-Q division; never re-enter the derived display into that operation as a native quantity."
+      unit: "MJ"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration and interval reconciliation; no duplicated event electricity."
+    - protocol_id: cp_decor_power
+      process_id: "p_decor"
+      flow_role: "onsite decorating electricity"
+      record_type: "calibrated meter or validated power-time log"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; compatible supplier reference S and property and unit; supplier dataset and version; geography and time; actual process and supplier inclusions and exclusions; upstream expansion or carried or already-posted status; original beneficiary ID and Q; prior unique posting key and original quantity and signed vector and factor basis and version; opening and closing kWh meter readings; meter serial and calibration; interval equipment loads and actual power W and hours h if integrating; occupied and idle circuits; event IDs and nonoverlapping time segments; supplier S in MJ; supply voltage and provider and region and delivery losses scope; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version"
+      collection_method: "Submeter actual resources; reconcile W*h/1000 with meter if used. Include shared office/lighting/HVAC only with an explicit pool and beneficiary census. Original cohort aggregation operation (mandatory, retained verbatim): Retain cohort-native E=3.6*kWh allocated by actual complete drivers; supplier expansion occurs before final original Q division. The aggregation column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; this protocol unit remains the physical numerator unit. Raw a_cohort is not divided by Q before collection or supplier expansion; calc_power, calc_total and their original exact scopes are mandatory. Only eligible native inputs expand q_native/S; add direct, carried and reporting-cohort prior vectors before the single final original-Q division; never re-enter the derived display into that operation as a native quantity."
+      unit: "MJ"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration and interval reconciliation; no duplicated event electricity."
+    - protocol_id: cp_desktop
+      process_id: "p_design"
+      flow_role: "desktop computer manufacturing share"
+      record_type: "serial-specific asset stage ledger"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; compatible supplier reference S and property and unit; supplier dataset and version; geography and time; actual process and supplier inclusions and exclusions; upstream expansion or carried or already-posted status; original beneficiary ID and Q; prior unique posting key and original quantity and signed vector and factor basis and version; serial number and model; configuration and included components; parent manufacture stage and stock-to-asset transfer ID and mapped quantity; original stage N0 and remaining native R or carried signed vector V; original stage physical quantity and unit; finalized history with beneficiary IDs and original Q and unique posting keys and quantities and vector units and factor versions; evidenced remaining capacity C and unit and actual draw d and all-beneficiary draws; dated prospective capacity revision and unchanged R and V; next capacity and residual owner and actual retirement record; CPU and RAM and storage and graphics and monitor inclusion; event-specific use hours and resource state: absent or supplier-included or finalized or native or carried or unknown; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version"
+      collection_method: "Read asset register and original stage receipts; log actual design and follow-up task intervals; preserve existing equipment history. Original cohort aggregation operation (mandatory, retained verbatim): Guarded native manufacturing draw D or direct carried vector draw; physical use makes no extra manufacturing call when finalized. The aggregation column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; this protocol unit remains the physical numerator unit. Raw a_cohort is not divided by Q before collection or supplier expansion; calc_asset, calc_total and their original exact scopes are mandatory. Only eligible native inputs expand q_native/S; add direct, carried and reporting-cohort prior vectors before the single final original-Q division; never re-enter the derived display into that operation as a native quantity."
+      unit: "Item(s)"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original stage and serial reconciliation; no new purchase is not absence."
+    - protocol_id: cp_host
+      process_id: "p_design"
+      flow_role: "remote virtual compute service"
+      record_type: "supplier resource usage register"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; compatible supplier reference S and property and unit; supplier dataset and version; geography and time; actual process and supplier inclusions and exclusions; upstream expansion or carried or already-posted status; original beneficiary ID and Q; prior unique posting key and original quantity and signed vector and factor basis and version; actual vCPU-hours; vCPU and memory and storage configuration; job and event IDs; task intervals; failed jobs and idle reservations; supplier inclusions for server manufacture and electricity and cooling and storage and network; overlapping local and supplier resource exclusions; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version"
+      collection_method: "Export actual metered compute logs and contract inclusions. No purchase does not prove hosting absent; missing usage is a gap. Original cohort aggregation operation (mandatory, retained verbatim): Allocate actual compatible cohort-native compute hours; expand compatible supplier S once; otherwise expose resource gaps. The aggregation column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; this protocol unit remains the physical numerator unit. Raw a_cohort is not divided by Q before collection or supplier expansion; calc_pool, calc_total and their original exact scopes are mandatory. Only eligible native inputs expand q_native/S; add direct, carried and reporting-cohort prior vectors before the single final original-Q division; never re-enter the derived display into that operation as a native quantity."
+      unit: "vCPU*h"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Task to provider invoice and resource inclusion reconciliation."
+    - protocol_id: cp_network
+      process_id: "p_design"
+      flow_role: "fixed-line IP data transfer"
+      record_type: "network usage and supplier boundary record"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; compatible supplier reference S and property and unit; supplier dataset and version; geography and time; actual process and supplier inclusions and exclusions; upstream expansion or carried or already-posted status; original beneficiary ID and Q; prior unique posting key and original quantity and signed vector and factor basis and version; actual bytes and unit conversion to GB; network path and fixed access technology; router inclusion; event IDs and actual transfer intervals; idle capacity driver; network electricity and equipment manufacture and hosting overlap; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version"
+      collection_method: "Measure actual transfers with traceable counters; determine supplier included hardware and energy. Other actual access technologies need their own specific card. Original cohort aggregation operation (mandatory, retained verbatim): Allocate cohort-native GB using actual resource relation; expand compatible supplier S once. The aggregation column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; this protocol unit remains the physical numerator unit. Raw a_cohort is not divided by Q before collection or supplier expansion; calc_pool, calc_total and their original exact scopes are mandatory. Only eligible native inputs expand q_native/S; add direct, carried and reporting-cohort prior vectors before the single final original-Q division; never re-enter the derived display into that operation as a native quantity."
+      unit: "GB"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Counter definitions and byte basis and no duplicated supplier-included transfer."
+    - protocol_id: cp_event
+      process_id: "p_design"
+      flow_role: "finite internal follow-up event; nonexchange register"
+      record_type: "nonexchange owned event ledger"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; original contract and original cohort ID and Q; event ID and performing process p_design; agreed duty and deadline; versioned forecast scope and amounts; actual incremental completed scope and time; matched remaining forecast version; pending scope and unique once-only settlement key; actual electricity cp_design_power and hardware cp_desktop and hosting cp_host and network cp_network links; each resource state and inclusion or evidence gap; failed/rework attribution"
+      collection_method: "Track actual internal revisions/clarifications/handover to the finite deadline. Replace only matched remaining forecast with actual incremental resources, or post an explicitly versioned delta; never buy fictitious support to stand for own work."
+      unit: "event"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "No exchange and no lifetime fraction; actual resources post once to original responsible cohort and original Q."
+      quality_evidence: "Contract deadline; task completion logs; resource links and version settlement audit."
+    - protocol_id: cp_paint
+      process_id: "p_decor"
+      flow_role: "waterborne acrylic interior emulsion paint"
+      record_type: "weighed batch stock ledger"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; compatible supplier reference S and property and unit; supplier dataset and version; geography and time; actual process and supplier inclusions and exclusions; upstream expansion or carried or already-posted status; original beneficiary ID and Q; prior unique posting key and original quantity and signed vector and factor basis and version; material batch and exact grade and composition basis; physical opening O and receipts I and useful use U and process spoilage P and irreversible unused loss L and paired returns T and closing K in compatible units; custody and manufacture ledgers separately; unexpanded fractions of U and P and L; original N0 and R or carried V and phase capacity and draw and immutable original histories; wet formulation mass; batch SDS and density if volume conversion; delivered and returned unopened paint; applied wet paint and paint in spoilage; unused irreversible loss; retained wet stock; measured release species and fate or explicit gap; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version; per-actual useful/spoiled/irreversibly lost draw original manufacturing subportion and exclusive native/carried/finalized state; carried physical remaining M and actual mass/component/moisture basis/unit; immutable original quantity/vector basis and finite signed ordered V with component identities/units; homogeneous evidence or pre-existing specific-portion vector map; actual attributed m, original beneficiary/cohort ID/Q and unique posting keys; disjoint all-beneficiary draw total; D_V and retained M_next/V_next; paired transfer source/destination quantity/vector debits and credits; mapping/unit/history review gaps"
+      collection_method: "Weigh compatible opening, receipts, useful use, process spoilage, unused irreversible loss, returns and closing. Reconcile physical and manufacture ledgers separately; no default kg per area. Original cohort aggregation operation (mandatory, retained verbatim): O+I=U+P+L+T+K; q_native is only eligible unexpanded U+P+L portions, allocated before supplier expansion; finalized movements make zero new calls. The aggregation column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; this protocol unit remains the physical numerator unit. Raw a_cohort is not divided by Q before collection or supplier expansion; calc_stock, calc_total and their original exact scopes are mandatory. Only eligible native inputs expand q_native/S; add direct, carried and reporting-cohort prior vectors before the single final original-Q division; never re-enter the derived display into that operation as a native quantity. Mandatory carried-consumable operation: execute the full calc_stock subportion branch for every actual U/P/L draw; identify its existing attributable V, post only D_V, retain closing/transfer physical M_next and V_next, and reconcile all beneficiaries. Validate the homogeneous guards/proportional draw or evidenced specific-portion mapping; unknown mapping/basis/history prevents complete branch/cumulative totals. No newly finalized unused closing/transfer balance or manufacture call on V. Reuse remains the distinct inherited asset branch; preserve wet-paint, substrate/moisture, dry-film and gross-waste distinctions."
+      unit: "kg"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated weighing and batch basis; paired returns and original posting records."
+    - protocol_id: cp_plywood
+      process_id: "p_decor"
+      flow_role: "uncoated birch plywood decorative panel"
+      record_type: "weighed batch stock ledger"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; compatible supplier reference S and property and unit; supplier dataset and version; geography and time; actual process and supplier inclusions and exclusions; upstream expansion or carried or already-posted status; original beneficiary ID and Q; prior unique posting key and original quantity and signed vector and factor basis and version; material batch and exact grade and composition basis; physical opening O and receipts I and useful use U and process spoilage P and irreversible unused loss L and paired returns T and closing K in compatible units; custody and manufacture ledgers separately; unexpanded fractions of U and P and L; original N0 and R or carried V and phase capacity and draw and immutable original histories; net panel mass and moisture basis; measured installed mass; substrate mass in spoilage and offcuts; irreversible unused loss; gross coating-free waste check; retained reusable panels segregated; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version; per-actual useful/spoiled/irreversibly lost draw original manufacturing subportion and exclusive native/carried/finalized state; carried physical remaining M and actual mass/component/moisture basis/unit; immutable original quantity/vector basis and finite signed ordered V with component identities/units; homogeneous evidence or pre-existing specific-portion vector map; actual attributed m, original beneficiary/cohort ID/Q and unique posting keys; disjoint all-beneficiary draw total; D_V and retained M_next/V_next; paired transfer source/destination quantity/vector debits and credits; mapping/unit/history review gaps"
+      collection_method: "Weigh compatible opening, receipts, useful use, process spoilage, unused irreversible loss, returns and closing. Reconcile physical and manufacture ledgers separately; no default kg per area. Original cohort aggregation operation (mandatory, retained verbatim): O+I=U+P+L+T+K; q_native is only eligible unexpanded U+P+L portions, allocated before supplier expansion; finalized movements make zero new calls. The aggregation column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; this protocol unit remains the physical numerator unit. Raw a_cohort is not divided by Q before collection or supplier expansion; calc_stock, calc_total and their original exact scopes are mandatory. Only eligible native inputs expand q_native/S; add direct, carried and reporting-cohort prior vectors before the single final original-Q division; never re-enter the derived display into that operation as a native quantity. Mandatory carried-consumable operation: execute the full calc_stock subportion branch for every actual U/P/L draw; identify its existing attributable V, post only D_V, retain closing/transfer physical M_next and V_next, and reconcile all beneficiaries. Validate the homogeneous guards/proportional draw or evidenced specific-portion mapping; unknown mapping/basis/history prevents complete branch/cumulative totals. No newly finalized unused closing/transfer balance or manufacture call on V. Reuse remains the distinct inherited asset branch; preserve wet-paint, substrate/moisture, dry-film and gross-waste distinctions."
+      unit: "kg"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated weighing and batch basis; paired returns and original posting records."
+    - protocol_id: cp_frame
+      process_id: "p_decor"
+      flow_role: "reusable aluminium display frame"
+      record_type: "stock-to-asset and finite stage ledger"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; compatible supplier reference S and property and unit; supplier dataset and version; geography and time; actual process and supplier inclusions and exclusions; upstream expansion or carried or already-posted status; original beneficiary ID and Q; prior unique posting key and original quantity and signed vector and factor basis and version; serial number and model; configuration and included components; parent manufacture stage and stock-to-asset transfer ID and mapped quantity; original stage N0 and remaining native R or carried signed vector V; original stage physical quantity and unit; finalized history with beneficiary IDs and original Q and unique posting keys and quantities and vector units and factor versions; evidenced remaining capacity C and unit and actual draw d and all-beneficiary draws; dated prospective capacity revision and unchanged R and V; next capacity and residual owner and actual retirement record; material batch and exact grade and composition basis; physical opening O and receipts I and useful use U and process spoilage P and irreversible unused loss L and paired returns T and closing K in compatible units; custody and manufacture ledgers separately; unexpanded fractions of U and P and L; original N0 and R or carried V and phase capacity and draw and immutable original histories; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version"
+      collection_method: "Reconcile frame serial and model, parent stock transfer and actual frame-use capacity. Warehouse withdrawal is a nonexchange physical transfer, not full manufacturing consumption; preserve parent R/V and history. Original cohort aggregation operation (mandatory, retained verbatim): Apply guarded d/C to native R or carried V once; post actual retirement residual once to evidenced responsible cohorts. The aggregation column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; this protocol unit remains the physical numerator unit. Raw a_cohort is not divided by Q before collection or supplier expansion; calc_asset, calc_total and their original exact scopes are mandatory. Only eligible native inputs expand q_native/S; add direct, carried and reporting-cohort prior vectors before the single final original-Q division; never re-enter the derived display into that operation as a native quantity."
+      unit: "Item(s)"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Serial lineage and capacity evidence; no invented mass or lifetime."
+    - protocol_id: cp_freight
+      process_id: "p_decor"
+      flow_role: "diesel rigid-truck road freight"
+      record_type: "load and leg record"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; compatible supplier reference S and property and unit; supplier dataset and version; geography and time; actual process and supplier inclusions and exclusions; upstream expansion or carried or already-posted status; original beneficiary ID and Q; prior unique posting key and original quantity and signed vector and factor basis and version; actual leg origin and destination and route km; shipment and parent IDs; actual cargo kg and allocated empty/return trips; complete payload beneficiary drivers; supplier vehicle class and fuel and load and empty-running and energy and vehicle manufacture inclusions; no overlap with material supplier delivered boundary; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version"
+      collection_method: "Use actual weighbridge/dispatch and route records; validate compatible tonne-km supplier reference and return responsibility. Other vehicle/passenger routes remain explicit gaps until split. Original cohort aggregation operation (mandatory, retained verbatim): q_native=sum(cargo_kg/1000*actual_km), including allocated evidenced empty-trip responsibility through compatible supplier scope, once. The aggregation column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; this protocol unit remains the physical numerator unit. Raw a_cohort is not divided by Q before collection or supplier expansion; calc_total and their original exact scopes are mandatory. Only eligible native inputs expand q_native/S; add direct, carried and reporting-cohort prior vectors before the single final original-Q division; never re-enter the derived display into that operation as a native quantity."
+      unit: "t*km"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Shipment/route reconciliation and supplier inclusions."
+    - protocol_id: cp_water
+      process_id: "p_decor"
+      flow_role: "mains potable tap water"
+      record_type: "calibrated water-meter log"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; compatible supplier reference S and property and unit; supplier dataset and version; geography and time; actual process and supplier inclusions and exclusions; upstream expansion or carried or already-posted status; original beneficiary ID and Q; prior unique posting key and original quantity and signed vector and factor basis and version; water meter serial and calibration; opening and closing m3; actual supply grade; cleaning batch and interval; measured shared beneficiary drivers; wastewater and retained water and evaporation or unknown-fate evidence; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version"
+      collection_method: "Meter only actual potable-water washing/cleaning if supplied; no generic water grade or density shortcut. Original cohort aggregation operation (mandatory, retained verbatim): Retain allocated cohort-native metered volume before compatible supplier S expansion and final original Q division. The aggregation column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; this protocol unit remains the physical numerator unit. Raw a_cohort is not divided by Q before collection or supplier expansion; calc_pool, calc_total and their original exact scopes are mandatory. Only eligible native inputs expand q_native/S; add direct, carried and reporting-cohort prior vectors before the single final original-Q division; never re-enter the derived display into that operation as a native quantity."
+      unit: "m3"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Water-meter calibration and supply record."
+    - protocol_id: cp_paint_residue
+      process_id: "p_residual"
+      flow_role: "wet waterborne acrylic paint residue"
+      record_type: "generation and three-compartment custody ledger"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; original generating cohort ID and original Q; parent waste batch and segment IDs; gross waste identity and hazard and composition basis; onsite opening O_s and transit opening O_t and operator opening O_o; new generation G and dispatch D and receipt R_w and actual incremental completion F with timestamps; each measured signed adjustment A_s and A_t and A_o with source and destination and direction and time and parent and segment IDs and exclusive base-versus-adjustment label; paired departure and arrival; intermediate and closing masses; completion certificate and supplier completed-input S and property and unit and geography and time and actual process and supplier inclusions; pending version and matched actual scope and unique settlement key; output and unknown-fate records; weighed gross wet residue excluding empty packaging; retained product distinguished from discard; paint and washwater mixing status; actual chemical/hazard analysis; no assumed VOC release or treatment route; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version"
+      collection_method: "Weigh generation and each custody segment; preserve original waste responsibility and separately document paired returns/adjustments and actual completion. Opening waste is not generated again. Original cohort aggregation operation (mandatory, retained verbatim): Track nonnegative onsite/transit/operator compartments with measured signed adjustments; waste output G has zero upstream supplier calls. The aggregation column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; this protocol unit remains the physical numerator unit. Raw a_cohort is not divided by Q before collection or supplier expansion; calc_custody and their original exact scopes are mandatory. Only eligible native inputs expand q_native/S; add direct, carried and reporting-cohort prior vectors before the single final original-Q division; never re-enter the derived display into that operation as a native quantity."
+      unit: "kg"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed custody tickets and intermediate mass checks; unresolved fate stays explicit."
+    - protocol_id: cp_plywood_waste
+      process_id: "p_residual"
+      flow_role: "uncoated birch plywood offcut waste"
+      record_type: "generation and three-compartment custody ledger"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; original generating cohort ID and original Q; parent waste batch and segment IDs; gross waste identity and hazard and composition basis; onsite opening O_s and transit opening O_t and operator opening O_o; new generation G and dispatch D and receipt R_w and actual incremental completion F with timestamps; each measured signed adjustment A_s and A_t and A_o with source and destination and direction and time and parent and segment IDs and exclusive base-versus-adjustment label; paired departure and arrival; intermediate and closing masses; completion certificate and supplier completed-input S and property and unit and geography and time and actual process and supplier inclusions; pending version and matched actual scope and unique settlement key; output and unknown-fate records; gross uncoated offcut kg; source panel batch; no painted/laminated/adhesive-contaminated mixing; evidence of actual discard and material analysis; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version"
+      collection_method: "Weigh generation and each custody segment; preserve original waste responsibility and separately document paired returns/adjustments and actual completion. Opening waste is not generated again. Original cohort aggregation operation (mandatory, retained verbatim): Track nonnegative onsite/transit/operator compartments with measured signed adjustments; waste output G has zero upstream supplier calls. The aggregation column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; this protocol unit remains the physical numerator unit. Raw a_cohort is not divided by Q before collection or supplier expansion; calc_custody and their original exact scopes are mandatory. Only eligible native inputs expand q_native/S; add direct, carried and reporting-cohort prior vectors before the single final original-Q division; never re-enter the derived display into that operation as a native quantity."
+      unit: "kg"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed custody tickets and intermediate mass checks; unresolved fate stays explicit."
+    - protocol_id: cp_washwater
+      process_id: "p_residual"
+      flow_role: "waterborne acrylic paint washing wastewater"
+      record_type: "generation and three-compartment custody ledger"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; original generating cohort ID and original Q; parent waste batch and segment IDs; gross waste identity and hazard and composition basis; onsite opening O_s and transit opening O_t and operator opening O_o; new generation G and dispatch D and receipt R_w and actual incremental completion F with timestamps; each measured signed adjustment A_s and A_t and A_o with source and destination and direction and time and parent and segment IDs and exclusive base-versus-adjustment label; paired departure and arrival; intermediate and closing masses; completion certificate and supplier completed-input S and property and unit and geography and time and actual process and supplier inclusions; pending version and matched actual scope and unique settlement key; output and unknown-fate records; gross wastewater kg and actual composition; calibrated tank weighing or measured volume and measured density; segregated paint solids; actual destination and treatment gap; species concentration and discharge units if direct releases are claimed; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version"
+      collection_method: "Weigh generation and each custody segment; preserve original waste responsibility and separately document paired returns/adjustments and actual completion. Opening waste is not generated again. Original cohort aggregation operation (mandatory, retained verbatim): Track nonnegative onsite/transit/operator compartments with measured signed adjustments; waste output G has zero upstream supplier calls. The aggregation column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; this protocol unit remains the physical numerator unit. Raw a_cohort is not divided by Q before collection or supplier expansion; calc_custody and their original exact scopes are mandatory. Only eligible native inputs expand q_native/S; add direct, carried and reporting-cohort prior vectors before the single final original-Q division; never re-enter the derived display into that operation as a native quantity."
+      unit: "kg"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed custody tickets and intermediate mass checks; unresolved fate stays explicit."
+    - protocol_id: cp_shred
+      process_id: "p_residual"
+      flow_role: "completed dry mechanical shredding of uncoated birch plywood offcuts"
+      record_type: "operator incremental completion and output record"
+      raw_fields: "current reporting cohort ID; original accepted Q and Item(s) basis; source record IDs; actual start and end time; performing process and site; allocation pool ID; all beneficiary IDs and measured driver values and units; complete driver total; failed work and idle and rework responsibility; exclusive-use evidence when applicable; compatible supplier reference S and property and unit; supplier dataset and version; geography and time; actual process and supplier inclusions and exclusions; upstream expansion or carried or already-posted status; original beneficiary ID and Q; prior unique posting key and original quantity and signed vector and factor basis and version; original generating cohort ID and original Q; parent waste batch and segment IDs; gross waste identity and hazard and composition basis; onsite opening O_s and transit opening O_t and operator opening O_o; new generation G and dispatch D and receipt R_w and actual incremental completion F with timestamps; each measured signed adjustment A_s and A_t and A_o with source and destination and direction and time and parent and segment IDs and exclusive base-versus-adjustment label; paired departure and arrival; intermediate and closing masses; completion certificate and supplier completed-input S and property and unit and geography and time and actual process and supplier inclusions; pending version and matched actual scope and unique settlement key; output and unknown-fate records; actual dry sorting and mechanical shredding technology; accepted uncoated plywood gross input; completion equipment and time; electricity and dust-control inclusions; weighed chips and rejects and collected dust and measured releases; subsequent chip use and reject/dust route or explicit gap; no pulping or recovery credit; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version"
+      collection_method: "Match operator completion certificate to the original gross waste segment, actual technology and compatible completed-input supplier S. Receipt alone is not completed treatment. Original cohort aggregation operation (mandatory, retained verbatim): Only actual incremental completed gross input F is eligible; expand F/S once, replacing matched pending forecast or posting a versioned delta once. The aggregation column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; this protocol unit remains the physical numerator unit. Raw a_cohort is not divided by Q before collection or supplier expansion; calc_settlement, calc_total and their original exact scopes are mandatory. Only eligible native inputs expand q_native/S; add direct, carried and reporting-cohort prior vectors before the single final original-Q division; never re-enter the derived display into that operation as a native quantity."
+      unit: "kg"
+      frequency: "Each actual interval/batch/event"
+      temporal_coverage: "Original cohort and actual interval plus finite duties; preserve inherited dates"
+      site_scope: "Actual performing site and supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Operator mass balance and completion time; pending scopes and downstream gaps."
+  calculation_rules:
+    - id: calc_power
+      applies_to: "design_electricity; decor_electricity"
+      rule: "E=3.6*(meter_close_kWh-meter_open_kWh), or E=3.6*sum(W*h/1000) for evidenced integration; allocate the actual interval using calc_pool; retain native MJ until calc_total."
+      inputs:
+        - "current cohort ID"
+        - "original Q"
+        - meter_open_kWh
+        - meter_close_kWh
+        - W
+        - h
+        - "actual intervals"
+        - "all beneficiary drivers"
+        - "supplier S and inclusions"
+      output: "cohort-native electricity MJ"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_pool
+      applies_to: "all inventory rows"
+      rule: "q_c=q_pool*a_c/sum(a_j) after subdivision with complete finite drivers; positive q_pool requires sum(a_j)>0; allocate failure/idle/rework to actual responsible cohorts. No original Q division at this stage."
+      inputs:
+        - "current cohort ID"
+        - "original Q"
+        - "native q_pool and unit"
+        - "actual interval"
+        - "every beneficiary ID and a_j and driver unit"
+        - "complete sum(a_j)"
+        - "failed and idle and rework responsibility"
+        - "exclusive-use evidence"
+      output: "cohort-native allocated q_c"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_stock
+      applies_to: "paint_input; plywood_input"
+      rule: "On one compatible physical basis O+I=U+P+L+T+K. Eligible native q=(unexpanded U)+(unexpanded P)+(unexpanded L); carried portions post finite signed vectors directly and finalized physical movements make no new calls. Preserve original stock histories and own prior postings; useful reusable transfers use calc_asset, not full stock withdrawal. Unknown fates remain gaps. For each actual useful-use, process-spoilage and irreversible-unused-loss draw, first identify its original lot/manufacturing subportion and mutually exclusive native, carried or already-finalized physical portion. Keep the native rule above and immutable earlier finalized histories. For a carried source portion record remaining physical quantity M on the same measured mass/component/moisture basis, its finite signed ordered vector V with component identities/units and immutable original quantity/vector basis, each actual attributed draw m and all beneficiaries, original cohort IDs/Q and unique posting keys. Only the pre-existing vector attributable to the actual carried consumed/lost portion enters that beneficiary; no new posting may finalize unused closing or transferred stock merely by relabeling it, while already-finalized still-stocked history stays unchanged. For an evidenced homogeneous original portion whose unchanged quantity/vector basis supports proportional drawing, validate finite M,m>=0 and m<=M before every branch. Valid m=0 preserves M,V without division, even M=0; unexplained residual V at M=0 requires methodology review, never a zero-result inference. Positive m requires M>0: D_V=(m/M)*V componentwise; M_next=M-m; V_next=V-D_V. Zero V still decrements M for valid positive m. Reconcile disjoint useful/spoiled/lost draws and all beneficiaries sequentially; their summed m cannot exceed source M or duplicate V. Signed environmental components are not nonnegative physical quantities. An evidenced heterogeneous/specific-portion map may instead draw exactly the existing vector of the actual consumed/lost original subportion and retain its physical/vector remainder; never impose mass averaging on mixtures or substitute gross solution for component mass. Missing trustworthy portion mapping, incompatible units or inconsistent histories is a methodology-review gap preventing a complete branch/cumulative result. Paired returns/transfers move matched quantity and attributable vector by source debit/destination credit, retaining original portion lineage/basis and unique keys, with zero manufacture calls, no cloned vector and no supplier re-expansion of V. Consumable M is physical stock, not freely revisable asset capacity C; prospective C-only revisions cannot dilute consumable burdens. Keep calc_asset unchanged and normalize original Q once only under calc_total. This consumable branch covers actual wet-paint consumption/loss on its original wet-formulation basis and actual consumption/loss of uncoated plywood on the original compatible substrate/moisture basis. Never use dry-film mass or gross washwater/mixed waste as wet-paint m/M, or gross coated waste as uncoated plywood m/M. Retain measured chemistry, moisture, drying/species/fate and gross-waste gaps. Useful reusable panel/frame transfers remain inherited stock-to-asset transfers under the existing calc_asset policy and exact asset-card scope, never consumptive m; reusable plywood still needs its distinct asset card/protocol or explicit coverage gap."
+      inputs:
+        - "current cohort ID"
+        - "original Q"
+        - "material batch and basis"
+        - O
+        - I
+        - U
+        - P
+        - L
+        - T
+        - K
+        - "unexpanded portion status"
+        - "original N0 and R or V"
+        - "parent histories"
+        - "compatible supplier S and inclusions"
+        - "original manufacturing subportion/state"
+        - "M and m on original compatible basis"
+        - "ordered V/component units and immutable basis"
+        - "homogeneous evidence or specific-portion vector map"
+        - "all-beneficiary disjoint draws"
+        - "original ID/Q and posting keys"
+        - "matched transfer quantity/vector"
+        - "review gaps"
+      output: "eligible cohort-native manufacturing quantity and physical balances; attributable carried D_V; retained M_next/V_next; paired quantity/vector transfers; explicit review state"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_asset
+      applies_to: "desktop_input; frame_input"
+      rule: "Apply a_asset guards before every branch. d=0 preserves R,V,C without division; positive d requires C>0. Native D=R*d/C; R_next=R-D. Or carried D_V=V*d/C; V_next=V-D_V. C_next=C-d. Known-zero burden bypasses division after guards. A prospective C-only revision preserves all history; actual retirement settles residual once without reusing it."
+      inputs:
+        - "current cohort ID"
+        - "original Q"
+        - "serial and model"
+        - "parent stage and mapped stock transfer"
+        - N0
+        - R
+        - V
+        - "original quantity and vector bases and units"
+        - "prior beneficiary IDs and original Q and posting keys"
+        - C
+        - d
+        - "all beneficiary draws"
+        - "revision evidence"
+        - "residual owner"
+        - "compatible supplier S and inclusions"
+      output: "eligible native D or direct D_V and conserved remaining accounts"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_custody
+      applies_to: "paint_residue; plywood_waste; washwater_waste; plywood_shredding"
+      rule: "W_s=O_s+G-D+A_s; W_t=O_t+D-R_w+A_t; W_o=O_o+R_w-F+A_o. Each measured adjustment has source/destination/direction/time/parent/segment and exclusive base-versus-adjustment status; internal debits and credits cancel. Check each intermediate compartment nonnegative. Opening or return/transfer is not new G or manufacture or F. Final completion never redispatches already-received material. Preserve original generating ID and Q."
+      inputs:
+        - "current cohort ID"
+        - "original Q"
+        - "original generating ID and Q"
+        - O_s
+        - O_t
+        - O_o
+        - G
+        - D
+        - R_w
+        - F
+        - A_s
+        - A_t
+        - A_o
+        - "source and destination and direction and time"
+        - "parent and segment IDs"
+        - "exclusive adjustment labels"
+        - "completion and matched pending evidence"
+      output: "three custody balances and actual incremental F"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_settlement
+      applies_to: "plywood_shredding; internal event cp_event"
+      rule: "Version and original responsibility identify matched remaining forecast. Replace that forecast with only actual incremental completed scope/resources once, or post actual-minus-matched-forecast delta once; retain earlier actuals and separately report unmatched pending scope. Treatment uses compatible completed gross input F/S; internal events have no purchased support exchange and use actual performing resource protocols."
+      inputs:
+        - "current cohort ID"
+        - "original Q"
+        - "original duty ID and deadline"
+        - "performing process"
+        - "actual incremental scope and intervals"
+        - "matched forecast version and remaining amounts"
+        - "prior actual posting keys"
+        - "unique settlement key"
+        - "resource protocol links"
+        - "actual completion F"
+        - "supplier S and property and unit and geography and time and actual process and supplier inclusions"
+      output: "actual plus separately declared pending scope without duplicate settlement"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_total
+      applies_to: "all inventory rows"
+      rule: "B_cohort=sum((q_native_j/S_j)*B_supplier_j)+B_direct+B_carried+B_own_prior; result=B_cohort/Q_original. Only eligible upstream input q_native_j calls finite positive compatible S_j. Preserve native units and supplier property/unit/geography/time/process/inclusions; signed environmental vectors need component identities and units. No second Q division. Incomplete historical basis or resource attribution makes the full total unavailable."
+      inputs:
+        - "current cohort ID"
+        - Q_original
+        - q_native_j
+        - S_j
+        - B_supplier_j
+        - "supplier property and unit and geography and time and process and inclusions"
+        - "B_direct and species basis"
+        - "B_carried and original stage"
+        - "B_own_prior and original beneficiary ID and Q and unique posting keys and factor basis and version"
+      output: "one environmental vector per reference service package"
+      source_ids:
+        - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_original
+      applies_to: "all records"
+      requirement: "Require complete owned operands and original ID/Q, including every beneficiary and shared-pool denominator, supplier S/property/unit/geography/time/process/inclusions and immutable history. Unsupported quantities, versions, UUIDs and routes remain explicit unresolved scope."
+      evidence: "Original source records, signed stage and custody and resource registers"
+    - id: dq_independence
+      applies_to: "sources and claims"
+      requirement: "UN supports classification only; GHG 2011 supports a carbon-accounting framework, not measured interior material/life/factors or this exact algorithm. BIID professional guidance supports audit/reuse/material/waste prompts, not quantitative savings, law or a universal route. No empirical defaults are supplied."
+      evidence: "Source edition/read scope and actual foreground evidence"
+    - id: dq_completeness
+      applies_to: "full result"
+      requirement: "Report represented subtotal and uncovered identities/resources/routes separately. Do not infer absence from no purchase or close a total with invented historical factors, fates or transport. Actual client construction/use needs a separate suitable study."
+      evidence: "Explicit coverage statement and source-bound ledger"
+validation_rules:
+  - rule_id: v_identity
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require documented functional stratum, actual extent and quality, duty deadline, original cohort ID/Q and complete source links. Atomic names are conditional examples, not a closed bill of materials. Every actual different material, paint, fixing, fabric, luminaire, device, packaging, heating/cooling supply, passenger travel or release needs an exact additional card/protocol or explicit unresolved coverage."
+    source_ids:
+      - un-cpc-3-2025
+      - biid-circular-2026
+  - rule_id: v_ledgers
+    applies_to: "foreground_dataset_conformance"
+    rule: "Validate stock useful use plus spoilage plus irreversible unused loss, each asset branch, all beneficiary responsibility, original history and each waste compartment independently. A closed global sum does not prove nonnegative intermediate custody. Unknown physical loss fate is not air; direct species require actual chemical identity, compartment and measured/modelled source quantities and timing under a new owned protocol. For carried consumables validate every actual original physical portion-to-existing-vector draw, guards, all-beneficiary residuals and paired transfers. Reject new premature finalization of unused closing/transfer stock; unknown mapping, incompatible basis, inconsistent history or unexplained V at zero physical stock requires methodology review and prevents complete branch/cumulative results. Keep reusable asset draws and wet/dry/gross bases distinct."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: v_completion
+    applies_to: "foreground_dataset_conformance"
+    rule: "Finite internal events must link actual electricity, hardware, hosting and network resources even with no new purchase; classify actual absence, supplier inclusion, finalized stage, native/carried account or unresolved gap separately. Verify matched incremental completion and forecast replacement/delta exactly once. Waste dispatch, receipt and completion are distinct; paint residue/washwater treatment and shredding outputs/downstream routes remain explicit gaps until evidenced. Quantitative examples are synthetic checks, never defaults or scientific approval."
+    source_ids:
+      - ghg-product-2011
+published_dataset_profile:
+  dataset_role: "Specified service-delivery inventory; represented scope explicitly bounded"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Compatible original service packages and transparent input to goal/scope-appropriate client studies"
+  excluded_use: "Automatic full-building footprint, universal per-area result, verified energy-saving credit or treatment completion without evidence"
+  required_metadata: "Function/extent/quality/duration/duties; original cohort ID/Q; sources and versions; actual supplier boundaries; stock/asset/resource and event/custody lineage"
+  required_quality_disclosure: "Unresolved UUIDs, source limitations, actual/pending separation, represented subtotal and unmeasured/unknown routes and historical bases"
+  update_trigger: "Actual scope/quality change, new completion or responsibility evidence, supplier boundary/version change, asset prospective revision or actual retirement"
+data_sources:
+  - id: "un-cpc-3-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), PDF pp.419–421 and432–434. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Category scope and parent/neighbor/exclusion context only; no environmental quantities or allocation authority"
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), PDF pp.30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General functional-unit/service, boundary/disclosure and subdivision/physical-allocation principles, with carbon-only scope; no full-standard review, measured interiors quantities or mandatory ledger algorithm"
+  - id: "biid-circular-2026"
+    type: "extension_guidance"
+    reference: "British Institute of Interior Design, Circular Economy, dated snapshot8 December2026; Product Life Extension, Resource Recovery, Circular Supplies, Sharing Platforms, Product as a Service. https://biid.org.uk/circular-economy"
+    used_for: "Qualitative professional prompts to audit existing interiors, retain/reuse actual assets and collect material/waste data; no adoption of statistics, linked standards/law, fixed life, default recipe or numerical savings"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c85d98dc602dbc49b03c2e8f5514f11496c90c880ed671be254a09e220b2cdb7"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5616"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5616
+          line: 58
+          column: 1
+        end:
+          offset: 7890
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual brief/scope and surveyed existing interior/stock/asset conditions at service entry; preserve parent histories |\n| starting_condition_role | Disclosure of inherited physical and accounting states, not manufacture reset or automatic cut-off |\n| product_classification_scope | Full interior design and physical decorating category including window/stall dressing; exclude fundamental room alteration |\n| recursive_input_rule | Same-category purchased input needs its own compatible supplier reference and declared scope; subdivide own work, do not recursively invent a second package |\n| upstream_dataset_requirement | Match actual property AND unit, supplier S AND inclusions, geography AND time, actual process AND supplier scope; unknown compatibility blocks expansion |\n| disclosure | Separate service delivery, existing interior history, additional client construction/use study, actual/pending treatment and finite events; no implicit whole-building result |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| b_scope | All providers and all compatible design and physical decorating strata are covered. Split bundles at evidenced obligations; fundamental room alteration belongs to architectural services and is excluded here. UN is classification evidence only. | `un-cpc-3-2025` |\n| b_resources | Include actual attributable survey/design/coordination, physical decorating, transport, temporary frame use, actual waste and finite contracted follow-up resources. Audit existing interior assets and preserve their original manufacturing histories; commissioning this service does not reset their manufacture. Missing identity/quantity/route is an explicit coverage gap, never zero. | `ghg-product-2011`; `biid-circular-2026` |\n| b_limits | This service-delivery inventory is not the client building whole-life inventory. Future occupied-space energy savings, longer life, displacement and recycling credits require a separately justified goal/scope and counterfactual assessment; no automatic credit or fixed future duration. The general GHG framework does not prescribe the candidate asset/custody/event algorithms here. | `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 287
+              line: 10
+              column: 1
+            end:
+              offset: 313
+              line: 10
+              column: 27
+          text: "# Interior design services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5616
+              line: 58
+              column: 1
+            end:
+              offset: 5637
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39620"
+      family: "allocation"
+      span:
+        start:
+          offset: 39620
+          line: 510
+          column: 1
+        end:
+          offset: 42485
+          line: 521
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\nThe GHG source supports subdivision/physical relationships and transparent alternatives in general. The exact native/carried/history/capacity/settlement controls below are authored candidate accounting rules, not a quotation or empirically validated mandatory algorithm. No recoverable material, design proposal or presumed future saving creates an automatic coproduct credit.\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| a_pool | First subdivide processes. If sharing remains, allocate native q by measured complete all-beneficiary physical driver a_c/sum(a_j), including failed/idle/rework responsibility to actual responsible accepted cohorts. Drivers must be finite nonnegative with a positive total for positive pools; an evidenced zero pool bypasses division, unknown is not zero. Disclose other justified allocation and sensitivity rather than invent drivers. | `ghg-product-2011` |\n| a_asset | Candidate bookkeeping: validate finite nonnegative N0,R,C,d, 0<=R<=N0 and 0<=d<=C plus reconciled immutable histories and finite signed V before every branch. Native R and carried V are mutually exclusive representations of the same portion. For d=0 preserve all balances and history without division even C=0. Positive d requires C>0. Native D=R*d/C and R_next=R-D, or carried D_V=V*d/C and V_next=V-D_V; C_next=C-d. Known zero burden/vector bypasses division after guards while positive use still consumes capacity. Only eligible native manufacturing INPUT D calls compatible supplier S; carried vectors post directly once. | `ghg-product-2011` |\n| a_history | Capacity revision changes evidenced future C only, retaining N0, R, every V component and finalized quantities/vectors/beneficiary IDs/original Q/posting keys. Stock-to-asset transfer maps the same parent quantity without cloning R. Actual retirement settles remaining R or V once to evidenced responsible cohorts; unknown responsibility blocks a complete total. Prior postings belonging to the reporting cohort enter its cumulative total once with zero new supplier calls; another cohort history is not imported. Unknown historical factor/version/basis prevents a cumulative total. | `ghg-product-2011` |\n| a_normalize | One operation: allocate cohort-native input q/D first; expand only eligible upstream product/service INPUT q_native/S with finite positive compatible supplier reference S; add direct elementary and carried and reporting-cohort historical-prior vectors each once; divide the final cohort vector by original accepted Q once. Reference output is one. Waste generation outputs, physical transfers and direct elementary outputs make zero upstream supplier calls. Separate actual treatment is its own input. All amount cards use reference_flow as final reporting basis while retaining raw cohort quantities. | `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 287
+              line: 10
+              column: 1
+            end:
+              offset: 313
+              line: 10
+              column: 27
+          text: "# Interior design services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39620
+              line: 510
+              column: 1
+            end:
+              offset: 39660
+              line: 510
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_105318"
+      family: "validation"
+      span:
+        start:
+          offset: 105318
+          line: 580
+          column: 1
+        end:
+          offset: 107391
+          line: 588
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| v_identity | Require documented functional stratum, actual extent and quality, duty deadline, original cohort ID/Q and complete source links. Atomic names are conditional examples, not a closed bill of materials. Every actual different material, paint, fixing, fabric, luminaire, device, packaging, heating/cooling supply, passenger travel or release needs an exact additional card/protocol or explicit unresolved coverage. | `un-cpc-3-2025`; `biid-circular-2026` |\n| v_ledgers | Validate stock useful use plus spoilage plus irreversible unused loss, each asset branch, all beneficiary responsibility, original history and each waste compartment independently. A closed global sum does not prove nonnegative intermediate custody. Unknown physical loss fate is not air; direct species require actual chemical identity, compartment and measured/modelled source quantities and timing under a new owned protocol. For carried consumables validate every actual original physical portion-to-existing-vector draw, guards, all-beneficiary residuals and paired transfers. Reject new premature finalization of unused closing/transfer stock; unknown mapping, incompatible basis, inconsistent history or unexplained V at zero physical stock requires methodology review and prevents complete branch/cumulative results. Keep reusable asset draws and wet/dry/gross bases distinct. | `ghg-product-2011` |\n| v_completion | Finite internal events must link actual electricity, hardware, hosting and network resources even with no new purchase; classify actual absence, supplier inclusion, finalized stage, native/carried account or unresolved gap separately. Verify matched incremental completion and forecast replacement/delta exactly once. Waste dispatch, receipt and completion are distinct; paint residue/washwater treatment and shredding outputs/downstream routes remain explicit gaps until evidenced. Quantitative examples are synthetic checks, never defaults or scientific approval. | `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 287
+              line: 10
+              column: 1
+            end:
+              offset: 313
+              line: 10
+              column: 27
+          text: "# Interior design services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 105318
+              line: 580
+              column: 1
+            end:
+              offset: 105340
+              line: 580
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_5616"
+      source_span:
+        start:
+          offset: 6751
+          line: 73
+          column: 1
+        end:
+          offset: 7026
+          line: 73
+          column: 276
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_5616"
+      source_span:
+        start:
+          offset: 7027
+          line: 74
+          column: 1
+        end:
+          offset: 7470
+          line: 74
+          column: 444
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_5616"
+      source_span:
+        start:
+          offset: 7471
+          line: 75
+          column: 1
+        end:
+          offset: 7888
+          line: 75
+          column: 418
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_39620"
+      source_span:
+        start:
+          offset: 39662
+          line: 512
+          column: 1
+        end:
+          offset: 40038
+          line: 512
+          column: 377
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_39620"
+      source_span:
+        start:
+          offset: 40092
+          line: 516
+          column: 1
+        end:
+          offset: 40561
+          line: 516
+          column: 470
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_asset"
+      identity_kind: "explicit"
+      unit_id: "normative_39620"
+      source_span:
+        start:
+          offset: 40562
+          line: 517
+          column: 1
+        end:
+          offset: 41222
+          line: 517
+          column: 661
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_history"
+      identity_kind: "explicit"
+      unit_id: "normative_39620"
+      source_span:
+        start:
+          offset: 41223
+          line: 518
+          column: 1
+        end:
+          offset: 41842
+          line: 518
+          column: 620
+    - pointer: "/allocation_rules/4"
+      rule_id: "a_normalize"
+      identity_kind: "explicit"
+      unit_id: "normative_39620"
+      source_span:
+        start:
+          offset: 41843
+          line: 519
+          column: 1
+        end:
+          offset: 42483
+          line: 519
+          column: 641
+    - pointer: "/validation_rules/0"
+      rule_id: "v_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_105318"
+      source_span:
+        start:
+          offset: 105394
+          line: 584
+          column: 1
+        end:
+          offset: 105861
+          line: 584
+          column: 468
+    - pointer: "/validation_rules/1"
+      rule_id: "v_ledgers"
+      identity_kind: "explicit"
+      unit_id: "normative_105318"
+      source_span:
+        start:
+          offset: 105862
+          line: 585
+          column: 1
+        end:
+          offset: 106783
+          line: 585
+          column: 922
+    - pointer: "/validation_rules/2"
+      rule_id: "v_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_105318"
+      source_span:
+        start:
+          offset: 106784
+          line: 586
+          column: 1
+        end:
+          offset: 107389
+          line: 586
+          column: 606
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5616"
+      source_span:
+        start:
+          offset: 5616
+          line: 58
+          column: 1
+        end:
+          offset: 5637
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5616"
+      source_span:
+        start:
+          offset: 5665
+          line: 62
+          column: 1
+        end:
+          offset: 6697
+          line: 69
+          column: 191
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39620"
+      source_span:
+        start:
+          offset: 39620
+          line: 510
+          column: 1
+        end:
+          offset: 39660
+          line: 510
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_39620"
+      source_span:
+        start:
+          offset: 39662
+          line: 512
+          column: 1
+        end:
+          offset: 40038
+          line: 512
+          column: 377
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_39620"
+      source_span:
+        start:
+          offset: 40092
+          line: 516
+          column: 1
+        end:
+          offset: 40561
+          line: 516
+          column: 470
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_39620"
+      source_span:
+        start:
+          offset: 40562
+          line: 517
+          column: 1
+        end:
+          offset: 41222
+          line: 517
+          column: 661
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_39620"
+      source_span:
+        start:
+          offset: 41223
+          line: 518
+          column: 1
+        end:
+          offset: 41842
+          line: 518
+          column: 620
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_39620"
+      source_span:
+        start:
+          offset: 41843
+          line: 519
+          column: 1
+        end:
+          offset: 42483
+          line: 519
+          column: 641
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_105318"
+      source_span:
+        start:
+          offset: 105318
+          line: 580
+          column: 1
+        end:
+          offset: 105340
+          line: 580
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c85d98dc602dbc49b03c2e8f5514f11496c90c880ed671be254a09e220b2cdb7"
+  generated_content_sha256: "sha256:d0acda4934c5b712ac798fbed7dfe2704762b6f4566b4497c6c22419ed029d03"

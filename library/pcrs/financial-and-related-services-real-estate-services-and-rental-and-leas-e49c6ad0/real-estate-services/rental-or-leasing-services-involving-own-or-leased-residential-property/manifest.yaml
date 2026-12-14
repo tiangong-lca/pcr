@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.real-estate-services.rental-or-leasing-services-involving-own-or-leased-residential-property
 title:
-  en-US: "Rental or leasing services involving own or leased residential property"
-  zh-CN: null
-status: scaffold
+  en-US: Rental or leasing services involving own or leased residential property
+  zh-CN: 自有或租入住宅不动产的出租服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
+  - financial-and-related-services-real-estate-services-and-rental-and-leasing-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,143 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "72111"
-    title: "Rental or leasing services involving own or leased residential property"
+    title: Rental or leasing services involving own or leased residential property
     mapping_type: exact
+review_metadata:
+  inventory_identity_scope:
+    verified_selected_rows: 1
+    unresolved_rows: 22
+    scope: Selected flow IDs and bilingual names were checked against public records. Unselected identities remain
+      unresolved. Flow identity does not establish provider coverage or an inventory factor.
+  quantity_screening:
+    rule: qa_matched_records
+    screened_rows: 14
+    scope: Check normalized reference output separately. For other screened rows, bounds depend on independent
+      comparable observations. Without sufficient evidence the interval remains undetermined. No industry
+      defaults are supplied.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    reference_output_row_id: residential_rental_right
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: Exact residential rental-right service identity not verified. Count property/unit support is verified separately and does not establish service identity or duration/area equivalence.
+  unresolved_flow_identities:
+    - building_asset
+    - pitch_asset
+    - inherited_rental
+    - building_terminal
+    - pitch_terminal
+    - residential_land
+    - rental_water
+    - rental_gas
+    - rental_heat
+    - r134a_supply
+    - residential_rental_right
+    - rental_wastewater
+    - r134a_recovered
+    - gas_co2
+    - gas_ch4
+    - gas_n2o
+    - r134a_air
+    - window_replacement
+    - floor_cleaning
+    - admin_computer
+    - service_travel
+    - r134a_discard
+  unresolved_support_fields:
+    - row_id: residential_land
+      fields:
+        - flow_property_uuid
+        - unit_group_uuid
+      reason: Native dimension specified; matching official original support identity not independently verified.
+    - row_id: rental_water
+      fields:
+        - flow_property_uuid
+        - unit_group_uuid
+      reason: Native dimension specified; matching official original support identity not independently verified.
+    - row_id: rental_gas
+      fields:
+        - flow_property_uuid
+        - unit_group_uuid
+      reason: Native dimension specified; matching official original support identity not independently verified.
+    - row_id: rental_heat
+      fields:
+        - flow_property_uuid
+        - unit_group_uuid
+      reason: Native dimension specified; matching official original support identity not independently verified.
+    - row_id: r134a_supply
+      fields:
+        - flow_property_uuid
+        - unit_group_uuid
+      reason: Native dimension specified; matching official original support identity not independently verified.
+    - row_id: rental_wastewater
+      fields:
+        - flow_property_uuid
+        - unit_group_uuid
+      reason: Native dimension specified; matching official original support identity not independently verified.
+    - row_id: r134a_recovered
+      fields:
+        - flow_property_uuid
+        - unit_group_uuid
+      reason: Native dimension specified; matching official original support identity not independently verified.
+    - row_id: gas_co2
+      fields:
+        - flow_property_uuid
+        - unit_group_uuid
+      reason: Native dimension specified; matching official original support identity not independently verified.
+    - row_id: gas_ch4
+      fields:
+        - flow_property_uuid
+        - unit_group_uuid
+      reason: Native dimension specified; matching official original support identity not independently verified.
+    - row_id: gas_n2o
+      fields:
+        - flow_property_uuid
+        - unit_group_uuid
+      reason: Native dimension specified; matching official original support identity not independently verified.
+    - row_id: r134a_air
+      fields:
+        - flow_property_uuid
+        - unit_group_uuid
+      reason: Native dimension specified; matching official original support identity not independently verified.
+    - row_id: floor_cleaning
+      fields:
+        - flow_property_uuid
+        - unit_group_uuid
+      reason: Native dimension specified; matching official original support identity not independently verified.
+    - row_id: service_travel
+      fields:
+        - flow_property_uuid
+        - unit_group_uuid
+      reason: Native dimension specified; matching official original support identity not independently verified.
+    - row_id: r134a_discard
+      fields:
+        - flow_property_uuid
+        - unit_group_uuid
+      reason: Specific non-emitted waste identity and kg support are not independently verified.
+  verified_identity_support:
+    reference_flow_property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+    reference_unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+    reference_unit: Item(s)
+    electricity_flow_uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+    electricity_property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+    electricity_unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+    limitation: Independently hash-checked historical official originals only. No current online availability, voltage, provider, grid factor or unverified flow inferred.
+  pending_reviews:
+    - Independent semantic and methodology review; no scientific approval
+    - Independent Chinese translation review; author alignment only
+    - Manual interval, asset and vector-algebra review; finite builder coverage may be incomplete
+    - Foreground evidence required for asset lifespan/history, mobile-home-pitch/site works, land transformation, utilities and terminal scenarios before claiming complete inventory
+  source_limitations:
+    - GHG Product Standard supports GHG service/function/allocation principles only
+    - JRC Level(s) supports building lifecycle decomposition, not a rental default lifetime or mobile-home-site proxy
+    - All empirical quantities and factors require foreground or separately verified supplier evidence; no numeric defaults authored
+updated_at_utc: "2026-12-14T04:41:06.792Z"

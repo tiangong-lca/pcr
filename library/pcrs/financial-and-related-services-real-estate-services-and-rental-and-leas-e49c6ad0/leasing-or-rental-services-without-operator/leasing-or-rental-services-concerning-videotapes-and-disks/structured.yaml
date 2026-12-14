@@ -1,10 +1,1895 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "73220"
-  title: "Leasing or rental services concerning videotapes and disks"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.leasing-or-rental-services-without-operator.leasing-or-rental-services-concerning-videotapes-and-disks"
+  classification_refs: "CPC 3.0 73220"
+  covered_products: "Cross-brand operational video-media and video-game rental; all actual videotape, video-disc and game-medium formats with explicit strata"
+  excluded_products: "Audio recordings; playback hardware as rental output; financial leasing; permanent media sales; reproduction/distribution/exploitation IP licences; unproved digital equivalence"
+  representative_product: "One title/compatible seat usable rental access, with no default brand or medium"
+  production_route: "Acquire or subhire exact copy/access; reserve; issue/authorize; maintain; return/terminate; refurbish; retire; conditional verified digital access"
+  market_state: "Physical or applicable digital rental; exact title, platform, territory, technical condition and concurrent seat declared"
+functional_unit:
+  what: "Maintained usable access to one named video or game title on one compatible seat"
+  how_much: "1 Item(s), defined as one title-seat access hour"
+  how_well: "Declared format/platform/region, language, content edition, video resolution or game functionality, usable condition and concurrency"
+  how_long_or_cycle: "3600 elapsed usable duty seconds per item; actual observation and contract endpoints; no fixed calendar year"
+  reference_flow_link: "access_output"
+system_boundary:
+  rules:
+    - rule_id: system_boundary_rule_1
+      applies_to: "foreground_system_boundary"
+      rule: "Include original medium manufacture and duplication, cases and replacement components, procurement/delivery/return, storage and booking, inspection/cleaning/repair, failed work, attributable premises and digital infrastructure, necessary incremental user travel and playback/game operation, and retirement. This PCR deliberately includes attributable capital and participant activity; the GHG Product Standard supports functional reference, life-cycle mapping and allocation principles, not a claim that it mandates all these capital inclusions or constitutes all-impact LCA. Supplier scope determines whether original content creation/mastering is included: identify its actual physical production burden and any supplier coverage; an omitted or unknown content-creation share is an explicit gap, never a zero because royalties are financial. No impact is inferred from the monetary rights fee."
+      source_ids: []
+    - rule_id: system_boundary_rule_2
+      applies_to: "foreground_system_boundary"
+      rule: "Distinguish observed-period inventory, completed-lifetime inventory and prospective full lifecycle. Period records are not completed-lifetime evidence. Prospective cleaning, replacement, lost copies, content updates and end-of-life require site-specific obligations and uncertainty. Collect future maintenance in the owning medium/circulation/asset protocol and retirement in cp_retirement. For evidenced durable-cohort retirement, pair future original obligation T0 with an independent lifetime responsibility capacity C_T, allocate to all responsible duty/non-rental/failed/idle beneficiaries before Q, and disclose past postings; remaining obligations pair only with matching remaining responsibility capacity. Do not assign all retirement to the period of dispatch. Actual treatment replaces the same cohort scenario or a versioned delta, never adds a second whole burden. Upstream datasets may be already expanded; preserve their basis rather than expanding again."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "Original media/content and asset supply with declared supplier coverage; no burden-free old stock"
+  starting_condition_role: "upstream_input"
+  product_classification_scope: "CPC73 operational rental; CPC73220 video/game scope; digital scope requires evidence"
+  recursive_input_rule: "Purchased same-category subhire retains its immutable source/reference and is expanded once; avoid cycles and duplicated owned-copy burdens"
+  upstream_dataset_requirement: "Exact medium/configuration, original R/unit, lifecycle coverage, geography/time and content/asset/treatment boundaries"
+  disclosure: "Boundary, activity window, title strata, all omitted/unknown burdens and actual/scenario treatment ownership"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "One-hour usable video or game title rental access service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "video or game function"
+    - "exact title and edition"
+    - "medium or digital-delivery architecture"
+    - "platform and technical compatibility"
+    - "language and territory"
+    - "resolution or game functionality"
+    - "concurrent seats and copy links"
+    - "contract and observation UTC endpoints"
+    - "usable/outage and replacement criteria"
+    - "asset capacity and phase basis"
+    - "supplier coverage"
+    - "actual or prospective lifecycle"
+    - "digital classification applicability"
+reference_flows:
+  []
+measurement_rules:
+  - id: mu_duty
+    applies_to: "access_output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "The reference object is one service item: one hour of maintained, usable access to one identified video or game title, on one declared compatible platform/format and one contracted concurrent seat. It is access availability, not one hour of watching, one completed film, one game completion, one disc, a sale or a licence to exploit IP. Q is the sum of accepted duty-slot seconds divided by (3600 seconds/service item). Each slot links the contractual promise, medium or digital entitlement, access checks and responsible supplier; clip half-open UTC intervals [start,end) to the observation window, union overlaps for the same promise, subtract evidenced unavailable intervals, and disallow the same physical copy fulfilling incompatible concurrent promises. A working replacement continues the same promise without a second output. Independent genuinely supplied seats may be summed within one homogeneous stratum."
+  - id: mu_energy
+    applies_to: "access_electricity, digital_electricity, use_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "1 kWh=3.6 MJ; this identity does not determine grid/provider/voltage or a GHG factor."
+  - id: mu_native
+    applies_to: "All inventory rows"
+    required_property_ref:
+      name: "Native amount versus expanded vector"
+      uuid: ""
+    required_unit: "native row unit; dimensionless d/C; Item(s)"
+    rule: "Preserve each row unit; N0/R/d/C, supplier service reference, retirement responsibility and Q are independently typed. Time/count support cannot verify equivalence."
+process_map:
+  - id: p_access
+    name: "Access duty and booking"
+    inclusion: "required"
+    inclusion_condition: "Accepted duty slots and all attempted service"
+    role: "foreground"
+    quantitative_reference: "Native process totals before common Q"
+  - id: p_medium
+    name: "Reusable medium procurement"
+    inclusion: "conditional"
+    inclusion_condition: "Physical copies actually used; exact format branches"
+    role: "foreground"
+    quantitative_reference: "Native process totals before common Q"
+  - id: p_circulation
+    name: "Circulation and care"
+    inclusion: "conditional"
+    inclusion_condition: "Actual return, cleaning, replacement and transport"
+    role: "foreground"
+    quantitative_reference: "Native process totals before common Q"
+  - id: p_digital
+    name: "Digital infrastructure"
+    inclusion: "conditional"
+    inclusion_condition: "Booking system or admitted digital-title rental"
+    role: "foreground"
+    quantitative_reference: "Native process totals before common Q"
+  - id: p_use
+    name: "Attributable end-user operation"
+    inclusion: "conditional"
+    inclusion_condition: "Necessary actual playback/game duty and incremental travel"
+    role: "foreground"
+    quantitative_reference: "Native process totals before common Q"
+  - id: p_retirement
+    name: "Retirement and treatment custody"
+    inclusion: "conditional"
+    inclusion_condition: "Actual retired cohorts and evidenced future obligations"
+    role: "foreground"
+    quantitative_reference: "Native process totals before common Q"
+process_inventory:
+  - id: p_access
+    label: "Access duty and booking"
+    inputs:
+      product:
+        - row_id: access_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
+          description: "Mandatory quantity derivation: Meter only this process-owned electricity; convert kWh*3.6 to MJ, use direct total or shared_native once. Exclude supplier-inclusive hosting/premises/subhire electricity; retain idle/failed share. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_access_energy
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_access_electricity)"
+                upper: "max(H_access_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for access_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: rented_premises
+          role: "Occupation of serviced retail premises"
+          name: "Occupation of serviced retail premises"
+          flow_type: "product"
+          property_unit: "Native quantity / m2 h"
+          description: "Mandatory quantity derivation: Measured attributable occupied original area*time; supplier R uses the same original serviced-area boundary and actual h, not sale/rental value. Declare building construction, maintenance, HVAC and electricity coverage; add uncovered specific flows. Owned-building branch below is disjoint. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_access_assets
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_rented_premises)"
+                upper: "max(H_rented_premises)"
+                unit: "m2 h"
+                basis: "Per reference flow, independently screened by qa_matched_records for rented_premises"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retail_building
+          role: "Retail building construction"
+          name: "Retail building construction"
+          flow_type: "product"
+          property_unit: "Native quantity / m2"
+          description: "Mandatory quantity derivation: Only this actual asset with exact configuration and supplier boundary. Use capital_phase; building N0/R are ORIGINAL floor m2, others original items. Raw area/resource/copy time yields dimensionless d/C; match residual and capacity phases. Exclude supplier-contained construction/manufacture and rented-hardware output. All maintenance and retirement not covered by supplier need specific actual added cards or gaps. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_access_assets
+              source_ids: []
+            ranges: []
+        - row_id: shelving_asset
+          role: "Steel media storage shelving manufacture"
+          name: "Steel media storage shelving manufacture"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only this actual asset with exact configuration and supplier boundary. Use capital_phase; building N0/R are ORIGINAL floor m2, others original items. Raw area/resource/copy time yields dimensionless d/C; match residual and capacity phases. Exclude supplier-contained construction/manufacture and rented-hardware output. All maintenance and retirement not covered by supplier need specific actual added cards or gaps. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_access_assets
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: access_output
+          role: "One-hour usable video or game title rental access service"
+          name: "One-hour usable video or game title rental access service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Reference output 1 Item(s), with Q determined by duty_seconds. Exclude from supplier expansion and inventory impact sum. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_access
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_medium
+    label: "Reusable medium procurement"
+    inputs:
+      product:
+        - row_id: vhs_copy
+          role: "Pre-recorded VHS video cassette"
+          name: "Pre-recorded VHS video cassette"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Conditional on this exact manufactured medium/configuration. Use capital_phase from serial/cohort N0 and residual-capacity ledger, including original recording/duplication and case coverage; original supplier R is items. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_medium
+              source_ids: []
+            ranges: []
+        - row_id: video_cd_copy
+          role: "Pre-recorded video CD"
+          name: "Pre-recorded video CD"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Conditional on this exact manufactured medium/configuration. Use capital_phase from serial/cohort N0 and residual-capacity ledger, including original recording/duplication and case coverage; original supplier R is items. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_medium
+              source_ids: []
+            ranges: []
+        - row_id: dvd_video_copy
+          role: "Pre-recorded DVD-Video disc"
+          name: "Pre-recorded DVD-Video disc"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Conditional on this exact manufactured medium/configuration. Use capital_phase from serial/cohort N0 and residual-capacity ledger, including original recording/duplication and case coverage; original supplier R is items. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_medium
+              source_ids: []
+            ranges: []
+        - row_id: bluray_video_copy
+          role: "Pre-recorded Blu-ray video disc"
+          name: "Pre-recorded Blu-ray video disc"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Conditional on this exact manufactured medium/configuration. Use capital_phase from serial/cohort N0 and residual-capacity ledger, including original recording/duplication and case coverage; original supplier R is items. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_medium
+              source_ids: []
+            ranges: []
+        - row_id: game_cd_copy
+          role: "Pre-recorded CD-ROM game disc"
+          name: "Pre-recorded CD-ROM game disc"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Conditional on this exact manufactured medium/configuration. Use capital_phase from serial/cohort N0 and residual-capacity ledger, including original recording/duplication and case coverage; original supplier R is items. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_medium
+              source_ids: []
+            ranges: []
+        - row_id: game_dvd_copy
+          role: "Pre-recorded DVD-ROM game disc"
+          name: "Pre-recorded DVD-ROM game disc"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Conditional on this exact manufactured medium/configuration. Use capital_phase from serial/cohort N0 and residual-capacity ledger, including original recording/duplication and case coverage; original supplier R is items. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_medium
+              source_ids: []
+            ranges: []
+        - row_id: game_bd_copy
+          role: "Pre-recorded BD-ROM game disc"
+          name: "Pre-recorded BD-ROM game disc"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Conditional on this exact manufactured medium/configuration. Use capital_phase from serial/cohort N0 and residual-capacity ledger, including original recording/duplication and case coverage; original supplier R is items. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_medium
+              source_ids: []
+            ranges: []
+        - row_id: game_cartridge
+          role: "Pre-recorded ROM game cartridge"
+          name: "Pre-recorded ROM game cartridge"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Conditional on this exact manufactured medium/configuration. Use capital_phase from serial/cohort N0 and residual-capacity ledger, including original recording/duplication and case coverage; original supplier R is items. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_medium
+              source_ids: []
+            ranges: []
+        - row_id: purchased_subhire
+          role: "Subhire of one named video or game title access seat"
+          name: "Subhire of one named video or game title access seat"
+          flow_type: "product"
+          property_unit: "Native quantity / h"
+          description: "Mandatory quantity derivation: Only actual purchased subhire slice; cp_medium records consumed/available contract hours and supplier original R h/package. B is attributable supplied h, not a copy manufacture fraction; exclude owned copy capital for the same slice. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_medium
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_purchased_subhire)"
+                upper: "max(H_purchased_subhire)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for purchased_subhire"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_circulation
+    label: "Circulation and care"
+    inputs:
+      product:
+        - row_id: replacement_case
+          role: "Polypropylene optical disc case"
+          name: "Polypropylene optical disc case"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Actual separate replacement case only; exclude case already in manufactured copy. A reusable new case uses capital_phase over its own N0/f/C; disposal/replacement is not a new media copy. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_circulation
+              source_ids: []
+            ranges: []
+        - row_id: clean_water
+          role: "Deionized water"
+          name: "Deionized water"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Only evidenced compatible wet-cleaning occurrence, measured water supplied and unposted irreversible loss under lot_balance; no mandatory recipe or default wet cleaning. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_circulation
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_clean_water)"
+                upper: "max(H_clean_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for clean_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: clean_isopropanol
+          role: "Isopropanol"
+          name: "Isopropanol"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Only exact measured isopropanol compatible with the actual surface and safety protocol; lot_balance counts consumed/unposted loss once. This is an authored candidate, not LOC-mandated practice. Reconcile air, wastewater and collected-solvent cuts. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_circulation
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_clean_isopropanol)"
+                upper: "max(H_clean_isopropanol)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for clean_isopropanol"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: specialist_tape_care
+          role: "Specialist VHS videotape cleaning service"
+          name: "Specialist VHS videotape cleaning service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Actual completed specialist operation on one identified cassette; supplier R is the documented service operation. Record unsuccessful care too, without extra reference output; supplier chemicals/energy/waste not repeated. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_circulation
+              source_ids:
+                - loc-av-care
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_specialist_tape_care)"
+                upper: "max(H_specialist_tape_care)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for specialist_tape_care"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: loaded_freight
+          role: "Road freight transport of video and game media"
+          name: "Road freight transport of video and game media"
+          flow_type: "product"
+          property_unit: "Native quantity / t km"
+          description: "Mandatory quantity derivation: Sum loaded mass kg/1000*actual km across outbound and return legs, each custody event once. Declare supplier empty-return coverage; neither parcel count nor km equals t km. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_circulation
+              source_ids: []
+            ranges: []
+        - row_id: empty_freight
+          role: "Empty delivery van travel service"
+          name: "Empty delivery van travel service"
+          flow_type: "product"
+          property_unit: "Native quantity / vehicle km"
+          description: "Mandatory quantity derivation: Actual separately attributable empty vehicle km only when excluded by loaded-freight supplier. Do not multiply by shipment mass or combine with t km; use disjoint trip allocation once. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_circulation
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: isopropanol_air
+          role: "Isopropanol emitted to air"
+          name: "Isopropanol emitted to air"
+          flow_type: "elementary"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Independent measured/validated-model airborne isopropanol for this process, disjoint from collected liquid/effluent. cp_circulation is sole release owner. Direct elementary B=E; use E/Q once without supplier expansion; unexplained stock residual is not automatically air. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Independent measured/validated-model airborne isopropanol for this process, disjoint from collected liquid/effluent. cp_circulation is sole release owner. Direct elementary B=E; use E/Q once without supplier expansion; unexplained stock residual is not automatically air."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_circulation
+              source_ids: []
+            ranges: []
+  - id: p_digital
+    label: "Digital infrastructure"
+    inputs:
+      product:
+        - row_id: digital_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
+          description: "Mandatory quantity derivation: Meter only this process-owned electricity; convert kWh*3.6 to MJ, use direct total or shared_native once. Exclude supplier-inclusive hosting/premises/subhire electricity; retain idle/failed share. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_digital_energy
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_digital_electricity)"
+                upper: "max(H_digital_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for digital_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: server_asset
+          role: "Rack server manufacture"
+          name: "Rack server manufacture"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only this actual asset with exact configuration and supplier boundary. Use capital_phase; building N0/R are ORIGINAL floor m2, others original items. Raw area/resource/copy time yields dimensionless d/C; match residual and capacity phases. Exclude supplier-contained construction/manufacture and rented-hardware output. All maintenance and retirement not covered by supplier need specific actual added cards or gaps. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_digital_assets
+              source_ids: []
+            ranges: []
+        - row_id: hosting_reserved
+          role: "Reserved virtual CPU hosting service"
+          name: "Reserved virtual CPU hosting service"
+          flow_type: "product"
+          property_unit: "Native quantity / vCPU h"
+          description: "Mandatory quantity derivation: Actual reserved resource-time integral, with disclosed busy/idle and billing endpoints. Supplier coverage includes declared server/cooling/operation; exclude own covered asset/electricity. R remains original vCPU h, never output service items. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - gsf-sci-110
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_hosting_reserved)"
+                upper: "max(H_hosting_reserved)"
+                unit: "vCPU h"
+                basis: "Per reference flow, independently screened by qa_matched_records for hosting_reserved"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: storage_reserved
+          role: "Reserved digital storage hosting service"
+          name: "Reserved digital storage hosting service"
+          flow_type: "product"
+          property_unit: "Native quantity / GB h"
+          description: "Mandatory quantity derivation: Actual reserved bytes/10^9*h integral, distinct from traffic GB. Scope storage replication, backup, redundancy and supplier infrastructure; do not count the same capacity twice. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - gsf-sci-110
+            ranges: []
+        - row_id: network_transfer
+          role: "Internet data transmission service"
+          name: "Internet data transmission service"
+          flow_type: "product"
+          property_unit: "Native quantity / GB"
+          description: "Mandatory quantity derivation: Actual scoped bytes/10^9; count protocol overhead, retries and downloads in their actual bounded path, not all internet. Reserved network capacity not contained in this traffic dataset needs a separate specific native service card and gap. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - gsf-sci-110
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_use
+    label: "Attributable end-user operation"
+    inputs:
+      product:
+        - row_id: use_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
+          description: "Mandatory quantity derivation: Meter only this process-owned electricity; convert kWh*3.6 to MJ, use direct total or shared_native once. Exclude supplier-inclusive hosting/premises/subhire electricity; retain idle/failed share. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use_energy
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_use_electricity)"
+                upper: "max(H_use_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for use_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: tv_asset
+          role: "LCD television manufacture"
+          name: "LCD television manufacture"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only this actual asset with exact configuration and supplier boundary. Use capital_phase; building N0/R are ORIGINAL floor m2, others original items. Raw area/resource/copy time yields dimensionless d/C; match residual and capacity phases. Exclude supplier-contained construction/manufacture and rented-hardware output. All maintenance and retirement not covered by supplier need specific actual added cards or gaps. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use_assets
+              source_ids: []
+            ranges: []
+        - row_id: console_asset
+          role: "Video game console manufacture"
+          name: "Video game console manufacture"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only this actual asset with exact configuration and supplier boundary. Use capital_phase; building N0/R are ORIGINAL floor m2, others original items. Raw area/resource/copy time yields dimensionless d/C; match residual and capacity phases. Exclude supplier-contained construction/manufacture and rented-hardware output. All maintenance and retirement not covered by supplier need specific actual added cards or gaps. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use_assets
+              source_ids: []
+            ranges: []
+        - row_id: vhs_player_asset
+          role: "VHS cassette player manufacture"
+          name: "VHS cassette player manufacture"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only this actual asset with exact configuration and supplier boundary. Use capital_phase; building N0/R are ORIGINAL floor m2, others original items. Raw area/resource/copy time yields dimensionless d/C; match residual and capacity phases. Exclude supplier-contained construction/manufacture and rented-hardware output. All maintenance and retirement not covered by supplier need specific actual added cards or gaps. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use_assets
+              source_ids: []
+            ranges: []
+        - row_id: disc_player_asset
+          role: "Optical disc player manufacture"
+          name: "Optical disc player manufacture"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only this actual asset with exact configuration and supplier boundary. Use capital_phase; building N0/R are ORIGINAL floor m2, others original items. Raw area/resource/copy time yields dimensionless d/C; match residual and capacity phases. Exclude supplier-contained construction/manufacture and rented-hardware output. All maintenance and retirement not covered by supplier need specific actual added cards or gaps. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use_assets
+              source_ids: []
+            ranges: []
+        - row_id: participant_travel
+          role: "Passenger car travel by media renter"
+          name: "Passenger car travel by media renter"
+          flow_type: "product"
+          property_unit: "Native quantity / passenger km"
+          description: "Mandatory quantity derivation: Only evidenced incremental rental-purpose passenger distance; if source is vehicle km convert using observed occupancy and purpose share once, with compatible supplier R. Do not allocate the whole independent journey or add supplier-contained fuel. Native B is attributable total before Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_use_travel
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_participant_travel)"
+                upper: "max(H_participant_travel)"
+                unit: "passenger km"
+                basis: "Per reference flow, independently screened by qa_matched_records for participant_travel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_retirement
+    label: "Retirement and treatment custody"
+    inputs:
+      product:
+        - row_id: treat_optical
+          role: "Mechanical recycling of composite optical discs"
+          name: "Mechanical recycling of composite optical discs"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Conditional actual composite-disc acceptance and polycarbonate separation route; supplier owns coating/adhesive fines and unrecovered residues through final fate. Evidence establishes T_done separately from dispatch. This durable-medium/case retirement branch uses obligation_basis for the evidenced originating durable cohort and independent original/remaining responsibility capacity; actual evidence replaces that cohort scenario or a versioned delta. Do not transfer lifetime retirement to dispatch period or apply this branch to current cleaning residues/wastewater. These are authored candidates, not source-verified routes. Native B is attributable total before its matching Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_retirement
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_optical)"
+                upper: "max(H_treat_optical)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_optical"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_tape
+          role: "Controlled incineration of VHS cassette waste"
+          name: "Controlled incineration of VHS cassette waste"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Conditional actual permitted facility accepting cassette polymer/magnetic coating and shell together; supplier owns flue gas, ash and pollution-control residues. Evidence establishes T_done separately from dispatch. This durable-medium/case retirement branch uses obligation_basis for the evidenced originating durable cohort and independent original/remaining responsibility capacity; actual evidence replaces that cohort scenario or a versioned delta. Do not transfer lifetime retirement to dispatch period or apply this branch to current cleaning residues/wastewater. These are authored candidates, not source-verified routes. Native B is attributable total before its matching Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_retirement
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_tape)"
+                upper: "max(H_treat_tape)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_tape"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_cartridge
+          role: "Dismantling and recycling of ROM game cartridges"
+          name: "Dismantling and recycling of ROM game cartridges"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Conditional actual cartridge e-waste route with shell, PCB and component scope; supplier owns plastics separation and metal-processing residues through final fate. Evidence establishes T_done separately from dispatch. This durable-medium/case retirement branch uses obligation_basis for the evidenced originating durable cohort and independent original/remaining responsibility capacity; actual evidence replaces that cohort scenario or a versioned delta. Do not transfer lifetime retirement to dispatch period or apply this branch to current cleaning residues/wastewater. These are authored candidates, not source-verified routes. Native B is attributable total before its matching Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_retirement
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_cartridge)"
+                upper: "max(H_treat_cartridge)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_cartridge"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_case
+          role: "Mechanical recycling of polypropylene disc cases"
+          name: "Mechanical recycling of polypropylene disc cases"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Conditional accepted polypropylene with known label/insert removal; supplier includes wash water, rejected labels and recycling residues. Evidence establishes T_done separately from dispatch. This durable-medium/case retirement branch uses obligation_basis for the evidenced originating durable cohort and independent original/remaining responsibility capacity; actual evidence replaces that cohort scenario or a versioned delta. Do not transfer lifetime retirement to dispatch period or apply this branch to current cleaning residues/wastewater. These are authored candidates, not source-verified routes. Native B is attributable total before its matching Q; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_retirement
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_case)"
+                upper: "max(H_treat_case)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_case"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_solvent
+          role: "Distillation recovery of isopropanol cleaning residue"
+          name: "Distillation recovery of isopropanol cleaning residue"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Conditional actual accepted isopropanol concentration/water/feed contamination and distillation route; supplier owns still bottoms, air loss and unrecovered fraction. No recovered-product credit without a reviewed allocation. Evidence establishes T_done separately from dispatch. Apply operational_treatment by generating activity/lot and its Q_g: direct already-attributed current operational B=T_done; a shared compatible pool is attributed once only. Prior-period stored amounts remain with their original generating cohort and scenario/posting history; replace/delta there or disclose a separate prior-period correction, never charge current Q. Pending and future recurring scenarios use the same generating activity basis, not durable-asset lifetime capacity. These are authored candidates, not source-verified routes. Native B is attributable total before matching Q_g; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_retirement
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_solvent)"
+                upper: "max(H_treat_solvent)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_solvent"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_water
+          role: "Biological treatment of aqueous disc-cleaning wastewater"
+          name: "Biological treatment of aqueous disc-cleaning wastewater"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Conditional actual biological acceptance and measured COD/solvent loading; supplier covers sludge and effluent. Incompatible feed needs a distinct actual technology, not this label. Evidence establishes T_done separately from dispatch. Apply operational_treatment by generating activity/lot and its Q_g: direct already-attributed current operational B=T_done; a shared compatible pool is attributed once only. Prior-period stored amounts remain with their original generating cohort and scenario/posting history; replace/delta there or disclose a separate prior-period correction, never charge current Q. Pending and future recurring scenarios use the same generating activity basis, not durable-asset lifetime capacity. These are authored candidates, not source-verified routes. Native B is attributable total before matching Q_g; apply supplier_expand once. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_retirement
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_water)"
+                upper: "max(H_treat_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_optical
+          role: "Retired composite optical disc"
+          name: "Retired composite optical disc"
+          flow_type: "waste"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Measured custody dispatch for this one stream, with composition/moisture and W generation/opening/closing reconciliation. This is a waste ledger only: do not expand or add to I; treatment owns a separate compatible actual amount. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Measured custody dispatch for this one stream, with composition/moisture and W generation/opening/closing reconciliation. This is a waste ledger only: do not expand or add to I; treatment owns a separate compatible actual amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_retirement
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_optical)"
+                upper: "max(H_waste_optical)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_optical"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_tape
+          role: "Retired VHS video cassette"
+          name: "Retired VHS video cassette"
+          flow_type: "waste"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Measured custody dispatch for this one stream, with composition/moisture and W generation/opening/closing reconciliation. This is a waste ledger only: do not expand or add to I; treatment owns a separate compatible actual amount. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Measured custody dispatch for this one stream, with composition/moisture and W generation/opening/closing reconciliation. This is a waste ledger only: do not expand or add to I; treatment owns a separate compatible actual amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_retirement
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_tape)"
+                upper: "max(H_waste_tape)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_tape"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_cartridge
+          role: "Retired ROM game cartridge"
+          name: "Retired ROM game cartridge"
+          flow_type: "waste"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Measured custody dispatch for this one stream, with composition/moisture and W generation/opening/closing reconciliation. This is a waste ledger only: do not expand or add to I; treatment owns a separate compatible actual amount. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Measured custody dispatch for this one stream, with composition/moisture and W generation/opening/closing reconciliation. This is a waste ledger only: do not expand or add to I; treatment owns a separate compatible actual amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_retirement
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_cartridge)"
+                upper: "max(H_waste_cartridge)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_cartridge"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_case
+          role: "Discarded polypropylene disc case"
+          name: "Discarded polypropylene disc case"
+          flow_type: "waste"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Measured custody dispatch for this one stream, with composition/moisture and W generation/opening/closing reconciliation. This is a waste ledger only: do not expand or add to I; treatment owns a separate compatible actual amount. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Measured custody dispatch for this one stream, with composition/moisture and W generation/opening/closing reconciliation. This is a waste ledger only: do not expand or add to I; treatment owns a separate compatible actual amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_retirement
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_case)"
+                upper: "max(H_waste_case)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_case"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_solvent
+          role: "Collected isopropanol cleaning residue"
+          name: "Collected isopropanol cleaning residue"
+          flow_type: "waste"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Measured custody dispatch for this one stream, with composition/moisture and W generation/opening/closing reconciliation. This is a waste ledger only: do not expand or add to I; treatment owns a separate compatible actual amount. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Measured custody dispatch for this one stream, with composition/moisture and W generation/opening/closing reconciliation. This is a waste ledger only: do not expand or add to I; treatment owns a separate compatible actual amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_retirement
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_solvent)"
+                upper: "max(H_waste_solvent)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_solvent"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: wastewater
+          role: "Collected aqueous disc-cleaning wastewater"
+          name: "Collected aqueous disc-cleaning wastewater"
+          flow_type: "waste"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: Measured custody dispatch for this one stream, with composition/moisture and W generation/opening/closing reconciliation. This is a waste ledger only: do not expand or add to I; treatment owns a separate compatible actual amount. Original collection and normalization context: per reference flow; native attributable total before Q, expanded only as specified One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit."
+          amount:
+            expression: "Measured custody dispatch for this one stream, with composition/moisture and W generation/opening/closing reconciliation. This is a waste ledger only: do not expand or add to I; treatment owns a separate compatible actual amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_retirement
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_wastewater)"
+                upper: "max(H_wastewater)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for wastewater"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_rule_1
+    applies_to: "foreground_burden_allocation"
+    rule: "capital_phase is an authored native-quantity accounting rule, not a source empirical formula. For each exact medium, case or asset, retain original quantity N0 (items or original floor m2), prior postings and original service capacity. At phase opening freeze residual fraction f_p and remaining capacity C_p together. Native attributable B_a=N0*f_p*d_a/C_p, where d_a is the target share of finite evidenced copy-hours, resource-hours or original-area-hours. N0>0, C_p>0, 0<=f_p<=1; all d are finite nonnegative, each d<=C_p and sum of current phase d<=C_p. Include all users, failed and idle capacity; do not redistribute idle to successful Q covertly. At revision subtract only current-phase postings from the phase-opening residual; freeze the new residual and matching remaining capacity together or consistently restate all affected history. At retirement the old phase residual includes every current-phase allocation. Whole-history postings plus residual equal N0; no negative remainder, default useful life, default mass or re-purchase at every issue. Never derive N0 from an environmental vector. Supplier manufacture vector reference R_a is original asset quantity, not an attributed quantity; B_a and R_a have matching units."
+    source_ids: []
+  - rule_id: allocation_rule_2
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide direct activities before allocating a shared native pool X. Direct/already attributed X bypasses another share. For positive X use B=X*d_target/sum(d_all), with complete finite nonnegative causal drivers including other products, failed work and idle provision; sum(d_all)>0 and target<=sum(d_all). Evidenced zero pools bypass division; unknown positive pools remain gaps. Resource-time for server reservations, occupied area-time for premises and recorded task time for repair are possible different drivers, not interchangeable defaults. Monetary rental revenue is not a universal physical allocator. Purchased subhire, premises or hosting native B is measured actual service, never an owned-asset fraction; do not add owned manufacture/electricity over the same supplier-inclusive duty slice."
+    source_ids: []
+  - rule_id: allocation_rule_3
+    applies_to: "foreground_burden_allocation"
+    rule: "Selected normalization order: FIRST build disjoint attributable native totals B, THEN divide once by Q, THEN expand each purchased product or actual owned-treatment service j as I_j=(B_j/Q)*(I_supplier,j/R_j), with positive finite compatible supplier R_j. Thus a 24-hour purchased rental package R=24 h stays 24 h; the selected one-hour output never changes supplier R to 1. I_j is an expanded environmental vector and cannot re-enter B. Direct collected elementary quantities E use E/Q without supplier expansion. An inherited attributable expanded total H uses H/Q; an inherited compatible already-normalized vector is retained unchanged, with no second Q or supplier expansion. Waste dispatch is a custody ledger, not an extra environmental vector. Final I is the sum of these disjoint product expansions, treatment expansions, E/Q and the stated inherited vectors; exclude the reference output, unexpanded waste dispatch and internal transfers."
+    source_ids: []
+  - rule_id: allocation_rule_4
+    applies_to: "foreground_burden_allocation"
+    rule: "Collect serial/cohort opening, receipts, issue, paired return, replacement, loss, dispatch and closing stocks. Reusable original medium supply is capital_phase, not gross issue. Consumables reconcile opening/receipts/returns/use/irreversible loss/closing and prior upstream-posting state per child lot: post previously unposted consumed and irreversible discarded mass once, never issue mass plus unused return credit. Optical disc dusting/inspection and videotape specialist care are format-specific; the LOC source establishes care distinctions only, not a mandatory cleaning recipe or solvent default. Any actual cleaning chemical, component, air-can propellant or release needs its own chemically specific card and evidence; none may be hidden inside water or zero by omission."
+    source_ids: []
+  - rule_id: allocation_rule_5
+    applies_to: "foreground_burden_allocation"
+    rule: "Use measured waste dispatch W_out as primary custody quantity; reconcile W_gen+W_open=W_out+W_close+other evidenced transfers without adjusting W_out twice. Treatment T_done is separately evidenced and may differ from dispatch. The cards below are conditional authored candidate technologies, not verified available routes: match actual medium composition, moisture, acceptance, recovery cut and supplier residues. One owner expands treatment once; supplier-contained electricity, recycling residues and final disposal are not added again. Uncovered residuals require specific added cards and fate evidence. Pending T is an explicit gap or tagged scenario, replaced upon actual evidence. No automatic recycling credit, assumed incineration or default landfill. Loss of a copy is not proof of air emission or known disposal."
+    source_ids: []
+  - rule_id: allocation_rule_6
+    applies_to: "foreground_burden_allocation"
+    rule: "For admitted digital rental or the booking system, measure reserved and busy/idle resource intervals separately. Integrate seconds/(3600 s/h); storage uses bytes/10^9 times elapsed hours for GB h (GiB=2^30 bytes); traffic uses bytes/10^9 for GB with ingress/egress and repeated downloads scoped once. Actual calendar billing endpoints include leap days; no fixed 365-day year. Zero traffic can retain real reserved resource burden. Do not treat a financial discount as reservation. Purchased supplier-inclusive hosting/network paths exclude duplicate owned hardware, electricity and PUE; a bare IT meter needs evidenced additional cooling and infrastructure. SCI supports software energy/embodied and reserved-capacity distinctions only; its carbon score and illustrative factors are not a supplier inventory or full category LCA."
+    source_ids: []
+  - rule_id: allocation_rule_7
+    applies_to: "foreground_burden_allocation"
+    rule: "Operational cleaning treatment follows operational_treatment, not capital_phase or durable lifetime capacity. For each generating activity/lot g retain generation period and matching reference Q_g, attribution state, treatment already posted and scenario version. An already-attributed current operational amount uses native B_g=T_done,g directly; a genuinely shared treatment pool uses its complete compatible causal denominator once, then bypasses another share. Current-period Q includes only that period's generation responsibility. Earlier-period stored waste remains linked to its originating activity and Q_g: actual treatment replaces its previous scenario through a versioned native/vector delta in the original generation study or a separately disclosed prior-period correction, never an added burden divided by current Q. If no prior treatment was posted, disclose the missing original obligation and revise that original cohort; dispatch in the current period cannot transfer responsibility. A prospective recurring cleaning scenario uses its matching projected generating activity and Q_g; it cannot borrow media/case lifetime C_T. Keep physically untreated balances as pending; missing treatment evidence does not prove completion."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_access
+      process_id: "p_access"
+      flow_role: "Reference duty"
+      record_type: "Title/seat contractual access ledger"
+      raw_fields: "promise ID; title; video/game stratum; format/platform; seat; copy or entitlement ID; UTC endpoints; observation endpoints; outage; replacement link; acceptance/cancellation/return state"
+      collection_method: "Reconcile promised duty with issue/return and access tests; record replacement continuity and physical-copy concurrent constraints; union and clip only same-promise intervals."
+      unit: "s; h; Item(s)"
+      frequency: "per event; reconcile each reporting period"
+      temporal_coverage: "Declared UTC window plus linked cohort past/future ledger"
+      site_scope: "All actual suppliers, sites, users, failed and idle beneficiaries in this process"
+      aggregation_rule: "duty_seconds yields Q; actual accepted intervals only; cancelled/failed/idle remain in cost and capacity ledgers."
+      quality_evidence: "Contracts; entitlement checks; signed handover; timestamped outage and replacement evidence"
+    - protocol_id: cp_medium
+      process_id: "p_medium"
+      flow_role: "Owned media and purchased subhire"
+      record_type: "Copy/cohort and subhire service ledger"
+      raw_fields: "asset/copy/cohort ID; exact configuration; original N0; supplier original R; original capacity; phase opening f and C; phase version; raw resources/area/copies; UTC reservation endpoints; target/all/idle drivers; prior and current postings; remaining capacity; retirement; supplier coverage; subhire contract ID; actual supplied access hours; package R hours; supplier content/duplication/case/retirement coverage"
+      collection_method: "Read actual acquisition and supplier scope; match serial and original configuration; construct measured capacity*time and identify disjoint beneficiaries. Independently justify useful capacity; retain all past phase postings, repair and retirement obligations. Never infer native asset count from kg CO2. Mandatory derivation and reconciliation before delivery: capital_phase before supplier_expand; freeze residual/capacity together; original building quantity is original floor area; service procurement uses measured native service instead and is mutually exclusive for covered scope. Subhire B uses actual h; retain R h/package unchanged. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); copy h; h"
+      frequency: "per event; reconcile each reporting period"
+      temporal_coverage: "Declared UTC window plus linked cohort past/future ledger"
+      site_scope: "All actual suppliers, sites, users, failed and idle beneficiaries in this process"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original invoices/specifications; supplier vector R/scope; asset register; capacity basis; versioned conservation; maintenance and retirement evidence"
+    - protocol_id: cp_access_assets
+      process_id: "p_access"
+      flow_role: "Process-owned assets or inclusive procurement"
+      record_type: "Asset phase and supplier-service register"
+      raw_fields: "asset/copy/cohort ID; exact configuration; original N0; supplier original R; original capacity; phase opening f and C; phase version; raw resources/area/copies; UTC reservation endpoints; target/all/idle drivers; prior and current postings; remaining capacity; retirement; supplier coverage"
+      collection_method: "Read actual acquisition and supplier scope; match serial and original configuration; construct measured capacity*time and identify disjoint beneficiaries. Independently justify useful capacity; retain all past phase postings, repair and retirement obligations. Never infer native asset count from kg CO2. Mandatory derivation and reconciliation before delivery: capital_phase before supplier_expand; freeze residual/capacity together; original building quantity is original floor area; service procurement uses measured native service instead and is mutually exclusive for covered scope. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); m2; resource h; m2 h"
+      frequency: "per event; reconcile each reporting period"
+      temporal_coverage: "Declared UTC window plus linked cohort past/future ledger"
+      site_scope: "All actual suppliers, sites, users, failed and idle beneficiaries in this process"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original invoices/specifications; supplier vector R/scope; asset register; capacity basis; versioned conservation; maintenance and retirement evidence"
+    - protocol_id: cp_digital_assets
+      process_id: "p_digital"
+      flow_role: "Process-owned assets or inclusive procurement"
+      record_type: "Asset phase and supplier-service register"
+      raw_fields: "asset/copy/cohort ID; exact configuration; original N0; supplier original R; original capacity; phase opening f and C; phase version; raw resources/area/copies; UTC reservation endpoints; target/all/idle drivers; prior and current postings; remaining capacity; retirement; supplier coverage"
+      collection_method: "Read actual acquisition and supplier scope; match serial and original configuration; construct measured capacity*time and identify disjoint beneficiaries. Independently justify useful capacity; retain all past phase postings, repair and retirement obligations. Never infer native asset count from kg CO2. Mandatory derivation and reconciliation before delivery: capital_phase before supplier_expand; freeze residual/capacity together; original building quantity is original floor area; service procurement uses measured native service instead and is mutually exclusive for covered scope. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); m2; resource h; m2 h"
+      frequency: "per event; reconcile each reporting period"
+      temporal_coverage: "Declared UTC window plus linked cohort past/future ledger"
+      site_scope: "All actual suppliers, sites, users, failed and idle beneficiaries in this process"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original invoices/specifications; supplier vector R/scope; asset register; capacity basis; versioned conservation; maintenance and retirement evidence"
+    - protocol_id: cp_use_assets
+      process_id: "p_use"
+      flow_role: "Process-owned assets or inclusive procurement"
+      record_type: "Asset phase and supplier-service register"
+      raw_fields: "asset/copy/cohort ID; exact configuration; original N0; supplier original R; original capacity; phase opening f and C; phase version; raw resources/area/copies; UTC reservation endpoints; target/all/idle drivers; prior and current postings; remaining capacity; retirement; supplier coverage"
+      collection_method: "Read actual acquisition and supplier scope; match serial and original configuration; construct measured capacity*time and identify disjoint beneficiaries. Independently justify useful capacity; retain all past phase postings, repair and retirement obligations. Never infer native asset count from kg CO2. Mandatory derivation and reconciliation before delivery: capital_phase before supplier_expand; freeze residual/capacity together; original building quantity is original floor area; service procurement uses measured native service instead and is mutually exclusive for covered scope. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); m2; resource h; m2 h"
+      frequency: "per event; reconcile each reporting period"
+      temporal_coverage: "Declared UTC window plus linked cohort past/future ledger"
+      site_scope: "All actual suppliers, sites, users, failed and idle beneficiaries in this process"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original invoices/specifications; supplier vector R/scope; asset register; capacity basis; versioned conservation; maintenance and retirement evidence"
+    - protocol_id: cp_access_energy
+      process_id: "p_access"
+      flow_role: "Process-owned electricity"
+      record_type: "Meter and supplier coverage ledger"
+      raw_fields: "meter ID; opening/closing readings; kWh; timestamps; source/provider/voltage; own vs supplier scope; target/all/idle driver; correction and calibration"
+      collection_method: "Read calibrated meters for this process; identify supplier-inclusive exclusions and separately meter shared pools; do not apply PUE to already complete electricity. Mandatory derivation and reconciliation before delivery: energy_convert then direct native B or shared_native once; supplier_expand after Q. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kWh; MJ"
+      frequency: "per event; reconcile each reporting period"
+      temporal_coverage: "Declared UTC window plus linked cohort past/future ledger"
+      site_scope: "All actual suppliers, sites, users, failed and idle beneficiaries in this process"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter series/calibration; supplier boundary; complete beneficiary denominator"
+    - protocol_id: cp_digital_energy
+      process_id: "p_digital"
+      flow_role: "Process-owned electricity"
+      record_type: "Meter and supplier coverage ledger"
+      raw_fields: "meter ID; opening/closing readings; kWh; timestamps; source/provider/voltage; own vs supplier scope; target/all/idle driver; correction and calibration"
+      collection_method: "Read calibrated meters for this process; identify supplier-inclusive exclusions and separately meter shared pools; do not apply PUE to already complete electricity. Mandatory derivation and reconciliation before delivery: energy_convert then direct native B or shared_native once; supplier_expand after Q. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kWh; MJ"
+      frequency: "per event; reconcile each reporting period"
+      temporal_coverage: "Declared UTC window plus linked cohort past/future ledger"
+      site_scope: "All actual suppliers, sites, users, failed and idle beneficiaries in this process"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter series/calibration; supplier boundary; complete beneficiary denominator"
+    - protocol_id: cp_use_energy
+      process_id: "p_use"
+      flow_role: "Process-owned electricity"
+      record_type: "Meter and supplier coverage ledger"
+      raw_fields: "meter ID; opening/closing readings; kWh; timestamps; source/provider/voltage; own vs supplier scope; target/all/idle driver; correction and calibration"
+      collection_method: "Read calibrated meters for this process; identify supplier-inclusive exclusions and separately meter shared pools; do not apply PUE to already complete electricity. Mandatory derivation and reconciliation before delivery: energy_convert then direct native B or shared_native once; supplier_expand after Q. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kWh; MJ"
+      frequency: "per event; reconcile each reporting period"
+      temporal_coverage: "Declared UTC window plus linked cohort past/future ledger"
+      site_scope: "All actual suppliers, sites, users, failed and idle beneficiaries in this process"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter series/calibration; supplier boundary; complete beneficiary denominator"
+    - protocol_id: cp_circulation
+      process_id: "p_circulation"
+      flow_role: "Consumables, cases, freight and direct release"
+      record_type: "Issue/return care and custody ledger"
+      raw_fields: "copy and task ID; medium format; case serial/cohort ID; case original N0 Item(s); case supplier original R Item(s) and vector scope; case original evidenced capacity; case phase ID/version and opening f_p/C_p; case raw count and UTC duty endpoints; case target/all-beneficiary/failed/idle capacity drivers; case historical and current-phase postings; case remaining capacity; case retirement date/residual; lot and child ID; prior upstream-posting flag; opening; received; unused return; consumed; irreversible loss; closing; chemical identity/concentration; separate measured airborne isopropanol; wastewater/solvent custody; loaded kg and km; empty vehicle km; trip purpose/all beneficiaries"
+      collection_method: "Weigh/trace exact materials; validate format compatibility with specialist/maker instructions; pair transfers and split partial lots; measure air independently from liquid collection. Obtain freight logs and empty-return supplier scope. For each reusable replacement case independently bind original item quantity and supplier R; read actual case count/duty endpoints to derive disjoint case-hour drivers. Freeze case residual fraction and remaining capacity together; reconcile all historical and current-phase postings and retirement residual. Keep this capital ledger separate from chemical child-lot prior-posting flags. Mandatory derivation and reconciliation before delivery: lot_balance supply postings; capital_phase case; freight_distance; direct air E/Q only. Reconcile unused/consumed/air/collected-water/solvent quantities without residual-to-air inference. Case capital_phase uses its own original R and independently evidenced phase driver/capacity ledger; preserve residual conservation; chemicals remain on separate lot_balance. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; Item(s); t km; vehicle km; case h"
+      frequency: "per event; reconcile each reporting period"
+      temporal_coverage: "Declared UTC window plus linked cohort past/future ledger"
+      site_scope: "All actual suppliers, sites, users, failed and idle beneficiaries in this process"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated weighing; compatibility instruction; original lot flags; custody receipts; task logs; direct-release method and uncertainty; route records; case acquisition/specification and supplier R; case capacity/duty series; all phase/history postings and retirement reconciliation"
+    - protocol_id: cp_digital
+      process_id: "p_digital"
+      flow_role: "Purchased compute, storage and network"
+      record_type: "Reservation, billing and traffic series"
+      raw_fields: "service ID; reserved resource; busy/idle time; UTC billing endpoints; storage bytes; traffic bytes/direction; replication/backup; retries; supplier original R/unit; coverage and hardware/electricity exclusion"
+      collection_method: "Read actual resource reservations and telemetry independently of price; preserve raw byte and second dimensions; bind suppliers to component and avoid covered overlaps. Mandatory derivation and reconciliation before delivery: digital_native integral produces B; shared_native only if genuinely shared and not already attributed; supplier_expand once. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "s; vCPU h; bytes; GB h; GB"
+      frequency: "per event; reconcile each reporting period"
+      temporal_coverage: "Declared UTC window plus linked cohort past/future ledger"
+      site_scope: "All actual suppliers, sites, users, failed and idle beneficiaries in this process"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Contract/bill; raw telemetry; reservation proof; source unit and R; infrastructure scope"
+    - protocol_id: cp_use_travel
+      process_id: "p_use"
+      flow_role: "Necessary incremental participant journey"
+      record_type: "Journey-purpose and occupancy record"
+      raw_fields: "journey ID; passenger/vehicle distance; actual occupancy; rental purpose share; other purposes; supplier scope; out/return legs"
+      collection_method: "Collect actual incremental rental trip and distinguish passenger km from vehicle km; allocate purpose once and include zero-output attempts. Mandatory derivation and reconciliation before delivery: travel_native yields compatible B before Q; supplier fuel is not added again. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "passenger km; vehicle km"
+      frequency: "per event; reconcile each reporting period"
+      temporal_coverage: "Declared UTC window plus linked cohort past/future ledger"
+      site_scope: "All actual suppliers, sites, users, failed and idle beneficiaries in this process"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Travel log; purpose explanation; occupancy; distance and supplier reference proof"
+    - protocol_id: cp_retirement
+      process_id: "p_retirement"
+      flow_role: "Waste custody and independent treatment responsibility"
+      record_type: "Weighbridge and cohort-obligation ledger"
+      raw_fields: "cohort/waste ID; exact medium/component/chemistry/moisture; W_gen/open/out/close; dispatch receipt; actual T_done and facility date; acceptance and technology; supplier R; residues; original T0 and C_T; past responsibility drivers/postings; remaining T/C_T; scenario ID/version; replacement delta; waste generating process/activity/lot and generation period; original Q_g; direct versus shared attribution state; compatible complete treatment-pool drivers; originating durable versus operational branch; prior treatment amount/vector postings; actual scenario segment replaced and pending segment"
+      collection_method: "Weigh actual distinct streams; reconcile storage independently of treatment evidence; independently inspect acceptance technology/residue coverage. Bind future obligations to responsible original/remaining lifetime capacity and record actual scenario replacement. Trace operational liquid waste to its generating activity/period and immutable lot/custody links. Separate direct current treatment, shared operational pools and old stored lots from durable retirement; audit prior scenario segmentation before replacement. Mandatory derivation and reconciliation before delivery: waste_custody is ledger only; operational_treatment attributes current operational native B to its generating activity/Q_g, bypassing lifetime allocation and any already-applied share. Old stored-lot corrections stay with original Q_g and prior postings. Only evidenced durable-cohort retirement uses obligation_basis with its independent original/remaining responsibility capacity. Actual replaces corresponding scenario segment/vector or a versioned delta; supplier_expand each disjoint treatment once. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; responsibility h"
+      frequency: "per event; reconcile each reporting period"
+      temporal_coverage: "Declared UTC window plus linked cohort past/future ledger"
+      site_scope: "All actual suppliers, sites, users, failed and idle beneficiaries in this process"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dispatch and separate treatment receipt; facility acceptance; full residue ownership; independent capacity proof; history/scenario reconciliation; generation-lot period/Q_g; original and corrected scenario/vector postings; separate current versus prior-period correction"
+  calculation_rules:
+    - id: duty_seconds
+      applies_to: "access_output"
+      rule: "Q=sum(union of usable accepted duty-slot seconds clipped to W))/(3600 s/Item(s)); subtract unavailable periods and reject incompatible copy concurrency; replacement is same promise."
+      inputs:
+        - "accepted intervals"
+        - "unavailable intervals"
+        - "observation window"
+        - "promise/copy links"
+        - cp_access
+      output: "Q"
+      source_ids: []
+    - id: capital_phase
+      applies_to: "vhs_copy, video_cd_copy, dvd_video_copy, bluray_video_copy, game_cd_copy, game_dvd_copy, game_bd_copy, game_cartridge, retail_building, shelving_asset, server_asset, tv_asset, console_asset, vhs_player_asset, disc_player_asset, replacement_case"
+      rule: "capital_phase is an authored native-quantity accounting rule, not a source empirical formula. For each exact medium, case or asset, retain original quantity N0 (items or original floor m2), prior postings and original service capacity. At phase opening freeze residual fraction f_p and remaining capacity C_p together. Native attributable B_a=N0*f_p*d_a/C_p, where d_a is the target share of finite evidenced copy-hours, resource-hours or original-area-hours. N0>0, C_p>0, 0<=f_p<=1; all d are finite nonnegative, each d<=C_p and sum of current phase d<=C_p. Include all users, failed and idle capacity; do not redistribute idle to successful Q covertly. At revision subtract only current-phase postings from the phase-opening residual; freeze the new residual and matching remaining capacity together or consistently restate all affected history. At retirement the old phase residual includes every current-phase allocation. Whole-history postings plus residual equal N0; no negative remainder, default useful life, default mass or re-purchase at every issue. Never derive N0 from an environmental vector. Supplier manufacture vector reference R_a is original asset quantity, not an attributed quantity; B_a and R_a have matching units."
+      inputs:
+        - N0
+        - f_p
+        - d_a
+        - C_p
+        - "phase postings"
+        - "original supplier R"
+      output: "B_a"
+      source_ids: []
+    - id: shared_native
+      applies_to: "All actual shared native input pools"
+      rule: "Subdivide direct activities before allocating a shared native pool X. Direct/already attributed X bypasses another share. For positive X use B=X*d_target/sum(d_all), with complete finite nonnegative causal drivers including other products, failed work and idle provision; sum(d_all)>0 and target<=sum(d_all). Evidenced zero pools bypass division; unknown positive pools remain gaps. Resource-time for server reservations, occupied area-time for premises and recorded task time for repair are possible different drivers, not interchangeable defaults. Monetary rental revenue is not a universal physical allocator. Purchased subhire, premises or hosting native B is measured actual service, never an owned-asset fraction; do not add owned manufacture/electricity over the same supplier-inclusive duty slice."
+      inputs:
+        - X
+        - "target driver"
+        - "complete all-beneficiary denominator"
+        - "prior attribution"
+      output: "B"
+      source_ids: []
+    - id: supplier_expand
+      applies_to: "All purchased product and treatment cards except reference output"
+      rule: "Selected normalization order: FIRST build disjoint attributable native totals B, THEN divide once by Q, THEN expand each purchased product or actual owned-treatment service j as I_j=(B_j/Q)*(I_supplier,j/R_j), with positive finite compatible supplier R_j. Thus a 24-hour purchased rental package R=24 h stays 24 h; the selected one-hour output never changes supplier R to 1. I_j is an expanded environmental vector and cannot re-enter B. Direct collected elementary quantities E use E/Q without supplier expansion. An inherited attributable expanded total H uses H/Q; an inherited compatible already-normalized vector is retained unchanged, with no second Q or supplier expansion. Waste dispatch is a custody ledger, not an extra environmental vector. Final I is the sum of these disjoint product expansions, treatment expansions, E/Q and the stated inherited vectors; exclude the reference output, unexpanded waste dispatch and internal transfers."
+      inputs:
+        - "native B"
+        - Q
+        - "supplier I"
+        - "original positive compatible R"
+        - "inherited-vector basis"
+      output: "I"
+      source_ids: []
+    - id: energy_convert
+      applies_to: "access_electricity, digital_electricity, use_electricity"
+      rule: "MJ=kWh*3.6; preserve actual supplier reference energy and separate process scope; do not convert an environmental vector into energy."
+      inputs:
+        - "meter kWh"
+        - "3.6 MJ/kWh"
+        - cp_access_energy
+        - cp_digital_energy
+        - cp_use_energy
+      output: "MJ"
+      source_ids: []
+    - id: lot_balance
+      applies_to: "clean_water, clean_isopropanol"
+      rule: "Collect serial/cohort opening, receipts, issue, paired return, replacement, loss, dispatch and closing stocks. Reusable original medium supply is capital_phase, not gross issue. Consumables reconcile opening/receipts/returns/use/irreversible loss/closing and prior upstream-posting state per child lot: post previously unposted consumed and irreversible discarded mass once, never issue mass plus unused return credit. Optical disc dusting/inspection and videotape specialist care are format-specific; the LOC source establishes care distinctions only, not a mandatory cleaning recipe or solvent default. Any actual cleaning chemical, component, air-can propellant or release needs its own chemically specific card and evidence; none may be hidden inside water or zero by omission."
+      inputs:
+        - opening
+        - receipts
+        - consumed
+        - "irreversible loss"
+        - "unused return"
+        - closing
+        - "prior posting flags"
+        - cp_circulation
+      output: "B"
+      source_ids: []
+    - id: freight_distance
+      applies_to: "loaded_freight, empty_freight"
+      rule: "Loaded native B=sum(loaded kg/1000*km); empty native B=sum(attributable empty vehicle km) only outside supplier coverage; keep t km and vehicle km separate. E.g. 0.04 t*25 km=1 t km; 8 empty km is a separate 8 vehicle km exchange, never 9 t km."
+      inputs:
+        - "loaded kg"
+        - km
+        - "empty vehicle km"
+        - "supplier empty coverage"
+        - cp_circulation
+      output: "B_loaded and B_empty"
+      source_ids: []
+    - id: digital_native
+      applies_to: "hosting_reserved, storage_reserved, network_transfer"
+      rule: "For admitted digital rental or the booking system, measure reserved and busy/idle resource intervals separately. Integrate seconds/(3600 s/h); storage uses bytes/10^9 times elapsed hours for GB h (GiB=2^30 bytes); traffic uses bytes/10^9 for GB with ingress/egress and repeated downloads scoped once. Actual calendar billing endpoints include leap days; no fixed 365-day year. Zero traffic can retain real reserved resource burden. Do not treat a financial discount as reservation. Purchased supplier-inclusive hosting/network paths exclude duplicate owned hardware, electricity and PUE; a bare IT meter needs evidenced additional cooling and infrastructure. SCI supports software energy/embodied and reserved-capacity distinctions only; its carbon score and illustrative factors are not a supplier inventory or full category LCA."
+      inputs:
+        - "reserved resources"
+        - "raw bytes"
+        - "raw seconds"
+        - "billing endpoints"
+        - "supplier coverage"
+        - cp_digital
+      output: "B_compute, B_storage, B_network"
+      source_ids: []
+    - id: travel_native
+      applies_to: "participant_travel"
+      rule: "If raw passenger km, use the evidenced incremental purpose-attributed total directly. If raw vehicle km, convert to passenger km with actual passenger count and then the one purpose share. Supplier R must match; do not divide by occupancy twice."
+      inputs:
+        - "raw distance"
+        - dimension
+        - "actual passenger count"
+        - "purpose share"
+        - cp_use_travel
+      output: "B_travel"
+      source_ids: []
+    - id: waste_custody
+      applies_to: "All waste output cards"
+      rule: "Use measured waste dispatch W_out as primary custody quantity; reconcile W_gen+W_open=W_out+W_close+other evidenced transfers without adjusting W_out twice. Treatment T_done is separately evidenced and may differ from dispatch. The cards below are conditional authored candidate technologies, not verified available routes: match actual medium composition, moisture, acceptance, recovery cut and supplier residues. One owner expands treatment once; supplier-contained electricity, recycling residues and final disposal are not added again. Uncovered residuals require specific added cards and fate evidence. Pending T is an explicit gap or tagged scenario, replaced upon actual evidence. No automatic recycling credit, assumed incineration or default landfill. Loss of a copy is not proof of air emission or known disposal."
+      inputs:
+        - W_gen
+        - W_open
+        - W_out
+        - W_close
+        - "other transfers"
+        - T_done
+        - cp_retirement
+      output: "W ledger"
+      source_ids: []
+    - id: obligation_basis
+      applies_to: "treat_optical, treat_tape, treat_cartridge, treat_case"
+      rule: "Durable retirement only: Original obligation: B_T=T0*d_T/C_T with original lifetime responsibility capacity; retain all past postings. Remaining obligation: B_T=T_remaining*d_remaining/C_T_remaining only with matching remaining basis. Finite nonnegative drivers across all beneficiaries/idle, positive capacity and original>=past+current postings are required; phase changes conserve history. Actual treatment or maintenance replaces the same-cohort scenario or posts versioned delta; never dump future T on current Q. Current cleaning residue/wastewater and their recurring operational scenarios use operational_treatment, never this capacity allocation."
+      inputs:
+        - "original or remaining T"
+        - "matching original or remaining responsibility capacity"
+        - "past postings"
+        - "target driver"
+        - "actual/scenario cohort ID"
+        - cp_retirement
+      output: "B_T"
+      source_ids: []
+    - id: operational_treatment
+      applies_to: "treat_solvent, treat_water"
+      rule: "Operational cleaning treatment follows operational_treatment, not capital_phase or durable lifetime capacity. For each generating activity/lot g retain generation period and matching reference Q_g, attribution state, treatment already posted and scenario version. An already-attributed current operational amount uses native B_g=T_done,g directly; a genuinely shared treatment pool uses its complete compatible causal denominator once, then bypasses another share. Current-period Q includes only that period's generation responsibility. Earlier-period stored waste remains linked to its originating activity and Q_g: actual treatment replaces its previous scenario through a versioned native/vector delta in the original generation study or a separately disclosed prior-period correction, never an added burden divided by current Q. If no prior treatment was posted, disclose the missing original obligation and revise that original cohort; dispatch in the current period cannot transfer responsibility. A prospective recurring cleaning scenario uses its matching projected generating activity and Q_g; it cannot borrow media/case lifetime C_T. Keep physically untreated balances as pending; missing treatment evidence does not prove completion."
+      inputs:
+        - "T_done by generating lot"
+        - "generation period"
+        - Q_g
+        - "attribution state"
+        - "shared-pool drivers"
+        - "prior amount/vector postings"
+        - "scenario segments"
+        - cp_retirement
+      output: "B_g and versioned correction"
+      source_ids: []
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_scope
+      applies_to: "Every title/platform stratum"
+      requirement: "Prove physical class and digital applicability; declare all functional/quality qualifiers and no audio/hardware/IP exploitation substitution."
+      evidence: "Original contract; classification decision; title/format/platform manifest"
+    - id: dq_identity
+      applies_to: "Every selected row and reference output"
+      requirement: "Use official direct-read flow and support chain; unresolved UUID remains blank; count support alone proves neither service identity nor time equivalence."
+      evidence: "Original response/receipt; exact flow/property/group; unit conversion"
+    - id: dq_quantity
+      applies_to: "Every native/expanded exchange"
+      requirement: "Retain raw dimension, attribution owner, original R, Q, phase/obligation postings and supplier coverage. Missing positive inventory, Q or denominator is a gap; no invented life/mass/use rate."
+      evidence: "Raw logs; conservation calculation; coverage and typed expansion audit"
+    - id: dq_completeness
+      applies_to: "Actual and future whole lifecycle"
+      requirement: "Give occurrence/absence evidence for each conditional card; additional actual fuels, chemicals, asset repairs, title creation, hosting capacities or residues require specific cards and identity gaps; unlisted does not mean zero."
+      evidence: "Completeness register; supplier original scope; residual ledger; prospective scenario uncertainty"
+validation_rules:
+  - rule_id: validation_rule_1
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject incomplete qualifiers, unknown Q, unsupported service/count conversion, overlapping incompatible copy promises, supplier R<=0, mixed native/vector units, double attribution/normalization, phase residual/capacity mismatch, unpaired future obligations, untracked content creation, and duplicate treatment. Check each conditional occurrence and exact row identity; report evidence gaps, skipped checks and uncertainty. A finite structural/measurement check does not scientifically approve this methodology or establish full TIDAS validation."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "foreground service process inventory with explicit lifecycle components"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Declared homogeneous video/game rental stratum after applicability, identity and methodological review"
+  excluded_use: "Unqualified cross-title/media comparisons; audio or hardware rental; IP exploitation; unverified streaming equivalence; scientific approval claims"
+  required_metadata: "All required qualifiers; Q/window; service architecture; original supplier R; source hashes; raw units; asset and obligation phase histories; treatment/scenario owner"
+  required_quality_disclosure: "All unresolved identities/evidence; omitted lifecycle parts; actual vs prospective coverage; native/vector normalization basis; performed/skipped checks and uncertainty"
+  update_trigger: "Title/platform/format/entitlement, asset life/capacity, content creation, supplier scope, duty acceptance, delivery architecture, actual treatment or classification evidence changes"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "PDF396/400–402: parent/leaf and adjacent audio, hardware and IP-rights distinctions only. Does not settle digital rental classification."
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011); https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "PDF29–32,37–40,64–65: functional reference, process map, lifecycle disclosure and allocation hierarchy. Product GHG only; no empirical media default or all-impact certification. PCR accounting equations are authored rules."
+  - id: "loc-av-care"
+    type: "official_guidance"
+    reference: "Library of Congress, Care, Handling, and Storage of Audio Visual Materials; web snapshot 2026-12-04; https://loc.gov/preservation/care/record.html"
+    used_for: "Care, storage and maintenance/cleaning sections: format-specific handling and specialist magnetic-tape cleaning context. No lifetime, solvent quantity, operating setpoint or waste technology inferred."
+  - id: "gsf-sci-110"
+    type: "standard"
+    reference: "Green Software Foundation, Software Carbon Intensity Specification v1.1.0; https://sci.greensoftware.foundation/"
+    used_for: "Energy, embodied emissions and software-boundary sections: reserved/provisioned infrastructure and coherent functional scaling for actual software components only. Not proof of rental applicability or full lifecycle inventory; numerical examples not adopted."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3774a145f40c23267c61446ca5bb4b164ec44960b0ca2dfbf71c0ee038e7259f"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7525"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7525
+          line: 64
+          column: 1
+        end:
+          offset: 10220
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Original media/content and asset supply with declared supplier coverage; no burden-free old stock |\n| starting_condition_role | upstream_input |\n| product_classification_scope | CPC73 operational rental; CPC73220 video/game scope; digital scope requires evidence |\n| recursive_input_rule | Purchased same-category subhire retains its immutable source/reference and is expanded once; avoid cycles and duplicated owned-copy burdens |\n| upstream_dataset_requirement | Exact medium/configuration, original R/unit, lifecycle coverage, geography/time and content/asset/treatment boundaries |\n| disclosure | Boundary, activity window, title strata, all omitted/unknown burdens and actual/scenario treatment ownership |\n\n\nInclude original medium manufacture and duplication, cases and replacement components, procurement/delivery/return, storage and booking, inspection/cleaning/repair, failed work, attributable premises and digital infrastructure, necessary incremental user travel and playback/game operation, and retirement. This PCR deliberately includes attributable capital and participant activity; the GHG Product Standard supports functional reference, life-cycle mapping and allocation principles, not a claim that it mandates all these capital inclusions or constitutes all-impact LCA. Supplier scope determines whether original content creation/mastering is included: identify its actual physical production burden and any supplier coverage; an omitted or unknown content-creation share is an explicit gap, never a zero because royalties are financial. No impact is inferred from the monetary rights fee.\n\nDistinguish observed-period inventory, completed-lifetime inventory and prospective full lifecycle. Period records are not completed-lifetime evidence. Prospective cleaning, replacement, lost copies, content updates and end-of-life require site-specific obligations and uncertainty. Collect future maintenance in the owning medium/circulation/asset protocol and retirement in cp_retirement. For evidenced durable-cohort retirement, pair future original obligation T0 with an independent lifetime responsibility capacity C_T, allocate to all responsible duty/non-rental/failed/idle beneficiaries before Q, and disclose past postings; remaining obligations pair only with matching remaining responsibility capacity. Do not assign all retirement to the period of dispatch. Actual treatment replaces the same cohort scenario or a versioned delta, never adds a second whole burden. Upstream datasets may be already expanded; preserve their basis rather than expanding again.\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 302
+              line: 9
+              column: 1
+            end:
+              offset: 362
+              line: 9
+              column: 61
+          text: "# Leasing or rental services concerning videotapes and disks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7525
+              line: 64
+              column: 1
+            end:
+              offset: 7546
+              line: 64
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_75315"
+      family: "allocation"
+      span:
+        start:
+          offset: 75315
+          line: 1177
+          column: 1
+        end:
+          offset: 82040
+          line: 1193
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\ncapital_phase is an authored native-quantity accounting rule, not a source empirical formula. For each exact medium, case or asset, retain original quantity N0 (items or original floor m2), prior postings and original service capacity. At phase opening freeze residual fraction f_p and remaining capacity C_p together. Native attributable B_a=N0*f_p*d_a/C_p, where d_a is the target share of finite evidenced copy-hours, resource-hours or original-area-hours. N0>0, C_p>0, 0<=f_p<=1; all d are finite nonnegative, each d<=C_p and sum of current phase d<=C_p. Include all users, failed and idle capacity; do not redistribute idle to successful Q covertly. At revision subtract only current-phase postings from the phase-opening residual; freeze the new residual and matching remaining capacity together or consistently restate all affected history. At retirement the old phase residual includes every current-phase allocation. Whole-history postings plus residual equal N0; no negative remainder, default useful life, default mass or re-purchase at every issue. Never derive N0 from an environmental vector. Supplier manufacture vector reference R_a is original asset quantity, not an attributed quantity; B_a and R_a have matching units.\n\nSubdivide direct activities before allocating a shared native pool X. Direct/already attributed X bypasses another share. For positive X use B=X*d_target/sum(d_all), with complete finite nonnegative causal drivers including other products, failed work and idle provision; sum(d_all)>0 and target<=sum(d_all). Evidenced zero pools bypass division; unknown positive pools remain gaps. Resource-time for server reservations, occupied area-time for premises and recorded task time for repair are possible different drivers, not interchangeable defaults. Monetary rental revenue is not a universal physical allocator. Purchased subhire, premises or hosting native B is measured actual service, never an owned-asset fraction; do not add owned manufacture/electricity over the same supplier-inclusive duty slice.\n\nSelected normalization order: FIRST build disjoint attributable native totals B, THEN divide once by Q, THEN expand each purchased product or actual owned-treatment service j as I_j=(B_j/Q)*(I_supplier,j/R_j), with positive finite compatible supplier R_j. Thus a 24-hour purchased rental package R=24 h stays 24 h; the selected one-hour output never changes supplier R to 1. I_j is an expanded environmental vector and cannot re-enter B. Direct collected elementary quantities E use E/Q without supplier expansion. An inherited attributable expanded total H uses H/Q; an inherited compatible already-normalized vector is retained unchanged, with no second Q or supplier expansion. Waste dispatch is a custody ledger, not an extra environmental vector. Final I is the sum of these disjoint product expansions, treatment expansions, E/Q and the stated inherited vectors; exclude the reference output, unexpanded waste dispatch and internal transfers.\n\nCollect serial/cohort opening, receipts, issue, paired return, replacement, loss, dispatch and closing stocks. Reusable original medium supply is capital_phase, not gross issue. Consumables reconcile opening/receipts/returns/use/irreversible loss/closing and prior upstream-posting state per child lot: post previously unposted consumed and irreversible discarded mass once, never issue mass plus unused return credit. Optical disc dusting/inspection and videotape specialist care are format-specific; the LOC source establishes care distinctions only, not a mandatory cleaning recipe or solvent default. Any actual cleaning chemical, component, air-can propellant or release needs its own chemically specific card and evidence; none may be hidden inside water or zero by omission.\n\nUse measured waste dispatch W_out as primary custody quantity; reconcile W_gen+W_open=W_out+W_close+other evidenced transfers without adjusting W_out twice. Treatment T_done is separately evidenced and may differ from dispatch. The cards below are conditional authored candidate technologies, not verified available routes: match actual medium composition, moisture, acceptance, recovery cut and supplier residues. One owner expands treatment once; supplier-contained electricity, recycling residues and final disposal are not added again. Uncovered residuals require specific added cards and fate evidence. Pending T is an explicit gap or tagged scenario, replaced upon actual evidence. No automatic recycling credit, assumed incineration or default landfill. Loss of a copy is not proof of air emission or known disposal.\n\nFor admitted digital rental or the booking system, measure reserved and busy/idle resource intervals separately. Integrate seconds/(3600 s/h); storage uses bytes/10^9 times elapsed hours for GB h (GiB=2^30 bytes); traffic uses bytes/10^9 for GB with ingress/egress and repeated downloads scoped once. Actual calendar billing endpoints include leap days; no fixed 365-day year. Zero traffic can retain real reserved resource burden. Do not treat a financial discount as reservation. Purchased supplier-inclusive hosting/network paths exclude duplicate owned hardware, electricity and PUE; a bare IT meter needs evidenced additional cooling and infrastructure. SCI supports software energy/embodied and reserved-capacity distinctions only; its carbon score and illustrative factors are not a supplier inventory or full category LCA.\n\nOperational cleaning treatment follows operational_treatment, not capital_phase or durable lifetime capacity. For each generating activity/lot g retain generation period and matching reference Q_g, attribution state, treatment already posted and scenario version. An already-attributed current operational amount uses native B_g=T_done,g directly; a genuinely shared treatment pool uses its complete compatible causal denominator once, then bypasses another share. Current-period Q includes only that period's generation responsibility. Earlier-period stored waste remains linked to its originating activity and Q_g: actual treatment replaces its previous scenario through a versioned native/vector delta in the original generation study or a separately disclosed prior-period correction, never an added burden divided by current Q. If no prior treatment was posted, disclose the missing original obligation and revise that original cohort; dispatch in the current period cannot transfer responsibility. A prospective recurring cleaning scenario uses its matching projected generating activity and Q_g; it cannot borrow media/case lifetime C_T. Keep physically untreated balances as pending; missing treatment evidence does not prove completion.\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 302
+              line: 9
+              column: 1
+            end:
+              offset: 362
+              line: 9
+              column: 61
+          text: "# Leasing or rental services concerning videotapes and disks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 75315
+              line: 1177
+              column: 1
+            end:
+              offset: 75355
+              line: 1177
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_122306"
+      family: "validation"
+      span:
+        start:
+          offset: 122306
+          line: 1251
+          column: 1
+        end:
+          offset: 122877
+          line: 1255
+          column: 1
+      markdown: "## 9. Validation Rules\n\nReject incomplete qualifiers, unknown Q, unsupported service/count conversion, overlapping incompatible copy promises, supplier R<=0, mixed native/vector units, double attribution/normalization, phase residual/capacity mismatch, unpaired future obligations, untracked content creation, and duplicate treatment. Check each conditional occurrence and exact row identity; report evidence gaps, skipped checks and uncertainty. A finite structural/measurement check does not scientifically approve this methodology or establish full TIDAS validation.\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 302
+              line: 9
+              column: 1
+            end:
+              offset: 362
+              line: 9
+              column: 61
+          text: "# Leasing or rental services concerning videotapes and disks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 122306
+              line: 1251
+              column: 1
+            end:
+              offset: 122328
+              line: 1251
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "system_boundary_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_7525"
+      source_span:
+        start:
+          offset: 8352
+          line: 78
+          column: 1
+        end:
+          offset: 9247
+          line: 78
+          column: 896
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "system_boundary_rule_2"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_7525"
+      source_span:
+        start:
+          offset: 9249
+          line: 80
+          column: 1
+        end:
+          offset: 10218
+          line: 80
+          column: 970
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_75315"
+      source_span:
+        start:
+          offset: 75357
+          line: 1179
+          column: 1
+        end:
+          offset: 76594
+          line: 1179
+          column: 1238
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_rule_2"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_75315"
+      source_span:
+        start:
+          offset: 76596
+          line: 1181
+          column: 1
+        end:
+          offset: 77401
+          line: 1181
+          column: 806
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_rule_3"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_75315"
+      source_span:
+        start:
+          offset: 77403
+          line: 1183
+          column: 1
+        end:
+          offset: 78351
+          line: 1183
+          column: 949
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_rule_4"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_75315"
+      source_span:
+        start:
+          offset: 78353
+          line: 1185
+          column: 1
+        end:
+          offset: 79134
+          line: 1185
+          column: 782
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocation_rule_5"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_75315"
+      source_span:
+        start:
+          offset: 79136
+          line: 1187
+          column: 1
+        end:
+          offset: 79959
+          line: 1187
+          column: 824
+    - pointer: "/allocation_rules/5"
+      rule_id: "allocation_rule_6"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_75315"
+      source_span:
+        start:
+          offset: 79961
+          line: 1189
+          column: 1
+        end:
+          offset: 80791
+          line: 1189
+          column: 831
+    - pointer: "/allocation_rules/6"
+      rule_id: "allocation_rule_7"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_75315"
+      source_span:
+        start:
+          offset: 80793
+          line: 1191
+          column: 1
+        end:
+          offset: 82038
+          line: 1191
+          column: 1246
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_122306"
+      source_span:
+        start:
+          offset: 122330
+          line: 1253
+          column: 1
+        end:
+          offset: 122875
+          line: 1253
+          column: 546
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7525"
+      source_span:
+        start:
+          offset: 7525
+          line: 64
+          column: 1
+        end:
+          offset: 7546
+          line: 64
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7525"
+      source_span:
+        start:
+          offset: 7574
+          line: 68
+          column: 1
+        end:
+          offset: 8349
+          line: 75
+          column: 126
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_75315"
+      source_span:
+        start:
+          offset: 75315
+          line: 1177
+          column: 1
+        end:
+          offset: 75355
+          line: 1177
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_122306"
+      source_span:
+        start:
+          offset: 122306
+          line: 1251
+          column: 1
+        end:
+          offset: 122328
+          line: 1251
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3774a145f40c23267c61446ca5bb4b164ec44960b0ca2dfbf71c0ee038e7259f"
+  generated_content_sha256: "sha256:176b3cfe08f0239aab3bafa527835840b24f4217367dc876ec44787621fb1904"

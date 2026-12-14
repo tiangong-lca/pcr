@@ -1,10 +1,2329 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "73240"
-  title: "Leasing or rental services concerning pleasure and leisure equipment"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.leasing-or-rental-services-without-operator.leasing-or-rental-services-concerning-pleasure-and-leisure-equipment"
+  classification_refs: "CPC3.0:73240"
+  covered_products: "Leisure bicycles; snow skis; ice skates; gliders; hang gliders; watersport equipment; canoes; sailboats; other pleasure boats; golf, field-game and racquet equipment; saddle horses; camping gear and functionally matching configurations across providers"
+  excluded_products: "Pure financial leasing; transport equipment operated by supplier; instruction/guided recreation and admission; unrelated household goods; unrelated independent customer activity"
+  representative_product: "One-hour qualified rental duty for one specified usable leisure-equipment configuration or suitable saddle horse; no brand/model restriction"
+  production_route: "Owned asset or purchased compatible subrental; handover, availability, return, maintenance and disjoint lifecycle responsibility; animal biological care separately"
+  market_state: "Reusable leisure goods and living saddle horses supplied without operator under declared capacity, quality and duty terms"
+functional_unit:
+  what: "Maintain contracted availability of one specified usable equipment configuration or one suitable saddle horse without operator for its declared leisure function"
+  how_much: "One service item comprising exactly1 h of fulfilled duty, of declared capacity; multi-object packages explicitly identify each independent duty"
+  how_well: "Actual declared function, size, capacity, condition and suitability; required availability excludes failed/suspended duty; no universal cross-stratum equivalence"
+  how_long_or_cycle: "Exactly3600 elapsed s per service item; collect half-open[start,end) timestamps, timezone and actual calendar/leap dates, clip to observation window. Calendar days/months/years convert through actual elapsed seconds, never fixed365/30 by default."
+  reference_flow_link: "reference_service"
+system_boundary:
+  rules:
+    - rule_id: b_scope
+      applies_to: "All rental strata"
+      rule: "Cover cross-provider operational leasing without operator of all listed leisure strata. Keep bicycles, skis/skates, gliders/hang gliders, water-sport gear, canoes/sailboats/motor pleasure boats, field/racquet/golf sport equipment, saddle horses and camping equipment explicit. Additional real configurations need function-specific cards and evidence; no assumed zero. Exclude pure financial leasing, operator-led transport, instruction/admission and independent unrelated customer activity as separate products."
+      source_ids:
+        - unsd-cpc3-2025
+    - rule_id: b_life
+      applies_to: "Lifecycle and ownership"
+      rule: "Keep original manufactured/animal growth, current care and future maintenance/retirement/treatment obligations disjoint. A prospective lifecycle result includes each evidenced allocated native future obligation B_o/R_o*V_o as an explicitly tagged scenario, or reports its missing magnitude/technology as a gap. Current-only observed results disclose uncovered future scope. Operational later treatment is attributed to the generating-job ledger and Q_g; durable/animal lifecycle treatment and prospective maintenance follow original native obligations with original beneficiaries, capacities and prior/phase postings, never whole final-period quantities/current Q. Actual settlement replaces that same scope scenario through versioned restatement or beneficiary-allocated delta. No current consumed-input card or supplier-contained phase duplicates a settled obligation."
+      source_ids:
+        - ghg-product-2011
+        - lardoux-equine-2026
+    - rule_id: b_bio
+      applies_to: "Saddle horses"
+      rule: "A horse is a living service provider, never generic manufactured equipment. Record animal identity, birth/growth/entry/exit/retirement, all responsible keepers and services, actual diet including grazing, drinking, bedding, veterinary medicines/procedures, farrier work, stables/paddocks, enteric emissions, manure excretion/storage/grazing fate and eventual animal fate. Earlier unknown careers or later transfers retain gaps and burden receipts; sale is not an automatic burden reset or meat allocation. The French case does not justify omitted culling, heavy metals, life years, diet defaults or competition-hour conversion."
+      source_ids:
+        - lardoux-equine-2026
+    - rule_id: b_occurrence
+      applies_to: "Conditional operation"
+      rule: "Declare electric, human/wind-powered and actual combustion configurations separately. Motorboat, powered glider, launch/tow and camping fuel use require actual specific fuel and engine/tow responsibility. Human-powered or sail-only absence requires evidence; necessary launch, charging, rescue standby and repairs remain. Add each actual battery chemistry, refrigerant, exhaust substance, spill, plastic/composite waste, feed/medicine, land/water intervention and treatment residue as a specific card or unresolved gap before claiming completeness. Neither unknown disposal nor unknown emissions means landfill or zero."
+      source_ids:
+        - unsd-cpc3-2025
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Original manufactured equipment/infrastructure and animal birth/growth inputs, with receipts for previously allocated burdens and actual retained future obligations"
+  starting_condition_role: "Collection and upstream interface, not a burden-free rental handover"
+  product_classification_scope: "CPC3.0:73240"
+  recursive_input_rule: "Compatible purchased rental is native service B with supplier reference R and verified stage coverage; stop recursion at that supplier boundary and do not add its contained owned assets or energy"
+  upstream_dataset_requirement: "Function/configuration-, region-, time-, technology- and original-reference-compatible expanded supplier datasets; exact unresolved identities/scope remain gaps"
+  disclosure: "Report all strata selected/excluded, ownership/biological responsibility, observed/completed/prospective horizon, source limits, pending treatment and future uncertainty"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "One-hour qualified leisure-equipment rental duty"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "functional stratum and exact equipment or animal configuration"
+    - "promised duty and physical asset identifiers"
+    - "capacity and rider suitability and safety condition"
+    - "actual maintained availability intervals and observation window"
+    - "operating and fuel and biological care responsibility"
+    - "owned or purchased subrental scope"
+    - "period or completed or prospective lifecycle basis"
+    - "manufacture and growth and retirement burden boundary"
+    - "maintenance and transport and treatment coverage"
+    - "supplier reference units and uncertainty"
+reference_flows:
+  []
+measurement_rules:
+  - id: m_duty
+    applies_to: "Reference output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Q from disjoint compatible maintained duty intervals; seconds/(3600s/h)/(1h/item), not staff hours or animal days. Same duty substitutions union once."
+  - id: m_units
+    applies_to: "Native inputs and supplier references"
+    required_property_ref:
+      name: "Actual compatible property"
+      uuid: ""
+    required_unit: "kg; MJ; Item(s); t km; vehicle km; passenger km"
+    rule: "Declare every original unit and positive R, exact conversion and actual dimensions. Wet feed, dry matter and contained N/C differ; no generic count-to-mass/time equivalence. No universal asset mass or useful life."
+process_map:
+  - id: p_service
+    name: "Rental duty fulfilment"
+    inclusion: "required"
+    inclusion_condition: "Every dataset"
+    role: "Reference output and purchased subrental"
+    quantitative_reference: "Q service items"
+  - id: p_assets
+    name: "Manufactured equipment and infrastructure"
+    inclusion: "conditional"
+    inclusion_condition: "Actual owned manufactured assets"
+    role: "Allocated native original-asset quantities"
+    quantitative_reference: "Original asset amount"
+  - id: p_ops
+    name: "Operation, cleaning and maintenance"
+    inclusion: "required"
+    inclusion_condition: "Actual responsibility and occurrence"
+    role: "Purchased inputs and direct releases"
+    quantitative_reference: "Attributable native quantities"
+  - id: p_equine
+    name: "Saddle-horse biological lifecycle and care"
+    inclusion: "conditional"
+    inclusion_condition: "Saddle-horse rental"
+    role: "Biological inputs, phases and direct emissions"
+    quantitative_reference: "Attributable animal-phase quantities"
+  - id: p_logistics
+    name: "Delivery, retrieval and necessary participant travel"
+    inclusion: "conditional"
+    inclusion_condition: "Actual attributable movement"
+    role: "Disjoint loaded, empty and passenger movement"
+    quantitative_reference: "t km, vehicle km or passenger km"
+  - id: p_waste
+    name: "Waste custody and actual treatment"
+    inclusion: "conditional"
+    inclusion_condition: "Actual waste and responsibility"
+    role: "Dispatch ledger and separate treatment owner"
+    quantitative_reference: "Dispatched and treated kg separately"
+process_inventory:
+  - id: p_service
+    label: "Rental duty fulfilment"
+    inputs:
+      product:
+        - row_id: subrental
+          role: "One-hour qualified leisure-equipment subrental duty"
+          name: "One-hour qualified leisure-equipment subrental duty"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Purchased compatible duty; excludes owned manufacture for the same duty slice."
+          amount:
+            expression: "B is purchased fulfilled h/(1 h/item), not Q and not asset count. Supplier reference R is native service items with exact stratum and duration. A 6 h supplier package has R=6 one-hour items, not R=1. Expand B/R then divide by Q once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_service
+              source_ids:
+                - unsd-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_subrental)"
+                upper: "max(H_subrental)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for subrental"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_service
+          role: "One-hour qualified leisure-equipment rental duty"
+          name: "One-hour qualified leisure-equipment rental duty"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "The selected functional stratum only."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_service
+              source_ids:
+                - unsd-cpc3-2025
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_assets
+    label: "Manufactured equipment and infrastructure"
+    inputs:
+      product:
+        - row_id: asset_bicycle
+          role: "Leisure bicycle"
+          name: "Leisure bicycle"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_skis
+          role: "Pair of snow skis"
+          name: "Pair of snow skis"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_skates
+          role: "Pair of ice skates"
+          name: "Pair of ice skates"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_glider
+          role: "Glider"
+          name: "Glider"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_hangglider
+          role: "Hang glider"
+          name: "Hang glider"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_surfboard
+          role: "Surfboard"
+          name: "Surfboard"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_waterski
+          role: "Water ski"
+          name: "Water ski"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_waterski)"
+                upper: "max(H_asset_waterski)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_waterski"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_canoe
+          role: "Canoe"
+          name: "Canoe"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_sailboat
+          role: "Sailboat"
+          name: "Sailboat"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_motorboat
+          role: "Motor pleasure boat"
+          name: "Motor pleasure boat"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_golfclub
+          role: "Golf club"
+          name: "Golf club"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_racquet
+          role: "Tennis racquet"
+          name: "Tennis racquet"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_football
+          role: "Association football"
+          name: "Association football"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_tent
+          role: "Camping tent"
+          name: "Camping tent"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_sleepingbag
+          role: "Sleeping bag"
+          name: "Sleeping bag"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_sleepingbag)"
+                upper: "max(H_asset_sleepingbag)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_sleepingbag"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_saddle
+          role: "Riding saddle"
+          name: "Riding saddle"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_stable
+          role: "Stable building"
+          name: "Stable building"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_depot
+          role: "Rental depot building"
+          name: "Rental depot building"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "When this exact owned asset occurs; supplier scope and original dimensions must match."
+          amount:
+            expression: "Native B=N0*f_phase*d_target/C_phase from cp_assets; N0 is the original supplier-compatible asset quantity, never an environmental vector. Expand B/R times the original asset supplier vector, then divide once by Q. Do not repeat subrental or included components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: reusable_groundsheet
+          role: "Woven polyester ground-protection fabric"
+          name: "Woven polyester ground-protection fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only an actual reusable groundsheet material lot, with evidenced absence when not used. This is not a repair patch."
+          amount:
+            expression: "Conditional reusable ground-protection fabric, distinct from irreversibly consumed polyester repair patches in fabric. cp_assets records original lot N0 kg and original supplier R kg, physical sheet dimensions/material, original capacity and prior postings; freeze remaining fraction f_phase with independently evidenced remaining compatible reuse capacity C_phase. Native B=N0*f_phase*d_target/C_phase; disjoint target/others/idle exhaust C_phase, finite0<=d<=C. Expand original manufacture B/R*V before matched Q once. Record storage, movement, damage and retirement; repeated deployment is not new consumed supply, and the same kg never appears on fabric. No reuse life/capacity is assumed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_ops
+    label: "Operation, cleaning and maintenance"
+    inputs:
+      product:
+        - row_id: electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Mandatory quantity derivation: Convert actual raw records to the stated native unit, then directly attribute or share once using a complete nonnegative physical driver. New upstream B includes ONLY previously unposted consumed child mass plus previously unposted irreversible loss/discard child mass. Exclude previously posted consumed/lost material from new manufacture; Distinguish upstream posting from service normalization: an existing unnormalized vector still attached to stock transfers once with its child lot into matching J_inherited_total and receives its first division by matched Q through c_expand. An already normalized J_inherited_per_item is retained without another Q division only when function/unit/reference match. A receipt already charged to final beneficiaries is not counted again; preserve or consistently restate it. No new manufacture is created by carrying a vector. Opening/receipt/return/closing/paired-transfer and each child prior-posting state must reconcile. Unused returns are deducted once, never a second supply credit. For electricity use actual attributable metered MJ rather than material-stock arithmetic. Expand compatible new-supply B/R then divide once by its matched generating/service Q. Actual maintenance that settles maintenance_chain_obligation is excluded here for the same scope. Original collection and normalization context: per declared reference flow Only actual compatible input; engine fuels require actual equipment, fuel grade and operating responsibility; other fuels/materials require separate specific cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ops
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_electricity)"
+                upper: "max(H_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Convert actual raw records to the stated native unit, then directly attribute or share once using a complete nonnegative physical driver. New upstream B includes ONLY previously unposted consumed child mass plus previously unposted irreversible loss/discard child mass. Exclude previously posted consumed/lost material from new manufacture; Distinguish upstream posting from service normalization: an existing unnormalized vector still attached to stock transfers once with its child lot into matching J_inherited_total and receives its first division by matched Q through c_expand. An already normalized J_inherited_per_item is retained without another Q division only when function/unit/reference match. A receipt already charged to final beneficiaries is not counted again; preserve or consistently restate it. No new manufacture is created by carrying a vector. Opening/receipt/return/closing/paired-transfer and each child prior-posting state must reconcile. Unused returns are deducted once, never a second supply credit. For electricity use actual attributable metered MJ rather than material-stock arithmetic. Expand compatible new-supply B/R then divide once by its matched generating/service Q. Actual maintenance that settles maintenance_chain_obligation is excluded here for the same scope. Original collection and normalization context: per declared reference flow Only actual compatible input; engine fuels require actual equipment, fuel grade and operating responsibility; other fuels/materials require separate specific cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ops
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water)"
+                upper: "max(H_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: soda
+          role: "Sodium carbonate"
+          name: "Sodium carbonate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Convert actual raw records to the stated native unit, then directly attribute or share once using a complete nonnegative physical driver. New upstream B includes ONLY previously unposted consumed child mass plus previously unposted irreversible loss/discard child mass. Exclude previously posted consumed/lost material from new manufacture; Distinguish upstream posting from service normalization: an existing unnormalized vector still attached to stock transfers once with its child lot into matching J_inherited_total and receives its first division by matched Q through c_expand. An already normalized J_inherited_per_item is retained without another Q division only when function/unit/reference match. A receipt already charged to final beneficiaries is not counted again; preserve or consistently restate it. No new manufacture is created by carrying a vector. Opening/receipt/return/closing/paired-transfer and each child prior-posting state must reconcile. Unused returns are deducted once, never a second supply credit. For electricity use actual attributable metered MJ rather than material-stock arithmetic. Expand compatible new-supply B/R then divide once by its matched generating/service Q. Actual maintenance that settles maintenance_chain_obligation is excluded here for the same scope. Original collection and normalization context: per declared reference flow Only actual compatible input; engine fuels require actual equipment, fuel grade and operating responsibility; other fuels/materials require separate specific cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ops
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_soda)"
+                upper: "max(H_soda)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for soda"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: gasoline
+          role: "Motor gasoline"
+          name: "Motor gasoline"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Convert actual raw records to the stated native unit, then directly attribute or share once using a complete nonnegative physical driver. New upstream B includes ONLY previously unposted consumed child mass plus previously unposted irreversible loss/discard child mass. Exclude previously posted consumed/lost material from new manufacture; Distinguish upstream posting from service normalization: an existing unnormalized vector still attached to stock transfers once with its child lot into matching J_inherited_total and receives its first division by matched Q through c_expand. An already normalized J_inherited_per_item is retained without another Q division only when function/unit/reference match. A receipt already charged to final beneficiaries is not counted again; preserve or consistently restate it. No new manufacture is created by carrying a vector. Opening/receipt/return/closing/paired-transfer and each child prior-posting state must reconcile. Unused returns are deducted once, never a second supply credit. For electricity use actual attributable metered MJ rather than material-stock arithmetic. Expand compatible new-supply B/R then divide once by its matched generating/service Q. Actual maintenance that settles maintenance_chain_obligation is excluded here for the same scope. Original collection and normalization context: per declared reference flow Only actual compatible input; engine fuels require actual equipment, fuel grade and operating responsibility; other fuels/materials require separate specific cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ops
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_gasoline)"
+                upper: "max(H_gasoline)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for gasoline"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: diesel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Convert actual raw records to the stated native unit, then directly attribute or share once using a complete nonnegative physical driver. New upstream B includes ONLY previously unposted consumed child mass plus previously unposted irreversible loss/discard child mass. Exclude previously posted consumed/lost material from new manufacture; Distinguish upstream posting from service normalization: an existing unnormalized vector still attached to stock transfers once with its child lot into matching J_inherited_total and receives its first division by matched Q through c_expand. An already normalized J_inherited_per_item is retained without another Q division only when function/unit/reference match. A receipt already charged to final beneficiaries is not counted again; preserve or consistently restate it. No new manufacture is created by carrying a vector. Opening/receipt/return/closing/paired-transfer and each child prior-posting state must reconcile. Unused returns are deducted once, never a second supply credit. For electricity use actual attributable metered MJ rather than material-stock arithmetic. Expand compatible new-supply B/R then divide once by its matched generating/service Q. Actual maintenance that settles maintenance_chain_obligation is excluded here for the same scope. Original collection and normalization context: per declared reference flow Only actual compatible input; engine fuels require actual equipment, fuel grade and operating responsibility; other fuels/materials require separate specific cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ops
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel)"
+                upper: "max(H_diesel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: oil
+          role: "Lubricating oil"
+          name: "Lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Convert actual raw records to the stated native unit, then directly attribute or share once using a complete nonnegative physical driver. New upstream B includes ONLY previously unposted consumed child mass plus previously unposted irreversible loss/discard child mass. Exclude previously posted consumed/lost material from new manufacture; Distinguish upstream posting from service normalization: an existing unnormalized vector still attached to stock transfers once with its child lot into matching J_inherited_total and receives its first division by matched Q through c_expand. An already normalized J_inherited_per_item is retained without another Q division only when function/unit/reference match. A receipt already charged to final beneficiaries is not counted again; preserve or consistently restate it. No new manufacture is created by carrying a vector. Opening/receipt/return/closing/paired-transfer and each child prior-posting state must reconcile. Unused returns are deducted once, never a second supply credit. For electricity use actual attributable metered MJ rather than material-stock arithmetic. Expand compatible new-supply B/R then divide once by its matched generating/service Q. Actual maintenance that settles maintenance_chain_obligation is excluded here for the same scope. Original collection and normalization context: per declared reference flow Only actual compatible input; engine fuels require actual equipment, fuel grade and operating responsibility; other fuels/materials require separate specific cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ops
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_oil)"
+                upper: "max(H_oil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for oil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: chain
+          role: "Steel bicycle chain"
+          name: "Steel bicycle chain"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Convert actual raw records to the stated native unit, then directly attribute or share once using a complete nonnegative physical driver. New upstream B includes ONLY previously unposted consumed child mass plus previously unposted irreversible loss/discard child mass. Exclude previously posted consumed/lost material from new manufacture; Distinguish upstream posting from service normalization: an existing unnormalized vector still attached to stock transfers once with its child lot into matching J_inherited_total and receives its first division by matched Q through c_expand. An already normalized J_inherited_per_item is retained without another Q division only when function/unit/reference match. A receipt already charged to final beneficiaries is not counted again; preserve or consistently restate it. No new manufacture is created by carrying a vector. Opening/receipt/return/closing/paired-transfer and each child prior-posting state must reconcile. Unused returns are deducted once, never a second supply credit. For electricity use actual attributable metered MJ rather than material-stock arithmetic. Expand compatible new-supply B/R then divide once by its matched generating/service Q. Actual maintenance that settles maintenance_chain_obligation is excluded here for the same scope. Original collection and normalization context: per declared reference flow Only actual compatible input; engine fuels require actual equipment, fuel grade and operating responsibility; other fuels/materials require separate specific cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ops
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_chain)"
+                upper: "max(H_chain)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for chain"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: fabric
+          role: "Polyester tent repair fabric"
+          name: "Polyester tent repair fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Convert actual raw records to the stated native unit, then directly attribute or share once using a complete nonnegative physical driver. New upstream B includes ONLY previously unposted consumed child mass plus previously unposted irreversible loss/discard child mass. Exclude previously posted consumed/lost material from new manufacture; Distinguish upstream posting from service normalization: an existing unnormalized vector still attached to stock transfers once with its child lot into matching J_inherited_total and receives its first division by matched Q through c_expand. An already normalized J_inherited_per_item is retained without another Q division only when function/unit/reference match. A receipt already charged to final beneficiaries is not counted again; preserve or consistently restate it. No new manufacture is created by carrying a vector. Opening/receipt/return/closing/paired-transfer and each child prior-posting state must reconcile. Unused returns are deducted once, never a second supply credit. For electricity use actual attributable metered MJ rather than material-stock arithmetic. Expand compatible new-supply B/R then divide once by its matched generating/service Q. Actual maintenance that settles maintenance_chain_obligation is excluded here for the same scope. Original collection and normalization context: per declared reference flow Only irreversibly incorporated polyester repair patches for an identified repair job. Repeated-use ground-protection fabric belongs exclusively to reusable_groundsheet/cp_assets, never this consumption card. Only actual compatible input; engine fuels require actual equipment, fuel grade and operating responsibility; other fuels/materials require separate specific cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ops
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_fabric)"
+                upper: "max(H_fabric)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for fabric"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: epoxy
+          role: "Epoxy repair resin"
+          name: "Epoxy repair resin"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Convert actual raw records to the stated native unit, then directly attribute or share once using a complete nonnegative physical driver. New upstream B includes ONLY previously unposted consumed child mass plus previously unposted irreversible loss/discard child mass. Exclude previously posted consumed/lost material from new manufacture; Distinguish upstream posting from service normalization: an existing unnormalized vector still attached to stock transfers once with its child lot into matching J_inherited_total and receives its first division by matched Q through c_expand. An already normalized J_inherited_per_item is retained without another Q division only when function/unit/reference match. A receipt already charged to final beneficiaries is not counted again; preserve or consistently restate it. No new manufacture is created by carrying a vector. Opening/receipt/return/closing/paired-transfer and each child prior-posting state must reconcile. Unused returns are deducted once, never a second supply credit. For electricity use actual attributable metered MJ rather than material-stock arithmetic. Expand compatible new-supply B/R then divide once by its matched generating/service Q. Actual maintenance that settles maintenance_chain_obligation is excluded here for the same scope. Original collection and normalization context: per declared reference flow Only actual compatible input; engine fuels require actual equipment, fuel grade and operating responsibility; other fuels/materials require separate specific cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ops
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_epoxy)"
+                upper: "max(H_epoxy)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for epoxy"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: maintenance_chain_obligation
+          role: "Steel bicycle chain"
+          name: "Steel bicycle chain"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Conditional original native future replacement-chain obligation O0 kg for identified owned bicycle cohort; establish actual chain specification, evidential replacement schedule and compatible supplier R, not a default service life. Freeze remaining f_m and independently justified remaining lifetime-beneficiary capacity C_m with prior/current phase postings; native B=O0*f_m*d_target/C_m, original O0,R,C_m>0 and finite0<=f_m<=1 and0<=d_target<=C_m; all beneficiaries/idle partition C_m. Sum B=O0*f_m; f_next=f_m-sum current-phase B/O0, subtracting only postings since this phase opening. Before fulfilment enter B/R*V as explicitly prospective in c_expand under its original matched Q_g; after settlement the allocated actual amount belongs to the actual maintenance-obligation term, replacing its prospective scope. Actual replacement child lots settle the same obligation ID/scope by versioned restatement or allocated delta; do not also post these kg on chain. Previously posted physical child stock does not create new supply. Supplier-contained maintenance is excluded. Unknown schedule/mass/reference/capacity remains an explicit gap; no invented zero or future default. Original collection and normalization context: per declared reference flow Conditional specific future chain replacement obligation; mutually exclusive with the actual chain card for identical settled scope. Other future maintenance materials require their own specific rows."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_maintenance_chain_obligation)"
+                upper: "max(H_maintenance_chain_obligation)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for maintenance_chain_obligation"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: combustion_co2
+          role: "Carbon dioxide, fossil, to air"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only direct release with unique animal/engine, event, compartment and phase owner; enteric and manure events are disjoint."
+          amount:
+            expression: "B is independently measured release or an explicitly validated applicable model result in kg substance, attributed once; B/Q directly, no supplier expansion. CO2 calculated from carbon actually oxidized to CO2 times44/12 only after separate CH4/CO/other-carbon, residue and capture reconciliation; measured net exhaust has no second subtraction. Equine numerical models/factors require separate original verification; no IPCC/Vermorel factor is adopted here."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ops
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_combustion_co2)"
+                upper: "max(H_combustion_co2)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for combustion_co2"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: p_equine
+    label: "Saddle-horse biological lifecycle and care"
+    inputs:
+      product:
+        - row_id: hay
+          role: "Meadow hay"
+          name: "Meadow hay"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: For stored feed, bedding and new horseshoe material, new upstream B includes ONLY previously unposted consumed child mass plus previously unposted irreversible loss/discard child mass. Reconcile actual wet/dry unit conversion, opening/received/returned/closing/paired transfers, and each child prior-posting and original attribution receipt in cp_equine; unused returns are deducted once with no extra credit. Previously posted opening stock consumed now creates no new supply: distinguish upstream posting from service normalization. An existing unnormalized stock-attached vector transfers once with its child lot into matching J_inherited_total and receives its first matched-Q division through c_expand. An already normalized J_inherited_per_item has no further Q division only if function/unit/reference match. A receipt already charged to final beneficiaries is not counted again; preserve or consistently restate it. No carried vector creates new manufacture. Do not book a reused shoe as new steel; an actual repeated-use shoe allocation needs its own specific native-phase row/protocol or an explicit gap. Expand new-supply B/R then divide once by the matching service/generating Q. Original collection and normalization context: per declared reference flow Actual animal, diet, phase and responsibility; other feeds, medicines and procedures need separate named cards and measured quantities."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges: []
+        - row_id: oats
+          role: "Oat grain feed"
+          name: "Oat grain feed"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: For stored feed, bedding and new horseshoe material, new upstream B includes ONLY previously unposted consumed child mass plus previously unposted irreversible loss/discard child mass. Reconcile actual wet/dry unit conversion, opening/received/returned/closing/paired transfers, and each child prior-posting and original attribution receipt in cp_equine; unused returns are deducted once with no extra credit. Previously posted opening stock consumed now creates no new supply: distinguish upstream posting from service normalization. An existing unnormalized stock-attached vector transfers once with its child lot into matching J_inherited_total and receives its first matched-Q division through c_expand. An already normalized J_inherited_per_item has no further Q division only if function/unit/reference match. A receipt already charged to final beneficiaries is not counted again; preserve or consistently restate it. No carried vector creates new manufacture. Do not book a reused shoe as new steel; an actual repeated-use shoe allocation needs its own specific native-phase row/protocol or an explicit gap. Expand new-supply B/R then divide once by the matching service/generating Q. Original collection and normalization context: per declared reference flow Actual animal, diet, phase and responsibility; other feeds, medicines and procedures need separate named cards and measured quantities."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges: []
+        - row_id: grazing
+          role: "Fresh grazed pasture grass"
+          name: "Fresh grazed pasture grass"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual animal, diet, phase and responsibility; other feeds, medicines and procedures need separate named cards and measured quantities."
+          amount:
+            expression: "B is actual previously unposted fresh grass ingested at the disclosed pasture cut, derived from measured/validated intake and moisture for that animal-phase; keep wet kg, DM kg and upstream pasture-production scope explicit. Current grazing has no fictional warehouse opening/return balance; conserved-harvest or stored fodder uses its separate lot card. If pasture-production burden was already posted or is inside a growth/care supplier vector, do not post new supply again; retain the compatible original burden once. Attribute once, expand compatible B/R then divide by matched Q; separately owned pasture manure/soil releases are not part of grass mass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges: []
+        - row_id: drinking
+          role: "Drinking water supplied to saddle horse"
+          name: "Drinking water supplied to saddle horse"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual animal, diet, phase and responsibility; other feeds, medicines and procedures need separate named cards and measured quantities."
+          amount:
+            expression: "B is actual metered or independently validated potable-water withdrawal delivered to the animal, net of separately measured unused return at the same supply cut and with leakage/spillage separately reconciled. Record animal/keeper, meter interval, water source and supplier scope; use water density only with evidence for any volume-to-mass conversion. Directly consumed fresh supply is not a feed-lot stock balance; any actual stored-water tank has opening/receipt/closing/transfer and prior-posting child records. Previously posted or supplier-contained water is not new supply. Attribute once, expand compatible new-supply B/R then divide by matched Q; discharged water and emissions have separate owners."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_drinking)"
+                upper: "max(H_drinking)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for drinking"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: straw
+          role: "Wheat-straw bedding"
+          name: "Wheat-straw bedding"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: For stored feed, bedding and new horseshoe material, new upstream B includes ONLY previously unposted consumed child mass plus previously unposted irreversible loss/discard child mass. Reconcile actual wet/dry unit conversion, opening/received/returned/closing/paired transfers, and each child prior-posting and original attribution receipt in cp_equine; unused returns are deducted once with no extra credit. Previously posted opening stock consumed now creates no new supply: distinguish upstream posting from service normalization. An existing unnormalized stock-attached vector transfers once with its child lot into matching J_inherited_total and receives its first matched-Q division through c_expand. An already normalized J_inherited_per_item has no further Q division only if function/unit/reference match. A receipt already charged to final beneficiaries is not counted again; preserve or consistently restate it. No carried vector creates new manufacture. Do not book a reused shoe as new steel; an actual repeated-use shoe allocation needs its own specific native-phase row/protocol or an explicit gap. Expand new-supply B/R then divide once by the matching service/generating Q. Original collection and normalization context: per declared reference flow Actual animal, diet, phase and responsibility; other feeds, medicines and procedures need separate named cards and measured quantities."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges: []
+        - row_id: horseshoe
+          role: "Steel horseshoe"
+          name: "Steel horseshoe"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: For stored feed, bedding and new horseshoe material, new upstream B includes ONLY previously unposted consumed child mass plus previously unposted irreversible loss/discard child mass. Reconcile actual wet/dry unit conversion, opening/received/returned/closing/paired transfers, and each child prior-posting and original attribution receipt in cp_equine; unused returns are deducted once with no extra credit. Previously posted opening stock consumed now creates no new supply: distinguish upstream posting from service normalization. An existing unnormalized stock-attached vector transfers once with its child lot into matching J_inherited_total and receives its first matched-Q division through c_expand. An already normalized J_inherited_per_item has no further Q division only if function/unit/reference match. A receipt already charged to final beneficiaries is not counted again; preserve or consistently restate it. No carried vector creates new manufacture. Do not book a reused shoe as new steel; an actual repeated-use shoe allocation needs its own specific native-phase row/protocol or an explicit gap. Expand new-supply B/R then divide once by the matching service/generating Q. Original collection and normalization context: per declared reference flow Actual animal, diet, phase and responsibility; other feeds, medicines and procedures need separate named cards and measured quantities."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges: []
+        - row_id: vet
+          role: "Veterinary examination of one saddle horse"
+          name: "Veterinary examination of one saddle horse"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual animal, diet, phase and responsibility; other feeds, medicines and procedures need separate named cards and measured quantities."
+          amount:
+            expression: "B is the actual completed one-animal examination event count. Record the exact procedure and supplier coverage; no event-to-hours equivalence. Do not separately add supplier-contained medicines, horseshoes or travel. Attribute once across actual beneficiaries if shared; expand compatible B/R then divide by Q once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges: []
+        - row_id: farrier
+          role: "Hoof trimming of one saddle horse"
+          name: "Hoof trimming of one saddle horse"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Actual animal, diet, phase and responsibility; other feeds, medicines and procedures need separate named cards and measured quantities."
+          amount:
+            expression: "B is the actual completed one-animal hoof-trimming event count. Record the exact procedure and supplier coverage; no event-to-hours equivalence. Do not separately add supplier-contained medicines, horseshoes or travel. Attribute once across actual beneficiaries if shared; expand compatible B/R then divide by Q once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges: []
+        - row_id: growth
+          role: "Saddle horse at entry into active rental"
+          name: "Saddle horse at entry into active rental"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Only evidenced growth obligation or post-service care obligation assigned to rental; mutually exclusive with the same supplier-contained or directly collected phase."
+          amount:
+            expression: "B=N0*f_bio*d_target/C_bio in animal-phase items, with f_bio the conserved remaining share of the ORIGINAL biological obligation, not an equipment lifetime. C_bio is independently evidenced remaining responsibility capacity across all services and idle responsibility. The growth supplier covers birth/attributed maternal burden to entry; retirement supplier covers actual/prospective post-service care through end-of-life. Expand B/R once and divide by Q once. Unknown history or future care is an explicit gap/scenario, never zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges: []
+        - row_id: retirement
+          role: "Post-service lifetime care of one saddle horse"
+          name: "Post-service lifetime care of one saddle horse"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Only evidenced growth obligation or post-service care obligation assigned to rental; mutually exclusive with the same supplier-contained or directly collected phase."
+          amount:
+            expression: "B=N0*f_bio*d_target/C_bio in animal-phase items, with f_bio the conserved remaining share of the ORIGINAL biological obligation, not an equipment lifetime. C_bio is independently evidenced remaining responsibility capacity across all services and idle responsibility. The growth supplier covers birth/attributed maternal burden to entry; retirement supplier covers actual/prospective post-service care through end-of-life. Expand B/R once and divide by Q once. Unknown history or future care is an explicit gap/scenario, never zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: enteric_ch4
+          role: "Methane, biogenic, to air"
+          name: "Methane, biogenic, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only direct release with unique animal/engine, event, compartment and phase owner; enteric and manure events are disjoint."
+          amount:
+            expression: "B is kg CH4 compound emitted by enteric fermentation of the identified animal in the identified biological phase. Use independently measured enteric release or an independently verified original model with applicable physiology, actual intake and diet data; enteric events exclude manure events. A result reported as kg CH4-C requires a documented molecular conversion to kg CH4, not a CO2 conversion. Exclude enteric release already included in the same growth/care supplier phase. Attribute once and enter B/Q directly with matched phase/service Q; no supplier expansion of this elementary row. Underlying numerical equine models/factors remain unverified here, so unavailable quantities remain explicit gaps, never zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_enteric_ch4)"
+                upper: "max(H_enteric_ch4)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for enteric_ch4"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: manure_ch4
+          role: "Methane, biogenic, to air"
+          name: "Methane, biogenic, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only direct release with unique animal/engine, event, compartment and phase owner; enteric and manure events are disjoint."
+          amount:
+            expression: "B is kg CH4 compound from identified manure events in housing, storage or pasture before the documented custody/treatment cut; assign every stage/event once. Use independent measurement or an independently verified original model matching animal excretion, volatile-solid basis, moisture, storage technology and period. Convert an explicit kg CH4-C result to kg CH4 with a documented molecular conversion, never a carbon-to-CO2 conversion. Exclude enteric events, supplier-contained biological phases and downstream treatment-owned releases. Attribute once, B/Q directly for the matched generating/lifecycle reference, no supplier expansion. Unverified model/factor scope stays a gap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_manure_ch4)"
+                upper: "max(H_manure_ch4)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for manure_ch4"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: manure_n2o
+          role: "Dinitrogen monoxide to air"
+          name: "Dinitrogen monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only direct release with unique animal/engine, event, compartment and phase owner; enteric and manure events are disjoint."
+          amount:
+            expression: "B is kg N2O compound emitted by the identified manure/soil stage before the documented downstream cut. Require independent measurement or independently verified original model with applicable animal nitrogen excretion, manure handling, pasture deposition and direct/indirect pathway boundaries. Distinguish kg N2O-N from kg N2O; convert only through a documented molecular N-to-compound conversion and never add both bases or apply a carbon-to-CO2 conversion. Track precursor transfer and indirect release ownership to avoid duplicate deposition/leaching or supplier-contained emissions. Attribute once, direct B/Q using matched generating/lifecycle reference, no supplier expansion. Missing original models/factors remain gaps."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_manure_n2o)"
+                upper: "max(H_manure_n2o)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for manure_n2o"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: manure_nh3
+          role: "Ammonia to air"
+          name: "Ammonia to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only direct release with unique animal/engine, event, compartment and phase owner; enteric and manure events are disjoint."
+          amount:
+            expression: "B is kg NH3 compound volatilized to air from identified manure stages before the documented custody/treatment cut. Use independent measurement or independently verified applicable original model with nitrogen/ammoniacal-N basis, animal excretion, housing/storage/pasture conditions and period. Explicit kg NH3-N requires a documented molecular N-to-NH3 conversion; kg N is not kg NH3 and no carbon-to-CO2 conversion applies. Reconcile nitrogen remaining in manure and precursor transfers without posting the same nitrogen emission twice; exclude supplier-contained phases and treatment-owned releases. Attribute once, direct B/Q with matched generating/lifecycle reference, no supplier expansion. Unverified numerical methods/factors remain gaps."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_manure_nh3)"
+                upper: "max(H_manure_nh3)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for manure_nh3"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: manure_no
+          role: "Nitric oxide to air"
+          name: "Nitric oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only direct release with unique animal/engine, event, compartment and phase owner; enteric and manure events are disjoint."
+          amount:
+            expression: "B is kg NO compound emitted to air from identified manure stages before the documented downstream cut. Use independent measurement or independently verified applicable original model with explicit nitrogen basis, animal excretion, storage/pasture conditions and period. Convert explicit kg NO-N to kg NO through a documented molecular conversion; a result reported only as unspecified NOx or kg N does not establish this NO row. No CO2 carbon conversion applies. Reconcile nitrogen/species and indirect-pathway ownership, excluding supplier-contained phases or treatment-owned releases. Attribute once, direct B/Q with matched generating/lifecycle reference, no supplier expansion. Unverified original numerical methods/factors remain gaps."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equine
+              source_ids:
+                - lardoux-equine-2026
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_manure_no)"
+                upper: "max(H_manure_no)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for manure_no"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: p_logistics
+    label: "Delivery, retrieval and necessary participant travel"
+    inputs:
+      product:
+        - row_id: freight
+          role: "Road freight transport of rental equipment"
+          name: "Road freight transport of rental equipment"
+          flow_type: "product"
+          property_unit: "Goods transport (mass*distance) / t km"
+          description: "Actual delivery/retrieval, animal movement or necessary incremental participant journey; ordinary independent leisure travel disclosed separately."
+          amount:
+            expression: "B from loaded net tonnes times loaded km, separately evidenced excluded empty vehicle km, or attributable passenger km respectively. These units never add. Declare supplier empty-return and fuel coverage; do not repeat contained travel/fuel. Expand compatible B/R then divide by Q once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_freight)"
+                upper: "max(H_freight)"
+                unit: "t km"
+                basis: "Per reference flow, independently screened by qa_matched_records for freight"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: empty
+          role: "Empty road vehicle movement"
+          name: "Empty road vehicle movement"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle km"
+          description: "Actual delivery/retrieval, animal movement or necessary incremental participant journey; ordinary independent leisure travel disclosed separately."
+          amount:
+            expression: "B from loaded net tonnes times loaded km, separately evidenced excluded empty vehicle km, or attributable passenger km respectively. These units never add. Declare supplier empty-return and fuel coverage; do not repeat contained travel/fuel. Expand compatible B/R then divide by Q once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_empty)"
+                upper: "max(H_empty)"
+                unit: "vehicle km"
+                basis: "Per reference flow, independently screened by qa_matched_records for empty"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: passenger
+          role: "Passenger car travel"
+          name: "Passenger car travel"
+          flow_type: "product"
+          property_unit: "Passenger transport / passenger km"
+          description: "Actual delivery/retrieval, animal movement or necessary incremental participant journey; ordinary independent leisure travel disclosed separately."
+          amount:
+            expression: "B from loaded net tonnes times loaded km, separately evidenced excluded empty vehicle km, or attributable passenger km respectively. These units never add. Declare supplier empty-return and fuel coverage; do not repeat contained travel/fuel. Expand compatible B/R then divide by Q once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_passenger)"
+                upper: "max(H_passenger)"
+                unit: "passenger km"
+                basis: "Per reference flow, independently screened by qa_matched_records for passenger"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_waste
+    label: "Waste custody and actual treatment"
+    inputs:
+      product:
+        - row_id: treatment_steel
+          role: "Steel-scrap remelting service"
+          name: "Steel-scrap remelting service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Authored conditional route candidate, not verified site practice. Actual treatment requires facility-specific confirmation of this named technology, exact waste chemistry/moisture and feed cut. Prospective scope requires independently evidenced matching quantity/technology/reference scenario explicitly marked prospective, never a completed-treatment claim; unverified routes remain gaps. Other actual routes require their own specific cards."
+          amount:
+            expression: "Choose exactly one responsibility branch per scoped treatment obligation. Operational waste uses actual compatible treated feed T (kg), attributed once to the original generating job/beneficiary pool and its retained Q_g, including stored earlier-period waste; if already attributed, bypass another share. Treatment date never substitutes current Q for Q_g. Durable/animal lifetime retirement uses original native obligation O0 (kg feed), conserved remaining fraction f_o and independently evidenced remaining lifetime-beneficiary capacity C_o: native B=O0*f_o*d_target/C_o, with original O0,R,C_o>0, finite0<=f_o<=1 and0<=d_target<=C_o, and all prior/current-phase postings, other beneficiaries and idle responsibility. Freeze f_o/C_o together; f_next=f_o-sum current-phase B/O0 and disjoint remaining drivers exhaust C_o. O0 and R match original feed chemistry/moisture/cut, not an expanded environmental vector. Do not apply another lifetime share after B. For prospective treatment use evidenced O0 and explicitly tagged scenario technology/reference; otherwise retain a quantified gap. Actual compatible treatment T settles the same obligation ID/scope by versioned restatement or allocated delta to its original beneficiaries/Q_g, replacing prior scenario postings rather than adding full T/current Q. Keep dispatch and actual T independent; pending dispatch is not treated. Exclude treatment already inside growth/retirement/other supplier vectors, especially carcass handling in post-service care. One downstream owner expands the allocated actual OR prospective B/R once before dividing by matched Q_g. Supplier coverage must include technology-specific residues or add each uncovered specific residue/card/gap; no automatic recycling credit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treatment_steel)"
+                upper: "max(H_treatment_steel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treatment_steel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treatment_fabric
+          role: "Incineration of discarded polyester fabric"
+          name: "Incineration of discarded polyester fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Authored conditional route candidate, not verified site practice. Actual treatment requires facility-specific confirmation of this named technology, exact waste chemistry/moisture and feed cut. Prospective scope requires independently evidenced matching quantity/technology/reference scenario explicitly marked prospective, never a completed-treatment claim; unverified routes remain gaps. Other actual routes require their own specific cards."
+          amount:
+            expression: "Choose exactly one responsibility branch per scoped treatment obligation. Operational waste uses actual compatible treated feed T (kg), attributed once to the original generating job/beneficiary pool and its retained Q_g, including stored earlier-period waste; if already attributed, bypass another share. Treatment date never substitutes current Q for Q_g. Durable/animal lifetime retirement uses original native obligation O0 (kg feed), conserved remaining fraction f_o and independently evidenced remaining lifetime-beneficiary capacity C_o: native B=O0*f_o*d_target/C_o, with original O0,R,C_o>0, finite0<=f_o<=1 and0<=d_target<=C_o, and all prior/current-phase postings, other beneficiaries and idle responsibility. Freeze f_o/C_o together; f_next=f_o-sum current-phase B/O0 and disjoint remaining drivers exhaust C_o. O0 and R match original feed chemistry/moisture/cut, not an expanded environmental vector. Do not apply another lifetime share after B. For prospective treatment use evidenced O0 and explicitly tagged scenario technology/reference; otherwise retain a quantified gap. Actual compatible treatment T settles the same obligation ID/scope by versioned restatement or allocated delta to its original beneficiaries/Q_g, replacing prior scenario postings rather than adding full T/current Q. Keep dispatch and actual T independent; pending dispatch is not treated. Exclude treatment already inside growth/retirement/other supplier vectors, especially carcass handling in post-service care. One downstream owner expands the allocated actual OR prospective B/R once before dividing by matched Q_g. Supplier coverage must include technology-specific residues or add each uncovered specific residue/card/gap; no automatic recycling credit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treatment_fabric)"
+                upper: "max(H_treatment_fabric)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treatment_fabric"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treatment_oil
+          role: "Regeneration of waste lubricating oil"
+          name: "Regeneration of waste lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Authored conditional route candidate, not verified site practice. Actual treatment requires facility-specific confirmation of this named technology, exact waste chemistry/moisture and feed cut. Prospective scope requires independently evidenced matching quantity/technology/reference scenario explicitly marked prospective, never a completed-treatment claim; unverified routes remain gaps. Other actual routes require their own specific cards."
+          amount:
+            expression: "Choose exactly one responsibility branch per scoped treatment obligation. Operational waste uses actual compatible treated feed T (kg), attributed once to the original generating job/beneficiary pool and its retained Q_g, including stored earlier-period waste; if already attributed, bypass another share. Treatment date never substitutes current Q for Q_g. Durable/animal lifetime retirement uses original native obligation O0 (kg feed), conserved remaining fraction f_o and independently evidenced remaining lifetime-beneficiary capacity C_o: native B=O0*f_o*d_target/C_o, with original O0,R,C_o>0, finite0<=f_o<=1 and0<=d_target<=C_o, and all prior/current-phase postings, other beneficiaries and idle responsibility. Freeze f_o/C_o together; f_next=f_o-sum current-phase B/O0 and disjoint remaining drivers exhaust C_o. O0 and R match original feed chemistry/moisture/cut, not an expanded environmental vector. Do not apply another lifetime share after B. For prospective treatment use evidenced O0 and explicitly tagged scenario technology/reference; otherwise retain a quantified gap. Actual compatible treatment T settles the same obligation ID/scope by versioned restatement or allocated delta to its original beneficiaries/Q_g, replacing prior scenario postings rather than adding full T/current Q. Keep dispatch and actual T independent; pending dispatch is not treated. Exclude treatment already inside growth/retirement/other supplier vectors, especially carcass handling in post-service care. One downstream owner expands the allocated actual OR prospective B/R once before dividing by matched Q_g. Supplier coverage must include technology-specific residues or add each uncovered specific residue/card/gap; no automatic recycling credit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treatment_oil)"
+                upper: "max(H_treatment_oil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treatment_oil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treatment_wash
+          role: "Aerobic treatment of cleaning wastewater"
+          name: "Aerobic treatment of cleaning wastewater"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Authored conditional route candidate, not verified site practice. Actual treatment requires facility-specific confirmation of this named technology, exact waste chemistry/moisture and feed cut. Prospective scope requires independently evidenced matching quantity/technology/reference scenario explicitly marked prospective, never a completed-treatment claim; unverified routes remain gaps. Other actual routes require their own specific cards."
+          amount:
+            expression: "Choose exactly one responsibility branch per scoped treatment obligation. Operational waste uses actual compatible treated feed T (kg), attributed once to the original generating job/beneficiary pool and its retained Q_g, including stored earlier-period waste; if already attributed, bypass another share. Treatment date never substitutes current Q for Q_g. Durable/animal lifetime retirement uses original native obligation O0 (kg feed), conserved remaining fraction f_o and independently evidenced remaining lifetime-beneficiary capacity C_o: native B=O0*f_o*d_target/C_o, with original O0,R,C_o>0, finite0<=f_o<=1 and0<=d_target<=C_o, and all prior/current-phase postings, other beneficiaries and idle responsibility. Freeze f_o/C_o together; f_next=f_o-sum current-phase B/O0 and disjoint remaining drivers exhaust C_o. O0 and R match original feed chemistry/moisture/cut, not an expanded environmental vector. Do not apply another lifetime share after B. For prospective treatment use evidenced O0 and explicitly tagged scenario technology/reference; otherwise retain a quantified gap. Actual compatible treatment T settles the same obligation ID/scope by versioned restatement or allocated delta to its original beneficiaries/Q_g, replacing prior scenario postings rather than adding full T/current Q. Keep dispatch and actual T independent; pending dispatch is not treated. Exclude treatment already inside growth/retirement/other supplier vectors, especially carcass handling in post-service care. One downstream owner expands the allocated actual OR prospective B/R once before dividing by matched Q_g. Supplier coverage must include technology-specific residues or add each uncovered specific residue/card/gap; no automatic recycling credit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treatment_wash)"
+                upper: "max(H_treatment_wash)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treatment_wash"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treatment_manure
+          role: "Aerobic composting of horse manure with wheat-straw bedding"
+          name: "Aerobic composting of horse manure with wheat-straw bedding"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Authored conditional route candidate, not verified site practice. Actual treatment requires facility-specific confirmation of this named technology, exact waste chemistry/moisture and feed cut. Prospective scope requires independently evidenced matching quantity/technology/reference scenario explicitly marked prospective, never a completed-treatment claim; unverified routes remain gaps. Other actual routes require their own specific cards."
+          amount:
+            expression: "Choose exactly one responsibility branch per scoped treatment obligation. Operational waste uses actual compatible treated feed T (kg), attributed once to the original generating job/beneficiary pool and its retained Q_g, including stored earlier-period waste; if already attributed, bypass another share. Treatment date never substitutes current Q for Q_g. Durable/animal lifetime retirement uses original native obligation O0 (kg feed), conserved remaining fraction f_o and independently evidenced remaining lifetime-beneficiary capacity C_o: native B=O0*f_o*d_target/C_o, with original O0,R,C_o>0, finite0<=f_o<=1 and0<=d_target<=C_o, and all prior/current-phase postings, other beneficiaries and idle responsibility. Freeze f_o/C_o together; f_next=f_o-sum current-phase B/O0 and disjoint remaining drivers exhaust C_o. O0 and R match original feed chemistry/moisture/cut, not an expanded environmental vector. Do not apply another lifetime share after B. For prospective treatment use evidenced O0 and explicitly tagged scenario technology/reference; otherwise retain a quantified gap. Actual compatible treatment T settles the same obligation ID/scope by versioned restatement or allocated delta to its original beneficiaries/Q_g, replacing prior scenario postings rather than adding full T/current Q. Keep dispatch and actual T independent; pending dispatch is not treated. Exclude treatment already inside growth/retirement/other supplier vectors, especially carcass handling in post-service care. One downstream owner expands the allocated actual OR prospective B/R once before dividing by matched Q_g. Supplier coverage must include technology-specific residues or add each uncovered specific residue/card/gap; no automatic recycling credit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treatment_manure)"
+                upper: "max(H_treatment_manure)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treatment_manure"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treatment_carcass
+          role: "Incineration of saddle-horse carcass"
+          name: "Incineration of saddle-horse carcass"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Authored conditional route candidate, not verified site practice. Actual treatment requires facility-specific confirmation of this named technology, exact waste chemistry/moisture and feed cut. Prospective scope requires independently evidenced matching quantity/technology/reference scenario explicitly marked prospective, never a completed-treatment claim; unverified routes remain gaps. Other actual routes require their own specific cards."
+          amount:
+            expression: "Choose exactly one responsibility branch per scoped treatment obligation. Operational waste uses actual compatible treated feed T (kg), attributed once to the original generating job/beneficiary pool and its retained Q_g, including stored earlier-period waste; if already attributed, bypass another share. Treatment date never substitutes current Q for Q_g. Durable/animal lifetime retirement uses original native obligation O0 (kg feed), conserved remaining fraction f_o and independently evidenced remaining lifetime-beneficiary capacity C_o: native B=O0*f_o*d_target/C_o, with original O0,R,C_o>0, finite0<=f_o<=1 and0<=d_target<=C_o, and all prior/current-phase postings, other beneficiaries and idle responsibility. Freeze f_o/C_o together; f_next=f_o-sum current-phase B/O0 and disjoint remaining drivers exhaust C_o. O0 and R match original feed chemistry/moisture/cut, not an expanded environmental vector. Do not apply another lifetime share after B. For prospective treatment use evidenced O0 and explicitly tagged scenario technology/reference; otherwise retain a quantified gap. Actual compatible treatment T settles the same obligation ID/scope by versioned restatement or allocated delta to its original beneficiaries/Q_g, replacing prior scenario postings rather than adding full T/current Q. Keep dispatch and actual T independent; pending dispatch is not treated. Exclude treatment already inside growth/retirement/other supplier vectors, especially carcass handling in post-service care. One downstream owner expands the allocated actual OR prospective B/R once before dividing by matched Q_g. Supplier coverage must include technology-specific residues or add each uncovered specific residue/card/gap; no automatic recycling credit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treatment_carcass)"
+                upper: "max(H_treatment_carcass)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treatment_carcass"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treatment_resin
+          role: "Incineration of cured epoxy resin waste"
+          name: "Incineration of cured epoxy resin waste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Authored conditional route candidate, not verified site practice. Actual treatment requires facility-specific confirmation of this named technology, exact waste chemistry/moisture and feed cut. Prospective scope requires independently evidenced matching quantity/technology/reference scenario explicitly marked prospective, never a completed-treatment claim; unverified routes remain gaps. Other actual routes require their own specific cards."
+          amount:
+            expression: "Choose exactly one responsibility branch per scoped treatment obligation. Operational waste uses actual compatible treated feed T (kg), attributed once to the original generating job/beneficiary pool and its retained Q_g, including stored earlier-period waste; if already attributed, bypass another share. Treatment date never substitutes current Q for Q_g. Durable/animal lifetime retirement uses original native obligation O0 (kg feed), conserved remaining fraction f_o and independently evidenced remaining lifetime-beneficiary capacity C_o: native B=O0*f_o*d_target/C_o, with original O0,R,C_o>0, finite0<=f_o<=1 and0<=d_target<=C_o, and all prior/current-phase postings, other beneficiaries and idle responsibility. Freeze f_o/C_o together; f_next=f_o-sum current-phase B/O0 and disjoint remaining drivers exhaust C_o. O0 and R match original feed chemistry/moisture/cut, not an expanded environmental vector. Do not apply another lifetime share after B. For prospective treatment use evidenced O0 and explicitly tagged scenario technology/reference; otherwise retain a quantified gap. Actual compatible treatment T settles the same obligation ID/scope by versioned restatement or allocated delta to its original beneficiaries/Q_g, replacing prior scenario postings rather than adding full T/current Q. Keep dispatch and actual T independent; pending dispatch is not treated. Exclude treatment already inside growth/retirement/other supplier vectors, especially carcass handling in post-service care. One downstream owner expands the allocated actual OR prospective B/R once before dividing by matched Q_g. Supplier coverage must include technology-specific residues or add each uncovered specific residue/card/gap; no automatic recycling credit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treatment_resin)"
+                upper: "max(H_treatment_resin)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treatment_resin"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_steel
+          role: "Scrap steel"
+          name: "Scrap steel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual separately weighed custody dispatch; manure excretion, storage, grazing deposition and dispatch differ."
+          amount:
+            expression: "B is actual dispatched mass from custody tickets; report B/Q as waste ledger only. Opening+generation+receipts=closing+dispatch+independently evidenced releases/internal transfers, with matched transfer IDs. Reconciliation does not adjust measured dispatch again and dispatch never proves treatment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_steel)"
+                upper: "max(H_waste_steel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_steel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_fabric
+          role: "Discarded polyester fabric"
+          name: "Discarded polyester fabric"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual separately weighed custody dispatch; manure excretion, storage, grazing deposition and dispatch differ."
+          amount:
+            expression: "B is actual dispatched mass from custody tickets; report B/Q as waste ledger only. Opening+generation+receipts=closing+dispatch+independently evidenced releases/internal transfers, with matched transfer IDs. Reconciliation does not adjust measured dispatch again and dispatch never proves treatment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_fabric)"
+                upper: "max(H_waste_fabric)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_fabric"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_oil
+          role: "Waste lubricating oil"
+          name: "Waste lubricating oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual separately weighed custody dispatch; manure excretion, storage, grazing deposition and dispatch differ."
+          amount:
+            expression: "B is actual dispatched mass from custody tickets; report B/Q as waste ledger only. Opening+generation+receipts=closing+dispatch+independently evidenced releases/internal transfers, with matched transfer IDs. Reconciliation does not adjust measured dispatch again and dispatch never proves treatment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_oil)"
+                upper: "max(H_waste_oil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_oil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_wash
+          role: "Cleaning wastewater"
+          name: "Cleaning wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual separately weighed custody dispatch; manure excretion, storage, grazing deposition and dispatch differ."
+          amount:
+            expression: "B is actual dispatched mass from custody tickets; report B/Q as waste ledger only. Opening+generation+receipts=closing+dispatch+independently evidenced releases/internal transfers, with matched transfer IDs. Reconciliation does not adjust measured dispatch again and dispatch never proves treatment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_wash)"
+                upper: "max(H_waste_wash)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_wash"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_manure
+          role: "Horse manure with wheat-straw bedding"
+          name: "Horse manure with wheat-straw bedding"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual separately weighed custody dispatch; manure excretion, storage, grazing deposition and dispatch differ."
+          amount:
+            expression: "B is actual dispatched mass from custody tickets; report B/Q as waste ledger only. Opening+generation+receipts=closing+dispatch+independently evidenced releases/internal transfers, with matched transfer IDs. Reconciliation does not adjust measured dispatch again and dispatch never proves treatment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_manure)"
+                upper: "max(H_waste_manure)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_manure"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_carcass
+          role: "Saddle-horse carcass"
+          name: "Saddle-horse carcass"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual separately weighed custody dispatch; manure excretion, storage, grazing deposition and dispatch differ."
+          amount:
+            expression: "B is actual dispatched mass from custody tickets; report B/Q as waste ledger only. Opening+generation+receipts=closing+dispatch+independently evidenced releases/internal transfers, with matched transfer IDs. Reconciliation does not adjust measured dispatch again and dispatch never proves treatment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_carcass)"
+                upper: "max(H_waste_carcass)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_carcass"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_resin
+          role: "Cured epoxy resin waste"
+          name: "Cured epoxy resin waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual separately weighed custody dispatch; manure excretion, storage, grazing deposition and dispatch differ."
+          amount:
+            expression: "B is actual dispatched mass from custody tickets; report B/Q as waste ledger only. Opening+generation+receipts=closing+dispatch+independently evidenced releases/internal transfers, with matched transfer IDs. Reconciliation does not adjust measured dispatch again and dispatch never proves treatment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_resin)"
+                upper: "max(H_waste_resin)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_resin"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_subdivide
+    applies_to: "Shared pools"
+    rule: "First subdivide direct duty, asset, animal, phase and meter records. Already-attributed B bypasses another share. Otherwise B=converted pool*d_target/sum(d_all); all beneficiaries, failed work and idle responsibility are included. Positive pools require finite nonnegative complete drivers, positive denominator and bounded target; zero pools bypass division, unknown positive pools remain unresolved. No rent, sale price or animal value as automatic physical allocator."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_capital
+    applies_to: "Manufactured assets and reusable material"
+    rule: "For each original asset N0 and original supplier vector/reference R>0, freeze phase residual fraction f in[0,1] with independently evidenced remaining capacity C>0. B=N0*f*d/C, finite0<=d<=C; beneficiaries and idle capacity partition C. Original and remaining capacities/obligations and prior postings are distinct. After phase postings, residual f_next=f-sum(B_phase)/N0, subtracting only postings since phase opening. A revised capacity requires versioned restatement or a new jointly frozen residual/capacity phase. Retirement reconciles original N0 against all prior/current postings and remaining obligation; do not reset all remaining burden to zero-output retirement period. Reusable kg fabric/steel follows the same independent material-lot allocation, not an extra use-consumption loop. No assumed mass or life."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_biological
+    applies_to: "Animal growth, care and future obligation"
+    rule: "Keep current directly collected animal care separate from original growth and lifetime post-service obligations. For each biological obligation use N0 animal-phase items, a conserved remaining fraction f_bio, independently justified responsibility capacity C_bio and disjoint d; B=N0*f_bio*d/C_bio. Capacity uses the actual allocation relationship and physiological/activity constraints across all responsible services/keepers and idle care, not calendar availability invented for an animal. Period, lifetime and prospective ledgers must match. Earlier phase receipts, current phase postings and future unposted responsibility reconcile; retirement care without current rental output is allocated to evidenced responsible lifetime beneficiaries or retained as explicit unresolved obligation. Do not import meat allocation or equate a competition with hours without evidence."
+    source_ids:
+      - lardoux-equine-2026
+      - ghg-product-2011
+  - rule_id: a_recycling
+    applies_to: "Co-products and recovered material"
+    rule: "Do not create an avoided-production credit merely because an item is returned, repaired, sold, manure is spread or waste is recovered. Subdivide and document physical relationships; justify any unavoidable allocation and sensitivity. Preserve recycling and biological carbon conventions explicitly. A supplier-expanded or inherited vector is not native B and is never fed back into an asset share."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_obligations
+    applies_to: "Delayed operational and lifecycle obligations"
+    rule: "Keep original manufactured/animal growth, current care and future maintenance/retirement/treatment obligations disjoint. A prospective lifecycle result includes each evidenced allocated native future obligation B_o/R_o*V_o as an explicitly tagged scenario, or reports its missing magnitude/technology as a gap. Current-only observed results disclose uncovered future scope. Operational later treatment is attributed to the generating-job ledger and Q_g; durable/animal lifecycle treatment and prospective maintenance follow original native obligations with original beneficiaries, capacities and prior/phase postings, never whole final-period quantities/current Q. Actual settlement replaces that same scope scenario through versioned restatement or beneficiary-allocated delta. No current consumed-input card or supplier-contained phase duplicates a settled obligation."
+    source_ids:
+      - ghg-product-2011
+      - lardoux-equine-2026
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_service
+      process_id: "p_service"
+      flow_role: "Output and purchased service"
+      record_type: "Duty fulfilment, substitution and supplier service record"
+      raw_fields: "contract/duty/stratum/asset/animal IDs; promised capacity and quality; start/end timestamps; downtime/cancellation/reversal; replacements; supplier fulfilled h, R and covered stages"
+      collection_method: "Reconcile contracts with handover, maintenance, suitability and return logs; clip intervals to observation window and union same duty. Assign one physical asset to each incompatible duty slice; verify substitution and supplier coverage. Mandatory derivation and reconciliation before delivery: H=sum union fulfilled compatible duty seconds/(3600 s/h); Q=H/(1 h/item)>0. No failed, cancelled or suspended duty output. Maintained contracted availability counts without actual use; idle uncontracted capacity does not create output. Independent multi-asset duties count separately; replacement does not double count. Purchased B is supplier fulfilled hours/(1 h/item), independently of total Q. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "s; h; Item(s)"
+      frequency: "Each duty interval"
+      temporal_coverage: "Actual timestamp window, timezone and endpoints; no assumed year length"
+      site_scope: "All providers, assets and beneficiaries within disclosed scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped handover/return, quality and capacity evidence, physical conflict audit, supplier scope/reference"
+    - protocol_id: cp_assets
+      process_id: "p_assets"
+      flow_role: "Original manufactured assets"
+      record_type: "Asset and reusable-material life-phase ledger"
+      raw_fields: "asset/lot and original dimensions; N0 and R units; manufacturer scope; original and remaining capacity; f_phase; phase opening; raw driver time/cycles; complete beneficiaries/idle; prior and current-phase postings; retirement obligations; reusable_groundsheet original kg lot/R kg, original and remaining reuse capacity, disjoint deployment/idle drivers, storage/movement/damage and material prior/current-phase postings"
+      collection_method: "Read supplier original-asset reference and physical receipts; measure raw usage or maintained duty appropriate to wear/function. Independently justify life and capacity; freeze residual and remaining denominator together, retain every phase version. For reusable_groundsheet weigh original reusable material, identify repeated deployments and verify compatible reuse capacity; never treat it as consumed repair fabric. Mandatory derivation and reconciliation before delivery: B=N0*f_phase*d_target/C_phase; direct assets still allocate over evidenced responsible life, not purchase-date output. Each compatible native B is expanded by original supplier R before Q. Reusable kg lots conserve original manufacture independent of use count. The reusable_groundsheet B uses native original kg and material-specific remaining capacity, independent of manufactured-asset counts; fabric repair patches are excluded from this phase ledger. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); kg; h; cycles"
+      frequency: "Each acquisition, allocation phase, repair and retirement"
+      temporal_coverage: "Whole original life and every allocation phase"
+      site_scope: "All asset users, providers and idle responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original receipts/BOM dimensions, supplier stage coverage, finite capacity proof, signed beneficiary and phase reconciliation"
+    - protocol_id: cp_ops
+      process_id: "p_ops"
+      flow_role: "Operation inputs and releases"
+      record_type: "Meter, fuel/material stock and direct-release event ledger"
+      raw_fields: "asset/engine/event/lot IDs; product chemistry/grade; raw meter and units; kWh; fuel opening/received/returned/closing/transfer/burned/lost kg; posted/unposted children; driver all/target; exhaust/capture and carbon compartments; every actual material child lot opening/received/unused-returned/closing/transferred/consumed/irreversibly lost and previously-posted state, original burden/beneficiary/Q receipt; settled maintenance obligation ID"
+      collection_method: "Read calibrated meters and weigh child lots; identify stock transfers and prior posting; separately measure burned fuel, direct exhaust and non-emitted loss. Use actual chemistry and engine responsibility. Mandatory derivation and reconciliation before delivery: Convert electricity MJ=3.6*kWh. Fuel opening+receipts=closing+returns+paired transfers+burned+independent losses. New upstream supply follows unposted consumed/lost child mass; posted opening consumed later is not manufactured again. Air, non-air loss and waste dispatch each have one event owner. CO2 uses only carbon oxidized to CO2, not total fuel carbon by default. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; kWh; MJ; h"
+      frequency: "Each meter interval, stock movement and release"
+      temporal_coverage: "Clipped actual observation window with opening/closing stocks"
+      site_scope: "Owned operation and disclosed customer-responsible use"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter calibration, fuel analysis, lot receipts, postings, measured release/capture and absence evidence"
+    - protocol_id: cp_equine
+      process_id: "p_equine"
+      flow_role: "Biological phases, care and emissions"
+      record_type: "Animal history, ration, care and manure event record"
+      raw_fields: "animal/keeper/phase IDs; birth/entry/exit/retirement; current/lifetime/prospective flag; animal days and service/activity/rest; all beneficiaries; diet ingredients wet/dry matter/moisture, offered/refused/grazed; water/bedding; veterinary/farrier specific procedure/material; manure C/N/moisture and storage/grazing/dispatch; measured/modelled species; original model/version/data; N0/f_bio/C_bio/prior/current postings; stored material lot/child IDs and opening/received/unused-returned/closing/paired-transferred/consumed/irreversibly lost wet and DM kg; each child previously-posted flag, original burden and beneficiary/Q receipt; fresh grazing/water meter/intake cut; original and remaining biological obligation capacities"
+      collection_method: "Link individual history to actual keeper responsibilities. Weigh offered/refused feed and bedding, measure water, justify grazing intake and dry/wet conversions. Read care receipts and actual animal-phase supplier scope. Independently verify each emission model original and applicable physiological/diet/storage data before calculation, or retain quantified gap; do not borrow unverified factor. Separately weigh stored-lot child movements, read immutable prior-posting/attribution receipts, and meter/validate fresh grass intake and water at their actual cuts; fresh intake is not fictitious warehouse stock. Mandatory derivation and reconciliation before delivery: Consumed DM=wet consumed mass*(1-moisture fraction); record each feed separately, including grazing. Current care native B is directly attributed/shared once. Separate growth/post-service original obligation ledgers use B=N0*f_bio*d/C_bio; original obligation and remaining capacity reconcile with prior/current phases. Manure generation, deposition, storage release, dispatch and downstream treatment remain separate disjoint event stages; no duplicate CH4/N2O/NH3/NO. Species are kg substance; N2O-N conversion requires explicit molecular factor and is never added to N2O. Stored opening+receipts=closing+unused returns+paired transfers+consumed+independently evidenced irreversible loss. New supply B=only previously unposted consumed kg+previously unposted irreversible-loss kg; posted material carries its matching original burden once. Grazed grass and fresh water use measured intake/meter branches; an actual storage tank uses lot records. No second credit for unused returns or manufacture of reused shoes. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "animal-phase Item(s); animal d; kg wet; kg DM; kg substance; h"
+      frequency: "Each animal-day, phase transfer, ration change, procedure and manure event"
+      temporal_coverage: "Birth through final fate responsibility plus clipped current care; future explicit"
+      site_scope: "All responsible keepers/sites, including growth and retirement off-site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Animal history and transfer receipts, ration/moisture tests, biological responsibility allocation, veterinary/farrier invoices, manure custody, original model verification and uncertainty; stock/child posting and original attribution receipts, wet/DM reconciliation, fresh intake/meter evidence"
+    - protocol_id: cp_logistics
+      process_id: "p_logistics"
+      flow_role: "Transport"
+      record_type: "Loaded, empty and passenger trip record"
+      raw_fields: "trip/leg/asset/animal/passenger IDs; loaded net kg, actual loaded km, empty vehicle km; passenger count and km; purpose share; supplier R/reference units, empty/fuel coverage"
+      collection_method: "Read route and load/passenger records; partition legs and supplier boundaries; separately identify necessary incremental travel and shared purposes. Mandatory derivation and reconciliation before delivery: Loaded B=(kg/1000)*km*attribution; excluded actual empty B=vehicle km*attribution; passenger B=passengers*km*purpose share. Do not apply occupancy twice to already attributed passenger km. Expand unit-compatible supplier B/R then Q. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "t km; vehicle km; passenger km"
+      frequency: "Each leg"
+      temporal_coverage: "Actual supply/return window"
+      site_scope: "All trip beneficiaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Load tickets, route/occupancy records, purpose and supplier coverage"
+    - protocol_id: cp_waste
+      process_id: "p_waste"
+      flow_role: "Dispatch and treatment"
+      record_type: "Waste generation/storage/custody and treatment acceptance record"
+      raw_fields: "waste/event/lot/custody IDs; chemistry/moisture; opening/generated/received/closing/released/transferred/dispatched kg; independently treated kg/time/technology; supplier R, feed cut, residues; scenario/version/replacement ID; operational-generating-job versus durable/animal-lifetime branch; generating event/window/beneficiary IDs and retained Q_g/basis; original native O0 kg feed and R kg, original/remaining obligation and capacity, f_o/C_o/d_target/all/idle, prior/current-phase postings; supplier-contained phase exclusions; obligation ID, prospective/actual status, settlement/restatement/delta and original allocation receipts"
+      collection_method: "Weigh dispatch independently of treatment completion; reconcile custody and internal transfers. Obtain facility-specific feed/technology/treatment evidence, residue coverage and downstream owner. Treat pending fate as explicit gap or tagged scenario. Trace stored operational waste to its generating-job/Q_g ledger; independently establish lifetime obligation original feed and beneficiary capacity when applicable. Verify original scenario postings before settling actual treatment; exclude supplier-covered carcass/end-of-life scope. For prospective scope retain independently evidenced quantity/technology/reference and scenario source instead of an actual completion receipt; completion evidence is required only for the actual branch. Mandatory derivation and reconciliation before delivery: Choose exactly one responsibility branch per scoped treatment obligation. Operational waste uses actual compatible treated feed T (kg), attributed once to the original generating job/beneficiary pool and its retained Q_g, including stored earlier-period waste; if already attributed, bypass another share. Treatment date never substitutes current Q for Q_g. Durable/animal lifetime retirement uses original native obligation O0 (kg feed), conserved remaining fraction f_o and independently evidenced remaining lifetime-beneficiary capacity C_o: native B=O0*f_o*d_target/C_o, with original O0,R,C_o>0, finite0<=f_o<=1 and0<=d_target<=C_o, and all prior/current-phase postings, other beneficiaries and idle responsibility. Freeze f_o/C_o together; f_next=f_o-sum current-phase B/O0 and disjoint remaining drivers exhaust C_o. O0 and R match original feed chemistry/moisture/cut, not an expanded environmental vector. Do not apply another lifetime share after B. For prospective treatment use evidenced O0 and explicitly tagged scenario technology/reference; otherwise retain a quantified gap. Actual compatible treatment T settles the same obligation ID/scope by versioned restatement or allocated delta to its original beneficiaries/Q_g, replacing prior scenario postings rather than adding full T/current Q. Keep dispatch and actual T independent; pending dispatch is not treated. Exclude treatment already inside growth/retirement/other supplier vectors, especially carcass handling in post-service care. One downstream owner expands the allocated actual OR prospective B/R once before dividing by matched Q_g. Supplier coverage must include technology-specific residues or add each uncovered specific residue/card/gap; no automatic recycling credit. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg wet feed; kg dry where measured; kg substance"
+      frequency: "Each generation, dispatch, treatment and scenario revision"
+      temporal_coverage: "Actual event dates; outstanding treatment retained across windows"
+      site_scope: "All custody and actual treatment facilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weigh tickets, stock balance, custody transfer, actual facility acceptance and residue chain; dispatch alone sufficient for dispatch ledger; original generation/Q_g and all prior allocation/scenario/settlement receipts; native original/remaining obligation and capacity evidence; prospective quantity/technology/reference evidence and scenario source, with actual acceptance required only upon actual settlement"
+    - protocol_id: cp_maintenance
+      process_id: "p_ops"
+      flow_role: "Prospective and settled chain replacement"
+      record_type: "Original chain-maintenance obligation and settlement ledger"
+      raw_fields: "cohort/chain specification and obligation IDs; actual/prospective scope; original O0 kg/R kg; original and remaining lifetime capacity; f_m/C_m; raw target/all/idle drivers; prior/current-phase/scenario postings; actual child lot prior-posting state and replaced Q_g/beneficiary receipts; restatement/delta IDs; supplier coverage"
+      collection_method: "Read actual engineering/maintenance schedule and measured original component mass, independently establish scope-compatible capacity, then freeze phase residual and capacity together. Match actual child replacements to the original obligation before allowing consumption posting. Mandatory derivation and reconciliation before delivery: Conditional original native future replacement-chain obligation O0 kg for identified owned bicycle cohort; establish actual chain specification, evidential replacement schedule and compatible supplier R, not a default service life. Freeze remaining f_m and independently justified remaining lifetime-beneficiary capacity C_m with prior/current phase postings; native B=O0*f_m*d_target/C_m, original O0,R,C_m>0 and finite0<=f_m<=1 and0<=d_target<=C_m; all beneficiaries/idle partition C_m. Sum B=O0*f_m; f_next=f_m-sum current-phase B/O0, subtracting only postings since this phase opening. Before fulfilment enter B/R*V as explicitly prospective in c_expand under its original matched Q_g; after settlement the allocated actual amount belongs to the actual maintenance-obligation term, replacing its prospective scope. Actual replacement child lots settle the same obligation ID/scope by versioned restatement or allocated delta; do not also post these kg on chain. Previously posted physical child stock does not create new supply. Supplier-contained maintenance is excluded. Unknown schedule/mass/reference/capacity remains an explicit gap; no invented zero or future default. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; h; cycles; Item(s)"
+      frequency: "Each obligation/phase and actual replacement"
+      temporal_coverage: "Original responsible life, every phase and actual settlement date"
+      site_scope: "All original beneficiaries, idle capacity and maintenance owners"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Measured mass, actual schedule and supplier scope/reference; original/remaining-capacity evidence; all phase/prior/scenario postings and actual replacement settlement receipts"
+  calculation_rules:
+    - id: c_output
+      applies_to: "Reference output"
+      rule: "Q=[sum compatible fulfilled duty interval-union seconds/(3600 s/h)]/(1 h/item). Q>0 finite. Separate strata; no arbitrary animal-time, trip, competition, boat capacity or tent-person conversion."
+      inputs:
+        - "fulfilled intervals"
+        - compatibility
+        - "asset IDs"
+        - window
+      output: "Q [Item(s)]"
+      source_ids:
+        - ghg-product-2011
+    - id: c_native
+      applies_to: "Purchased quantities"
+      rule: "raw -> unit conversion -> disjoint direct attribution OR one complete driver share -> native B. New material supply includes only previously unposted consumed child mass plus previously unposted irreversible-loss child mass. Posted opening consumption is not new manufacture; carry compatible original burden once. Returns deducted once, no extra credit. Electricity MJ=3.6*kWh. Future maintenance and treatment use separate original-obligation ledgers/rows; actual settlement cannot also enter consumed-input cards."
+      inputs:
+        - "raw quantities"
+        - conversion
+        - "stock/posting state"
+        - "complete drivers"
+      output: "B [native unit]"
+      source_ids:
+        - ghg-product-2011
+    - id: c_asset
+      applies_to: "Original assets and biological obligations"
+      rule: "B=N0*f*d/C; N0/R unit-compatible, f in[0,1], C>0 and0<=d<=C finite. Freeze f and independently evidenced C together. Sum disjoint d including idle=C; sum B=N0*f. Residual f_next=f-sum current-phase B/N0. For biology use distinct original obligation and biological responsibility capacity, never manufactured-asset life assumptions."
+      inputs:
+        - "original native quantity N0"
+        - "original supplier R"
+        - "remaining f"
+        - "independently measured C and d"
+        - "phase postings"
+      output: "B [original asset or animal-phase unit]"
+      source_ids:
+        - ghg-product-2011
+        - lardoux-equine-2026
+    - id: c_expand
+      applies_to: "Final typed inventory"
+      rule: "Choose pre-Q expansion on a matched generating/service/lifetime-beneficiary ledger g. I_g=sum disjoint ordinary actual purchased products/services and allocated original manufactured/biological phases B_i/R_i*V_i + sum allocated actual maintenance/treatment-obligation native B_a/R_a*V_a + sum explicitly tagged evidenced prospective lifecycle-obligation native B_o/R_o*V_o + E_direct,g + J_inherited_total,g. I_per_item,g=I_g/Q_g + J_inherited_per_item,g. The ordinary actual term excludes all scope assigned to the actual-obligation or prospective-obligation term. Prospective lifecycle obligations include maintenance, treatment and future biological care; actual biological phases remain in the ordinary actual term with supplier-contained treatment excluded elsewhere. Actual and prospective terms for the same obligation ID/scope are mutually exclusive: actual settles/restates or posts only the beneficiary-allocated delta replacing prior scenario. Late actual operational treatment uses original generating Q_g; lifecycle treatment/maintenance uses allocated original obligation B, never raw whole-treatment T/current Q and never a second lifetime share. Missing O0/R/technology/capacity or historical Q_g blocks complete normalization, not zero. Every R>0 and unit/scope-compatible. V and inherited J are expanded vectors, never native B. Direct elementary E enters without supplier expansion; J_total divided only by matching Q_g, J_per_item already matches function/unit/reference and is not divided again. Reference output and dispatch ledger excluded. Overlapping supplier-covered phases, including carcass in post-service care, are excluded before sums."
+      inputs:
+        - "actual native B"
+        - "prospective allocated B_o"
+        - "original O0 and f/C/d"
+        - "compatible R/V"
+        - "original beneficiaries and Q_g"
+        - "prior/scenario/actual settlement"
+        - "direct E"
+        - "inherited J and basis"
+      output: "I_per_item,g [elementary inventory per matching Item(s)]"
+      source_ids:
+        - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_identity
+      applies_to: "Every selected row"
+      requirement: "Confirm selected flow plus property/unit chain from actual official originals; blank identities remain exact manifest gaps, including reference output. Candidate routes and names are not verified supply identities."
+      evidence: "Direct original response and receipt; exact chain audit"
+    - id: dq_biology
+      applies_to: "Biological and operation models"
+      requirement: "No numerical enteric/manure default is supplied. Obtain independently verified primary emission method and applicable animal/diet/manure conditions, plus all-impact gaps such as nutrient/heavy-metal losses where relevant. Quantify uncertainty; do not label incomplete model as complete LCA."
+      evidence: "Original models, raw biological records, full cut/compartment coverage"
+    - id: dq_complete
+      applies_to: "Temporal and physical coverage"
+      requirement: "Include failed/idle/zero-output burdens and future obligations without creating output or double treatment. Unknown Q blocks normalization. Record absence for conditional rows and create specific rows for every additional real input/output."
+      evidence: "Complete ledger reconciliation and signed scope/uncertainty statement"
+validation_rules:
+  - rule_id: v_reference
+    applies_to: "Reference and strata"
+    rule: "Reject missing qualifiers, unknown/nonpositive Q, incompatible strata pooled without evidenced conversion, physical asset overlap, duplicated replacement output, or reference identity claimed verified without original response."
+    source_ids:
+      - unsd-cpc3-2025
+      - ghg-product-2011
+  - rule_id: v_ledger
+    applies_to: "All quantity paths"
+    rule: "Check raw conversion, stock/prior posting, single attribution, bounded complete capacity, phase conservation, biological responsibility, R compatibility, pre-Q expansion, direct elementary and inherited-vector basis independently. No second Q/share/expansion. Dispatch and treatment need separate evidence."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: v_gap
+    applies_to: "Completeness and conclusions"
+    rule: "Report performed/skipped checks and exact unresolved identities/methods/activities. This candidate does not claim scientific approval, TIDAS validation, complete IPCC implementation, legal compliance or universal cross-stratum comparability. Unverified biological factors and future care block a complete quantitative result, never justify exclusion."
+    source_ids:
+      - lardoux-equine-2026
+      - ghg-product-2011
+published_dataset_profile:
+  dataset_role: "Category-specific secondary_dataset of one explicitly qualified rental service stratum"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Input to a compatible leisure-service system with explicit provider/customer operating and biological responsibility and matched period/reference"
+  excluded_use: "Universal cross-stratum comparison; operator-led activity; unqualified all-impact or numerical biological compliance claims; missing-Q or unresolved-completeness result"
+  required_metadata: "All reference qualifiers, exact supplier R/scope, raw and remaining asset/animal obligations, prior/phase postings, Q window and endpoints, collection protocols and scenario status"
+  required_quality_disclosure: "Unresolved flow/support identities; absent conditional flows; actual/skipped model verification; all-impact and future-care uncertainty; pending treatment and inherited-vector basis"
+  update_trigger: "Changed duty/configuration/animal care, life/capacity/obligation, supplier scope, fuel/chemistry, model evidence or actual treatment replacing scenario"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version3.0 Explanatory Notes,30June2025. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "PDF396–402: parent73,732 and full73240 inclusion plus adjacent exclusions; classification only, no lifecycle defaults."
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "GHG Protocol, Product Life Cycle Accounting and Reporting Standard(2011). https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "PDF29–32,37–40,64–65: functional/reference unit, lifecycle transparency and allocation principles. Product-GHG scope only; full-impact coverage, capital/stock/interval equations are authored PCR collection rules, not source numerical requirements. No universal life or transport default adopted."
+  - id: "lardoux-equine-2026"
+    type: "literature"
+    reference: "Lardoux et al.(2026), Assessing environmental impacts of equine systems using LCA: innovative methodological framework and case study. International Journal of Life Cycle Assessment31:32. DOI10.1007/s11367-026-02613-4. https://agritrop.cirad.fr/618919/1/s11367-026-02613-4.pdf"
+    used_for: "PDF1–10, Fig2 and Table4: biological phases, feed/water/bedding/infrastructure and direct-emission distinctions. French research framework and riding-school case, not universal rental standard; no case values, automatic meat allocation, culling exclusion, heavy-metal omission or3h competition conversion adopted. Underlying IPCC, EEA and Vermorel originals are not verified here; exact numerical emission methods remain a gap."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b44ea32837d9b2703df49d6bc0532b5141839416a97295f8dac9cd72d9b37cdc"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5126"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5126
+          line: 56
+          column: 1
+        end:
+          offset: 9121
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Original manufactured equipment/infrastructure and animal birth/growth inputs, with receipts for previously allocated burdens and actual retained future obligations |\n| starting_condition_role | Collection and upstream interface, not a burden-free rental handover |\n| product_classification_scope | CPC3.0:73240 |\n| recursive_input_rule | Compatible purchased rental is native service B with supplier reference R and verified stage coverage; stop recursion at that supplier boundary and do not add its contained owned assets or energy |\n| upstream_dataset_requirement | Function/configuration-, region-, time-, technology- and original-reference-compatible expanded supplier datasets; exact unresolved identities/scope remain gaps |\n| disclosure | Report all strata selected/excluded, ownership/biological responsibility, observed/completed/prospective horizon, source limits, pending treatment and future uncertainty |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_scope | All rental strata | Cover cross-provider operational leasing without operator of all listed leisure strata. Keep bicycles, skis/skates, gliders/hang gliders, water-sport gear, canoes/sailboats/motor pleasure boats, field/racquet/golf sport equipment, saddle horses and camping equipment explicit. Additional real configurations need function-specific cards and evidence; no assumed zero. Exclude pure financial leasing, operator-led transport, instruction/admission and independent unrelated customer activity as separate products. | unsd-cpc3-2025 |\n| b_life | Lifecycle and ownership | Keep original manufactured/animal growth, current care and future maintenance/retirement/treatment obligations disjoint. A prospective lifecycle result includes each evidenced allocated native future obligation B_o/R_o*V_o as an explicitly tagged scenario, or reports its missing magnitude/technology as a gap. Current-only observed results disclose uncovered future scope. Operational later treatment is attributed to the generating-job ledger and Q_g; durable/animal lifecycle treatment and prospective maintenance follow original native obligations with original beneficiaries, capacities and prior/phase postings, never whole final-period quantities/current Q. Actual settlement replaces that same scope scenario through versioned restatement or beneficiary-allocated delta. No current consumed-input card or supplier-contained phase duplicates a settled obligation. | ghg-product-2011, lardoux-equine-2026 |\n| b_bio | Saddle horses | A horse is a living service provider, never generic manufactured equipment. Record animal identity, birth/growth/entry/exit/retirement, all responsible keepers and services, actual diet including grazing, drinking, bedding, veterinary medicines/procedures, farrier work, stables/paddocks, enteric emissions, manure excretion/storage/grazing fate and eventual animal fate. Earlier unknown careers or later transfers retain gaps and burden receipts; sale is not an automatic burden reset or meat allocation. The French case does not justify omitted culling, heavy metals, life years, diet defaults or competition-hour conversion. | lardoux-equine-2026 |\n| b_occurrence | Conditional operation | Declare electric, human/wind-powered and actual combustion configurations separately. Motorboat, powered glider, launch/tow and camping fuel use require actual specific fuel and engine/tow responsibility. Human-powered or sail-only absence requires evidence; necessary launch, charging, rescue standby and repairs remain. Add each actual battery chemistry, refrigerant, exhaust substance, spill, plastic/composite waste, feed/medicine, land/water intervention and treatment residue as a specific card or unresolved gap before claiming completeness. Neither unknown disposal nor unknown emissions means landfill or zero. | unsd-cpc3-2025, ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 342
+              line: 10
+              column: 1
+            end:
+              offset: 412
+              line: 10
+              column: 71
+          text: "# Leasing or rental services concerning pleasure and leisure equipment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5126
+              line: 56
+              column: 1
+            end:
+              offset: 5147
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_111472"
+      family: "allocation"
+      span:
+        start:
+          offset: 111472
+          line: 1471
+          column: 1
+        end:
+          offset: 115438
+          line: 1481
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | Shared pools | First subdivide direct duty, asset, animal, phase and meter records. Already-attributed B bypasses another share. Otherwise B=converted pool*d_target/sum(d_all); all beneficiaries, failed work and idle responsibility are included. Positive pools require finite nonnegative complete drivers, positive denominator and bounded target; zero pools bypass division, unknown positive pools remain unresolved. No rent, sale price or animal value as automatic physical allocator. | ghg-product-2011 |\n| a_capital | Manufactured assets and reusable material | For each original asset N0 and original supplier vector/reference R>0, freeze phase residual fraction f in[0,1] with independently evidenced remaining capacity C>0. B=N0*f*d/C, finite0<=d<=C; beneficiaries and idle capacity partition C. Original and remaining capacities/obligations and prior postings are distinct. After phase postings, residual f_next=f-sum(B_phase)/N0, subtracting only postings since phase opening. A revised capacity requires versioned restatement or a new jointly frozen residual/capacity phase. Retirement reconciles original N0 against all prior/current postings and remaining obligation; do not reset all remaining burden to zero-output retirement period. Reusable kg fabric/steel follows the same independent material-lot allocation, not an extra use-consumption loop. No assumed mass or life. | ghg-product-2011 |\n| a_biological | Animal growth, care and future obligation | Keep current directly collected animal care separate from original growth and lifetime post-service obligations. For each biological obligation use N0 animal-phase items, a conserved remaining fraction f_bio, independently justified responsibility capacity C_bio and disjoint d; B=N0*f_bio*d/C_bio. Capacity uses the actual allocation relationship and physiological/activity constraints across all responsible services/keepers and idle care, not calendar availability invented for an animal. Period, lifetime and prospective ledgers must match. Earlier phase receipts, current phase postings and future unposted responsibility reconcile; retirement care without current rental output is allocated to evidenced responsible lifetime beneficiaries or retained as explicit unresolved obligation. Do not import meat allocation or equate a competition with hours without evidence. | lardoux-equine-2026, ghg-product-2011 |\n| a_recycling | Co-products and recovered material | Do not create an avoided-production credit merely because an item is returned, repaired, sold, manure is spread or waste is recovered. Subdivide and document physical relationships; justify any unavoidable allocation and sensitivity. Preserve recycling and biological carbon conventions explicitly. A supplier-expanded or inherited vector is not native B and is never fed back into an asset share. | ghg-product-2011 |\n| a_obligations | Delayed operational and lifecycle obligations | Keep original manufactured/animal growth, current care and future maintenance/retirement/treatment obligations disjoint. A prospective lifecycle result includes each evidenced allocated native future obligation B_o/R_o*V_o as an explicitly tagged scenario, or reports its missing magnitude/technology as a gap. Current-only observed results disclose uncovered future scope. Operational later treatment is attributed to the generating-job ledger and Q_g; durable/animal lifecycle treatment and prospective maintenance follow original native obligations with original beneficiaries, capacities and prior/phase postings, never whole final-period quantities/current Q. Actual settlement replaces that same scope scenario through versioned restatement or beneficiary-allocated delta. No current consumed-input card or supplier-contained phase duplicates a settled obligation. | ghg-product-2011, lardoux-equine-2026 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 342
+              line: 10
+              column: 1
+            end:
+              offset: 412
+              line: 10
+              column: 71
+          text: "# Leasing or rental services concerning pleasure and leisure equipment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 111472
+              line: 1471
+              column: 1
+            end:
+              offset: 111512
+              line: 1471
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_148959"
+      family: "validation"
+      span:
+        start:
+          offset: 148959
+          line: 1533
+          column: 1
+        end:
+          offset: 150155
+          line: 1541
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | Reference and strata | Reject missing qualifiers, unknown/nonpositive Q, incompatible strata pooled without evidenced conversion, physical asset overlap, duplicated replacement output, or reference identity claimed verified without original response. | unsd-cpc3-2025, ghg-product-2011 |\n| v_ledger | All quantity paths | Check raw conversion, stock/prior posting, single attribution, bounded complete capacity, phase conservation, biological responsibility, R compatibility, pre-Q expansion, direct elementary and inherited-vector basis independently. No second Q/share/expansion. Dispatch and treatment need separate evidence. | ghg-product-2011 |\n| v_gap | Completeness and conclusions | Report performed/skipped checks and exact unresolved identities/methods/activities. This candidate does not claim scientific approval, TIDAS validation, complete IPCC implementation, legal compliance or universal cross-stratum comparability. Unverified biological factors and future care block a complete quantitative result, never justify exclusion. | lardoux-equine-2026, ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 342
+              line: 10
+              column: 1
+            end:
+              offset: 412
+              line: 10
+              column: 71
+          text: "# Leasing or rental services concerning pleasure and leisure equipment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 148959
+              line: 1533
+              column: 1
+            end:
+              offset: 148981
+              line: 1533
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_5126"
+      source_span:
+        start:
+          offset: 6231
+          line: 71
+          column: 1
+        end:
+          offset: 6793
+          line: 71
+          column: 563
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_life"
+      identity_kind: "explicit"
+      unit_id: "normative_5126"
+      source_span:
+        start:
+          offset: 6794
+          line: 72
+          column: 1
+        end:
+          offset: 7743
+          line: 72
+          column: 950
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_bio"
+      identity_kind: "explicit"
+      unit_id: "normative_5126"
+      source_span:
+        start:
+          offset: 7744
+          line: 73
+          column: 1
+        end:
+          offset: 8421
+          line: 73
+          column: 678
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_occurrence"
+      identity_kind: "explicit"
+      unit_id: "normative_5126"
+      source_span:
+        start:
+          offset: 8422
+          line: 74
+          column: 1
+        end:
+          offset: 9119
+          line: 74
+          column: 698
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_111472"
+      source_span:
+        start:
+          offset: 111585
+          line: 1475
+          column: 1
+        end:
+          offset: 112107
+          line: 1475
+          column: 523
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_capital"
+      identity_kind: "explicit"
+      unit_id: "normative_111472"
+      source_span:
+        start:
+          offset: 112108
+          line: 1476
+          column: 1
+        end:
+          offset: 113007
+          line: 1476
+          column: 900
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_biological"
+      identity_kind: "explicit"
+      unit_id: "normative_111472"
+      source_span:
+        start:
+          offset: 113008
+          line: 1477
+          column: 1
+        end:
+          offset: 113985
+          line: 1477
+          column: 978
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_recycling"
+      identity_kind: "explicit"
+      unit_id: "normative_111472"
+      source_span:
+        start:
+          offset: 113986
+          line: 1478
+          column: 1
+        end:
+          offset: 114457
+          line: 1478
+          column: 472
+    - pointer: "/allocation_rules/4"
+      rule_id: "a_obligations"
+      identity_kind: "explicit"
+      unit_id: "normative_111472"
+      source_span:
+        start:
+          offset: 114458
+          line: 1479
+          column: 1
+        end:
+          offset: 115436
+          line: 1479
+          column: 979
+    - pointer: "/validation_rules/0"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_148959"
+      source_span:
+        start:
+          offset: 149054
+          line: 1537
+          column: 1
+        end:
+          offset: 149357
+          line: 1537
+          column: 304
+    - pointer: "/validation_rules/1"
+      rule_id: "v_ledger"
+      identity_kind: "explicit"
+      unit_id: "normative_148959"
+      source_span:
+        start:
+          offset: 149358
+          line: 1538
+          column: 1
+        end:
+          offset: 149719
+          line: 1538
+          column: 362
+    - pointer: "/validation_rules/2"
+      rule_id: "v_gap"
+      identity_kind: "explicit"
+      unit_id: "normative_148959"
+      source_span:
+        start:
+          offset: 149720
+          line: 1539
+          column: 1
+        end:
+          offset: 150153
+          line: 1539
+          column: 434
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5126"
+      source_span:
+        start:
+          offset: 5126
+          line: 56
+          column: 1
+        end:
+          offset: 5147
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5126"
+      source_span:
+        start:
+          offset: 5175
+          line: 60
+          column: 1
+        end:
+          offset: 6158
+          line: 67
+          column: 187
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_111472"
+      source_span:
+        start:
+          offset: 111472
+          line: 1471
+          column: 1
+        end:
+          offset: 111512
+          line: 1471
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_148959"
+      source_span:
+        start:
+          offset: 148959
+          line: 1533
+          column: 1
+        end:
+          offset: 148981
+          line: 1533
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b44ea32837d9b2703df49d6bc0532b5141839416a97295f8dac9cd72d9b37cdc"
+  generated_content_sha256: "sha256:35da6212bd1f3cbbd2d29b2f12ef6ca7c094ae6ab1f170935c98df82052c9f76"

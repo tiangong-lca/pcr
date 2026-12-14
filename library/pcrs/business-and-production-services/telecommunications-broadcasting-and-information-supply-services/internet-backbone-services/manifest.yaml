@@ -1,37 +1,321 @@
 schema_version: 1
-id: pcr.business-and-production-services.telecommunications-broadcasting-and-information-supply-services.internet-backbone-services
+id: "pcr.business-and-production-services.telecommunications-broadcasting-and-information-supply-services.internet-backbone-services"
 title:
   en-US: "Internet backbone services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  zh-CN: "互联网骨干服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "84210"
     title: "Internet backbone services"
-    mapping_type: exact
+    mapping_type: "exact"
+review_metadata:
+  inventory_identity_scope:
+    verified_selected_rows: 4
+    unresolved_rows: 42
+    scope: Selected flow IDs and bilingual names were checked against public records. Unselected identities remain
+      unresolved. Flow identity does not establish provider coverage or an inventory factor.
+  quantity_screening:
+    rule: qa_matched_records
+    screened_rows: 37
+    scope: Check normalized reference output separately. For other screened rows, bounds depend on independent
+      comparable observations. Without sufficient evidence the interval remains undetermined. No industry
+      defaults are supplied.
+  scientific_review: "pending"
+  semantic_boundary: "Actual Internet-traffic carriage by one ISP for another, including paid and settlement-free peering and transit. Retail access, private-client network service and generic non-Internet carrier transmission are distinct final outputs."
+  reuse_assessment: "The retained internet-backbone scaffold is the exact write target. Adjacent private-network, carrier and retail Internet-access records have different delivered functions; no equivalent material backbone record identified in the inspected category inventory."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  identity_verification:
+    reference_count_support: "Official state100 property and unit-group payloads support Number of items and Units of items with Item(s); count means one explicitly qualified annual ISP service, not proof of equal reach/capacity/SLA or a verified reference product."
+    electricity: "Official direct AC flow plus Net calorific value and Units of energy chain confirm point-of-use MJ and kWh conversion only. Geography, provider, voltage and supply LCI remain unspecified and must be matched separately."
+  unresolved_flow_identities:
+    - row_id: border_router
+      process_id: isp_handoff
+      name: "ISP border router"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: ixp_port
+      process_id: isp_handoff
+      name: "Internet-exchange switch-port service"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: cross_connect
+      process_id: isp_handoff
+      name: "Fibre-optic cross-connect service"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: core_router
+      process_id: terrestrial_backbone
+      name: "Internet backbone core router"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: land_line_terminal
+      process_id: terrestrial_backbone
+      name: "Terrestrial optical line-terminal equipment"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: optical_module
+      process_id: terrestrial_backbone
+      name: "Optical transceiver module"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: land_fibre
+      process_id: terrestrial_backbone
+      name: "Terrestrial optical-fibre telecommunications cable"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: land_duct
+      process_id: terrestrial_backbone
+      name: "Precast concrete cable duct"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: carrier_capacity
+      process_id: terrestrial_backbone
+      name: "Terrestrial optical transmission-capacity service"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: upstream_transit
+      process_id: terrestrial_backbone
+      name: "Upstream ISP Internet-transit provision service"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: land_cable_waste
+      process_id: terrestrial_backbone
+      name: "Waste terrestrial optical-fibre telecommunications cable"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for waste composition, physical state and handoff to treatment.
+    - row_id: router_waste
+      process_id: terrestrial_backbone
+      name: "Waste electronic network router"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for waste composition, physical state and handoff to treatment.
+    - row_id: optical_module_waste
+      process_id: terrestrial_backbone
+      name: "Waste optical transceiver module"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for waste composition, physical state and handoff to treatment.
+    - row_id: land_line_terminal_waste
+      process_id: terrestrial_backbone
+      name: "Waste terrestrial optical line-terminal equipment"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for waste composition, physical state and handoff to treatment.
+    - row_id: land_duct_waste
+      process_id: terrestrial_backbone
+      name: "Waste precast concrete cable duct"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for waste composition, physical state and handoff to treatment.
+    - row_id: submarine_cable
+      process_id: submarine_backbone
+      name: "Submarine optical-fibre telecommunications cable"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: subsea_repeater
+      process_id: submarine_backbone
+      name: "Submarine optical repeater"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: landing_line_terminal
+      process_id: submarine_backbone
+      name: "Submarine optical line-terminal equipment"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: power_feed_unit
+      process_id: submarine_backbone
+      name: "Submarine-cable power-feeding equipment"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: cable_lay_vessel
+      process_id: submarine_backbone
+      name: "Cable-laying vessel operation service"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: cable_repair_vessel
+      process_id: submarine_backbone
+      name: "Submarine-cable repair-vessel operation service"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: subsea_capacity
+      process_id: submarine_backbone
+      name: "Submarine optical transmission-capacity service"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: subsea_cable_waste
+      process_id: submarine_backbone
+      name: "Waste submarine optical-fibre telecommunications cable"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for waste composition, physical state and handoff to treatment.
+    - row_id: repeater_waste
+      process_id: submarine_backbone
+      name: "Waste submarine optical repeater"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for waste composition, physical state and handoff to treatment.
+    - row_id: power_feed_waste
+      process_id: submarine_backbone
+      name: "Waste submarine-cable power-feeding equipment"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for waste composition, physical state and handoff to treatment.
+    - row_id: landing_line_terminal_waste
+      process_id: submarine_backbone
+      name: "Waste submarine optical line-terminal equipment"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for waste composition, physical state and handoff to treatment.
+    - row_id: management_server
+      process_id: network_support
+      name: "Network-management server"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: maintenance_van
+      process_id: network_support
+      name: "Passenger transport by diesel service van"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: management_server_waste
+      process_id: network_support
+      name: "Waste network-management server"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for waste composition, physical state and handoff to treatment.
+    - row_id: backup_diesel
+      process_id: site_utilities
+      name: "Diesel fuel"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: r134a_receipt
+      process_id: site_utilities
+      name: "1,1,1,2-Tetrafluoroethane refrigerant"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: cooling_water
+      process_id: site_utilities
+      name: "Tap water"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: backup_battery
+      process_id: site_utilities
+      name: "Lead-acid stationary battery"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: r134a_return
+      process_id: site_utilities
+      name: "Reusable 1,1,1,2-Tetrafluoroethane refrigerant"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified product-flow match for the specified supply or delivery boundary and measurement basis.
+    - row_id: spent_battery
+      process_id: site_utilities
+      name: "Spent lead-acid battery"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for waste composition, physical state and handoff to treatment.
+    - row_id: cooling_blowdown
+      process_id: site_utilities
+      name: "Cooling-water blowdown"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for waste composition, physical state and handoff to treatment.
+    - row_id: recovered_r134a
+      process_id: site_utilities
+      name: "Recovered 1,1,1,2-Tetrafluoroethane refrigerant waste"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for waste composition, physical state and handoff to treatment.
+    - row_id: diesel_co2
+      process_id: site_utilities
+      name: "Carbon dioxide, fossil, to air"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for substance, environmental compartment and release or uptake basis.
+    - row_id: r134a_air
+      process_id: site_utilities
+      name: "1,1,1,2-Tetrafluoroethane, to air"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for substance, environmental compartment and release or uptake basis.
+    - row_id: water_evaporation
+      process_id: site_utilities
+      name: "Water vapour, to air"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for substance, environmental compartment and release or uptake basis.
+    - row_id: water_liquid_drift
+      process_id: site_utilities
+      name: "Water, liquid aerosol, to air"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid, flow_property_uuid, unit_group_uuid]
+      reason: No verified match for substance, environmental compartment and release or uptake basis.
+    - row_id: annual_backbone_service
+      process_id: backbone_delivery
+      name: "Annual ISP-to-ISP Internet-backbone provision service"
+      status: unresolved
+      unresolved_support_fields: [flow_uuid]
+      reason: The reference service has no verified equivalent product flow. Its reference scale alone cannot establish service identity.
+  unresolved_evidence:
+    - "Actual ISP roles, accepted annual service and reach/capacity/SLA/route profile, canonical handoff and directional counters require foreground proof; paid fees or BGP session state alone are insufficient."
+    - "Counter identity, layer/framing, discontinuity and uptime sequence, rate/poll bounds, shared-peer partition, sampling coverage and missing intervals must be verified before a derived GB intensity. Unavailable traffic is not zero."
+    - "Physical baseline and load-dependent allocation, positive denominators, calendar lives and exact observation/asset-held intersections with disjoint stock-change slices need actual records; historical total asset age is not the observation fraction. Cable kg per metre, equipment kg per item and recovery fractions require construction/model-specific evidence, while kg stocks remain kg."
+    - "Terrestrial and landing optical line-terminal models and component scope must be distinguished from pluggable modules and power-feed units; separate terminal/server/duct retirement is used only outside complete supplier stages, with recovery versus in-situ scenarios explicit."
+    - "Every water stream needs temperature/composition-specific positive finite density and finite water mass fraction within [0,1] for a common water-component mass balance, including liquid drift and storage. Native m3/kg amounts are bridged once; missing drift or other terms cannot be silently assigned to vapour."
+    - "Terrestrial/submarine supplier modules need actual wet/land/landing/vessel/power/repair/end-of-life coverage. Marine in-situ and recovery scenarios and missing actual elementary streams remain explicit scientific-review issues."
+    - "Complete refrigerant equipment-plus-storage stocks and external product/waste/charged-equipment movements and water/fuel/emission balances require actual records with no invented factors or internal recovery as new production."
+    - "Formal scientific and translation reviews remain pending; structural and finite measurement checks do not establish reference-product availability, counter compliance or full ITU conformity."
+updated_at_utc: "2026-12-14T04:41:06.792Z"

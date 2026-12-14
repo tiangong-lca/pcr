@@ -1,10 +1,2041 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "73270"
-  title: "Leasing or rental services concerning do-it-yourself machinery and equipment"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.leasing-or-rental-services-without-operator.leasing-or-rental-services-concerning-do-it-yourself-machinery-and-equipment"
+  classification_refs: "CPC 3.0 73270"
+  covered_products: "Home/garden; amateur/hobby machinery; home-repair tools; manual/electric/battery/fuel functional strata"
+  excluded_products: "Financing, with-operator performed services, tool sales, commercial construction rental73122; separately sold repair"
+  representative_product: "A qualified tool-availability service in one documented compatible duty stratum; mower, saw, drill or sander are examples only"
+  production_route: "Asset provision; qualified availability; actual use; maintenance; collection; evidenced completion and residual closure"
+  market_state: "Maintained serviceable rented tools without operator, with declared included accessories, consumables and availability"
+functional_unit:
+  what: "Qualified availability of a declared DIY tool function without operator, with separately recorded actual use"
+  how_much: "24 qualified tool-availability hours represented by one service Item(s); author-defined reporting conversion, not default contract length"
+  how_well: "Same declared task, material, work quality, size/capacity, accessory and operating-condition stratum; substitutions require demonstrated equivalence"
+  how_long_or_cycle: "Actual timestamped contracted/accepted interval T; subtract outages, overlap and non-qualified periods; active/idle/failed hours are separately measured"
+  reference_flow_link: "diy_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_full
+      applies_to: "all actual routes"
+      rule: "Include production and replacements, depot utilities, preparation, packaging when used, delivery/return/pickup, actual user energy and consumables, emissions, maintenance, irreversible losses, retirement and evidenced treatment. Additional actual tools, fuels, packaging, cleaners, dust species and waste routes require specific rows/protocols; absent evidence is a gap, not zero."
+      source_ids:
+        - un-cpc3-2025
+        - ce-equipment-2019
+    - rule_id: boundary_use
+      applies_to: "availability and operation"
+      rule: "Qualified contracted availability creates H; operation never inferred from H. Attach user-paid/direct physical exchanges and process responsibility to actual use, while excluding unrelated manufactured workpiece burdens. A provider-only subset cannot be described as complete lifecycle."
+      source_ids:
+        - ce-equipment-2019
+    - rule_id: boundary_route
+      applies_to: "chemical and treatment candidates"
+      rule: "Activate each card only on its stated condition. The Bosch manual establishes one sander structure and historic separate-collection guidance, not NMC chemistry, alumina composition, universal laws or actual disposal. Unknown fuel blends, batteries, coatings, contaminated dust, treatment technology and effluent destination require primary evidence before use."
+      source_ids:
+        - bosch-psm18li-2022
+boundary_abstraction:
+  declared_starting_condition: "Asset serial/configuration and N0/R/history at entry; acquired new or used, carried inventory and past owners explicitly stated"
+  starting_condition_role: "Inventory accounting boundary, not an upstream cut-off"
+  product_classification_scope: "Complete CPC73270 home/garden and amateur/hobby category; adjacent classes assessed by actual role"
+  recursive_input_rule: "Same-category purchased rental remains a separately recorded supplier service with compatible duty/time, upstream boundary and exact pins; do not omit assets or duplicate expanded burdens"
+  upstream_dataset_requirement: "Link each native acquired tool/pack/material to its production dataset or collected manufacturing inventory; retain full required physical lifecycle and disclosed gaps"
+  disclosure: "Actual boundary, beneficiary ownership, histories, all intervals, remaining obligations, supplier/expanded alternatives and unverified chemistry/routes"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Qualified availability of do-it-yourself machinery without operator"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "function stratum"
+    - "duty/material/quality"
+    - "model/configuration"
+    - "operator absence"
+    - accessories
+    - "power route"
+    - "actual interval T"
+    - "accepted H"
+    - "Q=H/24"
+    - "active/idle/failed time"
+    - "stock history"
+    - "geography/year"
+    - transport
+    - "user-use ownership"
+    - "exclusions/gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: service_basis
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Q=sum H/24 with H measured qualified tool-hours and 24 h/Item(s) explicitly declared. No conversion from billed days, engine hours, battery Ah or output mass without actual records."
+  - id: energy_basis
+    applies_to: "hub_electricity; user_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Use actual AC input kWh *3.6; disjoint depot/user meters and charge opening/closing state prevent double count."
+  - id: stock_basis
+    applies_to: "reusable stock and consumables"
+    required_property_ref:
+      name: "Native count or measured mass"
+      uuid: ""
+    required_unit: "Item(s); kg"
+    rule: "Keep N0/R in original units and carried vector V separately; kg requires measured configuration-specific mass M from calibrated weighing, excluding packaging; no universal M."
+  - id: route_units
+    applies_to: "fuel, waste and freight"
+    required_property_ref:
+      name: "Mass; goods transport"
+      uuid: ""
+    required_unit: "kg; t*km"
+    rule: "Retain actual density, moisture, temperature, t=1000kg conversion and supplier input/output denominator. Availability hours cannot substitute physical throughput."
+process_map:
+  - id: p_asset
+    name: "Asset acquisition and carried stock"
+    inclusion: "required"
+    inclusion_condition: "Every provided asset, removable pack and shared charger"
+    role: "foreground_activity"
+    quantitative_reference: "Native ledger with allocation; final per reference flow"
+  - id: p_hub
+    name: "Depot preparation, return and cleaning"
+    inclusion: "required"
+    inclusion_condition: "All applicable depot activities, including failed/idle periods"
+    role: "foreground_activity"
+    quantitative_reference: "Native ledger with allocation; final per reference flow"
+  - id: p_use
+    name: "Customer actual use and consumables"
+    inclusion: "conditional"
+    inclusion_condition: "Measured operation and actual duty; manual use still has asset/consumable burdens"
+    role: "foreground_activity"
+    quantitative_reference: "Native ledger with allocation; final per reference flow"
+  - id: p_logistics
+    name: "Delivery, collection and customer pickup"
+    inclusion: "conditional"
+    inclusion_condition: "All attributable actual legs, including empty/failure trips"
+    role: "foreground_activity"
+    quantitative_reference: "Native ledger with allocation; final per reference flow"
+  - id: p_retire
+    name: "Retirement and waste generation"
+    inclusion: "conditional"
+    inclusion_condition: "Actual retirement, not routine returns or sale for reuse"
+    role: "foreground_activity"
+    quantitative_reference: "Native ledger with allocation; final per reference flow"
+  - id: p_treat
+    name: "Verified downstream completion"
+    inclusion: "conditional"
+    inclusion_condition: "Only actual chemistry and operator route, historical Q retained"
+    role: "foreground_activity"
+    quantitative_reference: "Native ledger with allocation; final per reference flow"
+  - id: p_service
+    name: "Qualified service delivery"
+    inclusion: "required"
+    inclusion_condition: "One separately stratified service record"
+    role: "foreground_service"
+    quantitative_reference: "Native ledger with allocation; final per reference flow"
+process_inventory:
+  - id: p_asset
+    label: "Asset acquisition and carried stock"
+    inputs:
+      product:
+        - row_id: asset_manual_mower
+          role: "Hand-pushed reel lawn mower"
+          name: "Hand-pushed reel lawn mower"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Manual garden cutting stratum; retain model, cutting width, condition and measured configuration."
+          amount:
+            expression: "Native acquired quantity N0 and carried remaining R; assign phase draw and residual by allocation_assets, then / Q once. Never reacquire the same serial at each rental."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - un-cpc3-2025
+            ranges: []
+        - row_id: asset_corded_drill
+          role: "Corded electric rotary drill"
+          name: "Corded electric rotary drill"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Corded home-repair drilling stratum; retain work material, bit, torque/power and achieved duty."
+          amount:
+            expression: "Native acquired quantity N0 and carried remaining R; assign phase draw and residual by allocation_assets, then / Q once. Never reacquire the same serial at each rental."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_corded_drill)"
+                upper: "max(H_asset_corded_drill)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_corded_drill"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_cordless_sander
+          role: "Cordless orbital sander body without battery or charger"
+          name: "Cordless orbital sander body without battery or charger"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Battery-powered home/hobby sanding stratum. Separate removable battery and charger inventories; Bosch is one structural example only."
+          amount:
+            expression: "Native acquired quantity N0 and carried remaining R; assign phase draw and residual by allocation_assets, then / Q once. Never reacquire the same serial at each rental."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - bosch-psm18li-2022
+            ranges: []
+        - row_id: asset_petrol_mower
+          role: "Four-stroke petrol rotary lawn mower without fuel"
+          name: "Four-stroke petrol rotary lawn mower without fuel"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Fuelled garden cutting stratum; the actual engine, blade, fuel compatibility and exhaust evidence govern. No universal petrol or four-stroke assumption."
+          amount:
+            expression: "Native acquired quantity N0 and carried remaining R; assign phase draw and residual by allocation_assets, then / Q once. Never reacquire the same serial at each rental."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_petrol_mower)"
+                upper: "max(H_asset_petrol_mower)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_petrol_mower"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_nmc_pack
+          role: "Lithium nickel manganese cobalt oxide rechargeable battery pack"
+          name: "Lithium nickel manganese cobalt oxide rechargeable battery pack"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only when cell/manufacturer evidence confirms NMC chemistry; Li-ion wording alone is insufficient. Record pack serial, capacity, state of health and compatibility; other chemistry needs a different atomic row."
+          amount:
+            expression: "Native acquired quantity N0 and carried remaining R; assign phase draw and residual by allocation_assets, then / Q once. Never reacquire the same serial at each rental."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - bosch-psm18li-2022
+            ranges: []
+        - row_id: asset_charger
+          role: "AC charger for a removable lithium-ion tool battery"
+          name: "AC charger for a removable lithium-ion tool battery"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only when this charger is supplied/used; separate sharing history across all compatible packs and rental or own-use beneficiaries."
+          amount:
+            expression: "Native acquired quantity N0 and carried remaining R; assign phase draw and residual by allocation_assets, then / Q once. Never reacquire the same serial at each rental."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - bosch-psm18li-2022
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_hub
+    label: "Depot preparation, return and cleaning"
+    inputs:
+      product:
+        - row_id: hub_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value / MJ"
+          description: "Meter depot lighting, diagnostics and standby separately from customer charging and operation."
+          amount:
+            expression: "3.6 * attributable depot kWh / Q; upstream generation dataset and supply geography remain explicit."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hub_energy
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_hub_electricity)"
+                upper: "max(H_hub_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for hub_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: wash_water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only where model-compatible washing actually occurs. Dry sanding does not imply washing; keep tool contamination and water destination."
+          amount:
+            expression: "Meter volume with recorded density/temperature conversion or weigh attributable water; kg / Q."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hub_material
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_wash_water)"
+                upper: "max(H_wash_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for wash_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: carbonate_cleaner
+          role: "Anhydrous sodium carbonate"
+          name: "Anhydrous sodium carbonate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Authored conditional chemical candidate only if procurement/SDS and equipment cleaning protocol actually specify this substance; no default detergent prescription."
+          amount:
+            expression: "Weighed pure substance consumed after stock reconciliation / Q; formulated cleaners require separate composition/product identity and row."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hub_material
+              source_ids:
+                - un-cpc3-2025
+            ranges: []
+        - row_id: replacement_mower_blade
+          role: "Hardened steel rotary mower blade"
+          name: "Hardened steel rotary mower blade"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional maintenance candidate only when actual mower specification, supplier alloy/configuration and replacement record establish this blade. Separate sharpening from replacement; manual reel cutters and other tool bits require their own specific rows. Record old-part remaining burden and new-part production separately."
+          amount:
+            expression: "Actual measured new blade native mass and original stock history; allocation_stock for consumed fraction or allocation_assets for evidenced reusable capacity, then / Q once. A full replacement is not repeated at every rental."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hub_blade
+              source_ids:
+                - un-cpc3-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: wash_effluent
+          role: "Wastewater from sodium-carbonate tool washing"
+          name: "Wastewater from sodium-carbonate tool washing"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Measured generated wastewater kg / originating Q; track stored, dispatched, received and completed separately under waste_events. Original collection and normalization context: per reference flow Only for the wash_water/carbonate_cleaner route; identify contaminants, actual collection and permitted operator. No domestic sewer or treatment assumption."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hub_waste
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_wash_effluent)"
+                upper: "max(H_wash_effluent)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for wash_effluent"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_mower_blade
+          role: "Discarded hardened steel rotary mower blade"
+          name: "Discarded hardened steel rotary mower blade"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only when the replacement_mower_blade route actually retires a matched old blade. Record measured mass, contamination, remaining burden and generated lot; no assumed scrap-metal recycling or credit."
+          amount:
+            expression: "Measured generated waste kg / originating Q; retain storage, dispatch, receipt and actual-completion states and close old-part residual once."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hub_blade
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_mower_blade)"
+                upper: "max(H_retired_mower_blade)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_mower_blade"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: p_use
+    label: "Customer actual use and consumables"
+    inputs:
+      product:
+        - row_id: user_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value / MJ"
+          description: "Actual plug/charger input including charging loss, idle, failed jobs and extraction; do not use nameplate Ah/V or hired time as metered energy. User-paid electricity remains physical use burden."
+          amount:
+            expression: "3.6 * attributable measured kWh / Q; charge energy balances must account for opening/closing battery state and cross-rental charging."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_energy
+              source_ids:
+                - bosch-psm18li-2022
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_user_electricity)"
+                upper: "max(H_user_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for user_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: petrol_e10
+          role: "Unleaded E10 petrol"
+          name: "Unleaded E10 petrol"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Keep external fresh acquisition F_new, inherited physical stock H_stock and unposted remainder R_stock/vector, previously posted A_hist, unused return U and usable ending stock K as separate native records. H_stock is not service-hour H and is not repurchased. Under fuel_stock_balance post the unposted portions of actual combustion C plus irreversible loss S and their upstream burden once as A_supply/Q; do not subtract S from upstream supply. Native F_new is a stock addition, not an extra amount added to allocated A_supply. Use C separately for actual carbon/species emissions; spill is not combustion. Original collection and normalization context: per reference flow Only if actual four-stroke model and fuel records establish E10 grade. Other petrol blends, diesel, alkylate fuel or two-stroke mixtures need separately identified cards and evidence."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_fuel
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_petrol_e10)"
+                upper: "max(H_petrol_e10)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for petrol_e10"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: engine_oil
+          role: "Mineral-based four-stroke engine lubricating oil"
+          name: "Mineral-based four-stroke engine lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Separate native F_new, inherited H_stock/R_stock, unused reusable return U, usable ending bottle K_bottle, usable ending sump K_sump, drained used oil W_drain, burned B and leaked L. Under fuel_stock_balance and allocation_stock charge only the previously unposted upstream share A_supply of actually depleted/discarded portions, /Q once; reusable returns/sump carry their remaining unposted burden and posted shares are not manufactured again. W_drain is generated waste, not an unused stock return; collection/re-refining grants no credit against original oil supply. Track actual B/L species/fate separately and retain unknown fate as a gap. Original collection and normalization context: per reference flow Only when actual engine specification and SDS establish this product. Two-stroke mixing oil, synthetic oil and chain lubricant are different exchanges; do not silently substitute."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_fuel
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_engine_oil)"
+                upper: "max(H_engine_oil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for engine_oil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: abrasive_paper
+          role: "Paper-backed aluminium oxide abrasive sanding sheet"
+          name: "Paper-backed aluminium oxide abrasive sanding sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Authored composition-specific candidate only when supplier sheet/SDS confirms paper backing and aluminium oxide. Bosch supports interchangeable sanding sheets, not this composition. Record grit, area and substrate."
+          amount:
+            expression: "Weighed issued sheet mass and recoverable ending sheet stock; irreversible wear and discarded unused mass retain upstream burden; assign original stock once / Q."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_consumable
+              source_ids:
+                - bosch-psm18li-2022
+            ranges: []
+        - row_id: steel_saw_blade
+          role: "High-carbon steel hand-saw blade"
+          name: "High-carbon steel hand-saw blade"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Manual home-repair/hobby cutting example; alloy, blade geometry and reusable versus consumed status require supplier and issue/return evidence. Other cutting elements need individual cards."
+          amount:
+            expression: "Measured blade mass multiplied by consumed fraction with retained reusable remainder and history; worn/discarded material mass / Q, no arbitrary one-machine weight."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_consumable
+              source_ids:
+                - un-cpc3-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: recovered_petrol_spill
+          role: "Captured E10 waste petrol spill"
+          name: "Captured E10 waste petrol spill"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual E10 spill captured and handed off as waste petrol. Unused recovered petrol that remains reusable is a U/K stock transfer, not this waste. Retain measured captured mass, chemistry/contamination, generating Q and treatment events. Record unrecovered spill separately as S_unresolved with location/time/fate uncertainty; do not call it combusted CO2. Add each actual species/receiving compartment or contaminated solid as a specific atomic row once identified."
+          amount:
+            expression: "Measured S_recovered waste petrol kg / originating Q; S=S_recovered+S_unresolved, with completion and unknown-fate states separate. Unposted upstream spill loss is already included by petrol_e10; do not manufacture it again here or give a collection credit."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_fuel
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_recovered_petrol_spill)"
+                upper: "max(H_recovered_petrol_spill)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for recovered_petrol_spill"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: spent_abrasive
+          role: "Spent paper-backed aluminium oxide sanding sheet"
+          name: "Spent paper-backed aluminium oxide sanding sheet"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only after abrasive_paper use/irreversible discard. Characterize adhered coating/wood/metal contamination before route selection."
+          amount:
+            expression: "Weigh generated spent sheet and retain source lot/contamination; generated kg / originating Q, never equal purchased mass by assumption."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_waste
+              source_ids:
+                - bosch-psm18li-2022
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_spent_abrasive)"
+                upper: "max(H_spent_abrasive)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for spent_abrasive"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: spent_blade
+          role: "Discarded high-carbon steel hand-saw blade"
+          name: "Discarded high-carbon steel hand-saw blade"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only when blade is actually retired; sharpening or return to reusable stock is not disposal."
+          amount:
+            expression: "Weigh retired blade kg / originating Q; retain reusable material movement separately."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_waste
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_spent_blade)"
+                upper: "max(H_spent_blade)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for spent_blade"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: wood_dust
+          role: "Captured untreated-wood sanding dust"
+          name: "Captured untreated-wood sanding dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only with confirmed untreated wood, no paint/adhesive/preservative contamination. Treated substrates require separately characterized streams; no generic clean-wood or landfill assumption."
+          amount:
+            expression: "Measured captured dry mass, moisture correction and substrate loss closure / originating Q; distinguish uncaptured emissions."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_waste
+              source_ids:
+                - bosch-psm18li-2022
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_wood_dust)"
+                upper: "max(H_wood_dust)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for wood_dust"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: grass_clippings
+          role: "Collected grass clippings"
+          name: "Collected grass clippings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only when clippings are collected and removal belongs to the rental study; mulching left on site is a different recorded route, not a composting credit."
+          amount:
+            expression: "Weigh actual wet mass with moisture and destination; generated kg / originating Q; retain lawn-service boundary ownership."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_waste
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_grass_clippings)"
+                upper: "max(H_grass_clippings)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for grass_clippings"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: used_oil
+          role: "Used mineral-based engine lubricating oil"
+          name: "Used mineral-based engine lubricating oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual drainage/recovery of engine_oil; oil burned or leaked is a separate loss/emission. Actual chemical contamination and operator evidence govern the route."
+          amount:
+            expression: "Drain and weigh W_drain by asset/event and divide by originating Q; close it separately against fresh acquisition, inheritance, bottle/sump stocks, unused returns, burning and leakage. Do not subtract W_drain from the upstream oil share charged for depletion/loss; actual treatment and pending events remain separate."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_waste
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_used_oil)"
+                upper: "max(H_used_oil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for used_oil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: co2_fossil
+          role: "Carbon dioxide, fossil, to air"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only fossil carbon actually oxidized in a confirmed combustion route; biogenic CO2 is separate."
+          amount:
+            expression: "Measured emission or activity * species-specific factor with load/abatement/uncertainty; kg / Q. For co2_fossil only, use measured fossil C oxidized * 44/12; no factor is supplied by this PCR."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_emissions
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_co2_fossil)"
+                upper: "max(H_co2_fossil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for co2_fossil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: carbon_monoxide
+          role: "Carbon monoxide, to air"
+          name: "Carbon monoxide, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only measured/modelled CO by engine, load and time with approved source; not a CO2-derived estimate."
+          amount:
+            expression: "Measured emission or activity * species-specific factor with load/abatement/uncertainty; kg / Q. For co2_fossil only, use measured fossil C oxidized * 44/12; no factor is supplied by this PCR."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_emissions
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_carbon_monoxide)"
+                upper: "max(H_carbon_monoxide)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for carbon_monoxide"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: nitrogen_dioxide
+          role: "Nitrogen dioxide, to air"
+          name: "Nitrogen dioxide, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only separately resolved NO2; total NOx cannot be renamed NO2 without species conversion evidence."
+          amount:
+            expression: "Measured emission or activity * species-specific factor with load/abatement/uncertainty; kg / Q. For co2_fossil only, use measured fossil C oxidized * 44/12; no factor is supplied by this PCR."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_emissions
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_nitrogen_dioxide)"
+                upper: "max(H_nitrogen_dioxide)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for nitrogen_dioxide"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: pm25
+          role: "Particulate matter below 2.5 micrometres, to air"
+          name: "Particulate matter below 2.5 micrometres, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only species/size-specific measured or documented model basis for actual sanding or combustion; keep separate process-tagged records for each origin."
+          amount:
+            expression: "Measured emission or activity * species-specific factor with load/abatement/uncertainty; kg / Q. For co2_fossil only, use measured fossil C oxidized * 44/12; no factor is supplied by this PCR."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_emissions
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_pm25)"
+                upper: "max(H_pm25)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for pm25"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: p_logistics
+    label: "Delivery, collection and customer pickup"
+    inputs:
+      product:
+        - row_id: delivery_freight
+          role: "Road freight transport by diesel light commercial van"
+          name: "Road freight transport by diesel light commercial van"
+          flow_type: "product"
+          property_unit: "Goods transport (mass*distance) / t*km"
+          description: "Mandatory quantity derivation: logistics_modes mode A: when the supplier per-t*km boundary is verified to include matching empty-return burden, allocate that complete reference on actual loaded tonnes*km, then /Q once, and add no empty reference. Mode B: when the supplier explicitly covers loaded legs only, loaded t*km stays loaded-only and actual empty travel is separately represented by empty_van_operation in vehicle-km. Empty cargo tonnes*km=0 cannot replace empty-travel burden. Record actual causal shares across all jobs including failures, co-loads and customer pickup; shares must close. Unknown boundary remains a gap. Original collection and normalization context: per reference flow Only actual supplier freight in this mode. Record all loaded and empty legs, weight/volume constraint and delivery failures; customer pickup requires its own actual vehicle activity, not this van by default."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_delivery_freight)"
+                upper: "max(H_delivery_freight)"
+                unit: "t*km"
+                basis: "Per reference flow, independently screened by qa_matched_records for delivery_freight"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: empty_van_operation
+          role: "Empty diesel light commercial van operation service"
+          name: "Empty diesel light commercial van operation service"
+          flow_type: "product"
+          property_unit: "Distance / km"
+          description: "Only logistics_modes mode B with an actual compatible supplier native reference per empty vehicle-km. Record actual van class, distance, empty-return/failed repositioning, included fuel/emissions/vehicle manufacture-maintenance and boundary. Do not activate when mode A already includes empty returns. If no compatible vehicle-km dataset exists, retain a gap or build a complete expanded subinventory of measured fuel, species emissions and vehicle manufacture/maintenance shares; expansion replaces this service and is not added to it. Zero cargo mass cannot imply zero emissions."
+          amount:
+            expression: "Native actual empty vehicle-km d_empty * documented all-job causal share w (sum w=1), divided once by each originating pool Q; use a supplier dataset whose native unit is km and whose boundary matches empty operation. Failure/idle-related trips retain attributable burden without creating Q; external beneficiaries retain their shares."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_empty_van_operation)"
+                upper: "max(H_empty_van_operation)"
+                unit: "km"
+                basis: "Per reference flow, independently screened by qa_matched_records for empty_van_operation"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_retire
+    label: "Retirement and waste generation"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_battery
+          role: "Spent NMC lithium-ion tool battery pack"
+          name: "Spent NMC lithium-ion tool battery pack"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only confirmed actual retirement of the corresponding asset; identify serial, measured mass, contamination, removed components and ownership. Cross-owner resale is continued service, not automatically end of life."
+          amount:
+            expression: "Measured actual waste generated kg / generating beneficiary Q; historical N0/R and upstream vector are reconciled, not manufactured again."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retire
+              source_ids:
+                - bosch-psm18li-2022
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_battery)"
+                upper: "max(H_retired_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_sander
+          role: "Discarded cordless orbital sander body without battery"
+          name: "Discarded cordless orbital sander body without battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only confirmed actual retirement of the corresponding asset; identify serial, measured mass, contamination, removed components and ownership. Cross-owner resale is continued service, not automatically end of life."
+          amount:
+            expression: "Measured actual waste generated kg / generating beneficiary Q; historical N0/R and upstream vector are reconciled, not manufactured again."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retire
+              source_ids:
+                - bosch-psm18li-2022
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_sander)"
+                upper: "max(H_retired_sander)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_sander"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_manual
+          role: "Discarded hand-pushed reel lawn mower"
+          name: "Discarded hand-pushed reel lawn mower"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only confirmed actual retirement of the corresponding asset; identify serial, measured mass, contamination, removed components and ownership. Cross-owner resale is continued service, not automatically end of life."
+          amount:
+            expression: "Measured actual waste generated kg / generating beneficiary Q; historical N0/R and upstream vector are reconciled, not manufactured again."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retire
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_manual)"
+                upper: "max(H_retired_manual)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_manual"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_corded
+          role: "Discarded corded electric rotary drill"
+          name: "Discarded corded electric rotary drill"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only confirmed actual retirement of the corresponding asset; identify serial, measured mass, contamination, removed components and ownership. Cross-owner resale is continued service, not automatically end of life."
+          amount:
+            expression: "Measured actual waste generated kg / generating beneficiary Q; historical N0/R and upstream vector are reconciled, not manufactured again."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retire
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_corded)"
+                upper: "max(H_retired_corded)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_corded"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_fuelled
+          role: "Discarded four-stroke petrol lawn mower drained of fuel"
+          name: "Discarded four-stroke petrol lawn mower drained of fuel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only confirmed actual retirement of the corresponding asset; identify serial, measured mass, contamination, removed components and ownership. Cross-owner resale is continued service, not automatically end of life."
+          amount:
+            expression: "Measured actual waste generated kg / generating beneficiary Q; historical N0/R and upstream vector are reconciled, not manufactured again."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retire
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_fuelled)"
+                upper: "max(H_retired_fuelled)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_fuelled"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_charger
+          role: "Discarded AC lithium-ion tool battery charger"
+          name: "Discarded AC lithium-ion tool battery charger"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only confirmed actual retirement of the corresponding asset; identify serial, measured mass, contamination, removed components and ownership. Cross-owner resale is continued service, not automatically end of life."
+          amount:
+            expression: "Measured actual waste generated kg / generating beneficiary Q; historical N0/R and upstream vector are reconciled, not manufactured again."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retire
+              source_ids:
+                - bosch-psm18li-2022
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_charger)"
+                upper: "max(H_retired_charger)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_charger"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: p_treat
+    label: "Verified downstream completion"
+    inputs:
+      product:
+        - row_id: treatment_battery
+          role: "Hydrometallurgical recycling of spent NMC lithium-ion tool battery"
+          name: "Hydrometallurgical recycling of spent NMC lithium-ion tool battery"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Actual completed matching waste kg / originating Q under waste_events. Use a supplier reference per kg accepted input with boundary/yield evidence, or expand its native process once; never both. Original collection and normalization context: per reference flow Only chemistry-confirmed NMC and operator-confirmed hydrometallurgy with completion receipt; manual separate-collection instruction does not prove this route."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treat
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treatment_battery)"
+                upper: "max(H_treatment_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treatment_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treatment_oil
+          role: "Re-refining of used mineral-based engine lubricating oil"
+          name: "Re-refining of used mineral-based engine lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Actual completed matching waste kg / originating Q under waste_events. Use a supplier reference per kg accepted input with boundary/yield evidence, or expand its native process once; never both. Original collection and normalization context: per reference flow Only operator-accepted used-oil chemistry and re-refining completion, with actual yield/rejects; energy recovery is a different route."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treat
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treatment_oil)"
+                upper: "max(H_treatment_oil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treatment_oil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treatment_abrasive
+          role: "Incineration of spent paper-backed aluminium oxide sanding sheet"
+          name: "Incineration of spent paper-backed aluminium oxide sanding sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Actual completed matching waste kg / originating Q under waste_events. Use a supplier reference per kg accepted input with boundary/yield evidence, or expand its native process once; never both. Original collection and normalization context: per reference flow Only accepted contamination-specific waste and evidenced incinerator completion; do not infer incineration, energy credit or harmless ash from paper content."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treat
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treatment_abrasive)"
+                upper: "max(H_treatment_abrasive)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treatment_abrasive"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treatment_steel
+          role: "Material recycling of discarded high-carbon steel hand-saw blade"
+          name: "Material recycling of discarded high-carbon steel hand-saw blade"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Actual completed matching waste kg / originating Q under waste_events. Use a supplier reference per kg accepted input with boundary/yield evidence, or expand its native process once; never both. Original collection and normalization context: per reference flow Only actual operator-confirmed metal recovery with contamination and yield evidence; receipt at a collector is not completed recycling."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treat
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treatment_steel)"
+                upper: "max(H_treatment_steel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treatment_steel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treatment_wood
+          role: "Composting of captured untreated-wood sanding dust"
+          name: "Composting of captured untreated-wood sanding dust"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Actual completed matching waste kg / originating Q under waste_events. Use a supplier reference per kg accepted input with boundary/yield evidence, or expand its native process once; never both. Original collection and normalization context: per reference flow Only verified clean untreated substrate and operator acceptance/completed process; no route follows automatically from wood identity."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treat
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treatment_wood)"
+                upper: "max(H_treatment_wood)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treatment_wood"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treatment_grass
+          role: "Composting of collected grass clippings"
+          name: "Composting of collected grass clippings"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Actual completed matching waste kg / originating Q under waste_events. Use a supplier reference per kg accepted input with boundary/yield evidence, or expand its native process once; never both. Original collection and normalization context: per reference flow Only separately collected grass and actual operator composting evidence; on-site mulching, storage and transfer are separate states."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treat
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treatment_grass)"
+                upper: "max(H_treatment_grass)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treatment_grass"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_service
+    label: "Qualified service delivery"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: diy_service
+          role: "Qualified availability of do-it-yourself machinery without operator"
+          name: "Qualified availability of do-it-yourself machinery without operator"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Mandatory quantity derivation: 1 Item(s) reference flow = 24 qualified tool-availability hours. Q = sum accepted tool-hours H / 24 h; record actual contracts of any duration. Failed/unavailable hours do not generate Q; their attributable burdens remain. Original collection and normalization context: per reference flow Only compatible function/quality/duty strata; time convention is author-defined, not a UN lease duration or running-time default."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_service
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_native
+    applies_to: "all inventory rows"
+    rule: "Keep native acquired quantity N0 (Item(s)/kg), remaining R and supplier reference separately from expanded environmental vector V. Allocate native quantities first and then expand V with an identified compatible dataset, or allocate an already expanded vector with conserved history; do not add both. Normalize each attributable amount/vector by Q exactly once. Record any supplier boundary omissions before expansion."
+    source_ids: []
+  - rule_id: allocation_assets
+    applies_to: "tools, packs, chargers, reusable parts"
+    rule: "For every serial/functional cohort record original N0, original evidenced capacity L0, previously posted native shares A_hist, R=N0-sum(A_hist), phase capacity/history and remaining capacity L. Phase draw A=R_before*d/L_before, 0<=d<=L_before, consumes d of the matched capacity. d includes all capacity consumed by successful, failed, idle, maintenance and non-rental own-use beneficiaries; keep their attribution explicit. Same-cohort idle/failed overhead is assigned to that cohort’s delivered H, never counted as service; other owners/non-rental users retain their shares. At Q=0 carry/identify the attributable burden without division. Revisions change remaining L and prospective rate only, conserve R/V and never reset historical shares. At retirement assign remaining residual R/V once to the documented lifetime beneficiaries through a versioned correction; no silent unallocated residual or fabricated future service. N0=sum(posted A)+R must close in original units for every phase."
+    source_ids: []
+  - rule_id: allocation_stock
+    applies_to: "existing stock, consumables and component changes"
+    rule: "Carry original stock quantities/vector separately from already posted shares. Reuse transfers remaining burden only; consumption or irreversible unused discard posts its unposted remainder once. F_new is actual external fresh supply; H_stock/R_stock is inherited physical stock/unposted burden, not repurchase. Unused reusable U/K carries its remainder; drained used oil W_drain or captured waste petrol is waste, not unused return, and cannot credit original material manufacture. Measure combustion/use, spill/leak, waste and future usable stock separately. A new replacement has its own N0/R; removal cannot erase residue or manufacture it again. Unknown historical burden/capacity remains an exact gap and bounded scenario, not zero."
+    source_ids: []
+  - rule_id: allocation_events
+    applies_to: "current operations versus durable obligations"
+    rule: "Current cleaning, charging, actual use and treatment belong to their actual generating service pool; they never acquire lifetime shares solely because an asset is durable. A genuinely independent evidenced durable maintenance or lifetime treatment obligation requires its own native L0/R, original quantity, history, remaining capacity and matched beneficiary ledger; do not reuse the tool lifetime for it."
+    source_ids: []
+  - rule_id: allocation_waste
+    applies_to: "generation through completion"
+    rule: "Retain generation, storage, dispatch, receipt, actual completion and pending/scenario as different events. Every waste lot retains its generating responsibility and original Q across periods/owners. Dispatch/receipt do not establish completion. Actual treatment replaces the matching scenario or posts one versioned delta; never add actual and the already posted full scenario. Current processing of old stored waste uses its old Q, not current service Q. No automatic avoided-production or recycling credit: physical co-products/exports require an explicit evidenced allocation/substitution study."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_asset
+      process_id: "p_asset"
+      flow_role: "asset_*"
+      record_type: "foreground primary record"
+      raw_fields: "serial; configuration; N0; acquired date; BOM boundary; M; L0; A_hist; R; L; owner; V; phase d; revision; residual"
+      collection_method: "Supplier production inventory plus traceable calibrated configuration weighing, issue/return, asset history and capacity evidence; separate included pack/charger Mandatory derivation and reconciliation before delivery: Apply allocation_assets/stock/native before one division by Q; retain native and vector balances Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); kg; h"
+      frequency: "each event and interval reconciliation"
+      temporal_coverage: "all owners and full history plus current reporting interval"
+      site_scope: "actual provider/customer/owner/operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration, original records, serial/lot links, omissions and uncertainty"
+    - protocol_id: cp_hub_energy
+      process_id: "p_hub"
+      flow_role: "hub_electricity"
+      record_type: "foreground primary record"
+      raw_fields: "meter; timestamp; start/end kWh; depot area/activity; cohorts; overhead allocation; Q"
+      collection_method: "Calibrated submeter and reconciliation to site invoice; separate user chargers Mandatory derivation and reconciliation before delivery: Allocate actual depot overhead by documented causal activity then 3.6*kWh/Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kWh; MJ"
+      frequency: "each event and interval reconciliation"
+      temporal_coverage: "complete reporting interval incl idle/failure"
+      site_scope: "actual provider/customer/owner/operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration, original records, serial/lot links, omissions and uncertainty"
+    - protocol_id: cp_hub_material
+      process_id: "p_hub"
+      flow_role: "wash_water; carbonate_cleaner"
+      record_type: "foreground primary record"
+      raw_fields: "row_id; lot; SDS; compatibility; water volume/density; chemical purity/mass; stock; H; Q"
+      collection_method: "Row-specific weighing/flow meter, procurement and cleaning log; each chemical separate Mandatory derivation and reconciliation before delivery: Convert volume using actual density; attribute each chemical/water mass to matching service pool /Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; m3"
+      frequency: "each event and interval reconciliation"
+      temporal_coverage: "each wash and stock interval"
+      site_scope: "actual provider/customer/owner/operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration, original records, serial/lot links, omissions and uncertainty"
+    - protocol_id: cp_hub_waste
+      process_id: "p_hub"
+      flow_role: "wash_effluent"
+      record_type: "foreground primary record"
+      raw_fields: "lot; kg; chemistry; contaminants; generation Q; storage; dispatch; receipt; completed; operator"
+      collection_method: "Effluent flow/mass records and samples with chain of custody; no assumed sewer route Mandatory derivation and reconciliation before delivery: waste_events: generated mass / original Q; treatment separately on actual completed mass Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg"
+      frequency: "each event and interval reconciliation"
+      temporal_coverage: "generation through actual closure incl later periods"
+      site_scope: "actual provider/customer/owner/operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration, original records, serial/lot links, omissions and uncertainty"
+    - protocol_id: cp_use_energy
+      process_id: "p_use"
+      flow_role: "user_electricity"
+      record_type: "foreground primary record"
+      raw_fields: "tool/pack/charger serial; plug kWh; timestamps; state of charge; active/idle/failure; extraction; user; H; Q"
+      collection_method: "Matched plug/charger meter and customer log; state-of-charge correction across rental boundaries with measured compatible pack energy; no Ah-to-kWh default Mandatory derivation and reconciliation before delivery: Attribute measured AC input incl losses to matching service; convert3.6 and /Q once Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kWh; MJ; h"
+      frequency: "each event and interval reconciliation"
+      temporal_coverage: "every actual use, charge and standby interval"
+      site_scope: "actual provider/customer/owner/operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration, original records, serial/lot links, omissions and uncertainty"
+    - protocol_id: cp_use_fuel
+      process_id: "p_use"
+      flow_role: "petrol_e10; engine_oil; recovered_petrol_spill"
+      record_type: "foreground primary record"
+      raw_fields: "row_id; engine; grade/SDS; fossil fraction; density/temperature; F_new; H_stock (not service H); A_hist; R_stock/vector; C; S_recovered; S_unresolved; U; K_bottle; K_sump; W_drain; B; L; spill lot/compartment/unresolved fate; original Q; waste events"
+      collection_method: "Row-specific weighing/calibrated levels, procurement/inheritance/issue-return/drain logs, original stock burden chain and spill capture/site records; new supply, actual use and wastes distinct, unused return not confused with used oil Mandatory derivation and reconciliation before delivery: Close physical stock and separate unposted burden under fuel_stock_balance; upstream A_supply includes irreversible loss and /Q once; C/B only for actual combustion emissions; W_drain/captured waste petrol use original Q; unknown spill/leak fate remains a gap Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; L"
+      frequency: "each event and interval reconciliation"
+      temporal_coverage: "each issue/use/drain/spill and complete stock history"
+      site_scope: "actual provider/customer/owner/operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration, original acquisition/inheritance, serial/lot links and physical/burden/event closure"
+    - protocol_id: cp_use_consumable
+      process_id: "p_use"
+      flow_role: "abrasive_paper; steel_saw_blade"
+      record_type: "foreground primary record"
+      raw_fields: "row_id; supplier; composition; grit/geometry; lot; original mass/vector; posted share; issued/returned/worn/discarded; substrate; Q"
+      collection_method: "Calibrated item/lot weighing, material specification and issue/return/wear record; count only with measured mass per identical configuration Mandatory derivation and reconciliation before delivery: allocation_stock then one /Q; preserve remaining reusable stock and irreversible unused discard Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; Item(s)"
+      frequency: "each event and interval reconciliation"
+      temporal_coverage: "each use plus complete lot history"
+      site_scope: "actual provider/customer/owner/operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration, original records, serial/lot links, omissions and uncertainty"
+    - protocol_id: cp_use_waste
+      process_id: "p_use"
+      flow_role: "spent_abrasive; spent_blade; wood_dust; grass_clippings; used_oil"
+      record_type: "foreground primary record"
+      raw_fields: "row_id; lot; asset; generation kg; moisture; contaminants; Q_origin; opening/end storage; dispatch; receipt; completed"
+      collection_method: "Row-specific scale and sampling, customer return/weighbridge documents; capture substrate loss and dust extraction, drainage and grass collection Mandatory derivation and reconciliation before delivery: Reconcile each waste lot separately under waste_events; generated/originating Q; never sum incompatible waste denominators Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg"
+      frequency: "each event and interval reconciliation"
+      temporal_coverage: "each generating event through closure"
+      site_scope: "actual provider/customer/owner/operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration, original records, serial/lot links, omissions and uncertainty"
+    - protocol_id: cp_use_emissions
+      process_id: "p_use"
+      flow_role: "co2_fossil; carbon_monoxide; nitrogen_dioxide; pm25"
+      record_type: "foreground primary record"
+      raw_fields: "row_id; species; origin; engine/substrate; active/load; capture/abatement; measured kg or factor/version/unit; fossil C; uncertainty; Q"
+      collection_method: "Species-resolved measurements or independently verified matching model; measured fossil-carbon oxidation balance for CO2 only Mandatory derivation and reconciliation before delivery: Actual emission total /Q; species factors distinct; no CO2 formula for CO,NO2,PM or other non-CO2 species Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; kg/activity"
+      frequency: "each event and interval reconciliation"
+      temporal_coverage: "each actual use/load condition; full interval"
+      site_scope: "actual provider/customer/owner/operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration, original records, serial/lot links, omissions and uncertainty"
+    - protocol_id: cp_logistics
+      process_id: "p_logistics"
+      flow_role: "delivery_freight; empty_van_operation"
+      record_type: "foreground primary record"
+      raw_fields: "leg/origin/destination/actual van class; loaded_tkm; d_empty vehicle-km; mode A/B/expanded; supplier native unit/empty coverage/manufacture-maintenance/fuel-emission boundary; co-load constraint; all-job causal shares w; failure/idle/pickup; Q; replaced reference IDs"
+      collection_method: "Dispatch/odometer/actual route and original supplier boundary documents; independently verify contained empty travel; all jobs/beneficiaries recorded, empty travel never based on cargo mass Mandatory derivation and reconciliation before delivery: logistics_modes: mode A complete empty-inclusive tkm/Q; mode B loaded-only tkm/Q plus separate actual d_empty*w/Q (sum w=1); full expansion replaces covered references; mutually exclusive per job/boundary, no duplicate energy Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; t*km; km (vehicle-km)"
+      frequency: "each event and interval reconciliation"
+      temporal_coverage: "all outward/return/failure legs"
+      site_scope: "actual provider/customer/owner/operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original boundary/native unit, route/share closure and non-overlapping replacement evidence"
+    - protocol_id: cp_retire
+      process_id: "p_retire"
+      flow_role: "retired_*"
+      record_type: "foreground primary record"
+      raw_fields: "row_id; serial; owner/history; N0; A_hist; R; V; actual mass; removed components; retirement reason; generated lot; Q_origin"
+      collection_method: "Physical retirement inspection, calibrated separated-component weighing and stock ledger, distinguish resale and irreparable loss Mandatory derivation and reconciliation before delivery: Close residual under allocation_assets; generated waste kg/origin Q; removed battery/tool masses cannot overlap Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; Item(s)"
+      frequency: "each event and interval reconciliation"
+      temporal_coverage: "actual retirement and all beneficiary history"
+      site_scope: "actual provider/customer/owner/operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration, original records, serial/lot links, omissions and uncertainty"
+    - protocol_id: cp_treat
+      process_id: "p_treat"
+      flow_role: "treatment_*"
+      record_type: "foreground primary record"
+      raw_fields: "specific waste lot/chemistry; operator; technology; permit/geography/date; kg dispatched/received/completed; output/reject/yield; original Q; scenario version; actual delta"
+      collection_method: "Matched chain of custody, operator actual process-completion receipt and dataset boundary/unit; collector acceptance alone insufficient Mandatory derivation and reconciliation before delivery: waste_events: completed matching input kg/original Q; replace scenario/delta once; supplier reference or full expansion once Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg"
+      frequency: "each event and interval reconciliation"
+      temporal_coverage: "generation through actual completion across periods"
+      site_scope: "actual provider/customer/owner/operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration, original records, serial/lot links, omissions and uncertainty"
+    - protocol_id: cp_hub_blade
+      process_id: "p_hub"
+      flow_role: "replacement_mower_blade; retired_mower_blade"
+      record_type: "foreground primary record"
+      raw_fields: "row_id; tool/part serial; alloy/configuration; supplier; original kg/vector; history; new/removed mass; sharpening/replacement; residual; generated lot; original Q; waste states"
+      collection_method: "Calibrated separated-part weighing, actual work order, supplier specification and serial stock/retirement ledger; event receipts Mandatory derivation and reconciliation before delivery: Native replacement stock and old-part residual conserved; allocated amount /Q once; generated waste /original Q and treatment only on actual completion Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg"
+      frequency: "each intervention and interval reconciliation"
+      temporal_coverage: "complete part history through eventual waste completion"
+      site_scope: "actual depot and operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, supplier/work order originals, serial/lot matching and mass/event closure"
+    - protocol_id: cp_service
+      process_id: "p_service"
+      flow_role: "diy_service"
+      record_type: "foreground primary record"
+      raw_fields: "contract; tool serial; function/duty/quality stratum; T; start/end; overlap; outage; accepted H; actual active/idle/failed; all beneficiaries; Q"
+      collection_method: "Timestamped issue/return and acceptance/availability logs linked to customer and asset; measure actual use separately"
+      unit: "h; Item(s)"
+      frequency: "each event and interval reconciliation"
+      temporal_coverage: "complete reporting interval and compatible cohorts"
+      site_scope: "actual provider/customer/owner/operator"
+      aggregation_rule: "H=sum non-overlapping accepted tool-hours; Q=H/24; emit1 Item(s) reference; Q=0 has no conforming per-service result"
+      quality_evidence: "calibration, original records, serial/lot links, omissions and uncertainty"
+  calculation_rules:
+    - id: service_quantity
+      applies_to: "diy_service"
+      rule: "H=sum accepted non-overlapping qualified tool-hours; Q=H/24; any contract duration T is measured, not prescribed; compare only compatible strata."
+      inputs:
+        - H
+        - T
+        - cp_service
+      output: "Q"
+      source_ids: []
+    - id: normalize_once
+      applies_to: "all inventory rows"
+      rule: "q_service=A_attributable/Q; A_attributable is the native or expanded amount already allocated to originating service pool, not an additional asset-production purchase; Q>0. Supplier references retain native denominator until expansion."
+      inputs:
+        - A_attributable
+        - Q
+        - cp_service
+      output: "q_service"
+      source_ids: []
+    - id: asset_phase
+      applies_to: "asset_*"
+      rule: "R=N0-sum(A_hist); A_phase=R_before*d/L_before; R_after=R_before-A_phase; L_after=L_before-d. A future capacity revision changes L_after prospectively, preserves R_after; at retirement post R_after once."
+      inputs:
+        - N0
+        - A_hist
+        - R
+        - d
+        - L
+        - cp_asset
+      output: "A_phase; R_after; L_after"
+      source_ids: []
+    - id: electricity_conversion
+      applies_to: "hub_electricity; user_electricity"
+      rule: "E_MJ=3.6*E_kWh; q_service=E_MJ_attributable/Q, retaining metered AC input, charge losses and distinct use/hub attribution."
+      inputs:
+        - E_kWh
+        - Q
+        - cp_hub_energy
+        - cp_use_energy
+      output: "MJ/Item(s)"
+      source_ids: []
+    - id: waste_events
+      applies_to: "all generated waste and treatment rows"
+      rule: "For each lot: opening storage+generated=closing storage+dispatched+documented in-store losses; dispatched=received+in_transit; received=completed+pending_at_receiver, with same lot and interval or cumulative event scope. Add separate mass-balanced rejects/outputs within treatment. q_generated=generated/Q_origin; q_completed=completed/Q_origin; retain historical Q for old waste. Actual matching amount replaces scenario or posts one delta (actual-previous scenario). Storage/receipt is not completion and pending is not zero."
+      inputs:
+        - "lot events"
+        - Q_origin
+        - cp_hub_waste
+        - cp_use_waste
+        - cp_retire
+        - cp_treat
+      output: "separate generated/completed intensities and pending disclosure"
+      source_ids: []
+    - id: co2_carbon
+      applies_to: "co2_fossil"
+      rule: "CO2_fossil=oxidized fossil carbon kg*44/12, only with measured carbon content, fossil fraction and incomplete-oxidation evidence; separate CO,CH4 and residual carbon. CO/NO2/PM use species-specific measurements or activity factors, never this carbon-to-CO2 formula."
+      inputs:
+        - "fossil carbon oxidized"
+        - cp_use_emissions
+      output: "kg CO2_fossil"
+      source_ids: []
+    - id: fuel_stock_balance
+      applies_to: "petrol_e10; engine_oil; recovered_petrol_spill; used_oil"
+      rule: "Physical stock per material: H_stock+F_new=C+S+K+U (petrol); H_stock+F_new=K_bottle+K_sump+U+W_drain+B+L (oil). S=S_recovered+S_unresolved; spill/leak is not combustion. Separate burden closure: R_before+newly acquired unposted burden=A_supply+R_after. A_supply is only this interval depleted/irreversibly discarded portions’ unposted upstream share, including S and W_drain, excluding reusable U/K and previously posted shares. Native F_new and inherited H_stock are ledger records, not additive to allocated A_supply. Waste-oil/petrol treatment is a separate event and never credits original supply; if service shares were previously allocated, retain A_hist and transfer only R, never assume new or zero stock."
+      inputs:
+        - F_new
+        - H_stock
+        - A_hist
+        - R_stock
+        - C
+        - S
+        - K
+        - U
+        - W_drain
+        - B
+        - L
+        - cp_use_fuel
+      output: "separate physical stock, upstream shares and waste/unresolved fate"
+      source_ids: []
+    - id: logistics_modes
+      applies_to: "delivery_freight; empty_van_operation"
+      rule: "Choose mutually exclusive mode per job/boundary: A=verified empty-inclusive supplier tkm reference; B=explicit loaded-only supplier tkm plus actual empty-operation d_empty*w (native km), sum w=1. Divide each attributable amount by its originating Q once. A complete measured vehicle subinventory replaces the loaded/empty references it covers and is not added; missing compatible boundary/unit remains a gap. Document and close causal co-load/failure/idle/external-beneficiary shares."
+      inputs:
+        - loaded_tkm
+        - d_empty
+        - w
+        - Q
+        - "supplier boundary"
+        - cp_logistics
+      output: "disjoint supplier tkm and empty vehicle-km intensities"
+      source_ids: []
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: quality_identity
+      applies_to: "all assets/chemicals"
+      requirement: "Actual original supplier identity, chemistry, configuration and compatibility; UUID/property/unit verification is separate from applicability and amount evidence."
+      evidence: "Direct objects, SDS, original specifications, unresolved field list"
+    - id: quality_coverage
+      applies_to: "whole category and full lifecycle"
+      requirement: "Report functional strata, manual/mains/battery/fuel, geography/year and actual route completeness; unobserved strata cannot receive inferred sample values."
+      evidence: "Boundary matrix and explicit primary data gaps"
+    - id: quality_history
+      applies_to: "stock, operation and waste"
+      requirement: "Original N0/R/V and L0 histories, matched intervals, Q, durable obligations and event status remain inspectable. Unknown past owners, stock burden, fuel composition, actual waste chemistry/operator route and missing customer operation remain gaps."
+      evidence: "Original logs, balances, receipt chain, sensitivity and uncertainty"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "classification/identity"
+    rule: "Confirm actual home/garden or amateur/hobby role, operator absence and full class coverage. Service UUID remains unresolved until a verified official service object matches this meaning; count support alone is insufficient."
+    source_ids:
+      - un-cpc3-2025
+  - rule_id: validate_basis
+    applies_to: "all inventory rows"
+    rule: "Require non-overlapping qualified H, compatible stratum, Q=H/24>0, separate active/idle/failed records and one normalization. No direct conversion from rent-days/nameplate/area to operation or energy."
+    source_ids: []
+  - rule_id: validate_conservation
+    applies_to: "assets, stock and obligations"
+    rule: "Check N0=sum posted shares+R and carried V, original L0 and phase histories, future capacity revisions, all beneficiaries and retirement residual. Reject repeated manufacture or excluded unused irreversible loss. Independent durable obligations need separate native ledger."
+    source_ids: []
+  - rule_id: validate_events
+    applies_to: "waste/treatment"
+    rule: "Require lot-specific mass and event closure, original generating Q, actual completion evidence and scenario replacement/delta version. Receipt or dispatch cannot become completion; old waste cannot inherit current Q or tool-life shares. Unknown actual route/chemistry is inconclusive, not generic disposal."
+    source_ids: []
+  - rule_id: validate_physical
+    applies_to: "native inputs, expanded inventories and emissions"
+    rule: "Every actual exchange has an atomic localized identity, process-owned protocol, units/conversions and primary support. Supplier-reference and expanded alternatives cannot overlap. CO2 carbon balance cannot quantify other species. Retain all unverified UUID and source gaps; a complete mechanical check is not scientific or translation approval."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "foreground_service"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "A separately qualified function/time stratum with actual physical lifecycle and disclosed primary evidence"
+  excluded_use: "Universal DIY equipment average; assumed active-hour intensity; automatic rental-vs-purchase benefit; scientific approval claim; unresolved route presented as completed"
+  required_metadata: "Contract/function/quality/model/route; H,T,Q; geography/year; all beneficiaries; N0/R/V/L0 histories; supplier pins; actual waste event ownership"
+  required_quality_disclosure: "Unresolved service and atomic UUIDs; absent manufacturing/use/chemistry/operator data; conditional exemplars; scenarios/pending; uncertainty and incompleteness"
+  update_trigger: "Actual model or chemistry change, lifetime/capacity revision, new stock evidence, user-use record, route completion or scenario correction"
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version3.0 Explanatory Notes,30 June2025, parent73/732 and73270; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Category scope only: home/garden, lawnmowers, amateur/hobby and home repairs; duration irrelevant for classification; no lifecycle amounts"
+  - id: "ce-equipment-2019"
+    type: "literature"
+    reference: "ERA/CNG/SGS Search/CE Delft, Research report Carbon footprint of construction equipment,2019, PDF5–7 (printed8–13),14–15 (printed26–29); https://cedelft.eu/wp-content/uploads/sites/2/2021/03/CE_Delft_2S35_Carbon-footprint-of-construction-equipment-report.pdf"
+    used_for: "Lifecycle decomposition and hired/on-site/switched-on/active distinction only. Ten construction cases, GWP-only, maintenance excluded and first-owner scope; no domestic-tool life,mass,factors,credits or automatic benefit"
+  - id: "bosch-psm18li-2022"
+    type: "handbook"
+    reference: "Robert Bosch Power Tools, PSM18LI original instructions,1 609 92A83L (04.07.2022), PDF12–18; https://www.bosch-diy.com/storage/en-gb/psm-18-li-100038017-original-pdf-392903-en-gb.pdf"
+    used_for: "One cordless dry-sander example: removable Li-ion battery/charger, replaceable sanding sheets, material-specific dust extraction, maintenance and historic separate collection. Not evidence for NMC/alumina chemistry, actual treatment or universal/current law; no technical number adopted"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:cc9c5a1a61091a8a55e270628ba2216bea36e6407d7eba30fef6eae15eb2a278"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6501"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6501
+          line: 64
+          column: 1
+        end:
+          offset: 8874
+          line: 85
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Asset serial/configuration and N0/R/history at entry; acquired new or used, carried inventory and past owners explicitly stated |\n| starting_condition_role | Inventory accounting boundary, not an upstream cut-off |\n| product_classification_scope | Complete CPC73270 home/garden and amateur/hobby category; adjacent classes assessed by actual role |\n| recursive_input_rule | Same-category purchased rental remains a separately recorded supplier service with compatible duty/time, upstream boundary and exact pins; do not omit assets or duplicate expanded burdens |\n| upstream_dataset_requirement | Link each native acquired tool/pack/material to its production dataset or collected manufacturing inventory; retain full required physical lifecycle and disclosed gaps |\n| disclosure | Actual boundary, beneficiary ownership, histories, all intervals, remaining obligations, supplier/expanded alternatives and unverified chemistry/routes |\n\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_full | all actual routes | Include production and replacements, depot utilities, preparation, packaging when used, delivery/return/pickup, actual user energy and consumables, emissions, maintenance, irreversible losses, retirement and evidenced treatment. Additional actual tools, fuels, packaging, cleaners, dust species and waste routes require specific rows/protocols; absent evidence is a gap, not zero. | un-cpc3-2025; ce-equipment-2019 |\n| boundary_use | availability and operation | Qualified contracted availability creates H; operation never inferred from H. Attach user-paid/direct physical exchanges and process responsibility to actual use, while excluding unrelated manufactured workpiece burdens. A provider-only subset cannot be described as complete lifecycle. | ce-equipment-2019 |\n| boundary_route | chemical and treatment candidates | Activate each card only on its stated condition. The Bosch manual establishes one sander structure and historic separate-collection guidance, not NMC chemistry, alumina composition, universal laws or actual disposal. Unknown fuel blends, batteries, coatings, contaminated dust, treatment technology and effluent destination require primary evidence before use. | bosch-psm18li-2022 |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 281
+              line: 8
+              column: 1
+            end:
+              offset: 359
+              line: 8
+              column: 79
+          text: "# Leasing or rental services concerning do-it-yourself machinery and equipment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6501
+              line: 64
+              column: 1
+            end:
+              offset: 6522
+              line: 64
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_64438"
+      family: "allocation"
+      span:
+        start:
+          offset: 64438
+          line: 1111
+          column: 1
+        end:
+          offset: 68036
+          line: 1122
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_native | all inventory rows | Keep native acquired quantity N0 (Item(s)/kg), remaining R and supplier reference separately from expanded environmental vector V. Allocate native quantities first and then expand V with an identified compatible dataset, or allocate an already expanded vector with conserved history; do not add both. Normalize each attributable amount/vector by Q exactly once. Record any supplier boundary omissions before expansion. |  |\n| allocation_assets | tools, packs, chargers, reusable parts | For every serial/functional cohort record original N0, original evidenced capacity L0, previously posted native shares A_hist, R=N0-sum(A_hist), phase capacity/history and remaining capacity L. Phase draw A=R_before*d/L_before, 0<=d<=L_before, consumes d of the matched capacity. d includes all capacity consumed by successful, failed, idle, maintenance and non-rental own-use beneficiaries; keep their attribution explicit. Same-cohort idle/failed overhead is assigned to that cohort’s delivered H, never counted as service; other owners/non-rental users retain their shares. At Q=0 carry/identify the attributable burden without division. Revisions change remaining L and prospective rate only, conserve R/V and never reset historical shares. At retirement assign remaining residual R/V once to the documented lifetime beneficiaries through a versioned correction; no silent unallocated residual or fabricated future service. N0=sum(posted A)+R must close in original units for every phase. |  |\n| allocation_stock | existing stock, consumables and component changes | Carry original stock quantities/vector separately from already posted shares. Reuse transfers remaining burden only; consumption or irreversible unused discard posts its unposted remainder once. F_new is actual external fresh supply; H_stock/R_stock is inherited physical stock/unposted burden, not repurchase. Unused reusable U/K carries its remainder; drained used oil W_drain or captured waste petrol is waste, not unused return, and cannot credit original material manufacture. Measure combustion/use, spill/leak, waste and future usable stock separately. A new replacement has its own N0/R; removal cannot erase residue or manufacture it again. Unknown historical burden/capacity remains an exact gap and bounded scenario, not zero. |  |\n| allocation_events | current operations versus durable obligations | Current cleaning, charging, actual use and treatment belong to their actual generating service pool; they never acquire lifetime shares solely because an asset is durable. A genuinely independent evidenced durable maintenance or lifetime treatment obligation requires its own native L0/R, original quantity, history, remaining capacity and matched beneficiary ledger; do not reuse the tool lifetime for it. |  |\n| allocation_waste | generation through completion | Retain generation, storage, dispatch, receipt, actual completion and pending/scenario as different events. Every waste lot retains its generating responsibility and original Q across periods/owners. Dispatch/receipt do not establish completion. Actual treatment replaces the matching scenario or posts one versioned delta; never add actual and the already posted full scenario. Current processing of old stored waste uses its old Q, not current service Q. No automatic avoided-production or recycling credit: physical co-products/exports require an explicit evidenced allocation/substitution study. |  |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 281
+              line: 8
+              column: 1
+            end:
+              offset: 359
+              line: 8
+              column: 79
+          text: "# Leasing or rental services concerning do-it-yourself machinery and equipment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 64438
+              line: 1111
+              column: 1
+            end:
+              offset: 64478
+              line: 1111
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_98659"
+      family: "validation"
+      span:
+        start:
+          offset: 98659
+          line: 1185
+          column: 1
+        end:
+          offset: 100399
+          line: 1196
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | classification/identity | Confirm actual home/garden or amateur/hobby role, operator absence and full class coverage. Service UUID remains unresolved until a verified official service object matches this meaning; count support alone is insufficient. | un-cpc3-2025 |\n| validate_basis | all inventory rows | Require non-overlapping qualified H, compatible stratum, Q=H/24>0, separate active/idle/failed records and one normalization. No direct conversion from rent-days/nameplate/area to operation or energy. |  |\n| validate_conservation | assets, stock and obligations | Check N0=sum posted shares+R and carried V, original L0 and phase histories, future capacity revisions, all beneficiaries and retirement residual. Reject repeated manufacture or excluded unused irreversible loss. Independent durable obligations need separate native ledger. |  |\n| validate_events | waste/treatment | Require lot-specific mass and event closure, original generating Q, actual completion evidence and scenario replacement/delta version. Receipt or dispatch cannot become completion; old waste cannot inherit current Q or tool-life shares. Unknown actual route/chemistry is inconclusive, not generic disposal. |  |\n| validate_physical | native inputs, expanded inventories and emissions | Every actual exchange has an atomic localized identity, process-owned protocol, units/conversions and primary support. Supplier-reference and expanded alternatives cannot overlap. CO2 carbon balance cannot quantify other species. Retain all unverified UUID and source gaps; a complete mechanical check is not scientific or translation approval. |  |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 281
+              line: 8
+              column: 1
+            end:
+              offset: 359
+              line: 8
+              column: 79
+          text: "# Leasing or rental services concerning do-it-yourself machinery and equipment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 98659
+              line: 1185
+              column: 1
+            end:
+              offset: 98681
+              line: 1185
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_full"
+      identity_kind: "explicit"
+      unit_id: "normative_6501"
+      source_span:
+        start:
+          offset: 7623
+          line: 80
+          column: 1
+        end:
+          offset: 8077
+          line: 80
+          column: 455
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_use"
+      identity_kind: "explicit"
+      unit_id: "normative_6501"
+      source_span:
+        start:
+          offset: 8078
+          line: 81
+          column: 1
+        end:
+          offset: 8432
+          line: 81
+          column: 355
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_route"
+      identity_kind: "explicit"
+      unit_id: "normative_6501"
+      source_span:
+        start:
+          offset: 8433
+          line: 82
+          column: 1
+        end:
+          offset: 8871
+          line: 82
+          column: 439
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_native"
+      identity_kind: "explicit"
+      unit_id: "normative_64438"
+      source_span:
+        start:
+          offset: 64551
+          line: 1115
+          column: 1
+        end:
+          offset: 65017
+          line: 1115
+          column: 467
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_64438"
+      source_span:
+        start:
+          offset: 65018
+          line: 1116
+          column: 1
+        end:
+          offset: 66078
+          line: 1116
+          column: 1061
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_64438"
+      source_span:
+        start:
+          offset: 66079
+          line: 1117
+          column: 1
+        end:
+          offset: 66894
+          line: 1117
+          column: 816
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_events"
+      identity_kind: "explicit"
+      unit_id: "normative_64438"
+      source_span:
+        start:
+          offset: 66895
+          line: 1118
+          column: 1
+        end:
+          offset: 67376
+          line: 1118
+          column: 482
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocation_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_64438"
+      source_span:
+        start:
+          offset: 67377
+          line: 1119
+          column: 1
+        end:
+          offset: 68033
+          line: 1119
+          column: 657
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_98659"
+      source_span:
+        start:
+          offset: 98754
+          line: 1189
+          column: 1
+        end:
+          offset: 99039
+          line: 1189
+          column: 286
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_98659"
+      source_span:
+        start:
+          offset: 99040
+          line: 1190
+          column: 1
+        end:
+          offset: 99285
+          line: 1190
+          column: 246
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_98659"
+      source_span:
+        start:
+          offset: 99286
+          line: 1191
+          column: 1
+        end:
+          offset: 99622
+          line: 1191
+          column: 337
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_events"
+      identity_kind: "explicit"
+      unit_id: "normative_98659"
+      source_span:
+        start:
+          offset: 99623
+          line: 1192
+          column: 1
+        end:
+          offset: 99972
+          line: 1192
+          column: 350
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_98659"
+      source_span:
+        start:
+          offset: 99973
+          line: 1193
+          column: 1
+        end:
+          offset: 100396
+          line: 1193
+          column: 424
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6501"
+      source_span:
+        start:
+          offset: 6501
+          line: 64
+          column: 1
+        end:
+          offset: 6522
+          line: 64
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6501"
+      source_span:
+        start:
+          offset: 6550
+          line: 68
+          column: 1
+        end:
+          offset: 7549
+          line: 75
+          column: 169
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_64438"
+      source_span:
+        start:
+          offset: 64438
+          line: 1111
+          column: 1
+        end:
+          offset: 64478
+          line: 1111
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_98659"
+      source_span:
+        start:
+          offset: 98659
+          line: 1185
+          column: 1
+        end:
+          offset: 98681
+          line: 1185
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:cc9c5a1a61091a8a55e270628ba2216bea36e6407d7eba30fef6eae15eb2a278"
+  generated_content_sha256: "sha256:fb2b5fc858cad49c7d72b8e22f1f601959c23f324c7e6d9d68bb5d49f587587c"

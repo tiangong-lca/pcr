@@ -1,10 +1,1361 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "84131"
-  title: "Mobile voice services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.telecommunications-broadcasting-and-information-supply-services.mobile-voice-services"
+  classification_refs: "CPC 3.0: 84131"
+  covered_products: "Cellular and satellite mobile voice telephony; access and call management; all declared charging models"
+  excluded_products: "Text and non-voice data; terminal sales; wholesale network facility output; private dedicated links"
+  representative_product: "Connected mobile subscriber voice-access leg; actual annual service profile retained"
+  production_route: "Radio access or satellite gateway/space segment; backhaul; circuit/packet voice core; optional external termination and roaming; support; declared terminal module"
+  market_state: "Delivered telecommunications service, not handset manufacture or an unused tariff entitlement"
+functional_unit:
+  what: "Provide interactive voice telephony to one mobile subscriber over one declared access leg"
+  how_much: "1 min connected voice-leg duration, derived from the annual service inventory and observed traffic; never billed rounded minutes"
+  how_well: "Declare bearer/codec, coverage and geography, connection success, drop rate, delay and voice-quality metric/protocol; equivalence requires comparable measured quality, no invented minimum threshold"
+  how_long_or_cycle: "Connected interval for the reference minute; underlying service and resource inventory cover one specified continuous year, including standby and unsuccessful attempts"
+  reference_flow_link: "mobile_voice_minute"
+system_boundary:
+  rules:
+    - rule_id: sb_resources
+      applies_to: "Annual voice service"
+      rule: "Include operating access, backhaul/core, signalling, call management, data centres and operator/service support; include allocated equipment manufacture, transport, maintenance and retirement. Retain idle, failed-call, handover and redundancy loads. Meter overlap must be removed."
+      source_ids:
+        - itu-l1410-2024
+    - rule_id: sb_modules
+      applies_to: "Cellular, satellite and roaming"
+      rule: "Choose actual radio/space and routing paths. Purchased complete access substitutes owned access inventory for that leg. Identify every satellite/ground segment and off-net interface; do not substitute a cellular base station for a satellite payload or omit launch upstream."
+      source_ids:
+        - itu-l1410-2024
+    - rule_id: sb_extensions
+      applies_to: "Physical completeness"
+      rule: "Cards below are concrete common exchanges, not a permission to omit actual flows. Add separate atomic cards and protocols for each actual fibre cable, antenna, SIM, tower material, other fuel/refrigerant, travel service, cooling discharge, equipment waste and generator emission species (including fossil CO2 and NOx) not already covered by a documented supplier package. Facility-building construction may be excluded only with explicit scope and sensitivity disclosure."
+      source_ids:
+        - itu-l1410-2024
+    - rule_id: sb_endpoints
+      applies_to: "Modular assembly"
+      rule: "The default leg ends at its declared interconnection point; terminal_use is a separately reported addition. An end-to-end call adds the far-side access, missing transit/termination and both endpoint life cycles exactly once. On-net two-leg service output is two subscriber-leg minutes but one call-minute; never sum leg totals as unique calls or duplicate one annual resource pool."
+      source_ids:
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "Specified operating network and annual subscriber-service population with explicit owned/purchased asset and handoff boundaries"
+  starting_condition_role: "Annual service resource pool, then normalization to connected leg-minute; not a cut-off of upstream manufacture"
+  product_classification_scope: "Mobile voice and call-management output; separate text, non-voice data and wholesale facility outputs"
+  recursive_input_rule: "Purchased roaming, access or termination is a bounded supplier module with known interfaces. Stop recursion at that documented module and retain its upstream life-cycle inventory; an unresolved same-category supplier module is a completeness gap, not zero burden."
+  upstream_dataset_requirement: "Compatible electricity supply, fuel, equipment manufacture/transport and treatment datasets; satellite module discloses payload, launch and ground segment. Record period, geography, allocation and stage coverage."
+  disclosure: "Report modular versus end-to-end boundary, terminal inclusion, facility construction decision, excluded stages and missing supplier data; a partial module must not claim complete call footprint"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Mobile voice access service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "8f403f24-ce42-5081-a667-f8af0b830254"
+  unit_group_ref:
+    uuid: "6a7100d5-6bfe-5fc4-90ca-ff048fe9cf4e"
+  reference_unit: "min"
+  required_qualifiers:
+    - "annual service period"
+    - "annual subscriber-service count"
+    - "connected leg-minutes"
+    - direction
+    - "leg/interface definition"
+    - "call deduplication key"
+    - "technology and codec"
+    - geography
+    - "quality metrics"
+    - "idle/failed attempt burden"
+    - "voice/data allocation model"
+    - "terminal inclusion"
+    - "roaming/termination/space-segment coverage"
+    - "upstream completeness"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_time
+    applies_to: "mobile_voice_minute"
+    required_property_ref:
+      name: "Time / Duration (h)"
+      uuid: "8f403f24-ce42-5081-a667-f8af0b830254"
+    required_unit: "min"
+    rule: "1 min = 60 s = 1/60 h connected time; the Time property has primary unit h and its verified unit group supports min. Q = sum of reconciled subscriber-leg connected seconds / 60 in the annual period; Q must be positive. Preserve annual service and subscriber totals alongside the minute result."
+  - id: electricity_unit
+    applies_to: "Electricity inputs"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Convert measured kWh to MJ using 3.6 MJ/kWh. The selected flow is provider/voltage/geography unspecified at point of use; connect a separately qualified supply dataset with declared losses, never infer its generation mix from the flow identity."
+  - id: traffic_basis
+    applies_to: "Packet voice and circuit voice"
+    required_property_ref:
+      name: "Traffic and time"
+      uuid: ""
+    required_unit: "bytes; s"
+    rule: "Use comparable encoded bearer bytes, including required signalling and overhead, for packet resource shares; document counters and direction. Never turn a voice minute into bytes with an assumed universal bitrate. Circuit occupancy uses measured time/capacity."
+process_map:
+  - id: mobile_access
+    name: "Mobile radio or satellite access"
+    inclusion: "required"
+    inclusion_condition: "Owned cellular access or contracted satellite access; visited-network access substitutes this module when roaming"
+    role: "Foreground service resource module"
+    quantitative_reference: "1 min"
+  - id: voice_core
+    name: "Voice switching and control"
+    inclusion: "required"
+    inclusion_condition: "Actual circuit switch, IMS or non-switched voice path and call management"
+    role: "Foreground service resource module"
+    quantitative_reference: "1 min"
+  - id: interconnection
+    name: "Interconnection and roaming"
+    inclusion: "conditional"
+    inclusion_condition: "Off-net, international or roaming services falling inside the declared interface"
+    role: "Foreground service resource module"
+    quantitative_reference: "1 min"
+  - id: service_support
+    name: "Operation and service support"
+    inclusion: "required"
+    inclusion_condition: "Actual supporting activities and site utilities not already in core/access meters"
+    role: "Foreground service resource module"
+    quantitative_reference: "1 min"
+  - id: terminal_use
+    name: "Subscriber mobile-terminal use"
+    inclusion: "conditional"
+    inclusion_condition: "Explicit terminal-inclusive service module; excluded terminal module is disclosed"
+    role: "Foreground service resource module"
+    quantitative_reference: "1 min"
+  - id: voice_delivery
+    name: "Voice service delivery"
+    inclusion: "required"
+    inclusion_condition: "All counted subscriber-leg service outputs"
+    role: "Foreground service resource module"
+    quantitative_reference: "1 min"
+process_inventory:
+  - id: mobile_access
+    label: "Mobile radio or satellite access"
+    inputs:
+      product:
+        - row_id: access_electricity
+          role: "Access-site electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value / MJ"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Use metered radio or satellite gateway AC electricity, including idle availability, power losses and actual cooling within the meter; apply calc_energy and calc_normalize."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_access_electricity)"
+                upper: "max(H_access_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for access_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: diesel_fuel
+          role: "Backup-generator diesel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Include only actual diesel generation, exercise tests and stock-balanced consumption; do not add generated electricity as a second purchased input. Apply calc_normalize."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fuels
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel_fuel)"
+                upper: "max(H_diesel_fuel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel_fuel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cellular_base_station
+          role: "Cellular base-station manufacture share"
+          name: "Cellular base station"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Cellular route with owned equipment: apply calc_asset to each documented model; no satellite route substitution. Manufacture and transport only when end-of-life is represented separately."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: satellite_access
+          role: "Purchased satellite voice access"
+          name: "Satellite voice network access service"
+          flow_type: "product"
+          property_unit: "Time / min"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Satellite route: supplier activity for the contracted gateway-space-segment share; apply calc_normalize. Require orbital payload manufacture, launch, gateway operation and end-of-life coverage disclosure; add missing stages explicitly."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wholesale
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: diesel_co2_air
+          role: "Diesel fossil CO2 emission"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Applicable to actual diesel combustion. Under cp_fuels collect calibrated CO2 mass-flow rates by load state and matched running durations, including tests and starts/stops; calc_combustion forms the annual quantity. Fuel purchases are not direct CO2 mass and no emission factor is invented."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fuels
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel_co2_air)"
+                upper: "max(H_diesel_co2_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel_co2_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: voice_core
+    label: "Voice switching and control"
+    inputs:
+      product:
+        - row_id: core_electricity
+          role: "Core-network electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value / MJ"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Core switching, IMS voice processing, signalling and voicemail server electricity; apply calc_energy and calc_normalize, excluding separately metered support energy."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_core_electricity)"
+                upper: "max(H_core_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for core_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: core_server
+          role: "Core voice-server manufacture share"
+          name: "Telecommunications server"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Apply calc_asset by model and actual voice-resource share; software development is assessed in service support, never presumed embodied in hardware."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: network_router
+          role: "Backhaul router manufacture share"
+          name: "Network router"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Apply calc_asset to owned routers carrying the voice traffic; purchased transmission already covering this asset is not also booked as an owned asset."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: interconnection
+    label: "Interconnection and roaming"
+    inputs:
+      product:
+        - row_id: call_termination
+          role: "Purchased voice termination"
+          name: "Voice call termination service"
+          flow_type: "product"
+          property_unit: "Time / min"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Include off-net termination only when inside the contracted boundary; reconcile actual connected minutes and interface. Apply calc_normalize; no second input for an on-net leg produced within the same resource pool."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wholesale
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: roaming_access
+          role: "Purchased roaming mobile access"
+          name: "Roaming mobile voice access service"
+          flow_type: "product"
+          property_unit: "Time / min"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. When the visited network supplies this mobile leg, use its complete access module and retain home-network routing resources only once; apply calc_normalize."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wholesale
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: service_support
+    label: "Operation and service support"
+    inputs:
+      product:
+        - row_id: support_electricity
+          role: "Service-support electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value / MJ"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Allocated operations centres, billing, software development, customer support and separately metered cooling; apply calc_energy and calc_normalize. Site-total electricity and its submeters are alternatives, not additive."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_support_electricity)"
+                upper: "max(H_support_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for support_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a_charge
+          role: "R134a refrigerant recharge"
+          name: "1,1,1,2-Tetrafluoroethane refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Only equipment actually using R134a: collect charge balance and apply calc_normalize. Other refrigerants require separate chemically specific cards and balances."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cooling_water
+          role: "Purchased cooling make-up water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Only actual evaporative or water-cooled systems: measured make-up, with withdrawal source and discharge destinations; apply calc_normalize."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_water)"
+                upper: "max(H_cooling_water)"
+                unit: "m3"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: backup_battery
+          role: "Stationary backup-battery manufacture share"
+          name: "Lead-acid stationary battery"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Only lead-acid route; apply calc_asset by capacity and chemistry. Lithium-ion replacements require their own flow card, not this identity."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: spent_battery
+          role: "Spent lead-acid battery"
+          name: "Spent lead-acid battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Allocated actual retirement mass and documented treatment route; apply calc_normalize. Omit foreground treatment burdens if the selected complete battery life-cycle package already includes them."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_spent_battery)"
+                upper: "max(H_spent_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for spent_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cooling_blowdown
+          role: "Cooling blowdown sent to treatment"
+          name: "Cooling-water blowdown"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Include actual cooling blowdown sent to treatment. Meter volume and destination, reconcile make-up and evaporation under calc_water, and avoid duplicate treatment. Direct environmental discharge requires separately matched receiving-compartment and pollutant elementary-flow cards."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_blowdown)"
+                upper: "max(H_cooling_blowdown)"
+                unit: "m3"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_blowdown"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: r134a_air
+          role: "R134a leak to air"
+          name: "1,1,1,2-Tetrafluoroethane, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Only actual R134a losses: the charge/recovery balance under calc_refrigerant gives the final amount per reference flow with voice attribution and Q normalization exactly once; refrigerant purchases are not automatically all emissions."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: water_evaporation
+          role: "Cooling-water evaporation to air"
+          name: "Water, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Applicable only to actual evaporative cooling. Determine annual evaporated mass from the cooling-water balance and documented temperature/density conversion under calc_water; do not assume all make-up water evaporates."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water_evaporation)"
+                upper: "max(H_water_evaporation)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water_evaporation"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: terminal_use
+    label: "Subscriber mobile-terminal use"
+    inputs:
+      product:
+        - row_id: terminal_electricity
+          role: "Mobile-terminal charging electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value / MJ"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. When terminal module is included: use wall-plug charging energy attributable to this subscriber leg, including charger losses, then calc_energy and calc_normalize."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_terminal
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_terminal_electricity)"
+                upper: "max(H_terminal_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for terminal_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: smartphone
+          role: "Smartphone manufacture share"
+          name: "Smartphone"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Cellular smartphone route only: measured active voice-use share of complete terminal life cycle under calc_terminal; feature phones require their own concrete card."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_terminal
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: satellite_handset
+          role: "Satellite handset manufacture share"
+          name: "Satellite telephone handset"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This atomic exchange crosses the declared module boundary only when its stated route applies; retain the annual measured amount and allocation evidence. Satellite handset route only: use manufacturer life-cycle evidence and actual active use under calc_terminal; never substitute smartphone manufacturing data silently."
+          amount:
+            expression: "Annual attributed quantity of this atomic exchange divided by Q; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_terminal
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: voice_delivery
+    label: "Voice service delivery"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: mobile_voice_minute
+          role: "Delivered mobile voice access leg"
+          name: "Mobile voice access service"
+          flow_type: "product"
+          property_unit: "Time / min"
+          description: "The accepted service output represents the declared subscriber access leg; reconcile annual connected duration before normalization."
+          amount:
+            expression: "1 min"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_calls
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "min"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: al_hierarchy
+    applies_to: "Shared operations"
+    rule: "First separate directly metered/subdivided voice processes. Otherwise partition by demonstrated physical use; use economic/organizational shares only when physical allocation is infeasible and justify sensitivity. Apply the same pool partition consistently to its inputs, outputs and emissions. No avoided-impact credit for replacing travel is included."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: al_network
+    applies_to: "Circuit and packet networks"
+    rule: "Use access occupancy time for circuit service and a measured traffic-aware model for packet/mobile load-dependent resources; retain load-independent availability separately: documented enabled voice-subscriber time or reserved capacity may be physical drivers, with the relationship and sensitivity to the ITU active-service-time option explained. Do not equate availability directly with actual conversation time and thereby discard zero-call subscribers. End-user active-use shares remain separate under al_support. Backhaul transport shares use comparable traffic. Voice, text, data and other service shares sum to one for every pool; byte-only variable-power modelling must not discard standby."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: al_support
+    applies_to: "Service support and terminals"
+    rule: "Data-centre/service-provider activities use documented subscriptions/users or transactions; end-user goods use active service time with total terminal use including other networks/offline work. Allocate annual asset life-cycle burden over documented useful service life and observed service share; a monetary depreciation period is not automatically physical lifetime."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: al_recycling
+    applies_to: "Retirement and material recovery"
+    rule: "Retain the selected upstream recycling convention and declare its compatibility with the service inventory. For ITU L.1410 alignment evaluate its clause7.3.3.6 split; fallback100/0 is allowed there when input LCI cannot separate primary acquisition from recycling. Never add a second recovery credit to a full-life-cycle supplier asset package; retain actual treatment and disclose methodological deviations."
+    source_ids:
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_calls
+      process_id: "voice_delivery"
+      flow_role: "Accepted leg duration and annual service"
+      record_type: "CDR/event and subscriber registers"
+      raw_fields: "subscriber pseudonym; call/leg ID; direction; handoff; answer/release timestamps; failed attempts; subscriber-active intervals; codec; drops; network route"
+      collection_method: "Reconcile switch, IMS and billing counters; remove duplicate log events, preserve distinct subscriber legs and reconcile to annual unique calls separately"
+      unit: "s; min; subscriber-year"
+      frequency: "Event logs/time slices; monthly reconciliation"
+      temporal_coverage: "One continuous declared year; sampling and extrapolation disclosed"
+      site_scope: "All represented sites/suppliers/subscribers in the declared routes"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual totals and resource-share workings under the calculation rules; meter calibration, signed records, counter definitions and coverage audit"
+    - protocol_id: cp_energy
+      process_id: "mobile_access_voice_core_service_support"
+      flow_role: "Pool electricity and allocation"
+      record_type: "Meter and network counter"
+      raw_fields: "meter IDs and hierarchy; kWh; site; time slice; idle load; traffic bytes; circuit occupancy; power-save state; voice and total service drivers"
+      collection_method: "Meter top-down annual supply totals, reconcile nonoverlapping submeters and stratified load/technology/site samples, retain missing coverage weights"
+      unit: "kWh; bytes; s"
+      frequency: "Event logs/time slices; monthly reconciliation"
+      temporal_coverage: "One continuous declared year; sampling and extrapolation disclosed"
+      site_scope: "All represented sites/suppliers/subscribers in the declared routes"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual totals and resource-share workings under the calculation rules; meter calibration, signed records, counter definitions and coverage audit"
+    - protocol_id: cp_fuels
+      process_id: "mobile_access"
+      flow_role: "Generator fuel and emissions"
+      record_type: "Fuel stock and emissions records"
+      raw_fields: "diesel opening, purchases and closing stock; density and temperature if litres; measured or certified fossil carbon mass fraction c; carbon in unburnt residue, CO, CH4 and soot; calibrated fossil CO2 mass-flow rate by load state, matched running hours and startup/test records; other species-specific tests/factors and abatement"
+      collection_method: "Stock balance including tests; measured mass or traceable volume-to-mass conversion; attach specific emissions measurement/factor methods rather than invent factors"
+      unit: "kg; h"
+      frequency: "Event logs/time slices; monthly reconciliation"
+      temporal_coverage: "One continuous declared year; sampling and extrapolation disclosed"
+      site_scope: "All represented sites/suppliers/subscribers in the declared routes"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual totals and resource-share workings under the calculation rules; meter calibration, signed records, counter definitions and coverage audit"
+    - protocol_id: cp_assets
+      process_id: "mobile_access_voice_core_service_support"
+      flow_role: "Infrastructure life-cycle share"
+      record_type: "Asset register and supplier LCI"
+      raw_fields: "model; count; capacity; installation/retirement dates; lifetime L; stage coverage; transport; voice-allocation evidence; documented annual embodied share"
+      collection_method: "Reconcile installed stock and replacement history; supplier manufacture-only or full-life-cycle scope declared per asset; no default mass or lifetime"
+      unit: "item; year"
+      frequency: "Event logs/time slices; monthly reconciliation"
+      temporal_coverage: "One continuous declared year; sampling and extrapolation disclosed"
+      site_scope: "All represented sites/suppliers/subscribers in the declared routes"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual totals and resource-share workings under the calculation rules; meter calibration, signed records, counter definitions and coverage audit"
+    - protocol_id: cp_wholesale
+      process_id: "mobile_access_interconnection"
+      flow_role: "Supplier access, termination and roaming"
+      record_type: "Supplier activity and boundary records"
+      raw_fields: "supplier; country; visited/home network; segment; interface; connected min; tariff basis; life-cycle completeness; satellite payload/launch/ground coverage"
+      collection_method: "Reconcile interconnect and roaming logs to annual supplier statements; tariff values are not physical minutes; verify whether other cards overlap"
+      unit: "min"
+      frequency: "Event logs/time slices; monthly reconciliation"
+      temporal_coverage: "One continuous declared year; sampling and extrapolation disclosed"
+      site_scope: "All represented sites/suppliers/subscribers in the declared routes"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual totals and resource-share workings under the calculation rules; meter calibration, signed records, counter definitions and coverage audit"
+    - protocol_id: cp_cooling
+      process_id: "service_support"
+      flow_role: "Water and refrigerant balances"
+      record_type: "Meter, maintenance and stock records"
+      raw_fields: "make-up water volume; blowdown volume to treatment; direct-discharge destination; evaporated water mass and density/temperature conversion evidence; opening/closing storage change; leaks/transfers; source; R134a opening/closing charge; additions; recovered mass; equipment; service share"
+      collection_method: "Reconcile actual cooling technology and chemical identity; use signed maintenance and recovery documents; investigate negative losses"
+      unit: "m3; kg"
+      frequency: "Event logs/time slices; monthly reconciliation"
+      temporal_coverage: "One continuous declared year; sampling and extrapolation disclosed"
+      site_scope: "All represented sites/suppliers/subscribers in the declared routes"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual totals and resource-share workings under the calculation rules; meter calibration, signed records, counter definitions and coverage audit"
+    - protocol_id: cp_waste
+      process_id: "service_support"
+      flow_role: "Battery retirement"
+      record_type: "Weigh ticket and transfer manifest"
+      raw_fields: "spent lead-acid mass; chemistry; destination; treatment; asset link; recycling allocation"
+      collection_method: "Weigh each chemistry separately and retain qualified treatment records; mark package overlap before aggregation"
+      unit: "kg"
+      frequency: "Event logs/time slices; monthly reconciliation"
+      temporal_coverage: "One continuous declared year; sampling and extrapolation disclosed"
+      site_scope: "All represented sites/suppliers/subscribers in the declared routes"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual totals and resource-share workings under the calculation rules; meter calibration, signed records, counter definitions and coverage audit"
+    - protocol_id: cp_terminal
+      process_id: "terminal_use"
+      flow_role: "Subscriber endpoint module"
+      record_type: "Usage study and charging tests"
+      raw_fields: "handset model; route; wall kWh; voice active time; total active time; lifetime; participating count; observed usage coverage"
+      collection_method: "Route-specific representative panel, wall-plug charging tests and manufacturer LCI; include charger losses and disclose representativeness"
+      unit: "kWh; s; item; year"
+      frequency: "Event logs/time slices; monthly reconciliation"
+      temporal_coverage: "One continuous declared year; sampling and extrapolation disclosed"
+      site_scope: "All represented sites/suppliers/subscribers in the declared routes"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual totals and resource-share workings under the calculation rules; meter calibration, signed records, counter definitions and coverage audit"
+  calculation_rules:
+    - id: calc_normalize
+      applies_to: "All exchange rows except reference service output"
+      rule: "For a specific atomic row x, first form raw annual quantity X_p, then X_voice = sum over disjoint annual pools p of X_p * a_p,voice; A_x = X_voice / Q. Attribute and normalize each row exactly once. The expanded calc_asset, calc_terminal, calc_refrigerant, calc_combustion and calc_water equations express that same final A_x: do not allocate or divide their results by Q again. The fixed 1 min mobile_voice_minute output is entirely outside this formula. Direct voice-only quantities use a=1; Q from cp_calls is positive. Supplier min are their recorded leg-min, not assumed equal to output. Zero-Q pools remain in annual service results and need aggregation into a compatible positive-Q voice pool or separate availability reporting; do not discard them."
+      inputs:
+        - X_p
+        - a_p
+        - voice
+        - Q
+        - cp_calls
+      output: "A_x per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_energy
+      applies_to: "access_electricity; core_electricity; support_electricity; terminal_electricity"
+      rule: "X_p = 3.6 * measured kWh_p. Partition base load and load-dependent energy with documented time/traffic drivers; reconcile all service shares to measured total, then apply calc_normalize."
+      inputs:
+        - kWh_p
+        - "load model"
+        - cp_energy
+        - cp_terminal
+      output: "MJ per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_asset
+      applies_to: "cellular_base_station; core_server; network_router; backup_battery"
+      rule: "For homogeneous asset group g, annual equivalent manufacture count = N_g * T_g / L_g, where T_g is represented years within this one-year inventory and L_g is documented useful lifetime in years. Multiply by the demonstrated voice share and divide by Q; allocate full life-cycle burden using the same stock/lifetime assumptions. Retirements use actual waste records and no second end-of-life burden."
+      inputs:
+        - N_g
+        - T_g
+        - L_g
+        - cp_assets
+        - Q
+      output: "item per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_refrigerant
+      applies_to: "r134a_air"
+      rule: "Annual leak mass = opening installed charge + additions - recovered mass - closing installed charge, corrected for transfers with retained records; investigate imbalance, allocate service share, then divide by Q. Refrigerant purchases and direct leaks are separate inventory roles."
+      inputs:
+        - cp_cooling
+        - "charge balance"
+        - Q
+      output: "kg per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_combustion
+      applies_to: "diesel_co2_air"
+      rule: "Annual fossil CO2 mass = sum of measured state-specific CO2 mass-flow rate (kg/h) times matched operating duration (h), including tests/startups and confirmed fossil diesel provenance. Attribute using the same pool shares as calc_normalize and divide by Q once only. Unmeasured intervals are not zero: require coverage evidence or report them missing/pending review."
+      inputs:
+        - cp_fuels
+        - "mass-flow rates"
+        - "operating hours"
+        - Q
+      output: "kg per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_water
+      applies_to: "cooling_water; cooling_blowdown; water_evaporation"
+      rule: "Annual volume balance V_makeup = V_blowdown + V_evap + delta_storage + V_other; document transfers, leaks and direct discharge. Evaporated mass m_evap = V_evap * rho, with rho supported for the declared temperature/water composition. Apply voice shares and Q normalization only once to the raw annual quantities of the same resource pool; make-up, blowdown and evaporation remain separate exchanges."
+      inputs:
+        - cp_cooling
+        - "measured volumes"
+        - "storage change"
+        - rho
+        - Q
+      output: "m3 or kg per declared reference flow, per row unit"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_terminal
+      applies_to: "smartphone; satellite_handset"
+      rule: "Annual terminal-equivalent count = N * T/L; attribute by mobile-voice active time / all relevant terminal active time from cp_terminal, then divide by Q. Time and lifetime are measured/documented, with non-voice and offline time retained in the denominator. Charging energy is measured separately and not included twice."
+      inputs:
+        - N
+        - T
+        - L
+        - "active time"
+        - cp_terminal
+        - Q
+      output: "item per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_annual
+      applies_to: "All modules"
+      requirement: "Use matched year and geography for activity and denominators; disclose extrapolation, roaming countries, seasonality and load variation. Annual subscriber service and unique-call reconciliation accompany Q."
+      evidence: "cp_calls; cp_energy; cp_wholesale"
+    - id: dq_identity
+      applies_to: "Each flow and supplier"
+      requirement: "Resolve each concrete atomic identity before production use; UUID alone is not a supply process. Document units, supplier scope and unresolved chain. No numeric default or category-wide range is supplied without matching evidence."
+      evidence: "cp_assets; cp_wholesale; cp_terminal"
+    - id: dq_quality
+      applies_to: "Voice functional performance"
+      requirement: "Retain codec/bearer, answer success, drops, delay and voice-quality measurement with methods and coverage. Compare only compatible interfaces, terminal scope and quality; tariff price does not establish equivalence."
+      evidence: "cp_calls"
+    - id: dq_complete
+      applies_to: "Actual physical exchanges"
+      requirement: "Report measured, estimated, missing and not-applicable separately. A conditional row is absent only with route evidence; missing emission factors, space-segment evidence or equipment LCIs make full life-cycle completeness unresolved."
+      evidence: "cp_fuels; cp_assets; cp_wholesale; cp_cooling; cp_waste"
+validation_rules:
+  - rule_id: vr_denominator
+    applies_to: "Reference output"
+    rule: "Require Q > 0 finite connected subscriber-leg minutes and exactly 1 min reference output. Reconcile unique-call versus subscriber-leg counts; exclude billing rounding, duplicate events and failed durations from Q while preserving their resource burdens. Zero-use annual service cannot pass minute normalization."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: vr_finite
+    applies_to: "All calculations"
+    rule: "Q, S, L_g, L, total terminal active time and total allocation drivers must be positive and finite; all annual quantities and shares finite. Unknown, zero or negative denominators stop the affected result with review/failure; no default replacement is allowed."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: vr_balance
+    applies_to: "Every resource pool"
+    rule: "Shares must be finite in [0,1] and sum to one across all services. Reconcile energy meters, assets, supplier inputs and end-of-life coverage; prevent duplicate battery treatment, terminal charging, satellite access and on-net paths."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: vr_boundary
+    applies_to: "Applicability and completeness"
+    rule: "Require all qualifiers, atomic identities, annual data and supplier boundaries. Missing unresolved UUIDs or required foreground evidence remain explicit and block claims of a production-ready complete inventory. A partial leg module cannot be labelled full end-to-end voice or ITU full conformity without an independent scope/compliance assessment."
+    source_ids:
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "Annual mobile voice-service resource inventory with normalized subscriber access-leg minute; terminal module separately identified"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Explicitly matched mobile voice leg within a larger telecommunications product system; annual service reporting with disclosed usage"
+  excluded_use: "Unqualified global average; complete call footprint from a partial leg; marginal emissions from an average allocation; billed entitlement as delivered voice; avoided travel credit"
+  required_metadata: "All reference qualifiers; S and Q; interfaces; voice technology; annual resource totals; allocation; supplier stage matrix; terminal/space-segment inclusion; exact upstream dataset pins"
+  required_quality_disclosure: "Measurement coverage, service quality, estimates, UUID gaps, life-cycle omissions, allocation/lifetime sensitivity and uncertainty; no scientific approval inferred from structural checks"
+  update_trigger: "Network/codec migration; changed traffic/idle/energy mix; roaming or satellite supplier/boundary change; major subscriber usage or asset-lifetime change"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p.437, subclass84131; p.438 adjacent mobile-data exclusions. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Category boundary, cellular/satellite routes and call-management inclusion; no quantitative inventory factors"
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), Methodology for environmental life cycle assessments of information and communication technology goods, networks and services; clauses7.2.2.4,7.2.3.4–7.2.3.5,7.3.2.3,7.3.3.1,7.3.3.6,7.3.3.8–7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Annual service basis, ICT service life-cycle items, network load variation, physical allocation and endpoint/network/support distinctions. PCR equations implement annual inventory accounting; no universal energy intensity, bitrate, lifetime or certification claimed."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0a734cede16e540ac1ea463e79f4eda35fa9c732a62a5cbe6545380f803753f1"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5323"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5323
+          line: 59
+          column: 1
+        end:
+          offset: 8328
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Specified operating network and annual subscriber-service population with explicit owned/purchased asset and handoff boundaries |\n| starting_condition_role | Annual service resource pool, then normalization to connected leg-minute; not a cut-off of upstream manufacture |\n| product_classification_scope | Mobile voice and call-management output; separate text, non-voice data and wholesale facility outputs |\n| recursive_input_rule | Purchased roaming, access or termination is a bounded supplier module with known interfaces. Stop recursion at that documented module and retain its upstream life-cycle inventory; an unresolved same-category supplier module is a completeness gap, not zero burden. |\n| upstream_dataset_requirement | Compatible electricity supply, fuel, equipment manufacture/transport and treatment datasets; satellite module discloses payload, launch and ground segment. Record period, geography, allocation and stage coverage. |\n| disclosure | Report modular versus end-to-end boundary, terminal inclusion, facility construction decision, excluded stages and missing supplier data; a partial module must not claim complete call footprint |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| sb_resources | Annual voice service | Include operating access, backhaul/core, signalling, call management, data centres and operator/service support; include allocated equipment manufacture, transport, maintenance and retirement. Retain idle, failed-call, handover and redundancy loads. Meter overlap must be removed. | `itu-l1410-2024` |\n| sb_modules | Cellular, satellite and roaming | Choose actual radio/space and routing paths. Purchased complete access substitutes owned access inventory for that leg. Identify every satellite/ground segment and off-net interface; do not substitute a cellular base station for a satellite payload or omit launch upstream. | `itu-l1410-2024` |\n| sb_extensions | Physical completeness | Cards below are concrete common exchanges, not a permission to omit actual flows. Add separate atomic cards and protocols for each actual fibre cable, antenna, SIM, tower material, other fuel/refrigerant, travel service, cooling discharge, equipment waste and generator emission species (including fossil CO2 and NOx) not already covered by a documented supplier package. Facility-building construction may be excluded only with explicit scope and sensitivity disclosure. | `itu-l1410-2024` |\n| sb_endpoints | Modular assembly | The default leg ends at its declared interconnection point; terminal_use is a separately reported addition. An end-to-end call adds the far-side access, missing transit/termination and both endpoint life cycles exactly once. On-net two-leg service output is two subscriber-leg minutes but one call-minute; never sum leg totals as unique calls or duplicate one annual resource pool. | `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 10
+              column: 1
+            end:
+              offset: 290
+              line: 10
+              column: 24
+          text: "# Mobile voice services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5323
+              line: 59
+              column: 1
+            end:
+              offset: 5344
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34510"
+      family: "allocation"
+      span:
+        start:
+          offset: 34510
+          line: 556
+          column: 1
+        end:
+          offset: 36720
+          line: 565
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| al_hierarchy | Shared operations | First separate directly metered/subdivided voice processes. Otherwise partition by demonstrated physical use; use economic/organizational shares only when physical allocation is infeasible and justify sensitivity. Apply the same pool partition consistently to its inputs, outputs and emissions. No avoided-impact credit for replacing travel is included. | `itu-l1410-2024` |\n| al_network | Circuit and packet networks | Use access occupancy time for circuit service and a measured traffic-aware model for packet/mobile load-dependent resources; retain load-independent availability separately: documented enabled voice-subscriber time or reserved capacity may be physical drivers, with the relationship and sensitivity to the ITU active-service-time option explained. Do not equate availability directly with actual conversation time and thereby discard zero-call subscribers. End-user active-use shares remain separate under al_support. Backhaul transport shares use comparable traffic. Voice, text, data and other service shares sum to one for every pool; byte-only variable-power modelling must not discard standby. | `itu-l1410-2024` |\n| al_support | Service support and terminals | Data-centre/service-provider activities use documented subscriptions/users or transactions; end-user goods use active service time with total terminal use including other networks/offline work. Allocate annual asset life-cycle burden over documented useful service life and observed service share; a monetary depreciation period is not automatically physical lifetime. | `itu-l1410-2024` |\n| al_recycling | Retirement and material recovery | Retain the selected upstream recycling convention and declare its compatibility with the service inventory. For ITU L.1410 alignment evaluate its clause7.3.3.6 split; fallback100/0 is allowed there when input LCI cannot separate primary acquisition from recycling. Never add a second recovery credit to a full-life-cycle supplier asset package; retain actual treatment and disclose methodological deviations. | `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 10
+              column: 1
+            end:
+              offset: 290
+              line: 10
+              column: 24
+          text: "# Mobile voice services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34510
+              line: 556
+              column: 1
+            end:
+              offset: 34550
+              line: 556
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_50656"
+      family: "validation"
+      span:
+        start:
+          offset: 50656
+          line: 606
+          column: 1
+        end:
+          offset: 52147
+          line: 615
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| vr_denominator | Reference output | Require Q > 0 finite connected subscriber-leg minutes and exactly 1 min reference output. Reconcile unique-call versus subscriber-leg counts; exclude billing rounding, duplicate events and failed durations from Q while preserving their resource burdens. Zero-use annual service cannot pass minute normalization. | `itu-l1410-2024` |\n| vr_finite | All calculations | Q, S, L_g, L, total terminal active time and total allocation drivers must be positive and finite; all annual quantities and shares finite. Unknown, zero or negative denominators stop the affected result with review/failure; no default replacement is allowed. | `itu-l1410-2024` |\n| vr_balance | Every resource pool | Shares must be finite in [0,1] and sum to one across all services. Reconcile energy meters, assets, supplier inputs and end-of-life coverage; prevent duplicate battery treatment, terminal charging, satellite access and on-net paths. | `itu-l1410-2024` |\n| vr_boundary | Applicability and completeness | Require all qualifiers, atomic identities, annual data and supplier boundaries. Missing unresolved UUIDs or required foreground evidence remain explicit and block claims of a production-ready complete inventory. A partial leg module cannot be labelled full end-to-end voice or ITU full conformity without an independent scope/compliance assessment. | `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 10
+              column: 1
+            end:
+              offset: 290
+              line: 10
+              column: 24
+          text: "# Mobile voice services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 50656
+              line: 606
+              column: 1
+            end:
+              offset: 50678
+              line: 606
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_5323"
+      source_span:
+        start:
+          offset: 6667
+          line: 74
+          column: 1
+        end:
+          offset: 7008
+          line: 74
+          column: 342
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_modules"
+      identity_kind: "explicit"
+      unit_id: "normative_5323"
+      source_span:
+        start:
+          offset: 7009
+          line: 75
+          column: 1
+        end:
+          offset: 7352
+          line: 75
+          column: 344
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_extensions"
+      identity_kind: "explicit"
+      unit_id: "normative_5323"
+      source_span:
+        start:
+          offset: 7353
+          line: 76
+          column: 1
+        end:
+          offset: 7887
+          line: 76
+          column: 535
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_endpoints"
+      identity_kind: "explicit"
+      unit_id: "normative_5323"
+      source_span:
+        start:
+          offset: 7888
+          line: 77
+          column: 1
+        end:
+          offset: 8326
+          line: 77
+          column: 439
+    - pointer: "/allocation_rules/0"
+      rule_id: "al_hierarchy"
+      identity_kind: "explicit"
+      unit_id: "normative_34510"
+      source_span:
+        start:
+          offset: 34623
+          line: 560
+          column: 1
+        end:
+          offset: 35034
+          line: 560
+          column: 412
+    - pointer: "/allocation_rules/1"
+      rule_id: "al_network"
+      identity_kind: "explicit"
+      unit_id: "normative_34510"
+      source_span:
+        start:
+          offset: 35035
+          line: 561
+          column: 1
+        end:
+          offset: 35799
+          line: 561
+          column: 765
+    - pointer: "/allocation_rules/2"
+      rule_id: "al_support"
+      identity_kind: "explicit"
+      unit_id: "normative_34510"
+      source_span:
+        start:
+          offset: 35800
+          line: 562
+          column: 1
+        end:
+          offset: 36236
+          line: 562
+          column: 437
+    - pointer: "/allocation_rules/3"
+      rule_id: "al_recycling"
+      identity_kind: "explicit"
+      unit_id: "normative_34510"
+      source_span:
+        start:
+          offset: 36237
+          line: 563
+          column: 1
+        end:
+          offset: 36718
+          line: 563
+          column: 482
+    - pointer: "/validation_rules/0"
+      rule_id: "vr_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_50656"
+      source_span:
+        start:
+          offset: 50751
+          line: 610
+          column: 1
+        end:
+          offset: 51121
+          line: 610
+          column: 371
+    - pointer: "/validation_rules/1"
+      rule_id: "vr_finite"
+      identity_kind: "explicit"
+      unit_id: "normative_50656"
+      source_span:
+        start:
+          offset: 51122
+          line: 611
+          column: 1
+        end:
+          offset: 51435
+          line: 611
+          column: 314
+    - pointer: "/validation_rules/2"
+      rule_id: "vr_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_50656"
+      source_span:
+        start:
+          offset: 51436
+          line: 612
+          column: 1
+        end:
+          offset: 51726
+          line: 612
+          column: 291
+    - pointer: "/validation_rules/3"
+      rule_id: "vr_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_50656"
+      source_span:
+        start:
+          offset: 51727
+          line: 613
+          column: 1
+        end:
+          offset: 52145
+          line: 613
+          column: 419
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5323"
+      source_span:
+        start:
+          offset: 5323
+          line: 59
+          column: 1
+        end:
+          offset: 5344
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5323"
+      source_span:
+        start:
+          offset: 5372
+          line: 63
+          column: 1
+        end:
+          offset: 6594
+          line: 70
+          column: 211
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34510"
+      source_span:
+        start:
+          offset: 34510
+          line: 556
+          column: 1
+        end:
+          offset: 34550
+          line: 556
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_50656"
+      source_span:
+        start:
+          offset: 50656
+          line: 606
+          column: 1
+        end:
+          offset: 50678
+          line: 606
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0a734cede16e540ac1ea463e79f4eda35fa9c732a62a5cbe6545380f803753f1"
+  generated_content_sha256: "sha256:f3bace829478a20e7ed81623532cbc443c5e3206d461986e12e25ae7087fe43d"

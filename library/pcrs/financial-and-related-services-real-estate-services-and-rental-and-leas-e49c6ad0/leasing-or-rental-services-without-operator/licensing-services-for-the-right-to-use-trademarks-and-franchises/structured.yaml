@@ -1,10 +1,1556 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "73340"
-  title: "Licensing services for the right to use trademarks and franchises"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.leasing-or-rental-services-without-operator.licensing-services-for-the-right-to-use-trademarks-and-franchises"
+  classification_refs: "CPC 3.0 73340"
+  covered_products: "Trademark-use and franchise-operation rights; all functional strata above, with contract-matched support"
+  excluded_products: "End-user licences; separate goods/outputs; legal and rights-management services; unsupported whole-network footprint"
+  representative_product: "One qualified authorization delivery for a specified trademark/format, territory/site bundle and term"
+  production_route: "Original/format formation → authorization delivery → contracted support → attributable closure"
+  market_state: "Documented commercial right delivered under specified quality and continuing obligations"
+functional_unit:
+  what: "Permission to use the specified trademark or operate the specified franchise format"
+  how_much: "One qualified authorization delivery; Q comparable actual deliveries in the declared cohort"
+  how_well: "Accepted object/version, permitted activities, site/territory, capacity and quality plus complete bundled duties"
+  how_long_or_cycle: "Actual contract start/end and renewal/termination conditions; future-duty register spans all real obligations beyond cutoff"
+  reference_flow_link: "grant_out"
+system_boundary:
+  rules:
+    - rule_id: boundary_scope
+      applies_to: "all"
+      rule: "Include original formation and format validation, granting and all contracted fulfilment, owned supporting assets, supplies and attributable closeout. Separate constituent goods, franchisee production, investments and right-management/legal services. UN scope does not allocate every licensee activity to the licensor."
+      source_ids:
+        - unsd-cpc3-73340
+        - wipo-franchise-2019
+    - rule_id: boundary_route
+      applies_to: "every source transaction"
+      rule: "Before beneficiary allocation assign each unique transaction/transfer ID to an original/update vintage, actual current fulfilment duty, prior-cohort settlement, or evidenced outside scope. Split genuine multi-purpose transactions with conserved weights summing to one; an original transfer and its direct posting cannot both enter the inventory."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: boundary_future
+      applies_to: "rights cohort"
+      rule: "Inventory all real contractual future duties: continuing training, quality visits, manual/format updates, corrective support, renewal-specific acts, withdrawal/termination and physical cleanup where applicable. Record due interval, responsible party, affected old Q, native quantities, uncertainty and scenario version. Unknown duties remain pending; neither generic lifetime amortization nor a calendar cutoff extinguishes them."
+      source_ids:
+        - wipo-franchise-2019
+        - wipo-licensing-2015
+    - rule_id: boundary_fate
+      applies_to: "waste and durable closure"
+      rule: "Separate generation, storage, dispatch, receipt and actual stage completion. Pending or modeled downstream routes are explicit gaps/scenarios. Actuals replace the matching scenario or post one versioned delta, never additive full re-entry. Current operational treatment has no automatic equipment lifetime share; prior stored waste keeps its original responsibility and Q."
+      source_ids:
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Identified original/format vintages with carried prior posted and unposted burden; current support and historical obligations separately located"
+  starting_condition_role: "Traceability boundary, never zero-burden intangible assumption"
+  product_classification_scope: "Full UN 73340 leaf within parent733 exclusions"
+  recursive_input_rule: "Pin compatible upstream right/manual dataset and its origin/fulfilment scopes once; stop circular self-inclusion and disclose missing tails"
+  upstream_dataset_requirement: "Native reference R, technology/region/period, functional quality, stage coverage and environmental vector units; unsupported all-impact tails remain gaps"
+  disclosure: "Vintage/duty routing, all beneficiaries, history/residual, future duties, stock/fate/Q, direct versus supplier coverage, unresolved identities"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Qualified trademark or franchise operating authorization"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "rights_object/version"
+    - "trademark/format"
+    - "permitted activities"
+    - "franchise model/rights hierarchy"
+    - "territory/sites/capacity"
+    - exclusivity
+    - "start/end"
+    - "acceptance/quality"
+    - "bundled and excluded duties"
+    - "beneficiary cohort/Q"
+    - "original/update vintages"
+    - "supplier scopes"
+    - "stock/asset history"
+    - "future duty intervals/status"
+    - "closure/scenario cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_reference
+    applies_to: "grant_out"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Reference amount is one qualified delivery; every card final quantity is per 1 Item(s), using one comparable cohort Q>0. Never substitute hours, royalty currency, outlet sales or consumer visits."
+  - id: measure_energy
+    applies_to: "electricity cards"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Owning protocols convert raw kWh ×3.6 to MJ before attribution/normalization; verified energy group reference MJ, kWh factor3.6."
+  - id: measure_native
+    applies_to: "stock/supplier/asset"
+    required_property_ref:
+      name: "Native stated property; unresolved support stays blank"
+      uuid: ""
+    required_unit: "kg; Item(s); completed-manual; passenger-km; compute-hour, separately"
+    rule: "Preserve native units, measured wet/dry density or mass fractions, supplier R and dimensionless invocation. No one-machine mass, generic lifetime or count-to-service identity inference."
+process_map:
+  - id: original
+    name: "Trademark/format original and revision creation"
+    inclusion: "required"
+    inclusion_condition: "Identify each original, pilot and update vintage, including failed development; acquired original data may replace matching direct scope only."
+    role: "Original burden pool"
+    quantitative_reference: "Native original vintage; allocated contribution per reference flow"
+  - id: grant
+    name: "Qualified rights delivery"
+    inclusion: "required"
+    inclusion_condition: "Actual trademark or franchise operating authorization under the specified contract."
+    role: "Reference output and direct fulfilment"
+    quantitative_reference: "One qualified authorization delivery"
+  - id: support
+    name: "Contracted training, quality and continuing support"
+    inclusion: "conditional"
+    inclusion_condition: "All actual contractual support, updates, visits, remedies and termination duties; distinguish actual from future obligations."
+    role: "Fulfilment burden pool"
+    quantitative_reference: "Native duty records attributed to rights cohort"
+  - id: asset
+    name: "Owned reusable equipment and component history"
+    inclusion: "conditional"
+    inclusion_condition: "Equipment owned or reserved for included activity; exclude suppliers' already included equipment."
+    role: "Equipment phase ledger"
+    quantitative_reference: "Native items and independently observed phase capacity"
+  - id: paper
+    name: "Verified printed-paper repulping"
+    inclusion: "conditional"
+    inclusion_condition: "Actual uncoated office paper accepted by an evidenced repulping operator; storage/dispatch alone is incomplete."
+    role: "Generating-cohort settlement"
+    quantitative_reference: "kg paper actually completed; retain originating Q"
+  - id: battery
+    name: "Verified NMC battery mechanical pretreatment and sulfuric leach"
+    inclusion: "conditional"
+    inclusion_condition: "Actual lithium nickel manganese cobalt oxide cell chemistry and operator-specific sulfuric leach route only; other chemistries/routes require separate cards."
+    role: "Generating-cohort settlement"
+    quantitative_reference: "kg cells actually processed by each stage; retain originating Q"
+process_inventory:
+  - id: original
+    label: "Trademark/format original and revision creation"
+    inputs:
+      product:
+        - row_id: original_power
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "For actual design, pilots, failed trials and manual preparation. A franchisee production pilot is included only to the extent causally assigned to developing the licensed format; retail output remains a separately identified beneficiary."
+          amount:
+            expression: "Metered original/pilot/update kWh × 3.6; route by vintage then allocate and divide by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_original
+              source_ids:
+                - wipo-franchise-2019
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_original_power)"
+                upper: "max(H_original_power)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for original_power"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: original_paper
+          role: "Uncoated office paper"
+          name: "Uncoated office paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional physical operating-manual drafts or pilot records; no assumed printing intensity. Preserve each lot's original manufacturing vector, previously posted portion and remaining vector independently of physical stock. No cross-lot homogeneity is presumed; inherited per-species upstream inventory is attached once to the receiving vintage/duty without re-expanding the stock-transfer card."
+          amount:
+            expression: "Measured physical issue plus irreversible loss in this card's native kg, attributed then divided by Q. This is a foreground stock-transfer quantity, not a new manufacturing order. Release only the compatible lot's carried unposted manufacturing vector directly under the lot-stock rule in Section8; do not expand physical withdrawals through a full-manufacture supplier."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_original
+              source_ids:
+                - wipo-franchise-2019
+            ranges: []
+        - row_id: pilot_pvc
+          role: "Rigid polyvinyl chloride sign sheet"
+          name: "Rigid polyvinyl chloride sign sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional demonstrator sign only, with bill of materials verifying rigid PVC; not a universal franchise input. Actual coatings, inks or other pilot materials each require their own atomic cards. Preserve each lot's original manufacturing vector, previously posted portion and remaining vector independently of physical stock. No cross-lot homogeneity is presumed; inherited per-species upstream inventory is attached once to the receiving vintage/duty without re-expanding the stock-transfer card."
+          amount:
+            expression: "Measured physical issue plus irreversible loss in this card's native kg, attributed then divided by Q. This is a foreground stock-transfer quantity, not a new manufacturing order. Release only the compatible lot's carried unposted manufacturing vector directly under the lot-stock rule in Section8; do not expand physical withdrawals through a full-manufacture supplier."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_original
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: acquired_format
+          role: "Franchise operations manual development service"
+          name: "Franchise operations manual development service"
+          flow_type: "product"
+          property_unit: "Unresolved property / completed-manual"
+          description: "Conditional specified outsourced manual development. Collect physical accepted manual copies/packages separately from manufacturing-equivalent attribution. Each manual revision has its own native and vector history and evidenced capacity in accepted beneficiaries of that version, never computer hours. Only compatible inventory evidence permits common native/vector phase shares; do not infer native history from a scalar impact ratio."
+          amount:
+            expression: "Native attributed manufacture-equivalent manual packages ΔN_manual from its own N0/N_posted/N_remaining history; final card amount ΔN_manual/Q completed-manual. Supplier invocation is separately ΔN_manual/R_manual, dimensionless. Expand that compatible pinned supplier once, or use its matching carried remaining-vintage vector instead, never both."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_original
+              source_ids:
+                - wipo-franchise-2019
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_acquired_format)"
+                upper: "max(H_acquired_format)"
+                unit: "completed-manual"
+                basis: "Per reference flow, independently screened by qa_matched_records for acquired_format"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: grant
+    label: "Qualified rights delivery"
+    inputs:
+      product:
+        - row_id: grant_power
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual verification, authorization and document delivery operations; rights value is not an energy measure."
+          amount:
+            expression: "Metered rights issuance/delivery kWh × 3.6; direct or shared duty routing then divide by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grant
+              source_ids:
+                - wipo-licensing-2015
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_grant_power)"
+                upper: "max(H_grant_power)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for grant_power"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: grant_paper
+          role: "Uncoated office paper"
+          name: "Uncoated office paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional physical delivery. Delivery of an existing copy transfers its remaining embodied vector once; re-reading does not recreate paper manufacture. Preserve each lot's original manufacturing vector, previously posted portion and remaining vector independently of physical stock. No cross-lot homogeneity is presumed; inherited per-species upstream inventory is attached once to the receiving vintage/duty without re-expanding the stock-transfer card."
+          amount:
+            expression: "Measured physical issue plus irreversible loss in this card's native kg, attributed then divided by Q. This is a foreground stock-transfer quantity, not a new manufacturing order. Release only the compatible lot's carried unposted manufacturing vector directly under the lot-stock rule in Section8; do not expand physical withdrawals through a full-manufacture supplier."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grant
+              source_ids:
+                - wipo-franchise-2019
+            ranges: []
+        - row_id: grant_toner
+          role: "Black electrophotographic toner"
+          name: "Black electrophotographic toner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual laser printing; require toner-specific identity and measured composition, with cartridge casing separately inventoried if it crosses the boundary. Preserve each lot's original manufacturing vector, previously posted portion and remaining vector independently of physical stock. No cross-lot homogeneity is presumed; inherited per-species upstream inventory is attached once to the receiving vintage/duty without re-expanding the stock-transfer card."
+          amount:
+            expression: "Measured physical issue plus irreversible loss in this card's native kg, attributed then divided by Q. This is a foreground stock-transfer quantity, not a new manufacturing order. Release only the compatible lot's carried unposted manufacturing vector directly under the lot-stock rule in Section8; do not expand physical withdrawals through a full-manufacture supplier."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grant
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: grant_out
+          role: "Qualified trademark or franchise operating authorization"
+          name: "Qualified trademark or franchise operating authorization"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Reference output; the exact right, operating model, sites/territory, term, quality and bundled duties must match the qualifiers."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grant
+              source_ids:
+                - unsd-cpc3-73340
+            ranges: []
+      waste:
+        - row_id: grant_waste_paper
+          role: "Discarded uncoated printed office paper"
+          name: "Discarded uncoated printed office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Output from printing or expiry; keep generation date, storage, dispatch, received and completed amounts with originating Q."
+          amount:
+            expression: "Measured generated mass by cohort and batch; A/Q; do not assume generation equals treatment."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grant
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_grant_waste_paper)"
+                upper: "max(H_grant_waste_paper)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for grant_waste_paper"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: support
+    label: "Contracted training, quality and continuing support"
+    inputs:
+      product:
+        - row_id: support_power
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Only included support obligations; actual classroom or online support meters and associated supporting systems. Future duty estimates are scenario quantities, not historical electricity."
+          amount:
+            expression: "Actual training/quality/update kWh × 3.6, duty routing and resource allocation then divide by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - wipo-franchise-2019
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_support_power)"
+                upper: "max(H_support_power)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for support_power"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: rail_visit
+          role: "Passenger transport by electric intercity train"
+          name: "Passenger transport by electric intercity train"
+          flow_type: "product"
+          property_unit: "Unresolved property / passenger-km"
+          description: "Conditional quality/training visit using this transport mode only; do not add train traction power already included in the matched supplier service. Different modes get separate cards."
+          amount:
+            expression: "Actual included visit passenger-km H; supplier invocations H/R_rail, then allocate and divide by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - wipo-franchise-2019
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_rail_visit)"
+                upper: "max(H_rail_visit)"
+                unit: "passenger-km"
+                basis: "Per reference flow, independently screened by qa_matched_records for rail_visit"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cloud_support
+          role: "Remote training video hosting service"
+          name: "Remote training video hosting service"
+          flow_type: "product"
+          property_unit: "Unresolved property / compute-hour"
+          description: "Conditional specified provider, resource, region, availability and boundary. Do not treat network viewers as licensing output or omit reserved idle resources."
+          amount:
+            expression: "Measured compatible reserved compute-hours H; dimensionless H/R_cloud then assigned duties and divide by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - wipo-franchise-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: asset
+    label: "Owned reusable equipment and component history"
+    inputs:
+      product:
+        - row_id: computer_asset
+          role: "Notebook computer"
+          name: "Notebook computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Conditional serialized equipment. Record physical on-site items independently of N0, prior posted native manufacture-equivalents N_posted, opening N_remaining, actual ΔN by beneficiary and closing/retired native equivalents, plus corresponding per-exchange vector history. A borrowed CO2e ratio cannot define native history. No invented kg per computer or service life."
+          amount:
+            expression: "Native attributed manufacture-equivalent computer quantity ΔN_computer in Item(s), from N_remaining and measured phase usage; card amount ΔN_computer/Q. Only then form dimensionless ΔN_computer/R_computer for the pinned supplier scope. N0/R is not an Item(s) exchange."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: battery_asset
+          role: "Lithium nickel manganese cobalt oxide notebook battery"
+          name: "Lithium nickel manganese cobalt oxide notebook battery"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Conditional verified NMC replacement battery. Collect its own physical serial, native manufacture-equivalent history and each compatible vector history. Do not borrow computer capacity or infer native amounts from an arbitrary scalar vector fraction. Supplier manufacture and embedded original battery scope must not overlap."
+          amount:
+            expression: "Native battery manufacture-equivalent ΔN_battery in Item(s), from independent battery N0, native posting/remainder and measured discharge-kWh service-capacity history; final ΔN_battery/Q. Separate supplier invocation ΔN_battery/R_battery is dimensionless."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_battery_asset)"
+                upper: "max(H_battery_asset)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for battery_asset"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: nmc_waste
+          role: "Discarded lithium nickel manganese cobalt oxide cells"
+          name: "Discarded lithium nickel manganese cobalt oxide cells"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Separate battery casing and other chemistries before applying the NMC route. Retired but stored cells are pending, not recycled."
+          amount:
+            expression: "Actual weighed cell kg, matched to actual closure event/stage and historical generating responsibility; divide by originating Q. L0 is native kg obligated, not lifetime capacity; stage completion histories are separate."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_nmc_waste)"
+                upper: "max(H_nmc_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for nmc_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: paper
+    label: "Verified printed-paper repulping"
+    inputs:
+      product:
+        - row_id: paper_power
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Use direct route only; a whole-service supplier dataset replaces its included electricity and water."
+          amount:
+            expression: "Stage meter kWh × 3.6 for actually completed repulping; attributable amount / historical Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_power)"
+                upper: "max(H_paper_power)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_power"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: paper_water
+          role: "Freshwater for paper repulping"
+          name: "Freshwater for paper repulping"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual gross fresh supply by evidenced grade/geography. Internal recirculation has no repeated boundary input. Record unused water returned, contacted wastewater, water retained and evaporated separately; net consumptive use is a separate water-balance indicator, not purchased supply."
+          amount:
+            expression: "Gross externally supplied fresh make-up volume × measured density at recorded conditions; attributable kg / historical Q. Do not net physical returns or discharges against supply burden. Only a documented matching supplier-boundary reversal can correct this input."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_water)"
+                upper: "max(H_paper_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        - row_id: paper_in
+          role: "Discarded uncoated printed office paper"
+          name: "Discarded uncoated printed office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Conditional verified repulping feed; do not sum this linked transfer with the generating output as two purchases."
+          amount:
+            expression: "Actual received mass matched to grant_waste_paper; assign unique transfer ID and historical Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_in)"
+                upper: "max(H_paper_in)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_in"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: pulp_out
+          role: "Recovered cellulose pulp"
+          name: "Recovered cellulose pulp"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "No assumed yield or avoided virgin-paper credit; record actual beneficiary and allocation or waste status."
+          amount:
+            expression: "Measured accepted dry pulp mass with measured moisture conversion; apply coproduct decision, / historical Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_pulp_out)"
+                upper: "max(H_pulp_out)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for pulp_out"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: paper_return
+          role: "Returned unused freshwater from paper-repulping supply"
+          name: "Returned unused freshwater from paper-repulping supply"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional unchanged unused water actually returned across the boundary, with receiver and grade evidence. This quantity is distinct from wastewater and internal circulation."
+          amount:
+            expression: "Measured physically returned unused kg / historical Q; a separate output, no automatic supplier/manufacturing credit."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_return)"
+                upper: "max(H_paper_return)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_return"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        - row_id: paper_sludge
+          role: "Deinking sludge from uncoated office-paper repulping"
+          name: "Deinking sludge from uncoated office-paper repulping"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Conditional deinking stage demonstrated by operator; water balance and contaminants require actual analysis. No default final disposal is inferred."
+          amount:
+            expression: "Actual wet mass and measured dry fraction; retain onward treatment gap and historical Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_sludge)"
+                upper: "max(H_paper_sludge)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_sludge"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: paper_wastewater
+          role: "Wastewater from uncoated office-paper repulping"
+          name: "Wastewater from uncoated office-paper repulping"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Conditional contacted wastewater actually discharged or dispatched; water-component balance and total wet mass are separately recorded. Discharge does not subtract the gross water-supply input."
+          amount:
+            expression: "Measured wastewater mass and composition by stage / historical Q; maintain separate downstream completion and responsibility."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_wastewater)"
+                upper: "max(H_paper_wastewater)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_wastewater"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: battery
+    label: "Verified NMC battery mechanical pretreatment and sulfuric leach"
+    inputs:
+      product:
+        - row_id: battery_power
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Only operator-specific actual route; identify discharge, dismantling, crushing, leaching and further recovery as separate completion stages."
+          amount:
+            expression: "Measured pretreatment and sulfuric-leach stage kWh × 3.6; compatible completed batch share / historical Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_battery
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_battery_power)"
+                upper: "max(H_battery_power)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for battery_power"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: sulfuric_acid
+          role: "Sulfuric acid aqueous solution"
+          name: "Sulfuric acid aqueous solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional operator-certified sulfuric leach using this aqueous solution. Record concentration, supplier reference basis and inclusion of carrier water, preparation and transport. Carrier water is part of delivered physical solution and cannot be assumed to be a separate deionized-water purchase. Unknown supply coverage remains a gap."
+          amount:
+            expression: "Native delivered acid solution mass A_solution in kg, with measured mass fraction w; card quantity A_solution/Q. Prefer matching R_solution in kg solution at the same concentration. Pure-acid equivalent A_solution×w is a separate supplier conversion only under the Section8 supplier-boundary rule, not this card's physical kg."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_battery
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_sulfuric_acid)"
+                upper: "max(H_sulfuric_acid)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for sulfuric_acid"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: battery_water
+          role: "Deionized water"
+          name: "Deionized water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual independently supplied deionized water for washing/leaching. If additional carrier/preparation water is required by a pure-acid supplier representation, prove grade and nonoverlap and use a separate matching card; otherwise record an explicit gap, never relabel unknown carrier as deionized water."
+          amount:
+            expression: "Only separately measured, grade-verified deionized-water purchases outside the acid supplier's included scope; attributable kg / historical Q. Acid-carrier water stays in the physical solution balance and is not added to this product card."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_battery
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_battery_water)"
+                upper: "max(H_battery_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for battery_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        - row_id: nmc_in
+          role: "Discarded lithium nickel manganese cobalt oxide cells"
+          name: "Discarded lithium nickel manganese cobalt oxide cells"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Hazardous goods receipt and authorized operator route must be evidenced; receipt is not proof of recovery."
+          amount:
+            expression: "Received feed matched by transfer ID, chemistry and historical Q; only actual stage completion contributes actual quantities."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_battery
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_nmc_in)"
+                upper: "max(H_nmc_in)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for nmc_in"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: nmc_liquor
+          role: "Nickel manganese cobalt sulfate leach liquor"
+          name: "Nickel manganese cobalt sulfate leach liquor"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual accepted intermediate solution; no claim of final metal recovery. If rejected it is a separately classified waste with a treatment gap, not saleable coproduct."
+          amount:
+            expression: "Actual solution mass and measured dissolved-metal/sulfate/water content; / historical Q; distinguish product acceptance from waste."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_battery
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_nmc_liquor)"
+                upper: "max(H_nmc_liquor)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for nmc_liquor"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        - row_id: nmc_residue
+          role: "Filter cake from NMC battery sulfuric-acid leaching"
+          name: "Filter cake from NMC battery sulfuric-acid leaching"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Specific operator batch waste, not a generic residue selector; composition/receiving route determines next treatment."
+          amount:
+            expression: "Weigh actual wet cake, measured moisture and assay; / historical Q, retain downstream responsibility."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_battery
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_nmc_residue)"
+                upper: "max(H_nmc_residue)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for nmc_residue"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_hierarchy
+    applies_to: "shared pools"
+    rule: "First subdivide causally distinct activities or redefine scope where justified; allocate unresolved shared pools by evidenced resource/capacity use among all beneficiaries, including own outlets, other products, failed and revoked grants and reserved idle use. Financial royalties and brand valuation are not physical drivers. If physical relations fail, justify another relation and sensitivity; no default equal split."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_original
+    applies_to: "each original/component vintage"
+    rule: "Keep each original/manual/update inventory lot's N0 in native card units, prior posted manufacture-equivalents N_posted, N_remaining=N0−N_posted, and separate V0, V_posted, V_remaining vectors. Native history must come from compatible original inventory/posting evidence, never an inferred scalar impact fraction. With independently justified remaining beneficiary capacity C and actual use c_j, ΔN_j=N_remaining×c_j/C and ΔV_j=V_remaining×c_j/C only where scope/history compatibility is proved. Final card is ΔN_j/Q in native units; dimensionless supplier invocation is then ΔN_j/R_s. Physical ownership/copies remain a different ledger. Preserve all actual beneficiaries, failed/idle effort, prospective reservations and revision; retire both native-equivalent and vector residuals explicitly. Manuals/training media use their own version-specific beneficiary-capacity evidence, never machine hours."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_asset
+    applies_to: "serialized equipment/components and closure events"
+    rule: "Each serialized computer/component uses the native-and-vector history method above with its own measured capacity, supplier scope and posted/remaining histories; physical on-site items are not manufacture-equivalent remainder. Closure does not use lifetime-capacity amortization here. Maintain each real obligation/event L0 in native kg cells, matching R_close, prior actual completed native/vector histories, remaining event extent, actual/scenario status and historical generating beneficiaries/Q. Terminal completion assigns every actual native/vector remainder now to evidenced historical beneficiaries or disclosed residual responsibility, leaving zero future asset-capacity remainder. Partial stages retain specifically identified genuinely future events. Scenario correction is replacement or one versioned delta; original Q persists."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_stock
+    applies_to: "consumables and reusable stock"
+    rule: "For each distinct lot keep physical opening/receipts/issues/returns/loss/closing separately from original manufacturing inventory/vector V0, previously posted portions H and carried unposted vector. This PCR uses direct release of carried upstream inventory/vector: no full-manufacture supplier expansion is attached to physical stock-transfer quantities on original_paper, pilot_pvc, grant_paper or grant_toner. New manufacturing is represented only at the original acquisition/receipt boundary, once. Use evidenced within-lot composition and tagged burden per withdrawn or lost sublot; no cross-lot averaging without evidence. Release only carried unposted burden for consumed stock and irreversible unused loss, retaining closing stock's remaining vector. Physical kg/Q are observable transfers, not an upstream order."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_coproduct
+    applies_to: "pulp/leach solution and pilot output"
+    rule: "Record native outputs, quality, acceptance and all beneficiaries before allocation. Valuable pilot output, recovered pulp or accepted intermediate liquor requires a documented common-process decision; waste remains waste. Disclose recycling method and sensitivity; no automatic avoided-production credit or assumption that intermediate leach liquor is recovered metal."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_original
+      process_id: "original"
+      flow_role: "original_power; original_paper; pilot_pvc; acquired_format"
+      record_type: "vintage_and_trial_ledger"
+      raw_fields: "transaction_id; vintage_id; objective; failed_trials; raw_kWh; paper_kg; PVC_kg; N0_manual; R_manual; supplier_scope; pilot_output; routing_weights; independent_capacity; H; remaining_vector; inventory_lot; native_N0/N_posted/N_opening_remaining/phase_delta/N_closing/N_retired in completed-manual; V0/V_posted/V_remaining per exchange; compatible_history_evidence; manual_version_beneficiary_capacity; stock_lot_physical_history; stock_original_manufacturing_inventory/vector; stock_prior_posted; stock_carried_unposted; lot_composition; no_reexpansion_tag"
+      collection_method: "Trace design/pilot meters, weighed stock, signed manual acceptance and supplier reference. Identify direct-versus-original routing first; convert raw kWh×3.6 to MJ in this protocol. Compare actual pilot outputs and receipts, including unsuccessful effort. Separate physical manual copies from posted/remaining native manufacture-equivalents; record every actual phase native unit and vector independently. Manual capacity is documented version-specific accepted beneficiary units, not equipment hours. Original paper/PVC lot histories use direct carried-vector releases with no manufacturing re-expansion of physical issues/losses."
+      unit: "kWh→MJ; paper/PVC kg; completed-manual; supplier invocation dimensionless; beneficiary-capacity native to component"
+      frequency: "Each event/batch; reconciled at cohort cutoff"
+      temporal_coverage: "Full original history and complete contract/duty intervals, with actual/scenario dates"
+      site_scope: "All responsible sites/providers and beneficiaries in the selected stratum"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed contracts/receipts, meter/weigh/assay calibration, native supplier references, stage certificates, history/residual and unexplained gaps"
+    - protocol_id: cp_grant
+      process_id: "grant"
+      flow_role: "grant_power; grant_paper; grant_toner; grant_out; grant_waste_paper"
+      record_type: "rights_acceptance_and_stock"
+      raw_fields: "grant_id; rights_object; contract_version; territory; sites; term; quality; acceptance; status; Q; actual_kWh; paper_kg; toner_kg; opening; receipts; loss; closing; waste_lot; due_duties; separate_paper/toner_lot_id; lot_original_N/R_and_manufacturing_inventory/vector; previously_posted_vector; opening_unposted_vector; issue/loss_sublot_tags; closing_unposted_vector; compatibility/no_reexpansion_evidence"
+      collection_method: "Reconcile executed authorization, delivery acceptance and revoked/failed attempts; count only compatible actual qualified deliveries in Q. Weigh paper/toner stocks separately; meter issuance, convert kWh×3.6 to MJ here; preserve future-duty register and original waste Q. Preserve physical kg and lot-carried upstream vector as separate ledgers; do not attach full manufacture to the physical transfer cards. Only new receipt acquisition may add matching unposted manufacture once. Do not merge lots with different history/composition."
+      unit: "Item(s) grant; kg each paper/toner/waste; kWh→MJ; dates/intervals"
+      frequency: "Each event/batch; reconciled at cohort cutoff"
+      temporal_coverage: "Full original history and complete contract/duty intervals, with actual/scenario dates"
+      site_scope: "All responsible sites/providers and beneficiaries in the selected stratum"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed contracts/receipts, meter/weigh/assay calibration, native supplier references, stage certificates, history/residual and unexplained gaps"
+    - protocol_id: cp_support
+      process_id: "support"
+      flow_role: "support_power; rail_visit; cloud_support"
+      record_type: "duty_event_and_supplier"
+      raw_fields: "duty_id; originating_grant/Q; due_interval; performed_at; stage; future_native_quantity; scenario_version; raw_kWh; passenger_km; compute_hours; R_rail; R_cloud; shares; idle_resources"
+      collection_method: "Read actual contract and all amendments, support logs, attendance, trip tickets, hosting resource meters and invoices. Identify creation of new original updates separately from current support. Here convert direct kWh×3.6 to MJ; native passenger-km and compute-hour remain distinct from A/R supplier invocations. Future duties require complete due intervals and pending/scenario status."
+      unit: "kWh→MJ; passenger-km; compute-hour; R in same native unit; invocations dimensionless"
+      frequency: "Each event/batch; reconciled at cohort cutoff"
+      temporal_coverage: "Full original history and complete contract/duty intervals, with actual/scenario dates"
+      site_scope: "All responsible sites/providers and beneficiaries in the selected stratum"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed contracts/receipts, meter/weigh/assay calibration, native supplier references, stage certificates, history/residual and unexplained gaps"
+    - protocol_id: cp_asset
+      process_id: "asset"
+      flow_role: "computer_asset; battery_asset; nmc_waste"
+      record_type: "serialized_asset_and_closure"
+      raw_fields: "serial; physical_on_site_items; component_inventory_lot; native_N0/N_prior_posted/N_opening_remaining/phase_ΔN/N_closing/N_retired in Item(s); supplier_R_items; per-exchange_V0/V_prior_posted/V_remaining/phase_ΔV; original_inventory_compatibility; own_processor_hours_or_battery_discharge_kWh; used/reserved/failed/idle_beneficiaries; prospective_revision; residual_responsibility; closure_event_id/stage; L0_kg_cells; R_close_kg_cells; prior_actual_completed_native/vector; remaining_event_native; actual_or_scenario; terminal_or_partial; measured_historical_battery_discharge_kWh_by_beneficiary; originating_Q"
+      collection_method: "Inspect serial purchases and original inventory/posting records; measure physical items separately from native manufacture-equivalent histories. Record compatible native and vector N0/H/remainder/phase/retirement separately, never derive native H from scalar CO2e. Computer processor-hour and each replacement battery's measured discharge-kWh capacity/history are independent. Closure is an actual/scenario event ledger in kg cells, not lifetime amortization: measure its own extent/completion history, and trace generating beneficiaries through actual battery-specific discharge-kWh records (including failed/idle test discharge and separately evidenced residual responsibility), never computer capacity. For terminal completion settle all native/vector residual now to preserved historical Q; partial processing retains named future event gaps."
+      unit: "Item(s) physical and manufacture-equivalent, separately; processor-hour or battery discharge-kWh, independently; closure kg cells and dimensionless kg/R_close invocations"
+      frequency: "Each event/batch; reconciled at cohort cutoff"
+      temporal_coverage: "Full original history and complete contract/duty intervals, with actual/scenario dates"
+      site_scope: "All responsible sites/providers and beneficiaries in the selected stratum"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed contracts/receipts, meter/weigh/assay calibration, native supplier references, stage certificates, history/residual and unexplained gaps"
+    - protocol_id: cp_paper
+      process_id: "paper"
+      flow_role: "paper_in; paper_power; paper_water; pulp_out; paper_sludge; paper_return; paper_wastewater"
+      record_type: "repulping_stage_and_mass_balance"
+      raw_fields: "transfer_id; generation_cohort/Q; storage; dispatch; receipt; completion; paper_kg; meter_kWh; make_up_water; density; dry_pulp; moisture; wet_sludge; contaminants; downstream_gap; supplier_scope; gross_external_supply_kg; unused_return_kg; contacted_wastewater_total/water_component_kg; retained_water_kg; evaporated_water_kg; internal_recirculation_kg; separate_net_consumption; supplier_R_water; matched_return_reversal_boundary/evidence"
+      collection_method: "Verify paper grade, operator acceptance and actual repulp/deink completion records. Weigh each wet/dry stream and measure water balance; raw kWh×3.6 becomes MJ here. Record moisture/density basis; require analytical explanation of all exits and unknowns. Match original Q and transfer ID; retain sludge/wastewater onward gaps; add actual species cards when needed. Meter gross fresh supply without subtracting returned or discharged water. Reconcile physical water-only balance separately from total wet-stream mass; internal circulation cancels. Only matched documented supplier-boundary reversal may correct supply. Record any remaining wastewater treatment gap."
+      unit: "kg feed/water/pulp/sludge on declared wet or dry basis; kWh→MJ; dates"
+      frequency: "Each event/batch; reconciled at cohort cutoff"
+      temporal_coverage: "Full original history and complete contract/duty intervals, with actual/scenario dates"
+      site_scope: "All responsible sites/providers and beneficiaries in the selected stratum"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed contracts/receipts, meter/weigh/assay calibration, native supplier references, stage certificates, history/residual and unexplained gaps"
+    - protocol_id: cp_battery
+      process_id: "battery"
+      flow_role: "nmc_in; battery_power; sulfuric_acid; battery_water; nmc_residue; nmc_liquor"
+      record_type: "NMC_operator_stage_and_assay"
+      raw_fields: "transfer_id; chemistry_assay; originating_Q; authorized_route; stage_dates/completion; cell_kg; acid_solution_kg; acid_fraction; fresh_water_kg; raw_kWh; cake_wet/dry_kg; liquor_kg; Ni/Mn/Co/sulfate_assay; casing/metals/electrolyte_exits; pending_fate; solution_native_kg; measured_acid_fraction; supplier_R_solution_or_pure_equivalent_and_units; reference_concentration; carrier_water_physical_kg/grade; supplier_carrier/preparation/transport_scope; independent_DI_purchase_kg/grade; nonoverlap_evidence; pure_equivalent_conversion; unresolved_carrier_supply_gap; closure_event_native_posting_history/terminal_status"
+      collection_method: "Obtain operator-specific composition, chain of custody and stage completion; weigh physical cells, delivered acid solution, independently purchased DI water, liquor and residues. Card acid quantity stays kg solution; record A_solution×w pure acid and A_solution×(1−w) carrier water only as component/representation balances. Prefer concentration-matched kg-solution R; pure-equivalent R requires verified delivered-solution carrier/preparation/transport coverage or evidenced separate supply, otherwise a gap. Never add carrier water to DI purchases by algebra alone. Convert direct kWh×3.6 to MJ. Close all actual mass/water/element exits, adding atomic reagent/species cards. Separate prior actual/native event posting, terminal completion and genuinely pending stages; leaching alone is not terminal recovery."
+      unit: "kg each distinct stream; measured mass fractions; kWh→MJ; actual stage dates"
+      frequency: "Each event/batch; reconciled at cohort cutoff"
+      temporal_coverage: "Full original history and complete contract/duty intervals, with actual/scenario dates"
+      site_scope: "All responsible sites/providers and beneficiaries in the selected stratum"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed contracts/receipts, meter/weigh/assay calibration, native supplier references, stage certificates, history/residual and unexplained gaps"
+  calculation_rules:
+    - id: calc_route
+      applies_to: "source events"
+      rule: "Route native transaction x_i with conserved t_iv and t_id to original vintage v or duty d before any beneficiary share; sum route weights=1 including explicitly outside scope. No duplicate transfer ID."
+      inputs:
+        - "Native amount"
+        - unit
+        - "transaction ID"
+        - "scope evidence"
+      output: "Disjoint native pools"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_phase
+      applies_to: "original/manual/asset manufacture inventories; not closure-event lifetime amortization"
+      rule: "For each compatible manufacture inventory row, at phase start N_rem=N0−N_posted and V_rem=V0−V_posted. Using evidenced common scope/history and phase weight f_j=c_j/C_rem, actual ΔN_j=N_rem×f_j in native card units and ΔV_j=V_rem×f_j. Close N0=N_posted_new+N_rem_new and V0=V_posted_new+V_rem_new separately. Card amount=ΔN_j/Q; invocation=ΔN_j/R_s, dimensionless. An alternative carried-vector representation replaces, never adds to, the same supplier expansion. Revisions leave both histories unchanged; terminal retirement posts/discloses all native-equivalent and vector residuals to responsible beneficiaries. Native history is measured/recorded, never derived from an arbitrary CO2e fraction."
+      inputs:
+        - N0
+        - N_posted
+        - "N_opening_remaining in native card units"
+        - "V0/V_posted/V_remaining per exchange"
+        - c_j
+        - C_remaining
+        - "pinned R_s"
+        - Q
+        - "original-lot compatibility evidence"
+      output: "Conserved native equivalents and vector ledger"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_normalize
+      applies_to: "all cards"
+      rule: "Keep physical native A_i and manufacture-equivalent ΔN_i distinct. Route and allocate first; final inventory card amount is native attributed A_i/Q or ΔN_i/Q per 1 Item(s). For supplier-expanded non-stock manufacture, q_s=ΔN_i/R_s is dimensionless and expands once. Stock-transfer cards instead carry physical issue/loss A_i/Q and release only tagged unposted lot vector/Q directly, with no full-manufacture re-expansion. Direct electricity A_MJ=3.6×kWh; solution and water use calc_supply. Never divide an already per-Q vector a second time. Output grant_out=1 Item(s)."
+      inputs:
+        - "Native quantities"
+        - "conversion evidence"
+        - "route/share"
+        - "comparable Q"
+        - R_s
+      output: "One normalized inventory and separate expanded vector"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_stock
+      applies_to: "paper/toner/PVC"
+      rule: "Physical lot balance: opening+receipts=consumed+irreversible_loss+closing+external_returns, cancelling internal movements. Separately V0=historically_posted+new_releases+closing_carried+externally_transferred_remaining. For each physically identified homogeneous sublot, release its tagged unposted upstream inventory/vector for consumed/lost units; retain the remainder. Any within-lot proportional formula requires matched initial/posted/remaining evidence. Prior manufacturing H is not replayed. Physical withdrawals do not invoke supplier A/R; supplier R is retained only to trace original acquisition or separately evidenced new receipts."
+      inputs:
+        - "Distinct lot IDs"
+        - "physical opening/receipts/issues/loss/closing"
+        - "original manufacturing inventory/vector"
+        - "historical posted H"
+        - "tagged opening/closing unposted vector"
+        - "within-lot composition"
+        - "acquisition R"
+        - "no-reexpansion tag"
+      output: "Single release of manufacture burden"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_fate
+      applies_to: "each waste lot and duty"
+      rule: "Keep each stage/event L0 native extent, prior actual completed extent and vector, remaining extent, supplier R_close and generating historical beneficiaries/Q. Do not apply asset remaining-life capacity to closure. Generation+opening storage=completed+closing storage+dispatched not completed+other verified fate; receipt is not completion. Terminal completion requires zero unassigned actual native/vector remainder, assigning residual to evidenced historical responsibility. Partial stages list genuinely pending future stages independently. Actual replaces its matching scenario or posts one event/version-bound delta. Every emitted species needs its own measured or validated model and atomic card; no copied CO2 formula."
+      inputs:
+        - "Event/stage ID"
+        - "L0 native extent"
+        - "prior actual completed native/vector history"
+        - R_close
+        - "terminal/partial status"
+        - "measured historical battery discharge-kWh responsibility"
+        - "originating Q"
+        - "pending future stage list"
+        - "scenario version"
+      output: "Actual/scenario/pending reconciliation"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_supply
+      applies_to: "paper-water and acid-solution supplies"
+      rule: "Gross supplied water A_gross is the inventory input; returned, discharged, retained, evaporated and recirculated quantities are separately measured physical balances. Net consumptive water is not A_gross. Supplier-return correction requires a matching documented reversal of the actual supplier reference boundary, not a physical return alone. Acid card uses kg delivered solution A_sol with measured mass fraction w and preferred concentration-matched solution reference R_sol: q=A_sol/R_sol. If R_acid instead uses pure-equivalent kg, q=A_sol×w/R_acid is allowed only with evidenced coverage of the intended delivered solution (carrier water grade/preparation/transport or explicit separate nonoverlapping supplies). Carrier water A_sol×(1−w) remains a physical component, never automatically a DI-water purchase. Only evidenced independent DI purchase enters battery_water; missing carrier coverage is a gap."
+      inputs:
+        - "Gross supply/return/discharge meters"
+        - concentration
+        - "supplier native R and included carrier scope"
+      output: "Native physical balance and nonduplicated supplier invocations"
+      source_ids:
+        - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_scope
+      applies_to: "all"
+      requirement: "Match full functional stratum; actual agreements and original/support responsibility. WIPO historical descriptions are not current legal or environmental evidence."
+      evidence: "Contracts, original version and bounded source role"
+    - id: dq_units
+      applies_to: "all"
+      requirement: "Measure native amount and compatible supplier R; retain exact conversion and vector units. Missing flow/support UUID is explicit; GHG-only vectors do not fill all-impact gaps."
+      evidence: "Measurements, supplier references, UUID direct objects"
+    - id: dq_history
+      applies_to: "original/asset/closure/stock"
+      requirement: "Complete independent component histories, all beneficiaries and failed/idle effort; immutable postings, prospective revision and residual retirement."
+      evidence: "V0/H/remainder and capacity reconciliation"
+    - id: dq_fate
+      applies_to: "duties/waste"
+      requirement: "Whole duty intervals and actual/pending/scenario status; stage completion and historical Q; unreconciled chemistry/mass/species remains review."
+      evidence: "Due register, chain of custody, assays and completion records"
+validation_rules:
+  - rule_id: validate_identity
+    applies_to: "rights output"
+    rule: "Require complete rights/quality/territory/term/duties and Q evidence; blank reference flow UUID stays unresolved. Count support proves units only, not service identity or applicability. Do not merge incompatible strata."
+    source_ids:
+      - unsd-cpc3-73340
+  - rule_id: validate_conservation
+    applies_to: "all ledgers"
+    rule: "Check disjoint source routing before final rights allocation, native units, A/R versus expansion, sum shares and phase capacities, V0=H+remaining, stock manufacture posted once, whole obligation intervals and all beneficiaries. Reject negative or nonfinite native physical quantities, duplicate IDs and undisclosed residual; signed version-bound correction deltas are ledger entries, not negative physical exchanges."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_treatment
+    applies_to: "conditional routes"
+    rule: "Verify actual chemistry, grade, operator, stage completion and downstream gaps. Check generation/storage/dispatch/receipt/completion separately, old Q attribution and scenario replacement or unique delta. Supplier all-impact gaps and additional unmeasured species remain inconclusive, never zero."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_future
+    applies_to: "continuing rights"
+    rule: "Expose every real future duty and historical settlement, complete dates/conditions, estimates, pending quantities and scenario versions. A future beneficiary reservation is not an actual posting. No complete-lifecycle claim while material duties, residuals or fate are unresolved."
+    source_ids:
+      - wipo-franchise-2019
+      - wipo-licensing-2015
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "Compatible trademark/franchise rights input with explicit original and support boundary"
+  allowed_use: "Qualified contract-matched rights cohort with independently reviewed applicability"
+  excluded_use: "Universal royalty-to-footprint factor; burden-free rights; whole-franchise business footprints; unreviewed brand comparisons"
+  required_metadata: "All qualifiers; Q; vintage/duty/transfer IDs; source routes; native R; histories/capacities/residuals; all beneficiaries; future intervals; actual/scenario/pending and old-Q settlements"
+  required_quality_disclosure: "Unresolved UUID/support; candidate ledger assumptions; historic source role; supplier all-impact and chemistry gaps; future duty scenarios and incomplete downstream fate"
+  update_trigger: "Contract/format/rights or beneficiary change; new original or asset phase; prospective capacity revision; real duty/closure completion; supplier or route/chemistry change; UUID resolution"
+data_sources:
+  - id: "unsd-cpc3-73340"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, parent733 and leaf73340, PDF pp.402–403. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Full classification boundary and exclusions only; no LCA unit, factors or allocation formula."
+  - id: "wipo-franchise-2019"
+    type: "official_guidance"
+    reference: "WIPO, In Good Company: Managing Intellectual Property Issues in Franchising, 2019, publication1035, printed pp.10–13,43–47. https://www.wipo.int/edocs/pubdocs/en/wipo-pub-1035-en-in-good-company-managing-intellectual-property-issues-in-franchising.pdf"
+    used_for: "Historical franchise models/rights levels, manual, training, improvement and quality context; actual contract determines duties. No current law, default life/training, financial or environmental claim adopted."
+  - id: "wipo-licensing-2015"
+    type: "official_guidance"
+    reference: "WIPO, Successful Technology Licensing, second edition2015, printed pp.15–17,21,29–30. https://www.wipo.int/edocs/pubdocs/en/licensing/903/wipo_pub_903.pdf"
+    used_for: "Historical defined rights object, acceptance, territory, future versions and contracted support/deliverables only; not legal advice or IP-specific LCA allocation."
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, printed pp.28–29,62–63. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Functional reference and allocation principles only. Candidate history/stock/duty equations implement conservation using foreground evidence; no published IP formula, chemistry, emission factor or all-impact certification inferred."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:704014529f9fa08bcde9c1565468ac4d11e80421d91d7ce707986f7aee43d005"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5673"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5673
+          line: 60
+          column: 1
+        end:
+          offset: 8446
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified original/format vintages with carried prior posted and unposted burden; current support and historical obligations separately located |\n| starting_condition_role | Traceability boundary, never zero-burden intangible assumption |\n| product_classification_scope | Full UN 73340 leaf within parent733 exclusions |\n| recursive_input_rule | Pin compatible upstream right/manual dataset and its origin/fulfilment scopes once; stop circular self-inclusion and disclose missing tails |\n| upstream_dataset_requirement | Native reference R, technology/region/period, functional quality, stage coverage and environmental vector units; unsupported all-impact tails remain gaps |\n| disclosure | Vintage/duty routing, all beneficiaries, history/residual, future duties, stock/fate/Q, direct versus supplier coverage, unresolved identities |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_scope | all | Include original formation and format validation, granting and all contracted fulfilment, owned supporting assets, supplies and attributable closeout. Separate constituent goods, franchisee production, investments and right-management/legal services. UN scope does not allocate every licensee activity to the licensor. | unsd-cpc3-73340; wipo-franchise-2019 |\n| boundary_route | every source transaction | Before beneficiary allocation assign each unique transaction/transfer ID to an original/update vintage, actual current fulfilment duty, prior-cohort settlement, or evidenced outside scope. Split genuine multi-purpose transactions with conserved weights summing to one; an original transfer and its direct posting cannot both enter the inventory. | ghg-product-2011 |\n| boundary_future | rights cohort | Inventory all real contractual future duties: continuing training, quality visits, manual/format updates, corrective support, renewal-specific acts, withdrawal/termination and physical cleanup where applicable. Record due interval, responsible party, affected old Q, native quantities, uncertainty and scenario version. Unknown duties remain pending; neither generic lifetime amortization nor a calendar cutoff extinguishes them. | wipo-franchise-2019; wipo-licensing-2015 |\n| boundary_fate | waste and durable closure | Separate generation, storage, dispatch, receipt and actual stage completion. Pending or modeled downstream routes are explicit gaps/scenarios. Actuals replace the matching scenario or post one versioned delta, never additive full re-entry. Current operational treatment has no automatic equipment lifetime share; prior stored waste keeps its original responsibility and Q. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 309
+              line: 9
+              column: 1
+            end:
+              offset: 376
+              line: 9
+              column: 68
+          text: "# Licensing services for the right to use trademarks and franchises"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5673
+              line: 60
+              column: 1
+            end:
+              offset: 5694
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_46146"
+      family: "allocation"
+      span:
+        start:
+          offset: 46146
+          line: 745
+          column: 1
+        end:
+          offset: 50011
+          line: 755
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_hierarchy | shared pools | First subdivide causally distinct activities or redefine scope where justified; allocate unresolved shared pools by evidenced resource/capacity use among all beneficiaries, including own outlets, other products, failed and revoked grants and reserved idle use. Financial royalties and brand valuation are not physical drivers. If physical relations fail, justify another relation and sensitivity; no default equal split. | ghg-product-2011 |\n| allocation_original | each original/component vintage | Keep each original/manual/update inventory lot's N0 in native card units, prior posted manufacture-equivalents N_posted, N_remaining=N0−N_posted, and separate V0, V_posted, V_remaining vectors. Native history must come from compatible original inventory/posting evidence, never an inferred scalar impact fraction. With independently justified remaining beneficiary capacity C and actual use c_j, ΔN_j=N_remaining×c_j/C and ΔV_j=V_remaining×c_j/C only where scope/history compatibility is proved. Final card is ΔN_j/Q in native units; dimensionless supplier invocation is then ΔN_j/R_s. Physical ownership/copies remain a different ledger. Preserve all actual beneficiaries, failed/idle effort, prospective reservations and revision; retire both native-equivalent and vector residuals explicitly. Manuals/training media use their own version-specific beneficiary-capacity evidence, never machine hours. | ghg-product-2011 |\n| allocation_asset | serialized equipment/components and closure events | Each serialized computer/component uses the native-and-vector history method above with its own measured capacity, supplier scope and posted/remaining histories; physical on-site items are not manufacture-equivalent remainder. Closure does not use lifetime-capacity amortization here. Maintain each real obligation/event L0 in native kg cells, matching R_close, prior actual completed native/vector histories, remaining event extent, actual/scenario status and historical generating beneficiaries/Q. Terminal completion assigns every actual native/vector remainder now to evidenced historical beneficiaries or disclosed residual responsibility, leaving zero future asset-capacity remainder. Partial stages retain specifically identified genuinely future events. Scenario correction is replacement or one versioned delta; original Q persists. | ghg-product-2011 |\n| allocation_stock | consumables and reusable stock | For each distinct lot keep physical opening/receipts/issues/returns/loss/closing separately from original manufacturing inventory/vector V0, previously posted portions H and carried unposted vector. This PCR uses direct release of carried upstream inventory/vector: no full-manufacture supplier expansion is attached to physical stock-transfer quantities on original_paper, pilot_pvc, grant_paper or grant_toner. New manufacturing is represented only at the original acquisition/receipt boundary, once. Use evidenced within-lot composition and tagged burden per withdrawn or lost sublot; no cross-lot averaging without evidence. Release only carried unposted burden for consumed stock and irreversible unused loss, retaining closing stock's remaining vector. Physical kg/Q are observable transfers, not an upstream order. | ghg-product-2011 |\n| allocation_coproduct | pulp/leach solution and pilot output | Record native outputs, quality, acceptance and all beneficiaries before allocation. Valuable pilot output, recovered pulp or accepted intermediate liquor requires a documented common-process decision; waste remains waste. Disclose recycling method and sensitivity; no automatic avoided-production credit or assumption that intermediate leach liquor is recovered metal. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 309
+              line: 9
+              column: 1
+            end:
+              offset: 376
+              line: 9
+              column: 68
+          text: "# Licensing services for the right to use trademarks and franchises"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 46146
+              line: 745
+              column: 1
+            end:
+              offset: 46186
+              line: 745
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_76614"
+      family: "validation"
+      span:
+        start:
+          offset: 76614
+          line: 809
+          column: 1
+        end:
+          offset: 78194
+          line: 818
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_identity | rights output | Require complete rights/quality/territory/term/duties and Q evidence; blank reference flow UUID stays unresolved. Count support proves units only, not service identity or applicability. Do not merge incompatible strata. | unsd-cpc3-73340 |\n| validate_conservation | all ledgers | Check disjoint source routing before final rights allocation, native units, A/R versus expansion, sum shares and phase capacities, V0=H+remaining, stock manufacture posted once, whole obligation intervals and all beneficiaries. Reject negative or nonfinite native physical quantities, duplicate IDs and undisclosed residual; signed version-bound correction deltas are ledger entries, not negative physical exchanges. | ghg-product-2011 |\n| validate_treatment | conditional routes | Verify actual chemistry, grade, operator, stage completion and downstream gaps. Check generation/storage/dispatch/receipt/completion separately, old Q attribution and scenario replacement or unique delta. Supplier all-impact gaps and additional unmeasured species remain inconclusive, never zero. | ghg-product-2011 |\n| validate_future | continuing rights | Expose every real future duty and historical settlement, complete dates/conditions, estimates, pending quantities and scenario versions. A future beneficiary reservation is not an actual posting. No complete-lifecycle claim while material duties, residuals or fate are unresolved. | wipo-franchise-2019; wipo-licensing-2015 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 309
+              line: 9
+              column: 1
+            end:
+              offset: 376
+              line: 9
+              column: 68
+          text: "# Licensing services for the right to use trademarks and franchises"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 76614
+              line: 809
+              column: 1
+            end:
+              offset: 76636
+              line: 809
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 6696
+          line: 75
+          column: 1
+        end:
+          offset: 7080
+          line: 75
+          column: 385
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_route"
+      identity_kind: "explicit"
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 7081
+          line: 76
+          column: 1
+        end:
+          offset: 7493
+          line: 76
+          column: 413
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_future"
+      identity_kind: "explicit"
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 7494
+          line: 77
+          column: 1
+        end:
+          offset: 8004
+          line: 77
+          column: 511
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 8005
+          line: 78
+          column: 1
+        end:
+          offset: 8444
+          line: 78
+          column: 440
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_hierarchy"
+      identity_kind: "explicit"
+      unit_id: "normative_46146"
+      source_span:
+        start:
+          offset: 46259
+          line: 749
+          column: 1
+        end:
+          offset: 46740
+          line: 749
+          column: 482
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_original"
+      identity_kind: "explicit"
+      unit_id: "normative_46146"
+      source_span:
+        start:
+          offset: 46741
+          line: 750
+          column: 1
+        end:
+          offset: 47721
+          line: 750
+          column: 981
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_asset"
+      identity_kind: "explicit"
+      unit_id: "normative_46146"
+      source_span:
+        start:
+          offset: 47722
+          line: 751
+          column: 1
+        end:
+          offset: 48658
+          line: 751
+          column: 937
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_46146"
+      source_span:
+        start:
+          offset: 48659
+          line: 752
+          column: 1
+        end:
+          offset: 49555
+          line: 752
+          column: 897
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocation_coproduct"
+      identity_kind: "explicit"
+      unit_id: "normative_46146"
+      source_span:
+        start:
+          offset: 49556
+          line: 753
+          column: 1
+        end:
+          offset: 50009
+          line: 753
+          column: 454
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_76614"
+      source_span:
+        start:
+          offset: 76709
+          line: 813
+          column: 1
+        end:
+          offset: 76986
+          line: 813
+          column: 278
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_76614"
+      source_span:
+        start:
+          offset: 76987
+          line: 814
+          column: 1
+        end:
+          offset: 77464
+          line: 814
+          column: 478
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_76614"
+      source_span:
+        start:
+          offset: 77465
+          line: 815
+          column: 1
+        end:
+          offset: 77826
+          line: 815
+          column: 362
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_future"
+      identity_kind: "explicit"
+      unit_id: "normative_76614"
+      source_span:
+        start:
+          offset: 77827
+          line: 816
+          column: 1
+        end:
+          offset: 78192
+          line: 816
+          column: 366
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 5673
+          line: 60
+          column: 1
+        end:
+          offset: 5694
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 5722
+          line: 64
+          column: 1
+        end:
+          offset: 6623
+          line: 71
+          column: 160
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_46146"
+      source_span:
+        start:
+          offset: 46146
+          line: 745
+          column: 1
+        end:
+          offset: 46186
+          line: 745
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_76614"
+      source_span:
+        start:
+          offset: 76614
+          line: 809
+          column: 1
+        end:
+          offset: 76636
+          line: 809
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:704014529f9fa08bcde9c1565468ac4d11e80421d91d7ce707986f7aee43d005"
+  generated_content_sha256: "sha256:67a68770fbbc0eb30f97449de2f3fbb1ed15377bb86f6309233f29e720aa372d"

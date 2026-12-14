@@ -1,10 +1,1929 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "73290"
-  title: "Leasing or rental services concerning other goods n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.leasing-or-rental-services-without-operator.leasing-or-rental-services-concerning-other-goods-n-e-c"
+  classification_refs: "CPC 3.0 73290"
+  covered_products: "Complete scope in section1; physical rental without operator"
+  excluded_products: "Financial/IP/ownership/operator and more-specific rental functions listed in section1"
+  representative_product: "A declared compatible function/configuration stratum of the complete category"
+  production_route: "Acquire/retain object → qualify/maintain → deliver → make available/use → return → recondition/retire"
+  market_state: "Operational service; new/existing stock histories separately disclosed"
+functional_unit:
+  what: "Qualified availability of one declared configured functional-capacity instance of other goods without operator"
+  how_much: "24 equivalent configured-capacity availability hours, represented by 1 service Item(s); author-defined reporting conversion"
+  how_well: "Declared functional stratum, configuration, quantity of components, performance/condition, hygiene and accepted deployment; no cross-stratum equivalence assumed"
+  how_long_or_cycle: "Actual timestamped interval T; H is accepted qualified capacity-hours, excluding failed/nonqualified periods; separately record active/idle/failed time"
+  reference_flow_link: "rental_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_lifecycle
+      applies_to: "foreground_system_boundary"
+      rule: "Retain attributable article manufacture, nursery cultivation, replacement, all preparation/inspection/hygiene, storage, delivery/return including empty travel, user-use energy/consumables and eventual fate. Payer or ownership does not remove a physical burden. Match included supplier stages before adding rows."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: boundary_strata
+      applies_to: "foreground_system_boundary"
+      rule: "Maintain complete CPC scope and qualified function strata; distinguish rental object lifecycle from independently provided medical/operator/event functions. Missing actual-route evidence remains a gap, not zero."
+      source_ids:
+        - un-cpc3-2025
+    - rule_id: boundary_specific
+      applies_to: "foreground_system_boundary"
+      rule: "Plant care follows actual species/conditions and medical hygiene follows risk/device instructions. No universal pesticide, disinfectant, sterilization, waste route, service life or quantitative intensity is imposed by the example cards."
+      source_ids:
+        - rhs-houseplants
+        - cdc-equipment-2008
+boundary_abstraction:
+  declared_starting_condition: "New or existing identified asset/consumable at a dated cutover with manufacture/transport and previously posted burden history"
+  starting_condition_role: "Accounting cutover, not a free-burden entry"
+  product_classification_scope: "Full other-goods operational rental without operator described in section1"
+  recursive_input_rule: "For sub-rented same-category objects use verified supplier native service scope/history; expand or use supplier dataset once, not both; unresolved boundary is disclosed"
+  upstream_dataset_requirement: "Asset/article manufacture, plants/nursery, components, utilities, transport and actual treatment supplier references with geography/year/technology and included stages"
+  disclosure: "Reference Q, all function strata, cutover/posting/capacity histories, user use, empty journeys, pending waste, routes, uncertain identities/ranges and omitted stages"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Qualified availability of other-goods rental without operator"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "function stratum"
+    - "configuration and component count"
+    - "performance/capacity"
+    - "species/viability or device risk/hygiene where applicable"
+    - "actual T"
+    - H
+    - "Q=H/24"
+    - "use modes"
+    - "original stock and burden history"
+    - "beneficiary population"
+    - "geography/year"
+    - "supply/treatment/transport scopes"
+    - "omissions and pending evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: service_basis
+    applies_to: "rental_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Q=H/24; H=sum accepted compatible configured-capacity hours. Measure timestamps, number/configuration and outages with cp_operation; Q>0. Normalize native attributed inventories once by Q."
+  - id: electricity_basis
+    applies_to: "care_electricity; plant_electricity; use_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "One kWh equals3.6MJ; retain meter/source boundary and avoid included charging/conditioning duplication."
+  - id: native_reference
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "row-specific native quantity"
+      uuid: ""
+    required_unit: "row-specific unit"
+    rule: "Preserve supplier reference R and actual unit conversion; for native quantity n use n/R times the matching supplier vector, never a bare impact factor on a count or mass. Use measured net masses/configuration, no invented per-machine mass."
+process_map:
+  - id: fleet
+    name: "Rental-asset acquisition and remaining burden"
+    inclusion: "required"
+    inclusion_condition: "Every supplied configuration; track each original asset"
+    role: "upstream asset lifecycle"
+    quantitative_reference: "Q qualified service Item(s); native records retained"
+  - id: care
+    name: "Inspection, repair and hygiene"
+    inclusion: "required"
+    inclusion_condition: "Every turnover inspection; each repair/chemical conditional on actual use"
+    role: "reconditioning"
+    quantitative_reference: "Q qualified service Item(s); native records retained"
+  - id: plants
+    name: "Living-plant care"
+    inclusion: "conditional"
+    inclusion_condition: "Flowers/plants actually supplied; species and viability defined"
+    role: "living-asset maintenance"
+    quantitative_reference: "Q qualified service Item(s); native records retained"
+  - id: operation
+    name: "Qualified rental availability and actual operation"
+    inclusion: "required"
+    inclusion_condition: "Every service, including customer-owned use records"
+    role: "service output and use"
+    quantitative_reference: "Q qualified service Item(s); native records retained"
+  - id: logistics
+    name: "Delivery, collection and packaging"
+    inclusion: "conditional"
+    inclusion_condition: "Actual movements or packaging attributable to rental"
+    role: "distribution"
+    quantitative_reference: "Q qualified service Item(s); native records retained"
+  - id: treatment
+    name: "Waste custody and completed treatment"
+    inclusion: "required"
+    inclusion_condition: "Generation and custody always reconciled; treatment only when evidenced"
+    role: "end-of-life"
+    quantitative_reference: "Q qualified service Item(s); native records retained"
+process_inventory:
+  - id: fleet
+    label: "Rental-asset acquisition and remaining burden"
+    inputs:
+      product:
+        - row_id: asset_book
+          role: "Printed bound book"
+          name: "Printed bound book"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class. Original collection and normalization context: per reference flow Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fleet
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_camera
+          role: "Digital still camera"
+          name: "Digital still camera"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class. Original collection and normalization context: per reference flow Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fleet
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_binocular
+          role: "Binoculars"
+          name: "Binoculars"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class. Original collection and normalization context: per reference flow Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fleet
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_plant
+          role: "Living potted Ficus benjamina"
+          name: "Living potted Ficus benjamina"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class. Original collection and normalization context: per reference flow Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fleet
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_clock
+          role: "Quartz wall clock"
+          name: "Quartz wall clock"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class. Original collection and normalization context: per reference flow Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fleet
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_violin
+          role: "Acoustic violin"
+          name: "Acoustic violin"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class. Original collection and normalization context: per reference flow Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fleet
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_crutch
+          role: "Aluminium forearm crutch"
+          name: "Aluminium forearm crutch"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class. Original collection and normalization context: per reference flow Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fleet
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: asset_party_canopy
+          role: "Reusable party canopy"
+          name: "Reusable party canopy"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class. Original collection and normalization context: per reference flow Only when this article/configuration is actually supplied; record original N0 and supplier reference R, native remaining manufacture quantity and capacity history under asset_ledger; post allocated native items / Q. The example does not limit the class."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fleet
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: care
+    label: "Inspection, repair and hygiene"
+    inputs:
+      product:
+        - row_id: care_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Mandatory quantity derivation: Meter actual inspection/repair/hygiene electricity; convert kWh × 3.6 to MJ; apply period_allocation and normalize_once. Original collection and normalization context: per reference flow Meter actual inspection/repair/hygiene electricity; convert kWh × 3.6 to MJ; apply period_allocation and normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_care_electricity)"
+                upper: "max(H_care_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for care_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: detergent
+          role: "Sodium dodecyl sulfate"
+          name: "Sodium dodecyl sulfate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only for a documented SDS-containing detergent actually compatible with the object. Weigh active ingredient from formulation fraction; other ingredients need separate rows. CDC supports risk/context-dependent cleaning, not this specific recipe. Apply stock_ledger or event_ownership and normalize_once. Original collection and normalization context: per reference flow Only for a documented SDS-containing detergent actually compatible with the object. Weigh active ingredient from formulation fraction; other ingredients need separate rows. CDC supports risk/context-dependent cleaning, not this specific recipe. Apply stock_ledger or event_ownership and normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care
+              source_ids:
+                - cdc-equipment-2008
+            ranges: []
+        - row_id: ethanol
+          role: "Ethanol"
+          name: "Ethanol"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only for an actually validated compatible cleaning/disinfection product; concentration, risk category and device instructions required. Never assume alcohol is adequate for every medical device. Record active ethanol and solution water separately. Apply stock_ledger or event_ownership and normalize_once. Original collection and normalization context: per reference flow Only for an actually validated compatible cleaning/disinfection product; concentration, risk category and device instructions required. Never assume alcohol is adequate for every medical device. Record active ethanol and solution water separately. Apply stock_ledger or event_ownership and normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care
+              source_ids:
+                - cdc-equipment-2008
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_ethanol)"
+                upper: "max(H_ethanol)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for ethanol"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: care_water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Measure fresh external tap-water receipts, inherited clean-water stock and its prior-posted/unposted supply history, unused clean returns, dirty discharge, evaporation and closing stock separately. Convert meter volume using recorded density. Apply water_supply_ledger and event_ownership, then normalize_once. Deduct an unused return only when traceable quantity AND its unposted upstream burden are transferred out without service consumption; otherwise retain its original responsibility. Dirty wastewater is not a negative tap-water supply. Internal circulation is not a new purchase; record any reuse-treatment energy separately. Original collection and normalization context: per reference flow Measure fresh external tap-water receipts, inherited clean-water stock and its prior-posted/unposted supply history, unused clean returns, dirty discharge, evaporation and closing stock separately. Convert meter volume using recorded density. Apply water_supply_ledger and event_ownership, then normalize_once. Deduct an unused return only when traceable quantity AND its unposted upstream burden are transferred out without service consumption; otherwise retain its original responsibility. Dirty wastewater is not a negative tap-water supply. Internal circulation is not a new purchase; record any reuse-treatment energy separately."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care
+              source_ids:
+                - cdc-equipment-2008
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_care_water)"
+                upper: "max(H_care_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for care_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cloth
+          role: "Polyester microfiber cleaning cloth"
+          name: "Polyester microfiber cleaning cloth"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only actual polyester cloth; weigh purchased, carried, consumed and irreversibly lost portions via stock_ledger; reusable cloth uses its own lifetime ledger. Use cp_care_components: event consumables and their irreversible losses use stock_ledger/event_ownership; only a documented reusable or long-lived component with independent compatible life evidence uses care_component_ledger. Preserve original component N0_c/R_c, prior native/vector posts, remaining quantity/vector/capacity, all beneficiary/failed/idle shares and retirement residual; no automatic lifetime amortization of repair events. Apply care_component_ledger as conditional, then normalize_once. Original collection and normalization context: per reference flow Only actual polyester cloth; weigh purchased, carried, consumed and irreversibly lost portions via stock_ledger; reusable cloth uses its own lifetime ledger. Use cp_care_components: event consumables and their irreversible losses use stock_ledger/event_ownership; only a documented reusable or long-lived component with independent compatible life evidence uses care_component_ledger. Preserve original component N0_c/R_c, prior native/vector posts, remaining quantity/vector/capacity, all beneficiary/failed/idle shares and retirement residual; no automatic lifetime amortization of repair events. Apply care_component_ledger as conditional, then normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care_components
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: ferrule
+          role: "EPDM rubber crutch ferrule"
+          name: "EPDM rubber crutch ferrule"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only where vendor evidence confirms EPDM replacement ferrule; weigh replacement and retired mass; unknown rubber composition requires a separate unresolved specific article row. Use cp_care_components: event consumables and their irreversible losses use stock_ledger/event_ownership; only a documented reusable or long-lived component with independent compatible life evidence uses care_component_ledger. Preserve original component N0_c/R_c, prior native/vector posts, remaining quantity/vector/capacity, all beneficiary/failed/idle shares and retirement residual; no automatic lifetime amortization of repair events. Apply care_component_ledger as conditional, then normalize_once. Original collection and normalization context: per reference flow Only where vendor evidence confirms EPDM replacement ferrule; weigh replacement and retired mass; unknown rubber composition requires a separate unresolved specific article row. Use cp_care_components: event consumables and their irreversible losses use stock_ledger/event_ownership; only a documented reusable or long-lived component with independent compatible life evidence uses care_component_ledger. Preserve original component N0_c/R_c, prior native/vector posts, remaining quantity/vector/capacity, all beneficiary/failed/idle shares and retirement residual; no automatic lifetime amortization of repair events. Apply care_component_ledger as conditional, then normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care_components
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: string
+          role: "Steel violin string"
+          name: "Steel violin string"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only actual steel string; weigh repair additions, removed strings and stock losses by event and beneficiary; do not infer all instruments use steel strings. Use cp_care_components: event consumables and their irreversible losses use stock_ledger/event_ownership; only a documented reusable or long-lived component with independent compatible life evidence uses care_component_ledger. Preserve original component N0_c/R_c, prior native/vector posts, remaining quantity/vector/capacity, all beneficiary/failed/idle shares and retirement residual; no automatic lifetime amortization of repair events. Apply care_component_ledger as conditional, then normalize_once. Original collection and normalization context: per reference flow Only actual steel string; weigh repair additions, removed strings and stock losses by event and beneficiary; do not infer all instruments use steel strings. Use cp_care_components: event consumables and their irreversible losses use stock_ledger/event_ownership; only a documented reusable or long-lived component with independent compatible life evidence uses care_component_ledger. Preserve original component N0_c/R_c, prior native/vector posts, remaining quantity/vector/capacity, all beneficiary/failed/idle shares and retirement residual; no automatic lifetime amortization of repair events. Apply care_component_ledger as conditional, then normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care_components
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: battery
+          role: "Rechargeable lithium-ion camera battery pack"
+          name: "Rechargeable lithium-ion camera battery pack"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Only when actual camera uses this article; obtain pack composition/charge capacity and provenance. Independently allocate battery lifetime; do not repeat battery manufacture already contained in camera supplier scope. Use cp_care_components: event consumables and their irreversible losses use stock_ledger/event_ownership; only a documented reusable or long-lived component with independent compatible life evidence uses care_component_ledger. Preserve original component N0_c/R_c, prior native/vector posts, remaining quantity/vector/capacity, all beneficiary/failed/idle shares and retirement residual; no automatic lifetime amortization of repair events. Apply care_component_ledger as conditional, then normalize_once. Original collection and normalization context: per reference flow Only when actual camera uses this article; obtain pack composition/charge capacity and provenance. Independently allocate battery lifetime; do not repeat battery manufacture already contained in camera supplier scope. Use cp_care_components: event consumables and their irreversible losses use stock_ledger/event_ownership; only a documented reusable or long-lived component with independent compatible life evidence uses care_component_ledger. Preserve original component N0_c/R_c, prior native/vector posts, remaining quantity/vector/capacity, all beneficiary/failed/idle shares and retirement residual; no automatic lifetime amortization of repair events. Apply care_component_ledger as conditional, then normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care_components
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: ethanol_air
+          role: "Ethanol to air"
+          name: "Ethanol to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only actual solvent route; determine species-specific exhaust measurement or ethanol input minus recovered/residual/effluent ethanol with validated volatilization model and uncertainty. No CO2 stoichiometry for ethanol, CH4 or N2O. Apply event_ownership and normalize_once. Original collection and normalization context: per reference flow Only actual solvent route; determine species-specific exhaust measurement or ethanol input minus recovered/residual/effluent ethanol with validated volatilization model and uncertainty. No CO2 stoichiometry for ethanol, CH4 or N2O. Apply event_ownership and normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care
+              source_ids:
+                - cdc-equipment-2008
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_ethanol_air)"
+                upper: "max(H_ethanol_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for ethanol_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: plants
+    label: "Living-plant care"
+    inputs:
+      product:
+        - row_id: irrigation_water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Meter actual plant irrigation and measured drainage separately; species, substrate and weather conditions required, not a fixed watering schedule. Apply plant_balance and normalize_once. Original collection and normalization context: per reference flow Meter actual plant irrigation and measured drainage separately; species, substrate and weather conditions required, not a fixed watering schedule. Apply plant_balance and normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_plants
+              source_ids:
+                - rhs-houseplants
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_irrigation_water)"
+                upper: "max(H_irrigation_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for irrigation_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: coir
+          role: "Coconut coir growing medium"
+          name: "Coconut coir growing medium"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only when actual substrate is coconut coir; supplier composition and dry/wet mass basis needed; mixed media must be split into actual ingredients. Apply plant_balance and normalize_once. Original collection and normalization context: per reference flow Only when actual substrate is coconut coir; supplier composition and dry/wet mass basis needed; mixed media must be split into actual ingredients. Apply plant_balance and normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_plants
+              source_ids:
+                - rhs-houseplants
+            ranges: []
+        - row_id: potassium_nitrate
+          role: "Potassium nitrate"
+          name: "Potassium nitrate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only if actual labelled fertiliser contains KNO3; quantify product fraction with nutrient/chemical basis; other salts separately recorded. No universal fertiliser recipe or field emission factor inferred. Apply plant_balance and normalize_once. Original collection and normalization context: per reference flow Only if actual labelled fertiliser contains KNO3; quantify product fraction with nutrient/chemical basis; other salts separately recorded. No universal fertiliser recipe or field emission factor inferred. Apply plant_balance and normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_plants
+              source_ids:
+                - rhs-houseplants
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_potassium_nitrate)"
+                upper: "max(H_potassium_nitrate)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for potassium_nitrate"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: plant_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Mandatory quantity derivation: Only actual cultivation/storage lighting, pumping or attributable conditioning; submeter by plant cohort/space-time and test included supplier greenhouse scope. kWh ×3.6. Apply plant_balance and normalize_once. Original collection and normalization context: per reference flow Only actual cultivation/storage lighting, pumping or attributable conditioning; submeter by plant cohort/space-time and test included supplier greenhouse scope. kWh ×3.6. Apply plant_balance and normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_plants
+              source_ids:
+                - rhs-houseplants
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_plant_electricity)"
+                upper: "max(H_plant_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for plant_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: operation
+    label: "Qualified rental availability and actual operation"
+    inputs:
+      product:
+        - row_id: use_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Mandatory quantity derivation: Only actual object charging/operation and allocated rental infrastructure; include customer-paid use with ownership tags. Submeter or log validated power × actual modes/time; no nameplate/default duty. Apply period_allocation and normalize_once. Original collection and normalization context: per reference flow Only actual object charging/operation and allocated rental infrastructure; include customer-paid use with ownership tags. Submeter or log validated power × actual modes/time; no nameplate/default duty. Apply period_allocation and normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_use_electricity)"
+                upper: "max(H_use_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for use_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: rental_service
+          role: "Qualified availability of other-goods rental without operator"
+          name: "Qualified availability of other-goods rental without operator"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "1 Item(s) per reference flow; accepted equivalent configured-asset availability H hours over actual interval T gives Q=H/24 service items. Separate incompatible function/capacity/hygiene strata and do not count failed/unavailable periods."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+  - id: logistics
+    label: "Delivery, collection and packaging"
+    inputs:
+      product:
+        - row_id: loaded_transport
+          role: "Road freight transport of rental goods"
+          name: "Road freight transport of rental goods"
+          flow_type: "product"
+          property_unit: "Transport service / t·km"
+          description: "Mandatory quantity derivation: Choose exactly one documented supplier-boundary mode under transport_modes: mode_complete uses one native loaded-service reference R whose inventory demonstrably includes the actual empty legs; post that service once and no separate empty_transport burden. mode_split uses a verified loaded-only reference for sum cargo tonnes × loaded km plus a disjoint compatible empty vehicle-km reference. Verify route, vehicle, load, co-load shares, included fuel and empty scope before either expansion; no shared upstream stage may be posted twice. Apply transport_modes, event_ownership and normalize_once. Original collection and normalization context: per reference flow Choose exactly one documented supplier-boundary mode under transport_modes: mode_complete uses one native loaded-service reference R whose inventory demonstrably includes the actual empty legs; post that service once and no separate empty_transport burden. mode_split uses a verified loaded-only reference for sum cargo tonnes × loaded km plus a disjoint compatible empty vehicle-km reference. Verify route, vehicle, load, co-load shares, included fuel and empty scope before either expansion; no shared upstream stage may be posted twice. Apply transport_modes, event_ownership and normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_loaded_transport)"
+                upper: "max(H_loaded_transport)"
+                unit: "t·km"
+                basis: "Per reference flow, independently screened by qa_matched_records for loaded_transport"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: empty_transport
+          role: "Empty road goods-vehicle travel"
+          name: "Empty road goods-vehicle travel"
+          flow_type: "product"
+          property_unit: "Transport service / vehicle·km"
+          description: "Mandatory quantity derivation: Record actual empty collection/repositioning and failed-visit vehicle-km in both modes. Only mode_split posts empty distance / compatible native empty-travel supplier R; its scope must be excluded from the loaded-only supplier. In mode_complete the verified loaded-service supplier already includes these legs: keep their physical evidence but do not create a second empty-travel inventory posting. Unverified inclusion is unresolved, never zero burden or mode_complete. Apply transport_modes, event_ownership and normalize_once. Original collection and normalization context: per reference flow Record actual empty collection/repositioning and failed-visit vehicle-km in both modes. Only mode_split posts empty distance / compatible native empty-travel supplier R; its scope must be excluded from the loaded-only supplier. In mode_complete the verified loaded-service supplier already includes these legs: keep their physical evidence but do not create a second empty-travel inventory posting. Unverified inclusion is unresolved, never zero burden or mode_complete. Apply transport_modes, event_ownership and normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: carton
+          role: "Corrugated cardboard box"
+          name: "Corrugated cardboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only actual single-use carton; weigh dry material and reconcile returned reusable packaging in separate native lifetime ledger. Apply event_ownership and normalize_once. Original collection and normalization context: per reference flow Only actual single-use carton; weigh dry material and reconcile returned reusable packaging in separate native lifetime ledger. Apply event_ownership and normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_carton)"
+                upper: "max(H_carton)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for carton"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: film
+          role: "Low-density polyethylene wrapping film"
+          name: "Low-density polyethylene wrapping film"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only actual LDPE wrapping film; weigh use/loss and returns; alternative polymers require their own atomic row. Apply event_ownership and normalize_once. Original collection and normalization context: per reference flow Only actual LDPE wrapping film; weigh use/loss and returns; alternative polymers require their own atomic row. Apply event_ownership and normalize_once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: treatment
+    label: "Waste custody and completed treatment"
+    inputs:
+      product:
+        - row_id: wastewater_treatment
+          role: "Extended-aeration activated-sludge treatment and secondary clarification of noninfectious biodegradable detergent washwater"
+          name: "Extended-aeration activated-sludge treatment and secondary clarification of noninfectious biodegradable detergent washwater"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Conditional service: extended-aeration activated-sludge biological treatment followed by secondary clarification of operator-accepted noninfectious, biodegradable detergent washwater. Require actual composition/active surfactants, COD/BOD, pH, salinity, disinfectant residues and inhibition/acceptance evidence; infectious, solvent-rich or biologically inhibitory waste is outside this card. Native quantity is kg wet influent actually completed through the declared biological/clarification stage, matched to supplier R kg of the same composition/load and measured volume-density conversion if needed. Supplier scope must identify screening/equalization, aeration, return/waste-sludge handling, energy, direct emissions and any included disinfection/final sludge fate; explicitly add missing actual downstream stages with concrete rows, never duplicate included stages. Alternative actual technologies require their own specific service cards. Preserve origin Q, completed versus pending/scenario and unverified UUID; apply waste_custody, treatment_obligation and normalize_once. EPA supports technology description only, not this actual effluent compatibility, universal sewer routing or clinical efficacy. Original collection and normalization context: per reference flow Conditional service: extended-aeration activated-sludge biological treatment followed by secondary clarification of operator-accepted noninfectious, biodegradable detergent washwater. Require actual composition/active surfactants, COD/BOD, pH, salinity, disinfectant residues and inhibition/acceptance evidence; infectious, solvent-rich or biologically inhibitory waste is outside this card. Native quantity is kg wet influent actually completed through the declared biological/clarification stage, matched to supplier R kg of the same composition/load and measured volume-density conversion if needed. Supplier scope must identify screening/equalization, aeration, return/waste-sludge handling, energy, direct emissions and any included disinfection/final sludge fate; explicitly add missing actual downstream stages with concrete rows, never duplicate included stages. Alternative actual technologies require their own specific service cards. Preserve origin Q, completed versus pending/scenario and unverified UUID; apply waste_custody, treatment_obligation and normalize_once. EPA supports technology description only, not this actual effluent compatibility, universal sewer routing or clinical efficacy."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ghg-product-2011
+                - epa-package-2000
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_wastewater_treatment)"
+                upper: "max(H_wastewater_treatment)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for wastewater_treatment"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_paper
+          role: "Discarded paper book"
+          name: "Discarded paper book"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only actual discarded paper book generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately. Original collection and normalization context: per reference flow Only actual discarded paper book generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_paper)"
+                upper: "max(H_waste_paper)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_paper"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_electronic
+          role: "Discarded digital camera"
+          name: "Discarded digital camera"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only actual discarded digital camera generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately. Original collection and normalization context: per reference flow Only actual discarded digital camera generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_electronic)"
+                upper: "max(H_waste_electronic)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_electronic"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_plant_tissue
+          role: "Discarded plant tissue"
+          name: "Discarded plant tissue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only actual discarded plant tissue generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately. Original collection and normalization context: per reference flow Only actual discarded plant tissue generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_plant_tissue)"
+                upper: "max(H_waste_plant_tissue)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_plant_tissue"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_plant_drainage
+          role: "Nutrient-bearing plant drainage wastewater"
+          name: "Nutrient-bearing plant drainage wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only actual nutrient-bearing plant drainage wastewater generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately. Original collection and normalization context: per reference flow Only actual nutrient-bearing plant drainage wastewater generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - rhs-houseplants
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_plant_drainage)"
+                upper: "max(H_waste_plant_drainage)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_plant_drainage"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_rubber
+          role: "Discarded EPDM crutch ferrule"
+          name: "Discarded EPDM crutch ferrule"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only actual discarded epdm crutch ferrule generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately. Original collection and normalization context: per reference flow Only actual discarded epdm crutch ferrule generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_rubber)"
+                upper: "max(H_waste_rubber)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_rubber"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_steel
+          role: "Discarded steel violin string"
+          name: "Discarded steel violin string"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only actual discarded steel violin string generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately. Original collection and normalization context: per reference flow Only actual discarded steel violin string generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_steel)"
+                upper: "max(H_waste_steel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_steel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_wastewater
+          role: "Detergent-bearing cleaning wastewater"
+          name: "Detergent-bearing cleaning wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only actual detergent-bearing cleaning wastewater generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately. Original collection and normalization context: per reference flow Only actual detergent-bearing cleaning wastewater generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_wastewater)"
+                upper: "max(H_waste_wastewater)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_wastewater"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_cardboard
+          role: "Discarded corrugated cardboard"
+          name: "Discarded corrugated cardboard"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only actual discarded corrugated cardboard generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately. Original collection and normalization context: per reference flow Only actual discarded corrugated cardboard generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_cardboard)"
+                upper: "max(H_waste_cardboard)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_cardboard"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_ldpe
+          role: "Discarded LDPE wrapping film"
+          name: "Discarded LDPE wrapping film"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Only actual discarded ldpe wrapping film generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately. Original collection and normalization context: per reference flow Only actual discarded ldpe wrapping film generated. Record generation, origin beneficiary/Q, composition, storage, dispatch, receipt and completion independently under waste_custody; generation is not proof of treatment. Expand each additional actual optical/clock/instrument/medical/party asset stream separately."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_ldpe)"
+                upper: "max(H_waste_ldpe)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_ldpe"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_rule_1
+    applies_to: "foreground_burden_allocation"
+    rule: "The following conservation ledger and24-hour convention are authored candidate methods. ghg-product-2011 supports function/boundary and subdivision/physical-relationship principles; it does not mandate these exact rental equations or establish all-impact compliance. Apply the same native allocation to the complete supplier inventory vector before impact assessment."
+    source_ids: []
+  - rule_id: allocation_order
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide metered events first. Otherwise use demonstrated causal capacity/space-time/event driver with all beneficiaries, including non-rental use and failed/idle reservations; shares sum1. Document alternatives and sensitivity. Revenue alone is not evidence of physical causality."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_history
+    applies_to: "foreground_burden_allocation"
+    rule: "Preserve native N0 (original acquisition quantity) and supplier R. At cutover record already-posted n_hist, remaining n_rem=N0−n_hist, past beneficiary/time and capacity histories. For each prospective phase use n_j=n_rem×w_j/K with K=sum remaining compatible committed/expected weights; w includes causally assigned failure/idle shares, never output from failed time. Reforecast only unposted n_rem against new K; retain prior posts. Final retirement residual n_res=N0−n_hist−sum new posts must be charged once to evidenced original beneficiaries or disclosed residual responsibility, never erased or assigned to nonexistent service."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_stock
+    applies_to: "foreground_burden_allocation"
+    rule: "For consumables retain lot native quantity, prior posts and unposted carried vector. Opening+receipts+unused transfers in=unused transfers out+consumption+irreversible loss+closing+returns; post only unposted portions consumed/lost now. Already-posted portions transfer with zero additional manufacture but keep provenance; unposted losses are charged once even if no useful output. Reusable repairs/accessories require their own matched life ledger; current repair events cannot automatically use asset lifetime shares. Apply stock_ledger by lot. Keep intact transfers separate from receipts, returns, use and loss. Cancel internal movements and pass posting history and remaining manufacturing burden to the recipient once."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_waste
+    applies_to: "foreground_burden_allocation"
+    rule: "Waste generation and treatment are distinct events. Retain original generator/beneficiary Q for stored historical waste; actual completed current treatment is attributed to original responsibility, not current rental output or generic asset lifetime shares. Durable independently justified lifetime treatment obligations require native L0/R, own history, remaining capacity and residual ledger. Scenario is replaced by actual or one versioned actual-minus-prior delta; never additive duplicate."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_recovery
+    applies_to: "foreground_burden_allocation"
+    rule: "Track reusable returns, repaired stock and recovered outputs physically. Require proven route, quality and displacement before substitution; no automatic avoided new purchase or biogenic credit for rented plants. Supply-side recycling conventions and separately reported benefits must not duplicate upstream recycled-content credits."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_fleet
+      process_id: "fleet"
+      flow_role: "asset acquisition and remaining manufacture burden"
+      record_type: "measured and documentary records"
+      raw_fields: "original invoices; each article ID/model/configuration; N0; supplier R/unit/vector stages; n_hist; native n_rem; historical/current/future phase dates; K; beneficiary weights; retirement residual"
+      collection_method: "Read asset register, original supplier dataset and archived posts; inspect count/configuration and actual condition, reconcile all beneficiaries and signed capacity forecasts Mandatory derivation and reconciliation before delivery: Allocate native unposted burden by asset_ledger; no acquired item counted twice; divide once by Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); actual supplier-native R unit; capacity·h"
+      frequency: "Each event and period close"
+      temporal_coverage: "Whole actual T plus opening history and remaining-life/retirement"
+      site_scope: "All served sites, customer use, suppliers and waste custodians within attributed scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrations, timestamped primary records, verified source scope, closure and exceptions retained"
+    - protocol_id: cp_care
+      process_id: "care"
+      flow_role: "turnover utilities, chemicals, parts, emissions and losses"
+      record_type: "measured and documentary records"
+      raw_fields: "event/object IDs; risk category; validated device instructions; chemical/SDS lot and active fractions; opening/receipt/consumed/lost/closing stocks and prior posts; water volume/density; kWh; replacement mass/count; species emissions/recovery; actual beneficiaries; fresh external water; inherited water lot/prior-posted and unposted supply vector; unused clean-return quantity and transferred responsibility; dirty-discharge water component; internal reuse; evaporation; closing clean stock Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
+      collection_method: "Weigh ingredients/parts and losses, read calibrated meters; reconcile actual recipe, manufacturer compatibility and cleaning acceptance; exhaust sampling or validated species mass balance; no assumed disinfectant route; distinguish water-meter external crossings from internal reuse and dirty outflow; trace unused-return responsibility without wastewater supply credit Mandatory derivation and reconciliation before delivery: Assign event beneficiaries before normalization; stock_ledger; already-posted lots separated; emissions species balance; native amount/Q; water_supply_ledger separates physical water and upstream posting ledgers Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg by ingredient; Item(s) by article; m3 with density kg/m3; kWh→MJ; kg ethanol"
+      frequency: "Each event and period close"
+      temporal_coverage: "Whole actual T plus opening history and remaining-life/retirement"
+      site_scope: "All served sites, customer use, suppliers and waste custodians within attributed scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrations, timestamped primary records, verified source scope, closure and exceptions retained"
+    - protocol_id: cp_care_components
+      process_id: "care"
+      flow_role: "Reusable/long-lived care component and event-consumable distinction"
+      record_type: "component-native lifetime and event records"
+      raw_fields: "component ID/material/configuration; reuse justification or event-consumable flag; original N0_c; supplier R_c/unit/U_Rc/included scope; prior native n_hist_c and expanded vector; remaining n_rem_c/vector; phase dates; compatible remaining K_c/unit and validated driver; every beneficiary/event/Q_c; failed/idle responsibility; revisions; retirement residual; stock lot already-posted/unposted portions Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
+      collection_method: "Read original component supplier and historical posting evidence; inspect count or weigh net component; validate repeated-use capacity and native units; reconcile phases/all beneficiaries and retirement. If life evidence absent retain current event/stock treatment; never borrow cp_fleet history Mandatory derivation and reconciliation before delivery: care_component_ledger conserves N0_c and its vector across prior/current/remaining; use event stock path for consumables; allocated native amount divided once by original Q_c Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s) or kg of that component; same native R_c unit; validated compatible capacity unit; Q_c Item(s)"
+      frequency: "Each issue/repair/return, phase revision and retirement"
+      temporal_coverage: "Original acquisition through prior cutover,current phase and remaining life"
+      site_scope: "Care-owned component across all responsible sites/customers/events"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original invoices,official identity if verified,material evidence,calibration,prior ledger versions,capacity driver and residual closure"
+    - protocol_id: cp_plants
+      process_id: "plants"
+      flow_role: "living plant condition, cultivation additions and fate"
+      record_type: "measured and documentary records"
+      raw_fields: "species/plant cohort and count; viable size/condition; nursery included scope; input water and drainage; coir dry/wet basis; KNO3 fraction/nutrients; other ingredients; meters; pruning/mortality; dry matter/carbon evidence; stock history; beneficiaries"
+      collection_method: "Inspect viable condition at handover/return; meter irrigation/drainage; weigh substrate/salts, pruning and dead plants; collect labels and nursery records; measure gases only under applicable species-specific method Mandatory derivation and reconciliation before delivery: Retain living-stock history; reconcile water/nutrient/biomass with disclosed growth/evapotranspiration/uncertainty; no automatic uptake or disposal credit; amounts/Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "plant count; kg water/substrate/ingredient/biomass; kWh→MJ; capacity·h"
+      frequency: "Each event and period close"
+      temporal_coverage: "Whole actual T plus opening history and remaining-life/retirement"
+      site_scope: "All served sites, customer use, suppliers and waste custodians within attributed scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrations, timestamped primary records, verified source scope, closure and exceptions retained"
+    - protocol_id: cp_operation
+      process_id: "operation"
+      flow_role: "accepted service and operation/infrastructure"
+      record_type: "measured and documentary records"
+      raw_fields: "function/configuration/component count; contract; start/end timestamps; acceptance; qualified H; active/idle/failed intervals; Q; electric meters/modes; customer-use inventory; floor/space-time beneficiaries"
+      collection_method: "Reconcile contract with handover/return and performance/hygiene acceptance; deduct nonqualified/overlapping intervals; submeter operation/charging and shared premises or validate measured operating modes Mandatory derivation and reconciliation before delivery: H compatible accepted hours; Q=H/24; allocate shared electricity among all beneficiaries; native amounts/Q, output exactly1 Item(s) Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "timestamps; configured-capacity·h; Item(s); kWh→MJ"
+      frequency: "Each event and period close"
+      temporal_coverage: "Whole actual T plus opening history and remaining-life/retirement"
+      site_scope: "All served sites, customer use, suppliers and waste custodians within attributed scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrations, timestamped primary records, verified source scope, closure and exceptions retained"
+    - protocol_id: cp_logistics
+      process_id: "logistics"
+      flow_role: "loaded/empty legs and actual packaging"
+      record_type: "measured and documentary records"
+      raw_fields: "leg/vehicle ID; loaded and empty odometers; cargo net mass; failed visits; co-load beneficiary shares; supplier R and included-empty/fuel scope; carton and LDPE masses; reusable packaging history; mode_complete or mode_split; complete supplier actual empty-leg inclusion; loaded-only exclusion; each native R and stage inventory; no duplicate fuel/travel boundary Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
+      collection_method: "Reconcile dispatch, route GPS/odometer, weighbridge and return receipt; weigh packaging by polymer/material; independently check empty-leg native reference and exclusions; verify source-stage coverage against every loaded/empty leg before selecting one mode Mandatory derivation and reconciliation before delivery: transport_modes: mode_complete posts complete loaded service once and no separate empty burden; mode_split posts loaded-only m×d plus empty d/R_empty once; co-load shares sum1; packaging stock reconciliation; native attributed amounts/Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "t; km; t·km; vehicle·km; kg; supplier R unit"
+      frequency: "Each event and period close"
+      temporal_coverage: "Whole actual T plus opening history and remaining-life/retirement"
+      site_scope: "All served sites, customer use, suppliers and waste custodians within attributed scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrations, timestamped primary records, verified source scope, closure and exceptions retained"
+    - protocol_id: cp_treatment
+      process_id: "treatment"
+      flow_role: "individual waste and completed treatment"
+      record_type: "measured and documentary records"
+      raw_fields: "waste ID/composition; generator/service/Q at origin; opening stored; generation; dispatch; receipt; actual completion; onsite/in-transit/received pending; operator/technology; supplier R; scenario/actual version; independent L0/R obligation/history/capacity if justified; recovered outputs/emissions; extended-aeration/secondary-clarifier completion; noninfectious biodegradable washwater acceptance; surfactants,COD/BOD,pH,salinity,disinfectant inhibition; kg wet influent and supplier R kg with compatible load; wet volume/density; all included/excluded screening,equalization,aeration,clarification,sludge,disinfection and final fate"
+      collection_method: "Weigh each stream and reconcile dated custody manifests and operator completion certificates; inspect actual route and composition compatibility. Receipt alone is not completion; add each actual treatment supplier input and residual output separately; verify named technology/composition/load and operator biological acceptance; do not substitute a generic treatment or dispatch receipt for technology completion Mandatory derivation and reconciliation before delivery: Opening+generation=onsite+in-transit+received-pending+completed, adjusted documented transfers; charge actual completed to origin Q and substitute scenario once; L0 ledger only when independent durable obligation proven Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg by stream; native supplier R units; original Q service Item(s)"
+      frequency: "Each event and period close"
+      temporal_coverage: "Whole actual T plus opening history and remaining-life/retirement"
+      site_scope: "All served sites, customer use, suppliers and waste custodians within attributed scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrations, timestamped primary records, verified source scope, closure and exceptions retained"
+  calculation_rules:
+    - id: normalize_once
+      applies_to: "all inventory rows"
+      rule: "Q is the original beneficiary service denominator; use Q_old for historical rows and exclude those posts from current service totals. For each row calculate native attributed n first; n_service=n/Q; then expanded vector=(n_service/R)×U_R for one matching upstream reference U_R. If supplier inventory already expanded/allocated, retain its basis and do not apply allocation or Q twice. Service output=Q/Q=1."
+      inputs:
+        - n
+        - Q
+        - R
+        - U_R
+      output: "native and expanded quantities per reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: asset_ledger
+      applies_to: "asset_book; asset_camera; asset_binocular; asset_plant; asset_clock; asset_violin; asset_crutch; asset_party_canopy"
+      rule: "n_rem=N0−n_hist; n_j=n_rem×w_j/K; K=sum remaining beneficiary weights; keep original N0/R, supplier vector and all phase histories. A revised K redistributes only remaining n_rem; retirement posts n_res once. n_hist+sum new posts+n_remaining=N0 at each cutover."
+      inputs:
+        - N0
+        - n_hist
+        - n_rem
+        - w_j
+        - K
+        - cp_fleet
+      output: "native asset quantity attributed before Q"
+      source_ids:
+        - ghg-product-2011
+    - id: stock_ledger
+      applies_to: "detergent; ethanol; cloth; ferrule; string; battery; carton; film"
+      rule: "Opening+receipts+unused transfers in=unused transfers out+consumption+irreversible loss+closing+returns by lot/unit. Separate already-posted and unposted portions and carried vectors; only current consumption/loss of unposted manufacture is new burden. Reusable battery/cloth uses its own original quantity/history/capacity ledger; no repeated manufacture.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary."
+      inputs:
+        - opening
+        - receipts
+        - consumption
+        - loss
+        - closing
+        - returns
+        - posting_history
+      output: "native posted and carried quantities/vectors"
+      source_ids:
+        - ghg-product-2011
+    - id: period_allocation
+      applies_to: "care_electricity; use_electricity"
+      rule: "Submeter first; otherwise attributed e_j=e_total×driver_j/sum all beneficiary drivers, including idle/failed capacity when attributable. Convert kWh×3.6=MJ. Keep meter closure and evidence for actual driver; divide by Q once."
+      inputs:
+        - meter_total
+        - driver_j
+        - all_drivers
+        - cp_care
+        - cp_operation
+      output: "attributed native energy"
+      source_ids:
+        - ghg-product-2011
+    - id: event_ownership
+      applies_to: "all inventory rows"
+      rule: "Assign current actual repair, cleaning, failed visits, packaging loss and utility/treatment events to causally responsible services first. An event is not automatically a lifetime burden. For genuine long-lived replacement or treatment obligation use a separate original native quantity/reference/history/capacity ledger and retain residuals."
+      inputs:
+        - event_ID
+        - beneficiary
+        - native_quantity
+        - original_Q
+        - supplier_R
+      output: "native event burden at original denominator"
+      source_ids:
+        - ghg-product-2011
+    - id: plant_balance
+      applies_to: "irrigation_water; coir; potassium_nitrate; plant_electricity; waste_plant_tissue"
+      rule: "Track species/cohort survival, nursery boundary and separate replacement from growth. Water input=drainage+evapotranspiration+stock change within uncertainty; biomass requires wet/dry and carbon basis before uptake/release modelling. Nutrient input losses and emissions need species-specific measured/model evidence; no copied CO2 factor or generic N2O default."
+      inputs:
+        - species
+        - nursery_scope
+        - water
+        - drainage
+        - stock_change
+        - biomass
+        - nutrient_records
+        - cp_plants
+      output: "closed plant maintenance inventory with explicit gaps"
+      source_ids:
+        - rhs-houseplants
+    - id: waste_custody
+      applies_to: "all inventory rows"
+      rule: "For each identified waste origin preserve opening+generation=onsite+intransit+received_pending+completed after documented transfers. Generation, dispatch, receipt and completion are separate; only verified completed native treatment expands to actual inventory. Original generator Q persists across periods. Actual replaces scenario or one signed versioned delta once."
+      inputs:
+        - waste_origin
+        - generation
+        - custody
+        - completed
+        - original_Q
+        - supplier_R
+        - version
+        - cp_treatment
+      output: "closed custody and nonduplicated actual/scenario inventory"
+      source_ids:
+        - ghg-product-2011
+    - id: treatment_obligation
+      applies_to: "wastewater_treatment"
+      rule: "Ordinary current operational treatment uses origin event/Q, not asset-life shares. Only an independently established durable obligation may use native L0/R with already-posted l_hist, l_rem, matched remaining capacity and residual. Do not allocate treatment environmental vectors without a native quantity and supplier basis."
+      inputs:
+        - L0
+        - R
+        - l_hist
+        - l_rem
+        - capacity
+        - residual
+        - origin_Q
+        - cp_treatment
+      output: "separate event/obligation native treatment amount"
+      source_ids:
+        - ghg-product-2011
+    - id: water_supply_ledger
+      applies_to: "care_water"
+      rule: "Maintain separate physical-water and upstream supply-posting ledgers. Opening clean water+fresh external receipts=unused clean return+dirty-discharge water+evaporation+closing stock; internal circulation appears only as an internal transfer, with zero new supply. By lot retain prior-posted and unposted carried vectors; newly attribute only unposted supply consumed/lost or an evidenced responsibility transfer. No wastewater subtraction or automatic return credit. Supply R must match actual fresh water and any inherited vector."
+      inputs:
+        - opening_water
+        - fresh_receipts
+        - unused_return
+        - transferred_vector
+        - dirty_water
+        - evaporation
+        - closing_water
+        - reuse
+        - prior_posts
+        - cp_care
+      output: "Closed water-component and supply-burden balances before Q"
+      source_ids:
+        - ghg-product-2011
+    - id: transport_modes
+      applies_to: "loaded_transport; empty_transport"
+      rule: "Exactly one mode per fully identified route/source boundary. mode_complete: one verified complete loaded-service native n/R_complete×U_complete including actual empty legs, no separate empty post. mode_split: n_loaded/R_loaded×U_loaded_only+d_empty/R_empty×U_empty with excluded empty stages in loaded source. Allocate all co-load and failed journeys once before Q; source scope disjointness is required as well as physical-leg disjointness."
+      inputs:
+        - mode
+        - source_scope
+        - route_legs
+        - cargo_tonnes
+        - distance
+        - R_complete
+        - R_loaded
+        - R_empty
+        - beneficiary_shares
+        - cp_logistics
+      output: "One nonduplicated native transport expansion per mode"
+      source_ids:
+        - ghg-product-2011
+    - id: care_component_ledger
+      applies_to: "cloth; ferrule; string; battery"
+      rule: "Only a proven reusable/long-lived care component uses independent native N0_c/R_c and U_Rc. n_rem_c=N0_c−n_hist_c; retain already-posted native/vector history; n_j_c=n_rem_c×w_j_c/K_c, K_c=sum compatible remaining beneficiary weights including assigned failed/idle burdens. Expand native n_j_c/R_c×U_Rc and divide once by its own Q_j. Revisions conserve prior posts and only redistribute unposted remainder; retirement posts residual once to original responsibility. N0_c=n_hist_c+sum new posts+n_remaining_c and the same vector identity must close. Single-event expendables use stock_ledger/event_ownership instead; already-posted stock is never manufactured again."
+      inputs:
+        - N0_c
+        - R_c
+        - U_Rc
+        - n_hist_c
+        - n_rem_c
+        - K_c
+        - w_j_c
+        - Q_j
+        - residual_c
+        - cp_care_components
+      output: "Care-owned native component allocation and remaining vector"
+      source_ids:
+        - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: quality_identity
+      applies_to: "Every row and reference"
+      requirement: "Verify actual article/chemistry/type/compartment, native property and unit, supplier source and R; unresolved service/material/waste/support UUIDs must remain blank. Electricity ID is provider/voltage-unspecified."
+      evidence: "Official object read plus actual product/supplier composition/reference documents"
+    - id: quality_coverage
+      applies_to: "All process strata"
+      requirement: "Collect full actual period, retained prior history, user-use and all beneficiaries; assess seasonal plant care, medical risk and returned quality. No observed recipe or one article becomes a universal category default."
+      evidence: "Timestamped registers, meters, inspection and customer records; RHS/CDC limited roles"
+    - id: quality_closure
+      applies_to: "Native inventory and environmental expansion"
+      requirement: "Require stock/manufacture/phase/capacity and custody closure, compatible supplier scope, one allocation and one Q normalization; quantify uncertainty and actual versus pending scenario."
+      evidence: "Auditable ledgers and event/source version IDs; ghg-product-2011"
+    - id: quality_ranges
+      applies_to: "All important quantities"
+      requirement: "No empirical numerical range, default lifetime, dose, density, utility factor, fuel/chemical emission factor or disposal fraction is established here. Obtain route/chemistry/condition-compatible records and independently reviewed ranges before conformance use; report missing evidence, never fabricate narrow intervals."
+      evidence: "Actual collection protocols and explicit evidence-gap register"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject missing functional strata/configuration/performance/hygiene qualifiers or unsupported equivalence; absence of a listed example does not exclude the actual category."
+    source_ids:
+      - un-cpc3-2025
+  - rule_id: validate_basis
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require Q>0, accepted H and timestamp closure; output1 Item(s), native property/unit and supplier R compatible. All row protocols must belong to their process; allocate before expansion and normalize once."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_history
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check N0/R, prior posts, phase/capacity/beneficiary histories, conserved revisions and retirement residual, including idle/failed burden. Consumed/lost stock distinguishes already-posted versus carried vectors; no repeated manufacture or uncharged irreversible loss."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_custody
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check waste generation/storage/dispatch/receipt/completion and original Q; completion evidence governs actual treatment. Separate pending scenarios and version actual replacement/delta once; lifetime obligation only with independent native L0/R and matched history/capacity."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_routes
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check actual plant/medical chemistry and maker/operator route evidence, species-specific emission models and native empty-vehicle travel. Blank UUIDs and missing ranges/source scopes remain unresolved and prevent claiming complete conformance."
+    source_ids:
+      - rhs-houseplants
+      - cdc-equipment-2008
+  - rule_id: verify_stock_transfers
+    applies_to: "foreground_dataset_conformance"
+    rule: "Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses."
+    source_ids:
+      - rhs-houseplants
+      - cdc-equipment-2008
+published_dataset_profile:
+  dataset_role: "Site/period/function-stratum-specific product-service inventory"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Declared compatible rental function with explicit physical lifecycle and actual/scenario separation"
+  excluded_use: "Universal category factor; cross-stratum comparison; clinical advice/approval; default asset life; unspecified disposal; unverified complete all-impact conformance"
+  required_metadata: "All reference qualifiers, sources/R, native and expanded ledgers, phase/stock/beneficiary/custody histories, actual period and ownership"
+  required_quality_disclosure: "Verified and unresolved identities, actual versus modelled/scenario/pending stages, range gaps, uncertainties, exclusions and supplier included scopes"
+  update_trigger: "Function/configuration/species/device-risk change, revised capacity/stock history, source/technology/route change, actual treatment receipt/completion or corrected data"
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD Central Product Classification3.0 explanatory notes,30June2025, PDF396,400–402. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Complete class/parent/neighbour boundary only; no lifecycle or intensity factor"
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD Product Life Cycle Accounting and Reporting Standard2011, chapters6/7/9, PDF29–33,38,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Function/reference, life-cycle and allocation principles, GHG scope; exact rental ledgers are authored candidates; no all-impact authority, actual goods factor or lifetime"
+  - id: "rhs-houseplants"
+    type: "extension_guidance"
+    reference: "Royal Horticultural Society, How to grow houseplants, retrieved2026-12-04. https://www.rhs.org.uk/plants/types/houseplants/growing-guide"
+    used_for: "Species/conditions, watering/drainage, feeding/substrate and plant health; no universal dose, crop emission, nursery factor or disposal route adopted"
+  - id: "cdc-equipment-2008"
+    type: "official_guidance"
+    reference: "US CDC, Disinfection of Healthcare Equipment, Guideline2008; Ambulatory/Home Care section, retrieved2026-12-04. https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/healthcare-equipment.html"
+    used_for: "Context-dependent cleaning of noncritical equipment including crutches; no specific SDS/ethanol formulation, universal disinfection, current local legal compliance or clinical approval established"
+  - id: "epa-package-2000"
+    type: "official_guidance"
+    reference: "US EPA, Wastewater Technology Fact Sheet: Package Plants, EPA832-F-00-016 September2000, PDF1,2,5,6,7; retrieved2026-12-04. https://www.epa.gov/sites/default/files/2015-06/documents/package_plant.pdf"
+    used_for: "Extended-aeration activated-sludge process, clarification and supplier-stage description only; no numerical design/life/efficiency factor adopted, actual wastewater acceptance, current law or clinical efficacy established"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4ac7761e5c28eaad83cda9021087690a83e02ea4ea43069c9edaad15326bf658"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5710"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5710
+          line: 59
+          column: 1
+        end:
+          offset: 7684
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | New or existing identified asset/consumable at a dated cutover with manufacture/transport and previously posted burden history |\n| starting_condition_role | Accounting cutover, not a free-burden entry |\n| product_classification_scope | Full other-goods operational rental without operator described in section1 |\n| recursive_input_rule | For sub-rented same-category objects use verified supplier native service scope/history; expand or use supplier dataset once, not both; unresolved boundary is disclosed |\n| upstream_dataset_requirement | Asset/article manufacture, plants/nursery, components, utilities, transport and actual treatment supplier references with geography/year/technology and included stages |\n| disclosure | Reference Q, all function strata, cutover/posting/capacity histories, user use, empty journeys, pending waste, routes, uncertain identities/ranges and omitted stages |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| boundary_lifecycle | Retain attributable article manufacture, nursery cultivation, replacement, all preparation/inspection/hygiene, storage, delivery/return including empty travel, user-use energy/consumables and eventual fate. Payer or ownership does not remove a physical burden. Match included supplier stages before adding rows. | `ghg-product-2011` |\n| boundary_strata | Maintain complete CPC scope and qualified function strata; distinguish rental object lifecycle from independently provided medical/operator/event functions. Missing actual-route evidence remains a gap, not zero. | `un-cpc3-2025` |\n| boundary_specific | Plant care follows actual species/conditions and medical hygiene follows risk/device instructions. No universal pesticide, disinfectant, sterilization, waste route, service life or quantitative intensity is imposed by the example cards. | `rhs-houseplants`; `cdc-equipment-2008` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 260
+              line: 8
+              column: 1
+            end:
+              offset: 318
+              line: 8
+              column: 59
+          text: "# Leasing or rental services concerning other goods n.e.c."
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5710
+              line: 59
+              column: 1
+            end:
+              offset: 5731
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_66466"
+      family: "allocation"
+      span:
+        start:
+          offset: 66466
+          line: 1105
+          column: 1
+        end:
+          offset: 69630
+          line: 1117
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\nThe following conservation ledger and24-hour convention are authored candidate methods. `ghg-product-2011` supports function/boundary and subdivision/physical-relationship principles; it does not mandate these exact rental equations or establish all-impact compliance. Apply the same native allocation to the complete supplier inventory vector before impact assessment.\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_order | Subdivide metered events first. Otherwise use demonstrated causal capacity/space-time/event driver with all beneficiaries, including non-rental use and failed/idle reservations; shares sum1. Document alternatives and sensitivity. Revenue alone is not evidence of physical causality. | `ghg-product-2011` |\n| allocation_history | Preserve native N0 (original acquisition quantity) and supplier R. At cutover record already-posted n_hist, remaining n_rem=N0−n_hist, past beneficiary/time and capacity histories. For each prospective phase use n_j=n_rem×w_j/K with K=sum remaining compatible committed/expected weights; w includes causally assigned failure/idle shares, never output from failed time. Reforecast only unposted n_rem against new K; retain prior posts. Final retirement residual n_res=N0−n_hist−sum new posts must be charged once to evidenced original beneficiaries or disclosed residual responsibility, never erased or assigned to nonexistent service. | `ghg-product-2011` |\n| allocation_stock | For consumables retain lot native quantity, prior posts and unposted carried vector. Opening+receipts+unused transfers in=unused transfers out+consumption+irreversible loss+closing+returns; post only unposted portions consumed/lost now. Already-posted portions transfer with zero additional manufacture but keep provenance; unposted losses are charged once even if no useful output. Reusable repairs/accessories require their own matched life ledger; current repair events cannot automatically use asset lifetime shares. Apply stock_ledger by lot. Keep intact transfers separate from receipts, returns, use and loss. Cancel internal movements and pass posting history and remaining manufacturing burden to the recipient once. | `ghg-product-2011` |\n| allocation_waste | Waste generation and treatment are distinct events. Retain original generator/beneficiary Q for stored historical waste; actual completed current treatment is attributed to original responsibility, not current rental output or generic asset lifetime shares. Durable independently justified lifetime treatment obligations require native L0/R, own history, remaining capacity and residual ledger. Scenario is replaced by actual or one versioned actual-minus-prior delta; never additive duplicate. | `ghg-product-2011` |\n| allocation_recovery | Track reusable returns, repaired stock and recovered outputs physically. Require proven route, quality and displacement before substitution; no automatic avoided new purchase or biogenic credit for rented plants. Supply-side recycling conventions and separately reported benefits must not duplicate upstream recycled-content credits. | `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 260
+              line: 8
+              column: 1
+            end:
+              offset: 318
+              line: 8
+              column: 59
+          text: "# Leasing or rental services concerning other goods n.e.c."
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 66466
+              line: 1105
+              column: 1
+            end:
+              offset: 66506
+              line: 1105
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_100972"
+      family: "validation"
+      span:
+        start:
+          offset: 100972
+          line: 1177
+          column: 1
+        end:
+          offset: 102630
+          line: 1188
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_scope | Reject missing functional strata/configuration/performance/hygiene qualifiers or unsupported equivalence; absence of a listed example does not exclude the actual category. | `un-cpc3-2025` |\n| validate_basis | Require Q>0, accepted H and timestamp closure; output1 Item(s), native property/unit and supplier R compatible. All row protocols must belong to their process; allocate before expansion and normalize once. | `ghg-product-2011` |\n| validate_history | Check N0/R, prior posts, phase/capacity/beneficiary histories, conserved revisions and retirement residual, including idle/failed burden. Consumed/lost stock distinguishes already-posted versus carried vectors; no repeated manufacture or uncharged irreversible loss. | `ghg-product-2011` |\n| validate_custody | Check waste generation/storage/dispatch/receipt/completion and original Q; completion evidence governs actual treatment. Separate pending scenarios and version actual replacement/delta once; lifetime obligation only with independent native L0/R and matched history/capacity. | `ghg-product-2011` |\n| validate_routes | Check actual plant/medical chemistry and maker/operator route evidence, species-specific emission models and native empty-vehicle travel. Blank UUIDs and missing ranges/source scopes remain unresolved and prevent claiming complete conformance. | `rhs-houseplants`; `cdc-equipment-2008` |\n| verify_stock_transfers | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | `rhs-houseplants`; `cdc-equipment-2008` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 260
+              line: 8
+              column: 1
+            end:
+              offset: 318
+              line: 8
+              column: 59
+          text: "# Leasing or rental services concerning other goods n.e.c."
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 100972
+              line: 1177
+              column: 1
+            end:
+              offset: 100994
+              line: 1177
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_lifecycle"
+      identity_kind: "explicit"
+      unit_id: "normative_5710"
+      source_span:
+        start:
+          offset: 6771
+          line: 74
+          column: 1
+        end:
+          offset: 7128
+          line: 74
+          column: 358
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_strata"
+      identity_kind: "explicit"
+      unit_id: "normative_5710"
+      source_span:
+        start:
+          offset: 7129
+          line: 75
+          column: 1
+        end:
+          offset: 7379
+          line: 75
+          column: 251
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_specific"
+      identity_kind: "explicit"
+      unit_id: "normative_5710"
+      source_span:
+        start:
+          offset: 7380
+          line: 76
+          column: 1
+        end:
+          offset: 7682
+          line: 76
+          column: 303
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_66466"
+      source_span:
+        start:
+          offset: 66508
+          line: 1107
+          column: 1
+        end:
+          offset: 66877
+          line: 1107
+          column: 370
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_order"
+      identity_kind: "explicit"
+      unit_id: "normative_66466"
+      source_span:
+        start:
+          offset: 66931
+          line: 1111
+          column: 1
+        end:
+          offset: 67257
+          line: 1111
+          column: 327
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_history"
+      identity_kind: "explicit"
+      unit_id: "normative_66466"
+      source_span:
+        start:
+          offset: 67258
+          line: 1112
+          column: 1
+        end:
+          offset: 67938
+          line: 1112
+          column: 681
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_66466"
+      source_span:
+        start:
+          offset: 67939
+          line: 1113
+          column: 1
+        end:
+          offset: 68708
+          line: 1113
+          column: 770
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocation_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_66466"
+      source_span:
+        start:
+          offset: 68709
+          line: 1114
+          column: 1
+        end:
+          offset: 69247
+          line: 1114
+          column: 539
+    - pointer: "/allocation_rules/5"
+      rule_id: "allocation_recovery"
+      identity_kind: "explicit"
+      unit_id: "normative_66466"
+      source_span:
+        start:
+          offset: 69248
+          line: 1115
+          column: 1
+        end:
+          offset: 69628
+          line: 1115
+          column: 381
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_100972"
+      source_span:
+        start:
+          offset: 101048
+          line: 1181
+          column: 1
+        end:
+          offset: 101257
+          line: 1181
+          column: 210
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_100972"
+      source_span:
+        start:
+          offset: 101258
+          line: 1182
+          column: 1
+        end:
+          offset: 101505
+          line: 1182
+          column: 248
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_history"
+      identity_kind: "explicit"
+      unit_id: "normative_100972"
+      source_span:
+        start:
+          offset: 101506
+          line: 1183
+          column: 1
+        end:
+          offset: 101816
+          line: 1183
+          column: 311
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_100972"
+      source_span:
+        start:
+          offset: 101817
+          line: 1184
+          column: 1
+        end:
+          offset: 102135
+          line: 1184
+          column: 319
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_100972"
+      source_span:
+        start:
+          offset: 102136
+          line: 1185
+          column: 1
+        end:
+          offset: 102443
+          line: 1185
+          column: 308
+    - pointer: "/validation_rules/5"
+      rule_id: "verify_stock_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_100972"
+      source_span:
+        start:
+          offset: 102444
+          line: 1186
+          column: 1
+        end:
+          offset: 102628
+          line: 1186
+          column: 185
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5710"
+      source_span:
+        start:
+          offset: 5710
+          line: 59
+          column: 1
+        end:
+          offset: 5731
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5710"
+      source_span:
+        start:
+          offset: 5759
+          line: 63
+          column: 1
+        end:
+          offset: 6717
+          line: 70
+          column: 183
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_66466"
+      source_span:
+        start:
+          offset: 66466
+          line: 1105
+          column: 1
+        end:
+          offset: 66506
+          line: 1105
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_66466"
+      source_span:
+        start:
+          offset: 66508
+          line: 1107
+          column: 1
+        end:
+          offset: 66877
+          line: 1107
+          column: 370
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_66466"
+      source_span:
+        start:
+          offset: 66931
+          line: 1111
+          column: 1
+        end:
+          offset: 67257
+          line: 1111
+          column: 327
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_66466"
+      source_span:
+        start:
+          offset: 67258
+          line: 1112
+          column: 1
+        end:
+          offset: 67938
+          line: 1112
+          column: 681
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_66466"
+      source_span:
+        start:
+          offset: 67939
+          line: 1113
+          column: 1
+        end:
+          offset: 68708
+          line: 1113
+          column: 770
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_66466"
+      source_span:
+        start:
+          offset: 68709
+          line: 1114
+          column: 1
+        end:
+          offset: 69247
+          line: 1114
+          column: 539
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_66466"
+      source_span:
+        start:
+          offset: 69248
+          line: 1115
+          column: 1
+        end:
+          offset: 69628
+          line: 1115
+          column: 381
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_100972"
+      source_span:
+        start:
+          offset: 100972
+          line: 1177
+          column: 1
+        end:
+          offset: 100994
+          line: 1177
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4ac7761e5c28eaad83cda9021087690a83e02ea4ea43069c9edaad15326bf658"
+  generated_content_sha256: "sha256:a71877cc9bb85b29b411782f2622b7c8ce7b300301e23b9e308af044d0bf40b9"

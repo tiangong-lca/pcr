@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.professional-technical-and-business-services-except-research-developmen-146375cf.engineering-services-for-water-sewerage-and-drainage-projects
 title:
-  en-US: "Engineering services for water, sewerage and drainage projects"
-  zh-CN: null
-status: scaffold
+  en-US: Engineering services for water, sewerage and drainage projects
+  zh-CN: 给水、污水及排水项目工程服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,133 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
-    version: "3.0"
-    code: "83327"
-    title: "Engineering services for water, sewerage and drainage projects"
+    version: '3.0'
+    code: '83327'
+    title: Engineering services for water, sewerage and drainage projects
     mapping_type: exact
+review_metadata:
+  inventory_identity_scope:
+    verified_selected_rows: 4
+    unresolved_rows: 10
+    scope: Selected flow IDs and bilingual names were checked against public records. Unselected identities remain
+      unresolved. Flow identity does not establish provider coverage or an inventory factor.
+  quantity_screening:
+    rule: qa_matched_records
+    screened_rows: 12
+    scope: Check normalized reference output separately. For other screened rows, bounds depend on independent
+      comparable observations. Without sufficient evidence the interval remains undetermined. No industry
+      defaults are supplied.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  methodology_limits:
+    - Authored candidate; no independent scientific or translation approval.
+    - No universal resource factors, supplier performance, client construction/operation results or
+      default treatment route.
+    - Historical official electricity/count/energy identity evidence; service identity remains
+      unresolved.
+    - Additional actual chemical, emission and treatment routes require specific cards and
+      foreground evidence.
+  reference_flow_identity:
+    status: unresolved
+    row_id: engineering_output
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Reference product flow UUID unresolved: no exact compatible service identity was confirmed
+      in bounded public-platform screening. Preserve the declared accepted-commission count and all
+      functional qualifiers; count support is not service identity."
+  unresolved:
+    inventory_flow_uuids:
+      - process_id: office
+        row_id: workstation
+        direction: inputs
+        flow_type: product
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+      - process_id: office
+        row_id: specialist
+        direction: inputs
+        flow_type: product
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+      - process_id: field
+        row_id: logger
+        direction: inputs
+        flow_type: product
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+      - process_id: field
+        row_id: rail
+        direction: inputs
+        flow_type: product
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+      - process_id: field
+        row_id: pilot_water
+        direction: inputs
+        flow_type: product
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+      - process_id: field
+        row_id: sodium_chloride
+        direction: inputs
+        flow_type: product
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+      - process_id: field
+        row_id: pe_coupon
+        direction: inputs
+        flow_type: product
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+      - process_id: field
+        row_id: brine_treatment
+        direction: inputs
+        flow_type: product
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+      - process_id: field
+        row_id: brine
+        direction: outputs
+        flow_type: waste
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+      - process_id: delivery
+        row_id: engineering_output
+        direction: outputs
+        flow_type: product
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+    support_fields:
+      - process_id: field
+        row_id: rail
+        fields:
+          - flow_property_uuid
+          - unit_group_uuid
+        declared_property_unit: Passenger-distance / passenger-km
+      - process_id: field
+        row_id: pilot_water
+        fields:
+          - flow_property_uuid
+          - unit_group_uuid
+        declared_property_unit: Volume / m3
+    measurement_property_uuids:
+      - rule_id: mixture_basis
+        field: required_property_ref.uuid
+        declared_property: Volume or gross-mixture mass with identified component
+        reason: Exact property identity remains unresolved; do not infer a property UUID from dimensional
+          notation alone.
+updated_at_utc: "2026-12-14T04:41:06.792Z"

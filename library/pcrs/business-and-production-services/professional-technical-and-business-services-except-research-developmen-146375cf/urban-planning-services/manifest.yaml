@@ -2,10 +2,10 @@ schema_version: 1
 id: pcr.business-and-production-services.professional-technical-and-business-services-except-research-developmen-146375cf.urban-planning-services
 title:
   en-US: "Urban planning services"
-  zh-CN: null
-status: scaffold
+  zh-CN: "城市规划服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,133 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "83221"
     title: "Urban planning services"
     mapping_type: exact
+review_metadata:
+  inventory_identity_scope:
+    verified_selected_rows: 2
+    unresolved_rows: 9
+    scope: Selected flow IDs and bilingual names were checked against public records. Unselected identities remain
+      unresolved. Flow identity does not establish provider coverage or an inventory factor.
+  quantity_screening:
+    rule: qa_matched_records
+    screened_rows: 7
+    scope: Check normalized reference output separately. For other screened rows, bounds depend on independent
+      comparable observations. Without sufficient evidence the interval remains undetermined. No industry
+      defaults are supplied.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_uuids:
+    - urban_service
+    - cloud
+    - rail
+    - survey
+    - printing
+    - desktop
+    - office
+    - paper_treatment
+    - waste_paper
+  unresolved_support_fields:
+    - cloud.flow_property_uuid
+    - cloud.unit_group_uuid
+    - rail.flow_property_uuid
+    - rail.unit_group_uuid
+    - survey.flow_property_uuid
+    - survey.unit_group_uuid
+    - printing.flow_property_uuid
+    - printing.unit_group_uuid
+    - office.flow_property_uuid
+    - office.unit_group_uuid
+    - paper_treatment.flow_property_uuid
+    - paper_treatment.unit_group_uuid
+    - waste_paper.flow_property_uuid
+    - waste_paper.unit_group_uuid
+  unresolved_methodology:
+    - Actual supplier boundaries and non-unit references require foreground evidence.
+    - Full-category completeness requires actual route audit and additional atomic cards for resources not
+      included by suppliers.
+    - The synthetic example intentionally leaves operator pulp/reject/wastewater quantities and downstream
+      routes unresolved.
+    - Cohort, stock, asset and event ledger controls are authored candidate extensions; independent scientific
+      and translation review remain pending.
+    - Historical official identity responses establish neither fresh remote state nor urban-service identity.
+  review_status: manual_review
+  unresolved:
+    inventory_flow_uuids:
+      - process_id: analysis
+        row_id: cloud
+        direction: inputs
+        flow_type: product
+        selected_flow: GIS analysis computing service, 4 vCPU and 16 GiB RAM instance
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: field
+        row_id: rail
+        direction: inputs
+        flow_type: product
+        selected_flow: Intercity passenger rail transport service
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: field
+        row_id: survey
+        direction: inputs
+        flow_type: product
+        selected_flow: Purchased urban land-use field survey service
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: issue
+        row_id: printing
+        direction: inputs
+        flow_type: product
+        selected_flow: Monochrome electrophotographic A4 printing service on uncoated chemical-pulp paper
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: issue
+        row_id: paper_treatment
+        direction: inputs
+        flow_type: product
+        selected_flow: Completed repulping treatment service for segregated non-hazardous printed chemical-pulp paper waste
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: issue
+        row_id: urban_service
+        direction: outputs
+        flow_type: product
+        selected_flow: Urban planning engagement
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: issue
+        row_id: waste_paper
+        direction: outputs
+        flow_type: waste
+        selected_flow: Segregated non-hazardous printed chemical-pulp paper waste
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: shared
+        row_id: desktop
+        direction: inputs
+        flow_type: product
+        selected_flow: Desktop computer including tower, display, keyboard and mouse
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: shared
+        row_id: office
+        direction: inputs
+        flow_type: product
+        selected_flow: Serviced office workspace occupancy service
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+  reference_flow_identity:
+    status: unresolved
+    reference_output_row_id: urban_service
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    note: The reference product UUID is unresolved. Its unique product-output row is identified by
+      reference_flow_link. Property and unit-group identities do not establish the service/product identity.
+updated_at_utc: "2026-12-14T04:41:06.792Z"

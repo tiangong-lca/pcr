@@ -1,10 +1,1252 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "83520"
-  title: "Veterinary services for livestock"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.professional-technical-and-business-services-except-research-developmen-146375cf.veterinary-services-for-livestock"
+  classification_refs: "CPC 3.0 83520; classification context only"
+  covered_products: "All livestock species and the full care/laboratory/technical/dietary strata in section 1, across brands and providers"
+  excluded_products: "Pet and other-animal veterinary services; independent animal husbandry including artificial insemination; farm production as a separate function"
+  representative_product: "One accepted, explicitly scoped livestock veterinary package; a herd package is distinguished from an individual-animal package"
+  production_route: "Contract/scope; preparation; actual care and/or laboratory/technical/dietary service; acceptance/report; finite included follow-up and actual waste settlement"
+  market_state: "Delivered professional veterinary service, not sale of an animal or guaranteed cure"
+functional_unit:
+  what: "Delivered livestock veterinary package with a declared care function"
+  how_much: "1 accepted defined package"
+  how_well: "Declared contractual function, endpoint, actual quality and acceptance; clinically different strata are not automatically comparable"
+  how_long_or_cycle: "Actual declared service interval plus finite included follow-up deadline"
+  reference_flow_link: "veterinary_output"
+system_boundary:
+  rules:
+    - rule_id: system_boundary_rule_1
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual service resources from preparation through care, laboratory/technical work, reporting, attributable facilities/equipment, mobile provision, finite included follow-up and treatment of service-generated waste. Hospital and nonhospital, medical/surgical/dental and dietary advice are all category strata, not a universal bill of materials. Add separate atomic cards/protocols for every actual drug/formulation, anaesthetic, carrier gas, sterilant, cleaner, feed provided during service, packaging component, transport fuel/service, refrigerant, waste and emission not represented here. An absent card is an unresolved route, not zero. [ghg-product-2011]"
+      source_ids: []
+    - rule_id: system_boundary_rule_2
+      applies_to: "foreground_system_boundary"
+      rule: "Do not automatically charge animal production, feed cultivation, routine farm housing, continuing husbandry, future milk/meat/offspring production or client care beyond the finite service to this veterinary package. Include actual attributable veterinary-period resources with documented responsibility. Artificial insemination and independent husbandry are excluded; project-level consequences or avoided farm emissions need a separate justified study and counterfactual. [ghg-product-2011]"
+      source_ids: []
+    - rule_id: system_boundary_rule_3
+      applies_to: "foreground_system_boundary"
+      rule: "For eligible unexpanded upstream product/service INPUTS only, first assign native cohort quantity, expand q_native/S with finite positive compatible supplier S and matching quality/unit/boundary, add cohort direct and carried vectors, then divide original Q once. S is distinct from signed vector V. Reference output is fixed one. Waste generation and elementary emission OUTPUTS make zero supplier calls; actual treatment is a separate input. Purchased laboratory services need a separate exact functional/basis card if used; exclude their already-included resources from internal rows. [ghg-product-2011]"
+      source_ids: []
+    - rule_id: system_boundary_rule_4
+      applies_to: "foreground_system_boundary"
+      rule: "Finite included internal follow-up is a nonexchange event register cp_followup, linked to actual performing resource protocols and original cohort/Q, contractual deadline, versions, pending scope and unique settlement keys. Internal work is never represented by purchased support sessions. Separate service extensions create separately declared outputs; no durable asset-lifetime treatment/support fraction. [ghg-product-2011]"
+      source_ids: []
+    - rule_id: system_boundary_rule_5
+      applies_to: "foreground_system_boundary"
+      rule: "Preserve original generating cohort and finite positive Q. Onsite closing=opening+new generation-dispatch; transit closing=opening+dispatch-receipt; operator pending closing=opening+receipt-completion. Separately record actual returns/transfers/losses. Stored opening waste is not new generation; old waste may be treated with its original Q. Receipt proves custody only. Actual completion replaces matched forecast or posts one versioned delta, never duplicate cumulative totals; do not redispatch already received material. Sample retention/return is custody until waste designation. [ghg-product-2011]"
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "Original service contract/cohort; actual animal/sample custody, stock and capital history at opening"
+  starting_condition_role: "Observation/collection boundary, not zero upstream burden"
+  product_classification_scope: "Full livestock veterinary category; strata cannot be substituted solely because their counts match"
+  recursive_input_rule: "A genuinely purchased veterinary/laboratory input has a distinct deliverable and nonoverlapping compatible supplier scope; internal work uses actual resources, never recursive reference output"
+  upstream_dataset_requirement: "Match exact product/formulation/grade, unit, finite positive S, technology, geography/time and supply boundary; identities and performance remain separate"
+  disclosure: "All actual routes, exclusions, gaps, pending duties, original histories, animal/client responsibilities and supplier inclusions; no universal clinical waste route or animal-production allocation"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Livestock veterinary service package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "animal species and livestock population/individual or herd basis"
+    - "contracted functional stratum and hospital/nonhospital setting"
+    - "package extent and accepted endpoint/quality"
+    - "site and reporting interval"
+    - "original cohort Q and failure/rework/idle responsibility"
+    - "owned versus purchased laboratory/mobile resources and supplier inclusions"
+    - "asset/stock original manufacturing histories"
+    - "finite included follow-up scope and deadline"
+    - "original waste cohort and actual/pending treatment boundary"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "veterinary_output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Reference amount fixed 1 Item(s); original Q finite positive, one normalization after allocation/expansion."
+  - id: electricity_energy
+    applies_to: "care_electricity; lab_electricity; report_electricity; support_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "kWh*3.6=MJ; W*h/1000=kWh; actual disjoint process intervals only."
+process_map:
+  - id: care
+    name: "Livestock veterinary care"
+    inclusion: "required"
+    inclusion_condition: "Actual medical, surgical, dental, hospital/nonhospital or dietary-advice service"
+    role: "foreground"
+    quantitative_reference: "Original cohort Q"
+  - id: lab
+    name: "Internal veterinary laboratory and technical work"
+    inclusion: "conditional"
+    inclusion_condition: "Actual internal laboratory or technical work"
+    role: "foreground"
+    quantitative_reference: "Original cohort Q"
+  - id: report
+    name: "Reporting and finite included follow-up"
+    inclusion: "required"
+    inclusion_condition: "Accepted delivery and actually contracted finite follow-up"
+    role: "reference"
+    quantitative_reference: "1 Item(s)"
+  - id: support
+    name: "Shared facility and equipment support"
+    inclusion: "conditional"
+    inclusion_condition: "Actually used shared facility or equipment"
+    role: "foreground"
+    quantitative_reference: "Original cohort Q"
+  - id: treatment
+    name: "External treatment completion"
+    inclusion: "conditional"
+    inclusion_condition: "Actual evidenced compatible completed treatment"
+    role: "foreground"
+    quantitative_reference: "Original cohort Q"
+process_inventory:
+  - id: care
+    label: "Livestock veterinary care"
+    inputs:
+      product:
+        - row_id: care_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Cohort-assigned measured electricity in MJ divided by original Q; exclude supplier-included electricity and other process meters. W*h/1000 gives kWh; multiply by 3.6 for MJ."
+          amount:
+            expression: "Cohort-assigned measured electricity in MJ divided by original Q; exclude supplier-included electricity and other process meters. W*h/1000 gives kWh; multiply by 3.6 for MJ."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care_electricity
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_care_electricity)"
+                upper: "max(H_care_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for care_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: isoflurane_supply
+          role: "Isoflurane, USP liquid"
+          name: "Isoflurane, USP liquid"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only where actually used with documented clinical/legal applicability: eligible unexpanded gross formulation consumption plus irreversible unused loss, assigned to original cohort; carried manufacture is posted separately once; no prescribed dose or default loss."
+          amount:
+            expression: "Only where actually used with documented clinical/legal applicability: eligible unexpanded gross formulation consumption plus irreversible unused loss, assigned to original cohort; carried manufacture is posted separately once; no prescribed dose or default loss."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_isoflurane
+              source_ids:
+                - dailymed-isoflurane-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: isoflurane_air
+          role: "Isoflurane, to air"
+          name: "Isoflurane, to air"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Species-specific measured or validated modelled isoflurane mass actually reaching air, including separately evidenced unused-stock loss fate; divide by original Q. Supply minus recovery is not an air measurement. Zero supplier calls."
+          amount:
+            expression: "Species-specific measured or validated modelled isoflurane mass actually reaching air, including separately evidenced unused-stock loss fate; divide by original Q. Supply minus recovery is not an air measurement. Zero supplier calls."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_isoflurane_air
+              source_ids:
+                - dailymed-isoflurane-2024
+            ranges: []
+  - id: lab
+    label: "Internal veterinary laboratory and technical work"
+    inputs:
+      product:
+        - row_id: lab_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Cohort-assigned measured electricity in MJ divided by original Q; exclude supplier-included electricity and other process meters. W*h/1000 gives kWh; multiply by 3.6 for MJ."
+          amount:
+            expression: "Cohort-assigned measured electricity in MJ divided by original Q; exclude supplier-included electricity and other process meters. W*h/1000 gives kWh; multiply by 3.6 for MJ."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_lab_electricity
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_lab_electricity)"
+                upper: "max(H_lab_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for lab_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: polypropylene_tube
+          role: "Polypropylene sample tube body, uncapped"
+          name: "Polypropylene sample tube body, uncapped"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual unexpanded eligible tube-body mass used plus irreversibly lost unused body mass, per original Q; cap, label, packaging and retained sample are separate actual cards."
+          amount:
+            expression: "Actual unexpanded eligible tube-body mass used plus irreversibly lost unused body mass, per original Q; cap, label, packaging and retained sample are separate actual cards."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tube
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_polypropylene_tube)"
+                upper: "max(H_polypropylene_tube)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for polypropylene_tube"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: purified_water
+          role: "Purified water, supplied liquid"
+          name: "Purified water, supplied liquid"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual supplied purified-water mass assigned to laboratory per original Q, only where this grade is supplied. Other grades need separate cards."
+          amount:
+            expression: "Actual supplied purified-water mass assigned to laboratory per original Q, only where this grade is supplied. Other grades need separate cards."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_purified_water)"
+                upper: "max(H_purified_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for purified_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: tube_bio_waste
+          role: "Discarded polypropylene sample tube body, biologically contaminated"
+          name: "Discarded polypropylene sample tube body, biologically contaminated"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Newly waste-designated contaminated body mass per original Q; sample contents and other contaminations remain separate."
+          amount:
+            expression: "Newly waste-designated contaminated body mass per original Q; sample contents and other contaminations remain separate."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tube_bio_waste
+              source_ids:
+                - who-healthcare-waste-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_tube_bio_waste)"
+                upper: "max(H_tube_bio_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for tube_bio_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: tube_clean_waste
+          role: "Discarded polypropylene sample tube body, unused and fractured"
+          name: "Discarded polypropylene sample tube body, unused and fractured"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual irreversibly lost unused fractured body mass per original Q; no presumed recycling or treatment route."
+          amount:
+            expression: "Actual irreversibly lost unused fractured body mass per original Q; no presumed recycling or treatment route."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tube_clean_waste
+              source_ids:
+                - who-healthcare-waste-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_tube_clean_waste)"
+                upper: "max(H_tube_clean_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for tube_clean_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: report
+    label: "Reporting and finite included follow-up"
+    inputs:
+      product:
+        - row_id: report_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Cohort-assigned measured electricity in MJ divided by original Q; exclude supplier-included electricity and other process meters. W*h/1000 gives kWh; multiply by 3.6 for MJ."
+          amount:
+            expression: "Cohort-assigned measured electricity in MJ divided by original Q; exclude supplier-included electricity and other process meters. W*h/1000 gives kWh; multiply by 3.6 for MJ."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_report_electricity
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_report_electricity)"
+                upper: "max(H_report_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for report_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: veterinary_output
+          role: "Livestock veterinary service package"
+          name: "Livestock veterinary service package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Fixed reference output 1 Item(s); original Q counts accepted defined packages, not automatically animal heads, visits or successful cures."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_output
+              source_ids:
+                - un-cpc-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Shared facility and equipment support"
+    inputs:
+      product:
+        - row_id: support_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Cohort-assigned measured electricity in MJ divided by original Q; exclude supplier-included electricity and other process meters. W*h/1000 gives kWh; multiply by 3.6 for MJ."
+          amount:
+            expression: "Cohort-assigned measured electricity in MJ divided by original Q; exclude supplier-included electricity and other process meters. W*h/1000 gives kWh; multiply by 3.6 for MJ."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support_electricity
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_support_electricity)"
+                upper: "max(H_support_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for support_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: ultrasound_manufacture
+          role: "Veterinary ultrasound scanner, complete configured unit"
+          name: "Veterinary ultrasound scanner, complete configured unit"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Only the eligible unexpanded native manufacturing draw D for the actual configured scanner divided by original Q; physical movements with already-posted/carried manufacture call no supplier. Signed carried vector is posted directly once. No assumed device mass or life."
+          amount:
+            expression: "Only the eligible unexpanded native manufacturing draw D for the actual configured scanner divided by original Q; physical movements with already-posted/carried manufacture call no supplier. Signed carried vector is posted directly once. No assumed device mass or life."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: treatment
+    label: "External treatment completion"
+    inputs:
+      product:
+        - row_id: tube_steam_service
+          role: "Steam autoclaving followed by shredding of biologically contaminated polypropylene sample tube bodies, completed-input basis"
+          name: "Steam autoclaving followed by shredding of biologically contaminated polypropylene sample tube bodies, completed-input basis"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only actual compatible tube-body kg completing both stated stages, assigned to original generating Q, divided by Q. Match completed-input supplier reference S; a received-input dataset is not substitutable."
+          amount:
+            expression: "Only actual compatible tube-body kg completing both stated stages, assigned to original generating Q, divided by Q. Match completed-input supplier reference S; a received-input dataset is not substitutable."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_steam
+              source_ids:
+                - who-healthcare-waste-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_rule_1
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide and directly assign first. For unavoidable positive shared pools require finite nonnegative beneficiary drivers and finite positive total; use the causally evidenced driver (metered energy, occupied equipment time or measured capacity), include responsible failed/rework/idle beneficiaries and disclose sensitivity. A known-zero pool bypasses division; unknown is not zero. Resolve failed/idle burdens to actual responsible output cohorts; a zero-output intermediate account is not a final sink. No default revenue or animal-head allocation and no coproduct/avoided-treatment credit. General principles: ghg-product-2011; detailed conservation rules here are candidate authored policy."
+    source_ids: []
+  - rule_id: allocation_rule_2
+    applies_to: "foreground_burden_allocation"
+    rule: "Before EVERY branch validate finite nonnegative original N0, remaining native R, remaining capacity C and draw d; 0<=R<=N0, 0<=d<=C; reconcile original finalized/native/carried physical portions and history; every component of V must be finite signed. Valid d=0 preserves R,V,C/history without division even C=0. Positive d requires C>0. Native branch D=R*d/C, R_next=R-D; exclusive carried branch D_V=V*d/C, V_next=V-D_V; both C_next=C-d. Known-zero burden/vector bypasses division after validation but positive use still decrements capacity. Carried physical movements make no new manufacture calls. A prospective evidenced capacity revision changes C only, never N0, historical postings, R or V. Retirement settles remaining R/V to actual responsible output cohorts with conserved finite drivers; unknown beneficiaries block final settlement."
+    source_ids: []
+  - rule_id: allocation_rule_3
+    applies_to: "foreground_burden_allocation"
+    rule: "Physical opening stock is based on prior physical receipts/consumption/returns/losses, not on whether manufacture was finalized or paid. Opening+receipt=use+irreversible unused loss+return+closing, with paired internal transfers separate. Tag each original manufacturing portion exclusively finalized, unexpanded native or already-expanded carried. Only actual eligible native use+irreversible loss calls its compatible whole-product supplier once; allocate carried vector portions directly once, preserving remaining vector and original histories. Previously posted portions have no new manufacture. Irreversible unused loss cannot disappear from manufacture accounting; its actual chemical/physical waste/non-air/air fate is separate. Never infer whole-product manufacture from one active ingredient or refill; match complete supplied configuration and track component and whole-product ledgers separately."
+    source_ids: []
+  - rule_id: allocation_rule_4
+    applies_to: "foreground_burden_allocation"
+    rule: "Synthetic bookkeeping demonstration, not clinical or industry data. Four accepted packages of one declared identical stratum give original Q=4. Measured cohort electricity is care20 MJ, laboratory6 MJ, initial reporting4 MJ and shared support10 MJ. Synthetic event F1 has contractual deadline acceptance+7 days (example only), v0 forecast6 MJ split segments A2/B4 MJ in cp_followup; first actual2 MJ from cp_report_electricity replaces only its matched2 MJ, leaving forecast4 MJ; final incremental actual3 MJ replaces the remaining forecast4 MJ. Version v1 actual A2 MJ uses unique key F1:A:actual, with B4 MJ pending; v2 incremental B3 MJ uses F1:B:actual, closes the event and retires matched B4 forecast once. Actual supplier components are A2/5*0.5=0.2 U and B3/5*0.5=0.3 U, not purchases of follow-up sessions. Actual follow-up total5 MJ; final electricity45 MJ. These intervals do not overlap initial reporting or care. With supplier S=5 MJ and supplier vector0.5 U, electricity contributes4.5 U. U is one explicitly abstract environmental-vector component unit, not a clinical outcome or kg CO2e."
+    source_ids: []
+  - rule_id: allocation_rule_5
+    applies_to: "foreground_burden_allocation"
+    rule: "A native scanner account has N0=1 Item(s), finalized manufacture0.4, native R=0.6, C=60 measured scan-minutes, d=12; D=0.12, R_next=0.48, C_next=48. Compatible supplier S=2 Item(s) and vector20 U contributes1.2 U. Alternative carried account, never added to that native account: all original manufacture was expanded to10 U; past finalized4 U plus V=6 U for the remaining physical0.6 item, native R=0, C=60, d=12 gives D_V=1.2 U and V_next=4.8 U, C_next=48, zero new manufacture. Alternative prospective revision after the native draw C48->96 preserves N0/history/R0.48; later d24 gives D0.12, R0.36, C72 and additional1.2 U. Alternative immediate retirement instead of that continued-use branch assigns residual0.48 item to documented current/past responsible cohorts with drivers1:3, giving0.12/0.36 item and1.2/3.6 U respectively; this retirement is not combined with later reuse or the base sum."
+    source_ids: []
+  - rule_id: allocation_rule_6
+    applies_to: "foreground_burden_allocation"
+    rule: "For tube-body stock original1 kg had0.2 kg physically used previously; opening is0.8 kg. All original manufacture is expanded: past2 U plus carried8 U. Current use0.10 kg and irreversible clean fracture loss0.02 kg leave0.68 kg; carried draw8*(0.12/0.8)=1.2 U, remaining6.8 U, zero native manufacture calls. Current used0.10 kg becomes newly contaminated tube-body waste; clean loss0.02 kg is a distinct waste card with downstream route gap, not air. Actual sample contents/caps are outside these body-only numbers and would require separate accounting."
+    source_ids: []
+  - rule_id: allocation_rule_7
+    applies_to: "foreground_burden_allocation"
+    rule: "For current cohort contaminated-body waste, opening zero, generation0.10 kg, dispatch0.08, receipt0.07, completion0.05 give onsite0.02, transit0.01, operator pending0.02 kg. Final increments dispatch0.02, receipt0.03, completion0.05 close each compartment to zero; do not dispatch0.10 again. Completed steam-plus-shredding supplier S=0.20 kg with vector4 U gives current0.10/0.20*4=2 U, or0.5 U per original package. Separately historical opening waste0.04 kg, original historical Q=2, with dispatch=receipt=completion0.04 kg, adds0.8 U to that historical cohort,0.4 U per historical package, with zero new generation and no current-Q reassignment. Final base current vector subtotal=(4.5+1.2+1.2+2)=8.9 U; divide Q once gives2.225 U per package. It includes base native scanner draw, not the carried alternative/revised-capacity/retirement branches. This is an incomplete resource subtotal: clean fractured-body treatment and downstream treated-solid/condensate/air routes remain explicit gaps; no whole-service impact claim, invented closure, dose or treatment efficacy follows."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_care_electricity
+      process_id: "care"
+      flow_role: "care_electricity"
+      record_type: "foreground_record"
+      raw_fields: "cohort; meter ID; calibrated opening/closing kWh; interval; device W and hours if integrated; actual performing process; event/version; supplier inclusions; all beneficiary drivers; original Q; actual examination/surgical/dental/hospital device IDs and occupied intervals"
+      collection_method: "Read calibrated submeters or documented power-time integration for this process; report records distinguish initial reporting from each internal follow-up interval. Record actual examination/surgical/dental/hospital device IDs and occupied intervals. Reconcile disjoint meter intervals; direct assign first, then allocate shared remainder using cp_pool; preserve actual follow-up resource keys."
+      unit: "MJ"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through finite actual settlement; retain history"
+      site_scope: "Actual performing sites and named suppliers/operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, interval map, supplier boundary and nonoverlap reconciliation"
+    - protocol_id: cp_lab_electricity
+      process_id: "lab"
+      flow_role: "lab_electricity"
+      record_type: "foreground_record"
+      raw_fields: "cohort; meter ID; calibrated opening/closing kWh; interval; device W and hours if integrated; actual performing process; event/version; supplier inclusions; all beneficiary drivers; original Q; actual sample-preparation/analyser/sample-storage device IDs and intervals"
+      collection_method: "Read calibrated submeters or documented power-time integration for this process; report records distinguish initial reporting from each internal follow-up interval. Record actual sample-preparation/analyser/sample-storage device IDs and intervals. Reconcile disjoint meter intervals; direct assign first, then allocate shared remainder using cp_pool; preserve actual follow-up resource keys."
+      unit: "MJ"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through finite actual settlement; retain history"
+      site_scope: "Actual performing sites and named suppliers/operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, interval map, supplier boundary and nonoverlap reconciliation"
+    - protocol_id: cp_report_electricity
+      process_id: "report"
+      flow_role: "report_electricity"
+      record_type: "foreground_record"
+      raw_fields: "cohort; meter ID; calibrated opening/closing kWh; interval; device W and hours if integrated; actual performing process; event/version; supplier inclusions; all beneficiary drivers; original Q; actual initial report and F1-version internal follow-up workstation IDs and disjoint intervals"
+      collection_method: "Read calibrated submeters or documented power-time integration for this process; report records distinguish initial reporting from each internal follow-up interval. Record actual initial report and F1-version internal follow-up workstation IDs and disjoint intervals. Reconcile disjoint meter intervals; direct assign first, then allocate shared remainder using cp_pool; preserve actual follow-up resource keys."
+      unit: "MJ"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through finite actual settlement; retain history"
+      site_scope: "Actual performing sites and named suppliers/operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, interval map, supplier boundary and nonoverlap reconciliation"
+    - protocol_id: cp_support_electricity
+      process_id: "support"
+      flow_role: "support_electricity"
+      record_type: "foreground_record"
+      raw_fields: "cohort; meter ID; calibrated opening/closing kWh; interval; device W and hours if integrated; actual performing process; event/version; supplier inclusions; all beneficiary drivers; original Q; actual shared lighting/HVAC IDs, subtract care/lab/report submeter intervals"
+      collection_method: "Read calibrated submeters or documented power-time integration for this process; report records distinguish initial reporting from each internal follow-up interval. Record actual shared lighting/HVAC IDs, subtract care/lab/report submeter intervals. Reconcile disjoint meter intervals; direct assign first, then allocate shared remainder using cp_pool; preserve actual follow-up resource keys."
+      unit: "MJ"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through finite actual settlement; retain history"
+      site_scope: "Actual performing sites and named suppliers/operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, interval map, supplier boundary and nonoverlap reconciliation"
+    - protocol_id: cp_isoflurane
+      process_id: "care"
+      flow_role: "isoflurane_supply"
+      record_type: "foreground_record"
+      raw_fields: "batch/grade; assay; gross opening/purchase/use/unused loss/return/closing kg; historical physical consumption; original manufacturing portions/tags; unused/circuit/recovered active-mass compartments; paired transfers; actual air/non-air fate evidence; original Q"
+      collection_method: "Weigh actual stock and reconcile formulation gross mass; measure assay and species-specific circuit/recovery/fate independently; match exactly one formulation supplier. Use stock rule; active component balance cannot substitute for gross waste mass; recovered charge has no new manufacture."
+      unit: "kg"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through finite actual settlement; retain history"
+      site_scope: "Actual performing sites and named suppliers/operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Batch specification, clinical applicability, scales, assays, compartment records; unknown fate remains gap"
+    - protocol_id: cp_isoflurane_air
+      process_id: "care"
+      flow_role: "isoflurane_air"
+      record_type: "foreground_record"
+      raw_fields: "cohort; isoflurane identity; assay; sampling locations/interval; air volume and concentration or validated model operands; unused/circuit/recovery compartments; uncertainty; original Q"
+      collection_method: "Independent species-resolved atmospheric measurement/model with actual boundaries; no generic CO2 formula or default release fraction. Sum nonoverlapping actual species masses only; keep unknown/non-air fates explicit."
+      unit: "kg"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through finite actual settlement; retain history"
+      site_scope: "Actual performing sites and named suppliers/operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Species method validation and complete fate reconciliation"
+    - protocol_id: cp_tube
+      process_id: "lab"
+      flow_role: "polypropylene_tube"
+      record_type: "foreground_record"
+      raw_fields: "supplier tube-body identity; batch; actual polymer/grade; calibrated unit body mass or total kg; physical opening/receipt/use/loss/return/closing; previously consumed physical quantity; manufacturing state and original vectors; cohort; sample custody; Q"
+      collection_method: "Reconcile weighed body stock and sample custody independently; read original manufacture stage and prior postings. Apply stock rule; retained/returned nonwaste samples remain custody only until actually discarded; no waste from custody alone."
+      unit: "kg"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through finite actual settlement; retain history"
+      site_scope: "Actual performing sites and named suppliers/operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stock counts/scales, specification and historic manufacture/physical ledger"
+    - protocol_id: cp_water
+      process_id: "lab"
+      flow_role: "purified_water"
+      record_type: "foreground_record"
+      raw_fields: "grade; supplier boundary; calibrated water-meter volume or weighed kg; measured density if converting volume; interval; lab and other beneficiaries; Q"
+      collection_method: "Read calibrated water meter or scales, match supplied grade; any onsite purification energy/residues are separately collected. Use measured mass or volume times evidenced density; no electricity-meter water measurement and no assumed density."
+      unit: "kg"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through finite actual settlement; retain history"
+      site_scope: "Actual performing sites and named suppliers/operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Water calibration, density evidence when needed and supplier grade"
+    - protocol_id: cp_tube_bio_waste
+      process_id: "lab"
+      flow_role: "tube_bio_waste"
+      record_type: "foreground_record"
+      raw_fields: "original generating cohort/Q; waste designation; body gross kg excluding separately weighed contents; onsite opening; new generation; dispatch; transit opening/receipt; operator opening/completion; returns/transfers; custody identifiers; technology; version"
+      collection_method: "Weigh actual segregated body stream and follow manifests through completion; historical stored waste retains historical Q. Apply three-compartment custody rule; no supplier calls for generation output. Clean fractured-body downstream route remains unverified until actual evidence."
+      unit: "kg"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through finite actual settlement; retain history"
+      site_scope: "Actual performing sites and named suppliers/operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Scales, waste designation, matched transport/receipt/completion records; distinguish every compartment"
+    - protocol_id: cp_tube_clean_waste
+      process_id: "lab"
+      flow_role: "tube_clean_waste"
+      record_type: "foreground_record"
+      raw_fields: "original generating cohort/Q; waste designation; body gross kg excluding separately weighed contents; onsite opening; new generation; dispatch; transit opening/receipt; operator opening/completion; returns/transfers; custody identifiers; technology; version"
+      collection_method: "Weigh actual segregated body stream and follow manifests through completion; historical stored waste retains historical Q. Apply three-compartment custody rule; no supplier calls for generation output. Clean fractured-body downstream route remains unverified until actual evidence."
+      unit: "kg"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through finite actual settlement; retain history"
+      site_scope: "Actual performing sites and named suppliers/operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Scales, waste designation, matched transport/receipt/completion records; distinguish every compartment"
+    - protocol_id: cp_asset
+      process_id: "support"
+      flow_role: "ultrasound_manufacture"
+      record_type: "foreground_record"
+      raw_fields: "asset/configuration/components; original N0; original stage; finalized native history; carried physical portions; remaining native R; signed carried V; capacity C unit/history; actual draw d and beneficiaries including failed/idle; revisions; retirement responsibility; supplier reference S; original Q"
+      collection_method: "Read original manufacture and capacity/usage logs; establish measured configuration and prospective remaining service capacity without inventing default mass or life. Apply asset rule before every branch; manufacture stages are finalized, unexpanded-native or already-expanded-carried exclusively. Operating electricity is collected separately."
+      unit: "Item(s)"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through finite actual settlement; retain history"
+      site_scope: "Actual performing sites and named suppliers/operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original-stage conservation, validated finite capacity, full beneficiary history and retirement plan"
+    - protocol_id: cp_steam
+      process_id: "treatment"
+      flow_role: "tube_steam_service"
+      record_type: "foreground_record"
+      raw_fields: "original waste/cohort/Q; actual body chemistry/contaminations; supplier acceptance and authority; entry weighed kg; receipt; cycle/shredding completion IDs; completed-input S; included transport/storage/steam/electricity; exit treated-solid/condensate/air measurements; downstream recipients; prior forecasts/actual/version keys"
+      collection_method: "Verify actual supplier completion of steam autoclave and shredding, exact accepted waste and entry/exit boundary. No cycle, kill-rate, yield or downstream route default is given. Actual replaces its matched pending segment once; treated shredded polymer, condensate and air are separated supplier outputs, not proof of final disposal. Unverified downstream treatment is a gap."
+      unit: "kg"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through finite actual settlement; retain history"
+      site_scope: "Actual performing sites and named suppliers/operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Compatible waste acceptance, completed-input supplier boundary, validated completion records and exit fate evidence"
+    - protocol_id: cp_output
+      process_id: "report"
+      flow_role: "veterinary_output"
+      record_type: "foreground_record"
+      raw_fields: "contract/package ID; actual animal population/species and individual/herd basis; medical/surgical/dental/hospital/nonhospital/lab/technical/dietary stratum; service endpoint/quality; acceptance ID/date; original Q; failures/rework/idle responsibility; finite follow-up scope/deadline"
+      collection_method: "Reconcile actual service completion/acceptance against contract and clinical/service records without publishing identifying clinical data or prescribing treatment. Count accepted complete packages once; failed/incomplete work resources remain assigned to responsible outputs or disclosed unresolved."
+      unit: "Item(s)"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through finite actual settlement; retain history"
+      site_scope: "Actual performing sites and named suppliers/operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Acceptance record, case-mix strata, service scope and finite duty register"
+    - protocol_id: cp_pool
+      process_id: "support"
+      flow_role: "shared_pool_nonexchange"
+      record_type: "event_register"
+      raw_fields: "original resource pool; process meter map; direct exclusions; all beneficiaries; finite nonnegative driver; sum; responsible failed/idle cohorts; Q"
+      collection_method: "Reconcile common resource to all responsible output cohorts, with causally evidenced driver and no duplicated direct intervals"
+      unit: "event"
+      frequency: "Each pool"
+      temporal_coverage: "Actual accounting interval"
+      site_scope: "Actual shared facility"
+      aggregation_rule: "Subdivide and directly assign first. For unavoidable positive shared pools require finite nonnegative beneficiary drivers and finite positive total; use the causally evidenced driver (metered energy, occupied equipment time or measured capacity), include responsible failed/rework/idle beneficiaries and disclose sensitivity. A known-zero pool bypasses division; unknown is not zero. Resolve failed/idle burdens to actual responsible output cohorts; a zero-output intermediate account is not a final sink. No default revenue or animal-head allocation and no coproduct/avoided-treatment credit. General principles: ghg-product-2011; detailed conservation rules here are candidate authored policy."
+      quality_evidence: "Meters, beneficiary contract and responsibility audit"
+    - protocol_id: cp_followup
+      process_id: "report"
+      flow_role: "internal_event_nonexchange"
+      record_type: "event_register"
+      raw_fields: "event ID; original cohort/Q; contractual deadline; event version; matched forecast segment; pending scope; care/lab/report actual performer; cp_care_electricity/cp_lab_electricity/cp_report_electricity; actual resource row keys; incremental completion/acceptance; unique once-only settlement key"
+      collection_method: "Read actual finite contract and versioned event/resource records; own examination, lab and reporting loads remain in their actual process protocols"
+      unit: "event"
+      frequency: "Every version and completion"
+      temporal_coverage: "Original contract through finite deadline settlement"
+      site_scope: "Actual internal performers"
+      aggregation_rule: "Finite included internal follow-up is a nonexchange event register cp_followup, linked to actual performing resource protocols and original cohort/Q, contractual deadline, versions, pending scope and unique settlement keys. Internal work is never represented by purchased support sessions. Separate service extensions create separately declared outputs; no durable asset-lifetime treatment/support fraction."
+      quality_evidence: "Original contract, matched actual resource intervals, acceptance and unique key"
+  calculation_rules:
+    - id: isoflurane_fate
+      applies_to: "isoflurane_supply; isoflurane_air"
+      rule: "For each unused, circuit and recovered isoflurane active-component compartment: opening+actual inflows=actual air+actual nonair outflows+closing+explicit unresolved balance. Record every paired transfer once on each side; reconcile formulation gross mass and measured assay separately. Unknown fate is never air; recovered charge has no new manufacture. No density, assay or atmospheric release default."
+      inputs:
+        - "compartment opening"
+        - "paired inflows"
+        - "measured assay"
+        - "actual air"
+        - "actual nonair"
+        - closing
+        - "unresolved balance"
+        - "gross formulation mass"
+        - "original Q"
+      output: "Separate active-component balances and gross-formulation closure with explicit gaps"
+      source_ids:
+        - ghg-product-2011
+    - id: normalize
+      applies_to: "all"
+      rule: "For eligible unexpanded upstream product/service INPUTS only, first assign native cohort quantity, expand q_native/S with finite positive compatible supplier S and matching quality/unit/boundary, add cohort direct and carried vectors, then divide original Q once. S is distinct from signed vector V. Reference output is fixed one. Waste generation and elementary emission OUTPUTS make zero supplier calls; actual treatment is a separate input. Purchased laboratory services need a separate exact functional/basis card if used; exclude their already-included resources from internal rows."
+      inputs:
+        - "cohort native quantity"
+        - "compatible supplier reference S"
+        - "direct cohort vector"
+        - "carried cohort vector V"
+        - "original Q"
+      output: "Inventory per 1 accepted package"
+      source_ids:
+        - ghg-product-2011
+    - id: convert_electricity_mj
+      applies_to: "care_electricity; lab_electricity; report_electricity; support_electricity"
+      rule: "E_MJ=E_kWh*3.6; W*h/1000 yields kWh where power integration is evidenced. Allocate disjoint actual resource intervals before normalization."
+      inputs:
+        - "calibrated interval kWh"
+        - W
+        - hours
+        - "beneficiary driver"
+        - "original Q"
+      output: "MJ per package"
+      source_ids:
+        - ghg-product-2011
+    - id: calculate_asset_draw
+      applies_to: "ultrasound_manufacture"
+      rule: "Before EVERY branch validate finite nonnegative original N0, remaining native R, remaining capacity C and draw d; 0<=R<=N0, 0<=d<=C; reconcile original finalized/native/carried physical portions and history; every component of V must be finite signed. Valid d=0 preserves R,V,C/history without division even C=0. Positive d requires C>0. Native branch D=R*d/C, R_next=R-D; exclusive carried branch D_V=V*d/C, V_next=V-D_V; both C_next=C-d. Known-zero burden/vector bypasses division after validation but positive use still decrements capacity. Carried physical movements make no new manufacture calls. A prospective evidenced capacity revision changes C only, never N0, historical postings, R or V. Retirement settles remaining R/V to actual responsible output cohorts with conserved finite drivers; unknown beneficiaries block final settlement."
+      inputs:
+        - N0
+        - R
+        - C
+        - d
+        - V
+        - "original manufacture and capacity histories"
+        - "responsible cohorts"
+      output: "Native D or carried D_V, conserved updated accounts"
+      source_ids:
+        - ghg-product-2011
+    - id: calculate_stock_account
+      applies_to: "polypropylene_tube; isoflurane_supply"
+      rule: "Physical opening stock is based on prior physical receipts/consumption/returns/losses, not on whether manufacture was finalized or paid. Opening+receipt=use+irreversible unused loss+return+closing, with paired internal transfers separate. Tag each original manufacturing portion exclusively finalized, unexpanded native or already-expanded carried. Only actual eligible native use+irreversible loss calls its compatible whole-product supplier once; allocate carried vector portions directly once, preserving remaining vector and original histories. Previously posted portions have no new manufacture. Irreversible unused loss cannot disappear from manufacture accounting; its actual chemical/physical waste/non-air/air fate is separate. Never infer whole-product manufacture from one active ingredient or refill; match complete supplied configuration and track component and whole-product ledgers separately."
+      inputs:
+        - "physical opening"
+        - receipts
+        - use
+        - "unused loss"
+        - returns
+        - closing
+        - "original manufacture tags and vectors"
+        - Q
+      output: "Eligible native amount and separate carried vector with physical closure"
+      source_ids:
+        - ghg-product-2011
+    - id: custody
+      applies_to: "tube_bio_waste; tube_clean_waste; tube_steam_service"
+      rule: "Preserve original generating cohort and finite positive Q. Onsite closing=opening+new generation-dispatch; transit closing=opening+dispatch-receipt; operator pending closing=opening+receipt-completion. Separately record actual returns/transfers/losses. Stored opening waste is not new generation; old waste may be treated with its original Q. Receipt proves custody only. Actual completion replaces matched forecast or posts one versioned delta, never duplicate cumulative totals; do not redispatch already received material. Sample retention/return is custody until waste designation."
+      inputs:
+        - "opening onsite"
+        - "opening transit"
+        - "opening operator"
+        - "new generation"
+        - dispatch
+        - receipt
+        - completion
+        - "other actual transfers"
+        - "original Q"
+      output: "Three separate closings and original-cohort actual completed treatment"
+      source_ids:
+        - who-healthcare-waste-2024
+    - id: followup
+      applies_to: "cp_followup"
+      rule: "Finite included internal follow-up is a nonexchange event register cp_followup, linked to actual performing resource protocols and original cohort/Q, contractual deadline, versions, pending scope and unique settlement keys. Internal work is never represented by purchased support sessions. Separate service extensions create separately declared outputs; no durable asset-lifetime treatment/support fraction."
+      inputs:
+        - "event/version"
+        - "original Q"
+        - "finite deadline"
+        - "actual performing resource keys"
+        - "matched forecast segment"
+        - "incremental completion"
+        - "unique settlement key"
+      output: "Actual and explicit pending scope, no duplicate forecasts"
+      source_ids:
+        - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: complete
+      applies_to: "all"
+      requirement: "Unknown resource, fate or pending completion is not zero; extend all actual atomic routes before a complete package claim"
+      evidence: "Route screening, stock/asset/custody balances and gap list"
+    - id: function
+      applies_to: "veterinary_output"
+      requirement: "Same count alone never establishes equivalent species, herd size, care function, endpoint, quality or duration"
+      evidence: "Contract, acceptance and case-mix strata"
+    - id: identity
+      applies_to: "all"
+      requirement: "Confirm every exact chemical/formulation/grade and supplier basis; keep unresolved UUIDs and unsupported routes explicit"
+      evidence: "Actual full official identities, batch evidence and supplier completion"
+validation_rules:
+  - rule_id: validation_rule_1
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject absent qualifiers, nonfinite/nonpositive Q, negative/nonfinite physical amounts, invalid asset histories/capacities, overlapping intervals, duplicate forecast/actual settlement, unsupported supplier expansion, and unassigned failed/idle/retirement responsibility. Check all three waste compartments independently, retain original Q, and require actual technology completion. Unknown chemical/fate/route or downstream residual remains explicitly incomplete; never turn it into a default disposal, air release or clinical recommendation."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Livestock veterinary service production inventory"
+  downstream_use: "Goal/scope-compatible service procurement as secondary_dataset or background_dataset"
+  allowed_use: "Only declared animal/function/quality/duration strata and evidenced routes"
+  excluded_use: "Clinical advice; drug dose or diagnostic threshold; universal intensities; automatic farm-production LCA or avoided emissions"
+  required_metadata: "All qualifiers; original Q; method and supplier identities; capacity/stock histories; event/waste versions"
+  required_quality_disclosure: "Identity, clinical-applicability, route and fate gaps; pending duties; incomplete downstream treatment; uncertainty and measured coverage"
+  update_trigger: "Changed animal/function/route, supplier, actual finite-duty settlement, capacity revision or corrected measurement"
+data_sources:
+  - id: "un-cpc-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, pp.428–429. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "835 parent, livestock leaf and neighbouring pet/other categories/exclusion only; no LCA/clinical rules"
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), printed pp.28,31,36,42,62–63. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General service functional unit, boundary disclosure and allocation principles; detailed ledgers are candidate authored policy, not whole-standard compliance"
+  - id: "who-healthcare-waste-2024"
+    type: "official_guidance"
+    reference: "WHO Health-care waste fact sheet, 24 October 2024. https://www.who.int/en/news-room/fact-sheets/detail/health-care-waste"
+    used_for: "General waste distinctions, conditional treatment options and downstream handling needs. Human health-care/animal-testing-laboratory overview; not veterinary-specific legal authorization, cycle/efficacy or route eligibility"
+  - id: "dailymed-isoflurane-2024"
+    type: "official_guidance"
+    reference: "DailyMed Isoflurane USP veterinary label, Aspen Veterinary Resources, revised February 2024. https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=b633d67e-ea3a-409d-9da8-b97eea7bd900"
+    used_for: "Chemical/formulation identity only, no emitted fraction. Label horses/dogs and non-food-horse limitation do not authorize use in food livestock; no dose/clinical policy adopted"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:5c747187110c715cefe39f87143a05317f0a3cbb6d59526cb0d00591246ef778"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4829"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4829
+          line: 60
+          column: 1
+        end:
+          offset: 8698
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n- Include actual service resources from preparation through care, laboratory/technical work, reporting, attributable facilities/equipment, mobile provision, finite included follow-up and treatment of service-generated waste. Hospital and nonhospital, medical/surgical/dental and dietary advice are all category strata, not a universal bill of materials. Add separate atomic cards/protocols for every actual drug/formulation, anaesthetic, carrier gas, sterilant, cleaner, feed provided during service, packaging component, transport fuel/service, refrigerant, waste and emission not represented here. An absent card is an unresolved route, not zero. [ghg-product-2011]\n- Do not automatically charge animal production, feed cultivation, routine farm housing, continuing husbandry, future milk/meat/offspring production or client care beyond the finite service to this veterinary package. Include actual attributable veterinary-period resources with documented responsibility. Artificial insemination and independent husbandry are excluded; project-level consequences or avoided farm emissions need a separate justified study and counterfactual. [ghg-product-2011]\n- For eligible unexpanded upstream product/service INPUTS only, first assign native cohort quantity, expand q_native/S with finite positive compatible supplier S and matching quality/unit/boundary, add cohort direct and carried vectors, then divide original Q once. S is distinct from signed vector V. Reference output is fixed one. Waste generation and elementary emission OUTPUTS make zero supplier calls; actual treatment is a separate input. Purchased laboratory services need a separate exact functional/basis card if used; exclude their already-included resources from internal rows. [ghg-product-2011]\n- Finite included internal follow-up is a nonexchange event register cp_followup, linked to actual performing resource protocols and original cohort/Q, contractual deadline, versions, pending scope and unique settlement keys. Internal work is never represented by purchased support sessions. Separate service extensions create separately declared outputs; no durable asset-lifetime treatment/support fraction. [ghg-product-2011]\n- Preserve original generating cohort and finite positive Q. Onsite closing=opening+new generation-dispatch; transit closing=opening+dispatch-receipt; operator pending closing=opening+receipt-completion. Separately record actual returns/transfers/losses. Stored opening waste is not new generation; old waste may be treated with its original Q. Receipt proves custody only. Actual completion replaces matched forecast or posts one versioned delta, never duplicate cumulative totals; do not redispatch already received material. Sample retention/return is custody until waste designation. [ghg-product-2011]\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Original service contract/cohort; actual animal/sample custody, stock and capital history at opening |\n| starting_condition_role | Observation/collection boundary, not zero upstream burden |\n| product_classification_scope | Full livestock veterinary category; strata cannot be substituted solely because their counts match |\n| recursive_input_rule | A genuinely purchased veterinary/laboratory input has a distinct deliverable and nonoverlapping compatible supplier scope; internal work uses actual resources, never recursive reference output |\n| upstream_dataset_requirement | Match exact product/formulation/grade, unit, finite positive S, technology, geography/time and supply boundary; identities and performance remain separate |\n| disclosure | All actual routes, exclusions, gaps, pending duties, original histories, animal/client responsibilities and supplier inclusions; no universal clinical waste route or animal-production allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 296
+              line: 10
+              column: 1
+            end:
+              offset: 331
+              line: 10
+              column: 36
+          text: "# Veterinary services for livestock"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4829
+              line: 60
+              column: 1
+            end:
+              offset: 4850
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25995"
+      family: "allocation"
+      span:
+        start:
+          offset: 25995
+          line: 448
+          column: 1
+        end:
+          offset: 32138
+          line: 462
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n- Subdivide and directly assign first. For unavoidable positive shared pools require finite nonnegative beneficiary drivers and finite positive total; use the causally evidenced driver (metered energy, occupied equipment time or measured capacity), include responsible failed/rework/idle beneficiaries and disclose sensitivity. A known-zero pool bypasses division; unknown is not zero. Resolve failed/idle burdens to actual responsible output cohorts; a zero-output intermediate account is not a final sink. No default revenue or animal-head allocation and no coproduct/avoided-treatment credit. General principles: ghg-product-2011; detailed conservation rules here are candidate authored policy.\n- Before EVERY branch validate finite nonnegative original N0, remaining native R, remaining capacity C and draw d; 0<=R<=N0, 0<=d<=C; reconcile original finalized/native/carried physical portions and history; every component of V must be finite signed. Valid d=0 preserves R,V,C/history without division even C=0. Positive d requires C>0. Native branch D=R*d/C, R_next=R-D; exclusive carried branch D_V=V*d/C, V_next=V-D_V; both C_next=C-d. Known-zero burden/vector bypasses division after validation but positive use still decrements capacity. Carried physical movements make no new manufacture calls. A prospective evidenced capacity revision changes C only, never N0, historical postings, R or V. Retirement settles remaining R/V to actual responsible output cohorts with conserved finite drivers; unknown beneficiaries block final settlement.\n- Physical opening stock is based on prior physical receipts/consumption/returns/losses, not on whether manufacture was finalized or paid. Opening+receipt=use+irreversible unused loss+return+closing, with paired internal transfers separate. Tag each original manufacturing portion exclusively finalized, unexpanded native or already-expanded carried. Only actual eligible native use+irreversible loss calls its compatible whole-product supplier once; allocate carried vector portions directly once, preserving remaining vector and original histories. Previously posted portions have no new manufacture. Irreversible unused loss cannot disappear from manufacture accounting; its actual chemical/physical waste/non-air/air fate is separate. Never infer whole-product manufacture from one active ingredient or refill; match complete supplied configuration and track component and whole-product ledgers separately.\n\nSynthetic bookkeeping demonstration, not clinical or industry data. Four accepted packages of one declared identical stratum give original Q=4. Measured cohort electricity is care20 MJ, laboratory6 MJ, initial reporting4 MJ and shared support10 MJ. Synthetic event F1 has contractual deadline acceptance+7 days (example only), v0 forecast6 MJ split segments A2/B4 MJ in cp_followup; first actual2 MJ from cp_report_electricity replaces only its matched2 MJ, leaving forecast4 MJ; final incremental actual3 MJ replaces the remaining forecast4 MJ. Version v1 actual A2 MJ uses unique key F1:A:actual, with B4 MJ pending; v2 incremental B3 MJ uses F1:B:actual, closes the event and retires matched B4 forecast once. Actual supplier components are A2/5*0.5=0.2 U and B3/5*0.5=0.3 U, not purchases of follow-up sessions. Actual follow-up total5 MJ; final electricity45 MJ. These intervals do not overlap initial reporting or care. With supplier S=5 MJ and supplier vector0.5 U, electricity contributes4.5 U. U is one explicitly abstract environmental-vector component unit, not a clinical outcome or kg CO2e.\n\nA native scanner account has N0=1 Item(s), finalized manufacture0.4, native R=0.6, C=60 measured scan-minutes, d=12; D=0.12, R_next=0.48, C_next=48. Compatible supplier S=2 Item(s) and vector20 U contributes1.2 U. Alternative carried account, never added to that native account: all original manufacture was expanded to10 U; past finalized4 U plus V=6 U for the remaining physical0.6 item, native R=0, C=60, d=12 gives D_V=1.2 U and V_next=4.8 U, C_next=48, zero new manufacture. Alternative prospective revision after the native draw C48->96 preserves N0/history/R0.48; later d24 gives D0.12, R0.36, C72 and additional1.2 U. Alternative immediate retirement instead of that continued-use branch assigns residual0.48 item to documented current/past responsible cohorts with drivers1:3, giving0.12/0.36 item and1.2/3.6 U respectively; this retirement is not combined with later reuse or the base sum.\n\nFor tube-body stock original1 kg had0.2 kg physically used previously; opening is0.8 kg. All original manufacture is expanded: past2 U plus carried8 U. Current use0.10 kg and irreversible clean fracture loss0.02 kg leave0.68 kg; carried draw8*(0.12/0.8)=1.2 U, remaining6.8 U, zero native manufacture calls. Current used0.10 kg becomes newly contaminated tube-body waste; clean loss0.02 kg is a distinct waste card with downstream route gap, not air. Actual sample contents/caps are outside these body-only numbers and would require separate accounting.\n\nFor current cohort contaminated-body waste, opening zero, generation0.10 kg, dispatch0.08, receipt0.07, completion0.05 give onsite0.02, transit0.01, operator pending0.02 kg. Final increments dispatch0.02, receipt0.03, completion0.05 close each compartment to zero; do not dispatch0.10 again. Completed steam-plus-shredding supplier S=0.20 kg with vector4 U gives current0.10/0.20*4=2 U, or0.5 U per original package. Separately historical opening waste0.04 kg, original historical Q=2, with dispatch=receipt=completion0.04 kg, adds0.8 U to that historical cohort,0.4 U per historical package, with zero new generation and no current-Q reassignment. Final base current vector subtotal=(4.5+1.2+1.2+2)=8.9 U; divide Q once gives2.225 U per package. It includes base native scanner draw, not the carried alternative/revised-capacity/retirement branches. This is an incomplete resource subtotal: clean fractured-body treatment and downstream treated-solid/condensate/air routes remain explicit gaps; no whole-service impact claim, invented closure, dose or treatment efficacy follows.\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 296
+              line: 10
+              column: 1
+            end:
+              offset: 331
+              line: 10
+              column: 36
+          text: "# Veterinary services for livestock"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25995
+              line: 448
+              column: 1
+            end:
+              offset: 26035
+              line: 448
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_54208"
+      family: "validation"
+      span:
+        start:
+          offset: 54208
+          line: 505
+          column: 1
+        end:
+          offset: 54776
+          line: 509
+          column: 1
+      markdown: "## 9. Validation Rules\n\nReject absent qualifiers, nonfinite/nonpositive Q, negative/nonfinite physical amounts, invalid asset histories/capacities, overlapping intervals, duplicate forecast/actual settlement, unsupported supplier expansion, and unassigned failed/idle/retirement responsibility. Check all three waste compartments independently, retain original Q, and require actual technology completion. Unknown chemical/fate/route or downstream residual remains explicitly incomplete; never turn it into a default disposal, air release or clinical recommendation.\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 296
+              line: 10
+              column: 1
+            end:
+              offset: 331
+              line: 10
+              column: 36
+          text: "# Veterinary services for livestock"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 54208
+              line: 505
+              column: 1
+            end:
+              offset: 54230
+              line: 505
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "system_boundary_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_4829"
+      source_span:
+        start:
+          offset: 4852
+          line: 62
+          column: 1
+        end:
+          offset: 5519
+          line: 62
+          column: 668
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "system_boundary_rule_2"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_4829"
+      source_span:
+        start:
+          offset: 5520
+          line: 63
+          column: 1
+        end:
+          offset: 6013
+          line: 63
+          column: 494
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "system_boundary_rule_3"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_4829"
+      source_span:
+        start:
+          offset: 6014
+          line: 64
+          column: 1
+        end:
+          offset: 6622
+          line: 64
+          column: 609
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "system_boundary_rule_4"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_4829"
+      source_span:
+        start:
+          offset: 6623
+          line: 65
+          column: 1
+        end:
+          offset: 7051
+          line: 65
+          column: 429
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "system_boundary_rule_5"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_4829"
+      source_span:
+        start:
+          offset: 7052
+          line: 66
+          column: 1
+        end:
+          offset: 7658
+          line: 66
+          column: 607
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_25995"
+      source_span:
+        start:
+          offset: 26037
+          line: 450
+          column: 1
+        end:
+          offset: 26734
+          line: 450
+          column: 698
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_rule_2"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_25995"
+      source_span:
+        start:
+          offset: 26735
+          line: 451
+          column: 1
+        end:
+          offset: 27582
+          line: 451
+          column: 848
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_rule_3"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_25995"
+      source_span:
+        start:
+          offset: 27583
+          line: 452
+          column: 1
+        end:
+          offset: 28493
+          line: 452
+          column: 911
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_rule_4"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_25995"
+      source_span:
+        start:
+          offset: 28495
+          line: 454
+          column: 1
+        end:
+          offset: 29598
+          line: 454
+          column: 1104
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocation_rule_5"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_25995"
+      source_span:
+        start:
+          offset: 29600
+          line: 456
+          column: 1
+        end:
+          offset: 30499
+          line: 456
+          column: 900
+    - pointer: "/allocation_rules/5"
+      rule_id: "allocation_rule_6"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_25995"
+      source_span:
+        start:
+          offset: 30501
+          line: 458
+          column: 1
+        end:
+          offset: 31054
+          line: 458
+          column: 554
+    - pointer: "/allocation_rules/6"
+      rule_id: "allocation_rule_7"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_25995"
+      source_span:
+        start:
+          offset: 31056
+          line: 460
+          column: 1
+        end:
+          offset: 32136
+          line: 460
+          column: 1081
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_54208"
+      source_span:
+        start:
+          offset: 54232
+          line: 507
+          column: 1
+        end:
+          offset: 54774
+          line: 507
+          column: 543
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4829"
+      source_span:
+        start:
+          offset: 4829
+          line: 60
+          column: 1
+        end:
+          offset: 4850
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4829"
+      source_span:
+        start:
+          offset: 7686
+          line: 70
+          column: 1
+        end:
+          offset: 8696
+          line: 77
+          column: 212
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25995"
+      source_span:
+        start:
+          offset: 25995
+          line: 448
+          column: 1
+        end:
+          offset: 26035
+          line: 448
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_54208"
+      source_span:
+        start:
+          offset: 54208
+          line: 505
+          column: 1
+        end:
+          offset: 54230
+          line: 505
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:5c747187110c715cefe39f87143a05317f0a3cbb6d59526cb0d00591246ef778"
+  generated_content_sha256: "sha256:ef9d58d91591df1f05e7cf6e9bca5a49e713288780b0e7006c2d4f4947c6a4b4"

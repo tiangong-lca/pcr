@@ -1,10 +1,2153 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "73124"
-  title: "Leasing or rental services concerning computers without operator"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.leasing-or-rental-services-without-operator.leasing-or-rental-services-concerning-computers-without-operator"
+  classification_refs: "CPC 3.0 73124; exact semantic scope proposed, no acceptance implied"
+  covered_products: "Personal, enterprise, standalone CPU, input/output/storage and magnetic/optical-reader rental strata"
+  excluded_products: "Purchase loans; financial leases; operator-led processing service; primarily telecommunications equipment"
+  representative_product: "One specified qualified computer-equipment rental duty maintained for one hour"
+  production_route: "Acquire/transfer equipment; deliver; maintain qualified availability; actual operation; repair/sanitize; retrieve and retire"
+  market_state: "New or reused, provider/brand independent; serial and prior-burden evidence required"
+functional_unit:
+  what: "Qualified availability of one specified equipment duty without operator"
+  how_much: "One service item: one qualified duty maintained for one elapsed hour"
+  how_well: "Contractually specified function, capacity, compatibility and security, separately stratified"
+  how_long_or_cycle: "Exactly 1 elapsed h per service item; Q derived from observed union intervals"
+  reference_flow_link: "reference_service"
+system_boundary:
+  rules:
+    - rule_id: physical_lifecycle
+      applies_to: "all strata"
+      rule: "Include attributable physical manufacture, upstream supply, delivery/retrieval, actual use at lessor and lessee, standby/idle, maintenance/refurbishment, sanitization and terminal obligations. Payment responsibility does not determine physical boundary. No automatic zero-burden used equipment, avoided manufacture or recycling credit."
+      source_ids:
+        - ghg-product-2011
+        - jrc-computers-2018
+    - rule_id: coverage_strata
+      applies_to: "computers category"
+      rule: "Retain personal desktop/notebook/tablet, enterprise processors/server systems, independent CPUs and input/output/storage/magnetic/optical peripherals as separate function/configuration strata. Rack server, keyboard or reader are not notebook equivalents. The listed cards are concrete candidates; actual unlisted CPU/peripheral architecture, ink/toner, media, refrigerant or chemical requires its own atomic card, protocol and supplier evidence before claiming complete scope. This is a data gap, not a category exclusion."
+      source_ids:
+        - un-cpc3-2025
+        - jrc-computers-2018
+    - rule_id: future_obligations
+      applies_to: "period and lifetime"
+      rule: "Declare observed-period, completed-lifetime or prospective full-lifecycle inventory. Period activity alone cannot claim complete lifetime. Evidence future replacement, collection, sanitization and treatment obligations; allocate native lifetime obligations to all responsible beneficiaries before matching Q. Preserve forecast uncertainty and duty responsibility after contract expiry. Actual treatment replaces prior scenario or reconciles a versioned delta; never add both."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: physical_responsibility
+      applies_to: "assets and service procurement"
+      rule: "A boundary matrix assigns each physical activity once to owned assets, a purchased service or a separately disclosed customer activity. Dedicated rental operation belongs in this product study even if tenant pays electricity; unrelated customer applications, staff consumption and unrelated network services are not indiscriminately assigned. Necessary incremental activity is evidenced, and missing use data remains a gap."
+      source_ids:
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Serial-identified new or reused configured equipment with original/remaining embodied burden and responsibilities declared"
+  starting_condition_role: "Foreground custody starting point, not an upstream cutoff"
+  product_classification_scope: "Entire UN 73124 scope with non-interchangeable functional strata"
+  recursive_input_rule: "Purchased same-category subrental enters once with positive native supplier reference and explicit covered physical scope; prevent cycles and owned-asset duplication"
+  upstream_dataset_requirement: "Configuration-specific manufacture and activity suppliers with unit, geography, time, prior posting and treatment coverage"
+  disclosure: "Report included assets/components, use states, future obligations, owner/tenant allocation, scenario and all uncovered physical flows"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Qualified computer-equipment rental duty-hour service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "equipment function stratum"
+    - "exact configuration and included peripherals"
+    - "performance and compatibility"
+    - "promised duty identifier and asset links"
+    - "availability and replacement obligations"
+    - "duration and time convention"
+    - "geography and use profile"
+    - "upstream supplier boundary"
+    - "battery chemistry and pack boundary"
+    - "repair and sanitization method"
+    - "observation versus lifetime inventory"
+    - "allocation phase and terminal responsibility"
+reference_flows:
+  []
+measurement_rules:
+  - id: service_count
+    applies_to: "reference service"
+    required_property_ref:
+      name: "Number of items / Item(s)"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use reference_Q; quantity is defined duty-hour service count, not machine count, transaction or CPU-hour throughput. Fractional elapsed service items are permitted with interval evidence."
+  - id: energy_conversion
+    applies_to: "electricity"
+    required_property_ref:
+      name: "Net calorific value / MJ"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "1 kWh=3.6 MJ; electricity identity provides no grid mix/voltage/provider factor."
+  - id: configuration_mass
+    applies_to: "packs and mass flows"
+    required_property_ref:
+      name: "Mass / kg; property and unit-group UUID unresolved"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Only measured matching configuration mass converts counts; no universal machine/pack mass or chemistry assumption."
+process_map:
+  - id: assets
+    name: "Asset manufacture and capacity"
+    inclusion: "required"
+    inclusion_condition: "Actual occurrence and absence evidence for each conditional card"
+    role: "Disjoint process owner"
+    quantitative_reference: "Native B_j attributable to Q service items"
+  - id: operation
+    name: "Actual operation and facility support"
+    inclusion: "required"
+    inclusion_condition: "Actual occurrence and absence evidence for each conditional card"
+    role: "Disjoint process owner"
+    quantitative_reference: "Native B_j attributable to Q service items"
+  - id: turnaround
+    name: "Repair, refurbishment and data sanitization"
+    inclusion: "required"
+    inclusion_condition: "Actual occurrence and absence evidence for each conditional card"
+    role: "Disjoint process owner"
+    quantitative_reference: "Native B_j attributable to Q service items"
+  - id: logistics
+    name: "Delivery and retrieval"
+    inclusion: "required"
+    inclusion_condition: "Actual occurrence and absence evidence for each conditional card"
+    role: "Disjoint process owner"
+    quantitative_reference: "Native B_j attributable to Q service items"
+  - id: retirement
+    name: "Retirement, waste custody and actual treatment"
+    inclusion: "required"
+    inclusion_condition: "Actual occurrence and absence evidence for each conditional card"
+    role: "Disjoint process owner"
+    quantitative_reference: "Native B_j attributable to Q service items"
+  - id: delivery
+    name: "Qualified rental duty delivery"
+    inclusion: "required"
+    inclusion_condition: "Actual occurrence and absence evidence for each conditional card"
+    role: "Disjoint process owner"
+    quantitative_reference: "Native B_j attributable to Q service items"
+process_inventory:
+  - id: assets
+    label: "Asset manufacture and capacity"
+    inputs:
+      product:
+        - row_id: asset_desktop
+          role: "Desktop computer system unit"
+          name: "Desktop computer system unit"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Desktop stratum; disclose integrated display boundary. For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+          amount:
+            expression: "For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: asset_notebook
+          role: "Notebook computer"
+          name: "Notebook computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Portable notebook stratum. For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+          amount:
+            expression: "For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: asset_tablet
+          role: "Tablet computer"
+          name: "Tablet computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Tablet data-processing stratum. For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+          amount:
+            expression: "For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: asset_server
+          role: "Rack server"
+          name: "Rack server"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Enterprise electronic data-processing stratum; rack power and cooling boundary explicit. For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+          amount:
+            expression: "For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_server)"
+                upper: "max(H_asset_server)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_server"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_cpu
+          role: "Central processing unit module"
+          name: "Central processing unit module"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Separately rented CPU module; not CPU already contained in a server. For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+          amount:
+            expression: "For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: asset_monitor
+          role: "LCD computer monitor"
+          name: "LCD computer monitor"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Separately supplied display peripheral; identify LED or mercury backlight. For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+          amount:
+            expression: "For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: asset_keyboard
+          role: "Computer keyboard"
+          name: "Computer keyboard"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Separately supplied input peripheral. For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+          amount:
+            expression: "For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: asset_reader_optical
+          role: "Optical disc reader"
+          name: "Optical disc reader"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Optical-reading peripheral. For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+          amount:
+            expression: "For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: asset_reader_magnetic
+          role: "Magnetic stripe reader"
+          name: "Magnetic stripe reader"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Magnetic-reading peripheral. For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+          amount:
+            expression: "For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: asset_printer
+          role: "Laser computer printer"
+          name: "Laser computer printer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Computer-output peripheral; distinguish stand-alone office copying service. For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+          amount:
+            expression: "For an owned asset use native B=N0*f_open*d/C, with its original manufacture dataset and original reference quantity; apply capital_phase. Purchased subrental requires a separate configuration-specific rental-service card and protocol before adoption; never enter service quantities in this equipment-manufacture row, and exclude the same owned asset. Component rows below represent independently supplied assets, never components already in a complete-device dataset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: operation
+    label: "Actual operation and facility support"
+    inputs:
+      product:
+        - row_id: op_electricity
+          role: "Alternating current 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Mandatory quantity derivation: Meter kWh*3.6 becomes native MJ. Submeter directly; shared facility supply uses complete causal drivers once. Separate machine, turnaround and cooling meters without overlap; if supplier service already includes electricity do not repost. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q All strata when electricity is used, including customer-side operation, standby, test and attributable storage power. Meter kWh*3.6 becomes native MJ. Submeter directly; shared facility supply uses complete causal drivers once. Separate machine, turnaround and cooling meters without overlap; if supplier service already includes electricity do not repost."
+          amount:
+            expression: "Meter kWh*3.6 becomes native MJ. Submeter directly; shared facility supply uses complete causal drivers once. Separate machine, turnaround and cooling meters without overlap; if supplier service already includes electricity do not repost."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_op_electricity)"
+                upper: "max(H_op_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for op_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: op_cooling
+          role: "Purchased chilled water cooling service"
+          name: "Purchased chilled water cooling service"
+          flow_type: "product"
+          property_unit: "Cooling energy / MJ; support UUID unresolved"
+          description: "Mandatory quantity derivation: Use delivered cooling energy and supplier boundary; exclude electricity, water and plant already contained in its vector. Owned cooling equipment, refrigerants and water require specific new cards and protocols before use; these are unresolved where present. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Enterprise or other water-cooled installation actually served by external cooling. Use delivered cooling energy and supplier boundary; exclude electricity, water and plant already contained in its vector. Owned cooling equipment, refrigerants and water require specific new cards and protocols before use; these are unresolved where present."
+          amount:
+            expression: "Use delivered cooling energy and supplier boundary; exclude electricity, water and plant already contained in its vector. Owned cooling equipment, refrigerants and water require specific new cards and protocols before use; these are unresolved where present."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_op_cooling)"
+                upper: "max(H_op_cooling)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for op_cooling"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: turnaround
+    label: "Repair, refurbishment and data sanitization"
+    inputs:
+      product:
+        - row_id: part_ssd
+          role: "Solid-state data storage drive"
+          name: "Solid-state data storage drive"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Actual independently supplied replacement with matched configuration; no default replacement frequency. Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts."
+          amount:
+            expression: "Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_turnaround
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: part_ram
+          role: "Computer RAM module"
+          name: "Computer RAM module"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Actual independently supplied replacement with matched configuration; no default replacement frequency. Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts."
+          amount:
+            expression: "Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_turnaround
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: part_fan
+          role: "Computer cooling fan"
+          name: "Computer cooling fan"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Actual independently supplied replacement with matched configuration; no default replacement frequency. Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts."
+          amount:
+            expression: "Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_turnaround
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: part_psu
+          role: "Computer power supply unit"
+          name: "Computer power supply unit"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Actual independently supplied replacement with matched configuration; no default replacement frequency. Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts."
+          amount:
+            expression: "Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_turnaround
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_part_psu)"
+                upper: "max(H_part_psu)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for part_psu"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: part_display
+          role: "LED-backlit LCD replacement panel"
+          name: "LED-backlit LCD replacement panel"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Actual independently supplied replacement with matched configuration; no default replacement frequency. Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts."
+          amount:
+            expression: "Use installed/consumed child quantities plus previously unposted irreversible stock losses; retain opening-lot prior-posting state. Exclude original complete-device components and supplier-contained repair parts."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_turnaround
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: battery_lco
+          role: "Lithium cobalt oxide rechargeable computer battery pack"
+          name: "Lithium cobalt oxide rechargeable computer battery pack"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Weigh whole pack; match cells, casing, protection electronics, connectors and supplied management system to supplier reference. Count-to-mass requires actual same-pack mass; generic lithium-ion identity is insufficient. Reused posted pack is a transfer, not new manufacture. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Only verified LCO chemistry and actual whole-pack replacement; UPS only when inside declared rental function. Weigh whole pack; match cells, casing, protection electronics, connectors and supplied management system to supplier reference. Count-to-mass requires actual same-pack mass; generic lithium-ion identity is insufficient. Reused posted pack is a transfer, not new manufacture."
+          amount:
+            expression: "Weigh whole pack; match cells, casing, protection electronics, connectors and supplied management system to supplier reference. Count-to-mass requires actual same-pack mass; generic lithium-ion identity is insufficient. Reused posted pack is a transfer, not new manufacture."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_turnaround
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: battery_nmc
+          role: "Lithium nickel manganese cobalt oxide rechargeable computer battery pack"
+          name: "Lithium nickel manganese cobalt oxide rechargeable computer battery pack"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Weigh whole pack; match cells, casing, protection electronics, connectors and supplied management system to supplier reference. Count-to-mass requires actual same-pack mass; generic lithium-ion identity is insufficient. Reused posted pack is a transfer, not new manufacture. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Only verified NMC chemistry and actual whole-pack replacement; UPS only when inside declared rental function. Weigh whole pack; match cells, casing, protection electronics, connectors and supplied management system to supplier reference. Count-to-mass requires actual same-pack mass; generic lithium-ion identity is insufficient. Reused posted pack is a transfer, not new manufacture."
+          amount:
+            expression: "Weigh whole pack; match cells, casing, protection electronics, connectors and supplied management system to supplier reference. Count-to-mass requires actual same-pack mass; generic lithium-ion identity is insufficient. Reused posted pack is a transfer, not new manufacture."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_turnaround
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: battery_vrla
+          role: "Valve-regulated lead-acid UPS battery pack"
+          name: "Valve-regulated lead-acid UPS battery pack"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Weigh whole pack; match cells, casing, protection electronics, connectors and supplied management system to supplier reference. Count-to-mass requires actual same-pack mass; generic lithium-ion identity is insufficient. Reused posted pack is a transfer, not new manufacture. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Only verified VRLA chemistry and actual whole-pack replacement; UPS only when inside declared rental function. Weigh whole pack; match cells, casing, protection electronics, connectors and supplied management system to supplier reference. Count-to-mass requires actual same-pack mass; generic lithium-ion identity is insufficient. Reused posted pack is a transfer, not new manufacture."
+          amount:
+            expression: "Weigh whole pack; match cells, casing, protection electronics, connectors and supplied management system to supplier reference. Count-to-mass requires actual same-pack mass; generic lithium-ion identity is insufficient. Reused posted pack is a transfer, not new manufacture."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_turnaround
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: clean_ipa
+          role: "Isopropyl alcohol"
+          name: "Isopropyl alcohol"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Net consumed and previously unposted irreversibly discarded lot mass, with unused returns and opening/closing stock reconciled; direct evaporation belongs only to ipa_air. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Actual isopropanol cleaning; other chemicals require distinct added cards. Net consumed and previously unposted irreversibly discarded lot mass, with unused returns and opening/closing stock reconciled; direct evaporation belongs only to ipa_air."
+          amount:
+            expression: "Net consumed and previously unposted irreversibly discarded lot mass, with unused returns and opening/closing stock reconciled; direct evaporation belongs only to ipa_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_turnaround
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges: []
+        - row_id: sanitize_service
+          role: "Computer storage media sanitization service"
+          name: "Computer storage media sanitization service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Native completed media-event count includes failed attempts in the supplier or own process burden. Record overwrite, cryptographic erasure or physical destruction evidence; factory reset alone is not proof. Supplier-contained electricity/tools exclude own reposting; owned work uses measured electricity and assets instead. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Outsourced verified sanitization event; media and method compatible. Native completed media-event count includes failed attempts in the supplier or own process burden. Record overwrite, cryptographic erasure or physical destruction evidence; factory reset alone is not proof. Supplier-contained electricity/tools exclude own reposting; owned work uses measured electricity and assets instead."
+          amount:
+            expression: "Native completed media-event count includes failed attempts in the supplier or own process burden. Record overwrite, cryptographic erasure or physical destruction evidence; factory reset alone is not proof. Supplier-contained electricity/tools exclude own reposting; owned work uses measured electricity and assets instead."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_turnaround
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_sanitize_service)"
+                upper: "max(H_sanitize_service)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for sanitize_service"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: ipa_air
+          role: "Isopropyl alcohol to air"
+          name: "Isopropyl alcohol to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use measured or defensible substance balance net of retained liquid and collected waste; unresolved balance is not presumed air. One emission owner; source purchase is not a second release. Original collection and normalization context: E_attributed/Q kg per service item; no supplier expansion Actual independently evidenced foreground evaporation. Use measured or defensible substance balance net of retained liquid and collected waste; unresolved balance is not presumed air. One emission owner; source purchase is not a second release."
+          amount:
+            expression: "Use measured or defensible substance balance net of retained liquid and collected waste; unresolved balance is not presumed air. One emission owner; source purchase is not a second release."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_turnaround
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_ipa_air)"
+                upper: "max(H_ipa_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for ipa_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: logistics
+    label: "Delivery and retrieval"
+    inputs:
+      product:
+        - row_id: freight
+          role: "Road freight transport service"
+          name: "Road freight transport service"
+          flow_type: "product"
+          property_unit: "Goods transport / t km; support UUID unresolved"
+          description: "Mandatory quantity derivation: Native loaded B_loaded=sum(cargo_t*loaded_route_km) in t km. Declare whether its supplier vector covers empty return. If matching actual empty travel is already covered, post no separate empty trip. If excluded, use freight_empty_diesel_van only for matching actual empty diesel-van travel, with km reference and disjoint trip IDs; other vehicles require their own specific card. Never add empty km to loaded t km. An average empty-return allowance that cannot be reconciled to actual travel is an explicit boundary mismatch, not permission to add the same travel again. Already-attributed loaded trips bypass another share. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Actual delivery, retrieval, repair and waste transport outside other supplier boundaries. Native loaded B_loaded=sum(cargo_t*loaded_route_km) in t km. Declare whether its supplier vector covers empty return. If matching actual empty travel is already covered, post no separate empty trip. If excluded, use freight_empty_diesel_van only for matching actual empty diesel-van travel, with km reference and disjoint trip IDs; other vehicles require their own specific card. Never add empty km to loaded t km. An average empty-return allowance that cannot be reconciled to actual travel is an explicit boundary mismatch, not permission to add the same travel again. Already-attributed loaded trips bypass another share."
+          amount:
+            expression: "Native loaded B_loaded=sum(cargo_t*loaded_route_km) in t km. Declare whether its supplier vector covers empty return. If matching actual empty travel is already covered, post no separate empty trip. If excluded, use freight_empty_diesel_van only for matching actual empty diesel-van travel, with km reference and disjoint trip IDs; other vehicles require their own specific card. Never add empty km to loaded t km. An average empty-return allowance that cannot be reconciled to actual travel is an explicit boundary mismatch, not permission to add the same travel again. Already-attributed loaded trips bypass another share."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_freight)"
+                upper: "max(H_freight)"
+                unit: "t km"
+                basis: "Per reference flow, independently screened by qa_matched_records for freight"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: freight_empty_diesel_van
+          role: "Empty return transport service by diesel light commercial van"
+          name: "Empty return transport service by diesel light commercial van"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle km; support UUID unresolved"
+          description: "Mandatory quantity derivation: Conditional actual empty return by a diesel light commercial van excluded from the loaded-freight supplier boundary. Native B_empty=sum(actual_empty_km*s_target), in vehicle km; a direct/already-attributed trip uses s_target=1. For a shared trip derive s_target from complete finite nonnegative causal beneficiaries including failed/idle allocations, require positive denominator and sum shares<=1; apply it once only. Supplier R_empty>0 is in the same vehicle km and matches vehicle configuration/load state; its vector owns vehicle manufacture, diesel supply, combustion and maintenance for this empty trip, so no separate owned vehicle/fuel/emission posting. If loaded supplier already covers this empty trip this card is absent with boundary evidence. Other vehicle types need separate concrete cards. Original collection and normalization context: b_empty=B_empty/Q vehicle km per service item; expand b_empty/R_empty*V_empty once; no second share or Q Conditional actual empty return by a diesel light commercial van excluded from the loaded-freight supplier boundary. Native B_empty=sum(actual_empty_km*s_target), in vehicle km; a direct/already-attributed trip uses s_target=1. For a shared trip derive s_target from complete finite nonnegative causal beneficiaries including failed/idle allocations, require positive denominator and sum shares<=1; apply it once only. Supplier R_empty>0 is in the same vehicle km and matches vehicle configuration/load state; its vector owns vehicle manufacture, diesel supply, combustion and maintenance for this empty trip, so no separate owned vehicle/fuel/emission posting. If loaded supplier already covers this empty trip this card is absent with boundary evidence. Other vehicle types need separate concrete cards."
+          amount:
+            expression: "Conditional actual empty return by a diesel light commercial van excluded from the loaded-freight supplier boundary. Native B_empty=sum(actual_empty_km*s_target), in vehicle km; a direct/already-attributed trip uses s_target=1. For a shared trip derive s_target from complete finite nonnegative causal beneficiaries including failed/idle allocations, require positive denominator and sum shares<=1; apply it once only. Supplier R_empty>0 is in the same vehicle km and matches vehicle configuration/load state; its vector owns vehicle manufacture, diesel supply, combustion and maintenance for this empty trip, so no separate owned vehicle/fuel/emission posting. If loaded supplier already covers this empty trip this card is absent with boundary evidence. Other vehicle types need separate concrete cards."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_freight_empty_diesel_van)"
+                upper: "max(H_freight_empty_diesel_van)"
+                unit: "vehicle km"
+                basis: "Per reference flow, independently screened by qa_matched_records for freight_empty_diesel_van"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: box
+          role: "Corrugated cardboard transport box"
+          name: "Corrugated cardboard transport box"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use measured new consumed material and irreversible unposted losses; reusable box follows native capital allocation if evidenced, without charging every trip for the whole box. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Actual separately consumed protective packaging. Use measured new consumed material and irreversible unposted losses; reusable box follows native capital allocation if evidenced, without charging every trip for the whole box."
+          amount:
+            expression: "Use measured new consumed material and irreversible unposted losses; reusable box follows native capital allocation if evidenced, without charging every trip for the whole box."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_box)"
+                upper: "max(H_box)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for box"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: film
+          role: "Low-density polyethylene protective film"
+          name: "Low-density polyethylene protective film"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use measured new consumed material and irreversible unposted losses; reusable box follows native capital allocation if evidenced, without charging every trip for the whole box. Original collection and normalization context: b=B/Q native units per 1 reference service item; expand b/R*V once, no further Q Actual separately consumed protective packaging. Use measured new consumed material and irreversible unposted losses; reusable box follows native capital allocation if evidenced, without charging every trip for the whole box."
+          amount:
+            expression: "Use measured new consumed material and irreversible unposted losses; reusable box follows native capital allocation if evidenced, without charging every trip for the whole box."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_film)"
+                upper: "max(H_film)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for film"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: retirement
+    label: "Retirement, waste custody and actual treatment"
+    inputs:
+      product:
+        - row_id: treat_desktop
+          role: "Depollution and mechanical recycling of discarded desktop computer"
+          name: "Depollution and mechanical recycling of discarded desktop computer"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Original collection and normalization context: b=T_attributed/Q kg per reference service item; actual treatment expansion b/R*V once Conditional actual desktop stream; custody cut, composition and removed components explicit. No default fate.. Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+          amount:
+            expression: "Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_desktop)"
+                upper: "max(H_treat_desktop)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_desktop"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_notebook
+          role: "Depollution and mechanical recycling of discarded notebook computer"
+          name: "Depollution and mechanical recycling of discarded notebook computer"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Original collection and normalization context: b=T_attributed/Q kg per reference service item; actual treatment expansion b/R*V once Conditional actual notebook stream; custody cut, composition and removed components explicit. No default fate.. Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+          amount:
+            expression: "Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_notebook)"
+                upper: "max(H_treat_notebook)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_notebook"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_server
+          role: "Depollution and mechanical recycling of discarded rack server"
+          name: "Depollution and mechanical recycling of discarded rack server"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Original collection and normalization context: b=T_attributed/Q kg per reference service item; actual treatment expansion b/R*V once Conditional actual server stream; custody cut, composition and removed components explicit. No default fate.. Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+          amount:
+            expression: "Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_server)"
+                upper: "max(H_treat_server)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_server"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_monitor
+          role: "Manual dismantling and mechanical separation of LED-backlit LCD computer monitor"
+          name: "Manual dismantling and mechanical separation of LED-backlit LCD computer monitor"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Original collection and normalization context: b=T_attributed/Q kg per reference service item; actual treatment expansion b/R*V once Conditional actual monitor stream; custody cut, composition and removed components explicit. No default fate.. Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Conditional only when the actual provider manually removes the LED-backlit LCD panel and PCBs, then mechanically separates the remaining non-battery monitor. Native T and supplier R are kg of the same complete monitor feed at the same removal cut; exclude mercury-backlit units and any separately posted removed component mass. The treatment-service supplier owns its dismantling electricity and downstream metal refining, PCB treatment, plastic fate and LCD-panel treatment. Require actual panel/glass and liquid-crystal fate, dust, fines, rejects, wastewater and treatment-residue coverage; if not included, preserve specific missing-residue route gaps before claiming closure. Other actual technologies require separately evidenced candidates, not this route by default."
+          amount:
+            expression: "Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_monitor)"
+                upper: "max(H_treat_monitor)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_monitor"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_pcb
+          role: "Pyrometallurgical copper smelting and electrolytic refining of computer printed circuit board"
+          name: "Pyrometallurgical copper smelting and electrolytic refining of computer printed circuit board"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Original collection and normalization context: b=T_attributed/Q kg per reference service item; actual treatment expansion b/R*V once Conditional actual pcb stream; custody cut, composition and removed components explicit. No default fate.. Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Conditional only for actual accepted separated computer PCB feed entering a copper-smelter route with electrolytic refining. Native T and supplier R are kg of the same PCB grade, moisture and component-removal boundary; exclude separately removed batteries and already-posted whole-device treatment. The supplier owns downstream copper/precious-metal refining and management of smelter slag, flue dust, offgas and refining effluent/sludge. Verify final fate and emissions of these residues; uncovered hazardous dust, slag or sludge remains a specific downstream gap or separately evidenced service, not presumed harmless recovered metal. Mechanical-only or hydrometallurgical alternatives require separate evidence and candidates."
+          amount:
+            expression: "Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_pcb)"
+                upper: "max(H_treat_pcb)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_pcb"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_drive
+          role: "Physical destruction and metal recovery of magnetic hard disk drive"
+          name: "Physical destruction and metal recovery of magnetic hard disk drive"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Original collection and normalization context: b=T_attributed/Q kg per reference service item; actual treatment expansion b/R*V once Conditional actual drive stream; custody cut, composition and removed components explicit. No default fate.. Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+          amount:
+            expression: "Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_drive)"
+                upper: "max(H_treat_drive)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_drive"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_reader
+          role: "Dismantling and recycling of discarded optical disc reader"
+          name: "Dismantling and recycling of discarded optical disc reader"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Original collection and normalization context: b=T_attributed/Q kg per reference service item; actual treatment expansion b/R*V once Conditional actual reader stream; custody cut, composition and removed components explicit. No default fate.. Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+          amount:
+            expression: "Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_reader)"
+                upper: "max(H_treat_reader)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_reader"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_lco
+          role: "Hydrometallurgical recycling of lithium cobalt oxide battery pack"
+          name: "Hydrometallurgical recycling of lithium cobalt oxide battery pack"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Original collection and normalization context: b=T_attributed/Q kg per reference service item; actual treatment expansion b/R*V once Conditional actual lco stream; custody cut, composition and removed components explicit. No default fate.. Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+          amount:
+            expression: "Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_lco)"
+                upper: "max(H_treat_lco)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_lco"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_nmc
+          role: "Hydrometallurgical recycling of lithium nickel manganese cobalt oxide battery pack"
+          name: "Hydrometallurgical recycling of lithium nickel manganese cobalt oxide battery pack"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Original collection and normalization context: b=T_attributed/Q kg per reference service item; actual treatment expansion b/R*V once Conditional actual nmc stream; custody cut, composition and removed components explicit. No default fate.. Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+          amount:
+            expression: "Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_nmc)"
+                upper: "max(H_treat_nmc)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_nmc"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_vrla
+          role: "Mechanical breaking, acid neutralization and secondary lead smelting of valve-regulated lead-acid battery pack"
+          name: "Mechanical breaking, acid neutralization and secondary lead smelting of valve-regulated lead-acid battery pack"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Original collection and normalization context: b=T_attributed/Q kg per reference service item; actual treatment expansion b/R*V once Conditional actual vrla stream; custody cut, composition and removed components explicit. No default fate.. Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Conditional actual VRLA whole-pack feed to integrated breaking, captured-electrolyte neutralization and lead-bearing-fraction smelting. Native T and supplier R are kg of matching whole pack including lead plates, electrolyte, casing and any supplied electronics; if electronics are removed upstream their mass and separate treatment are excluded from this reference. The supplier owns casing recovery/disposal, neutralization salts/sludge, wastewater, lead-bearing slag and filter dust and controlled air releases through final destinations. Missing downstream lead-containing residue treatment remains a specific gap; the upstream battery supply is not a treatment credit. Different chemistry or acid-recovery/hydrometallurgical routes require separate matched candidates and evidence."
+          amount:
+            expression: "Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_vrla)"
+                upper: "max(H_treat_vrla)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_vrla"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_ipa
+          role: "Hazardous-waste incineration of spent isopropanol liquid"
+          name: "Hazardous-waste incineration of spent isopropanol liquid"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Original collection and normalization context: b=T_attributed/Q kg per reference service item; actual treatment expansion b/R*V once Conditional actual ipa stream; custody cut, composition and removed components explicit. No default fate.. Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+          amount:
+            expression: "Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_ipa)"
+                upper: "max(H_treat_ipa)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_ipa"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_cardboard
+          role: "Hydropulping and screening of discarded corrugated cardboard"
+          name: "Hydropulping and screening of discarded corrugated cardboard"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Original collection and normalization context: b=T_attributed/Q kg per reference service item; actual treatment expansion b/R*V once Conditional actual cardboard stream; custody cut, composition and removed components explicit. No default fate.. Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Conditional actual corrugated-cardboard feed to water-based hydropulping and coarse/fine screening for recovered fibre. Native T and supplier R are kg of the same as-received cardboard with measured moisture and contamination; a dry-mass reference needs measured conversion, not implicit equivalence. The supplier owns pulping electricity/water and subsequent management of plastic/tape rejects, screen rejects, dewatering sludge and process wastewater including actual final treatment. Uncovered sludge or reject disposal remains a specific route gap or separately evidenced service. Incineration, landfill or other actual recycling processes remain separate conditional candidates requiring evidence; no fibre substitution credit is automatic."
+          amount:
+            expression: "Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_cardboard)"
+                upper: "max(H_treat_cardboard)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_cardboard"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_plastic
+          role: "Controlled incineration of brominated flame-retardant ABS computer casing"
+          name: "Controlled incineration of brominated flame-retardant ABS computer casing"
+          flow_type: "product"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive. Original collection and normalization context: b=T_attributed/Q kg per reference service item; actual treatment expansion b/R*V once Conditional actual plastic stream; custody cut, composition and removed components explicit. No default fate.. Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+          amount:
+            expression: "Use actual accepted treated feed T, route/configuration/chemistry matched, not dispatch D. A full supplier vector must close downstream fractions, rejects, air and residues; uncovered actual residue requires a specific new flow and route or an explicit gap. On-site treatment instead collects its own specific inputs/emissions; never both. Pending fate is a separately tagged scenario replaced or reconciled by versioned delta when actual data arrive."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_plastic)"
+                upper: "max(H_treat_plastic)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_plastic"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_desktop
+          role: "Discarded desktop computer without removed battery"
+          name: "Discarded desktop computer without removed battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut. Original collection and normalization context: D_attributed/Q kg per service item; custody ledger only, no supplier expansion Conditional actual desktop stream; custody cut, composition and removed components explicit. No default fate.. Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+          amount:
+            expression: "Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_desktop)"
+                upper: "max(H_waste_desktop)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_desktop"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_notebook
+          role: "Discarded notebook computer without removed battery"
+          name: "Discarded notebook computer without removed battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut. Original collection and normalization context: D_attributed/Q kg per service item; custody ledger only, no supplier expansion Conditional actual notebook stream; custody cut, composition and removed components explicit. No default fate.. Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+          amount:
+            expression: "Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_notebook)"
+                upper: "max(H_waste_notebook)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_notebook"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_server
+          role: "Discarded rack server without removed battery"
+          name: "Discarded rack server without removed battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut. Original collection and normalization context: D_attributed/Q kg per service item; custody ledger only, no supplier expansion Conditional actual server stream; custody cut, composition and removed components explicit. No default fate.. Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+          amount:
+            expression: "Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_server)"
+                upper: "max(H_waste_server)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_server"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_monitor
+          role: "Discarded LED-backlit LCD computer monitor"
+          name: "Discarded LED-backlit LCD computer monitor"
+          flow_type: "waste"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut. Original collection and normalization context: D_attributed/Q kg per service item; custody ledger only, no supplier expansion Conditional actual monitor stream; custody cut, composition and removed components explicit. No default fate.. Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+          amount:
+            expression: "Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_monitor)"
+                upper: "max(H_waste_monitor)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_monitor"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_pcb
+          role: "Discarded computer printed circuit board"
+          name: "Discarded computer printed circuit board"
+          flow_type: "waste"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut. Original collection and normalization context: D_attributed/Q kg per service item; custody ledger only, no supplier expansion Conditional actual pcb stream; custody cut, composition and removed components explicit. No default fate.. Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+          amount:
+            expression: "Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_pcb)"
+                upper: "max(H_waste_pcb)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_pcb"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_drive
+          role: "Discarded magnetic hard disk drive"
+          name: "Discarded magnetic hard disk drive"
+          flow_type: "waste"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut. Original collection and normalization context: D_attributed/Q kg per service item; custody ledger only, no supplier expansion Conditional actual drive stream; custody cut, composition and removed components explicit. No default fate.. Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+          amount:
+            expression: "Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_drive)"
+                upper: "max(H_waste_drive)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_drive"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_reader
+          role: "Discarded optical disc reader"
+          name: "Discarded optical disc reader"
+          flow_type: "waste"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut. Original collection and normalization context: D_attributed/Q kg per service item; custody ledger only, no supplier expansion Conditional actual reader stream; custody cut, composition and removed components explicit. No default fate.. Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+          amount:
+            expression: "Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_reader)"
+                upper: "max(H_waste_reader)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_reader"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_lco
+          role: "Discarded lithium cobalt oxide computer battery pack"
+          name: "Discarded lithium cobalt oxide computer battery pack"
+          flow_type: "waste"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut. Original collection and normalization context: D_attributed/Q kg per service item; custody ledger only, no supplier expansion Conditional actual lco stream; custody cut, composition and removed components explicit. No default fate.. Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+          amount:
+            expression: "Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_lco)"
+                upper: "max(H_waste_lco)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_lco"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_nmc
+          role: "Discarded lithium nickel manganese cobalt oxide computer battery pack"
+          name: "Discarded lithium nickel manganese cobalt oxide computer battery pack"
+          flow_type: "waste"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut. Original collection and normalization context: D_attributed/Q kg per service item; custody ledger only, no supplier expansion Conditional actual nmc stream; custody cut, composition and removed components explicit. No default fate.. Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+          amount:
+            expression: "Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_nmc)"
+                upper: "max(H_waste_nmc)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_nmc"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_vrla
+          role: "Discarded valve-regulated lead-acid UPS battery pack"
+          name: "Discarded valve-regulated lead-acid UPS battery pack"
+          flow_type: "waste"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut. Original collection and normalization context: D_attributed/Q kg per service item; custody ledger only, no supplier expansion Conditional actual vrla stream; custody cut, composition and removed components explicit. No default fate.. Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+          amount:
+            expression: "Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_vrla)"
+                upper: "max(H_waste_vrla)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_vrla"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_ipa
+          role: "Collected spent isopropanol cleaning liquid"
+          name: "Collected spent isopropanol cleaning liquid"
+          flow_type: "waste"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut. Original collection and normalization context: D_attributed/Q kg per service item; custody ledger only, no supplier expansion Conditional actual ipa stream; custody cut, composition and removed components explicit. No default fate.. Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+          amount:
+            expression: "Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_ipa)"
+                upper: "max(H_waste_ipa)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_ipa"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_cardboard
+          role: "Discarded corrugated cardboard box"
+          name: "Discarded corrugated cardboard box"
+          flow_type: "waste"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut. Original collection and normalization context: D_attributed/Q kg per service item; custody ledger only, no supplier expansion Conditional actual cardboard stream; custody cut, composition and removed components explicit. No default fate.. Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+          amount:
+            expression: "Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_cardboard)"
+                upper: "max(H_waste_cardboard)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_cardboard"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_plastic
+          role: "Separated brominated flame-retardant ABS computer casing waste"
+          name: "Separated brominated flame-retardant ABS computer casing waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg; property and unit-group UUID unresolved"
+          description: "Mandatory quantity derivation: Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut. Original collection and normalization context: D_attributed/Q kg per service item; custody ledger only, no supplier expansion Conditional actual plastic stream; custody cut, composition and removed components explicit. No default fate.. Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+          amount:
+            expression: "Measure dispatched mass D by custody ticket; maintain generation G, opening stock S0, closing stock S1 and separate treated T. D is a ledger, not a supplier expansion. Whole-device and removed-component masses are disjoint at the selected custody cut."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+                - jrc-computers-2018
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_plastic)"
+                upper: "max(H_waste_plastic)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_plastic"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: delivery
+    label: "Qualified rental duty delivery"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_service
+          role: "Qualified computer-equipment rental duty-hour service"
+          name: "Qualified computer-equipment rental duty-hour service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: 1 Item(s) Original collection and normalization context: Q/Q=1 service Item(s); excluded from impact sum Reference output only; a service item means one qualified promised equipment duty maintained for exactly one elapsed hour. B=Q service items; normalize reference output to 1 Item(s). An item is not a physical machine or transaction. Count support establishes count only; reference product UUID remains unresolved."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: duty_union
+    applies_to: "reference service"
+    rule: "Union qualified intervals for each promised duty, clip to [start,end), then sum disjoint duties. Maintained reserved idle availability counts; unavailable, failed, cancelled-before-delivery and suspended intervals do not. A replacement may maintain the same duty but overlapping original and spare supply produces one output only. One physical asset cannot satisfy simultaneous incompatible duties; independent evidenced multiple-asset duties remain countable."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: capital_phase
+    applies_to: "owned assets"
+    rule: "N0 is original native asset quantity, not an environmental vector. Freeze residual fraction f_open and remaining capacity C together for each phase; finite N0>0, C>0, 0<=f_open<=1. Derive nonnegative beneficiary and idle drivers from actual capacity*time, with sum<=C; B_target=N0*f_open*d_target/C. Freeze or jointly revise both phase opening and capacity. Direct allocations bypass another share. At retirement residual=N0*f_open-sum(all current-phase B), including current target; reconcile previous phases separately. Life revision uses versioned restatement or conserved residual, never resetting embodied burden."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: shared_and_reuse
+    applies_to: "shared pools and reuse"
+    rule: "Subdivide first; otherwise justify physical driver and include every beneficiary, unsuccessful work and idle capacity in denominator. Zero pool bypasses division; positive pool needs complete finite nonnegative drivers and positive denominator. Money or discount is not capacity. Reused assets retain documented remaining burden/prior postings across owners; recovered output is separately described, with no presumed substitution credit."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_assets
+      process_id: "assets"
+      flow_role: "native asset quantity and capacity"
+      record_type: "asset passport and phase capacity ledger"
+      raw_fields: "asset_id, duty_ids, N0, configuration, supplier_R, supplier_boundary, prior_postings, f_open, C, raw_capacity, intervals, idle_driver, beneficiary_drivers"
+      collection_method: "Match purchase and serial records, supplier manufacture reference and capacity-time evidence; freeze each phase. Inspect second-hand transfer and prior burden records. Mandatory derivation and reconciliation before delivery: native B=N0*f_open*d/C; prior and current phases separate; supplied whole-device and separate parts mutually exclusive Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); h; dimensionless fractions"
+      frequency: "At acquisition, revision and retirement"
+      temporal_coverage: "Full asset phases including all beneficiaries and idle"
+      site_scope: "All owned and subleased equipment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Serial register, supplier original reference, complete driver denominator and conserved phase ledger"
+    - protocol_id: cp_operation
+      process_id: "operation"
+      flow_role: "operation energy and cooling"
+      record_type: "meter and duty-linked operation log"
+      raw_fields: "meter_id, kWh_open, kWh_close, state_intervals, duty_id, cooling_MJ, supplier_coverage, facility_driver_all"
+      collection_method: "Read calibrated submeter and customer use records; reconcile active, standby, off and idle states and outsourced boundaries. Mandatory derivation and reconciliation before delivery: Convert kWh*3.6; disjoint direct quantities bypass share; shared MJ use complete causal denominator once Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kWh; MJ; s"
+      frequency: "Each meter interval and boundary change"
+      temporal_coverage: "Clipped observation and declared lifetime scenario"
+      site_scope: "Lessor and lessee installations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, meter reconciliation, actual use coverage and nonoverlap matrix"
+    - protocol_id: cp_turnaround
+      process_id: "turnaround"
+      flow_role: "parts, sanitization, chemicals and releases"
+      record_type: "repair job and batch material ledger"
+      raw_fields: "job_id, asset_id, part_id, chemistry, pack_scope, child_lot_id, opening_posted_state, used_mass, unused_return, loss, closing_stock, sanitization_media, method, result, evaporation, collected_liquid"
+      collection_method: "Inspect actual repair and sanitization job records and pack labels; weigh matching lots. Separate supplier work from own inputs and independently measure release or substance balance. Mandatory derivation and reconciliation before delivery: Supply B includes unposted consumed and irreversible lost child mass; posted transfers are not new supply. Physical destruction creates matched waste, with no assumed reusable output. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); kg; media-event"
+      frequency: "Each job and stock movement"
+      temporal_coverage: "Observed jobs plus separately tagged future obligations"
+      site_scope: "Repair depot and contracted provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Job receipt, actual media result, chemistry/pack identity and lot prior-posting record"
+    - protocol_id: cp_logistics
+      process_id: "logistics"
+      flow_role: "transport and packaging"
+      record_type: "consignment and packaging consumption record"
+      raw_fields: "trip_id, asset_id, cargo_t, loaded_route_km, empty_km, empty_vehicle_configuration, supplier_empty_coverage, empty_R_vehicle_km, beneficiary_driver_all, s_target, box_kg, film_kg, reuse_cycles, prior_postings"
+      collection_method: "Read actual waybills and routes; weigh packaging and check reuse/remaining stock; identify supplier-contained logistics. Mandatory derivation and reconciliation before delivery: Loaded B=sum(cargo_t*loaded_route_km) t km. Empty B=sum(empty_km*s_target) vehicle km only when excluded from loaded supplier; expand each with its own unit-compatible R once. No km+t km addition or second share; supplier-contained empty travel is excluded from empty card. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "t km; kg; vehicle km"
+      frequency: "Each shipment and material movement"
+      temporal_coverage: "Delivery, repair, retrieval and end of life"
+      site_scope: "All actual shipment routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Waybill, route evidence, unit-compatible supplier R and packaging balance"
+    - protocol_id: cp_retirement
+      process_id: "retirement"
+      flow_role: "specific waste dispatch and treatment"
+      record_type: "waste custody and actual-treatment certificate ledger"
+      raw_fields: "waste_id, asset_id, chemistry, pack_scope, removed_components, G, S0, S1, D, T, custody_dates, route_technology, feed_grade, feed_moisture, removal_cut, supplier_R, downstream_coverage, residue_identity, residue_fate, rejects, pending_scenario_id"
+      collection_method: "Weigh dispatch and separately inspect actual acceptance/treatment evidence; check component separation, hazardous properties and downstream fate. Mandatory derivation and reconciliation before delivery: S0+G=D+S1+other separately evidenced transfers; T is independent and may relate to earlier dispatch; reconcile unexplained residual without altering measured D Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; dates"
+      frequency: "Each generation, custody and treatment event"
+      temporal_coverage: "Observation and versioned future obligation scenarios"
+      site_scope: "Depot and actual downstream provider chain"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dispatch evidence does not require treatment completion; actual treatment needs technology-specific feed/reference certificate, moisture/removal-cut reconciliation and documented final residue destinations"
+    - protocol_id: cp_delivery
+      process_id: "delivery"
+      flow_role: "qualified reference service"
+      record_type: "contract duty and asset substitution interval ledger"
+      raw_fields: "duty_id, function_stratum, configuration, performance, start, end, UTC_offset, asset_serial, substitute_serial, qualified_intervals, outages, cancellations, observation_window"
+      collection_method: "Verify contractual specification and actual eligible asset coverage; union substitution intervals and test physical asset conflicts."
+      unit: "s; h; Item(s) of defined service"
+      frequency: "Each duty state change"
+      temporal_coverage: "Half-open observation window [start,end)"
+      site_scope: "All fulfilled rental duties in declared stratum"
+      aggregation_rule: "H=sum over disjoint duties of elapsed_seconds/(3600 s/h), in h; Q=H/(1 h/service item), in service items. One service item equals one evidenced qualified duty-hour by definition, not by unit-group inference."
+      quality_evidence: "Contract, performance test, handover, outage and substitution serial records"
+  calculation_rules:
+    - id: reference_q
+      applies_to: "reference output"
+      rule: "For each promised duty compute qualified union intersection with observation window; H=sum(elapsed_seconds/(3600 s/h)) has unit h; Q=H/(1 h/service item) has unit service items. Require finite Q>0. UTC elapsed time, explicit offsets and half-open endpoints; actual dates handle leap days, no default month/year hours."
+      inputs:
+        - "duty interval records"
+        - eligibility
+        - "physical serial links"
+        - "observation window"
+      output: "Q service-item count"
+      source_ids:
+        - ghg-product-2011
+    - id: native_b
+      applies_to: "all inventory cards"
+      rule: "raw records -> native stock/unit conversion -> disjoint attribution -> B_j native total -> b_j=B_j/Q. Direct/already-attributed amounts skip another share. Apply native capital_phase to assets; no default mass or useful life. B is not expanded environmental inventory."
+      inputs:
+        - "raw quantities"
+        - "unit conversions"
+        - "complete drivers"
+        - "prior posting state"
+        - Q
+      output: "native B_j and normalized b_j"
+      source_ids:
+        - ghg-product-2011
+    - id: supplier_expansion
+      applies_to: "purchased products and actual treatment"
+      rule: "Post-Q expansion only: I_j=(B_j/Q)/R_j * V_j for a unit-compatible supplier reference R_j>0. Native whole-asset B uses original N0 and supplier V referenced to ORIGINAL complete configuration, not leased fraction size. Never feed I back into B, apply another allocation, or divide Q again."
+      inputs:
+        - "native B_j"
+        - Q
+        - "supplier R_j"
+        - "supplier vector V_j"
+        - "boundary coverage"
+      output: "expanded vector I_j per reference service item"
+      source_ids:
+        - ghg-product-2011
+    - id: typed_final_sum
+      applies_to: "study inventory"
+      rule: "I_total=sum disjoint purchased-product I_p + sum disjoint actual-treatment I_t + E_direct/Q + H_total/Q + H_normalized. E_direct is attributable elementary total without supplier expansion. H_total is inherited already-expanded attributable total matched to Q; H_normalized is already per compatible reference item and is not divided again. Unknown inherited basis remains unresolved. Waste dispatch ledger and reference output are excluded. Pending-treatment scenario is separately tagged and replaces actual treatment term, never adds to it."
+      inputs:
+        - I_p
+        - I_t
+        - E_direct
+        - H_total
+        - H_normalized
+        - Q
+        - "custody and pending tags"
+      output: "typed inventory vector per service item with explicit gaps"
+      source_ids:
+        - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_scope
+      applies_to: "all strata"
+      requirement: "Separate technology/function strata and current physical inventory; source JRC is historical personal-computer material-efficiency evidence, not full rental/all-impact proof"
+      evidence: "Manufacturer configuration, supplier original references and explicit gaps"
+    - id: dq_measure
+      applies_to: "all quantities"
+      requirement: "Trace raw records to unit conversion, disjoint attribution, B, Q and supplier R; no estimated missing values labelled measured"
+      evidence: "Calibration, phase ledger, duty coverage and stock/custody evidence"
+    - id: dq_lifetime
+      applies_to: "future and inherited data"
+      requirement: "Version future obligations and inherited vector bases; unknowns block completeness"
+      evidence: "Responsibility contracts, scenario dates, prior postings and replacement reconciliation"
+validation_rules:
+  - rule_id: identity_check
+    applies_to: "all selected flows"
+    rule: "Confirm configuration, official object and support chain before adopting UUIDs; unresolved reference product and any support field block final identity completeness. Count-property support proves neither rental identity nor time equivalence."
+    source_ids:
+      - un-cpc3-2025
+  - rule_id: quantity_check
+    applies_to: "Q and native quantities"
+    rule: "Require finite Q>0, interval/physical-asset consistency, native units, one attribution stage, phase conservation and exactly one normalization and supplier expansion. Missing Q or positive shared denominator is unresolved, never zero burden."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: waste_check
+    applies_to: "end of life"
+    rule: "Reconcile waste stock/custody and actual treatment independently. Require chemistry and full-pack agreement, selective treatment of actual hazardous components, supplier residue closure, and explicit pending fates. No double counting whole devices and removed parts or automatic recycling credit."
+    source_ids:
+      - jrc-computers-2018
+  - rule_id: completeness
+    applies_to: "study result"
+    rule: "Report accepted data, performed/skipped checks, findings and uncertainty by function stratum and time boundary. These rules are author-designed accounting controls; source methods do not establish default masses, lives, recovery rates or current law. Incomplete enterprise/peripheral supplier evidence remains review-required."
+    source_ids:
+      - un-cpc3-2025
+      - ghg-product-2011
+      - jrc-computers-2018
+published_dataset_profile:
+  dataset_role: "Configured equipment-rental service lifecycle inventory"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Study-specific sourcing and scenario modelling within same verified function/quality/duration and boundary"
+  excluded_use: "Undifferentiated comparison of notebook/server/peripheral hours; financial footprint; automatic avoided-new-production credit; current-law claim"
+  required_metadata: "equipment function stratum; exact configuration and included peripherals; performance and compatibility; promised duty identifier and asset links; availability and replacement obligations; duration and time convention; geography and use profile; upstream supplier boundary; battery chemistry and pack boundary; repair and sanitization method; observation versus lifetime inventory; allocation phase and terminal responsibility"
+  required_quality_disclosure: "Identity gaps, actual/forecast period, strata coverage, future responsibility, supplier reference and downstream residue gaps"
+  update_trigger: "Configuration/chemistry, duty quality, supplier boundary, lifetime phase, sanitization method or actual treatment changes"
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Ver.3.0 Explanatory Notes,30June2025; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Original PDF397–400: parent7312, leaf73124 and adjacent boundaries only. No physical quantities or allocation factors."
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "GHG Protocol Product Life Cycle Accounting and Reporting Standard,2011; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Original PDF29–32,64–65: function magnitude/duration/quality and subdivision/physical allocation principles only. GHG method, not complete all-impact LCA proof. PCR equations are author-designed collection controls, not source-mandated numerical formulas."
+  - id: "jrc-computers-2018"
+    type: "literature"
+    reference: "Analysis of material efficiency aspects of personal computers product group,JRC105156 January2018 DOI10.2788/89220; https://publications.jrc.ec.europa.eu/repository/bitstream/JRC105156/20180115_-_jrc_technical_report_online_v02.pdf"
+    used_for: "Original PDF1–7,11–14,18,47–48,52,55–56,65–67,111–112. Historical personal-computer repair/reuse, sanitization and component-sensitive end of life. Not current law, complete rental LCA or enterprise/peripheral inventory. No BOM, lifespan, battery composition, recovery or avoided-manufacture benefit adopted. Cited subordinate standards not independently verified."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:73a945528ffda9971ee55e07b322470dc8cca01836bc6d96cb147e8b095ce59a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4531"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4531
+          line: 63
+          column: 1
+        end:
+          offset: 7596
+          line: 85
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Serial-identified new or reused configured equipment with original/remaining embodied burden and responsibilities declared |\n| starting_condition_role | Foreground custody starting point, not an upstream cutoff |\n| product_classification_scope | Entire UN 73124 scope with non-interchangeable functional strata |\n| recursive_input_rule | Purchased same-category subrental enters once with positive native supplier reference and explicit covered physical scope; prevent cycles and owned-asset duplication |\n| upstream_dataset_requirement | Configuration-specific manufacture and activity suppliers with unit, geography, time, prior posting and treatment coverage |\n| disclosure | Report included assets/components, use states, future obligations, owner/tenant allocation, scenario and all uncovered physical flows |\n\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| physical_lifecycle | all strata | Include attributable physical manufacture, upstream supply, delivery/retrieval, actual use at lessor and lessee, standby/idle, maintenance/refurbishment, sanitization and terminal obligations. Payment responsibility does not determine physical boundary. No automatic zero-burden used equipment, avoided manufacture or recycling credit. | ghg-product-2011; jrc-computers-2018 |\n| coverage_strata | computers category | Retain personal desktop/notebook/tablet, enterprise processors/server systems, independent CPUs and input/output/storage/magnetic/optical peripherals as separate function/configuration strata. Rack server, keyboard or reader are not notebook equivalents. The listed cards are concrete candidates; actual unlisted CPU/peripheral architecture, ink/toner, media, refrigerant or chemical requires its own atomic card, protocol and supplier evidence before claiming complete scope. This is a data gap, not a category exclusion. | un-cpc3-2025; jrc-computers-2018 |\n| future_obligations | period and lifetime | Declare observed-period, completed-lifetime or prospective full-lifecycle inventory. Period activity alone cannot claim complete lifetime. Evidence future replacement, collection, sanitization and treatment obligations; allocate native lifetime obligations to all responsible beneficiaries before matching Q. Preserve forecast uncertainty and duty responsibility after contract expiry. Actual treatment replaces prior scenario or reconciles a versioned delta; never add both. | ghg-product-2011 |\n| physical_responsibility | assets and service procurement | A boundary matrix assigns each physical activity once to owned assets, a purchased service or a separately disclosed customer activity. Dedicated rental operation belongs in this product study even if tenant pays electricity; unrelated customer applications, staff consumption and unrelated network services are not indiscriminately assigned. Necessary incremental activity is evidenced, and missing use data remains a gap. | ghg-product-2011 |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 338
+              line: 10
+              column: 1
+            end:
+              offset: 404
+              line: 10
+              column: 67
+          text: "# Leasing or rental services concerning computers without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4531
+              line: 63
+              column: 1
+            end:
+              offset: 4552
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_129169"
+      family: "allocation"
+      span:
+        start:
+          offset: 129169
+          line: 1593
+          column: 1
+        end:
+          offset: 130981
+          line: 1603
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| duty_union | reference service | Union qualified intervals for each promised duty, clip to [start,end), then sum disjoint duties. Maintained reserved idle availability counts; unavailable, failed, cancelled-before-delivery and suspended intervals do not. A replacement may maintain the same duty but overlapping original and spare supply produces one output only. One physical asset cannot satisfy simultaneous incompatible duties; independent evidenced multiple-asset duties remain countable. | ghg-product-2011 |\n| capital_phase | owned assets | N0 is original native asset quantity, not an environmental vector. Freeze residual fraction f_open and remaining capacity C together for each phase; finite N0>0, C>0, 0<=f_open<=1. Derive nonnegative beneficiary and idle drivers from actual capacity*time, with sum<=C; B_target=N0*f_open*d_target/C. Freeze or jointly revise both phase opening and capacity. Direct allocations bypass another share. At retirement residual=N0*f_open-sum(all current-phase B), including current target; reconcile previous phases separately. Life revision uses versioned restatement or conserved residual, never resetting embodied burden. | ghg-product-2011 |\n| shared_and_reuse | shared pools and reuse | Subdivide first; otherwise justify physical driver and include every beneficiary, unsuccessful work and idle capacity in denominator. Zero pool bypasses division; positive pool needs complete finite nonnegative drivers and positive denominator. Money or discount is not capacity. Reused assets retain documented remaining burden/prior postings across owners; recovered output is separately described, with no presumed substitution credit. | ghg-product-2011 |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 338
+              line: 10
+              column: 1
+            end:
+              offset: 404
+              line: 10
+              column: 67
+          text: "# Leasing or rental services concerning computers without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 129169
+              line: 1593
+              column: 1
+            end:
+              offset: 129209
+              line: 1593
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_147231"
+      family: "validation"
+      span:
+        start:
+          offset: 147231
+          line: 1646
+          column: 1
+        end:
+          offset: 148700
+          line: 1657
+          column: 1
+      markdown: "## 9. Validation Rules\n\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| identity_check | all selected flows | Confirm configuration, official object and support chain before adopting UUIDs; unresolved reference product and any support field block final identity completeness. Count-property support proves neither rental identity nor time equivalence. | un-cpc3-2025 |\n| quantity_check | Q and native quantities | Require finite Q>0, interval/physical-asset consistency, native units, one attribution stage, phase conservation and exactly one normalization and supplier expansion. Missing Q or positive shared denominator is unresolved, never zero burden. | ghg-product-2011 |\n| waste_check | end of life | Reconcile waste stock/custody and actual treatment independently. Require chemistry and full-pack agreement, selective treatment of actual hazardous components, supplier residue closure, and explicit pending fates. No double counting whole devices and removed parts or automatic recycling credit. | jrc-computers-2018 |\n| completeness | study result | Report accepted data, performed/skipped checks, findings and uncertainty by function stratum and time boundary. These rules are author-designed accounting controls; source methods do not establish default masses, lives, recovery rates or current law. Incomplete enterprise/peripheral supplier evidence remains review-required. | un-cpc3-2025; ghg-product-2011; jrc-computers-2018 |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 338
+              line: 10
+              column: 1
+            end:
+              offset: 404
+              line: 10
+              column: 67
+          text: "# Leasing or rental services concerning computers without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 147231
+              line: 1646
+              column: 1
+            end:
+              offset: 147253
+              line: 1646
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "physical_lifecycle"
+      identity_kind: "explicit"
+      unit_id: "normative_4531"
+      source_span:
+        start:
+          offset: 5532
+          line: 79
+          column: 1
+        end:
+          offset: 5944
+          line: 79
+          column: 413
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "coverage_strata"
+      identity_kind: "explicit"
+      unit_id: "normative_4531"
+      source_span:
+        start:
+          offset: 5945
+          line: 80
+          column: 1
+        end:
+          offset: 6545
+          line: 80
+          column: 601
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "future_obligations"
+      identity_kind: "explicit"
+      unit_id: "normative_4531"
+      source_span:
+        start:
+          offset: 6546
+          line: 81
+          column: 1
+        end:
+          offset: 7087
+          line: 81
+          column: 542
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "physical_responsibility"
+      identity_kind: "explicit"
+      unit_id: "normative_4531"
+      source_span:
+        start:
+          offset: 7088
+          line: 82
+          column: 1
+        end:
+          offset: 7593
+          line: 82
+          column: 506
+    - pointer: "/allocation_rules/0"
+      rule_id: "duty_union"
+      identity_kind: "explicit"
+      unit_id: "normative_129169"
+      source_span:
+        start:
+          offset: 129283
+          line: 1598
+          column: 1
+        end:
+          offset: 129799
+          line: 1598
+          column: 517
+    - pointer: "/allocation_rules/1"
+      rule_id: "capital_phase"
+      identity_kind: "explicit"
+      unit_id: "normative_129169"
+      source_span:
+        start:
+          offset: 129800
+          line: 1599
+          column: 1
+        end:
+          offset: 130472
+          line: 1599
+          column: 673
+    - pointer: "/allocation_rules/2"
+      rule_id: "shared_and_reuse"
+      identity_kind: "explicit"
+      unit_id: "normative_129169"
+      source_span:
+        start:
+          offset: 130473
+          line: 1600
+          column: 1
+        end:
+          offset: 130978
+          line: 1600
+          column: 506
+    - pointer: "/validation_rules/0"
+      rule_id: "identity_check"
+      identity_kind: "explicit"
+      unit_id: "normative_147231"
+      source_span:
+        start:
+          offset: 147327
+          line: 1651
+          column: 1
+        end:
+          offset: 147625
+          line: 1651
+          column: 299
+    - pointer: "/validation_rules/1"
+      rule_id: "quantity_check"
+      identity_kind: "explicit"
+      unit_id: "normative_147231"
+      source_span:
+        start:
+          offset: 147626
+          line: 1652
+          column: 1
+        end:
+          offset: 147933
+          line: 1652
+          column: 308
+    - pointer: "/validation_rules/2"
+      rule_id: "waste_check"
+      identity_kind: "explicit"
+      unit_id: "normative_147231"
+      source_span:
+        start:
+          offset: 147934
+          line: 1653
+          column: 1
+        end:
+          offset: 148283
+          line: 1653
+          column: 350
+    - pointer: "/validation_rules/3"
+      rule_id: "completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_147231"
+      source_span:
+        start:
+          offset: 148284
+          line: 1654
+          column: 1
+        end:
+          offset: 148697
+          line: 1654
+          column: 414
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4531"
+      source_span:
+        start:
+          offset: 4531
+          line: 63
+          column: 1
+        end:
+          offset: 4552
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4531"
+      source_span:
+        start:
+          offset: 4580
+          line: 67
+          column: 1
+        end:
+          offset: 5458
+          line: 74
+          column: 151
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_129169"
+      source_span:
+        start:
+          offset: 129169
+          line: 1593
+          column: 1
+        end:
+          offset: 129209
+          line: 1593
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_147231"
+      source_span:
+        start:
+          offset: 147231
+          line: 1646
+          column: 1
+        end:
+          offset: 147253
+          line: 1646
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:73a945528ffda9971ee55e07b322470dc8cca01836bc6d96cb147e8b095ce59a"
+  generated_content_sha256: "sha256:a266d64633f542ff339905b93f1ed7bf50bd6bb1dd4603eb50f0921ff6d20f16"

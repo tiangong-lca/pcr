@@ -1,10 +1,1685 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "83115"
-  title: "Operations management consulting services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.professional-technical-and-business-services-except-research-developmen-146375cf.operations-management-consulting-services"
+  classification_refs: "CPC 3.0 83115; scope evidence, not accepted mapping authority"
+  covered_products: "All functional strata in section 1, any supplier and delivery location"
+  excluded_products: "83116 supply-chain consulting; 83117 actual BPM; distinct standalone functions identified in section 1"
+  representative_product: "Accepted operations improvement engagement with declared field/site and follow-up obligations"
+  production_route: "Scope and diagnose → analyse/design → actual assistance/test → acceptance and finite follow-up"
+  market_state: "Completed qualified consulting service; confidential client data excluded from public disclosure"
+functional_unit:
+  what: "Fulfil one defined operations-management consulting engagement and its accepted responsibility package"
+  how_much: "1 accepted engagement; batch denominator Q is the positive count of equivalent accepted engagements"
+  how_well: "Client acceptance against signed deliverables, site/plot coverage, functional tests, quality and support criteria; unresolved acceptance remains incomplete"
+  how_long_or_cycle: "Declared start/end dates, actual operating/field season, acceptance date and finite contracted follow-up end date"
+  reference_flow_link: "accepted_engagement"
+system_boundary:
+  rules:
+    - rule_id: b_responsibility
+      applies_to: "all processes"
+      rule: "Include attributable consulting resources, subcontractors, office/site/field work, experiments, rework, training, installation assistance and contracted finite follow-up. Map each actual duty to its owner and inventory; add atomic rows for real unlisted inputs. Client operations enter only when actually undertaken within this responsibility."
+      source_ids:
+        - un-cpc3-2025
+    - rule_id: b_upstream
+      applies_to: "p_advice; p_field; p_assistance; p_asset; p_close"
+      rule: "Keep native exchanges distinct from environmental vectors. Include upstream burdens once; match supplier scope and subtract no hypothetical benefits. Preserve capital and overhead completeness by declared causal allocation and sensitivity, without claiming GHG Protocol mandates all-impact capital inclusion."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: b_waste
+      applies_to: "p_field; p_assistance; p_close"
+      rule: "Generation, producer storage, dispatch, transit, operator receipt and actual treatment completion are separate events. Original generating cohorts and Q persist across periods. Pending treatment stays pending or explicitly modelled scenario, never inferred complete from receipt. Current treatment is an event duty, not a lifetime asset share."
+      source_ids:
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Signed responsibility package, opening resource/asset/stock and waste histories; not a burden-free office or farm"
+  starting_condition_role: "Foreground collection origin with disclosed upstream carried burdens"
+  product_classification_scope: "Complete 83115 functional scope with field and site duties; separate adjacent functions"
+  recursive_input_rule: "Purchased same-category advice requires a distinct supplier boundary and reference; prevent loops and duplicate foreground work"
+  upstream_dataset_requirement: "Compatible supplier data and original event histories; disclose absent background coverage rather than zero"
+  disclosure: "Delivery/acceptance and finite follow-up scope; actual versus scenario; owner/period; exclusions and all unresolved identities"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted operations management consulting engagement"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Functional strata"
+    - "supplier/client responsibility"
+    - "deliverables and acceptance"
+    - "sites/plots/season"
+    - "automation/prototype/training/trial duties"
+    - "dates and finite follow-up"
+    - "Q and equivalence"
+    - exclusions
+    - "upstream source references"
+    - "allocation/asset/stock/waste event versions"
+reference_flows:
+  []
+measurement_rules:
+  - id: service_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Q > 0 accepted equivalent engagements; every attributed native quantity x gives x/Q once. Working hours and plot hectares are drivers, not automatic output conversions."
+  - id: energy_conversion
+    applies_to: "electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Metered kWh × 3.6 = MJ before native allocation and one Q normalization; no conversion from cost without a disclosed tariff model."
+  - id: supplier_reference
+    applies_to: "compatible purchased input"
+    required_property_ref:
+      name: "Declared supplier reference property"
+      uuid: ""
+    required_unit: "Declared supplier reference unit"
+    rule: "Match function, property, unit, geography, technology and period. Under c_expand use only eligible new-input x or exclusive N-state manufacture-equivalent x_N, never physical_only or F/U trace; expand (eligible_native/R_s)V_s, then divide by Q once. R_s is positive and never assumed 1."
+process_map:
+  - id: p_advice
+    name: "Diagnosis, analysis, design and acceptance"
+    inclusion: "required"
+    inclusion_condition: "Every engagement"
+    role: "foreground"
+    quantitative_reference: "Q accepted engagements"
+  - id: p_field
+    name: "Site, plant and agricultural field assistance"
+    inclusion: "conditional"
+    inclusion_condition: "Actual site/field travel, sampling, tests or trial duties"
+    role: "foreground"
+    quantitative_reference: "Q accepted engagements"
+  - id: p_assistance
+    name: "Prototype, commissioning and hands-on training assistance"
+    inclusion: "conditional"
+    inclusion_condition: "Actual physical prototype, installation acceptance or training duties"
+    role: "foreground"
+    quantitative_reference: "Q accepted engagements"
+  - id: p_asset
+    name: "Reusable delivery equipment"
+    inclusion: "conditional"
+    inclusion_condition: "Owned/shared laptops, probes or other actual reusable equipment"
+    role: "foreground"
+    quantitative_reference: "Q accepted engagements"
+  - id: p_close
+    name: "Waste settlement and finite follow-up"
+    inclusion: "conditional"
+    inclusion_condition: "Actual generated waste or finite contractual duty"
+    role: "foreground"
+    quantitative_reference: "Q accepted engagements"
+process_inventory:
+  - id: p_advice
+    label: "Diagnosis, analysis, design and acceptance"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Allocated metered office electricity × 3.6 from kWh, divided by Q."
+          amount:
+            expression: "Allocated metered office electricity × 3.6 from kWh, divided by Q."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office_electricity
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_office_electricity)"
+                upper: "max(H_office_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for office_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: paper
+          role: "Uncoated office printing paper"
+          name: "Uncoated office printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual paper consumed/lost per Q, with stock/manufacture-posting ledger."
+          amount:
+            expression: "Actual paper consumed/lost per Q, with stock/manufacture-posting ledger. This card is physical_only x_phys_i/Q and cannot be generically supplier-expanded; The stock recognition ledger separately retains exclusive N manufacture-equivalents, U carried-unassigned vector and F historical-final trace without adding another physical input."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges: []
+        - row_id: cloud_compute
+          role: "Virtual CPU computation service"
+          name: "Virtual CPU computation service"
+          flow_type: "product"
+          property_unit: "Allocated virtual CPU capacity × duration / vCPU-hour"
+          description: "On one declared reservation/provisioning basis, sum allocated virtual CPU count n_alloc,j × interval hours Δt_j, then divide by original Q. Retain CPU class; include failed/reworked jobs and responsible reserved idle capacity. Wall-clock hours, utilized CPU time and billable vCPU-hours are distinct; reconcile billing floors/reservation rules and match the supplier basis. Different CPU classes do not imply comparable performance."
+          amount:
+            expression: "On one declared reservation/provisioning basis, sum allocated virtual CPU count n_alloc,j × interval hours Δt_j, then divide by original Q. Retain CPU class; include failed/reworked jobs and responsible reserved idle capacity. Wall-clock hours, utilized CPU time and billable vCPU-hours are distinct; reconcile billing floors/reservation rules and match the supplier basis. Different CPU classes do not imply comparable performance."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cloud_compute
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges: []
+        - row_id: specialist_advice
+          role: "Subcontracted operations-management consulting engagement"
+          name: "Subcontracted operations-management consulting engagement"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Accepted compatible subcontracted package count per Q; do not duplicate its covered staff/resources."
+          amount:
+            expression: "Accepted compatible subcontracted package count per Q; do not duplicate its covered staff/resources."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_specialist_advice
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_specialist_advice)"
+                upper: "max(H_specialist_advice)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for specialist_advice"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_engagement
+          role: "Accepted operations management consulting engagement"
+          name: "Accepted operations management consulting engagement"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Q accepted equivalent engagements / Q = 1; outstanding finite duties stay with original cohort."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_accepted_engagement
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_field
+    label: "Site, plant and agricultural field assistance"
+    inputs:
+      product:
+        - row_id: rail_travel
+          role: "Passenger transport by electric intercity rail"
+          name: "Passenger transport by electric intercity rail"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "Actual consulting passengers × route km per Q; allocate mixed-purpose travel causally."
+          amount:
+            expression: "Actual consulting passengers × route km per Q; allocate mixed-purpose travel causally."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_rail_travel
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges: []
+        - row_id: diesel
+          role: "Diesel fuel at point of use"
+          name: "Diesel fuel at point of use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Owned site-vehicle/trial equipment fuel consumed per Q; no separate fuel for supplier-covered travel."
+          amount:
+            expression: "Owned site-vehicle/trial equipment fuel consumed per Q; no separate fuel for supplier-covered travel. This card is physical_only x_phys_i/Q and cannot be generically supplier-expanded; The stock recognition ledger separately retains exclusive N manufacture-equivalents, U carried-unassigned vector and F historical-final trace without adding another physical input."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_diesel
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel)"
+                upper: "max(H_diesel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: sampling_bag
+          role: "Polyethylene soil sampling bag"
+          name: "Polyethylene soil sampling bag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual bag withdrawals consumed/lost per Q; count-to-mass only with measured lot mean and sample size."
+          amount:
+            expression: "Actual bag withdrawals consumed/lost per Q; count-to-mass only with measured lot mean and sample size. This card is physical_only x_phys_i/Q and cannot be generically supplier-expanded; The stock recognition ledger separately retains exclusive N manufacture-equivalents, U carried-unassigned vector and F historical-final trace without adding another physical input."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_sampling_bag
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_sampling_bag)"
+                upper: "max(H_sampling_bag)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for sampling_bag"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: ethanol
+          role: "Ethanol cleaning solvent"
+          name: "Ethanol cleaning solvent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual ethanol constituent mass per Q; solution mass × measured mass fraction, water separately."
+          amount:
+            expression: "Actual ethanol constituent mass per Q; solution mass × measured mass fraction, water separately. This card is physical_only x_phys_i/Q and cannot be generically supplier-expanded; The stock recognition ledger separately retains exclusive N manufacture-equivalents, U carried-unassigned vector and F historical-final trace without adding another physical input."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ethanol
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_ethanol)"
+                upper: "max(H_ethanol)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for ethanol"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cleaning_water
+          role: "Cleaning solution water"
+          name: "Water for cleaning solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual water constituent of cleaning solution and separately metered rinse water per original Q; separate potable/process qualities if present."
+          amount:
+            expression: "Actual water constituent of cleaning solution and separately metered rinse water per original Q; separate potable/process qualities if present. This card is physical_only x_phys_i/Q and cannot be generically supplier-expanded; The stock recognition ledger separately retains exclusive N manufacture-equivalents, U carried-unassigned vector and F historical-final trace without adding another physical input."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cleaning_water
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cleaning_water)"
+                upper: "max(H_cleaning_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for cleaning_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: trial_fertilizer
+          role: "Ammonium nitrate fertilizer"
+          name: "Ammonium nitrate fertilizer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual contract-responsible agronomy trial: product kg/Q; record N assay separately, no general farm allocation."
+          amount:
+            expression: "Only actual contract-responsible agronomy trial: product kg/Q; record N assay separately, no general farm allocation. This card is physical_only x_phys_i/Q and cannot be generically supplier-expanded; The stock recognition ledger separately retains exclusive N manufacture-equivalents, U carried-unassigned vector and F historical-final trace without adding another physical input."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_trial_fertilizer
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_trial_fertilizer)"
+                upper: "max(H_trial_fertilizer)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for trial_fertilizer"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: soil_test
+          role: "Laboratory soil nitrate analysis service"
+          name: "Laboratory soil nitrate analysis service"
+          flow_type: "product"
+          property_unit: "Number of items / test"
+          description: "Actual completed nitrate tests per Q; sample preparation and instruments only if outside laboratory supplier scope."
+          amount:
+            expression: "Actual completed nitrate tests per Q; sample preparation and instruments only if outside laboratory supplier scope."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_soil_test
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: pe_waste
+          role: "Waste polyethylene soil sampling bag"
+          name: "Waste polyethylene soil sampling bag"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual generated dry PE waste per original Q; contaminated adhering soil/solvent characterized separately. Generation is not dispatched or treated mass."
+          amount:
+            expression: "Actual generated dry PE waste per original Q; contaminated adhering soil/solvent characterized separately. Generation is not dispatched or treated mass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pe_waste
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_pe_waste)"
+                upper: "max(H_pe_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for pe_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: soil_waste
+          role: "Discarded contaminated soil sample"
+          name: "Discarded contaminated soil sample"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual discarded characterized soil sample per original Q; wet/dry basis and moisture measured. No default hazardous classification or route."
+          amount:
+            expression: "Actual discarded characterized soil sample per original Q; wet/dry basis and moisture measured. No default hazardous classification or route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_soil_waste
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_soil_waste)"
+                upper: "max(H_soil_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for soil_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: ethanol_liquid_waste
+          role: "Waste aqueous ethanol cleaning solution"
+          name: "Waste aqueous ethanol cleaning solution"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual discarded aqueous ethanol solution per original Q, water/ethanol/contaminant mass fractions measured; retain separate evaporated ethanol and held/recovered solution so neither water nor solvent loss vanishes."
+          amount:
+            expression: "Actual discarded aqueous ethanol solution per original Q, water/ethanol/contaminant mass fractions measured; retain separate evaporated ethanol and held/recovered solution so neither water nor solvent loss vanishes."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ethanol_liquid_waste
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_ethanol_liquid_waste)"
+                upper: "max(H_ethanol_liquid_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for ethanol_liquid_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: carbon_dioxide
+          role: "Carbon dioxide, fossil, to air"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Own diesel combustion measured CO2 or documented carbon-balance model/Q; covered supplier combustion excluded."
+          amount:
+            expression: "Own diesel combustion measured CO2 or documented carbon-balance model/Q; covered supplier combustion excluded."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_carbon_dioxide
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_carbon_dioxide)"
+                upper: "max(H_carbon_dioxide)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for carbon_dioxide"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: nitrous_oxide
+          role: "Dinitrogen monoxide to air"
+          name: "Dinitrogen monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual responsible trial N2O flux integrated over declared plot/time per Q, or qualified species-specific model; no CO2 carbon formula."
+          amount:
+            expression: "Actual responsible trial N2O flux integrated over declared plot/time per Q, or qualified species-specific model; no CO2 carbon formula."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_nitrous_oxide
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_nitrous_oxide)"
+                upper: "max(H_nitrous_oxide)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for nitrous_oxide"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: nitrate_water
+          role: "Nitrate to groundwater"
+          name: "Nitrate to groundwater"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Measured attributable nitrate concentration × drainage volume integrated per Q; distinguish nitrate from nitrate-N and background/control."
+          amount:
+            expression: "Measured attributable nitrate concentration × drainage volume integrated per Q; distinguish nitrate from nitrate-N and background/control."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_nitrate_water
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges: []
+        - row_id: ethanol_air
+          role: "Ethanol to air"
+          name: "Ethanol to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual released ethanol/Q from measured capture/recovery and solvent balance; not total purchased solvent."
+          amount:
+            expression: "Actual released ethanol/Q from measured capture/recovery and solvent balance; not total purchased solvent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ethanol_air
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges: []
+  - id: p_assistance
+    label: "Prototype, commissioning and hands-on training assistance"
+    inputs:
+      product:
+        - row_id: assistance_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual prototype fabrication/test, commissioning and hands-on training electricity per original Q, converted from kWh × 3.6; exclude amounts already in office_electricity or a supplier vector."
+          amount:
+            expression: "Actual prototype fabrication/test, commissioning and hands-on training electricity per original Q, converted from kWh × 3.6; exclude amounts already in office_electricity or a supplier vector."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assistance_electricity
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_assistance_electricity)"
+                upper: "max(H_assistance_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for assistance_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: prototype_aluminium
+          role: "Aluminium alloy sheet for a workflow prototype"
+          name: "Aluminium alloy sheet for a workflow prototype"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only if an actual responsible physical workflow/product prototype uses aluminium alloy sheet: measured sheet consumption/loss per Q, alloy and thickness specified; other actual materials receive separate cards, never a standard recipe."
+          amount:
+            expression: "Only if an actual responsible physical workflow/product prototype uses aluminium alloy sheet: measured sheet consumption/loss per Q, alloy and thickness specified; other actual materials receive separate cards, never a standard recipe. This card is physical_only x_phys_i/Q and cannot be generically supplier-expanded; The stock recognition ledger separately retains exclusive N manufacture-equivalents, U carried-unassigned vector and F historical-final trace without adding another physical input."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_prototype_aluminium
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: prototype_scrap
+          role: "Waste aluminium alloy prototype offcut"
+          name: "Waste aluminium alloy prototype offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual prototype offcut and rejected aluminium alloy waste per original Q, alloy/coating characterized; retain stock/custody and actual treatment, without automatic recycling credit."
+          amount:
+            expression: "Actual prototype offcut and rejected aluminium alloy waste per original Q, alloy/coating characterized; retain stock/custody and actual treatment, without automatic recycling credit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_prototype_scrap
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_prototype_scrap)"
+                upper: "max(H_prototype_scrap)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for prototype_scrap"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: p_asset
+    label: "Reusable delivery equipment"
+    inputs:
+      product:
+        - row_id: laptop
+          role: "Laptop computer"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Expandable native amount is E_N_i/Q Item(s) only, from a_assets unexpanded source-equivalents. Installed/used physical counts and E_U/E_F equivalents are physical_only/historical trace and nonexpandable; only V_U_i/Q carries unassigned vector once, while F stays with historical original beneficiaries/Q and adds zero current burden."
+          amount:
+            expression: "Expandable native amount is E_N_i/Q Item(s) only, from a_assets unexpanded source-equivalents. Installed/used physical counts and E_U/E_F equivalents are physical_only/historical trace and nonexpandable; only V_U_i/Q carries unassigned vector once, while F stays with historical original beneficiaries/Q and adds zero current burden."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laptop
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges: []
+        - row_id: soil_probe
+          role: "Reusable soil moisture probe"
+          name: "Reusable soil moisture probe"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Expandable native amount is E_N_i/Q Item(s) only, from a_assets unexpanded source-equivalents. Installed/used physical counts and E_U/E_F equivalents are physical_only/historical trace and nonexpandable; only V_U_i/Q carries unassigned vector once, while F stays with historical original beneficiaries/Q and adds zero current burden."
+          amount:
+            expression: "Expandable native amount is E_N_i/Q Item(s) only, from a_assets unexpanded source-equivalents. Installed/used physical counts and E_U/E_F equivalents are physical_only/historical trace and nonexpandable; only V_U_i/Q carries unassigned vector once, while F stays with historical original beneficiaries/Q and adds zero current burden."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_soil_probe
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_close
+    label: "Waste settlement and finite follow-up"
+    inputs:
+      product:
+        - row_id: pe_recycling
+          role: "Mechanical recycling service for waste polyethylene sampling bags"
+          name: "Mechanical recycling service for waste polyethylene sampling bags"
+          flow_type: "product"
+          property_unit: "Mass of waste treated / kg"
+          description: "Only verified accepted chemistry and completed mechanical route: completed kg/original Q; other actual routes need separate cards."
+          amount:
+            expression: "Only verified accepted chemistry and completed mechanical route: completed kg/original Q; other actual routes need separate cards."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pe_recycling
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_pe_recycling)"
+                upper: "max(H_pe_recycling)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for pe_recycling"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: soil_treatment
+          role: "Thermal desorption treatment service for contaminated soil"
+          name: "Thermal desorption treatment service for contaminated soil"
+          flow_type: "product"
+          property_unit: "Mass of waste treated / kg"
+          description: "Only actual characterized soil and qualified operator evidence supporting thermal desorption completion; never a generic soil disposal default. Completed kg/original Q."
+          amount:
+            expression: "Only actual characterized soil and qualified operator evidence supporting thermal desorption completion; never a generic soil disposal default. Completed kg/original Q."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_soil_treatment
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_soil_treatment)"
+                upper: "max(H_soil_treatment)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for soil_treatment"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_native
+    applies_to: "all processes"
+    rule: "First subdivide and directly assign. For an unavoidable shared event, allocate native quantity x by evidenced causal weights w_i ≥ 0 over all beneficiaries including other projects, failed work and idle capacity, with sum(w_i)=1. Preserve excluded recipients in reconciliation. Financial holdings, client revenue and forecast benefits do not measure physical input. Document fallback and sensitivity when causal allocation is unresolved."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_assets
+    applies_to: "p_asset"
+    rule: "Original acquisition N0 and compatible supplier R_s define a source event, independently of capacity. Preserve recognition state F (manufacture finally assigned to evidenced original beneficiaries/Q), U (expanded into stock but unassigned), and N (not expanded). F is immutable historical trace and cannot be charged or transferred to current beneficiaries again. For a phase, only unassigned residuals are eligible: E_U_i=E_U_rem*d_i/C_rem, E_N_i=E_N_rem*d_i/C_rem, V_U_i=B_U_rem*d_i/C_rem. Current manufacture contribution is V_U_i+(E_N_i/R_s)V_s, normalized once by original beneficiary Q; E_N_i alone is expandable. E_U and E_F equivalents and installed/used physical counts are nonexpandable trace quantities. Keep separate original/prior/opening/current/closing native-state and vector ledgers; state transfers require source-event receipts and final owner/Q. Prospectively revise only unused capacity and unassigned U/N balances; retirement assigns their residual once to evidenced original beneficiaries/Q and leaves F untouched. Physical retirement creates a separate waste-generation event with its responsible cohort/Q; manufacture weights do not automatically allocate current treatment. No invented lifetime or ordinary-advice IP-original amortization."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_stocks
+    applies_to: "p_advice; p_field; p_assistance; p_close"
+    rule: "For each lot, distinguish F finally assigned manufacture with final original beneficiary/Q and receipt; U manufacture already expanded into stock but unassigned, with carried elementary inventory vector; N manufacture not yet expanded. Physical opening+receipts=consumed+irreversible loss+external transfers+closing is reconciled within each recognition state and in total. Physical-only consumed/lost kg remain visible, including F, but are not generic supplier-expansion quantities. F retains its historical final assignment and has zero new transfer/expansion to current beneficiaries. Only U consumed/lost portions carry their unassigned vector once to current recipients; only N consumed/lost portions supply the exclusive newly expandable manufacture-equivalent x_N. Keep all closing F/U/N states and irreversible unused losses. Record recognition, quantity_role, source event, owner, prior/current final receipts and original Q; never add physical kg and manufacture-equivalent kg as two physical inputs. Apply the same distinction to source-equivalent assets. Finite future duties use actual event responsibility and original cohort/Q, never asset-lifetime fractions."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_office_electricity
+      process_id: "p_advice"
+      flow_role: "office_electricity"
+      record_type: "event ledger"
+      raw_fields: "meter start/end, kWh, site, device/room activity drivers, excluded tenants, allocation recipients; common owned fields above"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "MJ"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_paper
+      process_id: "p_advice"
+      flow_role: "paper"
+      record_type: "event ledger"
+      raw_fields: "paper lot, purchased/opening/issued/returned/lost/closing kg, prior-posted portions, carried vectors; common owned fields above; F final original beneficiary/Q and receipt, U expanded-unassigned vector, N unexpanded manufacture-equivalent, each state original/prior/opening/use/irreversible-loss/closing, quantity_role and exclusive eligible expansion quantity, current final-assignment receipt; physical quantities nonexpandable"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_cloud_compute
+      process_id: "p_advice"
+      flow_role: "cloud_compute"
+      record_type: "event ledger"
+      raw_fields: "tenant/job/allocation IDs, CPU class/region, interval start/end and hours Δt, allocated virtual CPU count n_alloc, reserved/provisioned/utilized basis, billable vCPU-hours and rounding/reservation rules, capacity ceiling and concurrent allocations, failed/rework/idle beneficiaries, supplier R_s/V_s boundary, storage/network separate; common owned fields above"
+      collection_method: "Integrate n_alloc×Δt from allocation logs per nonoverlapping resource interval, reconcile concurrent job allocations to reserved capacity and bill differences; separate CPU classes. Collect and normalize under c_cpu_capacity"
+      unit: "vCPU-hour"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_specialist_advice
+      process_id: "p_advice"
+      flow_role: "specialist_advice"
+      record_type: "event ledger"
+      raw_fields: "subcontract ID, deliverables, accepted count, scope overlap, supplier reference and excluded resources; common owned fields above"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "Item(s)"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_accepted_engagement
+      process_id: "p_advice"
+      flow_role: "accepted_engagement"
+      record_type: "event ledger"
+      raw_fields: "signed responsibility/acceptance, dates, functional strata, sites/plots/season, Q, equivalence, future duties; common owned fields above"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "Item(s)"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_rail_travel
+      process_id: "p_field"
+      flow_role: "rail_travel"
+      record_type: "event ledger"
+      raw_fields: "ticket, traveller, route km, purpose, shared beneficiaries, supplier included electricity; common owned fields above"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "passenger-km"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_diesel
+      process_id: "p_field"
+      flow_role: "diesel"
+      record_type: "event ledger"
+      raw_fields: "fuel lot kg or volume/density/temperature, tank opening/closing, transfers, vehicle/work logs, prior posting; common owned fields above; F final original beneficiary/Q and receipt, U expanded-unassigned vector, N unexpanded manufacture-equivalent, each state original/prior/opening/use/irreversible-loss/closing, quantity_role and exclusive eligible expansion quantity, current final-assignment receipt; physical quantities nonexpandable"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_sampling_bag
+      process_id: "p_field"
+      flow_role: "sampling_bag"
+      record_type: "event ledger"
+      raw_fields: "bag lot, resin specification, count, measured tare mass/sample size, stock movements and posting; common owned fields above; F final original beneficiary/Q and receipt, U expanded-unassigned vector, N unexpanded manufacture-equivalent, each state original/prior/opening/use/irreversible-loss/closing, quantity_role and exclusive eligible expansion quantity, current final-assignment receipt; physical quantities nonexpandable"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_ethanol
+      process_id: "p_field"
+      flow_role: "ethanol"
+      record_type: "event ledger"
+      raw_fields: "solvent lot, solution kg, assay mass fraction, use/return/loss, cleaning task and safety sheet; common owned fields above; F final original beneficiary/Q and receipt, U expanded-unassigned vector, N unexpanded manufacture-equivalent, each state original/prior/opening/use/irreversible-loss/closing, quantity_role and exclusive eligible expansion quantity, current final-assignment receipt; physical quantities nonexpandable"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_trial_fertilizer
+      process_id: "p_field"
+      flow_role: "trial_fertilizer"
+      record_type: "event ledger"
+      raw_fields: "trial/plot/season, lot/product kg, N fraction, application dates, control plots, responsibility; common owned fields above; F final original beneficiary/Q and receipt, U expanded-unassigned vector, N unexpanded manufacture-equivalent, each state original/prior/opening/use/irreversible-loss/closing, quantity_role and exclusive eligible expansion quantity, current final-assignment receipt; physical quantities nonexpandable"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_soil_test
+      process_id: "p_field"
+      flow_role: "soil_test"
+      record_type: "event ledger"
+      raw_fields: "sample chain, test method/matrix, laboratory acceptance, test count, R_s/V_s coverage; common owned fields above"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "test"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_carbon_dioxide
+      process_id: "p_field"
+      flow_role: "carbon_dioxide"
+      record_type: "event ledger"
+      raw_fields: "fuel kg, carbon fraction, oxidation fraction, retained/unburned carbon, exhaust measurement, source-specific model; common owned fields above Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence."
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records Reconcile source-specific releases with the net total on the same boundary."
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_nitrous_oxide
+      process_id: "p_field"
+      flow_role: "nitrous_oxide"
+      record_type: "event ledger"
+      raw_fields: "plot/control area, chamber flux and time series, soil/weather/management, N2O versus N2O-N, uncertainty; common owned fields above"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_nitrate_water
+      process_id: "p_field"
+      flow_role: "nitrate_water"
+      record_type: "event ledger"
+      raw_fields: "plot, drainage route/volume, nitrate assay species/unit, sampling dates, background, responsibility; common owned fields above"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_ethanol_air
+      process_id: "p_field"
+      flow_role: "ethanol_air"
+      record_type: "event ledger"
+      raw_fields: "ethanol input/return/recovery, liquid waste, retained solvent, ventilation/capture, direct measurements; common owned fields above"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_pe_waste
+      process_id: "p_field"
+      flow_role: "pe_waste"
+      record_type: "event ledger"
+      raw_fields: "generator event/cohort/Q, bag dry mass, contamination, generated/opening/stored/dispatched/closing quantities; common owned fields above; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_soil_waste
+      process_id: "p_field"
+      flow_role: "soil_waste"
+      record_type: "event ledger"
+      raw_fields: "sample provenance, wet/dry mass, moisture, contaminant tests, retained/returned/discarded mass, custody; common owned fields above; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_laptop
+      process_id: "p_asset"
+      flow_role: "laptop"
+      record_type: "event ledger"
+      raw_fields: "asset/lot, original N0, supplier R_s/V_s, B0, prior postings, capacity phases/use/remaining, idle/failed beneficiaries, retirement; common owned fields above; F final original beneficiary/Q and receipt, U expanded-unassigned vector, N unexpanded manufacture-equivalent, each state original/prior/opening/use/irreversible-loss/closing, quantity_role and exclusive eligible expansion quantity, current final-assignment receipt; physical quantities nonexpandable"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "Item(s)"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_soil_probe
+      process_id: "p_asset"
+      flow_role: "soil_probe"
+      record_type: "event ledger"
+      raw_fields: "serial/lot, actual purchase count, calibrations, original supplier reference, prior/opening/current/closing burden and capacity, retirement; common owned fields above; F final original beneficiary/Q and receipt, U expanded-unassigned vector, N unexpanded manufacture-equivalent, each state original/prior/opening/use/irreversible-loss/closing, quantity_role and exclusive eligible expansion quantity, current final-assignment receipt; physical quantities nonexpandable"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      unit: "Item(s)"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_pe_recycling
+      process_id: "p_close"
+      flow_role: "pe_recycling"
+      record_type: "event ledger"
+      raw_fields: "original generator/cohort/Q, producer/transit/operator intervals and stocks, receipt/completion weights, route/operator evidence, supplier R_s/V_s, pending/scenario/prior versions; common owned fields above; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_soil_treatment
+      process_id: "p_close"
+      flow_role: "soil_treatment"
+      record_type: "event ledger"
+      raw_fields: "soil chemistry/moisture, operator/permit/technology, receipt and actual completion, generating Q, transit/operator stocks, auxiliary input and transformation evidence, supplier coverage; common owned fields above; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit basis; responsibility and completeness review"
+    - protocol_id: cp_cleaning_water
+      process_id: "p_field"
+      flow_role: "cleaning_water"
+      record_type: "event ledger"
+      raw_fields: "solution lot/mass, measured water fraction, separately metered rinse input, losses, wastewater and solution stock; common owned fields above; F final original beneficiary/Q and receipt, U expanded-unassigned vector, N unexpanded manufacture-equivalent, each state original/prior/opening/use/irreversible-loss/closing, quantity_role and exclusive eligible expansion quantity, current final-assignment receipt; physical quantities nonexpandable"
+      collection_method: "Weigh solution and assay fraction, meter rinse water, reconcile losses and wastewater by event"
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration and stock balance"
+    - protocol_id: cp_assistance_electricity
+      process_id: "p_assistance"
+      flow_role: "assistance_electricity"
+      record_type: "event ledger"
+      raw_fields: "deliverable/prototype revision, exact bill of material, training attendance/sessions, equipment installation/test log, client-hosted meters, kWh, rejected/reworked runs, meter overlap and allocation; common owned fields above"
+      collection_method: "Reconcile bills, weighing, submeter and signed trial/training/installation records, original event and opening/current/closing ledgers"
+      unit: "MJ"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit; boundary completeness and custody reconciliation"
+    - protocol_id: cp_prototype_aluminium
+      process_id: "p_assistance"
+      flow_role: "prototype_aluminium"
+      record_type: "event ledger"
+      raw_fields: "prototype ID/revision, alloy/temper/thickness, lot, purchased/opening/issued/returned/lost/closing kg, prior manufacture posting/carried vector, test failures and rework; common owned fields above; F final original beneficiary/Q and receipt, U expanded-unassigned vector, N unexpanded manufacture-equivalent, each state original/prior/opening/use/irreversible-loss/closing, quantity_role and exclusive eligible expansion quantity, current final-assignment receipt; physical quantities nonexpandable"
+      collection_method: "Reconcile bills, weighing, submeter and signed trial/training/installation records, original event and opening/current/closing ledgers"
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit; boundary completeness and custody reconciliation"
+    - protocol_id: cp_prototype_scrap
+      process_id: "p_assistance"
+      flow_role: "prototype_scrap"
+      record_type: "event ledger"
+      raw_fields: "prototype/lot/alloy, sheet-to-product/offcut/loss balance, waste generation, producer/transit/operator stocks and intervals, dispatch/receipt/completion, original Q, route evidence; common owned fields above; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Reconcile bills, weighing, submeter and signed trial/training/installation records, original event and opening/current/closing ledgers For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit; boundary completeness and custody reconciliation"
+    - protocol_id: cp_ethanol_liquid_waste
+      process_id: "p_field"
+      flow_role: "ethanol_liquid_waste"
+      record_type: "event ledger"
+      raw_fields: "solution lot, ethanol/water/contaminants, input/opening/held/recovered/evaporated/discarded/closing mass, original generating event/Q, waste custody and actual route; common owned fields above; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Reconcile bills, weighing, submeter and signed trial/training/installation records, original event and opening/current/closing ledgers For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
+      unit: "kg"
+      frequency: "each event; monthly close"
+      temporal_coverage: "full original contract and later settlement intervals"
+      site_scope: "actual supplier/client sites and plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source record hash; calibration/unit; boundary completeness and custody reconciliation"
+    - protocol_id: cp_finite_followup
+      process_id: "p_close"
+      flow_role: "finite_followup_duties"
+      record_type: "finite non-waste duty register with resource links"
+      raw_fields: "duty ID/unique settlement key, original contract/cohort/Q, owner, due/actual dates and interval, pending/completed status, scenario/prior version and posting, performing process ID, atomic row and protocol IDs, native resource quantity/unit and source-event ID, already-counted routine-row flag/overlap, replacement-or-delta receipt, remaining duty and evidence hash"
+      collection_method: "Reconcile each contractual follow-up promise, actual work order/acceptance and performing-process meters; reference the same office/field/cloud atomic resource events without copying them; replace scenario or settle one delta by unique key"
+      unit: "duty event"
+      frequency: "each duty/performance event; monthly and completion close"
+      temporal_coverage: "original contract and every due/performance/settlement interval"
+      site_scope: "actual owners and performing sites/plots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "signed duty/completion evidence, resource-event deduplication, original Q, versions and remaining-duty review"
+  calculation_rules:
+    - id: c_expand
+      applies_to: "compatible purchased inputs"
+      rule: "For a compatible new purchased service/input, allocate native x_i=w_i*x. For stocked consumables or source-equivalent assets, use only the exclusive N-state manufacture-equivalent x_N_i, never the physical-only x_phys_i, U trace or F trace. Newly expanded elementary inventory=(eligible_native_i/R_s)*V_s; add only eligible carried-unassigned V_U_i, then divide by Q once. Match vector components by elementary species/origin, compartment and unit, componentwise; an impact indicator such as kg CO2e is not an elementary exchange. Characterization is a separate operation with disclosed method/version/time horizon. Waste/output/direct emission has no supplier multiplier; direct emissions add only to matching uncharacterized components when their supplier coverage is disjoint."
+      inputs:
+        - "native x"
+        - weights
+        - "supplier R_s and vector V_s"
+        - Q
+      output: "native exchange and separate environmental vector"
+      source_ids:
+        - ghg-product-2011
+    - id: c_asset
+      applies_to: "p_asset"
+      rule: "Per phase retain E_F historical-final separately; E_U_i=E_U_rem*d_i/C_rem and E_N_i=E_N_rem*d_i/C_rem; V_U_i=B_U_rem*d_i/C_rem. Newly expanded amount=E_N_i only, carried contribution=V_U_i only; F contributes zero new current burden. Each U/N state opening equals assigned plus closing, and the native source-event E0 equals all final-assigned traces plus remaining U/N equivalents. Apply a_assets to prospective revision and residual retirement; do not expand installed counts or U/F equivalents."
+      inputs:
+        - N0
+        - R_s
+        - V_s
+        - B0
+        - "prior burden"
+        - "capacity history"
+        - d_i
+        - "original Q"
+      output: "conserved source-event shares"
+      source_ids:
+        - ghg-product-2011
+    - id: c_stock
+      applies_to: "paper; diesel; sampling_bag; ethanol; cleaning_water; trial_fertilizer; prototype_aluminium"
+      rule: "For each consumed/lost portion reconcile x_phys=x_F+x_U+x_N. Native physical card=x_phys_i/Q and is physical_only, never automatically expanded. Separate exclusive newly expandable x_N_i/Q and carried-unassigned V_U_i/Q; current manufacture contribution=((x_N_i/R_s)*V_s+V_U_i)/Q. F manufacture stays finally assigned to historical original beneficiaries/Q and adds zero current burden. Preserve separate F/U/N opening, used/lost, closing and final-assignment receipts; no physical double input. Mixed solutions retain water/constituents separately."
+      inputs:
+        - "lot physical and posting ledgers"
+      output: "physical quantity; unposted manufacture and carried vector"
+      source_ids:
+        - ghg-product-2011
+    - id: c_emission
+      applies_to: "carbon_dioxide; nitrous_oxide; nitrate_water; ethanol_air"
+      rule: "CO2 carbon model: fuel mass*carbon fraction*oxidized fraction*44/12 with retained carbon reconciled. N2O uses species flux integral; N2O-N converts by 44/28 only when assay basis is N. Nitrate uses concentration*water volume; nitrate-N converts by 62/14 only when assay basis is N. Ethanol follows compound mass balance. Each result divided by Q once; no universal factor. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
+      inputs:
+        - "species measurements"
+        - units
+        - routes
+        - interval
+        - controls
+      output: "species-specific elementary kg/Q"
+      source_ids:
+        - ghg-product-2011
+    - id: c_custody
+      applies_to: "pe_waste; soil_waste; ethanol_liquid_waste; prototype_scrap; p_close"
+      rule: "For each original waste lot keep its generating cohort and original finite positive Q, one common interval [t0,t1) and a declared compatible material/moisture/input basis. G_store, T_transit and O_pending are mutually exclusive generator, transit and operator-pending states. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Every direct transfer, rejection, return and pre-completion loss has dated event IDs and an explicit direction: an operator return via transit is O other_out/T other_in, then T return_received_G/G return_received_G. A direct operator-to-generator return uses O other_out/G other_in instead; direct generator-to-operator delivery uses G other_out/O other_in. A dedicated dispatch, receipt or return_received_G event is never repeated in other_in/other_out. Split other_out into paired internal transfers, actual boundary exits and independently evidenced pre-completion losses with specific fate and continuing responsibility. Cancel paired internal legs only once before summing: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Gross repeated dispatch/receipt is not new generation or completion. Stocks and actual flows are finite nonnegative; retain signed unexplained residuals as blocking gaps, not inferred air, completed input or balancing quantities. completed_input is actual original input whose specifically named operation completed, not receipt, pretreatment loss or recovered-product yield. If partial processing changes physical composition, keep O_pending in evidenced original-input status equivalents including unfinished process portions, separately from measured physical stocks; an unresolved conversion blocks reconciliation. Separately reconcile the actual treatment process: physical opening stock+actual feed+auxiliary water+each other material input=physical closing stock+products+residues+species-specific releases/losses, on matched mass/constituent/moisture bases; energy retains its own units. Process feed can differ from completed input during the interval. Treatment products, residues and releases are not additional pre-completion losses or second deductions from pending status, and supplier-covered releases are not posted twice. Omitting openings requires an evidenced zero-opening lot origin over the whole cumulative interval; simple forward-only equations additionally require no reverse/other flows. Retain original Q through custody, scenario replacement and any transferred follow-on duties; successive downstream stages cannot multiply completion of the same named operation. Keep actual and pending/scenario states separate; actual evidence replaces its matched forecast or posts one delta, never adds both. Only evidenced completion calls a compatible treatment supplier using its own positive compatible reference quantity, then normalizes once by original Q."
+      inputs:
+        - "cohort/Q"
+        - "interval and stage-specific custody"
+        - "auxiliary/transformation records"
+        - "original lot/Q"
+        - "common interval and material/moisture/input basis"
+        - "G/T/O openings and closings"
+        - generation
+        - dispatch_G
+        - receipt_O
+        - return_received_G
+        - "each directed other_in/out with event/counterparty IDs"
+        - "internal/external classification"
+        - "pre-completion loss and evidenced fate"
+        - "actual completion"
+        - "process feed/stocks/auxiliary inputs and outputs"
+        - "original-input conversion"
+        - "unresolved residual"
+      output: "actual completed treatment versus pending mass"
+      source_ids:
+        - ghg-product-2011
+    - id: c_duty
+      applies_to: "p_close; accepted_engagement"
+      rule: "p_close owns non-waste cp_finite_followup: one duty ID and settlement key bind original cohort/Q, owner, due/actual dates, performing process, linked atomic row/protocol/source-event IDs and quantities/units, pending/completed state, scenario/prior version and prior posting. A linked event already counted in a routine office/field/cloud row is reused by reference, not entered again. Actual completion replaces the prior scenario or posts one versioned actual-minus-prior delta to the original cohort; unresolved remaining duties stay pending, not zero. Waste generation/treatment retains its separate existing custody/event protocols and original Q; no generic follow-up exchange or lifetime fraction is created."
+      inputs:
+        - "duty ID"
+        - "original Q"
+        - owner
+        - interval
+        - version
+        - "prior/actual posting"
+        - "remaining duty"
+      output: "unique historical settlement"
+      source_ids:
+        - ghg-product-2011
+    - id: c_cpu_capacity
+      applies_to: "cloud_compute"
+      rule: "For one CPU class and compatible measurement basis x_CPU=sum(n_alloc,j*Δt_j), divided by original Q once. Avoid overlapping allocation IDs and reconcile concurrent totals to resource capacity; retain failed/reworked/responsible idle allocations. Reconcile wall-clock, reserved capacity-time, utilized CPU time and billing floors separately; neither interchangeable bases nor cross-class performance are inferred"
+      inputs:
+        - "allocated count"
+        - "resource interval hours"
+        - "CPU class/basis"
+        - "failed/rework logs"
+        - "billing rules"
+        - Q
+      output: "verified vCPU-hour/Q capacity-time"
+      source_ids:
+        - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_scope
+      applies_to: "all processes"
+      requirement: "Reconcile accepted duty package, full functional strata and inventory; no office-only shortcut for field responsibility."
+      evidence: "contract, acceptance, coverage/exclusion register"
+    - id: dq_identity
+      applies_to: "all rows"
+      requirement: "Unresolved product/flow/property/unit identities and incompatible suppliers remain explicit gaps, not validated models."
+      evidence: "official objects and original receipt chain; missing identity list"
+    - id: dq_history
+      applies_to: "stock; assets; waste; duties"
+      requirement: "Keep original event, prior/opening/current/closing balances and historical Q; quantify uncertainty and scenario replacement."
+      evidence: "versioned source-event ledger and reconciliation"
+validation_rules:
+  - rule_id: v_acceptance
+    applies_to: "reference; accepted_engagement"
+    rule: "Require positive Q, documented equivalence, complete acceptance qualifiers and explicit remaining finite duties. Hours/revenue/recommendations cannot silently replace accepted output."
+    source_ids:
+      - un-cpc3-2025
+  - rule_id: v_conservation
+    applies_to: "all processes"
+    rule: "Verify native event allocation sums, supplier R_s compatibility, one Q normalization, every asset phase/retirement and separate physical/posting stock balances. Reconcile all custody and completed-transformation intervals. Prevent supplier/direct emission overlap and duplicate scenario settlement."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: v_gaps
+    applies_to: "all rows"
+    rule: "Missing flow UUID, support identity, primary quantity, species model, transformation evidence or responsibility boundary requires manual review. No zero substitution, universal default or methodological approval follows from parser/check success."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: verify_fossil_origin
+    applies_to: "carbon_dioxide"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - ghg-product-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset after independent study qualification"
+  downstream_use: "Compatible qualified consulting engagements with explicit function/site/period"
+  allowed_use: "Attributional service inventory with transparent scenario and coverage"
+  excluded_use: "Claiming client-wide avoided impacts, all-provider default intensity or approved methodology from this candidate"
+  required_metadata: "All reference qualifiers, source versions, native/supplier/Q bases and event histories"
+  required_quality_disclosure: "Unresolved UUID/support fields, missing activities, scenario/actual split, sensitivity, exclusions and uncertainty"
+  update_trigger: "Changed contract/function/sites/technology, measurement, supplier data, asset capacity, stock loss or actual duty completion"
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp.413–416, parents 83/831/8311, full 83115 and neighbouring 83114/83116/83117/83118/8313. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Classification and functional strata only; not LCA quantity/recipe/treatment evidence."
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), PDF pp.30,33,38,44,64–65; service magnitude/duration/quality, boundary disclosure and allocation. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General GHG principles only, not current law, all-impact approval, default intensities or detailed authored event/asset/stock formulas."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b640d2092987976ddd45470488133343d982ec6672588a30da4b7e8febfa15b1"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6391"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6391
+          line: 73
+          column: 1
+        end:
+          offset: 8564
+          line: 94
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Signed responsibility package, opening resource/asset/stock and waste histories; not a burden-free office or farm |\n| starting_condition_role | Foreground collection origin with disclosed upstream carried burdens |\n| product_classification_scope | Complete 83115 functional scope with field and site duties; separate adjacent functions |\n| recursive_input_rule | Purchased same-category advice requires a distinct supplier boundary and reference; prevent loops and duplicate foreground work |\n| upstream_dataset_requirement | Compatible supplier data and original event histories; disclose absent background coverage rather than zero |\n| disclosure | Delivery/acceptance and finite follow-up scope; actual versus scenario; owner/period; exclusions and all unresolved identities |\n\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_responsibility | all processes | Include attributable consulting resources, subcontractors, office/site/field work, experiments, rework, training, installation assistance and contracted finite follow-up. Map each actual duty to its owner and inventory; add atomic rows for real unlisted inputs. Client operations enter only when actually undertaken within this responsibility. | un-cpc3-2025 |\n| b_upstream | p_advice; p_field; p_assistance; p_asset; p_close | Keep native exchanges distinct from environmental vectors. Include upstream burdens once; match supplier scope and subtract no hypothetical benefits. Preserve capital and overhead completeness by declared causal allocation and sensitivity, without claiming GHG Protocol mandates all-impact capital inclusion. | ghg-product-2011 |\n| b_waste | p_field; p_assistance; p_close | Generation, producer storage, dispatch, transit, operator receipt and actual treatment completion are separate events. Original generating cohorts and Q persist across periods. Pending treatment stays pending or explicitly modelled scenario, never inferred complete from receipt. Current treatment is an event duty, not a lifetime asset share. | ghg-product-2011 |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 304
+              line: 10
+              column: 1
+            end:
+              offset: 347
+              line: 10
+              column: 44
+          text: "# Operations management consulting services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6391
+              line: 73
+              column: 1
+            end:
+              offset: 6412
+              line: 73
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_41682"
+      family: "allocation"
+      span:
+        start:
+          offset: 41682
+          line: 679
+          column: 1
+        end:
+          offset: 44848
+          line: 688
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_native | all processes | First subdivide and directly assign. For an unavoidable shared event, allocate native quantity x by evidenced causal weights w_i ≥ 0 over all beneficiaries including other projects, failed work and idle capacity, with sum(w_i)=1. Preserve excluded recipients in reconciliation. Financial holdings, client revenue and forecast benefits do not measure physical input. Document fallback and sensitivity when causal allocation is unresolved. | ghg-product-2011 |\n| a_assets | p_asset | Original acquisition N0 and compatible supplier R_s define a source event, independently of capacity. Preserve recognition state F (manufacture finally assigned to evidenced original beneficiaries/Q), U (expanded into stock but unassigned), and N (not expanded). F is immutable historical trace and cannot be charged or transferred to current beneficiaries again. For a phase, only unassigned residuals are eligible: E_U_i=E_U_rem*d_i/C_rem, E_N_i=E_N_rem*d_i/C_rem, V_U_i=B_U_rem*d_i/C_rem. Current manufacture contribution is V_U_i+(E_N_i/R_s)V_s, normalized once by original beneficiary Q; E_N_i alone is expandable. E_U and E_F equivalents and installed/used physical counts are nonexpandable trace quantities. Keep separate original/prior/opening/current/closing native-state and vector ledgers; state transfers require source-event receipts and final owner/Q. Prospectively revise only unused capacity and unassigned U/N balances; retirement assigns their residual once to evidenced original beneficiaries/Q and leaves F untouched. Physical retirement creates a separate waste-generation event with its responsible cohort/Q; manufacture weights do not automatically allocate current treatment. No invented lifetime or ordinary-advice IP-original amortization. | ghg-product-2011 |\n| a_stocks | p_advice; p_field; p_assistance; p_close | For each lot, distinguish F finally assigned manufacture with final original beneficiary/Q and receipt; U manufacture already expanded into stock but unassigned, with carried elementary inventory vector; N manufacture not yet expanded. Physical opening+receipts=consumed+irreversible loss+external transfers+closing is reconciled within each recognition state and in total. Physical-only consumed/lost kg remain visible, including F, but are not generic supplier-expansion quantities. F retains its historical final assignment and has zero new transfer/expansion to current beneficiaries. Only U consumed/lost portions carry their unassigned vector once to current recipients; only N consumed/lost portions supply the exclusive newly expandable manufacture-equivalent x_N. Keep all closing F/U/N states and irreversible unused losses. Record recognition, quantity_role, source event, owner, prior/current final receipts and original Q; never add physical kg and manufacture-equivalent kg as two physical inputs. Apply the same distinction to source-equivalent assets. Finite future duties use actual event responsibility and original cohort/Q, never asset-lifetime fractions. | ghg-product-2011 |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 304
+              line: 10
+              column: 1
+            end:
+              offset: 347
+              line: 10
+              column: 44
+          text: "# Operations management consulting services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 41682
+              line: 679
+              column: 1
+            end:
+              offset: 41722
+              line: 679
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_88032"
+      family: "validation"
+      span:
+        start:
+          offset: 88032
+          line: 769
+          column: 1
+        end:
+          offset: 89200
+          line: 779
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_acceptance | reference; accepted_engagement | Require positive Q, documented equivalence, complete acceptance qualifiers and explicit remaining finite duties. Hours/revenue/recommendations cannot silently replace accepted output. | un-cpc3-2025 |\n| v_conservation | all processes | Verify native event allocation sums, supplier R_s compatibility, one Q normalization, every asset phase/retirement and separate physical/posting stock balances. Reconcile all custody and completed-transformation intervals. Prevent supplier/direct emission overlap and duplicate scenario settlement. | ghg-product-2011 |\n| v_gaps | all rows | Missing flow UUID, support identity, primary quantity, species model, transformation evidence or responsibility boundary requires manual review. No zero substitution, universal default or methodological approval follows from parser/check success. | ghg-product-2011 |\n| verify_fossil_origin | carbon_dioxide | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | ghg-product-2011 |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 304
+              line: 10
+              column: 1
+            end:
+              offset: 347
+              line: 10
+              column: 44
+          text: "# Operations management consulting services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 88032
+              line: 769
+              column: 1
+            end:
+              offset: 88054
+              line: 769
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_responsibility"
+      identity_kind: "explicit"
+      unit_id: "normative_6391"
+      source_span:
+        start:
+          offset: 7357
+          line: 89
+          column: 1
+        end:
+          offset: 7754
+          line: 89
+          column: 398
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_upstream"
+      identity_kind: "explicit"
+      unit_id: "normative_6391"
+      source_span:
+        start:
+          offset: 7755
+          line: 90
+          column: 1
+        end:
+          offset: 8151
+          line: 90
+          column: 397
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_6391"
+      source_span:
+        start:
+          offset: 8152
+          line: 91
+          column: 1
+        end:
+          offset: 8561
+          line: 91
+          column: 410
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_native"
+      identity_kind: "explicit"
+      unit_id: "normative_41682"
+      source_span:
+        start:
+          offset: 41795
+          line: 683
+          column: 1
+        end:
+          offset: 42282
+          line: 683
+          column: 488
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_41682"
+      source_span:
+        start:
+          offset: 42283
+          line: 684
+          column: 1
+        end:
+          offset: 43592
+          line: 684
+          column: 1310
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_stocks"
+      identity_kind: "explicit"
+      unit_id: "normative_41682"
+      source_span:
+        start:
+          offset: 43593
+          line: 685
+          column: 1
+        end:
+          offset: 44845
+          line: 685
+          column: 1253
+    - pointer: "/validation_rules/0"
+      rule_id: "v_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_88032"
+      source_span:
+        start:
+          offset: 88127
+          line: 773
+          column: 1
+        end:
+          offset: 88377
+          line: 773
+          column: 251
+    - pointer: "/validation_rules/1"
+      rule_id: "v_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_88032"
+      source_span:
+        start:
+          offset: 88378
+          line: 774
+          column: 1
+        end:
+          offset: 88732
+          line: 774
+          column: 355
+    - pointer: "/validation_rules/2"
+      rule_id: "v_gaps"
+      identity_kind: "explicit"
+      unit_id: "normative_88032"
+      source_span:
+        start:
+          offset: 88733
+          line: 775
+          column: 1
+        end:
+          offset: 89022
+          line: 775
+          column: 290
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_88032"
+      source_span:
+        start:
+          offset: 89023
+          line: 776
+          column: 1
+        end:
+          offset: 89197
+          line: 776
+          column: 175
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6391"
+      source_span:
+        start:
+          offset: 6391
+          line: 73
+          column: 1
+        end:
+          offset: 6412
+          line: 73
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6391"
+      source_span:
+        start:
+          offset: 6440
+          line: 77
+          column: 1
+        end:
+          offset: 7283
+          line: 84
+          column: 144
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_41682"
+      source_span:
+        start:
+          offset: 41682
+          line: 679
+          column: 1
+        end:
+          offset: 41722
+          line: 679
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_88032"
+      source_span:
+        start:
+          offset: 88032
+          line: 769
+          column: 1
+        end:
+          offset: 88054
+          line: 769
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b640d2092987976ddd45470488133343d982ec6672588a30da4b7e8febfa15b1"
+  generated_content_sha256: "sha256:458353f647e4f14b4974765cad9c84f1a963e67b4477cbe0c6261cce139eb0b2"

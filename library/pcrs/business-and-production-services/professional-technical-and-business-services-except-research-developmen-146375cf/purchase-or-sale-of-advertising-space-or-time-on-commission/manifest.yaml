@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.professional-technical-and-business-services-except-research-developmen-146375cf.purchase-or-sale-of-advertising-space-or-time-on-commission
 title:
-  en-US: "Purchase or sale of advertising space or time, on commission"
-  zh-CN: null
-status: scaffold
+  en-US: Purchase or sale of advertising space or time, on commission
+  zh-CN: 广告版面或时段的收佣购买或销售
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,87 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
-    version: "3.0"
-    code: "83620"
-    title: "Purchase or sale of advertising space or time, on commission"
+    version: '3.0'
+    code: '83620'
+    title: Purchase or sale of advertising space or time, on commission
     mapping_type: exact
+review_metadata:
+  inventory_identity_scope:
+    verified_selected_rows: 3
+    unresolved_rows: 5
+    scope: Selected flow IDs and bilingual names were checked against public records. Unselected identities remain
+      unresolved. Flow identity does not establish provider coverage or an inventory factor.
+  quantity_screening:
+    rule: qa_matched_records
+    screened_rows: 5
+    scope: Check normalized reference output separately. For other screened rows, bounds depend on independent
+      comparable observations. Without sufficient evidence the interval remains undetermined. No industry
+      defaults are supplied.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_methodology:
+    - Authored candidate resource/stock/capacity/event policies require independent scientific
+      review; no approval or publication
+    - Other actual resources need specific atomic cards and supplier verification; unknown is not
+      absence
+    - Ink/cartridge and unprinted stock loss require separate actual cards if applicable; no
+      fabricated ink fraction
+    - Dry shredding outlet mass balance and downstream routes not verified; never imply pulping or
+      final recycling
+    - Client-owned media service excluded with responsibility disclosure; any
+      environmental-ownership extension requires precise per-medium atomic service cards and actual
+      compatible suppliers
+    - Historical official UUID originals verified locally; not fresh remote reads; all actual
+      supplier boundaries remain to be verified
+  reference_flow_identity:
+    status: unresolved
+    row_id: agency_output
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Reference product flow UUID unresolved: no exact compatible service identity was confirmed
+      in bounded public-platform screening. Preserve the declared accepted-commission count and all
+      functional qualifiers; count support is not service identity."
+  unresolved:
+    inventory_flow_uuids:
+      - process_id: agency
+        row_id: desktop_asset
+        direction: inputs
+        flow_type: product
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+      - process_id: agency
+        row_id: subcontract_agency
+        direction: inputs
+        flow_type: product
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+      - process_id: closeout
+        row_id: printed_shred_treatment
+        direction: inputs
+        flow_type: product
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+      - process_id: closeout
+        row_id: agency_output
+        direction: outputs
+        flow_type: product
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+      - process_id: closeout
+        row_id: printed_paper_waste
+        direction: outputs
+        flow_type: waste
+        reason_code: no_exact_compatible_flow_verified
+        reason: "UUID unresolved: no exact compatible published flow confirmed in bounded screening; match
+          specific product/species/grade, type, compartment, reference property and native unit."
+    support_fields: []
+    measurement_property_uuids: []
+updated_at_utc: "2026-12-14T04:41:06.792Z"

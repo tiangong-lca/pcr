@@ -1,10 +1,1145 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "83330"
-  title: "Project management services for construction projects"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.professional-technical-and-business-services-except-research-developmen-146375cf.project-management-services-for-construction-projects"
+  classification_refs: "CPC 3.0 83330"
+  covered_products: "Full construction management mandate across planning, finance/design coordination, tendering, management/control and actual site/closeout functions"
+  excluded_products: "General construction; independently supplied nonconstruction management, design, finance or testing"
+  representative_product: "One qualified client construction management contract"
+  production_route: "Client mandate → organization/tenders/control → actual site coordination → handover/finite follow-up"
+  market_state: "Professional service delivered against documented contractual functions, duration and quality"
+functional_unit:
+  what: "Client-representative overall construction project management"
+  how_much: "One documented compatible managed-project service package"
+  how_well: "Contracted functions, authority, deliverables, verification/acceptance criteria and quality requirements met or failures explicitly disclosed"
+  how_long_or_cycle: "Actual contract start through specified management handover and finite closeout duty end dates; no assumed building life"
+  reference_flow_link: "managed_service"
+system_boundary:
+  rules:
+    - rule_id: b_scope
+      applies_to: "Management mandate"
+      rule: "Collect the actual resources of all contracted functional strata; client-paid resources still count once when attributable. The exemplars do not exhaust category scope. Actual sampling/testing, fuel-burning visits, refrigerants, chemicals, instruments and other modes require specific atomic cards, species/fate evidence and compatible suppliers; unresolved actual routes block completeness."
+      source_ids: []
+    - rule_id: b_extent
+      applies_to: "LCA boundary"
+      rule: "Include attributable upstream inputs, actual management delivery, allocated shared resources and attributable waste/finite follow-up. Do not claim whole-building life-cycle or outcome credits. General service unit/boundary principles inform this authored candidate policy; optional overhead/capital scope is explicitly declared, not attributed as a GHG universal mandate."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: b_events
+      applies_to: "Finite closeout and treatment"
+      rule: "A nonexchange event register records original output cohort/Q, finite promised scope/end date, performing internal/external resources, actual/pending/scenario version and once-only settlement. Internal work uses actual electricity, assets, travel and materials; never replace it with fictitious purchased support. Treatment generation/storage/dispatch/receipt/completion remain separate; receipt is not completion. Historical waste retains its original generating Q and may be actually treated now. Current treatment cannot acquire asset lifetime fractions."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "Accepted client mandate plus inherited stock/assets/waste and finite duty registers with original histories"
+  starting_condition_role: "Collection baseline, never a burden-free cut"
+  product_classification_scope: "Construction project management, CPC3.0 83330, including engineers/architects; excludes general construction541/542"
+  recursive_input_rule: "Purchased management package recurses only at compatible disjoint supplied scope, never the same foreground work"
+  upstream_dataset_requirement: "Verified compatible supplier function, geography/time/configuration, inclusions and finite positive native reference S; missing supplier remains a gap"
+  disclosure: "State attributable office/site/capital/travel/cloud/closeout resources, exclusions, inherited burdens, pending treatment/duties and uncertainty"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Construction project-management service for one qualified project"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "client mandate and authority"
+    - "project type and size"
+    - "included functions and interfaces"
+    - "site and geography"
+    - "start/end and finite closeout dates"
+    - "quality and acceptance"
+    - "original cohort and Q"
+    - "failure/rework and pending duties"
+    - "supplier inclusions and exclusions"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "managed_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Completed output 1 Item(s); aggregate original compatible cohort Q Item(s), reference output remains one."
+  - id: electricity_energy
+    applies_to: "office_electricity; site_electricity; closeout_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "1 kWh=3.6 MJ; W*h/1000=kWh. Keep meter intervals disjoint; heat MJ is energy, not service count."
+  - id: native_basis
+    applies_to: "All rows"
+    required_property_ref:
+      name: "Row-specific property"
+      uuid: ""
+    required_unit: "Row unit"
+    rule: "Native quantities, signed expanded vectors and supplier reference S are distinct. No universal count-to-mass, cost-to-impact, hotel-to-person-night or heat-to-service conversion."
+process_map:
+  - id: management
+    name: "Mandate, finance/design organization, tenders and control"
+    inclusion: "required"
+    inclusion_condition: "Actual contracted/attributable activities, record absence with evidence"
+    role: "Foreground component"
+    quantitative_reference: "Allocated to original Q Item(s); not another output"
+  - id: site_control
+    name: "Actual site supervision and coordination"
+    inclusion: "conditional"
+    inclusion_condition: "Actual contracted/attributable activities, record absence with evidence"
+    role: "Foreground component"
+    quantitative_reference: "Allocated to original Q Item(s); not another output"
+  - id: shared_resources
+    name: "Office/site shared resource and asset management"
+    inclusion: "required"
+    inclusion_condition: "Actual contracted/attributable activities, record absence with evidence"
+    role: "Foreground component"
+    quantitative_reference: "Allocated to original Q Item(s); not another output"
+  - id: waste_control
+    name: "Management waste custody and actual treatment"
+    inclusion: "conditional"
+    inclusion_condition: "Actual contracted/attributable activities, record absence with evidence"
+    role: "Foreground component"
+    quantitative_reference: "Allocated to original Q Item(s); not another output"
+  - id: closeout
+    name: "Handover and finite follow-up"
+    inclusion: "required"
+    inclusion_condition: "Actual contracted/attributable activities, record absence with evidence"
+    role: "Foreground component"
+    quantitative_reference: "Allocated to original Q Item(s); not another output"
+process_inventory:
+  - id: management
+    label: "Mandate, finance/design organization, tenders and control"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Normalization applicability: Per 1 Item(s) completed management service; cohort assigned amounts divided by original Q once Office management, finance/design coordination and tender-control electricity; separate client-site and cloud supplier inclusions."
+          amount:
+            expression: "q=3.6 times attributable kWh; include failed and idle responsibility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_office_electricity
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_office_electricity)"
+                upper: "max(H_office_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for office_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cloud_compute
+          role: "Purchased virtual CPU computing service"
+          name: "Purchased virtual CPU computing service"
+          flow_type: "product"
+          property_unit: "Allocated virtual CPU time / vCPU*h"
+          description: "Normalization applicability: Per 1 Item(s) completed management service; cohort assigned amounts divided by original Q once Actual scheduling/document-control computation; storage and network must have distinct cards when not in the verified provider boundary."
+          amount:
+            expression: "q=attributable compatible vCPU*h, no second local server manufacture or supplier electricity."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cloud_compute
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cloud_compute)"
+                upper: "max(H_cloud_compute)"
+                unit: "vCPU*h"
+                basis: "Per reference flow, independently screened by qa_matched_records for cloud_compute"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: subcontract_management
+          role: "Purchased construction project-management service package"
+          name: "Purchased construction project-management service package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Normalization applicability: Per 1 Item(s) completed management service; cohort assigned amounts divided by original Q once Only actual purchased compatible management scope; internal closeout work is never represented by this input."
+          amount:
+            expression: "q=actual accepted compatible packages."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_subcontract_management
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_subcontract_management)"
+                upper: "max(H_subcontract_management)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for subcontract_management"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: site_control
+    label: "Actual site supervision and coordination"
+    inputs:
+      product:
+        - row_id: site_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Normalization applicability: Per 1 Item(s) completed management service; cohort assigned amounts divided by original Q once Actual management cabin/inspection-device use; exclude contractor construction plant supply already assigned to general construction."
+          amount:
+            expression: "q=3.6 times measured attributable site kWh."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site_electricity
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_site_electricity)"
+                upper: "max(H_site_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for site_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: rail_travel
+          role: "Passenger transport by electric intercity rail"
+          name: "Passenger transport by electric intercity rail"
+          flow_type: "product"
+          property_unit: "Passenger transport / passenger*km"
+          description: "Normalization applicability: Per 1 Item(s) completed management service; cohort assigned amounts divided by original Q once Conditional on actual finance/tender/site/closeout rail journeys; other actual modes need distinct cards, not a rail proxy."
+          amount:
+            expression: "q=sum(actual passengers times actual km times attributable share)."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rail_travel
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: hotel_stay
+          role: "Occupied hotel room-night service"
+          name: "Occupied hotel room-night service"
+          flow_type: "product"
+          property_unit: "Occupied room time / room*night"
+          description: "Normalization applicability: Per 1 Item(s) completed management service; cohort assigned amounts divided by original Q once Actual management travel accommodation; cancelled bookings are not occupied nights."
+          amount:
+            expression: "q=actual attributable occupied room*night."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hotel_stay
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: shared_resources
+    label: "Office/site shared resource and asset management"
+    inputs:
+      product:
+        - row_id: laptop_draw
+          role: "Laptop computer manufacture"
+          name: "Laptop computer manufacture"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Normalization applicability: Per 1 Item(s) completed management service; cohort assigned amounts divided by original Q once Eligible unexpanded native manufacturing draw only, not physical movement of a previously posted or carried laptop."
+          amount:
+            expression: "q=D=R*d/C only in valid native branch; carried V posts directly once under allocation rules."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_laptop_draw
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: paper_supply
+          role: "Uncoated woodfree printing paper"
+          name: "paper, woodfree, uncoated"
+          flow_type: "product"
+          flow_ref:
+            uuid: "58075527-56bb-4c6a-a78a-7d1a3f1db2da"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Identity applicability: this UUID identifies the actual declared material on its native mass basis; it does not select a supplier process, empirical factor or geographical applicability. Verify actual grade, moisture state, specification, supplier S, delivery transport and packaging boundaries under the original protocols; use a separate atomic row or retain unresolved identity for an incompatible variant. This binding applies only to uncoated woodfree graphic paper confirmed by actual specification, never waste paper, packaging or a printed product. Preserve originally declared grammage (including 80 g/m2 where applicable), measured area, sheet count and mass; the UUID does not establish a particular grammage or finished cut-size specification. Normalization applicability: Per 1 Item(s) completed management service; cohort assigned amounts divided by original Q once Actual management printing; woodfree is chemical-pulp-based, not an assumed composition percentage."
+          amount:
+            expression: "q=eligible unexpanded manufacturing quantity consumed or irreversibly lost; posted movements call no supplier, carried vector posts once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper_supply
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_supply)"
+                upper: "max(H_paper_supply)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_supply"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: drinking_water
+          role: "Municipal potable tap water"
+          name: "Municipal potable tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Normalization applicability: Per 1 Item(s) completed management service; cohort assigned amounts divided by original Q once Conditional on separately collected office or management-cabin supplied potable grade; do not duplicate hotel/provider water."
+          amount:
+            expression: "q=attributable metered potable m3."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_drinking_water
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_drinking_water)"
+                upper: "max(H_drinking_water)"
+                unit: "m3"
+                basis: "Per reference flow, independently screened by qa_matched_records for drinking_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: district_heat
+          role: "Purchased district heating water-delivered heat"
+          name: "Purchased district heating water-delivered heat"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Normalization applicability: Per 1 Item(s) completed management service; cohort assigned amounts divided by original Q once Conditional on actual metered purchased hot-water heat; physical heat-network conveyance boundary must match supplier."
+          amount:
+            expression: "q=attributable metered delivered MJ."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_district_heat
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_district_heat)"
+                upper: "max(H_district_heat)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for district_heat"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: waste_control
+    label: "Management waste custody and actual treatment"
+    inputs:
+      product:
+        - row_id: paper_pulping
+          role: "Mechanical repulping of sorted uncoated woodfree waste paper"
+          name: "Mechanical repulping of sorted uncoated woodfree waste paper"
+          flow_type: "product"
+          property_unit: "Completed treatment input mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Normalization applicability: Per 1 Item(s) completed management service; cohort assigned amounts divided by original Q once Only with actual operator evidence: entry sorted accepted paper, pulping and screening through wet recovered pulp plus screen rejects; no default yield/credit, no downstream reject disposal included without evidence."
+          amount:
+            expression: "q=actually completed compatible dry input kg; scenarios remain pending and replace matched estimates once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper_pulping
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_pulping)"
+                upper: "max(H_paper_pulping)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_pulping"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: paper_waste
+          role: "Discarded uncoated woodfree printing paper"
+          name: "Discarded uncoated woodfree printing paper"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Normalization applicability: Per 1 Item(s) completed management service; cohort assigned amounts divided by original Q once Generation output only: no supplier expansion; separate onsite, dispatched, received and completed compartments."
+          amount:
+            expression: "q=actual generated kg assigned to original cohort; storage/dispatch do not prove completed treatment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper_waste
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_waste)"
+                upper: "max(H_paper_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: closeout
+    label: "Handover and finite follow-up"
+    inputs:
+      product:
+        - row_id: closeout_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Normalization applicability: Per 1 Item(s) completed management service; cohort assigned amounts divided by original Q once Actual internal defect-log, handover and finite contractual follow-up work; event register itself is not an exchange."
+          amount:
+            expression: "q=3.6 times attributable actual closeout kWh; retain pending resource estimates separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_closeout_electricity
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_closeout_electricity)"
+                upper: "max(H_closeout_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for closeout_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: managed_service
+          role: "Construction project-management service for one qualified project"
+          name: "Construction project-management service for one qualified project"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Normalization applicability: Per 1 Item(s) completed management service; cohort assigned amounts divided by original Q once Completed contractual management output, not a claim that the physical project has an avoided impact or guaranteed success. Reference output is fixed 1 Item(s); normalize attributable cohort inventory by finite positive original Q once."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_managed_service
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_subdivide
+    applies_to: "Shared pools"
+    rule: "First subdivide/meter direct tasks. For a positive shared native pool P use finite nonnegative causal drivers h_i for ALL beneficiaries, with finite positive H=sum h_i; assign P_i=P*h_i/H before expansion. Failed, aborted, rework, idle and reserved resources must reach documented responsible output cohorts; a zero-output intermediate is never a final sink. Unknown drivers are not zero; known P=0 bypasses division after validation. Fees/building area are not automatic drivers."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_assets
+    applies_to: "Reusable manufacture"
+    rule: "Before every branch validate finite nonnegative original N0, remaining native R, remaining phase capacity C and draw d, 0<=R<=N0, 0<=d<=C, reconciled original-stage histories and finite signed carried vector V. Each original manufacture portion is mutually exclusively finalized, eligible unexpanded native R, or expanded carried V; physical transfers of finalized/carried stock make zero manufacture supplier calls. Valid d=0 preserves R,V,C/history without division even C=0 and remaining burden. Positive d requires C>0. Native branch D=R*d/C, R_next=R-D; carried branch D_V=V*d/C, V_next=V-D_V with direct componentwise posting and no supplier call; both C_next=C-d. Known zero R/V bypasses division only after validation and still decrements capacity for positive use. Prospective evidenced revision changes C only, preserving N0, finalized history,R and every V component; it cannot erase remaining burden. Retirement allocates all remaining R/V to documented original responsible beneficiary cohorts, including idle/failure, before closure. No default lifetime or one-machine mass."
+    source_ids: []
+  - rule_id: a_expand
+    applies_to: "Expansion and reporting"
+    rule: "One operation: allocate native quantities to cohorts, expand only eligible upstream product/service INPUT q_native/S using finite positive compatible supplier S and its environmental vector, add direct elementary and already-expanded carried vectors once, then divide total cohort vector by original finite positive Q once. S is not V. Direct elementary emission and waste-generation OUTPUTS make zero supplier calls; actual specific treatment INPUT expands separately. Reference output remains one; per-reference displayed arithmetic is equivalent reporting, never another normalization. Same-scope bundled supplier resources cannot be added locally again."
+    source_ids: []
+  - rule_id: a_stock
+    applies_to: "Stock and waste"
+    rule: "Reconcile physical opening stock after historical physical consumption separately from manufacture already posted. Opening+receipts=use+irreversible loss+closing on the same grade/mass basis. Retain previously posted manufacture and carried vectors; do not manufacture again or omit unused irreversible loss. Waste generation stays with generating original Q. Use a common reporting period, original generating cohort and compatible mass basis: onsite closing=onsite opening+current generation-current dispatch; transit closing=transit opening+current dispatch-current operator receipt; operator pending closing=operator pending opening+current receipt-current actual completion. Record every other evidenced return, transfer or loss separately in its actual compartment; require finite nonnegative physical balances. Opening waste is not newly generated. The simplified pending=received-completed expression is valid only cumulatively from an explicitly zero-opening origin with matching periods and no unrecorded movements. No invented recycling credit; actual matched completion replaces scenario once or posts a versioned delta once, never actual+forecast together. No generic durable lifetime waste obligation."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_office_electricity
+      process_id: "management"
+      flow_role: "office_electricity"
+      record_type: "Measured/contract ledger"
+      raw_fields: "meter IDs, initial/final kWh, timestamps, occupied task-hours, all beneficiary hours, cloud exclusions, original Q"
+      collection_method: "Read calibrated submeter; reconcile bill and allocate only residual unmetered office pool by evidenced occupied task-hours. Mandatory aggregation calculation: q=3.6 times attributable kWh; include failed and idle responsibility."
+      unit: "MJ"
+      frequency: "Each event and billing interval"
+      temporal_coverage: "Original cohort plus dated inherited and final settlement records"
+      site_scope: "Named client project, provider and actual site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain original signed/meter records, calibration, full beneficiary reconciliation, supplier boundary/reference and uncertainty"
+    - protocol_id: cp_site_electricity
+      process_id: "site_control"
+      flow_role: "site_electricity"
+      record_type: "Measured/contract ledger"
+      raw_fields: "management circuit meter, interval kWh, cabin/device IDs, site dates, client reimbursements, contractor exclusions, cohort"
+      collection_method: "Meter isolated management circuits; if integrating measured W and h use W*h/1000 kWh then times3.6 MJ; retain uncertainty and avoid bill duplicates. Mandatory aggregation calculation: q=3.6 times measured attributable site kWh."
+      unit: "MJ"
+      frequency: "Each event and billing interval"
+      temporal_coverage: "Original cohort plus dated inherited and final settlement records"
+      site_scope: "Named client project, provider and actual site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain original signed/meter records, calibration, full beneficiary reconciliation, supplier boundary/reference and uncertainty"
+    - protocol_id: cp_cloud_compute
+      process_id: "management"
+      flow_role: "cloud_compute"
+      record_type: "Measured/contract ledger"
+      raw_fields: "provider, region, vCPU configuration, reserved/active vCPU-hours, account/project tags, billing interval, included storage/network/energy/hardware"
+      collection_method: "Reconcile usage export with invoice and project tags; verify supplier reference configuration and reserve/idle inclusion. Mandatory aggregation calculation: q=attributable compatible vCPU*h, no second local server manufacture or supplier electricity."
+      unit: "vCPU*h"
+      frequency: "Each event and billing interval"
+      temporal_coverage: "Original cohort plus dated inherited and final settlement records"
+      site_scope: "Named client project, provider and actual site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain original signed/meter records, calibration, full beneficiary reconciliation, supplier boundary/reference and uncertainty"
+    - protocol_id: cp_subcontract_management
+      process_id: "management"
+      flow_role: "subcontract_management"
+      record_type: "Measured/contract ledger"
+      raw_fields: "purchase contract, package scope/function, duration, quality, delivered count, acceptance date, provider resources included, original cohort"
+      collection_method: "Match accepted subcontract package to scope and supplier denominator; prevent own staff or travel inclusion twice. Mandatory aggregation calculation: q=actual accepted compatible packages."
+      unit: "Item(s)"
+      frequency: "Each event and billing interval"
+      temporal_coverage: "Original cohort plus dated inherited and final settlement records"
+      site_scope: "Named client project, provider and actual site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain original signed/meter records, calibration, full beneficiary reconciliation, supplier boundary/reference and uncertainty"
+    - protocol_id: cp_rail_travel
+      process_id: "site_control"
+      flow_role: "rail_travel"
+      record_type: "Measured/contract ledger"
+      raw_fields: "traveller, ticket used, route, rail traction, passenger count, actual km, shared trip purposes, cancellation, supplier inclusions"
+      collection_method: "Check travelled ticket and route distance; split shared trip by documented causal purpose; cancellation fee alone is not passenger travel. Mandatory aggregation calculation: q=sum(actual passengers times actual km times attributable share)."
+      unit: "passenger*km"
+      frequency: "Each event and billing interval"
+      temporal_coverage: "Original cohort plus dated inherited and final settlement records"
+      site_scope: "Named client project, provider and actual site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain original signed/meter records, calibration, full beneficiary reconciliation, supplier boundary/reference and uncertainty"
+    - protocol_id: cp_hotel_stay
+      process_id: "site_control"
+      flow_role: "hotel_stay"
+      record_type: "Measured/contract ledger"
+      raw_fields: "hotel, dates, occupied rooms and nights, guest sharing, supplier included energy/water/laundry, cancellations, project tags"
+      collection_method: "Reconcile check-in/out and invoice; any separately evidenced reserved-capacity standby needs its own boundary/card. Mandatory aggregation calculation: q=actual attributable occupied room*night."
+      unit: "room*night"
+      frequency: "Each event and billing interval"
+      temporal_coverage: "Original cohort plus dated inherited and final settlement records"
+      site_scope: "Named client project, provider and actual site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain original signed/meter records, calibration, full beneficiary reconciliation, supplier boundary/reference and uncertainty"
+    - protocol_id: cp_laptop_draw
+      process_id: "shared_resources"
+      flow_role: "laptop_draw"
+      record_type: "Measured/contract ledger"
+      raw_fields: "asset ID, configuration/mass when supplier requires, original N0, finalized original-stage portions, remaining R, signed V, C, d, phase dates, beneficiaries, revisions, retirement owner"
+      collection_method: "Audit original manufacture ledger and measured use-hours; distinguish native versus carried branches and preserve histories through prospective capacity revisions. Mandatory aggregation calculation: q=D=R*d/C only in valid native branch; carried V posts directly once under allocation rules."
+      unit: "Item(s)"
+      frequency: "Each event and billing interval"
+      temporal_coverage: "Original cohort plus dated inherited and final settlement records"
+      site_scope: "Named client project, provider and actual site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain original signed/meter records, calibration, full beneficiary reconciliation, supplier boundary/reference and uncertainty"
+    - protocol_id: cp_paper_supply
+      process_id: "shared_resources"
+      flow_role: "paper_supply"
+      record_type: "Measured/contract ledger"
+      raw_fields: "paper grade, purchases kg, opening physical stock, previously consumed kg, manufacture posted/carried/unexpanded portions, sheet area/gsm/count, closing stock, losses, cohort"
+      collection_method: "Weigh stock and print/loss batches; convert count*area*g/m2/1000 only from actual grade records; reconcile physical stock separately from manufacturing burden. Mandatory aggregation calculation: q=eligible unexpanded manufacturing quantity consumed or irreversibly lost; posted movements call no supplier, carried vector posts once."
+      unit: "kg"
+      frequency: "Each event and billing interval"
+      temporal_coverage: "Original cohort plus dated inherited and final settlement records"
+      site_scope: "Named client project, provider and actual site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain original signed/meter records, calibration, full beneficiary reconciliation, supplier boundary/reference and uncertainty"
+    - protocol_id: cp_drinking_water
+      process_id: "shared_resources"
+      flow_role: "drinking_water"
+      record_type: "Measured/contract ledger"
+      raw_fields: "water grade, calibrated water meter, start/end m3, dates, all occupants, leaks, potable network delivery boundary, hotel exclusions"
+      collection_method: "Read water meter and reconcile supplier bill, allocate remaining shared consumption by evidenced use/occupancy. Mandatory aggregation calculation: q=attributable metered potable m3."
+      unit: "m3"
+      frequency: "Each event and billing interval"
+      temporal_coverage: "Original cohort plus dated inherited and final settlement records"
+      site_scope: "Named client project, provider and actual site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain original signed/meter records, calibration, full beneficiary reconciliation, supplier boundary/reference and uncertainty"
+    - protocol_id: cp_district_heat
+      process_id: "shared_resources"
+      flow_role: "district_heat"
+      record_type: "Measured/contract ledger"
+      raw_fields: "heat meter MJ, building/cabin zones, interval, temperature/flow calibration, weather, all beneficiary occupancy, supplier generation/conveyance inclusions"
+      collection_method: "Collect heat-meter bill; subtract separable nonmanagement uses; no assumed heat loss factor. Mandatory aggregation calculation: q=attributable metered delivered MJ."
+      unit: "MJ"
+      frequency: "Each event and billing interval"
+      temporal_coverage: "Original cohort plus dated inherited and final settlement records"
+      site_scope: "Named client project, provider and actual site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain original signed/meter records, calibration, full beneficiary reconciliation, supplier boundary/reference and uncertainty"
+    - protocol_id: cp_paper_waste
+      process_id: "waste_control"
+      flow_role: "paper_waste"
+      record_type: "Measured/contract ledger"
+      raw_fields: "paper waste batch, original generating cohort/Q, current generated kg, onsite opening/closing, transit opening/closing, operator pending opening/closing, current dispatch kg, current operator receipt kg, current actual completion kg, paired returns/transfers, losses and unresolved fates, rejects, destination, common reporting dates"
+      collection_method: "Weigh generation and dispatch, match custody receipts and operator completion independently; old waste keeps original Q. Mandatory aggregation calculation: q=actual generated kg assigned to original cohort; storage/dispatch do not prove completed treatment."
+      unit: "kg"
+      frequency: "Each event and billing interval"
+      temporal_coverage: "Original cohort plus dated inherited and final settlement records"
+      site_scope: "Named client project, provider and actual site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain original signed/meter records, calibration, full beneficiary reconciliation, supplier boundary/reference and uncertainty"
+    - protocol_id: cp_paper_pulping
+      process_id: "waste_control"
+      flow_role: "paper_pulping"
+      record_type: "Measured/contract ledger"
+      raw_fields: "original waste batch/Q, operator technology, completion record, completed dry input kg, moisture basis, wet pulp kg/solids, rejects kg, water transfer, pending kg, supplier completed-input S, versions"
+      collection_method: "Verify technology and completion certificate, reconcile dry solids and gross water separately; custody receipt is insufficient and other routes require separate cards. Mandatory aggregation calculation: q=actually completed compatible dry input kg; scenarios remain pending and replace matched estimates once."
+      unit: "kg"
+      frequency: "Each event and billing interval"
+      temporal_coverage: "Original cohort plus dated inherited and final settlement records"
+      site_scope: "Named client project, provider and actual site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain original signed/meter records, calibration, full beneficiary reconciliation, supplier boundary/reference and uncertainty"
+    - protocol_id: cp_closeout_electricity
+      process_id: "closeout"
+      flow_role: "closeout_electricity"
+      record_type: "Measured/contract ledger"
+      raw_fields: "duty/event ID, original cohort/Q, promised end date, staff task-hours, device measured W/h or meter kWh, resource row links, actual/pending version, settlement ID"
+      collection_method: "Use time sheets plus actual device/submeter records; subtract overlap with office/site electricity; link other actual follow-up resources to their own rows. Mandatory aggregation calculation: q=3.6 times attributable actual closeout kWh; retain pending resource estimates separately."
+      unit: "MJ"
+      frequency: "Each event and billing interval"
+      temporal_coverage: "Original cohort plus dated inherited and final settlement records"
+      site_scope: "Named client project, provider and actual site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain original signed/meter records, calibration, full beneficiary reconciliation, supplier boundary/reference and uncertainty"
+    - protocol_id: cp_managed_service
+      process_id: "closeout"
+      flow_role: "managed_service"
+      record_type: "Measured/contract ledger"
+      raw_fields: "project/contract ID, client mandate, included functions, phase dates, acceptance evidence, original Q, failure/rework responsibility, closeout duties/end dates"
+      collection_method: "Count only compatible documented completed management packages, retain failures and finite obligations under their responsible output cohorts."
+      unit: "Item(s)"
+      frequency: "Each event and billing interval"
+      temporal_coverage: "Original cohort plus dated inherited and final settlement records"
+      site_scope: "Named client project, provider and actual site"
+      aggregation_rule: "1 Item(s)"
+      quality_evidence: "Retain original signed/meter records, calibration, full beneficiary reconciliation, supplier boundary/reference and uncertainty"
+  calculation_rules:
+    - id: c_normalize
+      applies_to: "All inventory"
+      rule: "Use a_expand: cohort-native allocation → eligible supplier expansion → add direct/carried vectors → divide original Q once; input units remain distinct."
+      inputs:
+        - "Native records"
+        - "h_i/H"
+        - "compatible S/vector"
+        - Q
+      output: "Per 1 Item(s) inventory/vector"
+      source_ids: []
+    - id: c_electricity
+      applies_to: "Electricity rows"
+      rule: "kWh=(end-start) or sum(W*h/1000), then MJ=3.6*kWh. A non-unit supplier with S=36 MJ receives q/36 calls; never divide energy by staff-hours as reference output."
+      inputs:
+        - "Disjoint meter/power-time and shares"
+      output: "Cohort electricity MJ"
+      source_ids: []
+    - id: c_events
+      applies_to: "Finite internal follow-up"
+      rule: "Bind actual resources to original Q via duty ID; keep pending estimates by version. Replace matched estimate or post actual-minus-estimate once. No manufactured purchased support count."
+      inputs:
+        - "Duty/resource links"
+        - "actual/pending versions"
+        - "end date"
+      output: "Settled duty and explicit pending scope"
+      source_ids: []
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_identity
+      applies_to: "All rows"
+      requirement: "Verify exact flow/property/group and localized identity; a unit match is insufficient. Unsupported UUIDs stay blank."
+      evidence: "Full official objects and original integrity chain"
+    - id: dq_complete
+      applies_to: "Each functional stratum"
+      requirement: "Reconcile client, provider and own resources; record any actual chemistry/species/treatment gap rather than zero. Staff-hours are drivers, not purchased service identity."
+      evidence: "Contracts, site diaries, resource and obligation ledgers"
+    - id: dq_versions
+      applies_to: "Assets, stock, duties and treatment"
+      requirement: "Preserve original dates, Q, finalized histories, compartments and signed vectors. Unknowns remain explicit with sensitivity; no universal source intensity or lifetime."
+      evidence: "Versioned reconciliations and primary evidence"
+validation_rules:
+  - rule_id: v_reference
+    applies_to: "Reference and bilateral data"
+    rule: "Require all nine qualifiers, compatible original Q>0 and fixed reference output1; align all process/row/rule/protocol IDs and unit conversions. Missing service UUID is a declared identity gap, not a count-supported identity."
+    source_ids: []
+  - rule_id: v_conservation
+    applies_to: "Every asset/pool/stock row"
+    rule: "Enforce a_subdivide/a_assets/a_stock including finite states before zero branches, C-only revisions, all failed/idle beneficiaries, no new manufacture for posted/carried transfers, and explicit retirement residual responsibility. Negative/nonfinite/unknown physical counts cannot pass; signed vectors need componentwise conservation."
+    source_ids: []
+  - rule_id: v_scope
+    applies_to: "Completeness and final settlement"
+    rule: "Reconcile every actual management function and client-paid resource, native supplier compatibility and one normalization. Require original-cohort finite duty resource links, disjoint actual/pending versions, onsite/in-transit/operator-pending balances and completed-input treatment evidence. Unknown routes, species/fates and unresolved UUID/support fields remain gaps; waste generation makes no supplier call. Report measured, modelled, skipped and uncertain scope separately."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "Supply one compatible qualified construction management service to a separately scoped client study"
+  allowed_use: "Disclosed attributional service resource inventory with explicit inherited burdens and settled/pending scope"
+  excluded_use: "Automatic whole construction/operation inventory, success/avoided-impact claims, unqualified contract comparisons, assumed service-flow identity"
+  required_metadata: "client mandate and authority; project type and size; included functions and interfaces; site and geography; start/end and finite closeout dates; quality and acceptance; original cohort and Q; failure/rework and pending duties; supplier inclusions and exclusions"
+  required_quality_disclosure: "Source dates, primary coverage, allocation drivers, supplier boundaries/S, asset and stock histories, treatment completion, pending duties, gaps and uncertainty"
+  update_trigger: "Material mandate, function, site, supplier, technology, quality, capacity evidence, settlement or original-record correction"
+data_sources:
+  - id: "un-cpc-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC3.0 explanatory notes,30June2025, complete PDF pages419–428; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Category identity, parent/neighbor boundaries only; no LCA coefficients, asset lives or recipes"
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), PDF pages30,33,38,44,64–65; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General service magnitude/duration/quality, disclosed boundary/exclusions and subdivision/physical-relationship allocation principles only. Detailed inventory, stock/asset/event conservation and treatment rules are authored candidate policy, not source-specific quantitative evidence or an assertion of whole-standard compliance."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:8c744ab23c5bd7fe3ad54de3c8f326ff28cfd9a325d93ea70fb073e2aa07d650"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5006"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5006
+          line: 58
+          column: 1
+        end:
+          offset: 7474
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accepted client mandate plus inherited stock/assets/waste and finite duty registers with original histories |\n| starting_condition_role | Collection baseline, never a burden-free cut |\n| product_classification_scope | Construction project management, CPC3.0 83330, including engineers/architects; excludes general construction541/542 |\n| recursive_input_rule | Purchased management package recurses only at compatible disjoint supplied scope, never the same foreground work |\n| upstream_dataset_requirement | Verified compatible supplier function, geography/time/configuration, inclusions and finite positive native reference S; missing supplier remains a gap |\n| disclosure | State attributable office/site/capital/travel/cloud/closeout resources, exclusions, inherited burdens, pending treatment/duties and uncertainty |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_scope | Management mandate | Collect the actual resources of all contracted functional strata; client-paid resources still count once when attributable. The exemplars do not exhaust category scope. Actual sampling/testing, fuel-burning visits, refrigerants, chemicals, instruments and other modes require specific atomic cards, species/fate evidence and compatible suppliers; unresolved actual routes block completeness. |  |\n| b_extent | LCA boundary | Include attributable upstream inputs, actual management delivery, allocated shared resources and attributable waste/finite follow-up. Do not claim whole-building life-cycle or outcome credits. General service unit/boundary principles inform this authored candidate policy; optional overhead/capital scope is explicitly declared, not attributed as a GHG universal mandate. | ghg-product-2011 |\n| b_events | Finite closeout and treatment | A nonexchange event register records original output cohort/Q, finite promised scope/end date, performing internal/external resources, actual/pending/scenario version and once-only settlement. Internal work uses actual electricity, assets, travel and materials; never replace it with fictitious purchased support. Treatment generation/storage/dispatch/receipt/completion remain separate; receipt is not completion. Historical waste retains its original generating Q and may be actually treated now. Current treatment cannot acquire asset lifetime fractions. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 286
+              line: 9
+              column: 1
+            end:
+              offset: 341
+              line: 9
+              column: 56
+          text: "# Project management services for construction projects"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5006
+              line: 58
+              column: 1
+            end:
+              offset: 5027
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26920"
+      family: "allocation"
+      span:
+        start:
+          offset: 26920
+          line: 603
+          column: 1
+        end:
+          offset: 30650
+          line: 612
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | Shared pools | First subdivide/meter direct tasks. For a positive shared native pool P use finite nonnegative causal drivers h_i for ALL beneficiaries, with finite positive H=sum h_i; assign P_i=P*h_i/H before expansion. Failed, aborted, rework, idle and reserved resources must reach documented responsible output cohorts; a zero-output intermediate is never a final sink. Unknown drivers are not zero; known P=0 bypasses division after validation. Fees/building area are not automatic drivers. | ghg-product-2011 |\n| a_assets | Reusable manufacture | Before every branch validate finite nonnegative original N0, remaining native R, remaining phase capacity C and draw d, 0<=R<=N0, 0<=d<=C, reconciled original-stage histories and finite signed carried vector V. Each original manufacture portion is mutually exclusively finalized, eligible unexpanded native R, or expanded carried V; physical transfers of finalized/carried stock make zero manufacture supplier calls. Valid d=0 preserves R,V,C/history without division even C=0 and remaining burden. Positive d requires C>0. Native branch D=R*d/C, R_next=R-D; carried branch D_V=V*d/C, V_next=V-D_V with direct componentwise posting and no supplier call; both C_next=C-d. Known zero R/V bypasses division only after validation and still decrements capacity for positive use. Prospective evidenced revision changes C only, preserving N0, finalized history,R and every V component; it cannot erase remaining burden. Retirement allocates all remaining R/V to documented original responsible beneficiary cohorts, including idle/failure, before closure. No default lifetime or one-machine mass. |  |\n| a_expand | Expansion and reporting | One operation: allocate native quantities to cohorts, expand only eligible upstream product/service INPUT q_native/S using finite positive compatible supplier S and its environmental vector, add direct elementary and already-expanded carried vectors once, then divide total cohort vector by original finite positive Q once. S is not V. Direct elementary emission and waste-generation OUTPUTS make zero supplier calls; actual specific treatment INPUT expands separately. Reference output remains one; per-reference displayed arithmetic is equivalent reporting, never another normalization. Same-scope bundled supplier resources cannot be added locally again. |  |\n| a_stock | Stock and waste | Reconcile physical opening stock after historical physical consumption separately from manufacture already posted. Opening+receipts=use+irreversible loss+closing on the same grade/mass basis. Retain previously posted manufacture and carried vectors; do not manufacture again or omit unused irreversible loss. Waste generation stays with generating original Q. Use a common reporting period, original generating cohort and compatible mass basis: onsite closing=onsite opening+current generation-current dispatch; transit closing=transit opening+current dispatch-current operator receipt; operator pending closing=operator pending opening+current receipt-current actual completion. Record every other evidenced return, transfer or loss separately in its actual compartment; require finite nonnegative physical balances. Opening waste is not newly generated. The simplified pending=received-completed expression is valid only cumulatively from an explicitly zero-opening origin with matching periods and no unrecorded movements. No invented recycling credit; actual matched completion replaces scenario once or posts a versioned delta once, never actual+forecast together. No generic durable lifetime waste obligation. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 286
+              line: 9
+              column: 1
+            end:
+              offset: 341
+              line: 9
+              column: 56
+          text: "# Project management services for construction projects"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26920
+              line: 603
+              column: 1
+            end:
+              offset: 26960
+              line: 603
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_49104"
+      family: "validation"
+      span:
+        start:
+          offset: 49104
+          line: 660
+          column: 1
+        end:
+          offset: 50395
+          line: 668
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | Reference and bilateral data | Require all nine qualifiers, compatible original Q>0 and fixed reference output1; align all process/row/rule/protocol IDs and unit conversions. Missing service UUID is a declared identity gap, not a count-supported identity. |  |\n| v_conservation | Every asset/pool/stock row | Enforce a_subdivide/a_assets/a_stock including finite states before zero branches, C-only revisions, all failed/idle beneficiaries, no new manufacture for posted/carried transfers, and explicit retirement residual responsibility. Negative/nonfinite/unknown physical counts cannot pass; signed vectors need componentwise conservation. |  |\n| v_scope | Completeness and final settlement | Reconcile every actual management function and client-paid resource, native supplier compatibility and one normalization. Require original-cohort finite duty resource links, disjoint actual/pending versions, onsite/in-transit/operator-pending balances and completed-input treatment evidence. Unknown routes, species/fates and unresolved UUID/support fields remain gaps; waste generation makes no supplier call. Report measured, modelled, skipped and uncertain scope separately. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 286
+              line: 9
+              column: 1
+            end:
+              offset: 341
+              line: 9
+              column: 56
+          text: "# Project management services for construction projects"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 49104
+              line: 660
+              column: 1
+            end:
+              offset: 49126
+              line: 660
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_5006"
+      source_span:
+        start:
+          offset: 6014
+          line: 73
+          column: 1
+        end:
+          offset: 6443
+          line: 73
+          column: 430
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_extent"
+      identity_kind: "explicit"
+      unit_id: "normative_5006"
+      source_span:
+        start:
+          offset: 6444
+          line: 74
+          column: 1
+        end:
+          offset: 6864
+          line: 74
+          column: 421
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_events"
+      identity_kind: "explicit"
+      unit_id: "normative_5006"
+      source_span:
+        start:
+          offset: 6865
+          line: 75
+          column: 1
+        end:
+          offset: 7472
+          line: 75
+          column: 608
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_26920"
+      source_span:
+        start:
+          offset: 27033
+          line: 607
+          column: 1
+        end:
+          offset: 27565
+          line: 607
+          column: 533
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_26920"
+      source_span:
+        start:
+          offset: 27566
+          line: 608
+          column: 1
+        end:
+          offset: 28695
+          line: 608
+          column: 1130
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_expand"
+      identity_kind: "explicit"
+      unit_id: "normative_26920"
+      source_span:
+        start:
+          offset: 28696
+          line: 609
+          column: 1
+        end:
+          offset: 29397
+          line: 609
+          column: 702
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_26920"
+      source_span:
+        start:
+          offset: 29398
+          line: 610
+          column: 1
+        end:
+          offset: 30648
+          line: 610
+          column: 1251
+    - pointer: "/validation_rules/0"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_49104"
+      source_span:
+        start:
+          offset: 49199
+          line: 664
+          column: 1
+        end:
+          offset: 49475
+          line: 664
+          column: 277
+    - pointer: "/validation_rules/1"
+      rule_id: "v_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_49104"
+      source_span:
+        start:
+          offset: 49476
+          line: 665
+          column: 1
+        end:
+          offset: 49862
+          line: 665
+          column: 387
+    - pointer: "/validation_rules/2"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_49104"
+      source_span:
+        start:
+          offset: 49863
+          line: 666
+          column: 1
+        end:
+          offset: 50393
+          line: 666
+          column: 531
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5006"
+      source_span:
+        start:
+          offset: 5006
+          line: 58
+          column: 1
+        end:
+          offset: 5027
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5006"
+      source_span:
+        start:
+          offset: 5055
+          line: 62
+          column: 1
+        end:
+          offset: 5941
+          line: 69
+          column: 161
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26920"
+      source_span:
+        start:
+          offset: 26920
+          line: 603
+          column: 1
+        end:
+          offset: 26960
+          line: 603
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_49104"
+      source_span:
+        start:
+          offset: 49104
+          line: 660
+          column: 1
+        end:
+          offset: 49126
+          line: 660
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:8c744ab23c5bd7fe3ad54de3c8f326ff28cfd9a325d93ea70fb073e2aa07d650"
+  generated_content_sha256: "sha256:51cfe68c5faf65be5cfdf5e5d43f7b284bf47352d727aadf536c0896a93d9059"

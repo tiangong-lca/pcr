@@ -1,10 +1,864 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "83443"
-  title: "Testing and analysis services of integrated mechanical and electrical systems"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.professional-technical-and-business-services-except-research-developmen-146375cf.testing-and-analysis-services-of-integrated-mechanical-and-electrical-systems"
+  classification_refs: "CPC 3.0 83443; classification context only"
+  covered_products: "All integrated-system performance and behaviour assessment strata specified in section 1"
+  excluded_products: "Neighbouring testing, certification, inspection, appraisal and repair services in section 1"
+  representative_product: "One documented completed testing-and-analysis service with an accepted assessment report"
+  production_route: "Scope agreement; object receipt/setup; testing and monitoring; analysis/report; finite contractual follow-up and actual waste settlement"
+  market_state: "Delivered professional service; no equipment or tested-object transfer implied"
+functional_unit:
+  what: "Documented integrated-system assessment"
+  how_much: "1 completed accepted service"
+  how_well: "Contracted programme, configuration, calibrated methods and report acceptance"
+  how_long_or_cycle: "Declared test schedule and finite contractual follow-up period"
+  reference_flow_link: "assessment_output"
+system_boundary:
+  rules:
+    - rule_id: system_boundary_rule_1
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual setup, test, analysis, shared-resource responsibility, finite contractual follow-up and waste settlement for the original cohort; disclose upstream history, route exclusions and pending obligations. Client test-object manufacture is included only with evidenced service responsibility; no assumed lifetime, intensity or treatment route. This specific boundary is authored policy guided by general disclosure principles [ghg-product-2011]."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "Original accepted service cohort, actual object custody and asset/stock histories at service opening"
+  starting_condition_role: "Explicit foreground observation boundary; not zero-burden upstream"
+  product_classification_scope: "Full category in section 1, with each functional stratum documented"
+  recursive_input_rule: "A genuinely purchased assessment is separate only with nonoverlapping deliverable and supplier boundary; internal work is actual resources, never recursively the reference service"
+  upstream_dataset_requirement: "Match actual product/service unit, reference S, geography/time/technology and inclusions; unresolved supplier identities remain gaps"
+  disclosure: "Include setup, test, standby/failure responsibility, report, shared facility resources and finite duties; client product manufacture/use study is a distinct goal/scope. Screen site travel, fuels, heat, compressed gas, hydraulic oil, refrigerants, consumables, replacement parts, specimens and every actual waste/emission; add atomic route cards/protocols before claiming coverage. No blanket cut-off or default disposal."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Integrated mechanical and electrical system testing and analysis service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "object identity and configuration"
+    - "functional test programme and strata"
+    - "test duration and duty schedule"
+    - "measurement quality and acceptance criteria"
+    - "site and reporting period"
+    - "original service cohort Q and responsible failures"
+    - "client-object and reusable-rig ownership"
+    - "finite follow-up duties and settlement deadline"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "assessment_output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Reference amount is fixed 1 Item(s). Original Q must be finite positive; allocate cohort quantities then normalize once."
+  - id: electricity_energy
+    applies_to: "test_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "1 kWh = 3.6 MJ; W*h/1000 gives kWh, then multiply by 3.6."
+process_map:
+  - id: test
+    name: "Testing and resources"
+    inclusion: "required"
+    inclusion_condition: "Actual programme"
+    role: "foreground"
+    quantitative_reference: "Original cohort Q"
+  - id: report
+    name: "Analysis and report"
+    inclusion: "required"
+    inclusion_condition: "Completed acceptance"
+    role: "reference"
+    quantitative_reference: "1 Item(s)"
+  - id: settlement
+    name: "Obligation settlement"
+    inclusion: "conditional"
+    inclusion_condition: "Actual finite duties or waste"
+    role: "foreground"
+    quantitative_reference: "Original Q"
+process_inventory:
+  - id: test
+    label: "Testing and resources"
+    inputs:
+      product:
+        - row_id: test_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual electrical energy crosses the foreground test/analysis boundary, including identified shared and event resources."
+          amount:
+            expression: "Meter testing, setup, standby, failed runs, analysis and actual internal follow-up separately; E_kWh times 3.6, allocate responsible cohort share before normalization. Regenerated electricity has a separate metered balance and matched boundary, no default export credit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_test_electricity
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_test_electricity)"
+                upper: "max(H_test_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for test_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: rig_manufacture
+          role: "Electromechanical test bench"
+          name: "Electromechanical test bench"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "This row represents a matched whole-bench manufacturing input only when its unexpanded native share is eligible."
+          amount:
+            expression: "Only the eligible unexpanded native manufacture draw D for a matched whole test bench calls a supplier. Physical use of a previously posted bench is nonexpandable; a carried environmental vector is posted directly once, not as native manufacture. No assumed bench mass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rig_manufacture
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: di_water
+          role: "Deionized water"
+          name: "Deionised water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "5b3acbab-2518-4406-8736-d21f222d757a"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Identity applicability: this UUID identifies the actual declared material on its native mass basis; it does not select a supplier process, empirical factor or geographical applicability. Verify actual grade, moisture state, specification, supplier S, delivery transport and packaging boundaries under the original protocols; use a separate atomic row or retain unresolved identity for an incompatible variant. It applies to supplied deionised water, not automatically to distilled water or an unverified reagent-water grade; no default mass/volume conversion is adopted. Supplied deionized water enters the actual test route; returned/recirculated water is tracked separately."
+          amount:
+            expression: "Only actual supplied deionized-water make-up for an evidenced cooling/cleaning/test route, including irreversible unused loss, not recirculated volume. Other water grades require separate cards."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_di_water
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_di_water)"
+                upper: "max(H_di_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for di_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: ipa_supply
+          role: "Isopropanol, supplied pure solvent"
+          name: "Isopropanol, supplied pure solvent"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Fresh pure isopropanol enters the evidenced contact-cleaning route; physical stock and manufacture histories are separate."
+          amount:
+            expression: "Conditional contact-cleaning route: native eligible consumed plus irreversibly lost unused supply; preserve previously finalized manufacture and already-expanded carried vectors. Recovered solvent transfer acquires no new manufacture."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ipa_supply
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: spent_ipa
+          role: "Spent aqueous isopropanol cleaning liquid"
+          name: "Spent aqueous isopropanol cleaning liquid"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Newly designated spent aqueous isopropanol leaves the generating process for the tracked waste custody account."
+          amount:
+            expression: "Newly waste-designated gross liquid only, excluding opening stored waste and nonwaste retained samples; no supplier expansion. Keep generated, stored, dispatched, received and completed masses distinct."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_spent_ipa
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_spent_ipa)"
+                upper: "max(H_spent_ipa)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for spent_ipa"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: ipa_air
+          role: "Isopropanol to air"
+          name: "isopropanol"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-a843-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Identity qualifier: this binding is to emissions to air, unspecified; it is not a long-term, indoor, urban-ground-level, high-stack or stratospheric-specific flow. Retain actual location, height, timing and species evidence; rebind if the actual study requires a more specific compartment. Species-specific measured isopropanol is released to the declared air compartment."
+          amount:
+            expression: "Only measured or species-specific modelled IPA actually emitted to the declared air compartment; stock loss is not automatically air. No supplier call. Unknown fate stays an explicit gap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ipa_air
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+  - id: report
+    label: "Analysis and report"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: assessment_output
+          role: "Integrated mechanical and electrical system testing and analysis service"
+          name: "Integrated mechanical and electrical system testing and analysis service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "The delivered accepted assessment is the sole service reference output. fixed reference output is one accepted service; Q is original finite positive count of compatible completed services. An adverse test conclusion can be accepted. Do not count partial reports, retests or follow-up twice."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assessment_output
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+  - id: settlement
+    label: "Obligation settlement"
+    inputs:
+      product:
+        - row_id: ipa_treatment
+          role: "Vacuum distillation treatment of spent aqueous isopropanol"
+          name: "Vacuum distillation treatment of spent aqueous isopropanol"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "The operator delivers actual completed vacuum-distillation treatment of identified spent aqueous isopropanol feed."
+          amount:
+            expression: "Conditional actual operator route: completed gross aqueous-IPA input through receipt, distillation and separation at operator gate. Match supplier reference S in kg completed feed, including actual internal energy and separated outputs. Dispatch or receipt alone cannot establish completion. Residue treatment and recovered-solvent downstream use remain separate actual routes without default credit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ipa_treatment
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_ipa_treatment)"
+                upper: "max(H_ipa_treatment)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for ipa_treatment"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_rule_1
+    applies_to: "foreground_burden_allocation"
+    rule: "Collect native quantities by original cohort before expansion. Subdivide directly measured resources first. For a positive shared pool, finite nonnegative drivers for every beneficiary must sum to a finite positive denominator. Include setup, idle, failed and rework burdens; trace their final responsible accepted cohorts through actual contracts/causes or disclose unresolved responsibility. A zero-output intermediate account is not a final sink. Known zero pools bypass division; unknown is not zero. [ghg-product-2011]"
+    source_ids: []
+  - rule_id: allocation_rule_2
+    applies_to: "foreground_burden_allocation"
+    rule: "Each manufacture stage is mutually exclusively finalized, eligible unexpanded native, or already-expanded carried vector. Physical transfers/consumption of finalized or carried stock make zero new manufacture calls. For every reusable asset validate finite nonnegative N0,R,C,d, 0<=R<=N0, 0<=d<=C and reconciled original histories; carried V has finite signed environmental components. Do this before every branch. d=0 preserves R,V,C/history without division, even C=0. Positive d requires C>0: native D=R*d/C with R_next=R-D; or carried D_V=V*d/C with V_next=V-D_V; C_next=C-d. Known zero burden avoids division but valid positive use still decrements capacity. Prospective evidenced capacity revisions change C only, preserving histories, R and every V component. Retire actual residual R/V to responsible beneficiaries, not an invented future output."
+    source_ids: []
+  - rule_id: allocation_rule_3
+    applies_to: "foreground_burden_allocation"
+    rule: "Only eligible upstream product/service INPUT q_native may call a compatible supplier q_native/S where S is finite positive and matched in unit, quality, technology and boundary. S is distinct from environmental vector V. Direct emissions, waste generation and reference output make zero supplier calls. Actual specific treatment is a separate input. Sum cohort expanded input vectors plus direct emissions and directly posted carried vectors, then divide original Q exactly once. Report native amounts/Q for activity transparency, not a second environmental normalization. No default avoided product, repair benefit or recycling credit."
+    source_ids: []
+  - rule_id: allocation_rule_4
+    applies_to: "foreground_burden_allocation"
+    rule: "Onsite closing=opening+new generation-dispatch; transit closing=opening+dispatch-receipt; operator pending closing=opening+receipt-completion. Record actual returns/transfers/losses separately. Preserve historical original generating Q for old stored waste; never generate opening waste again. Receipt is custody, not completion. Pending treatment has a disclosed conditional scenario or explicit gap; actual completed records replace matched forecast or post one versioned delta, never both. Current operational waste does not acquire lifetime asset shares."
+    source_ids: []
+  - rule_id: allocation_rule_5
+    applies_to: "foreground_burden_allocation"
+    rule: "Internal finite retests/report corrections are nonexchange events in cp_followup, not purchased sessions. Link actual performing test/report resources, original service Q, contract deadline, pending scope and unique settlement key. Actual replaces its forecast once, including duties performed later. Client-owned test articles have custody/configuration histories; include only actual resources/consumption attributable to service and evidenced responsibility for damage, disposal or dedicated specimens, not their entire prior manufacture by default."
+    source_ids: []
+  - rule_id: allocation_rule_6
+    applies_to: "foreground_burden_allocation"
+    rule: "Synthetic illustration, not factors or defaults. Original Q=2 accepted services A,B. Initially accounted electricity is 100 kWh: 96 actually metered (10 setup, 10 failed/idle and 76 tests/report) plus 4 forecast internal follow-up; responsible log assigns all 100 to A,B, so 360 MJ total, 180 MJ/service. A compatible supplier S=10 MJ requires 36 calls total, not 180 calls. An unexpanded bench has N0=1 Item(s), finalized 0.2, R=0.8, C=80 rig-hours; cohort d=20 yields D=0.2 Item(s), R_next=0.6,C_next=60. Supplier S=2 Item(s) requires 0.1 calls. Alternative carried account (not this native account): all manufacture already expanded, eligible R=0, finalized/carried history reconciles N0=1; V=(8,-2) in two declared abstract environmental-component units a,b, C=80,d=20 yields D_V=(2,-0.5), V_next=(6,-1.5),C_next=60; post D_V directly and preserve prior expanded history. Revision C=120 at that remaining state leaves V=(6,-1.5),R=0/history unchanged; it is not retirement. Alternative immediate retirement instead settles remaining (6,-1.5) to A,B and cannot then be reused. Pure IPA stock opening 5 kg (2 physically consumed historically are outside this opening), fresh eligible 1, use 2, irreversible unused loss 0.2, closing 3.8: 5+1-2-0.2=3.8. Opening manufacture was finalized, zero new calls on its 1.2 kg draw; fresh 1 kg supports 1 kg eligible supplier input. Independent fate records establish air 0.1 from use plus 0.05 from loss=0.15 kg IPA, waste component 1.9 from use plus 0.15 from loss=2.05 kg; no inferred air loss. Measured deionized-water supply is 2.05 kg, with zero opening/closing, returns, recirculation or losses; all 2.05 kg enters this waste, giving a matched water balance. Eligible water supplier S=10 kg requires 0.205 calls. Measured waste is 4.1 kg gross at 50% IPA, with the other 2.05 kg being that water and no other constituents in this synthetic case. All 4.1 newly generated has original Q=2. First state with zero openings: dispatch 3, receipt 2.5, completion 1 kg: onsite=1.1,transit=0.5,operator=1.5; completed 1 plus all compartments=4.1. Pending=3.1 kg has explicit scenario gap, not zero. Final actual state dispatch extra 1.1, receipt extra 1.6, completion extra 3.1: all compartments zero, total completion 4.1; do not redispatch 2.5 already received. Supplier S=10 kg completed feed requires 0.1 calls initially then matched final replacement 0.41 calls, not 0.51. Operator distillation outputs and residue downstream routes require actual certificates and remain route gaps in this illustration. Internal event F1 due by contract deadline has forecast 4 kWh included in the 100 total; partial actual 1 and pending 3, final actual 5 replaces forecast 4 once: final electricity becomes 101 kWh=363.6 MJ, or 181.8 MJ/service; no purchased support call and no 4+1+5 addition. Follow-up is linked to cp_test_electricity and cp_assessment_output, original Q=2 and unique F1/version settlement. Bench capacity and IPA quantities remain unchanged because this event uses only the separately recorded electricity. Before actual completion disclose pending duty; final event closes only when its report correction is accepted."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_test_electricity
+      process_id: "test"
+      flow_role: "test_electricity"
+      record_type: "foreground_record"
+      raw_fields: "meter start/end; interval; W; h; test ID; setup/idle/failure/follow-up tags; common-pool beneficiaries and drivers"
+      collection_method: "Calibrated submeter differences; if power-time is used integrate W*h/1000 to kWh; reconcile interval totals to facility bill without overlap."
+      unit: "MJ"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through actual settlement; preserve history"
+      site_scope: "Test sites and named operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, contracts, original logs and version hashes"
+    - protocol_id: cp_rig_manufacture
+      process_id: "test"
+      flow_role: "rig_manufacture"
+      record_type: "foreground_record"
+      raw_fields: "asset ID; included controller/actuator/frame; N0; finalized manufacture history; eligible R or carried V; C; d; prior draws; cohort beneficiaries; revision evidence; retirement"
+      collection_method: "Whole-asset procurement/configuration and serial-number history; measured test-capacity register in rig-hours, including setup/failure/idle responsibility and retirement settlement."
+      unit: "Item(s)"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through actual settlement; preserve history"
+      site_scope: "Test sites and named operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, contracts, original logs and version hashes"
+    - protocol_id: cp_di_water
+      process_id: "test"
+      flow_role: "di_water"
+      record_type: "foreground_record"
+      raw_fields: "grade; make-up opening/closing; supply; returns; consumption; unused loss; calibrated volume; measured density; leak fate"
+      collection_method: "Calibrated water meter and tank weights; volume times actual density to kg; reconcile stock and route discharge, not an electricity meter."
+      unit: "kg"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through actual settlement; preserve history"
+      site_scope: "Test sites and named operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, contracts, original logs and version hashes"
+    - protocol_id: cp_ipa_supply
+      process_id: "test"
+      flow_role: "ipa_supply"
+      record_type: "foreground_record"
+      raw_fields: "purity; stock opening; fresh supply; recovered returns; used; unused loss; stock closing; upstream posting class; component and gross mass; measured fate"
+      collection_method: "Weigh containers and reconcile a pure-IPA component balance; separately weigh waste mixture and measure IPA fraction; never equate component kg with gross waste kg."
+      unit: "kg"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through actual settlement; preserve history"
+      site_scope: "Test sites and named operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, contracts, original logs and version hashes"
+    - protocol_id: cp_ipa_treatment
+      process_id: "settlement"
+      flow_role: "ipa_treatment"
+      record_type: "foreground_record"
+      raw_fields: "waste ID; original cohort/Q; opening onsite/transit/operator; new generation; dispatch; receipt; completed gross feed; IPA fraction; recovered/residue outputs; supplier S; completion certificate; forecast/version/key"
+      collection_method: "Weighbridge/consignment/custody chain plus operator completed-batch mass and technology record; match original waste IDs and once-only versioned settlement."
+      unit: "kg"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through actual settlement; preserve history"
+      site_scope: "Test sites and named operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, contracts, original logs and version hashes"
+    - protocol_id: cp_assessment_output
+      process_id: "report"
+      flow_role: "assessment_output"
+      record_type: "foreground_record"
+      raw_fields: "contract; object/configuration; programme; accepted report ID/date; original cohort Q; failures; follow-up deadlines"
+      collection_method: "Reconcile signed report acceptance register with contracts and test logs; retain rejected runs and identify their final responsible output cohorts."
+      unit: "Item(s)"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through actual settlement; preserve history"
+      site_scope: "Test sites and named operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, contracts, original logs and version hashes"
+    - protocol_id: cp_spent_ipa
+      process_id: "test"
+      flow_role: "spent_ipa"
+      record_type: "foreground_record"
+      raw_fields: "waste ID; gross mass; IPA fraction; designation date; original Q; compartment opening/closing; dispatch/receipt/completion; unknown fates"
+      collection_method: "Tared container weights and measured composition, chain of custody and operator records; do not infer completion from receipts."
+      unit: "kg"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through actual settlement; preserve history"
+      site_scope: "Test sites and named operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, contracts, original logs and version hashes"
+    - protocol_id: cp_ipa_air
+      process_id: "test"
+      flow_role: "ipa_air"
+      record_type: "foreground_record"
+      raw_fields: "IPA concentration; exhaust flow; time; capture efficiency evidence; air compartment; stock/component reconciliation; nonair fates; uncertainty"
+      collection_method: "Integrate calibrated IPA concentration times matched exhaust volume or validated species mass balance with evidenced fates; no CO2 equation substitution."
+      unit: "kg"
+      frequency: "Each event and period end"
+      temporal_coverage: "Original cohort opening through actual settlement; preserve history"
+      site_scope: "Test sites and named operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, contracts, original logs and version hashes"
+    - protocol_id: cp_followup
+      process_id: "settlement"
+      flow_role: "internal_event_nonexchange"
+      record_type: "event_register"
+      raw_fields: "event F1; original Q; contract deadline; version; matched forecast; pending scope; actual performing process test/report; cp_test_electricity/cp_assessment_output; completion acceptance; unique settlement key"
+      collection_method: "Reconcile contract and actual resource logs; retain pending/unsettled duties without inventing purchased service"
+      unit: "event"
+      frequency: "Every version"
+      temporal_coverage: "Contract opening to finite deadline settlement"
+      site_scope: "Internal test/report performers"
+      aggregation_rule: "Actual replaces matched forecast once; preserve original Q, no extra output"
+      quality_evidence: "Contract, correction acceptance, resource logs and unique key"
+  calculation_rules:
+    - id: normalize
+      applies_to: "all"
+      rule: "Allocate cohort-native quantities first; expand eligible inputs q_native/S; add direct/carried vectors; divide original Q once."
+      inputs:
+        - "cohort native quantity"
+        - "supplier reference S"
+        - "direct vector"
+        - "carried vector V"
+        - "original Q"
+      output: "Inventory per 1 accepted service"
+      source_ids:
+        - ghg-product-2011
+    - id: convert_electricity_mj
+      applies_to: "test_electricity"
+      rule: "E_MJ = E_kWh * 3.6"
+      inputs:
+        - "meter kWh"
+        - "matched interval"
+      output: "MJ"
+      source_ids:
+        - ghg-product-2011
+    - id: asset
+      applies_to: "rig_manufacture"
+      rule: "Each manufacture stage is mutually exclusively finalized, eligible unexpanded native, or already-expanded carried vector. Physical transfers/consumption of finalized or carried stock make zero new manufacture calls. For every reusable asset validate finite nonnegative N0,R,C,d, 0<=R<=N0, 0<=d<=C and reconciled original histories; carried V has finite signed environmental components. Do this before every branch. d=0 preserves R,V,C/history without division, even C=0. Positive d requires C>0: native D=R*d/C with R_next=R-D; or carried D_V=V*d/C with V_next=V-D_V; C_next=C-d. Known zero burden avoids division but valid positive use still decrements capacity. Prospective evidenced capacity revisions change C only, preserving histories, R and every V component. Retire actual residual R/V to responsible beneficiaries, not an invented future output."
+      inputs:
+        - N0
+        - R
+        - C
+        - d
+        - V
+        - "reconciled original histories"
+      output: "D or D_V and updated remaining accounts"
+      source_ids:
+        - ghg-product-2011
+    - id: custody
+      applies_to: "spent_ipa; ipa_treatment"
+      rule: "Onsite closing=opening+new generation-dispatch; transit closing=opening+dispatch-receipt; operator pending closing=opening+receipt-completion. Record actual returns/transfers/losses separately. Preserve historical original generating Q for old stored waste; never generate opening waste again. Receipt is custody, not completion. Pending treatment has a disclosed conditional scenario or explicit gap; actual completed records replace matched forecast or post one versioned delta, never both. Current operational waste does not acquire lifetime asset shares."
+      inputs:
+        - "opening compartments"
+        - generation
+        - dispatch
+        - receipt
+        - completion
+        - "other actual transfers"
+      output: "Separate onsite/transit/operator closings and completed treatment"
+      source_ids:
+        - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: complete
+      applies_to: "all"
+      requirement: "No unknown resource/fate/responsibility is zero; route additions require atomic cards, owning protocols, unit conversion and actual chemistry/technology."
+      evidence: "Programme, stock/asset/custody reconciliation and gaps"
+    - id: quality
+      applies_to: "assessment_output"
+      requirement: "Do not equate different test schedules/configurations or quality merely because both count as one."
+      evidence: "Acceptance specification and sensitivity strata"
+    - id: source_limit
+      applies_to: "all"
+      requirement: "UN supports identity only; GHG supports general principles only. All numerical examples are synthetic and incomplete route evidence remains explicit."
+      evidence: "Original source scope and foreground records"
+validation_rules:
+  - rule_id: validation_rule_1
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject missing qualifiers, Q<=0/nonfinite, overlapping intervals, nonfinite/negative physical operands, invalid remaining-capacity histories, double expansion, duplicate forecast/actual posting, missing final responsibility and unexplained mass/custody gaps. Direct emissions and waste outputs must have zero supplier calls. Validate service acceptance independently of object pass/fail; disclose any unsupported supplier identity, route, fate or completion. No whole-category completeness claim is permitted from this illustrative route alone."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Service production inventory"
+  downstream_use: "Goal/scope-compatible service procurement studies"
+  allowed_use: "Declared programme/configuration, original cohort and observed routes only"
+  excluded_use: "Universal test intensity, accreditation, legal threshold, avoided failures or automatic product LCA approval"
+  required_metadata: "All required qualifiers, original Q, source/supplier references, allocation and event versions"
+  required_quality_disclosure: "Identity/route/fate gaps, pending duties/treatment, time/site scope and uncertainty"
+  update_trigger: "Changed programme, asset capacity, actual duty settlement, operator technology or corrected records"
+data_sources:
+  - id: "un-cpc-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, pp.427–428. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "8344 parent, 83443 and neighboring identities only; no accounting rules"
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), printed pp.28,31,36,42,62–63. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General service unit, boundary disclosure and allocation principles; detailed ledger policies are authored, no sector factors or compliance claim"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:5008fd5f0efc1230877e63dc0ec21588e8d61a2eb2807126348e6b5618115bae"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4663"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4663
+          line: 60
+          column: 1
+        end:
+          offset: 6350
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n- Include actual setup, test, analysis, shared-resource responsibility, finite contractual follow-up and waste settlement for the original cohort; disclose upstream history, route exclusions and pending obligations. Client test-object manufacture is included only with evidenced service responsibility; no assumed lifetime, intensity or treatment route. This specific boundary is authored policy guided by general disclosure principles [ghg-product-2011].\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Original accepted service cohort, actual object custody and asset/stock histories at service opening |\n| starting_condition_role | Explicit foreground observation boundary; not zero-burden upstream |\n| product_classification_scope | Full category in section 1, with each functional stratum documented |\n| recursive_input_rule | A genuinely purchased assessment is separate only with nonoverlapping deliverable and supplier boundary; internal work is actual resources, never recursively the reference service |\n| upstream_dataset_requirement | Match actual product/service unit, reference S, geography/time/technology and inclusions; unresolved supplier identities remain gaps |\n| disclosure | Include setup, test, standby/failure responsibility, report, shared facility resources and finite duties; client product manufacture/use study is a distinct goal/scope. Screen site travel, fuels, heat, compressed gas, hydraulic oil, refrigerants, consumables, replacement parts, specimens and every actual waste/emission; add atomic route cards/protocols before claiming coverage. No blanket cut-off or default disposal. |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 340
+              line: 10
+              column: 1
+            end:
+              offset: 419
+              line: 10
+              column: 80
+          text: "# Testing and analysis services of integrated mechanical and electrical systems"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4663
+              line: 60
+              column: 1
+            end:
+              offset: 4684
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17442"
+      family: "allocation"
+      span:
+        start:
+          offset: 17442
+          line: 275
+          column: 1
+        end:
+          offset: 23829
+          line: 291
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\nCollect native quantities by original cohort before expansion. Subdivide directly measured resources first. For a positive shared pool, finite nonnegative drivers for every beneficiary must sum to a finite positive denominator. Include setup, idle, failed and rework burdens; trace their final responsible accepted cohorts through actual contracts/causes or disclose unresolved responsibility. A zero-output intermediate account is not a final sink. Known zero pools bypass division; unknown is not zero. [ghg-product-2011]\n\nEach manufacture stage is mutually exclusively finalized, eligible unexpanded native, or already-expanded carried vector. Physical transfers/consumption of finalized or carried stock make zero new manufacture calls. For every reusable asset validate finite nonnegative N0,R,C,d, 0<=R<=N0, 0<=d<=C and reconciled original histories; carried V has finite signed environmental components. Do this before every branch. d=0 preserves R,V,C/history without division, even C=0. Positive d requires C>0: native D=R*d/C with R_next=R-D; or carried D_V=V*d/C with V_next=V-D_V; C_next=C-d. Known zero burden avoids division but valid positive use still decrements capacity. Prospective evidenced capacity revisions change C only, preserving histories, R and every V component. Retire actual residual R/V to responsible beneficiaries, not an invented future output.\n\nOnly eligible upstream product/service INPUT q_native may call a compatible supplier q_native/S where S is finite positive and matched in unit, quality, technology and boundary. S is distinct from environmental vector V. Direct emissions, waste generation and reference output make zero supplier calls. Actual specific treatment is a separate input. Sum cohort expanded input vectors plus direct emissions and directly posted carried vectors, then divide original Q exactly once. Report native amounts/Q for activity transparency, not a second environmental normalization. No default avoided product, repair benefit or recycling credit.\n\nOnsite closing=opening+new generation-dispatch; transit closing=opening+dispatch-receipt; operator pending closing=opening+receipt-completion. Record actual returns/transfers/losses separately. Preserve historical original generating Q for old stored waste; never generate opening waste again. Receipt is custody, not completion. Pending treatment has a disclosed conditional scenario or explicit gap; actual completed records replace matched forecast or post one versioned delta, never both. Current operational waste does not acquire lifetime asset shares.\n\nInternal finite retests/report corrections are nonexchange events in cp_followup, not purchased sessions. Link actual performing test/report resources, original service Q, contract deadline, pending scope and unique settlement key. Actual replaces its forecast once, including duties performed later. Client-owned test articles have custody/configuration histories; include only actual resources/consumption attributable to service and evidenced responsibility for damage, disposal or dedicated specimens, not their entire prior manufacture by default.\n\n### Synthetic conservation illustration\n\nSynthetic illustration, not factors or defaults. Original Q=2 accepted services A,B. Initially accounted electricity is 100 kWh: 96 actually metered (10 setup, 10 failed/idle and 76 tests/report) plus 4 forecast internal follow-up; responsible log assigns all 100 to A,B, so 360 MJ total, 180 MJ/service. A compatible supplier S=10 MJ requires 36 calls total, not 180 calls. An unexpanded bench has N0=1 Item(s), finalized 0.2, R=0.8, C=80 rig-hours; cohort d=20 yields D=0.2 Item(s), R_next=0.6,C_next=60. Supplier S=2 Item(s) requires 0.1 calls. Alternative carried account (not this native account): all manufacture already expanded, eligible R=0, finalized/carried history reconciles N0=1; V=(8,-2) in two declared abstract environmental-component units a,b, C=80,d=20 yields D_V=(2,-0.5), V_next=(6,-1.5),C_next=60; post D_V directly and preserve prior expanded history. Revision C=120 at that remaining state leaves V=(6,-1.5),R=0/history unchanged; it is not retirement. Alternative immediate retirement instead settles remaining (6,-1.5) to A,B and cannot then be reused. Pure IPA stock opening 5 kg (2 physically consumed historically are outside this opening), fresh eligible 1, use 2, irreversible unused loss 0.2, closing 3.8: 5+1-2-0.2=3.8. Opening manufacture was finalized, zero new calls on its 1.2 kg draw; fresh 1 kg supports 1 kg eligible supplier input. Independent fate records establish air 0.1 from use plus 0.05 from loss=0.15 kg IPA, waste component 1.9 from use plus 0.15 from loss=2.05 kg; no inferred air loss. Measured deionized-water supply is 2.05 kg, with zero opening/closing, returns, recirculation or losses; all 2.05 kg enters this waste, giving a matched water balance. Eligible water supplier S=10 kg requires 0.205 calls. Measured waste is 4.1 kg gross at 50% IPA, with the other 2.05 kg being that water and no other constituents in this synthetic case. All 4.1 newly generated has original Q=2. First state with zero openings: dispatch 3, receipt 2.5, completion 1 kg: onsite=1.1,transit=0.5,operator=1.5; completed 1 plus all compartments=4.1. Pending=3.1 kg has explicit scenario gap, not zero. Final actual state dispatch extra 1.1, receipt extra 1.6, completion extra 3.1: all compartments zero, total completion 4.1; do not redispatch 2.5 already received. Supplier S=10 kg completed feed requires 0.1 calls initially then matched final replacement 0.41 calls, not 0.51. Operator distillation outputs and residue downstream routes require actual certificates and remain route gaps in this illustration. Internal event F1 due by contract deadline has forecast 4 kWh included in the 100 total; partial actual 1 and pending 3, final actual 5 replaces forecast 4 once: final electricity becomes 101 kWh=363.6 MJ, or 181.8 MJ/service; no purchased support call and no 4+1+5 addition. Follow-up is linked to cp_test_electricity and cp_assessment_output, original Q=2 and unique F1/version settlement. Bench capacity and IPA quantities remain unchanged because this event uses only the separately recorded electricity. Before actual completion disclose pending duty; final event closes only when its report correction is accepted.\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 340
+              line: 10
+              column: 1
+            end:
+              offset: 419
+              line: 10
+              column: 80
+          text: "# Testing and analysis services of integrated mechanical and electrical systems"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17442
+              line: 275
+              column: 1
+            end:
+              offset: 17482
+              line: 275
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33455"
+      family: "validation"
+      span:
+        start:
+          offset: 33455
+          line: 325
+          column: 1
+        end:
+          offset: 34025
+          line: 329
+          column: 1
+      markdown: "## 9. Validation Rules\n\nReject missing qualifiers, Q<=0/nonfinite, overlapping intervals, nonfinite/negative physical operands, invalid remaining-capacity histories, double expansion, duplicate forecast/actual posting, missing final responsibility and unexplained mass/custody gaps. Direct emissions and waste outputs must have zero supplier calls. Validate service acceptance independently of object pass/fail; disclose any unsupported supplier identity, route, fate or completion. No whole-category completeness claim is permitted from this illustrative route alone.\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 340
+              line: 10
+              column: 1
+            end:
+              offset: 419
+              line: 10
+              column: 80
+          text: "# Testing and analysis services of integrated mechanical and electrical systems"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33455
+              line: 325
+              column: 1
+            end:
+              offset: 33477
+              line: 325
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "system_boundary_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_4663"
+      source_span:
+        start:
+          offset: 4686
+          line: 62
+          column: 1
+        end:
+          offset: 5141
+          line: 62
+          column: 456
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_17442"
+      source_span:
+        start:
+          offset: 17484
+          line: 277
+          column: 1
+        end:
+          offset: 18007
+          line: 277
+          column: 524
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_rule_2"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_17442"
+      source_span:
+        start:
+          offset: 18009
+          line: 279
+          column: 1
+        end:
+          offset: 18863
+          line: 279
+          column: 855
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_rule_3"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_17442"
+      source_span:
+        start:
+          offset: 18865
+          line: 281
+          column: 1
+        end:
+          offset: 19501
+          line: 281
+          column: 637
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_rule_4"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_17442"
+      source_span:
+        start:
+          offset: 19503
+          line: 283
+          column: 1
+        end:
+          offset: 20061
+          line: 283
+          column: 559
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocation_rule_5"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_17442"
+      source_span:
+        start:
+          offset: 20063
+          line: 285
+          column: 1
+        end:
+          offset: 20615
+          line: 285
+          column: 553
+    - pointer: "/allocation_rules/5"
+      rule_id: "allocation_rule_6"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_17442"
+      source_span:
+        start:
+          offset: 20658
+          line: 289
+          column: 1
+        end:
+          offset: 23827
+          line: 289
+          column: 3170
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_33455"
+      source_span:
+        start:
+          offset: 33479
+          line: 327
+          column: 1
+        end:
+          offset: 34023
+          line: 327
+          column: 545
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4663"
+      source_span:
+        start:
+          offset: 4663
+          line: 60
+          column: 1
+        end:
+          offset: 4684
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4663"
+      source_span:
+        start:
+          offset: 5169
+          line: 66
+          column: 1
+        end:
+          offset: 6348
+          line: 73
+          column: 438
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17442"
+      source_span:
+        start:
+          offset: 17442
+          line: 275
+          column: 1
+        end:
+          offset: 17482
+          line: 275
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33455"
+      source_span:
+        start:
+          offset: 33455
+          line: 325
+          column: 1
+        end:
+          offset: 33477
+          line: 325
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:5008fd5f0efc1230877e63dc0ec21588e8d61a2eb2807126348e6b5618115bae"
+  generated_content_sha256: "sha256:1609c1960f364a185821d7f11531c56dc8bcf6e6fcfcfede09c766fa2014da33"

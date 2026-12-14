@@ -1,10 +1,2833 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "84190"
-  title: "Other telecommunications services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.telecommunications-broadcasting-and-information-supply-services.other-telecommunications-services"
+  classification_refs: "CPC 3.0 84190; unsd-cpc3-2025"
+  covered_products: "Capacity resale; prepaid telecommunications; specialised tracking/telemetry; radar station operation; earth-connected satellite terminal operation; notification applications"
+  excluded_products: "CPC85820 agency/intermediation; separate creative/banking services; observation target production by default"
+  representative_product: "One explicitly selected functional service profile and its defined entity-year; no universal representative across profiles"
+  production_route: "Selected contract/profile → purchased network and/or actual specialised station/application → validated service delivery and support"
+  market_state: "Delivered service with declared readiness, actual activity, quality, location and observation year"
+functional_unit:
+  what: "Exactly one profile-specific service entity bound to its normative profile_capacity_resale, profile_tracking_telemetry, profile_radar_operations, profile_satellite_terminal or profile_notification_application rule, with profile_homogeneity enforced"
+  how_much: "One profile-specific entity-year with actual service activity and available/reserved capacity disclosed separately; this complete defined annual SDU is counted as 1 Item(s)."
+  how_well: "Profile-specific coverage, accuracy, detection/latency, throughput, delivery state and availability; only equivalent functional profiles may be compared"
+  how_long_or_cycle: "One specified calendar year in the declared timezone; clipped per-entity same-quality interval unions retain actual hours/fractional days, including reserved idle and contract-valid outages"
+  reference_flow_link: "other_telecom_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_lifecycle
+      applies_to: "all profiles"
+      rule: "Include attributable raw-material/manufacture, civil/site installation, network/station/application operation, software/service support, maintenance/calibration/travel and retirement/treatment. A reseller must include purchased network service lifecycle, not only its office. Existing/rented capital and unused reserved capacity are not assumed zero; missing stages stay explicit and block full-lifecycle claims."
+      source_ids:
+        - itu-l1410-2024
+    - rule_id: boundary_profiles
+      applies_to: "actual specialised service"
+      rule: "Tracking/telemetry includes actual scheduling, receiving/decoding, validated measurement and distribution; transmit only when supplied. Radar includes actual transmit/receive, scan, processing, calibration and delivery, with duty cycle and standby. Satellite terminal operation includes actual space/terrestrial interfaces. Observation targets are not automatically consumed assets; trace actual service-provided sensing/communications resources. NASA/FAA examples support functions, not universal equipment dimensions or factors."
+      source_ids:
+        - unsd-cpc3-2025
+        - nasa-dsn-functions
+        - faa-asr11
+    - rule_id: boundary_notifications
+      applies_to: "notification profile"
+      rule: "Include trigger ingestion, actual template/queue/send/retry/status handling, carrier bearers and attributable receiving terminal energy/hardware where within declared service function. Distinguish provider acceptance, delivery, processing/display and unknown states; no evidence means no human-read claim. SMS bearer segments are inputs, not the logical alert output. Keep bank/advertising purpose and quality profiles separate; creative campaign or banking transaction production is not inferred from an alert."
+      source_ids:
+        - unsd-cpc3-2025
+        - ietf-rfc5438
+    - rule_id: boundary_complete
+      applies_to: "route-specific exchanges"
+      rule: "Each card is one physical/service exchange. Add an atomic card for every actual omitted receiving terminal, sensor, cable, RF/cooling equipment, chemical, fuel, water, waste or emission. Distinct chemistry/battery/cooling routes cannot be collapsed into a generic collection flow. Direct environmental liquid discharge requires separate elementary water/pollutants and receiving compartments. Missing data is not zero or proven absence."
+      source_ids:
+        - itu-l1410-2024
+    - rule_id: profile_capacity_resale
+      applies_to: "capacity_resale"
+      rule: "For profile capacity_resale, the service entity is: One specified resale contract/access account. Declare wired/wireless/satellite capacity, endpoints, bandwidth/class, prepaid validity and actual delivered traffic, available/reserved hours and quality. Card money is not physical service output."
+      source_ids:
+        - unsd-cpc3-2025
+        - itu-l1410-2024
+    - rule_id: profile_tracking_telemetry
+      applies_to: "tracking_telemetry"
+      rule: "For profile tracking_telemetry, the service entity is: One specified mission/customer telemetry contract. Declare target/channel scope, scheduled and actual passes/hours, delivered validated telemetry/position reports and precision/latency; command transmission applies only when actually supplied."
+      source_ids:
+        - unsd-cpc3-2025
+        - itu-l1410-2024
+    - rule_id: profile_radar_operations
+      applies_to: "radar_operations"
+      rule: "For profile radar_operations, the service entity is: One specified radar station operating service. Declare coverage/scan/detection function, quality/availability, duty cycle and validated observations/track reports. This entity is not interchangeable with a telecommunications account or subscription."
+      source_ids:
+        - unsd-cpc3-2025
+        - itu-l1410-2024
+    - rule_id: profile_satellite_terminal
+      applies_to: "satellite_terminal"
+      rule: "For profile satellite_terminal, the service entity is: One specified earth-station terminal operating service. Declare terrestrial interconnection, satellite link, transmit/receive capacity, reserved hours, actual throughput and quality, including the actual owned/provider space boundary."
+      source_ids:
+        - unsd-cpc3-2025
+        - itu-l1410-2024
+    - rule_id: profile_notification_application
+      applies_to: "notification_application"
+      rule: "For profile notification_application, the service entity is: One specified notification client/service contract. Declare trigger/purpose, recipient/channel, unique logical notifications, actual attempts/technical segments, evidence-defined delivery state and latency. Bank alerts and bulk adverts need separate homogeneous quality/purpose strata; SMS segments are bearer inputs rather than logical alert output."
+      source_ids:
+        - unsd-cpc3-2025
+        - itu-l1410-2024
+    - rule_id: profile_homogeneity
+      applies_to: "all functional profiles"
+      rule: "Select exactly one profile, entity definition and homogeneous quality stratum per dataset. Split heterogeneous functions/contracts/sites or retain distinct named joint outputs with unresolved allocation. Never sum station-years, resale-account-years and notification-client-years into one D or compare their per-serviceyear results. D uses same-entity same-quality eligible timestamp interval unions; concurrent sessions/reservations are not additional entities."
+      source_ids:
+        - unsd-cpc3-2025
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "Selected service contract/profile, installed stock and actual upstream network commitments in the observation year"
+  starting_condition_role: "Foreground collection linked to compatible upstream lifecycle inventories"
+  product_classification_scope: "CPC 3.0 84190"
+  recursive_input_rule: "Purchased same-category service enters once with provider, native unit, network segment and stage coverage. Do not recursively rebuild this PCR or add duplicate owned/provider stock."
+  upstream_dataset_requirement: "Network lifecycle including infrastructure/equipment/energy/retirement; satellite manufacture/launch/operation/retirement where supplied; physical cards, utilities, transport and treatment with matching units"
+  disclosure: "Chosen profile/entity and quality, carrier/terrestrial/space/target boundaries, all capital/support/utility stages, reservation/idle share and exclusions"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Other telecommunications service, specified functional profile"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "one profile id and entity definition"
+    - "year/geography/timezone and homogeneous quality stratum"
+    - "contract/resale/agency role"
+    - "function and quality"
+    - "valid days"
+    - "available/reserved and active hours"
+    - "actual traffic/observations/notification state"
+    - "carrier/asset boundaries"
+    - "capital life"
+    - allocation
+    - exclusions
+reference_flows:
+  []
+measurement_rules:
+  - id: service_basis
+    applies_to: "other_telecom_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "D is the sum, over distinct entities in one selected profile and homogeneous quality stratum, of the duration of the union of eligible contract/reservation timestamp intervals clipped to the declared calendar year, divided by that actual year duration. Use consistent hours or fractional days, an explicit reporting timezone and UTC endpoints. Include reserved idle and outages within contract validity; D is not achieved uptime. Parallel sessions or duplicate reservations never create additional entity-time. Keep actual activity separate; unredeemed prepaid credit is not a physical output and unused purchased capacity is not burden-free."
+  - id: traffic_state_units
+    applies_to: "purchased bearers and activity records"
+    required_property_ref:
+      name: "Duration; data quantity; number"
+      uuid: ""
+    required_unit: "h; min; GB; count"
+    rule: "Keep reserved h, active h, connected/billable min, unique logical notifications, actual SMS segments/attempts and validated observations distinct. 1 GB =10^9 bytes; 1 byte =8 bits, GiB =2^30 bytes. Declare interface/layer, uplink/downlink, headers/retries and duplicates; no billed allowance, peak RF power or card price is converted to delivered quantity or kWh by assumption."
+  - id: electricity_identity
+    applies_to: "electricity cards"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Selected verified flow is AC supply below1 kV only; other supply levels need their own verified identity. Native reference is MJ; 1 kWh =3.6 MJ. Convert once on linking, and do not double-count meter hierarchy, standby, rectifier/charger or cooling losses."
+process_map:
+  - id: service_management
+    name: "Service contracting, provisioning and reference delivery"
+    inclusion: "required"
+    inclusion_condition: "Every selected service profile"
+    role: "Foreground/service supply with upstream lifecycle links"
+    quantitative_reference: "per reference flow"
+  - id: network_procurement
+    name: "Purchased network capacity and bearer supply"
+    inclusion: "conditional"
+    inclusion_condition: "Actual purchased capacity, transport or message bearer is used"
+    role: "Foreground/service supply with upstream lifecycle links"
+    quantitative_reference: "per reference flow"
+  - id: tracking_telemetry
+    name: "Satellite tracking and communications telemetry"
+    inclusion: "conditional"
+    inclusion_condition: "A tracking/telemetry application profile is supplied"
+    role: "Foreground/service supply with upstream lifecycle links"
+    quantitative_reference: "per reference flow"
+  - id: radar_operations
+    name: "Radar station operation"
+    inclusion: "conditional"
+    inclusion_condition: "A radar station operations profile is supplied"
+    role: "Foreground/service supply with upstream lifecycle links"
+    quantitative_reference: "per reference flow"
+  - id: satellite_terminal
+    name: "Earth-connected satellite terminal station"
+    inclusion: "conditional"
+    inclusion_condition: "A transmitting/receiving satellite terminal station is actually operated"
+    role: "Foreground/service supply with upstream lifecycle links"
+    quantitative_reference: "per reference flow"
+  - id: notification_platform
+    name: "Notification application and status processing"
+    inclusion: "conditional"
+    inclusion_condition: "A notification service such as bank alerts or advertising is supplied"
+    role: "Foreground/service supply with upstream lifecycle links"
+    quantitative_reference: "per reference flow"
+  - id: utilities_retirement
+    name: "Station infrastructure, utilities, maintenance and retirement"
+    inclusion: "required"
+    inclusion_condition: "Actual applicable infrastructure and utilities; individual flows are conditional"
+    role: "Foreground/service supply with upstream lifecycle links"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: service_management
+    label: "Service contracting, provisioning and reference delivery"
+    inputs:
+      product:
+        - row_id: management_electricity
+          role: "Telecommunications service management electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_management_electricity)"
+                upper: "max(H_management_electricity)"
+                unit: "kWh"
+                basis: "Per reference flow, independently screened by qa_matched_records for management_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: management_server
+          role: "Telecommunications provisioning server"
+          name: "Telecommunications provisioning server"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Actual dedicated/shared provisioning, billing and account system hardware. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: paper_prepaid_card
+          role: "Printed paper prepaid telecommunications card"
+          name: "Printed paper prepaid telecommunications card"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only a physical paper prepaid card used to deliver resold capacity; measured net card mass and issue/activation/unused stocks; no material input for a purely digital token; calc_cards."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cards
+              source_ids:
+                - unsd-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_prepaid_card)"
+                upper: "max(H_paper_prepaid_card)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_prepaid_card"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: pvc_prepaid_card
+          role: "Printed polyvinyl chloride prepaid telecommunications card"
+          name: "Printed polyvinyl chloride prepaid telecommunications card"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual PVC cards; material-specific net mass, separate from paper and packaging; card face value is not physical mass or reference output; calc_cards."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cards
+              source_ids:
+                - unsd-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_pvc_prepaid_card)"
+                upper: "max(H_pvc_prepaid_card)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for pvc_prepaid_card"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: other_telecom_service
+          role: "Other telecommunications service, specified functional profile"
+          name: "Other telecommunications service, specified functional profile"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "One declared profile-specific service entity-year with the prescribed capacity, activity, availability and quality metadata; profiles are never mixed into a common comparable service."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_service
+              source_ids:
+                - unsd-cpc3-2025
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: network_procurement
+    label: "Purchased network capacity and bearer supply"
+    inputs:
+      product:
+        - row_id: wired_capacity
+          role: "Wired telecommunications capacity reservation service"
+          name: "Wired telecommunications capacity reservation service"
+          flow_type: "product"
+          property_unit: "Reservation duration / h"
+          description: "Specified wired segment/endpoints, bandwidth/capacity and availability; preserve reserved zero-use periods; whole-service duration input or disjoint baseline only; calc_supplier_duration."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: wireless_capacity
+          role: "Wireless telecommunications capacity reservation service"
+          name: "Wireless telecommunications capacity reservation service"
+          flow_type: "product"
+          property_unit: "Reservation duration / h"
+          description: "Specified wireless access/transport resource, geography and capacity, including reserved idle occupancy; do not infer physical capacity from money or unused prepaid credit; calc_supplier_duration."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: satellite_capacity
+          role: "Satellite telecommunications capacity reservation service"
+          name: "Satellite telecommunications capacity reservation service"
+          flow_type: "product"
+          property_unit: "Reservation duration / h"
+          description: "Specified satellite link/bandwidth/coverage and ground/space boundary; supplier lifecycle must cover or disclose spacecraft manufacture, launch, operation and retirement; calc_supplier_duration."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: voice_bearer
+          role: "Carrier voice transmission service"
+          name: "Carrier voice transmission service"
+          flow_type: "product"
+          property_unit: "Duration / min"
+          description: "Only measured purchased voice transport/termination used by the chosen resale profile, with direction/destination and billable versus connected minutes reconciled; calc_supplier_variable."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: data_bearer
+          role: "IP data transport service"
+          name: "IP data transport service"
+          flow_type: "product"
+          property_unit: "Data quantity / GB"
+          description: "Only actual purchased data transport at a named interface/layer; distinguish payload, headers and retransmission workload and avoid duplicated network segments; calc_supplier_variable."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: sms_bearer
+          role: "Carrier SMS segment transmission service"
+          name: "Carrier SMS segment transmission service"
+          flow_type: "product"
+          property_unit: "Number / segment"
+          description: "Notification SMS route only: actual transmitted segments including multipart splitting, chargeable retries and status traffic according to supplier scope; not one segment per logical alert by default; calc_supplier_variable."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: tracking_telemetry
+    label: "Satellite tracking and communications telemetry"
+    inputs:
+      product:
+        - row_id: tracking_electricity
+          role: "Tracking and telemetry station electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_tracking_electricity)"
+                upper: "max(H_tracking_electricity)"
+                unit: "kWh"
+                basis: "Per reference flow, independently screened by qa_matched_records for tracking_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: tracking_antenna
+          role: "Tracking station radio antenna"
+          name: "Tracking station radio antenna"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Tracking route; actual antenna configuration and shared-station use, not a standard NASA dish size. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - nasa-dsn-functions
+            ranges: []
+        - row_id: telemetry_receiver
+          role: "Telemetry radio receiver"
+          name: "Telemetry radio receiver"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Receiving/decoding route, excluding hardware embedded in a separately counted complete terminal. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - nasa-dsn-functions
+            ranges: []
+        - row_id: tracking_transmitter
+          role: "Tracking station RF transmitter"
+          name: "Tracking station RF transmitter"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Only actual uplink or two-way tracking; one-way receive-only service does not require an invented transmitter input. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - nasa-dsn-functions
+            ranges: []
+        - row_id: telemetry_acquisition
+          role: "Communications telemetry acquisition unit"
+          name: "Communications telemetry acquisition unit"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Actual remote telemetry acquisition hardware belonging to service delivery; disclose any customer-supplied sensing boundary. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: tracking_processor
+          role: "Tracking and telemetry processing server"
+          name: "Tracking and telemetry processing server"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Actual mission scheduling, telemetry processing and distribution hardware. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - nasa-dsn-functions
+            ranges: []
+        - row_id: calibration_generator
+          role: "RF calibration signal generator"
+          name: "RF calibration signal generator"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Only actual calibration equipment used for this station, with logs and shared-use allocation. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: radar_operations
+    label: "Radar station operation"
+    inputs:
+      product:
+        - row_id: radar_electricity
+          role: "Radar station electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_radar_electricity)"
+                upper: "max(H_radar_electricity)"
+                unit: "kWh"
+                basis: "Per reference flow, independently screened by qa_matched_records for radar_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: radar_transmitter
+          role: "Radar RF transmitter"
+          name: "Radar RF transmitter"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Actual active radar transmitter; distinguish operating duty cycle from installed calendar life. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - faa-asr11
+            ranges: []
+        - row_id: radar_receiver
+          role: "Radar receiver"
+          name: "Radar receiver"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Actual receive chain for echo or cooperative replies, separately identified from the transmitter. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - faa-asr11
+            ranges: []
+        - row_id: radar_antenna
+          role: "Radar antenna"
+          name: "Radar antenna"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Actual primary/secondary or other station antenna; do not impose an airport radar architecture on all radar services. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - faa-asr11
+            ranges: []
+        - row_id: radar_processor
+          role: "Radar signal processing computer"
+          name: "Radar signal processing computer"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Actual detection/track processing and service output delivery hardware. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - faa-asr11
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: satellite_terminal
+    label: "Earth-connected satellite terminal station"
+    inputs:
+      product:
+        - row_id: terminal_electricity
+          role: "Satellite terminal station electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_terminal_electricity)"
+                upper: "max(H_terminal_electricity)"
+                unit: "kWh"
+                basis: "Per reference flow, independently screened by qa_matched_records for terminal_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: terminal_antenna
+          role: "Satellite earth-station antenna"
+          name: "Satellite earth-station antenna"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Actual earth-station aperture/mount and transceiver boundary; share with tracking assets only once if physically identical. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: terminal_amplifier
+          role: "Satellite uplink RF power amplifier"
+          name: "Satellite uplink RF power amplifier"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Only actual transmit route; exclude complete-terminal embedded duplication. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_terminal_amplifier)"
+                upper: "max(H_terminal_amplifier)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for terminal_amplifier"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: satellite_modem
+          role: "Satellite communications modem"
+          name: "Satellite communications modem"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Actual modulation/demodulation configuration linked to named terrestrial systems. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: terrestrial_router
+          role: "Terrestrial interface IP router"
+          name: "Terrestrial interface IP router"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Actual terrestrial network interconnection port/configuration and external carrier boundary. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: notification_platform
+    label: "Notification application and status processing"
+    inputs:
+      product:
+        - row_id: notification_electricity
+          role: "Notification platform electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_notification_electricity)"
+                upper: "max(H_notification_electricity)"
+                unit: "kWh"
+                basis: "Per reference flow, independently screened by qa_matched_records for notification_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: notification_server
+          role: "Notification application server"
+          name: "Notification application server"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Actual trigger handling, template rendering, queue, send/retry and status-log hardware; shared software roles do not multiply one physical server. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: notification_receiving_electricity
+          role: "Notification receiving terminal electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_notification_receiving_electricity)"
+                upper: "max(H_notification_receiving_electricity)"
+                unit: "kWh"
+                basis: "Per reference flow, independently screened by qa_matched_records for notification_receiving_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: notification_smartphone
+          role: "Smartphone notification receiving terminal"
+          name: "Smartphone notification receiving terminal"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Only when the declared notification function includes an actual smartphone receiver; use evidenced notification share and state, not a whole phone per alert or assumed reading. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: notification_computer
+          role: "Desktop computer notification receiving terminal"
+          name: "Desktop computer notification receiving terminal"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Only an actual desktop receiver inside the declared function; distinguish active display/processing evidence from server acceptance and do not duplicate any provider-embedded device scope. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: notification_feature_phone
+          role: "Feature phone SMS receiving terminal"
+          name: "Feature phone SMS receiving terminal"
+          flow_type: "product"
+          property_unit: "Number / item"
+          description: "Actual non-smartphone SMS receiver inside the declared service function; use its evidenced message/standby share, never assume smartphone manufacture or whole-device mass. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: hosted_notification_platform
+          role: "Hosted notification dispatch platform service"
+          name: "Hosted notification dispatch platform service"
+          flow_type: "product"
+          property_unit: "Platform reservation duration / platform-h"
+          description: "Only a provider contract actually quantified in platform-account hours, with specified throughput/account capacity, availability and scope. Retain idle/zero-alert reservations and provider lifecycle. Whole platform replaces its embedded compute, owned server/energy and included carrier scope; calc_outsource."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_outsource
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_hosted_notification_platform)"
+                upper: "max(H_hosted_notification_platform)"
+                unit: "platform-h"
+                basis: "Per reference flow, independently screened by qa_matched_records for hosted_notification_platform"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: outsourced_reserved_compute
+          role: "Reserved virtual-machine computing service"
+          name: "Reserved virtual-machine computing service"
+          flow_type: "product"
+          property_unit: "Instance reservation duration / instance-h"
+          description: "Only actual reserved instance-hours with defined vCPU/memory/region/service level and native provider inventory. Preserve idle baseline; exclude duplicate hosted-platform or owned-server burdens; calc_outsource."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_outsource
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: outsourced_function_execution
+          role: "Serverless notification function execution service"
+          name: "Serverless notification function execution service"
+          flow_type: "product"
+          property_unit: "Execution count / request"
+          description: "Only actual provider-native execution requests with specified memory/runtime/duration class and evidenced included infrastructure. Do not replace reserved service readiness by zero requests; include disjoint actual reservation baseline where required, not a second whole service. No arbitrary hours-to-requests conversion; calc_outsource."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_outsource
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: utilities_retirement
+    label: "Station infrastructure, utilities, maintenance and retirement"
+    inputs:
+      product:
+        - row_id: station_steel
+          role: "Structural steel for telecommunications station"
+          name: "Structural steel for telecommunications station"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual station steel stock; preserve embodied manufacture and do not duplicate complete station datasets. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: station_concrete
+          role: "Concrete for telecommunications station foundation"
+          name: "Concrete for telecommunications station foundation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual foundation stock and civil construction work; operation-only depreciation cannot omit material capital by assumption. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: lead_battery
+          role: "Stationary lead-acid backup battery"
+          name: "Stationary lead-acid backup battery"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual lead-acid chemistry and measured net installed mass; other battery chemistries have separate cards. Annualize evidenced installed physical stock by in-service calendar time/life, not active hours; calc_assets."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: maintenance_transport
+          role: "Light commercial vehicle transport service"
+          name: "Light commercial vehicle transport service"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Actual installation, calibration, repair and recovery vehicle distance with route allocation; no tonne-km conversion without load evidence; calc_maintenance."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: diesel_backup
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For sites with diesel backup, record the supply attributable to actual generator feed plus pre-combustion losses under calc_maintenance. Reconcile stock movements and prior postings. Only metered or reconciled feed enters combustion calculations."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel_backup)"
+                upper: "max(H_diesel_backup)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel_backup"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cooling_water
+          role: "Cooling system make-up water"
+          name: "Cooling system make-up water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual water-using cooling; meter complete system input and storage. Inventory amount is as-received solution mass. For conservation use water-component kg = solution kg × evidenced water mass fraction; measured m3 first converts once by evidenced temperature/composition-specific density; calc_cooling."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_water)"
+                upper: "max(H_cooling_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a_input
+          role: "1,1,1,2-Tetrafluoroethane (R134a) refrigerant"
+          name: "1,1,1,2-Tetrafluoroethane (R134a) refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual R134a systems only; external purchased gas input excludes manufacture already embedded in precharged equipment. Include all charge transfers in stock balance; internal recovery/reuse is not a second purchase; calc_cooling."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - epa-refrigerant-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: r134a_product_return
+          role: "Recovered R134a usable refrigerant product"
+          name: "Recovered R134a usable refrigerant product"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual external transfer accepted as usable R134a product with quality/specification and recipient evidence, distinct from waste recovery. Classify each batch once, include its mass in external chemical exports and grant no automatic avoided-production credit; calc_cooling."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - epa-refrigerant-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_product_return)"
+                upper: "max(H_r134a_product_return)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_product_return"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        - row_id: cooling_blowdown
+          role: "Cooling blowdown water to external wastewater treatment"
+          name: "Cooling blowdown water to external wastewater treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual waste transfer to a named external wastewater-treatment provider only. Direct environmental discharge requires separate elementary water/pollutant cards and the actual receiving compartment/body; calc_cooling."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_blowdown)"
+                upper: "max(H_cooling_blowdown)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_blowdown"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a_recovered
+          role: "Waste R134a refrigerant for external recovery"
+          name: "Waste R134a refrigerant for external recovery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual external R134a recovery/treatment transfer, not internal recovered stock; weigh external shipments and receiver scope; calc_cooling."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - epa-refrigerant-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_recovered)"
+                upper: "max(H_r134a_recovered)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_recovered"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_management_server
+          role: "Discarded telecommunications provisioning server"
+          name: "Discarded telecommunications provisioning server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_management_server)"
+                upper: "max(H_waste_management_server)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_management_server"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_tracking_antenna
+          role: "Discarded tracking station radio antenna"
+          name: "Discarded tracking station radio antenna"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_tracking_antenna)"
+                upper: "max(H_waste_tracking_antenna)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_tracking_antenna"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_telemetry_receiver
+          role: "Discarded telemetry radio receiver"
+          name: "Discarded telemetry radio receiver"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_telemetry_receiver)"
+                upper: "max(H_waste_telemetry_receiver)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_telemetry_receiver"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_tracking_transmitter
+          role: "Discarded tracking station RF transmitter"
+          name: "Discarded tracking station RF transmitter"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_tracking_transmitter)"
+                upper: "max(H_waste_tracking_transmitter)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_tracking_transmitter"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_telemetry_acquisition
+          role: "Discarded communications telemetry acquisition unit"
+          name: "Discarded communications telemetry acquisition unit"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_telemetry_acquisition)"
+                upper: "max(H_waste_telemetry_acquisition)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_telemetry_acquisition"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_tracking_processor
+          role: "Discarded tracking and telemetry processing server"
+          name: "Discarded tracking and telemetry processing server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_tracking_processor)"
+                upper: "max(H_waste_tracking_processor)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_tracking_processor"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_calibration_generator
+          role: "Discarded rF calibration signal generator"
+          name: "Discarded rF calibration signal generator"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_calibration_generator)"
+                upper: "max(H_waste_calibration_generator)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_calibration_generator"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_radar_transmitter
+          role: "Discarded radar RF transmitter"
+          name: "Discarded radar RF transmitter"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_radar_transmitter)"
+                upper: "max(H_waste_radar_transmitter)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_radar_transmitter"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_radar_receiver
+          role: "Discarded radar receiver"
+          name: "Discarded radar receiver"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_radar_receiver)"
+                upper: "max(H_waste_radar_receiver)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_radar_receiver"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_radar_antenna
+          role: "Discarded radar antenna"
+          name: "Discarded radar antenna"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_radar_antenna)"
+                upper: "max(H_waste_radar_antenna)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_radar_antenna"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_radar_processor
+          role: "Discarded radar signal processing computer"
+          name: "Discarded radar signal processing computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_radar_processor)"
+                upper: "max(H_waste_radar_processor)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_radar_processor"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_terminal_antenna
+          role: "Discarded satellite earth-station antenna"
+          name: "Discarded satellite earth-station antenna"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_terminal_antenna)"
+                upper: "max(H_waste_terminal_antenna)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_terminal_antenna"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_terminal_amplifier
+          role: "Discarded satellite uplink RF power amplifier"
+          name: "Discarded satellite uplink RF power amplifier"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_terminal_amplifier)"
+                upper: "max(H_waste_terminal_amplifier)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_terminal_amplifier"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_satellite_modem
+          role: "Discarded satellite communications modem"
+          name: "Discarded satellite communications modem"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_satellite_modem)"
+                upper: "max(H_waste_satellite_modem)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_satellite_modem"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_terrestrial_router
+          role: "Discarded terrestrial interface IP router"
+          name: "Discarded terrestrial interface IP router"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_terrestrial_router)"
+                upper: "max(H_waste_terrestrial_router)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_terrestrial_router"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_notification_server
+          role: "Discarded notification application server"
+          name: "Discarded notification application server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_notification_server)"
+                upper: "max(H_waste_notification_server)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_notification_server"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_notification_smartphone
+          role: "Discarded smartphone notification receiving terminal"
+          name: "Discarded smartphone notification receiving terminal"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_notification_smartphone)"
+                upper: "max(H_waste_notification_smartphone)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_notification_smartphone"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_notification_computer
+          role: "Discarded desktop computer notification receiving terminal"
+          name: "Discarded desktop computer notification receiving terminal"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_notification_computer)"
+                upper: "max(H_waste_notification_computer)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_notification_computer"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_notification_feature_phone
+          role: "Discarded feature phone SMS receiving terminal"
+          name: "Discarded feature phone SMS receiving terminal"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_notification_feature_phone)"
+                upper: "max(H_waste_notification_feature_phone)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_notification_feature_phone"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_station_steel
+          role: "Steel scrap from station structures"
+          name: "Steel scrap from station structures"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_station_steel)"
+                upper: "max(H_waste_station_steel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_station_steel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_station_concrete
+          role: "Concrete rubble from station foundations"
+          name: "Concrete rubble from station foundations"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_station_concrete)"
+                upper: "max(H_waste_station_concrete)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_station_concrete"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_lead_battery
+          role: "Waste lead-acid battery"
+          name: "Waste lead-acid battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual or evidenced matched-cohort retirement of this specific item. Measure net waste mass or documented count × measured model/configuration-specific net unit mass; no fixed default weight. Match calendar lifetime, service share and actual treatment; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_lead_battery)"
+                upper: "max(H_waste_lead_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_lead_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_paper_card
+          role: "Discarded paper prepaid telecommunications card"
+          name: "Discarded paper prepaid telecommunications card"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the actual physical card route; trace retired/unused card net mass and evidenced treatment scenario, separate from digital-token activity. Do not invent customer disposal data; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_paper_card)"
+                upper: "max(H_waste_paper_card)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_paper_card"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_pvc_card
+          role: "Discarded PVC prepaid telecommunications card"
+          name: "Discarded PVC prepaid telecommunications card"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the actual physical card route; trace retired/unused card net mass and evidenced treatment scenario, separate from digital-token activity. Do not invent customer disposal data; calc_retirement."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_pvc_card)"
+                upper: "max(H_waste_pvc_card)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_pvc_card"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: water_vapour
+          role: "Water vapour, to air"
+          name: "Water vapour, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual evaporative cooling only; reconcile make-up, blowdown, drift/other outflow and water stock change; unknown terms are not automatically evaporation; calc_cooling."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water_vapour)"
+                upper: "max(H_water_vapour)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water_vapour"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a_leak
+          role: "1,1,1,2-Tetrafluoroethane (R134a), to air"
+          name: "1,1,1,2-Tetrafluoroethane (R134a), to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual R134a route only: complete equipment-plus-cylinder stock and all external flows, not purchases alone; no invented leak factor; calc_cooling."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - epa-refrigerant-2020
+            ranges: []
+        - row_id: fossil_co2
+          role: "Carbon dioxide, fossil, to air"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual generator fossil CO2 measured or calculated from evidenced fuel carbon/oxidation. Other actual pollutants require distinct cards, no automatic grid-generation emissions onsite; calc_carbon."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_maintenance
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_fossil_co2)"
+                upper: "max(H_fossil_co2)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for fossil_co2"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cooling_liquid_drift
+          role: "Water, liquid, to air"
+          name: "Water, liquid, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only actual cooling drift droplets emitted to the documented air compartment. Flow amount is water-component mass, not total solution mass or water vapour; determine evidenced water fraction and represent each material dissolved/aerosol pollutant separately. No invented drift factor; calc_cooling."
+          amount:
+            expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_liquid_drift)"
+                upper: "max(H_cooling_liquid_drift)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_liquid_drift"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+allocation_rules:
+  - rule_id: allocation_profile
+    applies_to: "heterogeneous functions"
+    rule: "Choose one functional profile first. Use dedicated meters/jobs/contracts/assets before allocation. If a site/platform jointly delivers different profiles, allocate by evidenced causal reservation/active resource time, traffic or specific processing workload and keep each output separately named. Never divide their sum by mixed entity counts, card money or generic revenue without justified method and sensitivity; unresolvable joint outputs remain review."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: allocation_idle
+    applies_to: "network and station baseline"
+    rule: "Allocate standby/coverage, reservations, backup readiness and failed attempts to the service that requires them, including zero-traffic or unredeemed periods. Separate baseline and variable usage only with measured/traceable scope. Use whole-provider service OR explicitly disjoint duration-baseline and variable bearer components; never add two whole inventories. Apply one attributable share then divide by D once."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: allocation_assets
+    applies_to: "assets, targets and physical cards"
+    rule: "Annualize actual installed capital by evidenced in-service calendar time/life including powered-off, sleep and idle, not active hours. Active/reserved use may be a separate service share. Avoid full assembly/constituent, shared antenna/server and provider/owned duplication. Keep purchased cards, unused card stock and customer retirement scenarios consistent; neither prepaid face value nor observed targets create co-product credit."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: allocation_retirement
+    applies_to: "end-of-life and emissions"
+    rule: "Use a documented calendar-life or matched-cohort retirement basis consistent with production, and one service share. Never count the same actual plus annualized retirement twice. Recovery inside a cooling boundary is not an external credit; no automatic recycling, launch-avoidance, orbital-debris or avoided-banking/advertising burden."
+    source_ids:
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_service
+      process_id: "service_management_tracking_telemetry_radar_operations_satellite_terminal_notification_platform"
+      flow_role: "profile, valid time and service delivery"
+      record_type: "contracts and operational logs"
+      raw_fields: "profile/entity id; homogeneous quality stratum; resale/agency role; interval ids and actual start/end timestamps; reporting timezone and local-year/UTC boundaries; overlap/session deduplication; reservation/active/outage time; mission/pass/scan/coverage; telemetry/track outputs; notification id/trigger/channel/unique-recipient/state/attempt/segment/latency; quality"
+      collection_method: "Reconcile contract responsibility, commissioning and actual station/application logs; construct per-entity same-quality eligible interval unions, clip to the declared timezone year and retain fractional durations, reserved idle and contract-valid outages; do not substitute uptime or count concurrent sessions twice; retain acknowledged versus unknown states and matched record population, with privacy-safe identifiers"
+      unit: "Item(s); h; min; GB; count"
+      frequency: "each operation/event, monthly reconciliation"
+      temporal_coverage: "complete declared observation year and disclosed representative sampling"
+      site_scope: "all selected-profile entities and actual owned/provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original logs, calibration, contracts, supplier scope, stock reconciliation and gap records"
+    - protocol_id: cp_supplier
+      process_id: "network_procurement"
+      flow_role: "reserved and variable upstream service"
+      record_type: "provider primary inventory and settlement"
+      raw_fields: "provider/segment/endpoints; capacity/bandwidth/class; reservation UTC dates/h; actual native min/GB/segments; layer/retries; included baseline/variable stages; manufacture/space launch/operation/retirement scope; share"
+      collection_method: "Reconcile actual wholesale contracts/reservations and carrier records; identify whole versus disjoint component datasets and each physical segment once. Money and plan allowance do not establish physical input or full lifecycle"
+      unit: "h; min; GB; segment"
+      frequency: "reservation/event records, monthly settlement"
+      temporal_coverage: "complete declared observation year and disclosed representative sampling"
+      site_scope: "all selected-profile entities and actual owned/provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original logs, calibration, contracts, supplier scope, stock reconciliation and gap records"
+    - protocol_id: cp_energy
+      process_id: "service_management_tracking_telemetry_radar_operations_satellite_terminal_notification_platform"
+      flow_role: "resource/mode electricity"
+      record_type: "calibrated meter and power logs"
+      raw_fields: "meter/site/device; kWh; operating mode; duty cycle; standby/idle; interval; cooling/rectifier boundary; share"
+      collection_method: "Use non-overlapping interval meters and representative actual-mode power sampling; peak RF transmitter ratings alone cannot determine wall electricity"
+      unit: "kWh; h"
+      frequency: "interval/season/mode measurements"
+      temporal_coverage: "complete declared observation year and disclosed representative sampling"
+      site_scope: "all selected-profile entities and actual owned/provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original logs, calibration, contracts, supplier scope, stock reconciliation and gap records"
+    - protocol_id: cp_assets
+      process_id: "service_management_tracking_telemetry_radar_operations_satellite_terminal_notification_platform_utilities_retirement"
+      flow_role: "installed physical stock and calendar life"
+      record_type: "asset register and supplier lifecycle records"
+      raw_fields: "asset/model/configuration; physical count/net mass; installation/retirement dates; in-service calendar duration including off/idle; calendar useful life; assembly boundary; shared role; share"
+      collection_method: "Reconcile engineering stock, measured dimensions/mass and manufacturer/provider scope; retain evidence for useful life, replacement/refurbishment and physically identical shared components"
+      unit: "item; kg; year"
+      frequency: "annual inventory and each stock event"
+      temporal_coverage: "complete declared observation year and disclosed representative sampling"
+      site_scope: "all selected-profile entities and actual owned/provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original logs, calibration, contracts, supplier scope, stock reconciliation and gap records"
+    - protocol_id: cp_cards
+      process_id: "service_management"
+      flow_role: "physical prepaid card materials"
+      record_type: "procurement, issue, activation and stock records"
+      raw_fields: "paper/PVC identity; card count; measured net unit/batch mass; beginning/received/issued/unused/rejected stock; valid service linkage"
+      collection_method: "Weigh actual cards excluding packaging or use traceable matched net weighing records; separate paper/PVC and digital credentials; retain unused/rejected material and its actual destination"
+      unit: "kg; count"
+      frequency: "each lot/issue, monthly stock balance"
+      temporal_coverage: "complete declared observation year and disclosed representative sampling"
+      site_scope: "all selected-profile entities and actual owned/provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original logs, calibration, contracts, supplier scope, stock reconciliation and gap records"
+    - protocol_id: cp_maintenance
+      process_id: "utilities_retirement"
+      flow_role: "transport, diesel and combustion"
+      record_type: "work orders, stock and emissions records"
+      raw_fields: "job/route; vehicle-km; diesel opening/receipts/closing/transfers; fossil carbon/oxidation; measured stack CO2; share Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. Opening and closing stock by fuel lot, external movements, metered burner feed, measured pre-combustion leakage and discard by destination, prior supply postings."
+      collection_method: "Reconcile odometers, installation/repair/calibration work and generator fuel balance; fuel carbon/oxidation requires actual evidence, not a PCR numeric default Reconcile source-specific releases with the net total on the same boundary.  Reconcile feed and losses by lot, assigning each to its responsible service before normalization."
+      unit: "vehicle-km; kg"
+      frequency: "each event and annual balance"
+      temporal_coverage: "complete declared observation year and disclosed representative sampling"
+      site_scope: "all selected-profile entities and actual owned/provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original logs, calibration, contracts, supplier scope, stock reconciliation and gap records"
+    - protocol_id: cp_retirement
+      process_id: "utilities_retirement"
+      flow_role: "each specific retired item/card"
+      record_type: "cohort ledger, weighing and waste manifests"
+      raw_fields: "item/model/configuration; retired count; calibrated net unit/batch mass; date; lifetime/cohort method; contained components; treatment destination; service share"
+      collection_method: "Measure net waste mass or retired count times traceable measured matching net unit mass, exclude packaging and avoid separate contained battery/modem duplication. Record actual or clearly modelled treatment, not invented customer disposal"
+      unit: "kg; count"
+      frequency: "each retirement and matched annual cohort"
+      temporal_coverage: "complete declared observation year and disclosed representative sampling"
+      site_scope: "all selected-profile entities and actual owned/provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original logs, calibration, contracts, supplier scope, stock reconciliation and gap records"
+    - protocol_id: cp_outsource
+      process_id: "notification_platform"
+      flow_role: "hosted platform and compute inputs"
+      record_type: "provider contracts and primary activity/lifecycle records"
+      raw_fields: "provider/resource/region; native platform-h/instance-h/request; account capacity or vCPU/memory/runtime class; actual reserved UTC intervals; actual requests; idle baseline; included compute/storage/network/carrier/energy/hardware/cooling/manufacture/retirement; share"
+      collection_method: "Verify native provider unit and lifecycle/overlap scope. Whole hosted platform, its embedded compute/carrier components and corresponding owned-server energy/capital are mutually exclusive; hybrid models require disjoint resource/time/stage ledgers. Retain actual reserved idle baseline and measured executions; bill totals do not prove lifecycle coverage or a conversion between requests and hours"
+      unit: "platform-h; instance-h; request"
+      frequency: "each reservation/execution, monthly reconciliation"
+      temporal_coverage: "complete declared observation year and disclosed representative sampling"
+      site_scope: "all selected-profile entities and actual owned/provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original logs, calibration, contracts, supplier scope, stock reconciliation and gap records"
+    - protocol_id: cp_cooling
+      process_id: "utilities_retirement"
+      flow_role: "water and R134a balances"
+      record_type: "meter, chemical stock and service records"
+      raw_fields: "site/system; all water inlets/blowdown/drift/other outlets/storage; raw m3; measured water temperature/composition; evidenced density kg/m3; converted kg; water mass fraction for each inlet/outlet/drift/storage solution and composition evidence; air/liquid receiving compartment and pollutant speciation; chemical opening/closing equipment-plus-cylinder stocks; external receipts/precharged imports/exports/recovery/returns; external batch ids and usable-product specification/purity/recipient acceptance or waste manifests; internal recovery; share"
+      collection_method: "Declare complete equipment-plus-storage boundary. Retain total solution mass for product/waste flows, but express every water conservation term as kg of water component using an evidenced finite water mass fraction in[0,1] for each stream and storage. Convert original m3 to solution kg once with finite positive evidenced density at actual temperature/composition, then multiply by water fraction once; do not assume a brine or additive solution is pure water. Measure all external chemical transfers and stock changes; internal recovery/recharge cancels, never subtract it twice; retain unclosed balances"
+      unit: "kg"
+      frequency: "each service/transfer, monthly/annual balances"
+      temporal_coverage: "complete declared observation year and disclosed representative sampling"
+      site_scope: "all selected-profile entities and actual owned/provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original logs, calibration, contracts, supplier scope, stock reconciliation and gap records"
+  calculation_rules:
+    - id: calc_service
+      applies_to: "other_telecom_service"
+      rule: "For each distinct entity e in one selected profile and homogeneous quality stratum q, form the union of eligible contract/reservation intervals, intersect it with reporting year Y, and take its actual elapsed duration. D = sum_e duration(union(intervals[e,q]) intersect Y) / duration(Y). Define Y by local calendar-year boundaries in the declared reporting timezone, convert endpoints to UTC and use the same hours/seconds throughout, including leap years or clock changes. Preserve fractional days/hours; do not round up short events or count parallel sessions/overlapping reservations twice. Eligible reserved idle and contract-valid outages remain inside D, not achieved uptime; report activity/quality separately. Split different quality strata and preserve disjoint intervals. Normalize to 1 serviceyear; no heterogeneous entity sum."
+      inputs:
+        - cp_service
+      output: "one profile-specific reference output"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_supplier_duration
+      applies_to: "wired_capacity; wireless_capacity; satellite_capacity"
+      rule: "Input per reference flow = sum(actual reserved instance-hours × one attributable service share) / D, retaining endpoints/bandwidth/coverage/availability. Preserve zero-use commitments. A whole-duration supplier dataset replaces overlap; only demonstrably disjoint baseline-h plus variable bearer inputs may be added. Native bandwidth-time or other units need their own atomic flow and evidenced conversion."
+      inputs:
+        - cp_supplier
+        - cp_service
+      output: "h specified supplier service"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_supplier_variable
+      applies_to: "voice_bearer; data_bearer; sms_bearer"
+      rule: "Input per reference flow = measured actual native minutes/GB/segments × attributable share / D. Declare whether the provider dataset is whole-service or only disjoint variable burden; do not double baseline/duration. For notification SMS use actual multipart/retry/status segment records, not logical delivered-alert count. For data, reconcile layer and duplicate segment boundaries."
+      inputs:
+        - cp_supplier
+        - cp_service
+      output: "each native bearer unit per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_energy
+      applies_to: "management_electricity; tracking_electricity; radar_electricity; terminal_electricity; notification_electricity; notification_receiving_electricity"
+      rule: "Energy per reference flow = sum(non-overlapping interval/device kWh × one attributable service share) / D. Sampling integrates measured wall power over observed modes and an evidenced population; include standby/idle/failed operations and site losses once. Peak RF ratings or messages × assumed kWh cannot replace measurements."
+      inputs:
+        - cp_energy
+        - cp_service
+      output: "kWh per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_assets
+      applies_to: "management_server; tracking_antenna; telemetry_receiver; tracking_transmitter; telemetry_acquisition; tracking_processor; calibration_generator; radar_transmitter; radar_receiver; radar_antenna; radar_processor; terminal_antenna; terminal_amplifier; satellite_modem; terrestrial_router; notification_server; notification_smartphone; notification_computer; notification_feature_phone; station_steel; station_concrete; lead_battery"
+      rule: "Asset input per reference flow = sum(installed net physical quantity × in-service calendar time / evidenced calendar useful life × one attributable share) / D. The numerator includes only in-service calendar time inside the observation year: intersect installation-to-retirement intervals with that year, not historical total asset age. Include powered-off/sleep/idle periods within that clipped interval; numerator/life use the same unit. Active or reserved use is a separate allocation key, never the amortization clock. No cost-to-mass or invented equipment life."
+      inputs:
+        - cp_assets
+        - cp_service
+      output: "physical asset quantity per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_cards
+      applies_to: "paper_prepaid_card; pvc_prepaid_card"
+      rule: "Each material mass = measured net batch mass or card count × measured matching net unit mass; reconcile input/issued/unused/rejected stocks. Attribute actual annual material and upstream/end-of-life once to the chosen resale-service cohort and divide by D; no price-based physical conversion."
+      inputs:
+        - cp_cards
+        - cp_service
+      output: "kg of each card material per reference flow"
+      source_ids:
+        - unsd-cpc3-2025
+    - id: calc_maintenance
+      applies_to: "maintenance_transport; diesel_backup"
+      rule: "Each physical exchange per reference flow = actual matched annual quantity × attributable share / D. Diesel used = opening stock + receipts - closing stock - documented transfers - pre-combustion leakage and discard; retain calibration/travel and backup readiness even when service activity is zero. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission.  For diesel_backup, sum attributed feed and attributed pre-combustion losses before dividing by D once. Exclude losses from the combustion base."
+      inputs:
+        - cp_maintenance
+        - cp_service
+      output: "each physical amount per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_retirement
+      applies_to: "waste_management_server; waste_tracking_antenna; waste_telemetry_receiver; waste_tracking_transmitter; waste_telemetry_acquisition; waste_tracking_processor; waste_calibration_generator; waste_radar_transmitter; waste_radar_receiver; waste_radar_antenna; waste_radar_processor; waste_terminal_antenna; waste_terminal_amplifier; waste_satellite_modem; waste_terrestrial_router; waste_notification_server; waste_notification_smartphone; waste_notification_computer; waste_notification_feature_phone; waste_station_steel; waste_station_concrete; waste_lead_battery; waste_paper_card; waste_pvc_card"
+      rule: "For each specific item: net retired kg = measured net batch kg OR documented retired count × traceable measured model/configuration-matched net unit kg. Apply the chosen matched calendar-life/cohort basis and one service share, then divide by D. Packaging and contained components are not counted twice; no default unit mass or automatic recovery credit."
+      inputs:
+        - cp_retirement
+        - cp_assets
+        - cp_service
+      output: "kg each specific waste per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_cooling
+      applies_to: "cooling_water; cooling_blowdown; water_vapour; cooling_liquid_drift; r134a_input; r134a_recovered; r134a_product_return; r134a_leak"
+      rule: "Separate solution kg from water-component kg. For each liquid stream/storage, solution kg = measured m3 × evidenced density kg/m3 at actual temperature/composition, exactly once (or directly weighed solution kg); water kg = solution kg × evidenced finite water mass fraction in[0,1], once. Pure-water identity/fraction must be supported rather than assumed. Evaporation water kg = sum(inlet water kg) - wastewater-treatment blowdown water kg - liquid-drift water kg - other outflow water kg (including separately typed direct environmental discharge) - net stored water-component increase. Dissolved/aerosol solutes have their own material/pollutant cards; they are not converted to water or vapour. R134a loss = opening actual equipment-plus-cylinder stock + all external receipts/precharged-equipment inflow - closing total stock - all external waste recovery, usable-product returns and other exports including charged equipment. Each external batch is exclusively a usable product or a waste transfer, never both; no automatic substitution credit. Internal recovery/recharge cancels inside the boundary, not a second subtraction. Purchases are not leakage. Each distinct annual exchange × one share / D; negative/unclosed residuals remain review, not zero. Water balance is authored conservation; EPA supports refrigerant record/stock principles, no default factors."
+      inputs:
+        - cp_cooling
+        - cp_service
+      output: "kg each distinct water/chemical exchange per reference flow"
+      source_ids:
+        - epa-refrigerant-2020
+        - itu-l1410-2024
+    - id: calc_carbon
+      applies_to: "fossil_co2"
+      rule: "Fossil CO2 per reference flow = diesel feed kg × evidenced fossil carbon mass fraction × evidenced oxidation fraction ×44/12 × attributable share / D, or attributable measured net fossil CO2 / D. 44/12 is the PCR carbon mass-balance derivation from nominal CO2/C molar masses, not a fuel emission factor supplied by ITU. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
+      inputs:
+        - cp_maintenance
+        - cp_service
+      output: "kg fossil CO2 per reference flow"
+      source_ids: []
+    - id: calc_outsource
+      applies_to: "hosted_notification_platform; outsourced_reserved_compute; outsourced_function_execution"
+      rule: "Each provider input per reference flow = actual measured native platform-hours, specified instance-hours or execution requests × one attributable share / D, for that one specific service card. Preserve capacity/runtime qualifiers, reserved zero-use/idle baseline and all included lifecycle stages. Whole hosted platform OR explicitly disjoint platform/compute/carrier components are permitted; never additionally count corresponding embedded owned-server electricity, hardware or cooling. Other provider-native units require their own atomic card and evidenced calculation, not an assumed conversion. Missing provider lifecycle or baseline allocation remains a gap"
+      inputs:
+        - cp_outsource
+        - cp_service
+      output: "each provider-native amount per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_activity
+      applies_to: "other_telecom_service"
+      rule: "Retain unique validated profile-specific activity separately from attempts, technical segments and reserved time. Notification success = unique notifications in an explicitly evidenced delivery state; accepted/unknown/displayed states cannot be silently equated. Any supplementary per-activity average = the same attributable annual exchange / positive finite actual activity; it includes allocated idle/failed work and cannot be treated as a marginal or cross-profile conversion. RFC5438 applies to CPIM/IMDN: processed/stored is not delivered, and displayed does not prove a human read. It is conceptual or conditional technical evidence here, not a universal SMS acknowledgement protocol; ordinary SMS bank alerts must use their actual carrier/application evidence."
+      inputs:
+        - cp_service
+        - cp_supplier
+      output: "activity and clearly labelled averages"
+      source_ids:
+        - ietf-rfc5438
+        - itu-l1410-2024
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: quality_profile
+      applies_to: "functional identity"
+      requirement: "One chosen profile/entity, actual role and contract; matched quality, location/year and activity. A coarse CPC code or broad telecom UUID does not establish applicability."
+      evidence: "unsd-cpc3-2025"
+    - id: quality_coverage
+      applies_to: "whole service inventory"
+      requirement: "Cover all actual owned/purchased material stages and standby/idle, calibrated measurements and representative sampling. Keep measured/modelled/missing/absent separate, with uncertainty and exclusions. No complete-lifecycle claim from reseller bills or station operation logs alone."
+      evidence: "itu-l1410-2024"
+    - id: quality_states
+      applies_to: "telemetry/radar/notification delivery"
+      requirement: "Validate reports against declared observation/latency and confirmation-state definitions. Keep retries, duplicates, calibration/test and failed attempts visible; service output success is not inferred from RF power, provider acceptance or invoices."
+      evidence: "nasa-dsn-functions; faa-asr11; ietf-rfc5438"
+    - id: quality_identity
+      applies_to: "all flow references"
+      requirement: "Only verified official direct response plus local integrity receipt permits UUID selection. Unresolved reference/service/property/unit identities and unreviewed classification/allocation remain explicit. Mechanical checks do not imply scientific approval."
+      evidence: "Official direct records and study evidence"
+validation_rules:
+  - rule_id: validate_function
+    applies_to: "other_telecom_service"
+    rule: "Require exactly one profile/entity definition, all qualifiers and one1 serviceyear reference output. Reject mixed profile denominators, unexplained agency/resale role or absent specialised-station/application route. D, actual year days, every calendar life, all allocation-weight totals, conversion densities and every other divisor must be finite and strictly positive; missing/nonfinite/zero or negative values fail or remain explicitly pending review, never default/pass."
+    source_ids:
+      - unsd-cpc3-2025
+      - itu-l1410-2024
+  - rule_id: validate_accounting
+    applies_to: "physical, supplier and utility accounting"
+    rule: "Raw physical quantities must be finite/nonnegative; shares, carbon/oxidation fractions and each liquid water mass fraction finite in[0,1], with reconciled service shares summing to one for each resource. Preserve reserved zero-use inputs, single share/normalization, non-overlapping provider/owned assets, kg water/chemical balances and measured item-to-kg retirement. Unclosed/negative balances and missing measurements do not pass. No duplicate internal refrigerant recovery or waste-versus-elementary discharge typing. Distinguish usable refrigerant product returns from waste batches, solution mass from water-component mass, liquid drift from vapour, and hosted-provider from embedded owned energy/capital. D requires same-entity same-quality interval unions and must retain contract-valid idle/outage without duplicate parallel sessions."
+    source_ids:
+      - itu-l1410-2024
+      - epa-refrigerant-2020
+  - rule_id: validate_claims
+    applies_to: "delivery and reuse claims"
+    rule: "Notification success needs evidenced state, not just submitted/accepted count. Supplementary per-activity denominators must be positive finite and functional-profile consistent; zero-activity annual services have no per-activity average. Missing upstream space/network stages, identities and scientific decisions remain disclosed. A PCR check is not TIDAS schema approval or proof that different profile-years are comparable."
+    source_ids:
+      - ietf-rfc5438
+      - itu-l1410-2024
+  - rule_id: verify_fossil_origin
+    applies_to: "fossil_co2"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - ietf-rfc5438
+      - itu-l1410-2024
+  - rule_id: verify_fuel_draw
+    applies_to: "diesel_backup"
+    rule: "Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved."
+    source_ids:
+      - ietf-rfc5438
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "Attributional inventory for one explicitly named other-telecommunications functional profile"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Functionally matched selected-profile service and declared physical upstream segments with compatible quality/year/region"
+  excluded_use: "Cross-profile universal service factors; agency substituted for resale; generic office-only network footprint; acceptance/read equivalence; invented per-GB/message/RF energy factors"
+  required_metadata: "Profile/entity and all reference qualifiers; contract/resale/agency role; actual reservations/activity/states; whole lifecycle supplier/stock/cooling/retirement boundaries and unit evidence"
+  required_quality_disclosure: "Measured/modelled shares, calendar life, standby/idle allocation, supplier and space-stage gaps, chemical balances, net retirement weights, uncertainty and unresolved identities"
+  update_trigger: "Profile/contract role, network supplier/capacity, station/application technology, quality/delivery definition, asset life/retirement or observation year changes"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC3.0 Explanatory Notes, 30 June 2025, PDF pp.438–439 and456 (84190 and85820). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Complete category and reciprocal intermediation exclusion; not an environmental factor"
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), §§7.2.2.4,7.2.3.4–7.2.3.5,7.3.2.3,7.3.3.8–7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Annual ICT service/lifecycle and physical allocation framework; profile design and collection formulas are explicit PCR operationalization without numeric defaults"
+  - id: "nasa-dsn-functions"
+    type: "official_guidance"
+    reference: "NASA, What Does the DSN Do?, accessed2026-12-04. https://www.nasa.gov/directorates/somd/space-communications-navigation-program/dsn-functions/"
+    used_for: "Tracking, telemetry acquisition/decoding/distribution and conditional command functions; one technical example, no universal station dimensions or quantities"
+  - id: "faa-asr11"
+    type: "official_guidance"
+    reference: "FAA, Airport Surveillance Radar (ASR-11), updated2025-09-22, accessed2026-12-04. https://www.faa.gov/air_traffic/technology/asr-11"
+    used_for: "Representative primary/secondary radar transmit/receive/antenna/processing functions; no mandatory airport architecture, power or coverage factor adopted"
+  - id: "ietf-rfc5438"
+    type: "standard"
+    reference: "IETF RFC5438, Instant Message Disposition Notification (IMDN), February2009, §§3–5. https://www.rfc-editor.org/rfc/rfc5438.txt"
+    used_for: "Distinction between IM delivery/processing/display/unknown and state evidence; not an SMS bearer delivery specification or a universal reading proof"
+  - id: "epa-refrigerant-2020"
+    type: "official_guidance"
+    reference: "U.S. EPA, Direct Fugitive Emissions from Refrigeration, Air Conditioning, Fire Suppression, and Industrial Gases, December2020, §§2.3,3.3. https://19january2021snapshot.epa.gov/sites/static/files/2020-12/documents/fugitiveemissions.pdf"
+    used_for: "Refrigerant inventory/stock/transfer principles; no default leak or GWP factors. Water balance is authored conservation, not an EPA equation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:262a0cffd39bb3dc1f20b3ae97bcfcf2c9413ca6faa4e2d3df262b3cdd3fa794"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8597"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8597
+          line: 71
+          column: 1
+        end:
+          offset: 14524
+          line: 97
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Selected service contract/profile, installed stock and actual upstream network commitments in the observation year |\n| starting_condition_role | Foreground collection linked to compatible upstream lifecycle inventories |\n| product_classification_scope | CPC 3.0 84190 |\n| recursive_input_rule | Purchased same-category service enters once with provider, native unit, network segment and stage coverage. Do not recursively rebuild this PCR or add duplicate owned/provider stock. |\n| upstream_dataset_requirement | Network lifecycle including infrastructure/equipment/energy/retirement; satellite manufacture/launch/operation/retirement where supplied; physical cards, utilities, transport and treatment with matching units |\n| disclosure | Chosen profile/entity and quality, carrier/terrestrial/space/target boundaries, all capital/support/utility stages, reservation/idle share and exclusions |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_lifecycle` | all profiles | Include attributable raw-material/manufacture, civil/site installation, network/station/application operation, software/service support, maintenance/calibration/travel and retirement/treatment. A reseller must include purchased network service lifecycle, not only its office. Existing/rented capital and unused reserved capacity are not assumed zero; missing stages stay explicit and block full-lifecycle claims. | `itu-l1410-2024` |\n| `boundary_profiles` | actual specialised service | Tracking/telemetry includes actual scheduling, receiving/decoding, validated measurement and distribution; transmit only when supplied. Radar includes actual transmit/receive, scan, processing, calibration and delivery, with duty cycle and standby. Satellite terminal operation includes actual space/terrestrial interfaces. Observation targets are not automatically consumed assets; trace actual service-provided sensing/communications resources. NASA/FAA examples support functions, not universal equipment dimensions or factors. | `unsd-cpc3-2025`; `nasa-dsn-functions`; `faa-asr11` |\n| `boundary_notifications` | notification profile | Include trigger ingestion, actual template/queue/send/retry/status handling, carrier bearers and attributable receiving terminal energy/hardware where within declared service function. Distinguish provider acceptance, delivery, processing/display and unknown states; no evidence means no human-read claim. SMS bearer segments are inputs, not the logical alert output. Keep bank/advertising purpose and quality profiles separate; creative campaign or banking transaction production is not inferred from an alert. | `unsd-cpc3-2025`; `ietf-rfc5438` |\n| `boundary_complete` | route-specific exchanges | Each card is one physical/service exchange. Add an atomic card for every actual omitted receiving terminal, sensor, cable, RF/cooling equipment, chemical, fuel, water, waste or emission. Distinct chemistry/battery/cooling routes cannot be collapsed into a generic collection flow. Direct environmental liquid discharge requires separate elementary water/pollutants and receiving compartments. Missing data is not zero or proven absence. | `itu-l1410-2024` |\n| `profile_capacity_resale` | capacity_resale | For profile capacity_resale, the service entity is: One specified resale contract/access account. Declare wired/wireless/satellite capacity, endpoints, bandwidth/class, prepaid validity and actual delivered traffic, available/reserved hours and quality. Card money is not physical service output. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `profile_tracking_telemetry` | tracking_telemetry | For profile tracking_telemetry, the service entity is: One specified mission/customer telemetry contract. Declare target/channel scope, scheduled and actual passes/hours, delivered validated telemetry/position reports and precision/latency; command transmission applies only when actually supplied. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `profile_radar_operations` | radar_operations | For profile radar_operations, the service entity is: One specified radar station operating service. Declare coverage/scan/detection function, quality/availability, duty cycle and validated observations/track reports. This entity is not interchangeable with a telecommunications account or subscription. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `profile_satellite_terminal` | satellite_terminal | For profile satellite_terminal, the service entity is: One specified earth-station terminal operating service. Declare terrestrial interconnection, satellite link, transmit/receive capacity, reserved hours, actual throughput and quality, including the actual owned/provider space boundary. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `profile_notification_application` | notification_application | For profile notification_application, the service entity is: One specified notification client/service contract. Declare trigger/purpose, recipient/channel, unique logical notifications, actual attempts/technical segments, evidence-defined delivery state and latency. Bank alerts and bulk adverts need separate homogeneous quality/purpose strata; SMS segments are bearer inputs rather than logical alert output. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `profile_homogeneity` | all functional profiles | Select exactly one profile, entity definition and homogeneous quality stratum per dataset. Split heterogeneous functions/contracts/sites or retain distinct named joint outputs with unresolved allocation. Never sum station-years, resale-account-years and notification-client-years into one D or compare their per-serviceyear results. D uses same-entity same-quality eligible timestamp interval unions; concurrent sessions/reservations are not additional entities. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 210
+              line: 8
+              column: 1
+            end:
+              offset: 245
+              line: 8
+              column: 36
+          text: "# Other telecommunications services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8597
+              line: 71
+              column: 1
+            end:
+              offset: 8618
+              line: 71
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_101716"
+      family: "allocation"
+      span:
+        start:
+          offset: 101716
+          line: 1697
+          column: 1
+        end:
+          offset: 103782
+          line: 1706
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_profile` | heterogeneous functions | Choose one functional profile first. Use dedicated meters/jobs/contracts/assets before allocation. If a site/platform jointly delivers different profiles, allocate by evidenced causal reservation/active resource time, traffic or specific processing workload and keep each output separately named. Never divide their sum by mixed entity counts, card money or generic revenue without justified method and sensitivity; unresolvable joint outputs remain review. | `itu-l1410-2024` |\n| `allocation_idle` | network and station baseline | Allocate standby/coverage, reservations, backup readiness and failed attempts to the service that requires them, including zero-traffic or unredeemed periods. Separate baseline and variable usage only with measured/traceable scope. Use whole-provider service OR explicitly disjoint duration-baseline and variable bearer components; never add two whole inventories. Apply one attributable share then divide by D once. | `itu-l1410-2024` |\n| `allocation_assets` | assets, targets and physical cards | Annualize actual installed capital by evidenced in-service calendar time/life including powered-off, sleep and idle, not active hours. Active/reserved use may be a separate service share. Avoid full assembly/constituent, shared antenna/server and provider/owned duplication. Keep purchased cards, unused card stock and customer retirement scenarios consistent; neither prepaid face value nor observed targets create co-product credit. | `itu-l1410-2024` |\n| `allocation_retirement` | end-of-life and emissions | Use a documented calendar-life or matched-cohort retirement basis consistent with production, and one service share. Never count the same actual plus annualized retirement twice. Recovery inside a cooling boundary is not an external credit; no automatic recycling, launch-avoidance, orbital-debris or avoided-banking/advertising burden. | `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 210
+              line: 8
+              column: 1
+            end:
+              offset: 245
+              line: 8
+              column: 36
+          text: "# Other telecommunications services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 101716
+              line: 1697
+              column: 1
+            end:
+              offset: 101756
+              line: 1697
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_126457"
+      family: "validation"
+      span:
+        start:
+          offset: 126457
+          line: 1749
+          column: 1
+        end:
+          offset: 128996
+          line: 1759
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | other_telecom_service | Require exactly one profile/entity definition, all qualifiers and one1 serviceyear reference output. Reject mixed profile denominators, unexplained agency/resale role or absent specialised-station/application route. D, actual year days, every calendar life, all allocation-weight totals, conversion densities and every other divisor must be finite and strictly positive; missing/nonfinite/zero or negative values fail or remain explicitly pending review, never default/pass. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `validate_accounting` | physical, supplier and utility accounting | Raw physical quantities must be finite/nonnegative; shares, carbon/oxidation fractions and each liquid water mass fraction finite in[0,1], with reconciled service shares summing to one for each resource. Preserve reserved zero-use inputs, single share/normalization, non-overlapping provider/owned assets, kg water/chemical balances and measured item-to-kg retirement. Unclosed/negative balances and missing measurements do not pass. No duplicate internal refrigerant recovery or waste-versus-elementary discharge typing. Distinguish usable refrigerant product returns from waste batches, solution mass from water-component mass, liquid drift from vapour, and hosted-provider from embedded owned energy/capital. D requires same-entity same-quality interval unions and must retain contract-valid idle/outage without duplicate parallel sessions. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n| `validate_claims` | delivery and reuse claims | Notification success needs evidenced state, not just submitted/accepted count. Supplementary per-activity denominators must be positive finite and functional-profile consistent; zero-activity annual services have no per-activity average. Missing upstream space/network stages, identities and scientific decisions remain disclosed. A PCR check is not TIDAS schema approval or proof that different profile-years are comparable. | `ietf-rfc5438`; `itu-l1410-2024` |\n| verify_fossil_origin | fossil_co2 | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | `ietf-rfc5438`; `itu-l1410-2024` |\n| verify_fuel_draw | diesel_backup | Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved. | `ietf-rfc5438`; `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 210
+              line: 8
+              column: 1
+            end:
+              offset: 245
+              line: 8
+              column: 36
+          text: "# Other telecommunications services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 126457
+              line: 1749
+              column: 1
+            end:
+              offset: 126479
+              line: 1749
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_lifecycle"
+      identity_kind: "explicit"
+      unit_id: "normative_8597"
+      source_span:
+        start:
+          offset: 9677
+          line: 86
+          column: 1
+        end:
+          offset: 10150
+          line: 86
+          column: 474
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_profiles"
+      identity_kind: "explicit"
+      unit_id: "normative_8597"
+      source_span:
+        start:
+          offset: 10151
+          line: 87
+          column: 1
+        end:
+          offset: 10790
+          line: 87
+          column: 640
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_notifications"
+      identity_kind: "explicit"
+      unit_id: "normative_8597"
+      source_span:
+        start:
+          offset: 10791
+          line: 88
+          column: 1
+        end:
+          offset: 11391
+          line: 88
+          column: 601
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_complete"
+      identity_kind: "explicit"
+      unit_id: "normative_8597"
+      source_span:
+        start:
+          offset: 11392
+          line: 89
+          column: 1
+        end:
+          offset: 11900
+          line: 89
+          column: 509
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "profile_capacity_resale"
+      identity_kind: "explicit"
+      unit_id: "normative_8597"
+      source_span:
+        start:
+          offset: 11901
+          line: 90
+          column: 1
+        end:
+          offset: 12284
+          line: 90
+          column: 384
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "profile_tracking_telemetry"
+      identity_kind: "explicit"
+      unit_id: "normative_8597"
+      source_span:
+        start:
+          offset: 12285
+          line: 91
+          column: 1
+        end:
+          offset: 12676
+          line: 91
+          column: 392
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "profile_radar_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_8597"
+      source_span:
+        start:
+          offset: 12677
+          line: 92
+          column: 1
+        end:
+          offset: 13068
+          line: 92
+          column: 392
+    - pointer: "/system_boundary/rules/7"
+      rule_id: "profile_satellite_terminal"
+      identity_kind: "explicit"
+      unit_id: "normative_8597"
+      source_span:
+        start:
+          offset: 13069
+          line: 93
+          column: 1
+        end:
+          offset: 13451
+          line: 93
+          column: 383
+    - pointer: "/system_boundary/rules/8"
+      rule_id: "profile_notification_application"
+      identity_kind: "explicit"
+      unit_id: "normative_8597"
+      source_span:
+        start:
+          offset: 13452
+          line: 94
+          column: 1
+        end:
+          offset: 13968
+          line: 94
+          column: 517
+    - pointer: "/system_boundary/rules/9"
+      rule_id: "profile_homogeneity"
+      identity_kind: "explicit"
+      unit_id: "normative_8597"
+      source_span:
+        start:
+          offset: 13969
+          line: 95
+          column: 1
+        end:
+          offset: 14522
+          line: 95
+          column: 554
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_profile"
+      identity_kind: "explicit"
+      unit_id: "normative_101716"
+      source_span:
+        start:
+          offset: 101829
+          line: 1701
+          column: 1
+        end:
+          offset: 102358
+          line: 1701
+          column: 530
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_idle"
+      identity_kind: "explicit"
+      unit_id: "normative_101716"
+      source_span:
+        start:
+          offset: 102359
+          line: 1702
+          column: 1
+        end:
+          offset: 102849
+          line: 1702
+          column: 491
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_101716"
+      source_span:
+        start:
+          offset: 102850
+          line: 1703
+          column: 1
+        end:
+          offset: 103366
+          line: 1703
+          column: 517
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_retirement"
+      identity_kind: "explicit"
+      unit_id: "normative_101716"
+      source_span:
+        start:
+          offset: 103367
+          line: 1704
+          column: 1
+        end:
+          offset: 103780
+          line: 1704
+          column: 414
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_function"
+      identity_kind: "explicit"
+      unit_id: "normative_126457"
+      source_span:
+        start:
+          offset: 126552
+          line: 1753
+          column: 1
+        end:
+          offset: 127113
+          line: 1753
+          column: 562
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_accounting"
+      identity_kind: "explicit"
+      unit_id: "normative_126457"
+      source_span:
+        start:
+          offset: 127114
+          line: 1754
+          column: 1
+        end:
+          offset: 128072
+          line: 1754
+          column: 959
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_126457"
+      source_span:
+        start:
+          offset: 128073
+          line: 1755
+          column: 1
+        end:
+          offset: 128585
+          line: 1755
+          column: 513
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_126457"
+      source_span:
+        start:
+          offset: 128586
+          line: 1756
+          column: 1
+        end:
+          offset: 128772
+          line: 1756
+          column: 187
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_fuel_draw"
+      identity_kind: "explicit"
+      unit_id: "normative_126457"
+      source_span:
+        start:
+          offset: 128773
+          line: 1757
+          column: 1
+        end:
+          offset: 128994
+          line: 1757
+          column: 222
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8597"
+      source_span:
+        start:
+          offset: 8597
+          line: 71
+          column: 1
+        end:
+          offset: 8618
+          line: 71
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8597"
+      source_span:
+        start:
+          offset: 8646
+          line: 75
+          column: 1
+        end:
+          offset: 9604
+          line: 82
+          column: 171
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_101716"
+      source_span:
+        start:
+          offset: 101716
+          line: 1697
+          column: 1
+        end:
+          offset: 101756
+          line: 1697
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_126457"
+      source_span:
+        start:
+          offset: 126457
+          line: 1749
+          column: 1
+        end:
+          offset: 126479
+          line: 1749
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:262a0cffd39bb3dc1f20b3ae97bcfcf2c9413ca6faa4e2d3df262b3cdd3fa794"
+  generated_content_sha256: "sha256:a3a5d8385128b4e668fd31f296043f25e334f40d86cbb9e2043f0ad2ff641b03"

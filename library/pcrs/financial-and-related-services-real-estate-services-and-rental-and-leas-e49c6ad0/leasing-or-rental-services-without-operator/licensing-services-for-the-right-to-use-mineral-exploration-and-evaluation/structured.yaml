@@ -1,10 +1,1323 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "73350"
-  title: "Licensing services for the right to use mineral exploration and evaluation"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.leasing-or-rental-services-without-operator.licensing-services-for-the-right-to-use-mineral-exploration-and-evaluation"
+  classification_refs: "CPC 3.0 73350"
+  covered_products: "Use licences for petroleum, natural-gas and non-petroleum-deposit exploration/evaluation information"
+  excluded_products: "Independent exploration execution, extraction rights, mining/commodity output, limited end-user licences, legal/rights management"
+  representative_product: "A defined territory/version/use/term evaluation-information licence; not a universal market package"
+  production_route: "Original acquisition/evaluation or verified inherited original/rights → provenance/quality checks → grant/delivery → contracted support → attributable waste duties"
+  market_state: "Accepted licence of new or historical information; disclose completeness and confidentiality/access restrictions"
+functional_unit:
+  what: "Permit the declared use of identified mineral exploration/evaluation information"
+  how_much: "1 fully specified accepted information-licence grant unit; dataset collects Q compatible units"
+  how_well: "Version/survey extent, resolution/uncertainty, geological/method applicability, integrity, permitted use, delivery/access and acceptance criteria"
+  how_long_or_cycle: "Contract start to end plus attributable support/correction/archive/settlement events; recorded term with no default years"
+  reference_flow_link: "licensed_output"
+system_boundary:
+  rules:
+    - rule_id: information_scope
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable information creation, exploration surveys, drilling/sampling/analysis, interpretation/evaluation, verification, delivery and real contractual support. Origins use direct inventory or complete upstream service, never silent omission."
+      source_ids:
+        - un-cpc-2025
+        - ghg-product-2011
+    - rule_id: causal_boundary
+      applies_to: "foreground_system_boundary"
+      rule: "Do not automatically assign future mine construction/extraction/refining/commodity transport or claim avoided emissions from information. Include only documented information-origin or licence-duty activities; downstream mining needs its own product system."
+      source_ids:
+        - un-cpc-2025
+        - ghg-product-2011
+    - rule_id: complete_routes
+      applies_to: "foreground_system_boundary"
+      rule: "Cover all applicable energy, individual chemicals, transport, assets, waste streams and emission species. Offshore/aerial/other geophysical, fluid-sampling, complex-analysis and support routes not exemplified require specific added cards and complete supplier evidence; missing coverage is incomplete data, with no generic disposal or zero-emission default."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: future_events
+      applies_to: "foreground_system_boundary"
+      rule: "Retain actual/scenario/pending state, responsibility and original Q for obligations over the complete service term. Later actuals replace the corresponding scenario or post only a versioned delta once. Current operational treatment does not automatically become an independent lifetime obligation."
+      source_ids:
+        - wipo-licensing-2015
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Identified information edition, originating surveys/evaluation, existing rights and posted/remaining burdens"
+  starting_condition_role: "Originating information or scope-matched recursive upstream rights"
+  product_classification_scope: "Mineral exploration/evaluation information use licensing; not extraction rights"
+  recursive_input_rule: "Terminate same-category acquired-licence recursion only with a verified complete compatible upstream dataset; missing original burdens are gaps, not zero-burden starting points"
+  upstream_dataset_requirement: "Record provider product/geography/technology/period/native reference R and included originals/assets/waste/exclusions; choose each overlapping process once"
+  disclosure: "Original attribution, historic beneficiaries, future contractual events, upstream gaps and actual/scenario distinction; this candidate method is not approval"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Mineral exploration and evaluation information use licence"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "information identifier/version"
+    - "deposit type and territory/spatial extent"
+    - "acquisition method and quality/uncertainty"
+    - "permitted uses and exclusivity"
+    - "licensor/beneficiaries"
+    - "contract start/end and duties"
+    - "delivery/acceptance"
+    - "Q compatibility"
+    - "original source and historical/remaining burden"
+    - "boundary and supplier references"
+reference_flows:
+  []
+measurement_rules:
+  - id: grant_unit
+    applies_to: "licensed_output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Only accepted compatible units comprise Q>0; the complete licence service is not money, mineral tonnes, reserves or bytes."
+  - id: native_units
+    applies_to: "all inventory"
+    required_property_ref:
+      name: "role-specific native property"
+      uuid: ""
+    required_unit: "MJ; kg; m; km; item; passenger-km"
+    rule: "Record native N/unit, conversion evidence and independent supplier R/unit for each applicable input; N/R is dimensionless. Emissions, waste custody and reference outputs have no fictitious R."
+  - id: normalize_once
+    applies_to: "all processes"
+    required_property_ref:
+      name: "reference flow"
+      uuid: ""
+    required_unit: "item"
+    rule: "Allocate in native-quantity/vector space, then divide by Q once; restore the basis of prenormalized data or preserve its declared normalized status without a second division."
+process_map:
+  - id: origin
+    name: "Original information acquisition and evaluation"
+    inclusion: "conditional"
+    inclusion_condition: "Owned original or attributable original share; document source history"
+    role: "foreground"
+    quantitative_reference: "original edition and its complete beneficiary set"
+  - id: grant
+    name: "Grant verification and delivery"
+    inclusion: "required"
+    inclusion_condition: "All accepted grants"
+    role: "foreground"
+    quantitative_reference: "Q accepted equivalent grant units"
+  - id: support
+    name: "Contracted support and future events"
+    inclusion: "conditional"
+    inclusion_condition: "Explicit grant duties including after delivery"
+    role: "foreground"
+    quantitative_reference: "event linked to original Q"
+  - id: end
+    name: "Waste obligation settlement"
+    inclusion: "conditional"
+    inclusion_condition: "Attributable generated waste or actual decommissioning obligation"
+    role: "foreground"
+    quantitative_reference: "completed waste kg linked to original Q"
+process_inventory:
+  - id: origin
+    label: "Original information acquisition and evaluation"
+    inputs:
+      product:
+        - row_id: seismic
+          role: "Land seismic line acquisition service"
+          name: "Land seismic line acquisition service"
+          flow_type: "product"
+          property_unit: "Length / km"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "For a land-seismic original only: allocated acquisition line-km from cp_origin; supplier boundary must include its field fuel, vessels/vehicles where relevant, equipment and wastes. Exclude if direct field rows cover the same operation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_origin
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_seismic)"
+                upper: "max(H_seismic)"
+                unit: "km"
+                basis: "Per reference flow, independently screened by qa_matched_records for seismic"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: borehole
+          role: "Mineral exploration core drilling service"
+          name: "Mineral exploration core drilling service"
+          flow_type: "product"
+          property_unit: "Length / m"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "For contracted core drilling: allocate actual drilled metres from cp_origin, not reserves or successful metres only. Supplier includes drilling fuel, mud chemistry, core recovery, emissions and actual waste obligations. Mutually exclusive with direct field cards for the same metres."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_origin
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_borehole)"
+                upper: "max(H_borehole)"
+                unit: "m"
+                basis: "Per reference flow, independently screened by qa_matched_records for borehole"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: assay
+          role: "Rock core geochemical assay service"
+          name: "Rock core geochemical assay service"
+          flow_type: "product"
+          property_unit: "Number of samples / item"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Allocate actual analyzed samples and failed/repeated analyses from cp_origin; record analytical method and detection quality. Supplier must cover individual reagents, energy and hazardous analytical residues."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_origin
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_assay)"
+                upper: "max(H_assay)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for assay"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: origin_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value / MJ"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Meter interpretation, evaluation and original-data preparation separately from field supplier electricity; convert kWh × 3.6 and allocate the original edition using cp_origin."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_origin
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_origin_electricity)"
+                upper: "max(H_origin_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for origin_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: field_diesel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Conditional direct-operated field survey/drilling only: measured fuel burned; retain physical stock withdrawal and distinct unposted manufacturing equivalent under cp_field. Do not add for supplier-covered operations. cp_field separately owns this information-original row by original_edition_id/source_event_id/source_row_id, with source_N0/H/Nrem/current/remaining_after, source_B0/Bposted/Brem/Bcurrent/Bremaining_after, complete historic/remaining beneficiaries, capacity and once-only postings. Stock manufacturing and rig depreciation ledgers do not replace original licence-attribution history; historic rows transfer allocated native equivalents or carried vectors without physically re-burning, withdrawing, consuming, emitting or generating waste."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_field
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_field_diesel)"
+                upper: "max(H_field_diesel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for field_diesel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: field_water
+          role: "Process water"
+          name: "Process water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Conditional direct drilling: weigh or meter externally supplied water with density evidence; do not treat net consumption or water already contained in purchased mud as another purchase. cp_field separately owns this information-original row by original_edition_id/source_event_id/source_row_id, with source_N0/H/Nrem/current/remaining_after, source_B0/Bposted/Brem/Bcurrent/Bremaining_after, complete historic/remaining beneficiaries, capacity and once-only postings. Stock manufacturing and rig depreciation ledgers do not replace original licence-attribution history; historic rows transfer allocated native equivalents or carried vectors without physically re-burning, withdrawing, consuming, emitting or generating waste."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_field
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_field_water)"
+                upper: "max(H_field_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for field_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: bentonite
+          role: "Bentonite powder"
+          name: "Bentonite powder"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Only if the actual direct drilling formulation contains bentonite: measured dry powder consumption and irreversible unused loss; other chemicals require their own specific cards. cp_field separately owns this information-original row by original_edition_id/source_event_id/source_row_id, with source_N0/H/Nrem/current/remaining_after, source_B0/Bposted/Brem/Bcurrent/Bremaining_after, complete historic/remaining beneficiaries, capacity and once-only postings. Stock manufacturing and rig depreciation ledgers do not replace original licence-attribution history; historic rows transfer allocated native equivalents or carried vectors without physically re-burning, withdrawing, consuming, emitting or generating waste."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_field
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_bentonite)"
+                upper: "max(H_bentonite)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for bentonite"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: drill_asset
+          role: "Core drilling rig"
+          name: "Core drilling rig"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Direct-operated rig only: original item quantity N0, posted H, remaining Nrem and allocated current manufacturing-equivalent item from cp_field; technical operating hours are a distinct capacity measure. No assumed machine mass or life. cp_field separately owns this information-original row by original_edition_id/source_event_id/source_row_id, with source_N0/H/Nrem/current/remaining_after, source_B0/Bposted/Brem/Bcurrent/Bremaining_after, complete historic/remaining beneficiaries, capacity and once-only postings. Stock manufacturing and rig depreciation ledgers do not replace original licence-attribution history; historic rows transfer allocated native equivalents or carried vectors without physically re-burning, withdrawing, consuming, emitting or generating waste."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_field
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_drill_asset)"
+                upper: "max(H_drill_asset)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for drill_asset"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: drilling_mud
+          role: "Spent bentonite drilling mud"
+          name: "Spent bentonite drilling mud"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Only actual direct bentonite drilling: measured wet waste generated and composition, water fraction, destination and original Q; physical waste custody is not an upstream supplier input. cp_field separately owns this information-original row by original_edition_id/source_event_id/source_row_id, with source_N0/H/Nrem/current/remaining_after, source_B0/Bposted/Brem/Bcurrent/Bremaining_after, complete historic/remaining beneficiaries, capacity and once-only postings. Stock manufacturing and rig depreciation ledgers do not replace original licence-attribution history; historic rows transfer allocated native equivalents or carried vectors without physically re-burning, withdrawing, consuming, emitting or generating waste. This row has no supplier R. Previously completed original-waste treatment retains its cp_end settlement reference and posted/remaining carried vector without new current physical treatment; unfinished/new real duties remain separate cp_end settlements under the original lot/Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_field
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_drilling_mud)"
+                upper: "max(H_drilling_mud)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for drilling_mud"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: fossil_co2
+          role: "Carbon dioxide, fossil, to air"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Direct fuel only: measured fossil CO2 or fuel-specific carbon balance with measured carbon fraction, oxidized fraction and documented retained/exported carbon; no default factor. Other emission species require separate measured/species-specific model cards. cp_field separately owns this information-original row by original_edition_id/source_event_id/source_row_id, with source_N0/H/Nrem/current/remaining_after, source_B0/Bposted/Brem/Bcurrent/Bremaining_after, complete historic/remaining beneficiaries, capacity and once-only postings. Stock manufacturing and rig depreciation ledgers do not replace original licence-attribution history; historic rows transfer allocated native equivalents or carried vectors without physically re-burning, withdrawing, consuming, emitting or generating waste. This row has no supplier R."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_field
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_fossil_co2)"
+                upper: "max(H_fossil_co2)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for fossil_co2"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: grant
+    label: "Grant verification and delivery"
+    inputs:
+      product:
+        - row_id: incoming_right
+          role: "Mineral exploration and evaluation information use licence"
+          name: "Mineral exploration and evaluation information use licence"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Only acquired/relicensed information rights: licensed units actually required for the accepted grant, supported by cp_grant. Resolve recursive origin with a scope-matched upstream dataset; do not replace a commissioned survey by a licence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grant
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_incoming_right)"
+                upper: "max(H_incoming_right)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for incoming_right"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: grant_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value / MJ"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Meter contract preparation, provenance/quality validation, secure delivery and archived access according to cp_grant; include attributable shared facility share and normalize once."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grant
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_grant_electricity)"
+                upper: "max(H_grant_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for grant_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: server_asset
+          role: "Data archive server"
+          name: "Data archive server"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Native original quantity N0 in item and independent supplier reference R in item, with R>0, historical postings, phase resource-hour capacity and remaining burden from cp_grant; N/R is dimensionless only. Allocate actual service share including required idle reservation; never enter N/R as an item exchange."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grant
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: licensed_output
+          role: "Mineral exploration and evaluation information use licence"
+          name: "Mineral exploration and evaluation information use licence"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Q accepted, non-duplicated contractual grant units over the stated complete term. Output per reference flow is Q/Q = 1 item; rejected work remains in attributable numerator, not Q. This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grant
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "item"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        - row_id: weee
+          role: "Waste data archive server"
+          name: "Waste data archive server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Only actual decommissioned server sent to treatment: measured mass and custody under cp_grant, never inferred from item count. Original beneficiary allocation and generating Q persist."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grant
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_weee)"
+                upper: "max(H_weee)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for weee"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: support
+    label: "Contracted support and future events"
+    inputs:
+      product:
+        - row_id: support_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value / MJ"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Actual contracted interpretation queries, corrections, redelivery and updates: metered event electricity from cp_support. Pending/scenario future events remain separately identified with the original grant Q and versioned replacement."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_support_electricity)"
+                upper: "max(H_support_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for support_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: rail
+          role: "Passenger rail transport service"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Only actual attributable support/site visit: cp_support passenger-distance record, class, route and provider basis; not the mineral commodity freight after extraction."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: end
+    label: "Waste obligation settlement"
+    inputs:
+      product:
+        - row_id: mud_treatment
+          role: "Spent bentonite drilling mud treatment service"
+          name: "Spent bentonite drilling mud treatment service"
+          flow_type: "product"
+          property_unit: "Mass of completed treatment input / kg"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Only an evidenced operator route compatible with actual mud chemistry: completed treatment-input kg from cp_end and supplier reference R kg with its complete route boundary. Dispatch or acceptance alone is not completed treatment."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_end
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: server_treatment
+          role: "Waste data archive server recycling service"
+          name: "Waste data archive server recycling service"
+          flow_type: "product"
+          property_unit: "Mass of completed treatment input / kg"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Only actual compatible recycling of a weighed server lot: completed treatment-input mass from cp_end; preserve original generating Q and route evidence; no automatic avoided-production credit."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_end
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_server_treatment)"
+                upper: "max(H_server_treatment)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for server_treatment"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        - row_id: received_mud
+          role: "Spent bentonite drilling mud"
+          name: "Spent bentonite drilling mud"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution."
+          amount:
+            expression: "Actual receipt of the same waste lot from drilling_mud, with original producer/Q and hazardous classification from cp_end. No fictitious supplier reference for custody."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_end
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_received_mud)"
+                upper: "max(H_received_mud)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for received_mud"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_order
+    applies_to: "foreground_burden_allocation"
+    rule: "Prefer direct attribution and subdivision. Allocate inseparable resources by measured demand/reservation and a consistent complete beneficiary denominator before supplier expansion and Q normalization. Where no relationship is established, disclose alternative/economic allocation and sensitivity; royalties, reserves or output are not default physical causality."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: original_history
+    applies_to: "foreground_burden_allocation"
+    rule: "For every original/asset row retain N0, posted H and Nrem=N0−H in the card native unit, full original vector B0, historical Bposted and remaining Brem. Include historical own use, prior licences, failed/idle activities and other beneficiaries; never reallocate posted history. Current share x=Nrem×s applies only to remaining burden. Native row expansion and already expanded Brem×s are mutually exclusive paths. Direct sources require a distinct cp_field original-attribution ledger for every edition/source-event/row, covering diesel, water, bentonite, attributed rig quantities, direct CO2 and waste. After stock/asset-phase overlap is removed, retain original-level full/historic/current/remaining native equivalents/vectors and all beneficiaries. Physical activities occur only at their source event; completed treatment inherits its existing settlement, while later real duties retain separate original-lot entries."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: capacity_revision
+    applies_to: "foreground_burden_allocation"
+    rule: "The s capacity/beneficiary basis must be finite, auditable and independent of money: an original needs a complete fixed-edition beneficiary cohort or justified finite usage capacity; an asset separately needs phase technical capacity/resource-hour records. Assume no information life, future licence count or machine mass. Unbounded future beneficiaries require scenarios and unresolved review. Revise only remaining quantities prospectively with frozen history; settle termination/retirement residual to responsible beneficiaries, and set future capacity to zero after terminal disposal."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: stock_and_treatment
+    applies_to: "foreground_burden_allocation"
+    rule: "Separate physical old-stock withdrawal, previously posted portions, carried vectors and unposted manufacturing equivalents. Settle consumption and irreversible unused loss without re-manufacturing physical withdrawals. Record waste generation/storage/dispatch/receipt/completion separately and retain original lot Q. Expand treatment inputs by actual completed quantity and matching supplier R, with no fictitious suppliers for custody or emissions."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_origin
+      process_id: "origin"
+      flow_role: "seismic; borehole; assay; origin_electricity"
+      record_type: "original-row and beneficiary ledger"
+      raw_fields: "edition_id; origin_scope; deposit_type; route; native_row_id; N0; H; Nrem; native_unit; supplier_R; R_unit; conversion; B0; Bposted; Brem; expansion_state; past_beneficiaries; failed_idle; cohort_remaining_capacity; current_share; allocation_reason; revisions; Q; row_role; supplier_applicability; supplier_dataset_id; supplier_scope; supplier_geography; supplier_technology; supplier_period; supplier_vector_bR; expansion_state"
+      collection_method: "Read survey tracks/lines, drilling logs, sample chain/lab reports, meters, source contracts and historic burden records per edition; reconcile supplier scope. Aggregation detail: Row Nrem×s first; exclusively choose native expansion or Brem×s; unknown capacity remains review."
+      unit: "km; m; item; MJ; native vector units"
+      frequency: "each edition/revision"
+      temporal_coverage: "original creation through present and evidenced future cohort"
+      site_scope: "all source locations and beneficiaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "edition hash, logs/invoices, complete beneficiary/conservation ledger"
+    - protocol_id: cp_field
+      process_id: "origin"
+      flow_role: "field_diesel; field_water; bentonite; drill_asset; drilling_mud; fossil_co2"
+      record_type: "direct field, stock/asset and distinct original-source history ledgers"
+      raw_fields: "job_id; drilling_metres; survey_route; supplier_overlap; diesel_burn_kg; water_supplied_kg; density; bentonite_kg; stock_open; receipts; consumed; irreversible_unused_loss; stock_close; physical_withdrawal; posted_fraction; carried_vector; unposted_equivalent; rig_N0; rig_H; rig_Nrem; rig_B0; rig_Bposted; rig_Brem; phase_hours_capacity; used_reserved_failed_idle_hours; asset_revision; retirement_residual; fossil_carbon_fraction; oxidized_fraction; retained_exported_carbon; measured_species; compartment; method; mud_generated_kg; mud_composition; mud_water; waste_id; producer; Q; allocation_share; native_unit; supplier_R; R_unit; row_role; supplier_applicability; supplier_dataset_id; supplier_scope; supplier_geography; supplier_technology; supplier_period; supplier_vector_bR; expansion_state; rig_all_beneficiaries; rig_past_hours; rig_remaining_capacity; rig_current_hours; original_edition_allocation; original_edition_id; source_event_id; source_row_id; source_role; source_native_unit; source_N0; source_H; source_Nrem; source_current; source_remaining_after; source_B0; source_Bposted; source_Brem; source_Bcurrent; source_Bremaining_after; source_posting_ids; source_past_beneficiaries; source_complete_remaining_beneficiaries; source_failed_idle; source_capacity_basis; source_remaining_capacity; source_current_weight; source_all_remaining_weight; source_prospective_revision; source_retirement_residual; source_original_Q; source_expansion_state; original_waste_lot_id; original_waste_generated_history; original_treatment_completed_input_history; original_treatment_Bposted; prior_cp_end_settlement_id; later_duty_id; later_duty_original_Q; source_posting_once Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
+      collection_method: "Per job read fuel/water meters, formulation weights, stock movements, rig register, species-specific monitoring and waste weights; actual chemistry/technology determines added cards. Aggregation detail: Conserve stock; upstream expansion uses unposted equivalent or carried vector once; original allocation then one normalization; no R for emissions/waste. For every edition/event/source-row read source originals and complete licence/own-use/failed/idle beneficiary history. Independently of stock manufacture and asset-phase ledgers, reconcile source_N0=source_H+source_current+source_remaining_after and matching vectors. Freeze source_H and allocate only source_Nrem without replaying physical events. Treatment completion and original-burden posting are distinct: reference cp_end completed inputs/vector histories without repurchasing treatment; list later real unfinished duties separately."
+      unit: "kg; item; h; m; native vector units"
+      frequency: "each field job/asset phase"
+      temporal_coverage: "original field event and complete original history through current/evidenced remaining beneficiaries and later duties"
+      site_scope: "direct site and all shared jobs"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter/density/formulation/carbon/species method, stock and asset history evidence; original-source-row history, complete beneficiary/capacity evidence and prior cp_end settlement links"
+    - protocol_id: cp_grant
+      process_id: "grant"
+      flow_role: "incoming_right; grant_electricity; server_asset; licensed_output; weee"
+      record_type: "contract delivery/facility and asset record"
+      raw_fields: "grant_id; version_hash; licensor; beneficiaries; deposit_type; territory; permitted_use; exclusivity; start; end; quality; acceptance; accepted_compatible_Q; rejected_work; right_native_N; native_unit; supplier_R; R_unit; recursion_scope; delivery_meter_kWh; facility_share_basis; server_N0; server_H; server_Nrem; server_B0; server_Bposted; server_Brem; phase_resource_hours; current_reserved_hours; all_beneficiary_hours; failed_idle_hours; remaining_capacity; prospective_revision; retirement_residual; weee_kg; waste_id; generating_Q; row_role; supplier_applicability; supplier_dataset_id; supplier_scope; supplier_geography; supplier_technology; supplier_period; supplier_vector_bR; expansion_state"
+      collection_method: "Reconcile subject/rights chain, acceptance/delivery, submeter/cloud records, asset usage and retirement weights; retain failed work. Aggregation detail: Compatible accepted Q; server by remaining native items and remaining-capacity share, not N/R items; remove supplier-overlap electricity."
+      unit: "item; kWh; MJ; resource-h; kg"
+      frequency: "each grant/asset phase"
+      temporal_coverage: "complete contract and asset history/remaining phase"
+      site_scope: "licensor/delivery/archive sites and all shared users"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "rights/version/quality, acceptance, original asset/supplier reference and energy evidence"
+    - protocol_id: cp_support
+      process_id: "support"
+      flow_role: "support_electricity; rail"
+      record_type: "contract event record"
+      raw_fields: "event_id; original_grant; original_Q; duty; due_date; actual_scenario_pending; kWh; passenger_count; distance_km; class; route; native_unit; supplier_R; R_unit; conversion; provider_scope; completion; scenario_id; replaced_version; delta; settlement_once; row_role; supplier_applicability; supplier_dataset_id; supplier_scope; supplier_geography; supplier_technology; supplier_period; supplier_vector_bR; expansion_state"
+      collection_method: "Read duty schedule/tickets, meters, travel passenger/distance records and completion evidence; scenarios are not measurements. Aggregation detail: Link original Q; replace scenario by actual or post delta once without accumulation."
+      unit: "kWh; MJ; passenger-km; event"
+      frequency: "each event/settlement"
+      temporal_coverage: "complete contract including post-delivery duties"
+      site_scope: "actual support/visit sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "contract/tickets/travel, meters and versioned settlement"
+    - protocol_id: cp_end
+      process_id: "end"
+      flow_role: "received_mud; mud_treatment; server_treatment"
+      record_type: "waste responsibility/completion ledger"
+      raw_fields: "waste_id; producer; original_Q; original_allocation_share; composition; hazard; generated_kg; pending_producer_open_kg; pending_producer_close_kg; pending_transit_open_kg; pending_transit_close_kg; pending_operator_open_input_kg; pending_operator_close_input_kg; pending_other_open_kg; pending_other_close_kg; inprocess_pending_input_equivalent_kg; dispatched_kg; received_kg; completed_input_kg; pretreatment_loss_kg; pretreatment_loss_species; pretreatment_loss_compartment; pretreatment_loss_route; pretreatment_loss_evidence; transformation_input_kg; transformation_auxiliary_input_kg; transformation_residue_output_kg; transformation_species_outputs_kg; transformation_other_outputs_kg; transformation_evidence; route; operator; treatment_completion_evidence; native_unit; supplier_R; R_unit; supplier_boundary; actual_scenario_pending; scenario_id; replacement_version; delta; settlement_once; row_role; supplier_applicability; supplier_dataset_id; supplier_scope; supplier_geography; supplier_technology; supplier_period; supplier_vector_bR; expansion_state"
+      collection_method: "Use lot weights, transfers, receipts and actual-completion evidence. completed_input_kg is matched input mass accepted by the completed treatment operation, not residue mass. pending_open/close sum all unfinished quantities at producer, transit, operator and other named custodians; unfinished in-process operator stock uses original treatment-input equivalents with separate physical-mass records. Pre-treatment loss is only a measured loss before the treatment-input boundary with separate species/compartment or route evidence, excluding transformation inside completed treatment. Reconcile internal residues/releases/other outputs separately against input plus auxiliary inputs; do not deduct them from completed_input again. Aggregation detail: allocate the complete supplier vector by completed_input/R without adding included internal releases again; retain original share/Q and once-only replacement."
+      unit: "kg; native vector units"
+      frequency: "each lot transfer/completion"
+      temporal_coverage: "original generation to completion or explicit pending"
+      site_scope: "producer, custody/storage and actual operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "custodian input-basis conservation, pre-treatment-loss species/route evidence, completed input versus internal transformation ledgers, original Q and once-only settlement"
+  calculation_rules:
+    - id: expand_native
+      applies_to: "compatible product/service inputs"
+      rule: "a_i = N_i,allocated / R_i; B_i = a_i × b_i(R_i). N and R have compatible dimensions/boundaries; R>0; N/R is dimensionless."
+      inputs:
+        - N_i
+        - R_i
+        - b_i
+      output: "unnormalized vector"
+      source_ids:
+        - ghg-product-2011
+    - id: remaining_share
+      applies_to: "originals/assets"
+      rule: "Nrem=N0−H; x_j=Nrem×s_j; s_j=w_j/sum(w_all_remaining); sum(x_j)+Nremaining_after=Nrem. Bposted+sum(B_j)+Bremaining_after=B0. Capacity needs independent evidence; freeze H."
+      inputs:
+        - N0
+        - H
+        - Nrem
+        - B0
+        - Bposted
+        - Brem
+        - w_j
+        - w_all_remaining
+      output: "current native share or carried vector, exclusively"
+      source_ids:
+        - ghg-product-2011
+    - id: stock_balance
+      applies_to: "field_diesel; bentonite"
+      rule: "opening+receipts+unused_transfer_in=consumed+irreversible_unused_loss+closing+returns+unused_transfer_out; physical_withdrawal=consumed+irreversible_unused_loss. Separately retain posted/carried burdens; expand only unposted manufacturing equivalent or release carried vector once.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary."
+      inputs:
+        - stock_open
+        - receipts
+        - consumed
+        - irreversible_unused_loss
+        - stock_close
+        - posted_fraction
+        - carried_vector
+      output: "conserved physical stock and burden"
+      source_ids:
+        - ghg-product-2011
+    - id: electricity_conversion
+      applies_to: "electricity rows"
+      rule: "E_MJ=3.6×E_kWh; remove overlapping supplier coverage then allocate original/service share; provider/voltage/geography need separate evidence."
+      inputs:
+        - kWh
+        - allocation_share
+        - overlap
+      output: "MJ"
+      source_ids:
+        - ghg-product-2011
+    - id: species_balance
+      applies_to: "fossil_co2"
+      rule: "CO2 = burned_fuel_kg × measured_fossil_carbon_fraction × oxidized_fraction ×44/12 only with reconciled retained/exported carbon. CH4/N2O/NOx must not copy this formula; require species-specific source/model and cards."
+      inputs:
+        - burned_fuel_kg
+        - fossil_carbon_fraction
+        - oxidized_fraction
+        - retained_exported_carbon
+      output: "kg fossil CO2 to air"
+      source_ids:
+        - ghg-product-2011
+    - id: waste_settlement
+      applies_to: "end"
+      rule: "generated+pending_open=completed_input+pending_close+pretreatment_loss; pending sums producer/transit/operator (including unfinished in-process input equivalents)/other named custodians; deduct only evidenced species/route-specific pre-treatment losses. completed_input is kg input to completed treatment. Separately reconcile completed_input+auxiliary_inputs=residues+species_releases+other_outputs without deducting internal transformation loss again. Expand supplier completed_input/R retaining original share/Q; do not add internal releases already included in its vector."
+      inputs:
+        - generated_kg
+        - pending_producer_open_kg
+        - pending_producer_close_kg
+        - pending_transit_open_kg
+        - pending_transit_close_kg
+        - pending_operator_open_input_kg
+        - pending_operator_close_input_kg
+        - pending_other_open_kg
+        - pending_other_close_kg
+        - completed_input_kg
+        - pretreatment_loss_kg
+        - transformation_auxiliary_input_kg
+        - transformation_residue_output_kg
+        - transformation_species_outputs_kg
+        - transformation_other_outputs_kg
+        - supplier_R
+        - original_Q
+      output: "actual/pending/scenario separately"
+      source_ids:
+        - ghg-product-2011
+    - id: final_normalization
+      applies_to: "all processes"
+      rule: "I=(sum(B_allocated)+direct_species_allocated)/Q; already expanded carried vectors are not divided by supplier R; divide all terms by the same Q once."
+      inputs:
+        - B_allocated
+        - direct_species_allocated
+        - Q
+      output: "inventory per 1 item licence"
+      source_ids:
+        - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: origin_completeness
+      applies_to: "origin"
+      requirement: "Expose all geological-information origins, failed/idle work, beneficiaries/history/capacity gaps; no completeness claim without full suppliers or atomic cards."
+      evidence: "cp_origin; cp_field"
+    - id: identity_quality
+      applies_to: "all"
+      requirement: "Leave unverified service/material UUIDs and supports blank; actual flows remain specific and property/unit/provider scope need verification."
+      evidence: "direct official objects; foreground source records"
+    - id: temporal_quality
+      applies_to: "all"
+      requirement: "Match original year/geography/geology/technology, licence version, Q compatibility and future scenarios; age is not evidence of zero burden."
+      evidence: "all collection protocols"
+    - id: complete_events
+      applies_to: "support; end"
+      requirement: "Support/treatment without completion evidence remains scenario or pending; do not transfer original Q/responsibility to a new licence."
+      evidence: "cp_support; cp_end"
+validation_rules:
+  - rule_id: validate_identity
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify all qualifiers,73350 information-licence applicability and accepted compatible Q>0; money/commodity/reserves cannot replace service."
+    source_ids:
+      - un-cpc-2025
+  - rule_id: validate_ledgers
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check actual row property/native unit, protocol/process ownership, compatible N and R units with R>0 for applicable supplier inputs (a documented zero numerator is allowed), history/remaining/current conservation, beneficiaries/failed-idle capacity, stock loss, exclusive source paths and one normalization."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_coverage
+    applies_to: "foreground_dataset_conformance"
+    rule: "Missing complete seismic/drilling/sample/interpretation origins, other applicable chemicals/species, inherited assets or future duties yields incomplete/manual review; never fill with exemplar defaults or claim approval."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_waste
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify lot mass/completion evidence, generating original Q and exclusive once-only actual/pending/scenario settlement; terminal retirement leaves no future technical capacity consuming residual."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: verify_stock_transfers
+    applies_to: "foreground_dataset_conformance"
+    rule: "Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses."
+    source_ids:
+      - ghg-product-2011
+published_dataset_profile:
+  dataset_role: "Foreground information-licence service dataset; recursive use only with complete origin/provider references"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Information-licence modelling and supported comparisons within declared territory/version/use/quality/term"
+  excluded_use: "Extraction-right licensing, whole-mine performance, default mineral/oil/gas intensity, legal compliance or avoided-emission claims"
+  required_metadata: "All qualifiers, Q, original/version, native and supplier R, allocation/history, contractual events and waste responsibility"
+  required_quality_disclosure: "Measured/model/scenario status, UUID/source gaps, capacity/beneficiary uncertainty, exclusions and boundary sensitivity"
+  update_trigger: "Information/rights version, quality/territory/term, remaining original capacity, actual contract/waste settlement or provider changes"
+data_sources:
+  - id: "un-cpc-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC3.0 Explanatory Notes 30Jun2025, PDF402–404; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Complete733 parent/73350 information-licence identity and neighbors only; no environmental method."
+  - id: "ghg-product-2011"
+    type: "official_guidance"
+    reference: "GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), PDF30,33,38,44,64–65; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General carbon-method service magnitude/quality/duration, boundary and allocation hierarchy. Native ledgers/normalization are explicit candidate collection rules, not industry defaults or all-impact certification."
+  - id: "wipo-licensing-2015"
+    type: "official_guidance"
+    reference: "WIPO, Successful Technology Licensing, second edition (2015), PDF4,7–9,18–19,32; https://www.wipo.int/edocs/pubdocs/en/licensing/903/wipo_pub_903.pdf"
+    used_for: "Historical business context for licensed subject, actual knowledge delivery/acceptance, updates and support duties. No legal advice/current law, environmental factor, capacity or allocation formula is adopted."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:d3c9afbb120b789f631b05d1866dffe22004837db27caa98fdedf2114d846f79"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5635"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5635
+          line: 68
+          column: 1
+        end:
+          offset: 8076
+          line: 91
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified information edition, originating surveys/evaluation, existing rights and posted/remaining burdens |\n| starting_condition_role | Originating information or scope-matched recursive upstream rights |\n| product_classification_scope | Mineral exploration/evaluation information use licensing; not extraction rights |\n| recursive_input_rule | Terminate same-category acquired-licence recursion only with a verified complete compatible upstream dataset; missing original burdens are gaps, not zero-burden starting points |\n| upstream_dataset_requirement | Record provider product/geography/technology/period/native reference R and included originals/assets/waste/exclusions; choose each overlapping process once |\n| disclosure | Original attribution, historic beneficiaries, future contractual events, upstream gaps and actual/scenario distinction; this candidate method is not approval |\n\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| information_scope | Include attributable information creation, exploration surveys, drilling/sampling/analysis, interpretation/evaluation, verification, delivery and real contractual support. Origins use direct inventory or complete upstream service, never silent omission. | un-cpc-2025; ghg-product-2011 |\n| causal_boundary | Do not automatically assign future mine construction/extraction/refining/commodity transport or claim avoided emissions from information. Include only documented information-origin or licence-duty activities; downstream mining needs its own product system. | un-cpc-2025; ghg-product-2011 |\n| complete_routes | Cover all applicable energy, individual chemicals, transport, assets, waste streams and emission species. Offshore/aerial/other geophysical, fluid-sampling, complex-analysis and support routes not exemplified require specific added cards and complete supplier evidence; missing coverage is incomplete data, with no generic disposal or zero-emission default. | ghg-product-2011 |\n| future_events | Retain actual/scenario/pending state, responsibility and original Q for obligations over the complete service term. Later actuals replace the corresponding scenario or post only a versioned delta once. Current operational treatment does not automatically become an independent lifetime obligation. | wipo-licensing-2015; ghg-product-2011 |\n\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 348
+              line: 10
+              column: 1
+            end:
+              offset: 419
+              line: 10
+              column: 72
+          text: "# Licensing services for mineral exploration and evaluation information"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5635
+              line: 68
+              column: 1
+            end:
+              offset: 5656
+              line: 68
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37472"
+      family: "allocation"
+      span:
+        start:
+          offset: 37472
+          line: 671
+          column: 1
+        end:
+          offset: 40066
+          line: 682
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_order | Prefer direct attribution and subdivision. Allocate inseparable resources by measured demand/reservation and a consistent complete beneficiary denominator before supplier expansion and Q normalization. Where no relationship is established, disclose alternative/economic allocation and sensitivity; royalties, reserves or output are not default physical causality. | ghg-product-2011 |\n| original_history | For every original/asset row retain N0, posted H and Nrem=N0−H in the card native unit, full original vector B0, historical Bposted and remaining Brem. Include historical own use, prior licences, failed/idle activities and other beneficiaries; never reallocate posted history. Current share x=Nrem×s applies only to remaining burden. Native row expansion and already expanded Brem×s are mutually exclusive paths. Direct sources require a distinct cp_field original-attribution ledger for every edition/source-event/row, covering diesel, water, bentonite, attributed rig quantities, direct CO2 and waste. After stock/asset-phase overlap is removed, retain original-level full/historic/current/remaining native equivalents/vectors and all beneficiaries. Physical activities occur only at their source event; completed treatment inherits its existing settlement, while later real duties retain separate original-lot entries. | ghg-product-2011 |\n| capacity_revision | The s capacity/beneficiary basis must be finite, auditable and independent of money: an original needs a complete fixed-edition beneficiary cohort or justified finite usage capacity; an asset separately needs phase technical capacity/resource-hour records. Assume no information life, future licence count or machine mass. Unbounded future beneficiaries require scenarios and unresolved review. Revise only remaining quantities prospectively with frozen history; settle termination/retirement residual to responsible beneficiaries, and set future capacity to zero after terminal disposal. | ghg-product-2011 |\n| stock_and_treatment | Separate physical old-stock withdrawal, previously posted portions, carried vectors and unposted manufacturing equivalents. Settle consumption and irreversible unused loss without re-manufacturing physical withdrawals. Record waste generation/storage/dispatch/receipt/completion separately and retain original lot Q. Expand treatment inputs by actual completed quantity and matching supplier R, with no fictitious suppliers for custody or emissions. | ghg-product-2011 |\n\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 348
+              line: 10
+              column: 1
+            end:
+              offset: 419
+              line: 10
+              column: 72
+          text: "# Licensing services for mineral exploration and evaluation information"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37472
+              line: 671
+              column: 1
+            end:
+              offset: 37512
+              line: 671
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_60601"
+      family: "validation"
+      span:
+        start:
+          offset: 60601
+          line: 746
+          column: 1
+        end:
+          offset: 61869
+          line: 758
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_identity | Verify all qualifiers,73350 information-licence applicability and accepted compatible Q>0; money/commodity/reserves cannot replace service. | un-cpc-2025 |\n| validate_ledgers | Check actual row property/native unit, protocol/process ownership, compatible N and R units with R>0 for applicable supplier inputs (a documented zero numerator is allowed), history/remaining/current conservation, beneficiaries/failed-idle capacity, stock loss, exclusive source paths and one normalization. | ghg-product-2011 |\n| validate_coverage | Missing complete seismic/drilling/sample/interpretation origins, other applicable chemicals/species, inherited assets or future duties yields incomplete/manual review; never fill with exemplar defaults or claim approval. | ghg-product-2011 |\n| validate_waste | Verify lot mass/completion evidence, generating original Q and exclusive once-only actual/pending/scenario settlement; terminal retirement leaves no future technical capacity consuming residual. | ghg-product-2011 |\n| verify_stock_transfers | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | ghg-product-2011 |\n\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 348
+              line: 10
+              column: 1
+            end:
+              offset: 419
+              line: 10
+              column: 72
+          text: "# Licensing services for mineral exploration and evaluation information"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 60601
+              line: 746
+              column: 1
+            end:
+              offset: 60623
+              line: 746
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "information_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_5635"
+      source_span:
+        start:
+          offset: 6695
+          line: 84
+          column: 1
+        end:
+          offset: 7004
+          line: 84
+          column: 310
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "causal_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_5635"
+      source_span:
+        start:
+          offset: 7005
+          line: 85
+          column: 1
+        end:
+          offset: 7315
+          line: 85
+          column: 311
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "complete_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_5635"
+      source_span:
+        start:
+          offset: 7316
+          line: 86
+          column: 1
+        end:
+          offset: 7714
+          line: 86
+          column: 399
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "future_events"
+      identity_kind: "explicit"
+      unit_id: "normative_5635"
+      source_span:
+        start:
+          offset: 7715
+          line: 87
+          column: 1
+        end:
+          offset: 8072
+          line: 87
+          column: 358
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_order"
+      identity_kind: "explicit"
+      unit_id: "normative_37472"
+      source_span:
+        start:
+          offset: 37566
+          line: 675
+          column: 1
+        end:
+          offset: 37971
+          line: 675
+          column: 406
+    - pointer: "/allocation_rules/1"
+      rule_id: "original_history"
+      identity_kind: "explicit"
+      unit_id: "normative_37472"
+      source_span:
+        start:
+          offset: 37972
+          line: 676
+          column: 1
+        end:
+          offset: 38935
+          line: 676
+          column: 964
+    - pointer: "/allocation_rules/2"
+      rule_id: "capacity_revision"
+      identity_kind: "explicit"
+      unit_id: "normative_37472"
+      source_span:
+        start:
+          offset: 38936
+          line: 677
+          column: 1
+        end:
+          offset: 39567
+          line: 677
+          column: 632
+    - pointer: "/allocation_rules/3"
+      rule_id: "stock_and_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_37472"
+      source_span:
+        start:
+          offset: 39568
+          line: 678
+          column: 1
+        end:
+          offset: 40062
+          line: 678
+          column: 495
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_60601"
+      source_span:
+        start:
+          offset: 60677
+          line: 750
+          column: 1
+        end:
+          offset: 60854
+          line: 750
+          column: 178
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_ledgers"
+      identity_kind: "explicit"
+      unit_id: "normative_60601"
+      source_span:
+        start:
+          offset: 60855
+          line: 751
+          column: 1
+        end:
+          offset: 61204
+          line: 751
+          column: 350
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_60601"
+      source_span:
+        start:
+          offset: 61205
+          line: 752
+          column: 1
+        end:
+          offset: 61468
+          line: 752
+          column: 264
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_60601"
+      source_span:
+        start:
+          offset: 61469
+          line: 753
+          column: 1
+        end:
+          offset: 61703
+          line: 753
+          column: 235
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_stock_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_60601"
+      source_span:
+        start:
+          offset: 61704
+          line: 754
+          column: 1
+        end:
+          offset: 61865
+          line: 754
+          column: 162
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5635"
+      source_span:
+        start:
+          offset: 5635
+          line: 68
+          column: 1
+        end:
+          offset: 5656
+          line: 68
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5635"
+      source_span:
+        start:
+          offset: 5684
+          line: 72
+          column: 1
+        end:
+          offset: 6640
+          line: 79
+          column: 175
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37472"
+      source_span:
+        start:
+          offset: 37472
+          line: 671
+          column: 1
+        end:
+          offset: 37512
+          line: 671
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_60601"
+      source_span:
+        start:
+          offset: 60601
+          line: 746
+          column: 1
+        end:
+          offset: 60623
+          line: 746
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:d3c9afbb120b789f631b05d1866dffe22004837db27caa98fdedf2114d846f79"
+  generated_content_sha256: "sha256:50eaf8a3ba7477adcd69f7950fa6b83a398f67a899b01b2c7ff73fa422da4ef0"

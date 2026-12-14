@@ -1,10 +1,1851 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "73111"
-  title: "Leasing or rental services concerning cars and light vans without operator"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.leasing-or-rental-services-without-operator.leasing-or-rental-services-concerning-cars-and-light-vans-without-operator"
+  classification_refs: "CPC 3.0 73111; exact proposed semantic scope"
+  covered_products: "Cars and light vans without driver under operational rental/leasing across providers and durations"
+  excluded_products: "With-driver transport; financial leasing; purchase loans; principally goods-designed vehicles; other land transport equipment"
+  representative_product: "One vehicle-hour of availability within a declared configuration/use stratum"
+  production_route: "Asset provision, availability fulfilment, actual driving, maintenance and retirement"
+  market_state: "Usable vehicle at agreed location, interval and configuration"
+functional_unit:
+  what: "Usable access to one qualifying car or light van without driver"
+  how_much: "One vehicle for one elapsed hour, calculated from actual intervals rather than contract count"
+  how_well: "Declared vehicle class, purpose, seats/volume, powertrain, geography, safety/usability and included services"
+  how_long_or_cycle: "3600 elapsed seconds; explicit observation window and UTC endpoints"
+  reference_flow_link: "rental_output"
+system_boundary:
+  rules:
+    - rule_id: b_lifecycle
+      applies_to: "all processes"
+      rule: "Include original vehicle/battery manufacture, replacements, fuel/electricity supply, actual operation, maintenance/cleaning, delivery/collection/repositioning, non-fuel emissions and retirement treatment. Assess depots, charging and road infrastructure for applicability; never copy the technical study exclusions. Quantify significance or disclose an unquantified gap for each exclusion."
+      source_ids:
+        - ec-vehicle-lca-2020
+    - rule_id: b_responsibility
+      applies_to: "operation"
+      rule: "Tag provider/customer/outsourced responsibility by vehicle, interval, activity and boundary. Availability is the output; associated actual user driving is always assessed and included in the service lifecycle vector. Customer fuel purchase does not remove it. It may be a separately disclosed downstream module only when the total lifecycle includes it exactly once; unrelated passenger activities are not arbitrarily assigned."
+      source_ids:
+        - ec-vehicle-lca-2020
+    - rule_id: b_presence
+      applies_to: "all inventory rows"
+      rule: "Cards are known specific candidates rather than a closed universal list. Verify occurrence/absence for each route; add specific cards/protocols for actual other fuels, materials, emissions, infrastructure and services. Missing measurements are not zero."
+      source_ids:
+        - ec-vehicle-lca-2020
+    - rule_id: b_horizon
+      applies_to: "all processes"
+      rule: "Declare observed-period inventory separately from completed-lifetime or prospective service-lifecycle results. A period result retains manufacturing residual, stocks and future retirement obligations; it is not labelled a completed lifecycle. A lifecycle result requires completed-life evidence or separately tagged evidenced future maintenance/retirement scenarios allocated to all lifetime availability beneficiaries. When actual treatment arrives replace its prospective scenario and version/reconcile prior allocations, never add both. Do not assign all end-of-life burden only to retirement-period users without a justified conserved lifetime responsibility rule."
+      source_ids:
+        - ec-vehicle-lca-2020
+boundary_abstraction:
+  declared_starting_condition: "Original asset manufacture or traceable residual burden of existing assets, opening prior-posting states and physical stocks"
+  starting_condition_role: "Foreground collection boundary, not an upstream exemption"
+  product_classification_scope: "Operational rental of cars/light vans without driver"
+  recursive_input_rule: "Purchased same-category subhire uses verified supplier reference quantity and complete boundary; do not re-expand included vehicles, operation, maintenance or treatment"
+  upstream_dataset_requirement: "Match geography, technology, time and original asset size; R positive and unit-compatible; missing data is a gap"
+  disclosure: "Responsibility matrix, fleet/supporting infrastructure, actual customer driving, idle fleet, repositioning, asset phases, supplier containment and justified exclusions"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "One-vehicle-hour car or light-van rental availability service without operator"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "vehicle design/function stratum"
+    - "configuration and capacity"
+    - "powertrain/fuel"
+    - "service availability and suspension criteria"
+    - "provider/customer responsibility"
+    - "actual use and repositioning"
+    - "observation window and timezone"
+    - "asset phase and life basis"
+    - "supplier vector boundaries"
+    - "pending treatment and exclusions"
+reference_flows:
+  []
+measurement_rules:
+  - id: availability_time
+    applies_to: "rental_output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Q = A_s / 3600; one hour is 3600 elapsed seconds. Use UTC elapsed differences, not local clock labels, calendar days or minimum billed duration; retain actual leap-day elapsed duration."
+  - id: native_conversion
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Property compatible with each exchange"
+      uuid: ""
+    required_unit: "Native row unit"
+    rule: "Convert raw data to native row units, then disjointly attribute B, then B/Q exactly once; electricity kWh times 3.6 gives MJ. Mass, distance and time need evidenced conversions."
+process_map:
+  - id: asset
+    name: "Fleet and supporting asset provision"
+    inclusion: "required"
+    inclusion_condition: "Actual applicable route"
+    role: "foreground"
+    quantitative_reference: "Q"
+  - id: operation
+    name: "Rental availability and actual operation"
+    inclusion: "required"
+    inclusion_condition: "Actual applicable route"
+    role: "foreground"
+    quantitative_reference: "Q"
+  - id: maintenance
+    name: "Maintenance, cleaning and refrigerant handling"
+    inclusion: "required"
+    inclusion_condition: "Actual applicable route"
+    role: "foreground"
+    quantitative_reference: "Q"
+  - id: treatment
+    name: "Actual waste treatment and vehicle retirement"
+    inclusion: "required"
+    inclusion_condition: "Actual applicable route"
+    role: "foreground"
+    quantitative_reference: "Q"
+process_inventory:
+  - id: asset
+    label: "Fleet and supporting asset provision"
+    inputs:
+      product:
+        - row_id: car_asset
+          role: "Passenger car"
+          name: "Passenger car"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Native original-asset-equivalent path from cp_asset: B_car_asset=N_a*f_k*d_j/C_k in Item(s). This is already-attributed native asset quantity; native_attribution adds no share. n=B_car_asset/Q; expand only as (n/R_a)*L_a using positive supplier R_a for the same original complete asset scope. This card never enters H. Original collection and normalization context: per reference flow Car stratum; whole original vehicle manufacture only; includes original battery when supplier contains it."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+        - row_id: van_asset
+          role: "Light van"
+          name: "Light van"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Native original-asset-equivalent path from cp_asset: B_van_asset=N_a*f_k*d_j/C_k in Item(s). This is already-attributed native asset quantity; native_attribution adds no share. n=B_van_asset/Q; expand only as (n/R_a)*L_a using positive supplier R_a for the same original complete asset scope. This card never enters H. Original collection and normalization context: per reference flow Light-van stratum; classification/design evidence required; original manufacture only."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+        - row_id: depot_asset
+          role: "Rental depot building"
+          name: "Rental depot building"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Native original-asset-equivalent path from cp_asset: B_depot_asset=N_a*f_k*d_j/C_k in Item(s). This is already-attributed native asset quantity; native_attribution adds no share. n=B_depot_asset/Q; expand only as (n/R_a)*L_a using positive supplier R_a for the same original complete asset scope. This card never enters H. Original collection and normalization context: per reference flow Owned or separately modelled depot; original whole-building vector and original size, not leased floor area as supplier reference."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+        - row_id: charger_asset
+          role: "Vehicle charging station"
+          name: "Vehicle charging station"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Native original-asset-equivalent path from cp_asset: B_charger_asset=N_a*f_k*d_j/C_k in Item(s). This is already-attributed native asset quantity; native_attribution adds no share. n=B_charger_asset/Q; expand only as (n/R_a)*L_a using positive supplier R_a for the same original complete asset scope. This card never enters H. Original collection and normalization context: per reference flow Separately owned/modelled charging equipment not in a supplier service."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+        - row_id: computer_asset
+          role: "Desktop computer"
+          name: "Desktop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Native original-asset-equivalent path from cp_asset: B_computer_asset=N_a*f_k*d_j/C_k in Item(s). This is already-attributed native asset quantity; native_attribution adds no share. n=B_computer_asset/Q; expand only as (n/R_a)*L_a using positive supplier R_a for the same original complete asset scope. This card never enters H. Original collection and normalization context: per reference flow Rental administration equipment not contained in another supplier vector."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: operation
+    label: "Rental availability and actual operation"
+    inputs:
+      product:
+        - row_id: electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Mandatory quantity derivation: cp_operation collects, converts natively and attributes purchased-product B_electricity once; already-attributed quantity bypasses a shared share. n=B_electricity/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow Metered depot, vehicle charging, maintenance or administration electricity; tag disjoint use and meter boundaries."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_electricity)"
+                upper: "max(H_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: gasoline
+          role: "Motor gasoline"
+          name: "Motor gasoline"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: cp_operation collects, converts natively and attributes purchased-product B_gasoline once; already-attributed quantity bypasses a shared share. n=B_gasoline/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow Gasoline vehicle route and actual supply; fuel purchase is not burned quantity."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_gasoline)"
+                upper: "max(H_gasoline)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for gasoline"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: diesel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: cp_operation collects, converts natively and attributes purchased-product B_diesel once; already-attributed quantity bypasses a shared share. n=B_diesel/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow Diesel vehicle route and actual supply."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel)"
+                upper: "max(H_diesel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cng
+          role: "Compressed natural gas"
+          name: "Compressed natural gas"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: cp_operation collects, converts natively and attributes purchased-product B_cng once; already-attributed quantity bypasses a shared share. n=B_cng/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow CNG vehicle route and actual supply."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cng)"
+                upper: "max(H_cng)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for cng"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: lpg
+          role: "Liquefied petroleum gas"
+          name: "Liquefied petroleum gas"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: cp_operation collects, converts natively and attributes purchased-product B_lpg once; already-attributed quantity bypasses a shared share. n=B_lpg/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow LPG vehicle route and actual supply."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+        - row_id: hydrogen
+          role: "Compressed hydrogen"
+          name: "Compressed hydrogen"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: cp_operation collects, converts natively and attributes purchased-product B_hydrogen once; already-attributed quantity bypasses a shared share. n=B_hydrogen/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow Fuel-cell vehicle route and actual supply."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_hydrogen)"
+                upper: "max(H_hydrogen)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for hydrogen"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: customer_rail
+          role: "Passenger rail transport service"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "Mandatory quantity derivation: cp_operation collects, converts natively and attributes purchased-product B_customer_rail once; already-attributed quantity bypasses a shared share. n=B_customer_rail/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow Only evidenced incremental customer pickup/return travel caused by this rental and within declared assessment boundary."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: rental_output
+          role: "One-vehicle-hour car or light-van rental availability service without operator"
+          name: "One-vehicle-hour car or light-van rental availability service without operator"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Reference output; exactly one usable vehicle made available for one elapsed hour, not a transport service."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: co2
+          role: "Carbon dioxide, fossil"
+          name: "Carbon dioxide, fossil"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe mass, never a second subset of a total PM estimate. Actual measured or evidence-modelled emissions with specified compartment and route; absent only with evidence; never add supplier-contained exhaust."
+          amount:
+            expression: "cp_operation collects or evidence-calculates this direct elementary quantity; native conversion and one disjoint attribution yield E_co2. Inventory is E_co2/Q only, without supplier expansion or another posting to P, T or H."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_co2)"
+                upper: "max(H_co2)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for co2"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: ch4
+          role: "Methane"
+          name: "Methane"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe mass, never a second subset of a total PM estimate. Actual measured or evidence-modelled emissions with specified compartment and route; absent only with evidence; never add supplier-contained exhaust."
+          amount:
+            expression: "cp_operation collects or evidence-calculates this direct elementary quantity; native conversion and one disjoint attribution yield E_ch4. Inventory is E_ch4/Q only, without supplier expansion or another posting to P, T or H."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_ch4)"
+                upper: "max(H_ch4)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for ch4"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: n2o
+          role: "Dinitrogen monoxide"
+          name: "Dinitrogen monoxide"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe mass, never a second subset of a total PM estimate. Actual measured or evidence-modelled emissions with specified compartment and route; absent only with evidence; never add supplier-contained exhaust."
+          amount:
+            expression: "cp_operation collects or evidence-calculates this direct elementary quantity; native conversion and one disjoint attribution yield E_n2o. Inventory is E_n2o/Q only, without supplier expansion or another posting to P, T or H."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_n2o)"
+                upper: "max(H_n2o)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for n2o"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: co
+          role: "Carbon monoxide"
+          name: "Carbon monoxide"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe mass, never a second subset of a total PM estimate. Actual measured or evidence-modelled emissions with specified compartment and route; absent only with evidence; never add supplier-contained exhaust."
+          amount:
+            expression: "cp_operation collects or evidence-calculates this direct elementary quantity; native conversion and one disjoint attribution yield E_co. Inventory is E_co/Q only, without supplier expansion or another posting to P, T or H."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_co)"
+                upper: "max(H_co)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for co"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: nox
+          role: "Nitrogen oxides"
+          name: "Nitrogen oxides"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe mass, never a second subset of a total PM estimate. Actual measured or evidence-modelled emissions with specified compartment and route; absent only with evidence; never add supplier-contained exhaust. Use one reporting path in kg NO2 equivalent for this row."
+          amount:
+            expression: "cp_operation collects or evidence-calculates this direct elementary quantity; native conversion and one disjoint attribution yield E_nox. Inventory is E_nox/Q only, without supplier expansion or another posting to P, T or H."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_nox)"
+                upper: "max(H_nox)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for nox"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: pm25
+          role: "Tailpipe particulate matter, < 2.5 um to air"
+          name: "Tailpipe particulate matter, < 2.5 um to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe mass, never a second subset of a total PM estimate. Actual measured or evidence-modelled emissions with specified compartment and route; absent only with evidence; never add supplier-contained exhaust."
+          amount:
+            expression: "cp_operation collects or evidence-calculates this direct elementary quantity; native conversion and one disjoint attribution yield E_pm25. Inventory is E_pm25/Q only, without supplier expansion or another posting to P, T or H."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_pm25)"
+                upper: "max(H_pm25)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for pm25"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: tyre_air
+          role: "Tyre wear particulate matter to air"
+          name: "Tyre wear particulate matter to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe mass, never a second subset of a total PM estimate. Actual measured or evidence-modelled emissions with specified compartment and route; absent only with evidence; never add supplier-contained exhaust."
+          amount:
+            expression: "cp_operation collects or evidence-calculates this direct elementary quantity; native conversion and one disjoint attribution yield E_tyre_air. Inventory is E_tyre_air/Q only, without supplier expansion or another posting to P, T or H."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_tyre_air)"
+                upper: "max(H_tyre_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for tyre_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: brake_air
+          role: "Brake wear particulate matter to air"
+          name: "Brake wear particulate matter to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe mass, never a second subset of a total PM estimate. Actual measured or evidence-modelled emissions with specified compartment and route; absent only with evidence; never add supplier-contained exhaust."
+          amount:
+            expression: "cp_operation collects or evidence-calculates this direct elementary quantity; native conversion and one disjoint attribution yield E_brake_air. Inventory is E_brake_air/Q only, without supplier expansion or another posting to P, T or H."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_brake_air)"
+                upper: "max(H_brake_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for brake_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: maintenance
+    label: "Maintenance, cleaning and refrigerant handling"
+    inputs:
+      product:
+        - row_id: water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: cp_maintenance collects, converts natively and attributes purchased-product B_water once; already-attributed quantity bypasses a shared share. n=B_water/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow Actual vehicle/depot cleaning water."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water)"
+                upper: "max(H_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: detergent
+          role: "Sodium alkylbenzene sulfonate detergent"
+          name: "Sodium alkylbenzene sulfonate detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: cp_maintenance collects, converts natively and attributes purchased-product B_detergent once; already-attributed quantity bypasses a shared share. n=B_detergent/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow Only when actual formulation matches; other chemicals need new specific cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+        - row_id: tyre
+          role: "Passenger-car pneumatic tyre"
+          name: "Passenger-car pneumatic tyre"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: cp_maintenance collects, converts natively and attributes purchased-product B_tyre once; already-attributed quantity bypasses a shared share. n=B_tyre/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow Actual replacement tyre matched to vehicle; do not reuse for incompatible van tyres."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+        - row_id: van_tyre
+          role: "Light-van pneumatic tyre"
+          name: "Light-van pneumatic tyre"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: cp_maintenance collects, converts natively and attributes purchased-product B_van_tyre once; already-attributed quantity bypasses a shared share. n=B_van_tyre/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow Actual compatible replacement van tyre."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+        - row_id: lubricant
+          role: "Engine lubricating oil"
+          name: "Engine lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: cp_maintenance collects, converts natively and attributes purchased-product B_lubricant once; already-attributed quantity bypasses a shared share. n=B_lubricant/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow Actual replacement oil for applicable engine."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+        - row_id: battery
+          role: "Lithium-ion traction battery"
+          name: "Lithium-ion traction battery"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: cp_maintenance collects, converts natively and attributes purchased-product B_battery once; already-attributed quantity bypasses a shared share. n=B_battery/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow Replacement only, identified chemistry/capacity; no repeat of original vehicle battery."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+        - row_id: r134a
+          role: "1,1,1,2-Tetrafluoroethane"
+          name: "1,1,1,2-Tetrafluoroethane"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: cp_maintenance collects, converts natively and attributes purchased-product B_r134a once; already-attributed quantity bypasses a shared share. n=B_r134a/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow Actual external R134a gas supply; stock and installed equipment separate."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+        - row_id: r1234yf
+          role: "2,3,3,3-Tetrafluoropropene"
+          name: "2,3,3,3-Tetrafluoropropene"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: cp_maintenance collects, converts natively and attributes purchased-product B_r1234yf once; already-attributed quantity bypasses a shared share. n=B_r1234yf/Q; only the exclusive P set expands once as (n/R_p)*L_p under supplier_expansion, without extra postings for supplier-contained scope. Original collection and normalization context: per reference flow Actual external R1234yf gas supply."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_tyre
+          role: "Waste pneumatic tyre"
+          name: "Waste pneumatic tyre"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual dispatch of identified waste stream; generation/storage/dispatch/treatment separate."
+          amount:
+            expression: "cp_maintenance uses measured dispatch, native conversion and one disjoint attribution to yield D_waste_tyre. Inventory is D_waste_tyre/Q as a waste handover ledger only; no supplier expansion. D is not treated quantity; actual treatment is posted only by the exclusive T card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_tyre)"
+                upper: "max(H_waste_tyre)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_tyre"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_oil
+          role: "Waste engine lubricating oil"
+          name: "Waste engine lubricating oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual dispatch of identified waste stream; generation/storage/dispatch/treatment separate."
+          amount:
+            expression: "cp_maintenance uses measured dispatch, native conversion and one disjoint attribution to yield D_waste_oil. Inventory is D_waste_oil/Q as a waste handover ledger only; no supplier expansion. D is not treated quantity; actual treatment is posted only by the exclusive T card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_oil)"
+                upper: "max(H_waste_oil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_oil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_battery
+          role: "Waste lithium-ion traction battery"
+          name: "Waste lithium-ion traction battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual dispatch of identified waste stream; generation/storage/dispatch/treatment separate."
+          amount:
+            expression: "cp_maintenance uses measured dispatch, native conversion and one disjoint attribution to yield D_waste_battery. Inventory is D_waste_battery/Q as a waste handover ledger only; no supplier expansion. D is not treated quantity; actual treatment is posted only by the exclusive T card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_battery)"
+                upper: "max(H_waste_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: wastewater
+          role: "Vehicle-washing wastewater"
+          name: "Vehicle-washing wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual dispatch of identified waste stream; generation/storage/dispatch/treatment separate."
+          amount:
+            expression: "cp_maintenance uses measured dispatch, native conversion and one disjoint attribution to yield D_wastewater. Inventory is D_wastewater/Q as a waste handover ledger only; no supplier expansion. D is not treated quantity; actual treatment is posted only by the exclusive T card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_wastewater)"
+                upper: "max(H_wastewater)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for wastewater"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_r134a
+          role: "Recovered R134a for external treatment"
+          name: "Recovered R134a for external treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual dispatch of identified waste stream; generation/storage/dispatch/treatment separate."
+          amount:
+            expression: "cp_maintenance uses measured dispatch, native conversion and one disjoint attribution to yield D_waste_r134a. Inventory is D_waste_r134a/Q as a waste handover ledger only; no supplier expansion. D is not treated quantity; actual treatment is posted only by the exclusive T card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_r134a)"
+                upper: "max(H_waste_r134a)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_r134a"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_r1234yf
+          role: "Recovered R1234yf for external treatment"
+          name: "Recovered R1234yf for external treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual dispatch of identified waste stream; generation/storage/dispatch/treatment separate."
+          amount:
+            expression: "cp_maintenance uses measured dispatch, native conversion and one disjoint attribution to yield D_waste_r1234yf. Inventory is D_waste_r1234yf/Q as a waste handover ledger only; no supplier expansion. D is not treated quantity; actual treatment is posted only by the exclusive T card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_r1234yf)"
+                upper: "max(H_waste_r1234yf)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_r1234yf"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: leak134a
+          role: "1,1,1,2-Tetrafluoroethane to air"
+          name: "1,1,1,2-Tetrafluoroethane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual evidenced species-specific air release across the installed-equipment, unused-stock or recovered-stock boundary under refrigerant_balance; recovery, paired transfer, non-air fate and unexplained residual are not air emissions."
+          amount:
+            expression: "cp_maintenance collects or evidence-calculates this direct elementary quantity; native conversion and one disjoint attribution yield E_leak134a. Inventory is E_leak134a/Q only, without supplier expansion or another posting to P, T or H."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_leak134a)"
+                upper: "max(H_leak134a)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for leak134a"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: leak1234yf
+          role: "2,3,3,3-Tetrafluoropropene to air"
+          name: "2,3,3,3-Tetrafluoropropene to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual evidenced species-specific air release across the installed-equipment, unused-stock or recovered-stock boundary under refrigerant_balance; recovery, paired transfer, non-air fate and unexplained residual are not air emissions."
+          amount:
+            expression: "cp_maintenance collects or evidence-calculates this direct elementary quantity; native conversion and one disjoint attribution yield E_leak1234yf. Inventory is E_leak1234yf/Q only, without supplier expansion or another posting to P, T or H."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_leak1234yf)"
+                upper: "max(H_leak1234yf)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for leak1234yf"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: treatment
+    label: "Actual waste treatment and vehicle retirement"
+    inputs:
+      product:
+        - row_id: treat_tyre
+          role: "Waste pneumatic tyre mechanical granulation service"
+          name: "Waste pneumatic tyre mechanical granulation service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual treatment by identified route; supplier-contained treatment is excluded from this row; pending treatment is a separate replaceable scenario. This is a conditional candidate for this concrete technology only. Actual treatment contract, completion certificate, technology description and matching supplier vector must prove the same waste identity, route, boundary and native measurement. Alternative routes require separate specific cards; unknown routes are gaps rather than category exclusions. No automatic substitution or recycling credit. Supplier scope must evidence each downstream residue identity, quantity, destination and actual treatment coverage; dismantling, granulation or recovery alone does not prove residue completion. Add specific dispatch/treatment cards for uncovered downstream residues with disjoint stage ownership. Missing evidence remains a gap or separately tagged scenario replaced, never added, when actual evidence arrives."
+          amount:
+            expression: "cp_treatment collects route-matched actually treated native quantity T_treat_tyre, with one disjoint attribution. n=T_treat_tyre/Q; expand (n/R_t)*L_t once with positive compatible R_t. This card exclusively owns this treatment stage; dispatch, upstream suppliers and another treatment card cannot also expand it."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_tyre)"
+                upper: "max(H_treat_tyre)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_tyre"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_oil
+          role: "Waste lubricating oil re-refining service"
+          name: "Waste lubricating oil re-refining service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual treatment by identified route; supplier-contained treatment is excluded from this row; pending treatment is a separate replaceable scenario. This is a conditional candidate for this concrete technology only. Actual treatment contract, completion certificate, technology description and matching supplier vector must prove the same waste identity, route, boundary and native measurement. Alternative routes require separate specific cards; unknown routes are gaps rather than category exclusions. No automatic substitution or recycling credit. Supplier scope must evidence each downstream residue identity, quantity, destination and actual treatment coverage; dismantling, granulation or recovery alone does not prove residue completion. Add specific dispatch/treatment cards for uncovered downstream residues with disjoint stage ownership. Missing evidence remains a gap or separately tagged scenario replaced, never added, when actual evidence arrives."
+          amount:
+            expression: "cp_treatment collects route-matched actually treated native quantity T_treat_oil, with one disjoint attribution. n=T_treat_oil/Q; expand (n/R_t)*L_t once with positive compatible R_t. This card exclusively owns this treatment stage; dispatch, upstream suppliers and another treatment card cannot also expand it."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_oil)"
+                upper: "max(H_treat_oil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_oil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_battery
+          role: "Waste lithium-ion traction battery hydrometallurgical recycling service"
+          name: "Waste lithium-ion traction battery hydrometallurgical recycling service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual treatment by identified route; supplier-contained treatment is excluded from this row; pending treatment is a separate replaceable scenario. This is a conditional candidate for this concrete technology only. Actual treatment contract, completion certificate, technology description and matching supplier vector must prove the same waste identity, route, boundary and native measurement. Alternative routes require separate specific cards; unknown routes are gaps rather than category exclusions. No automatic substitution or recycling credit. Supplier scope must evidence each downstream residue identity, quantity, destination and actual treatment coverage; dismantling, granulation or recovery alone does not prove residue completion. Add specific dispatch/treatment cards for uncovered downstream residues with disjoint stage ownership. Missing evidence remains a gap or separately tagged scenario replaced, never added, when actual evidence arrives."
+          amount:
+            expression: "cp_treatment collects route-matched actually treated native quantity T_treat_battery, with one disjoint attribution. n=T_treat_battery/Q; expand (n/R_t)*L_t once with positive compatible R_t. This card exclusively owns this treatment stage; dispatch, upstream suppliers and another treatment card cannot also expand it."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_battery)"
+                upper: "max(H_treat_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_water
+          role: "Vehicle-washing wastewater aerobic biological treatment service"
+          name: "Vehicle-washing wastewater aerobic biological treatment service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual treatment by identified route; supplier-contained treatment is excluded from this row; pending treatment is a separate replaceable scenario. This is a conditional candidate for this concrete technology only. Actual treatment contract, completion certificate, technology description and matching supplier vector must prove the same waste identity, route, boundary and native measurement. Alternative routes require separate specific cards; unknown routes are gaps rather than category exclusions. No automatic substitution or recycling credit. Supplier scope must evidence each downstream residue identity, quantity, destination and actual treatment coverage; dismantling, granulation or recovery alone does not prove residue completion. Add specific dispatch/treatment cards for uncovered downstream residues with disjoint stage ownership. Missing evidence remains a gap or separately tagged scenario replaced, never added, when actual evidence arrives."
+          amount:
+            expression: "cp_treatment collects route-matched actually treated native quantity T_treat_water, with one disjoint attribution. n=T_treat_water/Q; expand (n/R_t)*L_t once with positive compatible R_t. This card exclusively owns this treatment stage; dispatch, upstream suppliers and another treatment card cannot also expand it."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_water)"
+                upper: "max(H_treat_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_r134a
+          role: "Recovered R134a destruction service"
+          name: "Recovered R134a destruction service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual treatment by identified route; supplier-contained treatment is excluded from this row; pending treatment is a separate replaceable scenario. This is a conditional candidate for this concrete technology only. Actual treatment contract, completion certificate, technology description and matching supplier vector must prove the same waste identity, route, boundary and native measurement. Alternative routes require separate specific cards; unknown routes are gaps rather than category exclusions. No automatic substitution or recycling credit. Supplier scope must evidence each downstream residue identity, quantity, destination and actual treatment coverage; dismantling, granulation or recovery alone does not prove residue completion. Add specific dispatch/treatment cards for uncovered downstream residues with disjoint stage ownership. Missing evidence remains a gap or separately tagged scenario replaced, never added, when actual evidence arrives."
+          amount:
+            expression: "cp_treatment collects route-matched actually treated native quantity T_treat_r134a, with one disjoint attribution. n=T_treat_r134a/Q; expand (n/R_t)*L_t once with positive compatible R_t. This card exclusively owns this treatment stage; dispatch, upstream suppliers and another treatment card cannot also expand it."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_r134a)"
+                upper: "max(H_treat_r134a)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_r134a"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_r1234yf
+          role: "Recovered R1234yf destruction service"
+          name: "Recovered R1234yf destruction service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual treatment by identified route; supplier-contained treatment is excluded from this row; pending treatment is a separate replaceable scenario. This is a conditional candidate for this concrete technology only. Actual treatment contract, completion certificate, technology description and matching supplier vector must prove the same waste identity, route, boundary and native measurement. Alternative routes require separate specific cards; unknown routes are gaps rather than category exclusions. No automatic substitution or recycling credit. Supplier scope must evidence each downstream residue identity, quantity, destination and actual treatment coverage; dismantling, granulation or recovery alone does not prove residue completion. Add specific dispatch/treatment cards for uncovered downstream residues with disjoint stage ownership. Missing evidence remains a gap or separately tagged scenario replaced, never added, when actual evidence arrives."
+          amount:
+            expression: "cp_treatment collects route-matched actually treated native quantity T_treat_r1234yf, with one disjoint attribution. n=T_treat_r1234yf/Q; expand (n/R_t)*L_t once with positive compatible R_t. This card exclusively owns this treatment stage; dispatch, upstream suppliers and another treatment card cannot also expand it."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_r1234yf)"
+                upper: "max(H_treat_r1234yf)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_r1234yf"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_car
+          role: "End-of-life passenger car dismantling service"
+          name: "End-of-life passenger car dismantling service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Only actual treatment by identified route; supplier-contained treatment is excluded from this row; pending treatment is a separate replaceable scenario. This is a conditional candidate for this concrete technology only. Actual treatment contract, completion certificate, technology description and matching supplier vector must prove the same waste identity, route, boundary and native measurement. Alternative routes require separate specific cards; unknown routes are gaps rather than category exclusions. No automatic substitution or recycling credit. Supplier scope must evidence each downstream residue identity, quantity, destination and actual treatment coverage; dismantling, granulation or recovery alone does not prove residue completion. Add specific dispatch/treatment cards for uncovered downstream residues with disjoint stage ownership. Missing evidence remains a gap or separately tagged scenario replaced, never added, when actual evidence arrives."
+          amount:
+            expression: "cp_treatment collects route-matched actually treated native quantity T_treat_car, with one disjoint attribution. n=T_treat_car/Q; expand (n/R_t)*L_t once with positive compatible R_t. This card exclusively owns this treatment stage; dispatch, upstream suppliers and another treatment card cannot also expand it."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_car)"
+                upper: "max(H_treat_car)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_car"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_van
+          role: "End-of-life light-van dismantling service"
+          name: "End-of-life light-van dismantling service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Only actual treatment by identified route; supplier-contained treatment is excluded from this row; pending treatment is a separate replaceable scenario. This is a conditional candidate for this concrete technology only. Actual treatment contract, completion certificate, technology description and matching supplier vector must prove the same waste identity, route, boundary and native measurement. Alternative routes require separate specific cards; unknown routes are gaps rather than category exclusions. No automatic substitution or recycling credit. Supplier scope must evidence each downstream residue identity, quantity, destination and actual treatment coverage; dismantling, granulation or recovery alone does not prove residue completion. Add specific dispatch/treatment cards for uncovered downstream residues with disjoint stage ownership. Missing evidence remains a gap or separately tagged scenario replaced, never added, when actual evidence arrives."
+          amount:
+            expression: "cp_treatment collects route-matched actually treated native quantity T_treat_van, with one disjoint attribution. n=T_treat_van/Q; expand (n/R_t)*L_t once with positive compatible R_t. This card exclusively owns this treatment stage; dispatch, upstream suppliers and another treatment card cannot also expand it."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_van)"
+                upper: "max(H_treat_van)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_van"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_car
+          role: "End-of-life passenger car"
+          name: "End-of-life passenger car"
+          flow_type: "waste"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Actual vehicle retirement dispatch; resale for continued use is not waste or avoided-production credit. Record actual vehicle waste dispatch using the identified vehicle, retirement decision, measured item count, handover date and receiving-party manifest. Dispatch D does not require proof of completed treatment and is not actual treated T. Subsequent treatment completion, route and residue closure are checked only on their exclusive treatment cards; pending downstream treatment remains a gap or separately tagged replaceable scenario."
+          amount:
+            expression: "cp_treatment uses measured dispatch, native conversion and one disjoint attribution to yield D_retired_car. Inventory is D_retired_car/Q as a waste handover ledger only; no supplier expansion. D is not treated quantity; actual treatment is posted only by the exclusive T card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_car)"
+                upper: "max(H_retired_car)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_car"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: retired_van
+          role: "End-of-life light van"
+          name: "End-of-life light van"
+          flow_type: "waste"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Actual vehicle retirement dispatch; resale for continued use is not waste or avoided-production credit. Record actual vehicle waste dispatch using the identified vehicle, retirement decision, measured item count, handover date and receiving-party manifest. Dispatch D does not require proof of completed treatment and is not actual treated T. Subsequent treatment completion, route and residue closure are checked only on their exclusive treatment cards; pending downstream treatment remains a gap or separately tagged replaceable scenario."
+          amount:
+            expression: "cp_treatment uses measured dispatch, native conversion and one disjoint attribution to yield D_retired_van. Inventory is D_retired_van/Q as a waste handover ledger only; no supplier expansion. D is not treated quantity; actual treatment is posted only by the exclusive T card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - ec-vehicle-lca-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_retired_van)"
+                upper: "max(H_retired_van)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for retired_van"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_drivers
+    applies_to: "all processes"
+    rule: "Shared pool p must be known, finite and nonnegative. If p=0, B_j=0 bypasses division even when D is unknown. If p>0, complete known finite nonnegative drivers include all beneficiaries, failed work and idle; D=sum(d_all) must be positive finite and 0<=d_j<=D before B_j=p*d_j/D. A positive pool with D=0, missing drivers, negatives or nonfinite inputs blocks allocation and remains a gap, never zero. Direct/already-attributed quantities bypass another share. Price, rent and insurance value are not default physical drivers."
+    source_ids: []
+  - rule_id: a_assets
+    applies_to: "asset"
+    rule: "All five asset cards use only the native original-asset-equivalent path. N_a is the original complete asset quantity (Item(s)) covered by the supplier vector; L_a is manufacture vector per positive finite compatible R_a original items. Opening phase residual fraction f_k lies in [0,1], reconciled from original quantity minus historical posted equivalents. C_k is positive finite remaining deliverable capacity frozen together with residual. Raw records derive all beneficiary/idle nonnegative finite d_j with sum(d_j)<=C_k. B_aj=N_a*f_k*d_j/C_k is already-attributed native Item(s), never another shared share; only (B_aj/Q)/R_a*L_a is an expanded vector. Closing f_close=f_k-sum_j(B_aj)/N_a subtracts current-phase postings only. Separately reconcile original N_a minus all history and current postings; never subtract history again from f_k. Life revision conserves residual with jointly frozen new C, or uses versioned full restatement. Early-retirement nonnegative residual enters final beneficiaries under a conserved responsibility rule."
+    source_ids:
+      - ec-vehicle-lca-2020
+  - rule_id: a_idle
+    applies_to: "operation"
+    rule: "Q counts maintained contractual availability; no customer driving does not remove usable rights. Unrented fleet idle is not Q. Retain its burden as a separate idle stratum and assign under a complete fleet-period causal rule to reported service, or retain unallocated only in a supplemental whole-fleet reconciliation, which is not a complete normalized service result; do not delete it. A complete normalized service result assigns the applicable idle pool with an evidenced complete causal driver. Cancellation, failure and suspension produce no Q but retain consumed resources."
+    source_ids: []
+  - rule_id: a_resale
+    applies_to: "treatment"
+    rule: "Resale transfers residual burden and future-use responsibility; sale price is not output and manufacture is not restarted as a new vehicle. No avoided-new-vehicle/recycling credit without evidence. Declare recycling method and supplier containment once."
+    source_ids:
+      - ec-vehicle-lca-2020
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_asset
+      process_id: "asset"
+      flow_role: "asset provision"
+      record_type: "Original asset-equivalent and phase ledger"
+      raw_fields: "asset ID/original complete configuration; N_a; supplier R_a/L_a scope; historical posted native equivalents; phase f_k/C_k; raw beneficiary/idle seconds and capacity"
+      collection_method: "Verify procurement/manufacture and historical posting state; derive d_j from raw time/capacity; freeze residual/capacity together and reconcile phase separately from whole history Mandatory derivation and reconciliation before delivery: Yield only already-attributed native B_aj=N_a*f_k*d_j/C_k items, never H; f_close=f_k-sum(B_aj)/N_a without subtracting history again; supplier_expansion occurs once Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); s; h"
+      frequency: "Each change and close"
+      temporal_coverage: "Identify whole history, current phase and window separately"
+      site_scope: "All fleet/supporting assets"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original supplier size, positive finite N/R/C, residual [0,1], raw drivers and history reconciliation"
+    - protocol_id: cp_operation
+      process_id: "operation"
+      flow_role: "availability, energy and emissions"
+      record_type: "Vehicle contract intervals and metered activity ledger"
+      raw_fields: "vehicle/contract ID; UTC endpoints; usable/suspended state; replacement links; mileage; trip purpose; fuel opening/closing and posting states; purchases/transfers/loss; charging energy; emissions/carbon species Separate NO and NO2 masses or aggregate NOx, original reporting basis, units, covered interval and conversion evidence."
+      collection_method: "Reconcile contract, handover and failure records by vehicle; meter energy/tanks; separate customer/provider activities; invoice is not combustion Mandatory derivation and reconciliation before delivery: Union overlapping same-vehicle/same-right intervals, do not double-count rights for replacements; A_s sums disjoint qualifying seconds, Q=A_s/3600; convert then attribute native B; trip-attributed distance receives no second occupancy share Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. Report NOx as kg NO2 equivalent. For separate NO and NO2 on the same boundary use kg NO × 46/30 + kg NO2. Alternatively multiply NOx reported as kg N by 46/14. Ratios use nominal molar masses. Use amounts already expressed as NO2 equivalents directly. Exclude N2O."
+      unit: "s; km; kg; kWh; MJ; passenger-km"
+      frequency: "Each event, meter interval and close"
+      temporal_coverage: "Window clipped with cross-window stocks"
+      site_scope: "Rental fleet, depots and associated customer activities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Contract fulfilment; mileage/energy balance; customer responsibility and missing-record evidence"
+    - protocol_id: cp_maintenance
+      process_id: "maintenance"
+      flow_role: "materials, waste and leakage"
+      record_type: "Maintenance/cleaning and refrigerant mass ledger"
+      raw_fields: "vehicle ID; part/chemical identity; measured mass; lot prior-posting state; stock/installed opening/closing; purchase, transfer, recovery, dispatch, leakage; waste generation/storage/dispatch species-specific non-air exits/transformation; charged-equipment gas in/out; independent air-release evidence for each boundary; unexplained residual and uncertainty"
+      collection_method: "Reconcile specific work orders, invoices, weighing, charging and recovery records; balance stock, installed and recovered gas separately Apply refrigerant_balance; investigate discrepancies rather than post them as air release. Retain paired-transfer IDs and independently supported disjoint fates. Mandatory derivation and reconciliation before delivery: Post new supply for consumption and irreversible unused loss; already-posted recovered/internal transfers are not new manufacture; unused returns deducted from net supply receive no extra credit; measured dispatch primary, stock balance reconciles only Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; Item(s)"
+      frequency: "Each work order and close"
+      temporal_coverage: "Window and cross-window stocks"
+      site_scope: "Actual vehicles and maintenance contractors"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Work orders; lot posting states; three mass boundaries and waste manifests"
+    - protocol_id: cp_treatment
+      process_id: "treatment"
+      flow_role: "actual downstream treatment"
+      record_type: "Concrete-route completion and residue ledger"
+      raw_fields: "waste/vehicle ID; dispatch D and actual T quantities/dates; concrete technology; supplier R_t/L_t and contained stages; each residue identity/mass/destination/completed quantity; pending/scenario ID; resale residual responsibility"
+      collection_method: "Reconcile completion certificate, technology and supplier scope per lot; measure actual T in native kg or whole-vehicle items, never substitute dispatch D; trace downstream treatment for each residue Mandatory derivation and reconciliation before delivery: Attribute T to exclusive concrete stages; expand only matched technology/supplier R, never contained stages again; uncovered residues need specific cards, unknowns are gaps; actual replaces pending scenario, no automatic credits Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; Item(s)"
+      frequency: "Each lot and close"
+      temporal_coverage: "Identify treatment dates, window and lifecycle scenarios separately"
+      site_scope: "Treatment suppliers, downstream residue recipients and retiring fleet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Completion/route proof, native quantity, positive compatible R, residue mass/destination closure and double-count checks"
+  calculation_rules:
+    - id: availability_denominator
+      applies_to: "rental_output"
+      rule: "Q=A_s/3600; cp_operation supplies disjoint qualifying availability seconds; normalization requires finite Q>0."
+      inputs:
+        - A_s
+        - cp_operation
+      output: "Q"
+      source_ids: []
+    - id: native_attribution
+      applies_to: "all inventory rows"
+      rule: "Convert raw values to evidenced native units then attribute once under a_drivers, separately yielding product B, treatment T, elementary E or dispatch D. Direct/already-attributed quantities bypass a shared share; asset B_aj already includes d/C and gets no second share. Shared pool is known finite nonnegative; zero bypasses D, positive requires complete finite nonnegative drivers and positive finite D. Inherited H is already expanded, never native B or re-expanded."
+      inputs:
+        - cp_asset
+        - cp_operation
+        - cp_maintenance
+        - cp_treatment
+      output: "B; T; E; D; H"
+      source_ids: []
+    - id: supplier_expansion
+      applies_to: "all inventory rows"
+      rule: "Expand only after normalization: n_p=B_p/Q and n_t=T_t/Q. I=Σ_P(n_p/R_p)L_p+Σ_T(n_t/R_t)L_t+E/Q+H/Q; P and T are exclusive product/actual-treatment stages and supplier R is positive finite compatible. All five assets enter P only as native equivalent B_aj; H cannot duplicate those assets. E is direct elementary quantity, not supplied product. D is dispatch ledger only, excluded from vector sum and never expanded. H is inherited expanded vector, divided by Q only. Exclude reference output; never return I to B or divide again. L_a contains original manufacture only with complete original size matched to R_a."
+      inputs:
+        - B
+        - T
+        - Q
+        - R
+        - L
+        - E
+        - H
+      output: "I"
+      source_ids: []
+    - id: fuel_carbon
+      applies_to: "co2"
+      rule: "For each fuel separately, opening+purchases+external transfers in = closing+burned+unused returns+transfers out+irreversible loss. Native upstream B is attributable previously-unposted consumed fuel plus previously-unposted irreversible loss, not all purchases; already-posted opening/transfer lots are not manufactured again. Separate net supply, combustion, loss and residual; retain opening lot prior-posting state. If carbon balance used, CO2=(C_oxidized_to_CO2-C_captured_from_that_CO2)*44/12; reconcile CH4, CO and residual carbon separately, never assume complete oxidation. Measured net exhaust gets no capture subtraction; biogenic carbon requires distinct cards/evidence."
+      inputs:
+        - cp_operation
+      output: "kg CO2"
+      source_ids: []
+    - id: refrigerant_balance
+      applies_to: "leak134a; leak1234yf"
+      rule: "For each species and fixed observation interval, reconcile unused stock, installed equipment and recovered stock separately. For each boundary: opening + external/paired inputs = closing + external/paired outputs + evidenced air release + other evidenced non-air exits or transformation + unexplained residual. Pair charging, recovery and reuse transfers once; charged-equipment entries/exits carry their measured gas and are not air emissions. For the installed boundary, the candidate difference is opening charge + actual charge + charged-equipment in - closing charge - recovery - charged-equipment out - other evidenced non-air exits/transformation. It is not automatically leakage: use it as an air estimate only with a complete matched boundary, independently supported species-specific leak evidence, all competing fates accounted for or evidenced absent, and reconciled measurement uncertainty. Otherwise retain the unexplained residual as manual_review, not air or zero. Sum only disjoint evidenced air releases from the three boundaries once into leak134a/leak1234yf. Post new supply only for previously unposted consumed/lost child-lot quantities; unused remainder retains burden state. Purchase and paired internal transfer are neither leakage nor new manufacture of already-posted gas."
+      inputs:
+        - cp_maintenance
+      output: "leakage_kg"
+      source_ids: []
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_identity
+      applies_to: "all inventory rows"
+      requirement: "Specific identity/compatible unit per row; disclose unresolved UUID/support chains rather than claim publishability"
+      evidence: "Direct identity originals and actual material evidence"
+    - id: dq_complete
+      applies_to: "all processes"
+      requirement: "Complete actual-route inventory; zero-output activity/pending treatment traceable; supplier containment disjoint"
+      evidence: "Activity, boundary and mass balances"
+    - id: dq_fit
+      applies_to: "rental_output"
+      requirement: "Complete function, configuration, responsibility and time/place; compare compatible strata or explicit scenarios"
+      evidence: "Contract, design, geography and time records"
+validation_rules:
+  - rule_id: v_q
+    applies_to: "rental_output"
+    rule: "Block unknown, nonpositive or nonfinite Q; 1 Item(s) must correspond to the declared one-vehicle 3600s object. Missing fault records alone do not prove availability."
+    source_ids: []
+  - rule_id: v_inventory
+    applies_to: "all inventory rows"
+    rule: "Check each flow type: P purchased-product B/Q expands once; T actual-treatment T/Q expands once with exclusive stages; E direct elementary E/Q never expands; D waste-dispatch D/Q is a handover ledger and never expands; H inherited already-expanded vector H/Q never expands again; reference output is excluded from the sum. Check protocol, unit, occurrence evidence, raw quantity and one attribution. Conserve asset equivalents, fuel carbon, refrigerants, supplier containment and residue treatment without double count."
+    source_ids: []
+  - rule_id: v_scope
+    applies_to: "all processes"
+    rule: "Report unresolved identity, classification, actual customer driving, unassessed assets/infrastructure, treatment-route and residue-coverage gaps. Shared pool must be known finite nonnegative; a positive pool requires complete finite nonnegative drivers and finite D>0 with d_j<=D; otherwise block, while zero pool bypasses D. Assets require finite N_a>0, R_a>0, C_k>0, f_k in [0,1] and sum of all drivers<=C_k; unknown/invalid values block. Unsupported automated algebra requires manual review rather than a complete pass."
+    source_ids:
+      - ec-vehicle-lca-2020
+  - rule_id: verify_nox_basis
+    applies_to: "nox"
+    rule: "Reject combining NOx totals with their components. Keep unresolved any amount whose species or mass basis prevents conversion."
+    source_ids:
+      - ec-vehicle-lca-2020
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "One-vehicle-hour rental service lifecycle for declared stratum"
+  allowed_use: "Use with matching configuration/responsibility/use/supplier boundary; retain original reference quantity"
+  excluded_use: "Unqualified modal ranking; financial leasing; hour-as-vehicle-km conversion; scientific or translation approval claims"
+  required_metadata: "All qualifiers, Q, asset phases, original supplier R, actual use, idle, exclusions, versions and originals"
+  required_quality_disclosure: "Identity/measurement gaps, manual-review scope, user-operation module, pending treatment, containment and scenario uncertainty"
+  update_trigger: "Changed configuration, use, powertrain, responsibility, lifetime, supplier or treatment evidence"
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 explanatory notes, 30 June 2025, PDF pp.396–399. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Classification, parent scope and exclusions only; no environmental coefficients."
+  - id: "ec-vehicle-lca-2020"
+    type: "literature"
+    reference: "European Commission; Ricardo, ifeu, E4tech. Determining the environmental impacts of conventional and alternatively fuelled vehicles through LCA. Final report issue 3, 13 July 2020, PDF pp.69–72 and302–305 (printed26–29 and259–262). https://climate.ec.europa.eu/document/download/799b37ba-7d91-484a-97e2-f0cb36dd57f0_en?filename=2020_study_main_report_en.pdf"
+    used_for: "Vehicle manufacture, maintenance, use energy/emissions and retirement lifecycle logic, functional comparability and study limitations. No numerical defaults, blanket infrastructure exclusions, recycling credits or rental-duration equivalence adopted. Q, allocation, stock and vector equations are explicit authored foreground accounting rules."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0767c0ce5983a02b0f2d06316c8419009380cb0fe16c912729682d7ee36908b5"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4963"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4963
+          line: 58
+          column: 1
+        end:
+          offset: 7948
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Original asset manufacture or traceable residual burden of existing assets, opening prior-posting states and physical stocks |\n| starting_condition_role | Foreground collection boundary, not an upstream exemption |\n| product_classification_scope | Operational rental of cars/light vans without driver |\n| recursive_input_rule | Purchased same-category subhire uses verified supplier reference quantity and complete boundary; do not re-expand included vehicles, operation, maintenance or treatment |\n| upstream_dataset_requirement | Match geography, technology, time and original asset size; R positive and unit-compatible; missing data is a gap |\n| disclosure | Responsibility matrix, fleet/supporting infrastructure, actual customer driving, idle fleet, repositioning, asset phases, supplier containment and justified exclusions |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_lifecycle | all processes | Include original vehicle/battery manufacture, replacements, fuel/electricity supply, actual operation, maintenance/cleaning, delivery/collection/repositioning, non-fuel emissions and retirement treatment. Assess depots, charging and road infrastructure for applicability; never copy the technical study exclusions. Quantify significance or disclose an unquantified gap for each exclusion. | ec-vehicle-lca-2020 |\n| b_responsibility | operation | Tag provider/customer/outsourced responsibility by vehicle, interval, activity and boundary. Availability is the output; associated actual user driving is always assessed and included in the service lifecycle vector. Customer fuel purchase does not remove it. It may be a separately disclosed downstream module only when the total lifecycle includes it exactly once; unrelated passenger activities are not arbitrarily assigned. | ec-vehicle-lca-2020 |\n| b_presence | all inventory rows | Cards are known specific candidates rather than a closed universal list. Verify occurrence/absence for each route; add specific cards/protocols for actual other fuels, materials, emissions, infrastructure and services. Missing measurements are not zero. | ec-vehicle-lca-2020 |\n| b_horizon | all processes | Declare observed-period inventory separately from completed-lifetime or prospective service-lifecycle results. A period result retains manufacturing residual, stocks and future retirement obligations; it is not labelled a completed lifecycle. A lifecycle result requires completed-life evidence or separately tagged evidenced future maintenance/retirement scenarios allocated to all lifetime availability beneficiaries. When actual treatment arrives replace its prospective scenario and version/reconcile prior allocations, never add both. Do not assign all end-of-life burden only to retirement-period users without a justified conserved lifetime responsibility rule. | ec-vehicle-lca-2020 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 348
+              line: 10
+              column: 1
+            end:
+              offset: 424
+              line: 10
+              column: 77
+          text: "# Leasing or rental services concerning cars and light vans without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4963
+              line: 58
+              column: 1
+            end:
+              offset: 4984
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_70313"
+      family: "allocation"
+      span:
+        start:
+          offset: 70313
+          line: 1212
+          column: 1
+        end:
+          offset: 72991
+          line: 1221
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_drivers | all processes | Shared pool p must be known, finite and nonnegative. If p=0, B_j=0 bypasses division even when D is unknown. If p>0, complete known finite nonnegative drivers include all beneficiaries, failed work and idle; D=sum(d_all) must be positive finite and 0<=d_j<=D before B_j=p*d_j/D. A positive pool with D=0, missing drivers, negatives or nonfinite inputs blocks allocation and remains a gap, never zero. Direct/already-attributed quantities bypass another share. Price, rent and insurance value are not default physical drivers. |  |\n| a_assets | asset | All five asset cards use only the native original-asset-equivalent path. N_a is the original complete asset quantity (Item(s)) covered by the supplier vector; L_a is manufacture vector per positive finite compatible R_a original items. Opening phase residual fraction f_k lies in [0,1], reconciled from original quantity minus historical posted equivalents. C_k is positive finite remaining deliverable capacity frozen together with residual. Raw records derive all beneficiary/idle nonnegative finite d_j with sum(d_j)<=C_k. B_aj=N_a*f_k*d_j/C_k is already-attributed native Item(s), never another shared share; only (B_aj/Q)/R_a*L_a is an expanded vector. Closing f_close=f_k-sum_j(B_aj)/N_a subtracts current-phase postings only. Separately reconcile original N_a minus all history and current postings; never subtract history again from f_k. Life revision conserves residual with jointly frozen new C, or uses versioned full restatement. Early-retirement nonnegative residual enters final beneficiaries under a conserved responsibility rule. | ec-vehicle-lca-2020 |\n| a_idle | operation | Q counts maintained contractual availability; no customer driving does not remove usable rights. Unrented fleet idle is not Q. Retain its burden as a separate idle stratum and assign under a complete fleet-period causal rule to reported service, or retain unallocated only in a supplemental whole-fleet reconciliation, which is not a complete normalized service result; do not delete it. A complete normalized service result assigns the applicable idle pool with an evidenced complete causal driver. Cancellation, failure and suspension produce no Q but retain consumed resources. |  |\n| a_resale | treatment | Resale transfers residual burden and future-use responsibility; sale price is not output and manufacture is not restarted as a new vehicle. No avoided-new-vehicle/recycling credit without evidence. Declare recycling method and supplier containment once. | ec-vehicle-lca-2020 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 348
+              line: 10
+              column: 1
+            end:
+              offset: 424
+              line: 10
+              column: 77
+          text: "# Leasing or rental services concerning cars and light vans without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 70313
+              line: 1212
+              column: 1
+            end:
+              offset: 70353
+              line: 1212
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_88260"
+      family: "validation"
+      span:
+        start:
+          offset: 88260
+          line: 1255
+          column: 1
+        end:
+          offset: 89866
+          line: 1264
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_q | rental_output | Block unknown, nonpositive or nonfinite Q; 1 Item(s) must correspond to the declared one-vehicle 3600s object. Missing fault records alone do not prove availability. |  |\n| v_inventory | all inventory rows | Check each flow type: P purchased-product B/Q expands once; T actual-treatment T/Q expands once with exclusive stages; E direct elementary E/Q never expands; D waste-dispatch D/Q is a handover ledger and never expands; H inherited already-expanded vector H/Q never expands again; reference output is excluded from the sum. Check protocol, unit, occurrence evidence, raw quantity and one attribution. Conserve asset equivalents, fuel carbon, refrigerants, supplier containment and residue treatment without double count. |  |\n| v_scope | all processes | Report unresolved identity, classification, actual customer driving, unassessed assets/infrastructure, treatment-route and residue-coverage gaps. Shared pool must be known finite nonnegative; a positive pool requires complete finite nonnegative drivers and finite D>0 with d_j<=D; otherwise block, while zero pool bypasses D. Assets require finite N_a>0, R_a>0, C_k>0, f_k in [0,1] and sum of all drivers<=C_k; unknown/invalid values block. Unsupported automated algebra requires manual review rather than a complete pass. | ec-vehicle-lca-2020 |\n| verify_nox_basis | nox | Reject combining NOx totals with their components. Keep unresolved any amount whose species or mass basis prevents conversion. | ec-vehicle-lca-2020 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 348
+              line: 10
+              column: 1
+            end:
+              offset: 424
+              line: 10
+              column: 77
+          text: "# Leasing or rental services concerning cars and light vans without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 88260
+              line: 1255
+              column: 1
+            end:
+              offset: 88282
+              line: 1255
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_lifecycle"
+      identity_kind: "explicit"
+      unit_id: "normative_4963"
+      source_span:
+        start:
+          offset: 5980
+          line: 73
+          column: 1
+        end:
+          offset: 6424
+          line: 73
+          column: 445
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_responsibility"
+      identity_kind: "explicit"
+      unit_id: "normative_4963"
+      source_span:
+        start:
+          offset: 6425
+          line: 74
+          column: 1
+        end:
+          offset: 6909
+          line: 74
+          column: 485
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_presence"
+      identity_kind: "explicit"
+      unit_id: "normative_4963"
+      source_span:
+        start:
+          offset: 6910
+          line: 75
+          column: 1
+        end:
+          offset: 7223
+          line: 75
+          column: 314
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_horizon"
+      identity_kind: "explicit"
+      unit_id: "normative_4963"
+      source_span:
+        start:
+          offset: 7224
+          line: 76
+          column: 1
+        end:
+          offset: 7946
+          line: 76
+          column: 723
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_70313"
+      source_span:
+        start:
+          offset: 70426
+          line: 1216
+          column: 1
+        end:
+          offset: 70986
+          line: 1216
+          column: 561
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_70313"
+      source_span:
+        start:
+          offset: 70987
+          line: 1217
+          column: 1
+        end:
+          offset: 72077
+          line: 1217
+          column: 1091
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_idle"
+      identity_kind: "explicit"
+      unit_id: "normative_70313"
+      source_span:
+        start:
+          offset: 72078
+          line: 1218
+          column: 1
+        end:
+          offset: 72686
+          line: 1218
+          column: 609
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_resale"
+      identity_kind: "explicit"
+      unit_id: "normative_70313"
+      source_span:
+        start:
+          offset: 72687
+          line: 1219
+          column: 1
+        end:
+          offset: 72989
+          line: 1219
+          column: 303
+    - pointer: "/validation_rules/0"
+      rule_id: "v_q"
+      identity_kind: "explicit"
+      unit_id: "normative_88260"
+      source_span:
+        start:
+          offset: 88355
+          line: 1259
+          column: 1
+        end:
+          offset: 88549
+          line: 1259
+          column: 195
+    - pointer: "/validation_rules/1"
+      rule_id: "v_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_88260"
+      source_span:
+        start:
+          offset: 88550
+          line: 1260
+          column: 1
+        end:
+          offset: 89111
+          line: 1260
+          column: 562
+    - pointer: "/validation_rules/2"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_88260"
+      source_span:
+        start:
+          offset: 89112
+          line: 1261
+          column: 1
+        end:
+          offset: 89686
+          line: 1261
+          column: 575
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_nox_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_88260"
+      source_span:
+        start:
+          offset: 89687
+          line: 1262
+          column: 1
+        end:
+          offset: 89864
+          line: 1262
+          column: 178
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4963"
+      source_span:
+        start:
+          offset: 4963
+          line: 58
+          column: 1
+        end:
+          offset: 4984
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4963"
+      source_span:
+        start:
+          offset: 5012
+          line: 62
+          column: 1
+        end:
+          offset: 5907
+          line: 69
+          column: 185
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_70313"
+      source_span:
+        start:
+          offset: 70313
+          line: 1212
+          column: 1
+        end:
+          offset: 70353
+          line: 1212
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_88260"
+      source_span:
+        start:
+          offset: 88260
+          line: 1255
+          column: 1
+        end:
+          offset: 88282
+          line: 1255
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0767c0ce5983a02b0f2d06316c8419009380cb0fe16c912729682d7ee36908b5"
+  generated_content_sha256: "sha256:a4e47d1cc2d3d47c637316073b31f3e277e8834153d3cd72c7ecd49bda9dc513"

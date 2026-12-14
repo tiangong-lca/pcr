@@ -89,10 +89,17 @@ const zh: Readonly<Record<string,string>> = {
   "tobacco-products": "烟草制品",
   "wastes-or-scraps": "废物或废料",
   "yarn-and-thread-woven-and-tufted-textile-fabrics": "纱线、机织和簇绒织物",
+  "leasing-or-rental-services-without-operator": "不配操作人员的租赁服务",
+  "financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0": "金融及相关服务、不动产服务和租赁服务",
+  "real-estate-services": "不动产服务",
 };
 const en: Readonly<Record<string,string>> = {
   "professional-technical-and-business-services-except-research-developmen-146375cf":
     "Professional, technical and business services (except research, development, legal and accounting services)",
+  "financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0":
+    "Financial and related services; real estate services; and rental and leasing services",
+  "real-estate-services": "Real estate services",
+  "leasing-or-rental-services-without-operator": "Leasing or rental services without operator",
 };
 export function categoryTitle(slug: string, language: string) {
   if (language === "zh-CN" && zh[slug]) return zh[slug]!;

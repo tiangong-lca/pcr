@@ -1,10 +1,1926 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "73115"
-  title: "Leasing or rental services concerning vessels without operator"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.leasing-or-rental-services-without-operator.leasing-or-rental-services-concerning-vessels-without-operator"
+  classification_refs: "CPC 3.0 73115; candidate exact semantic scope"
+  covered_products: "Cross-brand passenger/freight boats, ships and hovercraft rental without operator, marine and inland, powered and unpowered"
+  excluded_products: "Pleasure craft (73240); with-operator vessels (6602); financial leasing (71152)"
+  representative_product: "One identified, technically fit vessel made contractually available; no single model stands for all strata"
+  production_route: "Asset provision, handover, actual use, port duties, maintenance/refit, return and retirement"
+  market_state: "Non-financial availability contract without supplied operator"
+functional_unit:
+  what: "Contractually accepted availability of one qualified vessel without operator"
+  how_much: "1 service Item(s), defined as one qualified vessel-duty slot available for 3600 elapsed seconds (one vessel-hour)"
+  how_well: "Declared passenger/freight function, capacity, navigation waters, seaworthiness/technical fitness and installed configuration; compare only equivalent strata"
+  how_long_or_cycle: "3600 elapsed seconds of accepted availability, not engine hours, kilometres or billed days"
+  reference_flow_link: "rental_output"
+system_boundary:
+  rules:
+    - rule_id: sb_lifecycle
+      applies_to: "all processes"
+      rule: "Include hull, propulsion, batteries and support assets; raw material/manufacture, delivery/repositioning, actual propulsion/hotel/port duties, maintenance/refit and EOL. A supplier whole-vessel vector replaces its contained components; never add them again. Include actual towing/crew-service environmental inventories where attributable, not wages as a physical input."
+      source_ids:
+        - jrc-maritime-2022
+        - ghg-product-2011
+    - rule_id: sb_route
+      applies_to: "all strata"
+      rule: "Unpowered vessels need evidenced absent onboard fuel plus actual towing, sanitation, port and maintenance. Preserve inland, hovercraft, sail, electric and alternative-fuel configurations. Add specific rows for actual motors, fuel cells, sails, composite hulls, urea, ballast treatment, scrubber washwater chemicals, zinc anodes, food/hotel supplies and hazardous substances when present; unlisted actual inputs or residues are gaps, not zero."
+      source_ids:
+        - un-cpc3-2025
+        - jrc-maritime-2022
+    - rule_id: sb_time
+      applies_to: "all processes"
+      rule: "Observed-period accounts preserve pending lifetime maintenance/replacement/EOL obligations as separately tagged scenarios or explicit gaps, allocated across responsible lifetime beneficiaries. Completed-life uses realized totals; prospective mode uses evidenced assumptions and uncertainty. Do not dump retirement into the retirement-period Q. Replace prior scenario by actual or versioned delta, never add both."
+      source_ids:
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Identified original vessel and support assets, opening stocks, prior burdens and current phase, contract and operation records"
+  starting_condition_role: "Collection anchor, not an upstream cutoff"
+  product_classification_scope: "UNSD73115 entire vessel rental class, qualified by functional strata"
+  recursive_input_rule: "Subleased vessel rental uses compatible verified provider inventory once; replace matching capital/operations already contained, retain uncovered duties"
+  upstream_dataset_requirement: "Supplier product inventories must declare original configuration, positive reference R, technology/geography/time, stages, fuel combustion and treatment contents"
+  disclosure: "Declare observed-period, completed-life or prospective whole-life mode, use profile, source coverage, boundary ownership and remaining gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Vessel availability rental service without operator"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "passenger/freight/mixed function"
+    - "marine/inland/hovercraft stratum"
+    - "powered/unpowered and propulsion configuration"
+    - "vessel identity and capacity"
+    - "technical fitness"
+    - "contract with duty-slot/substitute linkage and availability intervals"
+    - "operating profile and load"
+    - "lifecycle mode and asset phase"
+    - "maintenance and treatment ownership"
+    - "supplier coverage and unresolved evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: availability_time
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Collect cp_rental; Q = sum_s integral c_s(t)dt / 3600, with dt in elapsed seconds and exclusive physical-vessel assignments; c_s(t) is 1 only for qualified accepted coverage of independent duty slot s, otherwise 0. Substitute/spare overlap within a slot counts once. Count property does not establish time equivalence."
+  - id: native_units
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Row-specific native dimension"
+      uuid: ""
+    required_unit: "As stated on each card"
+    rule: "Record raw units, conversion and supplier positive reference R. kWh=3.6 MJ; tonne=1000 kg only with matching measured quantity. Vessel-h, engine-h, berth-h, passenger-km and tonne-km are not interchangeable."
+process_map:
+  - id: asset
+    name: "Vessel and support capital"
+    inclusion: "required"
+    inclusion_condition: "Applicable actual configuration and explicit absence evidence"
+    role: "Disjoint stage owner"
+    quantitative_reference: "Native period/lifetime quantity attributed to Q"
+  - id: operation
+    name: "Actual vessel operation and port loads"
+    inclusion: "required"
+    inclusion_condition: "Applicable actual configuration and explicit absence evidence"
+    role: "Disjoint stage owner"
+    quantitative_reference: "Native period/lifetime quantity attributed to Q"
+  - id: maintenance
+    name: "Maintenance and refit"
+    inclusion: "required"
+    inclusion_condition: "Applicable actual configuration and explicit absence evidence"
+    role: "Disjoint stage owner"
+    quantitative_reference: "Native period/lifetime quantity attributed to Q"
+  - id: retirement
+    name: "Retirement and actual treatment"
+    inclusion: "required"
+    inclusion_condition: "Applicable actual configuration and explicit absence evidence"
+    role: "Disjoint stage owner"
+    quantitative_reference: "Native period/lifetime quantity attributed to Q"
+  - id: rental
+    name: "Contractual rental availability"
+    inclusion: "required"
+    inclusion_condition: "Applicable actual configuration and explicit absence evidence"
+    role: "Disjoint stage owner"
+    quantitative_reference: "Native period/lifetime quantity attributed to Q"
+process_inventory:
+  - id: asset
+    label: "Vessel and support capital"
+    inputs:
+      product:
+        - row_id: hull
+          role: "Vessel hull assembly excluding separately inventoried propulsion and battery"
+          name: "Vessel hull assembly excluding separately inventoried propulsion and battery"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: capital_phase produces native B in original configured items; supplier_expansion gives I=(B/R)×V/Q once. Never infer B from V or apply another utilization/trip share. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Original configured hull and permanently fitted non-overlapping equipment; different hull materials remain distinct supplier configurations."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges: []
+        - row_id: engine
+          role: "Marine propulsion engine"
+          name: "Marine propulsion engine"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: capital_phase produces native B in original configured items; supplier_expansion gives I=(B/R)×V/Q once. Never infer B from V or apply another utilization/trip share. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Combustion-engine stratum only; separate auxiliary engines and replacement engines require their own cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges: []
+        - row_id: battery
+          role: "Lithium iron phosphate traction battery pack"
+          name: "Lithium iron phosphate traction battery pack"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: capital_phase produces native B in original configured items; supplier_expansion gives I=(B/R)×V/Q once. Never infer B from V or apply another utilization/trip share. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Only this chemistry/configuration when installed; other batteries, motors and fuel cells require specific additional cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_battery)"
+                upper: "max(H_battery)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: berth
+          role: "Floating berth pontoon"
+          name: "Floating berth pontoon"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: capital_phase produces native B in original configured items; supplier_expansion gives I=(B/R)×V/Q once. Never infer B from V or apply another utilization/trip share. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Only attributed supporting berth capital not contained in a port service dataset."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: operation
+    label: "Actual vessel operation and port loads"
+    inputs:
+      product:
+        - row_id: electricity
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Native quantity / kWh"
+          description: "Mandatory quantity derivation: native_supply converts raw quantity and reconciles stock/prior posting; attribute_once produces native B; supplier_expansion gives I=(B/R)×V/Q once. Fuel supply and actual burning/emissions are separate. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Metered shore charging, hotel, port or office load; separate by voltage/provider and process owner."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_electricity)"
+                upper: "max(H_electricity)"
+                unit: "kWh"
+                basis: "Per reference flow, independently screened by qa_matched_records for electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: mgo
+          role: "Marine gas oil"
+          name: "Marine gas oil"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: native_supply converts raw quantity and reconciles stock/prior posting; attribute_once produces native B; supplier_expansion gives I=(B/R)×V/Q once. Fuel supply and actual burning/emissions are separate. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Diesel propulsion or generator configuration."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_mgo)"
+                upper: "max(H_mgo)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for mgo"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: hfo
+          role: "Heavy fuel oil"
+          name: "Heavy fuel oil"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: native_supply converts raw quantity and reconciles stock/prior posting; attribute_once produces native B; supplier_expansion gives I=(B/R)×V/Q once. Fuel supply and actual burning/emissions are separate. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Heavy-fuel configuration with actual sulfur/abatement specification."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_hfo)"
+                upper: "max(H_hfo)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for hfo"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: lng
+          role: "Liquefied natural gas"
+          name: "Liquefied natural gas"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: native_supply converts raw quantity and reconciles stock/prior posting; attribute_once produces native B; supplier_expansion gives I=(B/R)×V/Q once. Fuel supply and actual burning/emissions are separate. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q LNG configuration including boil-off and methane-slip reconciliation."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_lng)"
+                upper: "max(H_lng)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for lng"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: methanol
+          role: "Methanol"
+          name: "Methanol"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: native_supply converts raw quantity and reconciles stock/prior posting; attribute_once produces native B; supplier_expansion gives I=(B/R)×V/Q once. Fuel supply and actual burning/emissions are separate. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Methanol configuration; retain fossil/biogenic provenance separately."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_methanol)"
+                upper: "max(H_methanol)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for methanol"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: hydrogen
+          role: "Hydrogen"
+          name: "Hydrogen"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: native_supply converts raw quantity and reconciles stock/prior posting; attribute_once produces native B; supplier_expansion gives I=(B/R)×V/Q once. Fuel supply and actual burning/emissions are separate. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Hydrogen configuration; actual production and compression source."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_hydrogen)"
+                upper: "max(H_hydrogen)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for hydrogen"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Native quantity / m3"
+          description: "Mandatory quantity derivation: native_supply converts raw quantity and reconciles stock/prior posting; attribute_once produces native B; supplier_expansion gives I=(B/R)×V/Q once. Fuel supply and actual burning/emissions are separate. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual potable/cleaning supply, excluding water already in purchased service."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water)"
+                upper: "max(H_water)"
+                unit: "m3"
+                basis: "Per reference flow, independently screened by qa_matched_records for water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: tow
+          role: "Tugboat towing service"
+          name: "Tugboat towing service"
+          flow_type: "product"
+          property_unit: "Native quantity / h"
+          description: "Mandatory quantity derivation: native_supply converts raw quantity and reconciles stock/prior posting; attribute_once produces native B; supplier_expansion gives I=(B/R)×V/Q once. Fuel supply and actual burning/emissions are separate. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Towed/unpowered vessel or actual manoeuvring assistance; supplier tug operation belongs here once."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_tow)"
+                upper: "max(H_tow)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for tow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: port
+          role: "Vessel berth service"
+          name: "Vessel berth service"
+          flow_type: "product"
+          property_unit: "Native quantity / berth-h"
+          description: "Mandatory quantity derivation: native_supply converts raw quantity and reconciles stock/prior posting; attribute_once produces native B; supplier_expansion gives I=(B/R)×V/Q once. Fuel supply and actual burning/emissions are separate. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual port/berth procurement with explicit electricity/capital/treatment content."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_port)"
+                upper: "max(H_port)"
+                unit: "berth-h"
+                basis: "Per reference flow, independently screened by qa_matched_records for port"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: bilge
+          role: "Oily bilge wastewater"
+          name: "Oily bilge wastewater"
+          flow_type: "waste"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: waste_ledger records measured attributable dispatch B and generation/storage reconciliation; D=B/Q is a dispatch ledger only, no treatment expansion or avoided-production credit. Actual treatment remains separately owned. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual dispatched bilge stream with oil content."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_bilge)"
+                upper: "max(H_bilge)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for bilge"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: sewage
+          role: "Vessel sewage"
+          name: "Vessel sewage"
+          flow_type: "waste"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: waste_ledger records measured attributable dispatch B and generation/storage reconciliation; D=B/Q is a dispatch ledger only, no treatment expansion or avoided-production credit. Actual treatment remains separately owned. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual collected sewage and transfer destination."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_sewage)"
+                upper: "max(H_sewage)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for sewage"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: scrubber
+          role: "Exhaust-gas scrubber sludge"
+          name: "Exhaust-gas scrubber sludge"
+          flow_type: "waste"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: waste_ledger records measured attributable dispatch B and generation/storage reconciliation; D=B/Q is a dispatch ledger only, no treatment expansion or avoided-production credit. Actual treatment remains separately owned. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Only installed scrubber configuration; water discharge needs separate chemistry-specific elementary cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_scrubber)"
+                upper: "max(H_scrubber)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for scrubber"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: co2_fossil
+          role: "Carbon dioxide, fossil, to air"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: elementary_balance produces directly collected attributable B; E=B/Q once, without supplier expansion. Measured net exhaust is not reduced again for capture. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual fossil carbon oxidized to CO2; no duplicate measured exhaust."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_co2_fossil)"
+                upper: "max(H_co2_fossil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for co2_fossil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: co2_bio
+          role: "Carbon dioxide, biogenic, to air"
+          name: "Carbon dioxide, biogenic, to air"
+          flow_type: "elementary"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: elementary_balance produces directly collected attributable B; E=B/Q once, without supplier expansion. Measured net exhaust is not reduced again for capture. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Only evidenced biogenic fuel carbon oxidized to CO2, reported separately."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_co2_bio)"
+                upper: "max(H_co2_bio)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for co2_bio"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: ch4
+          role: "Methane, to air"
+          name: "Methane, to air"
+          flow_type: "elementary"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: elementary_balance produces directly collected attributable B; E=B/Q once, without supplier expansion. Measured net exhaust is not reduced again for capture. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Combustion slip, boil-off release or measured leakage by source."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_ch4)"
+                upper: "max(H_ch4)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for ch4"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: nox
+          role: "Nitrogen oxides, expressed as nitrogen dioxide, to air"
+          name: "Nitrogen oxides, expressed as nitrogen dioxide, to air"
+          flow_type: "elementary"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: elementary_balance produces directly collected attributable B; E=B/Q once, without supplier expansion. Measured net exhaust is not reduced again for capture. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Combustion exhaust; retain NO/NO2 measurement conversion evidence."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges: []
+        - row_id: so2
+          role: "Sulfur dioxide, to air"
+          name: "Sulfur dioxide, to air"
+          flow_type: "elementary"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: elementary_balance produces directly collected attributable B; E=B/Q once, without supplier expansion. Measured net exhaust is not reduced again for capture. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Sulfur balance or measured net stack exhaust after actual abatement."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges: []
+        - row_id: pm25
+          role: "Particulate matter smaller than 2.5 micrometres, to air"
+          name: "Particulate matter smaller than 2.5 micrometres, to air"
+          flow_type: "elementary"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: elementary_balance produces directly collected attributable B; E=B/Q once, without supplier expansion. Measured net exhaust is not reduced again for capture. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Measured or evidenced size fraction; no assumed universal factor."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_pm25)"
+                upper: "max(H_pm25)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for pm25"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: co
+          role: "Carbon monoxide, to air"
+          name: "Carbon monoxide, to air"
+          flow_type: "elementary"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: elementary_balance produces directly collected attributable B; E=B/Q once, without supplier expansion. Measured net exhaust is not reduced again for capture. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Carbon-bearing exhaust reconciled separately from CO2."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_co)"
+                upper: "max(H_co)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for co"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: copper
+          role: "Copper, to water"
+          name: "Copper, to water"
+          flow_type: "elementary"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: elementary_balance produces directly collected attributable B; E=B/Q once, without supplier expansion. Measured net exhaust is not reduced again for capture. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual dissolved/released antifouling copper; not total purchased paint copper."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_copper)"
+                upper: "max(H_copper)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for copper"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: maintenance
+    label: "Maintenance and refit"
+    inputs:
+      product:
+        - row_id: steel
+          role: "Steel plate"
+          name: "Steel plate"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: native_supply converts raw quantity and reconciles stock/prior posting; lifetime_obligation attributes the maintenance event to responsible lifetime beneficiaries once, with direct/already-attributed quantities bypassing another share, producing native B; supplier_expansion gives I=(B/R)×V/Q once. Fuel supply and actual burning/emissions are separate. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual repair/refit plate grade and mass, outside original hull supplier coverage."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_steel)"
+                upper: "max(H_steel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for steel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: paint
+          role: "Copper(I)-oxide-based antifouling paint"
+          name: "Copper(I)-oxide-based antifouling paint"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: native_supply converts raw quantity and reconciles stock/prior posting; lifetime_obligation attributes the maintenance event to responsible lifetime beneficiaries once, with direct/already-attributed quantities bypassing another share, producing native B; supplier_expansion gives I=(B/R)×V/Q once. Fuel supply and actual burning/emissions are separate. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual formulated paint specification and coating event."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paint)"
+                upper: "max(H_paint)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paint"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: oil
+          role: "Lubricating oil"
+          name: "Lubricating oil"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: native_supply converts raw quantity and reconciles stock/prior posting; lifetime_obligation attributes the maintenance event to responsible lifetime beneficiaries once, with direct/already-attributed quantities bypassing another share, producing native B; supplier_expansion gives I=(B/R)×V/Q once. Fuel supply and actual burning/emissions are separate. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual new lubricant supply outside purchased repair coverage."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_oil)"
+                upper: "max(H_oil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for oil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a
+          role: "1,1,1,2-Tetrafluoroethane (R134a)"
+          name: "1,1,1,2-Tetrafluoroethane (R134a)"
+          flow_type: "product"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: native_supply converts raw quantity and reconciles stock/prior posting; lifetime_obligation attributes the maintenance event to responsible lifetime beneficiaries once, with direct/already-attributed quantities bypassing another share, producing native B; supplier_expansion gives I=(B/R)×V/Q once. Fuel supply and actual burning/emissions are separate. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Only installed R134a equipment; other refrigerants need specific cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a)"
+                upper: "max(H_r134a)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: repair
+          role: "Marine propulsion engine overhaul service"
+          name: "Marine propulsion engine overhaul service"
+          flow_type: "product"
+          property_unit: "Native quantity / overhaul"
+          description: "Mandatory quantity derivation: native_supply converts raw quantity and reconciles stock/prior posting; lifetime_obligation attributes the maintenance event to responsible lifetime beneficiaries once, with direct/already-attributed quantities bypassing another share, producing native B; supplier_expansion gives I=(B/R)×V/Q once. Fuel supply and actual burning/emissions are separate. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Only actual or separately tagged prospective overhaul with specified supplier content."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_repair)"
+                upper: "max(H_repair)"
+                unit: "overhaul"
+                basis: "Per reference flow, independently screened by qa_matched_records for repair"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: wasteoil
+          role: "Used lubricating oil"
+          name: "Used lubricating oil"
+          flow_type: "waste"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: waste_ledger records measured attributable dispatch B and generation/storage reconciliation; D=B/Q is a dispatch ledger only, no treatment expansion or avoided-production credit. Actual treatment remains separately owned. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual separately collected used oil."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_wasteoil)"
+                upper: "max(H_wasteoil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for wasteoil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: blast
+          role: "Spent antifouling blasting abrasive containing copper"
+          name: "Spent antifouling blasting abrasive containing copper"
+          flow_type: "waste"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: waste_ledger records measured attributable dispatch B and generation/storage reconciliation; D=B/Q is a dispatch ledger only, no treatment expansion or avoided-production credit. Actual treatment remains separately owned. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual removed coating/abrasive stream, tested composition."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_blast)"
+                upper: "max(H_blast)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for blast"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: r134a_air
+          role: "1,1,1,2-Tetrafluoroethane (R134a), to air"
+          name: "1,1,1,2-Tetrafluoroethane (R134a), to air"
+          flow_type: "elementary"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: elementary_balance produces directly collected attributable B; E=B/Q once, without supplier expansion. Measured net exhaust is not reduced again for capture. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Evidenced air release from separate unused-stock, installed-equipment and recovery balances."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges: []
+  - id: retirement
+    label: "Retirement and actual treatment"
+    inputs:
+      product:
+        - row_id: bilgetreat
+          role: "Oily bilge wastewater physical-chemical treatment service"
+          name: "Oily bilge wastewater physical-chemical treatment service"
+          flow_type: "product"
+          property_unit: "Native quantity / kg-treated"
+          description: "Mandatory quantity derivation: lifetime_obligation produces native B from the actually treated quantity (or separately tagged future scenario), allocated to responsible beneficiaries; supplier_expansion gives I=(B/R)×V/Q once. Dispatch alone does not establish treatment. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual bilge mass treated with oil separation; require downstream oil/sludge coverage."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_bilgetreat)"
+                upper: "max(H_bilgetreat)"
+                unit: "kg-treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for bilgetreat"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: sewagetreat
+          role: "Vessel sewage onshore activated-sludge aeration and secondary-clarification treatment service"
+          name: "Vessel sewage onshore activated-sludge aeration and secondary-clarification treatment service"
+          flow_type: "product"
+          property_unit: "Native quantity / kg-treated"
+          description: "Mandatory quantity derivation: lifetime_obligation produces native B from the actually treated quantity (or separately tagged future scenario), allocated to responsible beneficiaries; supplier_expansion gives I=(B/R)×V/Q once. Dispatch alone does not establish treatment. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Conditional candidate for actual segregated vessel domestic sewage accepted at an onshore conventional activated-sludge aeration and secondary-clarification plant. Require actual processor route and influent compatibility proof, or an explicitly tagged prospective route scenario; no route prevalence is assumed. Supplier scope must identify pumping/aeration, clarification, treated-water discharge and the actual downstream sludge/screenings treatment. Uncovered sludge, screenings and effluent species need specific cards or explicit gaps. Onboard treatment, membrane bioreactors and other technologies require separate specific cards or gaps, without excluding their vessels."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_sewagetreat)"
+                upper: "max(H_sewagetreat)"
+                unit: "kg-treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for sewagetreat"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: oilregen
+          role: "Used lubricating oil vacuum-distillation and hydrotreating re-refining service"
+          name: "Used lubricating oil vacuum-distillation and hydrotreating re-refining service"
+          flow_type: "product"
+          property_unit: "Native quantity / kg-treated"
+          description: "Mandatory quantity derivation: lifetime_obligation produces native B from the actually treated quantity (or separately tagged future scenario), allocated to responsible beneficiaries; supplier_expansion gives I=(B/R)×V/Q once. Dispatch alone does not establish treatment. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Conditional candidate for separately collected used marine lubricating oil accepted for dewatering, vacuum distillation and hydrotreating into re-refined base oil. Require actual processor route, oil composition and acceptance proof, or an explicitly tagged prospective route scenario. Supplier scope must identify collection/transport inclusion, dewatering, distillation, hydrotreating supplies and energy, product boundary, wastewater, light ends, distillation residue and actual downstream residue routes. Uncovered stages/residues need specific cards or gaps. Other regeneration technologies, combustion and disposal require separate specific cards or gaps; no default route share or avoided-virgin-oil credit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_oilregen)"
+                upper: "max(H_oilregen)"
+                unit: "kg-treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for oilregen"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: hazland
+          role: "Copper-containing blasting abrasive stabilization and hazardous landfill service"
+          name: "Copper-containing blasting abrasive stabilization and hazardous landfill service"
+          flow_type: "product"
+          property_unit: "Native quantity / kg-treated"
+          description: "Mandatory quantity derivation: lifetime_obligation produces native B from the actually treated quantity (or separately tagged future scenario), allocated to responsible beneficiaries; supplier_expansion gives I=(B/R)×V/Q once. Dispatch alone does not establish treatment. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Only documented actual stabilization/landfill route."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges: []
+        - row_id: scrubtreat
+          role: "Exhaust-gas scrubber sludge stabilization and hazardous landfill service"
+          name: "Exhaust-gas scrubber sludge stabilization and hazardous landfill service"
+          flow_type: "product"
+          property_unit: "Native quantity / kg-treated"
+          description: "Mandatory quantity derivation: lifetime_obligation produces native B from the actually treated quantity (or separately tagged future scenario), allocated to responsible beneficiaries; supplier_expansion gives I=(B/R)×V/Q once. Dispatch alone does not establish treatment. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual scrubber sludge route; no automatic equivalence to blasting waste."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_scrubtreat)"
+                upper: "max(H_scrubtreat)"
+                unit: "kg-treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for scrubtreat"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: steeltreat
+          role: "Sorted vessel scrap steel electric-arc-furnace melting and refining recycling service"
+          name: "Sorted vessel scrap steel electric-arc-furnace melting and refining recycling service"
+          flow_type: "product"
+          property_unit: "Native quantity / kg-treated"
+          description: "Mandatory quantity derivation: lifetime_obligation produces native B from the actually treated quantity (or separately tagged future scenario), allocated to responsible beneficiaries; supplier_expansion gives I=(B/R)×V/Q once. Dispatch alone does not establish treatment. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Conditional candidate for identified sorted ferrous vessel scrap accepted by an electric arc furnace for melting and refining to secondary steel. Require actual processor route and scrap acceptance/contamination proof, or an explicitly tagged prospective route scenario. Supplier scope must state preprocessing/transport inclusion, furnace melting/refining, cast-steel gate, electricity and supplies, captured dust, slag, off-gas treatment and actual downstream residues. Uncovered cleaning, dust/slag treatment and release species need specific cards or explicit gaps. Other recycling technologies remain in the vessel category through additional specific cards or gaps; no default route share or automatic avoided-primary-steel credit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_steeltreat)"
+                upper: "max(H_steeltreat)"
+                unit: "kg-treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for steeltreat"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: battreat
+          role: "Waste lithium iron phosphate battery hydrometallurgical recycling service"
+          name: "Waste lithium iron phosphate battery hydrometallurgical recycling service"
+          flow_type: "product"
+          property_unit: "Native quantity / kg-treated"
+          description: "Mandatory quantity derivation: lifetime_obligation produces native B from the actually treated quantity (or separately tagged future scenario), allocated to responsible beneficiaries; supplier_expansion gives I=(B/R)×V/Q once. Dispatch alone does not establish treatment. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual matching pack chemistry and hydrometallurgical route; close residues."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_battreat)"
+                upper: "max(H_battreat)"
+                unit: "kg-treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for battreat"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: gastreat
+          role: "Recovered R134a high-temperature destruction service"
+          name: "Recovered R134a high-temperature destruction service"
+          flow_type: "product"
+          property_unit: "Native quantity / kg-treated"
+          description: "Mandatory quantity derivation: lifetime_obligation produces native B from the actually treated quantity (or separately tagged future scenario), allocated to responsible beneficiaries; supplier_expansion gives I=(B/R)×V/Q once. Dispatch alone does not establish treatment. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual destruction service with residual gas and fluorinated-residue coverage."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_gastreat)"
+                upper: "max(H_gastreat)"
+                unit: "kg-treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for gastreat"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: dismantle
+          role: "Vessel hull dismantling service"
+          name: "Vessel hull dismantling service"
+          flow_type: "product"
+          property_unit: "Native quantity / Item(s)"
+          description: "Mandatory quantity derivation: lifetime_obligation produces native B from the actually treated quantity (or separately tagged future scenario), allocated to responsible beneficiaries; supplier_expansion gives I=(B/R)×V/Q once. Dispatch alone does not establish treatment. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual/prospective original configured hull dismantling with explicit scrap/treatment scope."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_dismantle)"
+                upper: "max(H_dismantle)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for dismantle"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: scrap
+          role: "Scrap steel from vessel dismantling"
+          name: "Scrap steel from vessel dismantling"
+          flow_type: "waste"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: waste_ledger records measured attributable dispatch B and generation/storage reconciliation; D=B/Q is a dispatch ledger only, no treatment expansion or avoided-production credit. Actual treatment remains separately owned. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual dispatched steel outside supplier-owned dismantling/treatment coverage."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_scrap)"
+                upper: "max(H_scrap)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for scrap"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: wastebattery
+          role: "Waste lithium iron phosphate traction battery pack"
+          name: "Waste lithium iron phosphate traction battery pack"
+          flow_type: "waste"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: waste_ledger records measured attributable dispatch B and generation/storage reconciliation; D=B/Q is a dispatch ledger only, no treatment expansion or avoided-production credit. Actual treatment remains separately owned. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual retired pack of specified chemistry; supplier-covered pack not duplicated."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_wastebattery)"
+                upper: "max(H_wastebattery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for wastebattery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: recoveredgas
+          role: "Recovered R134a refrigerant for destruction"
+          name: "Recovered R134a refrigerant for destruction"
+          flow_type: "waste"
+          property_unit: "Native quantity / kg"
+          description: "Mandatory quantity derivation: waste_ledger records measured attributable dispatch B and generation/storage reconciliation; D=B/Q is a dispatch ledger only, no treatment expansion or avoided-production credit. Actual treatment remains separately owned. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Actual recovered gas leaving recovery stock; no presumed atmospheric emission."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-maritime-2022
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_recoveredgas)"
+                upper: "max(H_recoveredgas)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for recoveredgas"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: rental
+    label: "Contractual rental availability"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: rental_output
+          role: "Vessel availability rental service without operator"
+          name: "Vessel availability rental service without operator"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: 1 vessel-h reference output; cp_rental collects Q and availability_time. This output is excluded from inventory impact sums. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Accepted contractual availability, one eligible vessel and stratum."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_rental
+              source_ids:
+                - un-cpc3-2025
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_disjoint
+    applies_to: "all inventory rows"
+    rule: "Subdivide and direct-meter first. Direct/already-attributed B bypasses another share. For a positive shared native pool S, B=S×d_target/sum(d_all); all drivers finite nonnegative, complete, target bounded by total; denominator includes other products, failed work and idle capacity. Zero pool bypasses division; unknown positive denominator is unresolved. Disclose separate idle burden and justified redistribution, never silently remove it. Money/rent is not a physical allocator."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_capital
+    applies_to: "asset and lifetime obligations"
+    rule: "Conserve original native capital quantity and original supplier vector. Use versioned restatement or conserved remaining fraction, never recompute entire historical life under new capacity and add old postings. Freeze residual and remaining-capacity denominator together for a phase, or update both consistently. Lifecycle obligations follow the responsible beneficiaries, including prior/current/remaining and idle, before Q normalization. No automatic recycling credit or financial depreciation factor."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_rental
+      process_id: "rental"
+      flow_role: "Reference output and failed/idle work"
+      record_type: "Contract, handover, return and availability log"
+      raw_fields: "physical_vessel_id; stratum; contract_id; duty_slot_id; promised vessel count and capacity; substitute_of; spare reservation linkage; physical assignment intervals; start_UTC; end_UTC; offsets; acceptance; suspension; failure; window; capacity"
+      collection_method: "Verify handover, fitness and delivered independent slots; link original/substitute/spare coverage to each slot; union coverage per slot, enforce physical-vessel exclusivity and resolve incompatible commitments; retain unsuccessful and idle records"
+      unit: "s; vessel-h"
+      frequency: "Each event"
+      temporal_coverage: "Declared clipped half-open window"
+      site_scope: "All vessels in target stratum"
+      aggregation_rule: "Q=sum_s integral c_s(t)dt/3600 using elapsed seconds after slot union and exclusive physical assignment; c_s is binary; no duplicate substitute output or unavailable output"
+      quality_evidence: "Signed acceptance, duty-slot/substitution roster, exclusive vessel-assignment reconciliation, time reconciliation and gap log"
+    - protocol_id: cp_asset
+      process_id: "asset"
+      flow_role: "Native capital and phase allocation"
+      record_type: "Asset bill, supplier inventory and capacity-phase ledger"
+      raw_fields: "asset_id; configuration; original N0; native unit; original R,V; supplier_scope; inherited original reference/unit/scope/mode and normalization state; exclusive inherited branch; phase_id; f_open; C_open; capacity/time drivers all beneficiaries; prior postings; current phase postings; retirement; prior posting state"
+      collection_method: "Match original hull/engine/support specifications to supplier reference; inspect installed components and freeze phase opening with all beneficiaries/idle Mandatory derivation and reconciliation before delivery: capital_phase in native items; reconcile current-phase sum plus residual and whole-history sum separately Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); h; dimensionless"
+      frequency: "Acquisition, revision and retirement"
+      temporal_coverage: "Original lifetime and all versioned phases"
+      site_scope: "Vessel, engine, battery and supporting berth individually"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original supplier inventory, capacity basis and reconciled postings"
+    - protocol_id: cp_operation
+      process_id: "operation"
+      flow_role: "Actual supply, use, emissions and waste"
+      record_type: "Bunker, meter, voyage, port, exhaust and waste-transfer records"
+      raw_fields: "vessel_id; event_id; fuel grade/provenance; opening/closing lots; prior_posted fraction; receipts/returns/transfers; burned; losses/discard; shore kWh; hotel/port load; engine-hours; tow/berth reference; carbon/sulfur/species; measured air/water emissions; capture; generated/stored/dispatched waste; destination; inherited original reference/unit/scope/mode and normalization state; exclusive inherited branch; drivers"
+      collection_method: "Read actual logs/meters and operating strata; reconcile lot stocks, fuel supplied versus burned, pollutants and measured dispatch; request supplier-contained scope Mandatory derivation and reconciliation before delivery: native_supply; attribute_once; elementary_balance; waste_ledger; direct quantities bypass sharing Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; m3; kWh; h; berth-h"
+      frequency: "Each event and period reconciliation"
+      temporal_coverage: "All availability, repositioning, failure and idle intervals"
+      site_scope: "Assigned vessel and actual port/tow suppliers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrations, bunkering notes, port logs, analytical reports, manifests and absence evidence"
+    - protocol_id: cp_maintenance
+      process_id: "maintenance"
+      flow_role: "Repair/refit supplies, refrigerant and waste"
+      record_type: "Work order, coating/parts bill, three-boundary gas ledger and transfer note"
+      raw_fields: "event_id; vessel/configuration; original supplier coverage; part/paint/oil quantities; lot prior_posted fractions; used/discarded/returned stock; unused gas stock; installed charge; recovery stock; commissioning/retirement charged-equipment transfers; external direct charge; recovered transfers; measured air leak; non-emitted disposal; waste dispatch; lifetime beneficiaries/drivers; inherited original reference/unit/scope/mode and normalization state; exclusive inherited branch"
+      collection_method: "Inspect service content; maintain separate unused/installed/recovered mass balances with paired internal transfers; identify actual material and chemical grades Mandatory derivation and reconciliation before delivery: native_supply and lifetime_obligation; only consumed unposted child mass plus irreversible unposted losses receives new upstream burden Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; overhaul"
+      frequency: "Every service and stock reconciliation"
+      temporal_coverage: "Observed work plus separately tagged future obligations"
+      site_scope: "Assigned vessel and each workshop"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Work orders, scales, gas weighings, charge plates and transfer manifests"
+    - protocol_id: cp_retirement
+      process_id: "retirement"
+      flow_role: "Lifetime dismantling, dispatch and actually treated quantity"
+      record_type: "Retirement plan/record and processor receipt"
+      raw_fields: "asset_id; waste/event_id; original configuration; generated; storage opening/closing; dispatched; actually treated; route; chemistry; supplier R,V; inherited original reference/unit/scope/mode and normalization state; exclusive inherited branch; residues; treatment owner; future scenario ID/version; lifetime beneficiaries; prior/current postings"
+      collection_method: "Verify dispatch independently of treatment; read concrete processor technology, compatible waste, actual/prospective route proof and downstream residues; verify inherited original reference, scope, normalization state and exclusive branch; acquire actual receipts when available; preserve pending treatment as a gap/scenario Mandatory derivation and reconciliation before delivery: waste_ledger records dispatch; lifetime_obligation attributes actual/future treatment once; replace prior scenario, do not append it Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; kg-treated; Item(s)"
+      frequency: "Each transfer/treatment, planning revision and closure"
+      temporal_coverage: "Responsible whole life, not only retirement period"
+      site_scope: "Every retained or retired vessel/component and treatment site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual transfer notes need no completed-treatment proof; actual treatment needs route receipt, composition, stage coverage and residue closure"
+  calculation_rules:
+    - id: availability_time
+      applies_to: "rental_output"
+      rule: "Q=sum_s integral_window c_s(t)dt/3600, dt in elapsed seconds; c_s(t) is binary accepted qualified coverage of independent promised vessel-duty slot s. Clip [start,end), union original/substitute/spare coverage per slot and enforce physical-vessel exclusivity across incompatible slots before summing. Independent simultaneous vessel provision requires separate slots and distinct available physical vessels. Require finite Q>0; unresolved conflicting assignments block affected Q."
+      inputs:
+        - cp_rental
+        - "accepted slot seconds"
+        - "exclusive physical-vessel assignments"
+      output: "Q vessel-h"
+      source_ids: []
+    - id: native_supply
+      applies_to: "all inventory rows"
+      rule: "Convert raw receipts/stock using evidenced native units. New upstream B covers previously unposted consumed child quantity plus previously unposted irreversible loss/discard, not every purchase again. Paired transfers retain lot prior-posting state. Net supply excluding unused returns cannot also credit those returns. Fuel burned is separate from supply."
+      inputs:
+        - cp_operation
+        - cp_maintenance
+        - "stock and prior posting"
+      output: "native quantities"
+      source_ids:
+        - ghg-product-2011
+    - id: attribute_once
+      applies_to: "all inventory rows"
+      rule: "Direct B stays direct. Shared B=S*d_target/sum(d_all); zero S bypasses division. Require finite nonnegative complete drivers and positive denominator for positive S, target<=sum(d_all); retain failed/idle beneficiaries."
+      inputs:
+        - cp_asset
+        - cp_operation
+        - cp_maintenance
+        - cp_retirement
+        - drivers
+      output: "native B"
+      source_ids:
+        - ghg-product-2011
+    - id: capital_phase
+      applies_to: "hull; engine; battery; berth"
+      rule: "Let N0 be original native item count, V original supplier vector per positive original R items. For phase p freeze f_p in [0,1] and C_p>0 together; B_pk=N0*f_p*d_pk/C_p, with finite N0>0 and complete finite nonnegative d, sum(d_pk)<=C_p. f_close=f_p-sum_k B_pk/N0 subtracts only current-phase postings. Whole-history reconciliation separately includes prior phases. At retirement post residual N0*f_close to responsible lifetime/idle beneficiaries once; never subtract prior postings again. New phase uses conserved residual fraction and new remaining capacity; no inversion of V to item count."
+      inputs:
+        - cp_asset
+        - "original N0"
+        - R
+        - V
+        - "phase f_p"
+        - C_p
+        - "capacity-time drivers"
+      output: "native item B"
+      source_ids: []
+    - id: lifetime_obligation
+      applies_to: "all inventory rows"
+      rule: "For each maintenance/replacement/dismantling/treatment obligation, record original native total T, actual or tagged future status and evidence. Attribute T across all responsible lifetime beneficiaries including idle using disjoint evidenced drivers; phase changes conserve remaining T like capital_phase. Treatment retains the originating waste event and responsibility shares: event-specific operational waste follows its generating beneficiaries and original Q, whereas asset retirement follows responsible whole-life beneficiaries. Already attributed shares bypass a second allocation. Match only target native B to its Q. Actual treatment replaces corresponding future scenario or a versioned delta; unknown future totals remain gaps, not zero."
+      inputs:
+        - cp_maintenance
+        - cp_retirement
+        - T
+        - "lifetime drivers"
+      output: "native B by beneficiary"
+      source_ids:
+        - ghg-product-2011
+    - id: elementary_balance
+      applies_to: "all inventory rows"
+      rule: "Direct E=B/Q; no supplier expansion. Fuel carbon partitions as C_fuel=C_oxidized_to_CO2_gross+C_in_CH4+C_in_CO+C_other+C_retained; captured carbon is a subset of C_oxidized_to_CO2_gross, not another partition. CO2 before capture=C_oxidized_to_CO2_gross*44/12; subtract captured kgC*44/12 only when C_oxidized_to_CO2_gross includes it; measured net exhaust receives no second subtraction. Require evidence for complete oxidation. Keep fossil/biogenic carbon separate; measure/justify each non-CO2 species and water release. Unexplained stock residual is not automatically air emission."
+      inputs:
+        - cp_operation
+        - cp_maintenance
+        - "carbon/species/stock records"
+      output: "direct E"
+      source_ids:
+        - ghg-product-2011
+    - id: waste_ledger
+      applies_to: "all inventory rows"
+      rule: "Generation=dispatch+closing_storage-opening_storage with paired transfers; measured dispatch is primary and is not changed again by this reconciliation. Dispatch D=B/Q is not treated mass. Separate destination, actually treated quantity and treatment supplier coverage; no automatic recycling credit."
+      inputs:
+        - cp_operation
+        - cp_maintenance
+        - cp_retirement
+        - "dispatch and storage"
+      output: "dispatch D; actual treated ledger"
+      source_ids:
+        - ghg-product-2011
+    - id: supplier_expansion
+      applies_to: "all inventory rows"
+      rule: "Use post-Q supplier expansion for native B: for disjoint purchased products P and owned actual-treatment services T, I_j=(B_j/R_j)*V_j/Q with finite positive native-compatible R_j and original configuration V_j. Inherited vectors use exactly one exclusive basis branch per burden. H_total is an already-expanded but UNNORMALIZED attributable total for exactly the same target inventory scope, duty-slot Q definition and observation/lifecycle mode; its reference is the whole target scope, not 1 vessel-h, and contribution is H_total/Q once. Alternatively K_ref is already expanded, attributed and normalized per 1 vessel-h of the verified matching target scope, stratum, Q definition and mode; contribution is K_ref unchanged, with no second Q division. Never enter the same burden in both branches. An inherited inventory on another supplier reference or scope must first undergo evidenced unit/reference conversion and disjoint responsibility attribution to the target scope, preserving its original denominator; unknown compatibility blocks use. Neither branch receives another supplier expansion or repeats completed attribution. Direct elementary E=B/Q. Final inventory I_total=sum_P I_j+sum_T I_j+sum_direct E+sum_inherited_total H_total/Q+sum_inherited_normalized K_ref. Exclude reference output and waste dispatch ledger; add no supplier-contained operation/treatment twice. Pending treatment scenario is separately tagged, replaced by actual, never mixed silently into observed totals."
+      inputs:
+        - cp_asset
+        - cp_operation
+        - cp_maintenance
+        - cp_retirement
+        - B
+        - R
+        - V
+        - H_total
+        - K_ref
+        - Q
+        - "inherited original reference and scope"
+      output: "I_total per vessel-h"
+      source_ids:
+        - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_scope
+      applies_to: "all strata"
+      requirement: "No unsupported proxy across passenger/freight, inland/marine/hovercraft or power configurations; retain technology evidence gaps"
+      evidence: "Original specification, contract, navigation/fitness and supplier scope"
+    - id: dq_identity
+      applies_to: "all inventory rows"
+      requirement: "Verify each selected flow and support chain before final dataset use; blank UUID is unresolved, not absent exchange"
+      evidence: "Direct official records and unit-conversion evidence"
+    - id: dq_coverage
+      applies_to: "all processes"
+      requirement: "Full component/stage/residue coverage, explicit absence and pending/scenario ledgers; no unexplained zero or universal life/mass factors"
+      evidence: "Coverage matrix, primary records, supplier inclusions/exclusions and uncertainty"
+validation_rules:
+  - rule_id: validate_q
+    applies_to: "reference output"
+    rule: "Require finite positive Q, one linked rental_output and complete equivalent strata/qualifiers. Verify duty-slot IDs, substitute/spare linkage, per-slot union and exclusive physical assignments; count genuine simultaneous independent vessels, reject duplicate substitute output and incompatible double commitments. Reject unresolved fulfillment, engine-h or tkm substitution"
+    source_ids:
+      - un-cpc3-2025
+      - ghg-product-2011
+  - rule_id: validate_conservation
+    applies_to: "all inventory rows"
+    rule: "Audit native B units, stage ownership, lot posting, phase and whole-history conservation, original R,V and exactly one Q division for unnormalized target totals. For each inherited vector verify original scope/reference, conversions and exclusive H_total/Q or already-normalized K_ref branch; forbid second division of K_ref and duplicate branches. Reconcile fuel-carbon, refrigerant and dispatch/treatment ledgers"
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_completeness
+    applies_to: "all processes"
+    rule: "Report performed/skipped checks and unresolved identity/evidence; a finite measurement checker cannot certify these lifecycle equations. Missing actual operation, future obligations, pollutants or treatment residues makes full-lifecycle completeness inconclusive. Do not delete a difficult stratum to pass."
+    source_ids:
+      - jrc-maritime-2022
+      - ghg-product-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Stratum-matched vessel availability or transparent provision/operation breakdown"
+  allowed_use: "Compatible Q and source-bound lifecycle mode with explicit actual/scenario coverage"
+  excluded_use: "Unqualified shipping tkm, comparison across incompatible strata, scientific approval or fully validated methodology claim"
+  required_metadata: "Qualifiers, Q/window, original asset phases, supplier references, inventory ownership, source versions and treatment route"
+  required_quality_disclosure: "Identity gaps, actual/prospective and pending treatment, uncovered strata/stages/pollutants, manual-review checks and uncertainty"
+  update_trigger: "Contract/fit configuration, fuel, route, supplier, capacity/life phase or actual maintenance/EOL evidence changes"
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC Ver.3.0 Explanatory Notes,30 June2025, PDF397–398, parent7311/leaf73115. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Classification inclusions/exclusions only; no inventory factors"
+  - id: "jrc-maritime-2022"
+    type: "official_guidance"
+    reference: "Istrate et al., Quantifying Emissions in the European Maritime Sector, EUR31050EN,JRC128870,2022, DOI10.2760/496363; PDF33–38,76–78. https://publications.jrc.ec.europa.eu/repository/bitstream/JRC128870/JRC128870_01.pdf"
+    used_for: "Bounded maritime LCA review: distinct functional objects, whole-vessel versus power-system stages, fuel supply versus combustion and port omissions; not rental/inland/hovercraft defaults or current law"
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "GHG Protocol, Product Life Cycle Accounting and Reporting Standard,2011, chapters6,7,9; PDF29–32,34–40,67–69. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Functional reference, attributable lifecycle and allocation principles for product GHG; not all-impact LCA proof or source-mandated rental equations. Equations here are authored accounting rules requiring foreground evidence."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:2fdd407f801f6a9270546303db43f8017caca188ff2620a267e7dab583cdf811"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6717"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6717
+          line: 56
+          column: 1
+        end:
+          offset: 9152
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified original vessel and support assets, opening stocks, prior burdens and current phase, contract and operation records |\n| starting_condition_role | Collection anchor, not an upstream cutoff |\n| product_classification_scope | UNSD73115 entire vessel rental class, qualified by functional strata |\n| recursive_input_rule | Subleased vessel rental uses compatible verified provider inventory once; replace matching capital/operations already contained, retain uncovered duties |\n| upstream_dataset_requirement | Supplier product inventories must declare original configuration, positive reference R, technology/geography/time, stages, fuel combustion and treatment contents |\n| disclosure | Declare observed-period, completed-life or prospective whole-life mode, use profile, source coverage, boundary ownership and remaining gaps |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| sb_lifecycle | all processes | Include hull, propulsion, batteries and support assets; raw material/manufacture, delivery/repositioning, actual propulsion/hotel/port duties, maintenance/refit and EOL. A supplier whole-vessel vector replaces its contained components; never add them again. Include actual towing/crew-service environmental inventories where attributable, not wages as a physical input. | jrc-maritime-2022; ghg-product-2011 |\n| sb_route | all strata | Unpowered vessels need evidenced absent onboard fuel plus actual towing, sanitation, port and maintenance. Preserve inland, hovercraft, sail, electric and alternative-fuel configurations. Add specific rows for actual motors, fuel cells, sails, composite hulls, urea, ballast treatment, scrubber washwater chemicals, zinc anodes, food/hotel supplies and hazardous substances when present; unlisted actual inputs or residues are gaps, not zero. | un-cpc3-2025; jrc-maritime-2022 |\n| sb_time | all processes | Observed-period accounts preserve pending lifetime maintenance/replacement/EOL obligations as separately tagged scenarios or explicit gaps, allocated across responsible lifetime beneficiaries. Completed-life uses realized totals; prospective mode uses evidenced assumptions and uncertainty. Do not dump retirement into the retirement-period Q. Replace prior scenario by actual or versioned delta, never add both. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 8
+              column: 1
+            end:
+              offset: 312
+              line: 8
+              column: 46
+          text: "# Vessel rental availability without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6717
+              line: 56
+              column: 1
+            end:
+              offset: 6738
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_70682"
+      family: "allocation"
+      span:
+        start:
+          offset: 70682
+          line: 1343
+          column: 1
+        end:
+          offset: 71926
+          line: 1350
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_disjoint | all inventory rows | Subdivide and direct-meter first. Direct/already-attributed B bypasses another share. For a positive shared native pool S, B=S×d_target/sum(d_all); all drivers finite nonnegative, complete, target bounded by total; denominator includes other products, failed work and idle capacity. Zero pool bypasses division; unknown positive denominator is unresolved. Disclose separate idle burden and justified redistribution, never silently remove it. Money/rent is not a physical allocator. | ghg-product-2011 |\n| allocation_capital | asset and lifetime obligations | Conserve original native capital quantity and original supplier vector. Use versioned restatement or conserved remaining fraction, never recompute entire historical life under new capacity and add old postings. Freeze residual and remaining-capacity denominator together for a phase, or update both consistently. Lifecycle obligations follow the responsible beneficiaries, including prior/current/remaining and idle, before Q normalization. No automatic recycling credit or financial depreciation factor. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 8
+              column: 1
+            end:
+              offset: 312
+              line: 8
+              column: 46
+          text: "# Vessel rental availability without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 70682
+              line: 1343
+              column: 1
+            end:
+              offset: 70722
+              line: 1343
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_93434"
+      family: "validation"
+      span:
+        start:
+          offset: 93434
+          line: 1400
+          column: 1
+        end:
+          offset: 94845
+          line: 1408
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_Q | reference output | Require finite positive Q, one linked rental_output and complete equivalent strata/qualifiers. Verify duty-slot IDs, substitute/spare linkage, per-slot union and exclusive physical assignments; count genuine simultaneous independent vessels, reject duplicate substitute output and incompatible double commitments. Reject unresolved fulfillment, engine-h or tkm substitution | un-cpc3-2025; ghg-product-2011 |\n| validate_conservation | all inventory rows | Audit native B units, stage ownership, lot posting, phase and whole-history conservation, original R,V and exactly one Q division for unnormalized target totals. For each inherited vector verify original scope/reference, conversions and exclusive H_total/Q or already-normalized K_ref branch; forbid second division of K_ref and duplicate branches. Reconcile fuel-carbon, refrigerant and dispatch/treatment ledgers | ghg-product-2011 |\n| validate_completeness | all processes | Report performed/skipped checks and unresolved identity/evidence; a finite measurement checker cannot certify these lifecycle equations. Missing actual operation, future obligations, pollutants or treatment residues makes full-lifecycle completeness inconclusive. Do not delete a difficult stratum to pass. | jrc-maritime-2022; ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 8
+              column: 1
+            end:
+              offset: 312
+              line: 8
+              column: 46
+          text: "# Vessel rental availability without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 93434
+              line: 1400
+              column: 1
+            end:
+              offset: 93456
+              line: 1400
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_lifecycle"
+      identity_kind: "explicit"
+      unit_id: "normative_6717"
+      source_span:
+        start:
+          offset: 7741
+          line: 71
+          column: 1
+        end:
+          offset: 8183
+          line: 71
+          column: 443
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_route"
+      identity_kind: "explicit"
+      unit_id: "normative_6717"
+      source_span:
+        start:
+          offset: 8184
+          line: 72
+          column: 1
+        end:
+          offset: 8688
+          line: 72
+          column: 505
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_time"
+      identity_kind: "explicit"
+      unit_id: "normative_6717"
+      source_span:
+        start:
+          offset: 8689
+          line: 73
+          column: 1
+        end:
+          offset: 9150
+          line: 73
+          column: 462
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_disjoint"
+      identity_kind: "explicit"
+      unit_id: "normative_70682"
+      source_span:
+        start:
+          offset: 70795
+          line: 1347
+          column: 1
+        end:
+          offset: 71342
+          line: 1347
+          column: 548
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_capital"
+      identity_kind: "explicit"
+      unit_id: "normative_70682"
+      source_span:
+        start:
+          offset: 71343
+          line: 1348
+          column: 1
+        end:
+          offset: 71924
+          line: 1348
+          column: 582
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_q"
+      identity_kind: "explicit"
+      unit_id: "normative_93434"
+      source_span:
+        start:
+          offset: 93529
+          line: 1404
+          column: 1
+        end:
+          offset: 93971
+          line: 1404
+          column: 443
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_93434"
+      source_span:
+        start:
+          offset: 93972
+          line: 1405
+          column: 1
+        end:
+          offset: 94454
+          line: 1405
+          column: 483
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_93434"
+      source_span:
+        start:
+          offset: 94455
+          line: 1406
+          column: 1
+        end:
+          offset: 94843
+          line: 1406
+          column: 389
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6717"
+      source_span:
+        start:
+          offset: 6717
+          line: 56
+          column: 1
+        end:
+          offset: 6738
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6717"
+      source_span:
+        start:
+          offset: 6766
+          line: 60
+          column: 1
+        end:
+          offset: 7668
+          line: 67
+          column: 157
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_70682"
+      source_span:
+        start:
+          offset: 70682
+          line: 1343
+          column: 1
+        end:
+          offset: 70722
+          line: 1343
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_93434"
+      source_span:
+        start:
+          offset: 93434
+          line: 1400
+          column: 1
+        end:
+          offset: 93456
+          line: 1400
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:2fdd407f801f6a9270546303db43f8017caca188ff2620a267e7dab583cdf811"
+  generated_content_sha256: "sha256:32529a1dd65860e2403231d50dede6073a3fa95ce53b28126217df45396d5338"

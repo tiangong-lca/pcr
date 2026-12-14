@@ -1,10 +1,2718 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "73210"
-  title: "Leasing or rental services concerning televisions, radios, video cassette recorders and related equipment and accessories"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.leasing-or-rental-services-without-operator.leasing-or-rental-services-concerning-televisions-radios-video-cassette-recorders-and-r-c43d84fa"
+  classification_refs: "CPC 3.0:73210"
+  covered_products: "Home AV equipment and pre-recorded audio media/accessories across brands; all functional strata in section 1"
+  excluded_products: "Pre-recorded video/game media (73220); commercial telecom equipment; financial leases; standalone sale, repair, broadcast/streaming outputs"
+  representative_product: "One declared functional rental duty, not one fixed brand, model or technology"
+  production_route: "Owned or evidenced purchased-subrental supply with actual assets, qualified availability, operation/repair and fates"
+  market_state: "Operational home entertainment equipment or playable physical audio media made available without transfer of ownership"
+functional_unit:
+  what: "Fulfilled availability of one explicitly specified home-entertainment function or physical-audio-content duty"
+  how_much: "One qualified duty for one elapsed hour; separate same-stratum denominator Q, not viewing hours or number of contracts"
+  how_well: "Declared compatible configuration, actual capability and acceptance quality; display size/resolution/luminance, acoustic reproduction/recording specifications, broadcast standard or media title/format/playability as applicable"
+  how_long_or_cycle: "3600 elapsed seconds within the stated half-open observation window; trace actual time zone and UTC endpoints; no fixed-month/year duration"
+  reference_flow_link: "rental_output"
+system_boundary:
+  rules:
+    - rule_id: b_lifecycle
+      applies_to: "all processes"
+      rule: "Include manufacture of rented equipment, media and necessary accessories, support assets, delivery/returns, cleaning/testing, repairs, actual operation, attributable support and retirement. Preserve full-life responsibility across owners/users; a used asset is not automatically burden-free. The PCR explicitly includes capital although the cited product-GHG standard does not require all such non-attributable flows."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: b_use
+      applies_to: "operation"
+      rule: "Include actual electricity and other evidenced physical use necessary for the qualified rental function wherever paid by lessor or lessee, with measured/surveyed use modes and scenario limits. Do not infer all customer household electricity, broadband, content viewing, travel or independent purchases are caused by rental. Add specific service/activity rows for actual incremental attributable participant activity and mark unresolved quantities."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: b_overlap
+      applies_to: "all inventory rows"
+      rule: "Supplier reference R must be finite, positive and unit/configuration compatible. Choose one owner for each manufacture, use, repair, transport, treatment and residue boundary; disaggregate only uncovered portions. Whole-asset supplier vectors retain original asset size/reference, never the attributed slice as R. No duplicate component inventories, supplier-contained electricity, fuel, empty travel, emissions or treatment."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: b_future
+      applies_to: "capital; repair; retirement"
+      rule: "Declare observed period, completed whole life or prospective full life. Future maintenance/replacement/retirement obligations require evidenced quantities/scenarios and uncertainty or explicit gaps. Allocate native lifetime obligations to all responsible beneficiaries with compatible lifetime capacity before matching period Q; do not load all retirement into retirement-year customers. Replace a prior scenario with actual outcome or a conserved versioned delta, never add both."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: b_routes
+      applies_to: "retirement"
+      rule: "Treatment cards are conditional authored candidates, not proof of route occurrence or current technology availability. Match actual feed, moisture, coating, polymer, additives, lamp state and component-removal cut. Cover all actual recovered fractions and downstream rejects, slag/dust, ash/APC residues, wastewater and sludge within supplier scope or separate exact cards/gaps. Dispatch does not establish actual treatment. No automatic recycling credit or unverified hazardous release assumption."
+      source_ids:
+        - jrc-displays-2020
+boundary_abstraction:
+  declared_starting_condition: "Traceable original equipment/media and support-asset manufacture references, used-asset prior postings, actual service procurement and the observed duty window"
+  starting_condition_role: "Foreground service inventory with explicitly included full-life asset and obligation shares"
+  product_classification_scope: "Home entertainment equipment and pre-recorded audio scope in UNSD CPC 73210 parent/leaf and adjacent exclusions"
+  recursive_input_rule: "Purchased same-category subrental is one separately evidenced supplier service at compatible R; do not recursively recreate its included owned manufacture or claim zero upstream burden"
+  upstream_dataset_requirement: "Verified supplier scope/configuration, original physical R>0, manufacture/use/treatment cut, attribution basis and evidence; absent data remain gaps"
+  disclosure: "Function strata, observation/lifetime/scenario distinction, Q, actual use responsibility, capital phases/idle, uncovered participant support, technologies and pending fates"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fulfilled home-entertainment rental duty-hour package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "functional stratum and promised duty composition"
+    - "asset/media identifiers and actual technology/material/chemistry"
+    - "performance and quality acceptance including content/format where relevant"
+    - "fulfilled availability intervals and physical conflict/replacement records"
+    - "observation window time zone endpoints and elapsed calendar convention"
+    - "owned versus purchased subrental slices and supplier boundary"
+    - "actual powered use modes and user responsibility"
+    - "asset original reference capacity phases postings and idle capacity"
+    - "period versus completed-life/prospective-life boundary and obligations"
+    - "repair replacement packaging transport and actual end-of-life route"
+reference_flows:
+  []
+measurement_rules:
+  - id: duty_measure
+    applies_to: "rental_output"
+    required_property_ref:
+      name: "Qualified duration and package count"
+      uuid: ""
+    required_unit: "s; Item(s)"
+    rule: "Q=sum_s union(fulfilled qualified intervals for duty s)/ (3600 s/package). Clip actual endpoints and union replacements for each promised duty; count distinct simultaneous multi-asset duties only when each has independent physical capability. No zero or unknown Q normalization."
+  - id: energy_measure
+    applies_to: "op_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Meter kWh*3.6=MJ; measured W times seconds /3600000=kWh. Sum actual disjoint device-state durations and support pools before attribution. No nominal operating-hour default."
+  - id: native_units
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Original native exchange dimensions"
+      uuid: ""
+    required_unit: "Item(s); kg; h; t km; vehicle km"
+    rule: "Counts, media rental periods, repair events, mass and distance are not interchangeable. Measure native original asset quantities, shipments and actual feeds; convert only with observed dimensions and compatible supplier R."
+process_map:
+  - id: capital
+    name: "Owned equipment, media and support capital"
+    inclusion: "required"
+    inclusion_condition: "Always assess owned assets; if none demonstrate purchased-only supply"
+    role: "Owned equipment, media and support capital"
+    quantitative_reference: "native original asset quantities and phased capacity"
+  - id: service
+    name: "Contracted availability and purchased support"
+    inclusion: "required"
+    inclusion_condition: "All fulfilled and unsuccessful promised duties"
+    role: "Contracted availability and purchased support"
+    quantitative_reference: "Q qualified duty-hour packages; native purchased service"
+  - id: operation
+    name: "Operation, cleaning, packaging and administration"
+    inclusion: "required"
+    inclusion_condition: "Collect actual activity or evidenced absence by row"
+    role: "Operation, cleaning, packaging and administration"
+    quantitative_reference: "native MJ or kg"
+  - id: repair
+    name: "Component replacement"
+    inclusion: "conditional"
+    inclusion_condition: "Actual replacement or prospective obligation"
+    role: "Component replacement"
+    quantitative_reference: "native items by configuration"
+  - id: logistics
+    name: "Delivery, collection and empty repositioning"
+    inclusion: "conditional"
+    inclusion_condition: "Actual attributable movement"
+    role: "Delivery, collection and empty repositioning"
+    quantitative_reference: "loaded t km separate from empty vehicle km"
+  - id: retirement
+    name: "Waste custody and actual treatment"
+    inclusion: "required"
+    inclusion_condition: "Assess actual and future asset/media/consumable fates; document absence/pending"
+    role: "Waste custody and actual treatment"
+    quantitative_reference: "kg dispatched separate from compatible kg actually treated"
+process_inventory:
+  - id: capital
+    label: "Owned equipment, media and support capital"
+    inputs:
+      product:
+        - row_id: asset_led_tv
+          role: "LED-backlit LCD television"
+          name: "LED-backlit LCD television"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package LED-backlit LCD display duty; record panel size/resolution, luminance and power modes"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - jrc-displays-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_led_tv)"
+                upper: "max(H_asset_led_tv)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_led_tv"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_oled_tv
+          role: "OLED television"
+          name: "OLED television"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package OLED display duty; distinguish panel construction and ageing"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - jrc-displays-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_oled_tv)"
+                upper: "max(H_asset_oled_tv)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_oled_tv"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_crt_tv
+          role: "CRT television"
+          name: "CRT television"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package CRT display duty; retain leaded glass and actual hazardous components"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - jrc-displays-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_crt_tv)"
+                upper: "max(H_asset_crt_tv)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_crt_tv"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_ccfl_tv
+          role: "CCFL-backlit LCD television"
+          name: "CCFL-backlit LCD television"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package CCFL display duty; identify lamp mercury and intact/broken state"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - jrc-displays-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_ccfl_tv)"
+                upper: "max(H_asset_ccfl_tv)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_ccfl_tv"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_amplifier
+          role: "Stereo audio amplifier"
+          name: "Stereo audio amplifier"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Home stereo amplification duty; record output specification and loading"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_amplifier)"
+                upper: "max(H_asset_amplifier)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_amplifier"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_speaker
+          role: "Passive loudspeaker"
+          name: "Passive loudspeaker"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Passive acoustic reproduction duty; active speakers need a separate configuration-specific card"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_speaker)"
+                upper: "max(H_asset_speaker)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_speaker"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_radio
+          role: "Home radio receiver"
+          name: "Home radio receiver"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Broadcast audio reception duty; record reception standard and powered configuration"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_radio)"
+                upper: "max(H_asset_radio)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_radio"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_tape_deck
+          role: "Home audio cassette deck"
+          name: "Home audio cassette deck"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Audio cassette reproduction/recording duty; disclose actual mechanism"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_tape_deck)"
+                upper: "max(H_asset_tape_deck)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_tape_deck"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_vcr
+          role: "Home video cassette recorder"
+          name: "Home video cassette recorder"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Video cassette playback/recording equipment duty; rented pre-recorded video content is outside this category"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_vcr)"
+                upper: "max(H_asset_vcr)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_vcr"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_cd_player
+          role: "Home audio compact-disc player"
+          name: "Home audio compact-disc player"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Audio compact-disc playback duty; other similar players remain in scope with specific additional cards"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_cd_player)"
+                upper: "max(H_asset_cd_player)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_cd_player"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_turntable
+          role: "Phonograph record player"
+          name: "Phonograph record player"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Audio record reproduction duty; record drive/pickup configuration"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_turntable)"
+                upper: "max(H_asset_turntable)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_turntable"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_vinyl_record
+          role: "Pre-recorded PVC audio phonograph record"
+          name: "Pre-recorded PVC audio phonograph record"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Audio-content physical-media availability duty; verify actual substrate, title, duration and condition"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_vinyl_record)"
+                upper: "max(H_asset_vinyl_record)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_vinyl_record"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_audio_cassette
+          role: "Pre-recorded PET-backed audio cassette"
+          name: "Pre-recorded PET-backed audio cassette"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Audio-content physical-media availability duty; record tape coating, case and spool scope"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_audio_cassette)"
+                upper: "max(H_asset_audio_cassette)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_audio_cassette"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_audio_cd
+          role: "Pre-recorded polycarbonate audio compact disc"
+          name: "Pre-recorded polycarbonate audio compact disc"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Audio-content physical-media availability duty; record coating and case scope; video/game discs are separate"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_audio_cd)"
+                upper: "max(H_asset_audio_cd)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_audio_cd"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_remote
+          role: "Infrared remote control"
+          name: "Infrared remote control"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Accessory necessary to the declared main duty; no extra duty output when bundled"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_remote)"
+                upper: "max(H_asset_remote)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_remote"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_cable
+          role: "Insulated copper audio interconnect cable"
+          name: "Insulated copper audio interconnect cable"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Accessory for the declared system; count original length/configuration consistently"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_cable)"
+                upper: "max(H_asset_cable)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_cable"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_warehouse
+          role: "Rental-equipment warehouse building"
+          name: "Rental-equipment warehouse building"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Owned storage/support building; original building reference and actual occupied/idle capacity"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_warehouse)"
+                upper: "max(H_asset_warehouse)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_warehouse"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: asset_computer
+          role: "Rental-administration desktop computer"
+          name: "Rental-administration desktop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_capital, apply phase_capital to original native N0 and evidenced phase drivers; native attributable B -> normalize_once B/Q -> supplier_expansion once at original compatible R. No life, mass or utilisation default. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Owned administration hardware; distinguish other clients and idle capacity"
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_asset_computer)"
+                upper: "max(H_asset_computer)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for asset_computer"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: service
+    label: "Contracted availability and purchased support"
+    inputs:
+      product:
+        - row_id: subrental_tv
+          role: "LED-backlit LCD television subrental service"
+          name: "LED-backlit LCD television subrental service"
+          flow_type: "product"
+          property_unit: "Duration / h"
+          description: "Mandatory quantity derivation: From cp_service, independently collect accepted native service hours/events, subdivide duties then native_attribution only if shared; B -> normalize_once B/Q -> supplier_expansion once at compatible service R. No owned-capital amortisation. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Only externally purchased LCD television rental hours; other subrental functions require independent specific rows. Mutually exclusive with owned manufacture for the same duty slice."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_service
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_subrental_tv)"
+                upper: "max(H_subrental_tv)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for subrental_tv"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: outsourced_repair
+          role: "Stereo amplifier repair service"
+          name: "Stereo amplifier repair service"
+          flow_type: "product"
+          property_unit: "Repair event count / repair event"
+          description: "Mandatory quantity derivation: From cp_service, independently collect accepted native service hours/events, subdivide duties then native_attribution only if shared; B -> normalize_once B/Q -> supplier_expansion once at compatible service R. No owned-capital amortisation. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Only purchased amplifier repair events with an evidenced positive supplier reference and specified repair content. For other outsourced equipment repairs add specific cards."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_service
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_outsourced_repair)"
+                upper: "max(H_outsourced_repair)"
+                unit: "repair event"
+                basis: "Per reference flow, independently screened by qa_matched_records for outsourced_repair"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: rental_output
+          role: "Fulfilled home-entertainment rental duty-hour package"
+          name: "Fulfilled home-entertainment rental duty-hour package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: 1 Item(s) of the defined one-duty-hour package; Q comes from duty_hours and cp_service. Reference output is excluded from purchased/treatment inventory expansion. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package One defined function at qualified performance, physically available for one elapsed hour. Reference output is not a purchased exchange."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_service
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+  - id: operation
+    label: "Operation, cleaning, packaging and administration"
+    inputs:
+      product:
+        - row_id: op_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Mandatory quantity derivation: From cp_operation, collect this exact native quantity, convert units, apply disjoint native_attribution only when shared; attributable B -> normalize_once B/Q -> supplier_expansion once. Already-attributed quantities bypass another share. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Actual device on/standby/off, testing, storage and attributable administration electricity; preserve separate meters and state durations. Exclude supplier-contained power."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_op_electricity)"
+                upper: "max(H_op_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for op_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_operation, collect this exact native quantity, convert units, apply disjoint native_attribution only when shared; attributable B -> normalize_once B/Q -> supplier_expansion once. Already-attributed quantities bypass another share. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Only actual cleaning water crossing this boundary; cleaning wastewater is separate."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water)"
+                upper: "max(H_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: isopropanol
+          role: "Isopropyl alcohol"
+          name: "Isopropyl alcohol"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_operation, collect this exact native quantity, convert units, apply disjoint native_attribution only when shared; attributable B -> normalize_once B/Q -> supplier_expansion once. Already-attributed quantities bypass another share. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Only actual cleaning consumption and irreversible loss/discard from previously unposted lots; record composition and avoid treating solvent waste as air emission."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_isopropanol)"
+                upper: "max(H_isopropanol)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for isopropanol"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cloth
+          role: "Polyester microfibre cleaning cloth"
+          name: "Polyester microfibre cleaning cloth"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_reusable, original dry/conditioned native mass M0_kg and a conserved residual/capacity phase give reusable_mass B_kg=M0_kg*f_r*d_r/C_r; bypass consumable issue and any second native_attribution. Then normalize_once B_kg/Q -> supplier_expansion once at the original compatible mass reference R_kg. This is manufacture-burden-equivalent kg, not mass physically consumed at each issue; physical loss/retirement is tracked separately. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Reusable cleaning cloth; burden follows evidenced service capacity, actual replacement and final fate."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reusable
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cloth)"
+                upper: "max(H_cloth)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for cloth"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: carton
+          role: "Corrugated cardboard carton"
+          name: "Corrugated cardboard carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_reusable, original dry/conditioned native mass M0_kg and a conserved residual/capacity phase give reusable_mass B_kg=M0_kg*f_r*d_r/C_r; bypass consumable issue and any second native_attribution. Then normalize_once B_kg/Q -> supplier_expansion once at the original compatible mass reference R_kg. This is manufacture-burden-equivalent kg, not mass physically consumed at each issue; physical loss/retirement is tracked separately. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Trace original carton manufacture mass through repeated use; a real replacement opens a new original-mass lot, not a repurchase at each issue. Physical loss/retirement and its fate remain separate from manufacture-burden allocation."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reusable
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_carton)"
+                upper: "max(H_carton)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for carton"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: film
+          role: "Low-density polyethylene wrapping film"
+          name: "Low-density polyethylene wrapping film"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_operation, collect this exact native quantity, convert units, apply disjoint native_attribution only when shared; attributable B -> normalize_once B/Q -> supplier_expansion once. Already-attributed quantities bypass another share. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Actual film consumed or irreversibly lost; separate stock and return lots."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_film)"
+                upper: "max(H_film)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for film"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: ipa_air
+          role: "Isopropyl alcohol, emission to air"
+          name: "Isopropyl alcohol, emission to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_operation, independently evidenced attributable elementary mass E -> normalize_once E/Q only; no product/treatment supplier expansion and no unexplained residual as air. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Only independently evidenced solvent evaporated across the foreground air boundary; collected solution and unexplained balance residual are not emissions."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_ipa_air)"
+                upper: "max(H_ipa_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for ipa_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: repair
+    label: "Component replacement"
+    inputs:
+      product:
+        - row_id: panel
+          role: "LED-backlit LCD replacement panel assembly"
+          name: "LED-backlit LCD replacement panel assembly"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_repair, collect this exact native quantity, convert units, apply disjoint native_attribution only when shared; attributable B -> normalize_once B/Q -> supplier_expansion once. Already-attributed quantities bypass another share. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Matched replacement assembly only; no whole-television repurchase for the same repair."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_repair
+              source_ids:
+                - jrc-displays-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_panel)"
+                upper: "max(H_panel)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for panel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: power_board
+          role: "Television replacement power circuit board"
+          name: "Television replacement power circuit board"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_repair, collect this exact native quantity, convert units, apply disjoint native_attribution only when shared; attributable B -> normalize_once B/Q -> supplier_expansion once. Already-attributed quantities bypass another share. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Actual compatible board replacement; supplier assembly includes embedded components."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_repair
+              source_ids:
+                - jrc-displays-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_power_board)"
+                upper: "max(H_power_board)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for power_board"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: main_board
+          role: "Television replacement main circuit board"
+          name: "Television replacement main circuit board"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_repair, collect this exact native quantity, convert units, apply disjoint native_attribution only when shared; attributable B -> normalize_once B/Q -> supplier_expansion once. Already-attributed quantities bypass another share. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Actual main-board replacement; configuration and supplier scope required."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_repair
+              source_ids:
+                - jrc-displays-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_main_board)"
+                upper: "max(H_main_board)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for main_board"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: belt
+          role: "Rubber audio-tape drive belt"
+          name: "Rubber audio-tape drive belt"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_repair, collect this exact native quantity, convert units, apply disjoint native_attribution only when shared; attributable B -> normalize_once B/Q -> supplier_expansion once. Already-attributed quantities bypass another share. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Actual tape-mechanism repair; identify elastomer and dimensions."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_repair
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_belt)"
+                upper: "max(H_belt)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for belt"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: pickup
+          role: "Audio compact-disc optical pickup assembly"
+          name: "Audio compact-disc optical pickup assembly"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_repair, collect this exact native quantity, convert units, apply disjoint native_attribution only when shared; attributable B -> normalize_once B/Q -> supplier_expansion once. Already-attributed quantities bypass another share. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Actual compatible CD-player repair."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_repair
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_pickup)"
+                upper: "max(H_pickup)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for pickup"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: alkaline_cell
+          role: "Alkaline zinc-manganese dioxide cell"
+          name: "Alkaline zinc-manganese dioxide cell"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Mandatory quantity derivation: From cp_repair, collect this exact native quantity, convert units, apply disjoint native_attribution only when shared; attributable B -> normalize_once B/Q -> supplier_expansion once. Already-attributed quantities bypass another share. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Actual remote/radio consumable cell; chemistry and casing scope; not a lithium-ion substitute."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_repair
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_alkaline_cell)"
+                upper: "max(H_alkaline_cell)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for alkaline_cell"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: logistics
+    label: "Delivery, collection and empty repositioning"
+    inputs:
+      product:
+        - row_id: loaded_freight
+          role: "Road freight transport of rental equipment"
+          name: "Road freight transport of rental equipment"
+          flow_type: "product"
+          property_unit: "Goods transport (mass*distance) / t km"
+          description: "Mandatory quantity derivation: From cp_logistics, apply freight_separation in this card's native unit; already trip-attributed quantities bypass another share; native B -> normalize_once B/Q -> supplier_expansion once. Do not add supplier-contained empty travel. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Purchased loaded freight; record shipment mass excluding vehicle and segment distance. Declare whether supplier covers empty return."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_loaded_freight)"
+                upper: "max(H_loaded_freight)"
+                unit: "t km"
+                basis: "Per reference flow, independently screened by qa_matched_records for loaded_freight"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: empty_van
+          role: "Empty light-van repositioning service"
+          name: "Empty light-van repositioning service"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle km"
+          description: "Mandatory quantity derivation: From cp_logistics, apply freight_separation in this card's native unit; already trip-attributed quantities bypass another share; native B -> normalize_once B/Q -> supplier_expansion once. Do not add supplier-contained empty travel. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Only actual empty van legs outside freight-supplier scope; compatible distance supplier required. No loaded mass multiplier."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_empty_van)"
+                upper: "max(H_empty_van)"
+                unit: "vehicle km"
+                basis: "Per reference flow, independently screened by qa_matched_records for empty_van"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: retirement
+    label: "Waste custody and actual treatment"
+    inputs:
+      product:
+        - row_id: treat_lcd
+          role: "Manual dismantling and depollution service for waste LED-backlit LCD television"
+          name: "Manual dismantling and depollution service for waste LED-backlit LCD television"
+          flow_type: "product"
+          property_unit: "Mass / kg feed treated"
+          description: "Mandatory quantity derivation: From cp_retirement, use actual compatible kg feed treated; separate scenarios/pending, and replacement of previous scenario. Apply disjoint obligation attribution -> native B -> normalize_once B/Q -> supplier_expansion once. Close technology-specific residues without another supplier expansion of already-contained fate. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Authored conditional technology candidate for waste_lcd_tv; actual route evidence is mandatory, not established by the historical source. Whole weighed LED LCD television before dismantling; supplier closure includes panel, PCB, polymers, metals and actual residues."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-displays-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_lcd)"
+                upper: "max(H_treat_lcd)"
+                unit: "kg feed treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_lcd"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_ccfl
+          role: "Mercury-lamp removal and dismantling service for waste CCFL LCD television"
+          name: "Mercury-lamp removal and dismantling service for waste CCFL LCD television"
+          flow_type: "product"
+          property_unit: "Mass / kg feed treated"
+          description: "Mandatory quantity derivation: From cp_retirement, use actual compatible kg feed treated; separate scenarios/pending, and replacement of previous scenario. Apply disjoint obligation attribution -> native B -> normalize_once B/Q -> supplier_expansion once. Close technology-specific residues without another supplier expansion of already-contained fate. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Authored conditional technology candidate for waste_ccfl_tv; actual route evidence is mandatory, not established by the historical source. Whole CCFL television with intact/broken lamp evidence; mercury lamp recovery/residual closure must be explicit."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-displays-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_ccfl)"
+                upper: "max(H_treat_ccfl)"
+                unit: "kg feed treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_ccfl"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_crt
+          role: "CRT separation and depollution service for waste CRT television"
+          name: "CRT separation and depollution service for waste CRT television"
+          flow_type: "product"
+          property_unit: "Mass / kg feed treated"
+          description: "Mandatory quantity derivation: From cp_retirement, use actual compatible kg feed treated; separate scenarios/pending, and replacement of previous scenario. Apply disjoint obligation attribution -> native B -> normalize_once B/Q -> supplier_expansion once. Close technology-specific residues without another supplier expansion of already-contained fate. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Authored conditional technology candidate for waste_crt_tv; actual route evidence is mandatory, not established by the historical source. Whole CRT television; separate panel/funnel leaded glass, phosphor dust and PCB; verify downstream glass route and hazardous residue closure."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-displays-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_crt)"
+                upper: "max(H_treat_crt)"
+                unit: "kg feed treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_crt"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_amp
+          role: "Manual dismantling service for waste stereo amplifier"
+          name: "Manual dismantling service for waste stereo amplifier"
+          flow_type: "product"
+          property_unit: "Mass / kg feed treated"
+          description: "Mandatory quantity derivation: From cp_retirement, use actual compatible kg feed treated; separate scenarios/pending, and replacement of previous scenario. Apply disjoint obligation attribution -> native B -> normalize_once B/Q -> supplier_expansion once. Close technology-specific residues without another supplier expansion of already-contained fate. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Authored conditional technology candidate for waste_amplifier; actual route evidence is mandatory, not established by the historical source. Actual amplifier feed with transformer, PCB and casing inventory; copper/metal/plastic fractions and unrecovered residue remain assigned."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_amp)"
+                upper: "max(H_treat_amp)"
+                unit: "kg feed treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_amp"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_vcr
+          role: "Manual dismantling service for waste home VCR"
+          name: "Manual dismantling service for waste home VCR"
+          flow_type: "product"
+          property_unit: "Mass / kg feed treated"
+          description: "Mandatory quantity derivation: From cp_retirement, use actual compatible kg feed treated; separate scenarios/pending, and replacement of previous scenario. Apply disjoint obligation attribution -> native B -> normalize_once B/Q -> supplier_expansion once. Close technology-specific residues without another supplier expansion of already-contained fate. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Authored conditional technology candidate for waste_vcr; actual route evidence is mandatory, not established by the historical source. Actual VCR feed; motor, tape transport, PCB and casing with downstream residues."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_vcr)"
+                upper: "max(H_treat_vcr)"
+                unit: "kg feed treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_vcr"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_vinyl
+          role: "Mechanical material-recovery service for waste PVC phonograph record"
+          name: "Mechanical material-recovery service for waste PVC phonograph record"
+          flow_type: "product"
+          property_unit: "Mass / kg feed treated"
+          description: "Mandatory quantity derivation: From cp_retirement, use actual compatible kg feed treated; separate scenarios/pending, and replacement of previous scenario. Apply disjoint obligation attribution -> native B -> normalize_once B/Q -> supplier_expansion once. Close technology-specific residues without another supplier expansion of already-contained fate. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Authored conditional technology candidate for waste_vinyl; actual route evidence is mandatory, not established by the historical source. Verified PVC disc without separately removed sleeve; actual grinding/sorting and compatible additives; contaminants/rejects require a downstream owner."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_vinyl)"
+                upper: "max(H_treat_vinyl)"
+                unit: "kg feed treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_vinyl"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_cd
+          role: "Mechanical separation and polymer-recovery service for waste audio CD"
+          name: "Mechanical separation and polymer-recovery service for waste audio CD"
+          flow_type: "product"
+          property_unit: "Mass / kg feed treated"
+          description: "Mandatory quantity derivation: From cp_retirement, use actual compatible kg feed treated; separate scenarios/pending, and replacement of previous scenario. Apply disjoint obligation attribution -> native B -> normalize_once B/Q -> supplier_expansion once. Close technology-specific residues without another supplier expansion of already-contained fate. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Authored conditional technology candidate for waste_audio_cd; actual route evidence is mandatory, not established by the historical source. Polycarbonate audio CD with measured coating and label scope, case excluded when separately posted; actual delamination/sorting residues."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_cd)"
+                upper: "max(H_treat_cd)"
+                unit: "kg feed treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_cd"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_tape
+          role: "Controlled incineration service for waste PET audio tape"
+          name: "Controlled incineration service for waste PET audio tape"
+          flow_type: "product"
+          property_unit: "Mass / kg feed treated"
+          description: "Mandatory quantity derivation: From cp_retirement, use actual compatible kg feed treated; separate scenarios/pending, and replacement of previous scenario. Apply disjoint obligation attribution -> native B -> normalize_once B/Q -> supplier_expansion once. Close technology-specific residues without another supplier expansion of already-contained fate. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Authored conditional technology candidate for waste_cassette; actual route evidence is mandatory, not established by the historical source. PET tape fraction after documented case/spool removal; metal coating and moisture measured; case/spool and ash/APC residue closure required. Whole cassette cannot use tape-only reference."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_tape)"
+                upper: "max(H_treat_tape)"
+                unit: "kg feed treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_tape"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_pcb
+          role: "Copper-smelter recovery service for waste television PCB"
+          name: "Copper-smelter recovery service for waste television PCB"
+          flow_type: "product"
+          property_unit: "Mass / kg feed treated"
+          description: "Mandatory quantity derivation: From cp_retirement, use actual compatible kg feed treated; separate scenarios/pending, and replacement of previous scenario. Apply disjoint obligation attribution -> native B -> normalize_once B/Q -> supplier_expansion once. Close technology-specific residues without another supplier expansion of already-contained fate. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Authored conditional technology candidate for waste_pcb; actual route evidence is mandatory, not established by the historical source. Removed measured television PCB accepted by actual copper-smelter route; metallic fractions, slag, dust and offgas treatment are supplier-owned or explicit gaps."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - jrc-displays-2020
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_pcb)"
+                upper: "max(H_treat_pcb)"
+                unit: "kg feed treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_pcb"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_alkaline
+          role: "Mechanical and hydrometallurgical recovery service for waste alkaline cell"
+          name: "Mechanical and hydrometallurgical recovery service for waste alkaline cell"
+          flow_type: "product"
+          property_unit: "Mass / kg feed treated"
+          description: "Mandatory quantity derivation: From cp_retirement, use actual compatible kg feed treated; separate scenarios/pending, and replacement of previous scenario. Apply disjoint obligation attribution -> native B -> normalize_once B/Q -> supplier_expansion once. Close technology-specific residues without another supplier expansion of already-contained fate. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Authored conditional technology candidate for waste_alkaline; actual route evidence is mandatory, not established by the historical source. Actual alkaline Zn/MnO2 cell, not lithium-ion; verify plant acceptance, electrolyte wastewater, filter cake and metal output closure."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_alkaline)"
+                upper: "max(H_treat_alkaline)"
+                unit: "kg feed treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_alkaline"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_carton
+          role: "Pulping-recycling service for waste corrugated carton"
+          name: "Pulping-recycling service for waste corrugated carton"
+          flow_type: "product"
+          property_unit: "Mass / kg feed treated"
+          description: "Mandatory quantity derivation: From cp_retirement, use actual compatible kg feed treated; separate scenarios/pending, and replacement of previous scenario. Apply disjoint obligation attribution -> native B -> normalize_once B/Q -> supplier_expansion once. Close technology-specific residues without another supplier expansion of already-contained fate. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Authored conditional technology candidate for waste_carton; actual route evidence is mandatory, not established by the historical source. Actual moisture/contamination and accepted paper fraction; rejects/sludge fate covered."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_carton)"
+                upper: "max(H_treat_carton)"
+                unit: "kg feed treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_carton"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_film
+          role: "Mechanical recycling service for waste LDPE film"
+          name: "Mechanical recycling service for waste LDPE film"
+          flow_type: "product"
+          property_unit: "Mass / kg feed treated"
+          description: "Mandatory quantity derivation: From cp_retirement, use actual compatible kg feed treated; separate scenarios/pending, and replacement of previous scenario. Apply disjoint obligation attribution -> native B -> normalize_once B/Q -> supplier_expansion once. Close technology-specific residues without another supplier expansion of already-contained fate. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Authored conditional technology candidate for waste_film; actual route evidence is mandatory, not established by the historical source. Actual single-polymer LDPE film after sorting, contamination/moisture recorded; washing wastewater/reject closure."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_film)"
+                upper: "max(H_treat_film)"
+                unit: "kg feed treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_film"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_solvent
+          role: "Controlled incineration service for waste isopropyl-alcohol solution"
+          name: "Controlled incineration service for waste isopropyl-alcohol solution"
+          flow_type: "product"
+          property_unit: "Mass / kg feed treated"
+          description: "Mandatory quantity derivation: From cp_retirement, use actual compatible kg feed treated; separate scenarios/pending, and replacement of previous scenario. Apply disjoint obligation attribution -> native B -> normalize_once B/Q -> supplier_expansion once. Close technology-specific residues without another supplier expansion of already-contained fate. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Authored conditional technology candidate for waste_solvent; actual route evidence is mandatory, not established by the historical source. Actual collected non-air solvent solution with water content; plant acceptance, combustion/offgas/ash/APC scope closed."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_solvent)"
+                upper: "max(H_treat_solvent)"
+                unit: "kg feed treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_solvent"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: treat_water
+          role: "Activated-sludge treatment with secondary clarification service for cleaning wastewater"
+          name: "Activated-sludge treatment with secondary clarification service for cleaning wastewater"
+          flow_type: "product"
+          property_unit: "Mass / kg feed treated"
+          description: "Mandatory quantity derivation: From cp_retirement, use actual compatible kg feed treated; separate scenarios/pending, and replacement of previous scenario. Apply disjoint obligation attribution -> native B -> normalize_once B/Q -> supplier_expansion once. Close technology-specific residues without another supplier expansion of already-contained fate. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Authored conditional technology candidate for waste_wastewater; actual route evidence is mandatory, not established by the historical source. Only actual conventional aerobic activated-sludge treatment followed by secondary clarification, for accepted wet cleaning wastewater with measured COD, IPA/other solvent content, moisture and toxicity. Verify operator acceptance and compatible R in kg accepted wet influent; no assumed solvent concentration limit or removal efficiency. Supplier scope must own aeration/clarification, treated effluent and its discharge inventory, waste activated sludge/scum and their actual treatment; uncovered effluent, sludge or residues require exact cards/gaps. Actual alternative treatment technologies remain in scope with separate exact candidate cards and evidence, never automatically represented by this route."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_treat_water)"
+                upper: "max(H_treat_water)"
+                unit: "kg feed treated"
+                basis: "Per reference flow, independently screened by qa_matched_records for treat_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_lcd_tv
+          role: "Waste LED-backlit LCD television"
+          name: "Waste LED-backlit LCD television"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, measured dispatched native kg -> disjoint lifetime/period obligation attribution -> B -> normalize_once B/Q for a waste ledger only; NEVER supplier-expand this dispatch. Record pending storage; actual treatment uses a separate card. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Conditional actual dispatched stream with sampling/custody cut, composition, moisture and component-removal state; no burden expansion on dispatch. Other real waste requires its own specific row."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_lcd_tv)"
+                upper: "max(H_waste_lcd_tv)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_lcd_tv"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_ccfl_tv
+          role: "Waste CCFL-backlit LCD television"
+          name: "Waste CCFL-backlit LCD television"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, measured dispatched native kg -> disjoint lifetime/period obligation attribution -> B -> normalize_once B/Q for a waste ledger only; NEVER supplier-expand this dispatch. Record pending storage; actual treatment uses a separate card. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Conditional actual dispatched stream with sampling/custody cut, composition, moisture and component-removal state; no burden expansion on dispatch. Other real waste requires its own specific row."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_ccfl_tv)"
+                upper: "max(H_waste_ccfl_tv)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_ccfl_tv"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_crt_tv
+          role: "Waste CRT television"
+          name: "Waste CRT television"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, measured dispatched native kg -> disjoint lifetime/period obligation attribution -> B -> normalize_once B/Q for a waste ledger only; NEVER supplier-expand this dispatch. Record pending storage; actual treatment uses a separate card. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Conditional actual dispatched stream with sampling/custody cut, composition, moisture and component-removal state; no burden expansion on dispatch. Other real waste requires its own specific row."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_crt_tv)"
+                upper: "max(H_waste_crt_tv)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_crt_tv"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_amplifier
+          role: "Waste stereo amplifier"
+          name: "Waste stereo amplifier"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, measured dispatched native kg -> disjoint lifetime/period obligation attribution -> B -> normalize_once B/Q for a waste ledger only; NEVER supplier-expand this dispatch. Record pending storage; actual treatment uses a separate card. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Conditional actual dispatched stream with sampling/custody cut, composition, moisture and component-removal state; no burden expansion on dispatch. Other real waste requires its own specific row."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_amplifier)"
+                upper: "max(H_waste_amplifier)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_amplifier"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_vcr
+          role: "Waste home video cassette recorder"
+          name: "Waste home video cassette recorder"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, measured dispatched native kg -> disjoint lifetime/period obligation attribution -> B -> normalize_once B/Q for a waste ledger only; NEVER supplier-expand this dispatch. Record pending storage; actual treatment uses a separate card. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Conditional actual dispatched stream with sampling/custody cut, composition, moisture and component-removal state; no burden expansion on dispatch. Other real waste requires its own specific row."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_vcr)"
+                upper: "max(H_waste_vcr)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_vcr"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_vinyl
+          role: "Waste PVC phonograph record"
+          name: "Waste PVC phonograph record"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, measured dispatched native kg -> disjoint lifetime/period obligation attribution -> B -> normalize_once B/Q for a waste ledger only; NEVER supplier-expand this dispatch. Record pending storage; actual treatment uses a separate card. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Conditional actual dispatched stream with sampling/custody cut, composition, moisture and component-removal state; no burden expansion on dispatch. Other real waste requires its own specific row."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_vinyl)"
+                upper: "max(H_waste_vinyl)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_vinyl"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_cassette
+          role: "Waste PET-backed audio cassette"
+          name: "Waste PET-backed audio cassette"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, measured dispatched native kg -> disjoint lifetime/period obligation attribution -> B -> normalize_once B/Q for a waste ledger only; NEVER supplier-expand this dispatch. Record pending storage; actual treatment uses a separate card. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Conditional actual dispatched stream with sampling/custody cut, composition, moisture and component-removal state; no burden expansion on dispatch. Other real waste requires its own specific row."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_cassette)"
+                upper: "max(H_waste_cassette)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_cassette"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_audio_cd
+          role: "Waste polycarbonate audio compact disc"
+          name: "Waste polycarbonate audio compact disc"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, measured dispatched native kg -> disjoint lifetime/period obligation attribution -> B -> normalize_once B/Q for a waste ledger only; NEVER supplier-expand this dispatch. Record pending storage; actual treatment uses a separate card. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Conditional actual dispatched stream with sampling/custody cut, composition, moisture and component-removal state; no burden expansion on dispatch. Other real waste requires its own specific row."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_audio_cd)"
+                upper: "max(H_waste_audio_cd)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_audio_cd"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_pcb
+          role: "Waste television printed circuit board"
+          name: "Waste television printed circuit board"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, measured dispatched native kg -> disjoint lifetime/period obligation attribution -> B -> normalize_once B/Q for a waste ledger only; NEVER supplier-expand this dispatch. Record pending storage; actual treatment uses a separate card. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Conditional actual dispatched stream with sampling/custody cut, composition, moisture and component-removal state; no burden expansion on dispatch. Other real waste requires its own specific row."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_pcb)"
+                upper: "max(H_waste_pcb)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_pcb"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_alkaline
+          role: "Waste alkaline zinc-manganese dioxide cell"
+          name: "Waste alkaline zinc-manganese dioxide cell"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, measured dispatched native kg -> disjoint lifetime/period obligation attribution -> B -> normalize_once B/Q for a waste ledger only; NEVER supplier-expand this dispatch. Record pending storage; actual treatment uses a separate card. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Conditional actual dispatched stream with sampling/custody cut, composition, moisture and component-removal state; no burden expansion on dispatch. Other real waste requires its own specific row."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_alkaline)"
+                upper: "max(H_waste_alkaline)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_alkaline"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_carton
+          role: "Waste corrugated cardboard carton"
+          name: "Waste corrugated cardboard carton"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, measured dispatched native kg -> disjoint lifetime/period obligation attribution -> B -> normalize_once B/Q for a waste ledger only; NEVER supplier-expand this dispatch. Record pending storage; actual treatment uses a separate card. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Conditional actual dispatched stream with sampling/custody cut, composition, moisture and component-removal state; no burden expansion on dispatch. Other real waste requires its own specific row."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_carton)"
+                upper: "max(H_waste_carton)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_carton"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_film
+          role: "Waste LDPE wrapping film"
+          name: "Waste LDPE wrapping film"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, measured dispatched native kg -> disjoint lifetime/period obligation attribution -> B -> normalize_once B/Q for a waste ledger only; NEVER supplier-expand this dispatch. Record pending storage; actual treatment uses a separate card. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Conditional actual dispatched stream with sampling/custody cut, composition, moisture and component-removal state; no burden expansion on dispatch. Other real waste requires its own specific row."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_film)"
+                upper: "max(H_waste_film)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_film"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_solvent
+          role: "Waste isopropyl-alcohol cleaning solution"
+          name: "Waste isopropyl-alcohol cleaning solution"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, measured dispatched native kg -> disjoint lifetime/period obligation attribution -> B -> normalize_once B/Q for a waste ledger only; NEVER supplier-expand this dispatch. Record pending storage; actual treatment uses a separate card. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Conditional actual dispatched stream with sampling/custody cut, composition, moisture and component-removal state; no burden expansion on dispatch. Other real waste requires its own specific row."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_solvent)"
+                upper: "max(H_waste_solvent)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_solvent"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_wastewater
+          role: "Cleaning wastewater"
+          name: "Cleaning wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, measured dispatched native kg -> disjoint lifetime/period obligation attribution -> B -> normalize_once B/Q for a waste ledger only; NEVER supplier-expand this dispatch. Record pending storage; actual treatment uses a separate card. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Conditional actual dispatched stream with sampling/custody cut, composition, moisture and component-removal state; no burden expansion on dispatch. Other real waste requires its own specific row."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_wastewater)"
+                upper: "max(H_waste_wastewater)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_wastewater"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: mercury_air
+          role: "Mercury, emission to air"
+          name: "Mercury, emission to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: From cp_retirement, independently evidenced attributable elementary mass E -> normalize_once E/Q only; no product/treatment supplier expansion and no unexplained residual as air. Original collection and normalization context: per reference flow; one qualified same-stratum duty-hour package Only actual independently measured/justified release from broken CCFL lamps in own custody, identified by source/stream/event and compartment. Reconcile the separate contained-Hg and matching gross-stream balances in cp_retirement; dispatch contains only the measured post-release remaining Hg. Do not add supplier-contained releases, collected Hg waste or whole lamp mass, or subtract this air loss again from measured dispatch."
+          amount:
+            expression: "Derived native exchange quantity per reference flow"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product-2011
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_mercury_air)"
+                upper: "max(H_mercury_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for mercury_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+allocation_rules:
+  - rule_id: a_stage
+    applies_to: "all inventory rows"
+    rule: "Each quantity has one typed owner: raw record -> native conversion -> disjoint attribution -> attributable native B -> B/Q -> optional supplier expansion. Direct/already-attributed quantities bypass shared attribution. Expanded environmental vectors I are not native B and cannot be fed back into capital or divided by Q again."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_shared
+    applies_to: "shared pools"
+    rule: "First subdivide by direct records. For a positive shared pool T use B=T*d_target/sum(d_all), with finite nonnegative complete drivers including all products, unsuccessful work and idle capacity; denominator positive and target bounded. Zero pool bypasses division; unknown positive pool remains unresolved. Do not allocate a second time after trip allocation or supplier allocation. Rent/revenue is not a universal physical driver."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_capital
+    applies_to: "capital"
+    rule: "For each original native asset quantity N0, phase p freezes both opening residual fraction f_p and remaining capacity C_p; allocate B_p,t=N0*f_p*d_p,t/C_p. Require finite N0>0, C_p>0, 0<=f_p<=1 and complete disjoint nonnegative beneficiary/idle drivers with sum(d)<=C_p. Idle is retained, not silently reassigned to fulfilled hours. Life revision uses a full versioned restatement or a conserved remaining phase, never re-amortizes the original total after previous postings. Retirement residual is N0*f_p minus ALL current-phase postings, including idle. Whole-history allocations plus residual equal N0."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_services
+    applies_to: "service"
+    rule: "Purchased subrental hours and repair events are independently collected native services with their own supplier R and scope. Do not run owned-capital residual allocation on purchased services. Split owned versus subrental duty slices before attribution; one fulfilled duty never receives both complete supply routes."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_material
+    applies_to: "operation; repair"
+    rule: "Materials use lot opening/receipt/return/closing ledgers AND child prior-posting state. Newly post upstream supply only for previously unposted consumed mass plus attributable irreversible loss/discard; partly consumed parent lots post only consumed/lost child quantity. Unused unposted remainder retains burden on transfer; previously posted internal recovery/return is not new supply. Net supply deducting unused returns cannot also grant a return output credit. Reusable cloth/carton manufacture follows a_reusable rather than this consumable path; a replacement opens a separate original-mass lot."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_vector
+    applies_to: "all inventory rows"
+    rule: "After native attribution use I_ref=sum_purchased[(B_i/Q)/R_i*V_i]+sum_actual_treatment[(B_j/Q)/R_j*V_j]+sum_direct[E_k/Q]+sum_inherited[H_l/Q or H_l_ref]. Purchased and treatment sets are disjoint; V is already expanded supplier inventory at declared positive R; direct elementary quantities have no supplier expansion. H_l is an unnormalized attributable expanded total; H_l_ref is already normalized at exactly compatible Q and is retained unchanged. Unknown inherited basis is unresolved. Exclude reference output and waste-dispatch ledgers from these sums. Pending treatment remains a gap or tagged scenario later replaced, never treated mass inferred from dispatch."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_reusable
+    applies_to: "cloth; carton"
+    rule: "Keep reusable supplies separate from consumed/lost materials. For weighed original mass M0_kg on the compatible supplier dry/conditioned basis, phase r freezes BOTH residual manufacture-burden fraction f_r and evidenced remaining service capacity C_r; B_kg=M0_kg*f_r*d_r/C_r. All inputs finite, M0_kg>0, C_r>0, f_r in [0,1]; target/other beneficiaries, failed and idle drivers are complete, disjoint, nonnegative and sum<=C_r. Native output remains manufacture-burden-equivalent kg, not physically consumed kg and not the item-capital rule. Prior-period postings plus ALL current-phase allocations and residual conserve original mass; life revision updates residual and remaining capacity together. Unallocated obligations at early loss/retirement use a conserved versioned restatement across responsible lifetime beneficiaries/idle accounts or remain an explicit attribution gap, never disappear. Repeated issue is not repurchase/reallocation; replacement opens a separate original-mass lot. No second shared fraction after this allocation."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_rule_8
+    applies_to: "foreground_burden_allocation"
+    rule: "The equations are authored accounting implementations of the stated boundary and conservation logic; the cited method supports unit/boundary/allocation principles, not these exact formulae. Reuse, resale proceeds, recoverability or recovered mass alone create no avoided-primary-production credit. Any separate co-product allocation requires documented physical relation and consistent boundary."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_capital
+      process_id: "capital"
+      flow_role: "assets"
+      record_type: "serialised asset and obligation phase ledger"
+      raw_fields: "asset ID; function; original N0 and supplier R; manufacture/acquisition/retirement dates; actual configuration; original life/capacity evidence; prior postings; phase f_p and C_p; start/end timestamps; all duty/failed/idle driver intervals; revision/version; future obligation records"
+      collection_method: "Reconcile serial register, component/media composition and supplier manufacture scope; derive capacity and target drivers from non-overlapping elapsed intervals or independently justified wear metrics. Check prior owner burden and preserve original-size supplier reference. Freeze residual and capacity together at every revision. Mandatory derivation and reconciliation before delivery: Use phase_capital on native original N0; never reconstruct asset counts from impact vectors. Native allocated obligations have separate evidence/scenario postings; Q normalization follows once. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); s; h; dimensionless fraction"
+      frequency: "At acquisition, each interval, phase revision and retirement"
+      temporal_coverage: "Complete asset history plus declared observation window and future scenarios"
+      site_scope: "All actual rental and supporting assets, including idle and failed duties"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier original reference; serial custody; complete phase/idle ledger; finite capacity and conservation evidence"
+    - protocol_id: cp_service
+      process_id: "service"
+      flow_role: "duty output and purchased services"
+      record_type: "contract, acceptance, substitution and supplier-service log"
+      raw_fields: "duty ID; functional stratum; promised asset set; asset IDs; capability/condition test; promised and fulfilled UTC endpoints; observation window/time zone; outages/cancellations; substitution overlap; conflicting commitments; subrental provider/hours; repair service content/events; supplier R/scope"
+      collection_method: "Link every promised duty to actual capable equipment/media. Union alternative replacement intervals for the SAME duty; clip to [start,end) window, subtract unfulfilled/out-of-quality intervals, and reject one physical asset covering incompatible simultaneous commitments. Independently collect purchased subrental hours and repair events from service acceptance; invoices alone do not prove physical output. Mandatory derivation and reconciliation before delivery: Q=sum over independent same-stratum duties of unioned qualified seconds/(3600 s/package); no duty multiplier for accessories/replacements. Service quantities use actual accepted h/events -> disjoint attribution -> native B -> B/Q; no owned-capital allocation. Unknown/nonpositive Q blocks normalization, zero output retains raw burden. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "s; h; Item(s); repair event"
+      frequency: "Each duty/change and service acceptance"
+      temporal_coverage: "Actual elapsed intervals, UTC; calendar years use actual leap/day lengths, no 30-day month defaults"
+      site_scope: "All fulfilled, failed, cancelled, replacement, multi-asset and purchased slices"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Capability tests; acceptance and outage logs; physical conflict audit; supplier service reference; denominator reconstruction"
+    - protocol_id: cp_operation
+      process_id: "operation"
+      flow_role: "electricity and consumed supplies; direct air release"
+      record_type: "meter, powered-mode, material-lot and solvent-custody records"
+      raw_fields: "meter start/end; power W and mode seconds if no meter; source/site/provider; device ID; attributable support pools and complete drivers; material lot opening/receipts/returns/closing kg; child prior-posting state; consumed/lost/discarded kg; separately captured solvent kg; independently evidenced air release; packaging reuse counts"
+      collection_method: "Read matched meters or measure all powered modes and elapsed durations, including idle/test/standby where attributable. Weigh or reconcile exact lots, separating previous postings and unused transfers. Quantify actual direct IPA air release using defensible measurement or validated evaporation accounting; unexplained residual is a gap. Match sampling cut for wastewater and solvent waste. Mandatory derivation and reconciliation before delivery: Convert kWh*3.6 -> MJ, or sum W*seconds/3600000 -> kWh; then disjoint attribution once gives B, then B/Q. Consumed/lost material newly posted supply follows a_material, not gross purchases alone; reusable cloth/carton manufacture mass is allocated only by cp_reusable and a_reusable, never reposted here per issue. Direct air E/Q has no supplier expansion. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kWh; W; s; MJ; kg"
+      frequency: "Meter interval and each lot/event"
+      temporal_coverage: "Same observation window; future operation scenarios separately tagged"
+      site_scope: "Devices in lessee/lessor custody and attributable support sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration; state durations; provider/source disclosure; lot balances and prior postings; absence proof; independent emission evidence"
+    - protocol_id: cp_repair
+      process_id: "repair"
+      flow_role: "replacement parts"
+      record_type: "configuration-specific parts and work-order ledger"
+      raw_fields: "asset ID; failed component; replacement part serial/configuration; quantity; installation and removal date; supplier R/scope; in-stock unused return; posted child state; removed waste mass; future replacement evidence"
+      collection_method: "Link compatible parts to real work orders; count actually consumed/lost previously unposted parts and preserve removed parts for waste custody. Split internal repair material from outsourced repair already covering the part. Match alkaline chemistry; other batteries and components require precise new cards or named gaps. Mandatory derivation and reconciliation before delivery: Native part quantities -> direct or shared attribution -> B -> B/Q -> compatible supplier expansion once. Future obligations are separately conserved over lifetime beneficiaries; actual replacements replace the forecast posting. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); kg"
+      frequency: "Each repair and future scenario update"
+      temporal_coverage: "Asset life with period/future distinction"
+      site_scope: "Actual workshops and supplier repair coverage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Work order; part specification; chemistry; supplier boundary; waste transfer and forecast reconciliation"
+    - protocol_id: cp_logistics
+      process_id: "logistics"
+      flow_role: "loaded and empty movement"
+      record_type: "shipment and vehicle-segment log"
+      raw_fields: "segment ID; loaded/empty status; goods kg; distance km; all consignments; vehicle type; supplier reference/scope; empty-return coverage; direct prior attribution"
+      collection_method: "Weigh rental goods/packaging actually on each loaded leg; use route evidence. Record uncovered empty legs separately with actual vehicle-distance supplier. For participant collection require incremental purpose/occupancy evidence and specific passenger/vehicle path; no assumed attribution of entire trip. Mandatory derivation and reconciliation before delivery: Loaded native t km=sum(kg/1000*km), then shared attribution only if not already trip/consignment attributed. Empty native vehicle km=sum uncovered empty km, no mass factor; never add km to t km. Both separate B/Q and compatible R expansion. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; km; t km; vehicle km"
+      frequency: "Each physical segment"
+      temporal_coverage: "Declared window and actual return legs"
+      site_scope: "All delivery/return carriers and consignments"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Shipment mass; route/empty logs; supplier boundary; complete beneficiaries"
+    - protocol_id: cp_retirement
+      process_id: "retirement"
+      flow_role: "waste and treatment; mercury release"
+      record_type: "waste-custody, feed-acceptance and treatment certificate"
+      raw_fields: "row/asset ID; condition; chemistry/material; moisture; component-removal cut; opening storage; generation; receipts; dispatch; actual treated feed; closing storage; date/plant/technology; recovered fractions; residues and supplier closure; scenario replaced; independent Hg air quantity; source/stream/event IDs; gross-stream and contained-Hg opening/generated/received/dispatch/closing quantities; paired external/component transfers; independently evidenced other non-dispatch losses; supplier-release ownership"
+      collection_method: "Weigh dispatch at a documented custody cut; collect actual accepted/treated feed at compatible technology separately, with pending storage and in-transit records. Tape-only feed excludes removed case/spool; CCFL lamps/Hg, CRT glass/phosphor, PCB metallurgy, coated polymers and media need actual feed acceptance and downstream fraction evidence. Direct Hg release is measured separately, never an unexplained balance remainder. Mandatory derivation and reconciliation before delivery: Gross own-stream closing=opening+generation+receipts-measured dispatch-other paired external transfers-independently evidenced own air loss-other evidenced non-dispatch loss, all at matching stream/custody cuts. Separately, contained-Hg closing=Hg_opening+Hg_generated+Hg_received-Hg_in_measured_dispatch-Hg_other_paired_external_transfers-Hg_own_air-Hg_other_non_dispatch_loss; all Hg terms are kg Hg linked by source/stream/event IDs. Recovered Hg in dispatch is already Hg_in_measured_dispatch, never subtracted again; internal component transfers cancel within the same aggregate. Gross losses and contained-Hg losses describe the same event, not two deductions from one ledger. Downstream closing=opening+received-actually treated-other evidenced transfers/losses at its boundary. Dispatch remains the original measured quantity, never adjusted again by the balance or own Hg release; actual downstream feed/Hg uses post-release custody evidence. Supplier-contained releases are excluded from mercury_air. Native actual treatment feed (not whole dispatched mass by assumption) -> obligation attribution -> B -> B/Q -> treatment supplier expansion once; direct Hg E/Q only. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg gross waste; kg actual treated feed; kg Hg"
+      frequency: "Every dispatch, receipt, treatment and scenario replacement"
+      temporal_coverage: "Asset life and reporting window separately; pending/future tagged"
+      site_scope: "Own custody and actual downstream plants; each residue owner"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weighbridge/custody certificates; actual plant feed/technology/receipt; treatment completion separately from dispatch; all recovery/residue closure; pending scenario registry"
+    - protocol_id: cp_reusable
+      process_id: "operation"
+      flow_role: "reusable cloth and carton manufacture-mass shares"
+      record_type: "identified reusable mass, service-opportunity and cross-period burden ledger"
+      raw_fields: "reusable ID; cloth/carton row ID; original dry/conditioned mass M0_kg; original supplier mass R_kg and moisture basis; acquisition/issue/return/replacement/wash/retirement events; total service-capacity evidence; prior-period postings; phase residual f_r; simultaneously frozen remaining C_r; complete target/other beneficiary/failed/idle opportunity drivers d_r; physical lost kg; paired transfer IDs; version"
+      collection_method: "Weigh original cloth/carton and verify the same dry/conditioned basis as supplier inventory. Trace the same physical item through issues and returns across periods; establish total/remaining capacity from evidenced service opportunities, durable cycles or duration, with one matching driver dimension per phase, never sum cycles and hours. Independently record washing, maintenance and fate; existing water/electricity cards collect only actual attributable portions not supplier-contained. Actual detergent, purchased laundering, cloth wear release and terminal treatment require exact additional cards or explicit gaps. Mandatory derivation and reconciliation before delivery: Apply reusable_mass only to native manufacture mass; current-phase opening mass-equivalent M0_kg*f_r less ALL current-phase allocations gives closing residual, reconciled with earlier-phase postings to original M0_kg. Never count each issue/return as new mass supply; physical mass loss is separate from allocated manufacture burden. Already-attributed B_kg is divided by Q and expanded at original mass R_kg once, with no further shared attribution. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "native kg; cycles or h matching same-phase capacity; dimensionless fraction"
+      frequency: "Every issue/return/wash/loss/phase revision and period close"
+      temporal_coverage: "Complete multi-period history of the same reusable item and evidenced remaining capacity"
+      site_scope: "Cleaning/storage/use sites; all beneficiary and idle accounts"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated mass/moisture basis; reuse IDs; capacity evidence; complete beneficiary/idle ledger; prior postings and cross-period conservation; actual washing/fate evidence"
+  calculation_rules:
+    - id: duty_hours
+      applies_to: "rental_output"
+      rule: "Q=sum unioned qualified duty seconds/(3600 s/package); union substitutions within same duty, clip window, exclude unfulfilled intervals; require finite Q>0."
+      inputs:
+        - cp_service
+        - "fulfilled intervals"
+      output: "Q packages"
+      source_ids:
+        - ghg-product-2011
+    - id: native_attribution
+      applies_to: "all inventory rows"
+      rule: "B=direct native quantity, or T*d_target/sum(d_all) for positive shared T; complete disjoint drivers include failed/idle. T=0 bypasses division; missing positive pool unresolved."
+      inputs:
+        - cp_capital
+        - cp_service
+        - cp_operation
+        - cp_reusable
+        - cp_repair
+        - cp_logistics
+        - cp_retirement
+      output: "B in each original native unit"
+      source_ids:
+        - ghg-product-2011
+    - id: phase_capital
+      applies_to: "asset_led_tv, asset_oled_tv, asset_crt_tv, asset_ccfl_tv, asset_amplifier, asset_speaker, asset_radio, asset_tape_deck, asset_vcr, asset_cd_player, asset_turntable, asset_vinyl_record, asset_audio_cassette, asset_audio_cd, asset_remote, asset_cable, asset_warehouse, asset_computer"
+      rule: "d_phase_target=d_p,t (the single driver for target beneficiary t in phase p); B_p,t=N0*f_p*d_phase_target/C_p; freeze phase residual and capacity together, all finite, N0>0 and C_p>0, f_p in [0,1], sum drivers<=C_p; residual=N0*f_p-sum ALL current-phase B. Reconcile whole history separately."
+      inputs:
+        - cp_capital
+        - N0
+        - f_p
+        - d_phase_target
+        - C_p
+      output: "native asset B; retained idle and residual"
+      source_ids:
+        - ghg-product-2011
+    - id: freight_separation
+      applies_to: "loaded_freight; empty_van"
+      rule: "Loaded=sum(m_goods_kg/1000*distance_km) t km; empty=sum uncovered empty distance km in vehicle km, separately. Apply shares only once."
+      inputs:
+        - cp_logistics
+        - kg
+        - km
+      output: "two independent native exchange quantities"
+      source_ids:
+        - ghg-product-2011
+    - id: normalize_once
+      applies_to: "all inventory rows"
+      rule: "x_ref=B/Q for native product/treatment/ledger quantity or E/Q for direct elementary quantity; H/Q only for unnormalized attributable expanded H; already normalized compatible H_ref unchanged; reference output=1 package."
+      inputs:
+        - B
+        - E
+        - H
+        - H_ref
+        - Q
+        - cp_service
+      output: "typed normalized quantity or retained vector"
+      source_ids:
+        - ghg-product-2011
+    - id: supplier_expansion
+      applies_to: "all inventory rows"
+      rule: "Only disjoint purchased-product and actual-treatment x_ref expand as x_ref/R*V with finite compatible R>0 and verified supplier V. Exclude direct elementary quantities, dispatch ledger, inherited expanded vectors and reference output. Apply final typed sum a_vector; no second division or vector-to-native conversion."
+      inputs:
+        - x_ref
+        - R
+        - V
+        - cp_capital
+        - cp_service
+        - cp_operation
+        - cp_reusable
+        - cp_repair
+        - cp_logistics
+        - cp_retirement
+      output: "I_ref by environmental exchange and compatible dimension"
+      source_ids:
+        - ghg-product-2011
+    - id: reusable_mass
+      applies_to: "cloth; carton"
+      rule: "B_kg=M0_kg*f_r*d_r/C_r; finite inputs, M0_kg>0, C_r>0, f_r in [0,1]; complete matching-dimension disjoint nonnegative drivers sum<=C_r. Phase residual=M0_kg*f_r-sum ALL current-phase B_kg; reconcile prior phases plus current allocations/residual to M0_kg. Physical loss and manufacture-burden mass-equivalent are separate; no second share."
+      inputs:
+        - cp_reusable
+        - M0_kg
+        - f_r
+        - d_r
+        - C_r
+      output: "native manufacture-burden-equivalent B_kg and retained phase mass-equivalent"
+      source_ids:
+        - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_identity
+      applies_to: "all inventory rows"
+      requirement: "Official UUID/support chain or exact unresolved field; translated concrete names and actual configuration; no version in canonical UUID"
+      evidence: "Official direct payload and reference links; original supplier specification"
+    - id: dq_complete
+      applies_to: "all processes"
+      requirement: "Complete actual ownership and physical flows including idle/failed, customer-powered use, future obligations and uncovered residues. Missing quantities/ranges remain evidence gaps, never zeros."
+      evidence: "Process/row occurrence matrix, native ledgers, supplier closure and scenario registry"
+    - id: dq_time
+      applies_to: "all collection protocols"
+      requirement: "Aligned elapsed interval/site/function; actual chronology, repairs, phase revisions and lifetime scenario uncertainty disclosed"
+      evidence: "Original timestamps, calibration, source scope and versioned postings"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "reference product"
+    rule: "Verify functional stratum, technology/content and all qualifiers; do not pool non-equivalent function-hour outputs without a justified functional basket."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: v_q
+    applies_to: "rental_output"
+    rule: "Reconstruct Q from unioned clipped qualified duty intervals and actual physical resources. Replacements/accessories cannot create extra output; simultaneous incompatible commitments fail. Unknown/nonpositive Q blocks normalized results while raw/idle/failed burdens remain."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: v_types
+    applies_to: "all inventory rows"
+    rule: "Check raw/native/B/Q/R/vector dimensions, source boundary and once-only attribution/expansion. Preserve unexpanded dispatch ledgers and direct elementary emissions; validate inherited vector basis. Do not interpret a finite checker manual_review as methodological approval."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: v_capacity
+    applies_to: "capital"
+    rule: "Reconcile prior and current phase beneficiary/idle postings, residual and capacity with actual raw interval evidence; all inputs finite, fraction bounded, capacity positive. Future obligations and actual replacements/fates use versioned replacement, not duplication."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: v_evidence
+    applies_to: "all inventory rows"
+    rule: "Every conditional row has occurrence/absence evidence. Unlisted actual technologies, consumables, fuels, support, alternative battery chemistry, repairs, emissions and waste require new atomic rows/protocols and exact identity gaps. No invented empirical defaults. All UUID-bearing names and support chains require official evidence; count support alone does not establish rental identity."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: v_fate
+    applies_to: "retirement"
+    rule: "Reconcile custody, actual feed technology/composition and supplier-contained residues. Positive dispatch without actual treatment is pending; preserve an explicit gap or tagged scenario. A route candidate, recyclability label or historical study cannot prove actual fate, release or credit."
+    source_ids:
+      - ghg-product-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "Auditable same-function home-entertainment rental service model when producer evidence and independent review permit use"
+  allowed_use: "Compatible declared function, quality, time, ownership and lifecycle scope with explicit uncertainty"
+  excluded_use: "Unqualified cross-function comparison, automatic methodology approval, finance/sales, video/game-content rental and zero-burden claims from missing data"
+  required_metadata: "All qualifiers, exact Q reconstruction, native/supplier dimensions, official identities or exact gaps, site/time, capital phases, source hashes and boundary ownership"
+  required_quality_disclosure: "Evidence roles/limits; actual versus scenario/pending inventory; range/identity/technology/residue gaps; performed and skipped checks and incompleteness"
+  update_trigger: "Function, equipment/media technology, supplier boundary, ownership/capacity life revision, real repairs/use/fate or evidence changes"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF396–400; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Classification parent/leaf and adjacent 731/732 boundaries only; no physical quantities or LCA method"
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), PDF29–32,37–40,64–65; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Functional/reference unit, process map, declared lifecycle and allocation principles. Product-GHG method only, not all-impact LCA completeness; no exact authored equations, asset defaults or numerical scenarios adopted"
+  - id: "jrc-displays-2020"
+    type: "official_guidance"
+    reference: "Vidal-Abarca, Dodd and Wolf, Revision of EU Ecolabel Criteria for Electronic Displays (previously Televisions), Final Technical Report: Final criteria, September 2020, JRC121693, DOI10.2760/483848, PDF1–3,9–10,44–45,49–56; https://publications.jrc.ec.europa.eu/repository/bitstream/JRC121693/jrc121693_final_tr_displays_with_identifiers.pdf"
+    used_for: "Historical display repairable components, polymers/additives compatibility, dismantling and residue concerns; not audio/media routes, actual current fates, regulatory thresholds, lifetime/guarantee defaults, recovery rates or credits. Conditional route cards require independent actual operator evidence"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:7d65bbfd6a8d54d825b7fa701c0e97586225f179ff4fc7c198ff68f9bf5e3d53"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6640"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6640
+          line: 64
+          column: 1
+        end:
+          offset: 10379
+          line: 85
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Traceable original equipment/media and support-asset manufacture references, used-asset prior postings, actual service procurement and the observed duty window |\n| starting_condition_role | Foreground service inventory with explicitly included full-life asset and obligation shares |\n| product_classification_scope | Home entertainment equipment and pre-recorded audio scope in UNSD CPC 73210 parent/leaf and adjacent exclusions |\n| recursive_input_rule | Purchased same-category subrental is one separately evidenced supplier service at compatible R; do not recursively recreate its included owned manufacture or claim zero upstream burden |\n| upstream_dataset_requirement | Verified supplier scope/configuration, original physical R>0, manufacture/use/treatment cut, attribution basis and evidence; absent data remain gaps |\n| disclosure | Function strata, observation/lifetime/scenario distinction, Q, actual use responsibility, capital phases/idle, uncovered participant support, technologies and pending fates |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_lifecycle | all processes | Include manufacture of rented equipment, media and necessary accessories, support assets, delivery/returns, cleaning/testing, repairs, actual operation, attributable support and retirement. Preserve full-life responsibility across owners/users; a used asset is not automatically burden-free. The PCR explicitly includes capital although the cited product-GHG standard does not require all such non-attributable flows. | ghg-product-2011 |\n| b_use | operation | Include actual electricity and other evidenced physical use necessary for the qualified rental function wherever paid by lessor or lessee, with measured/surveyed use modes and scenario limits. Do not infer all customer household electricity, broadband, content viewing, travel or independent purchases are caused by rental. Add specific service/activity rows for actual incremental attributable participant activity and mark unresolved quantities. | ghg-product-2011 |\n| b_overlap | all inventory rows | Supplier reference R must be finite, positive and unit/configuration compatible. Choose one owner for each manufacture, use, repair, transport, treatment and residue boundary; disaggregate only uncovered portions. Whole-asset supplier vectors retain original asset size/reference, never the attributed slice as R. No duplicate component inventories, supplier-contained electricity, fuel, empty travel, emissions or treatment. | ghg-product-2011 |\n| b_future | capital; repair; retirement | Declare observed period, completed whole life or prospective full life. Future maintenance/replacement/retirement obligations require evidenced quantities/scenarios and uncertainty or explicit gaps. Allocate native lifetime obligations to all responsible beneficiaries with compatible lifetime capacity before matching period Q; do not load all retirement into retirement-year customers. Replace a prior scenario with actual outcome or a conserved versioned delta, never add both. | ghg-product-2011 |\n| b_routes | retirement | Treatment cards are conditional authored candidates, not proof of route occurrence or current technology availability. Match actual feed, moisture, coating, polymer, additives, lamp state and component-removal cut. Cover all actual recovered fractions and downstream rejects, slag/dust, ash/APC residues, wastewater and sludge within supplier scope or separate exact cards/gaps. Dispatch does not establish actual treatment. No automatic recycling credit or unverified hazardous release assumption. | jrc-displays-2020 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 340
+              line: 9
+              column: 1
+            end:
+              offset: 409
+              line: 9
+              column: 70
+          text: "# Rental of home entertainment equipment and pre-recorded audio media"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6640
+              line: 64
+              column: 1
+            end:
+              offset: 6661
+              line: 64
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_115617"
+      family: "allocation"
+      span:
+        start:
+          offset: 115617
+          line: 1970
+          column: 1
+        end:
+          offset: 120483
+          line: 1984
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_stage | all inventory rows | Each quantity has one typed owner: raw record -> native conversion -> disjoint attribution -> attributable native B -> B/Q -> optional supplier expansion. Direct/already-attributed quantities bypass shared attribution. Expanded environmental vectors I are not native B and cannot be fed back into capital or divided by Q again. | ghg-product-2011 |\n| a_shared | shared pools | First subdivide by direct records. For a positive shared pool T use B=T*d_target/sum(d_all), with finite nonnegative complete drivers including all products, unsuccessful work and idle capacity; denominator positive and target bounded. Zero pool bypasses division; unknown positive pool remains unresolved. Do not allocate a second time after trip allocation or supplier allocation. Rent/revenue is not a universal physical driver. | ghg-product-2011 |\n| a_capital | capital | For each original native asset quantity N0, phase p freezes both opening residual fraction f_p and remaining capacity C_p; allocate B_p,t=N0*f_p*d_p,t/C_p. Require finite N0>0, C_p>0, 0<=f_p<=1 and complete disjoint nonnegative beneficiary/idle drivers with sum(d)<=C_p. Idle is retained, not silently reassigned to fulfilled hours. Life revision uses a full versioned restatement or a conserved remaining phase, never re-amortizes the original total after previous postings. Retirement residual is N0*f_p minus ALL current-phase postings, including idle. Whole-history allocations plus residual equal N0. | ghg-product-2011 |\n| a_services | service | Purchased subrental hours and repair events are independently collected native services with their own supplier R and scope. Do not run owned-capital residual allocation on purchased services. Split owned versus subrental duty slices before attribution; one fulfilled duty never receives both complete supply routes. | ghg-product-2011 |\n| a_material | operation; repair | Materials use lot opening/receipt/return/closing ledgers AND child prior-posting state. Newly post upstream supply only for previously unposted consumed mass plus attributable irreversible loss/discard; partly consumed parent lots post only consumed/lost child quantity. Unused unposted remainder retains burden on transfer; previously posted internal recovery/return is not new supply. Net supply deducting unused returns cannot also grant a return output credit. Reusable cloth/carton manufacture follows a_reusable rather than this consumable path; a replacement opens a separate original-mass lot. | ghg-product-2011 |\n| a_vector | all inventory rows | After native attribution use I_ref=sum_purchased[(B_i/Q)/R_i*V_i]+sum_actual_treatment[(B_j/Q)/R_j*V_j]+sum_direct[E_k/Q]+sum_inherited[H_l/Q or H_l_ref]. Purchased and treatment sets are disjoint; V is already expanded supplier inventory at declared positive R; direct elementary quantities have no supplier expansion. H_l is an unnormalized attributable expanded total; H_l_ref is already normalized at exactly compatible Q and is retained unchanged. Unknown inherited basis is unresolved. Exclude reference output and waste-dispatch ledgers from these sums. Pending treatment remains a gap or tagged scenario later replaced, never treated mass inferred from dispatch. | ghg-product-2011 |\n| a_reusable | cloth; carton | Keep reusable supplies separate from consumed/lost materials. For weighed original mass M0_kg on the compatible supplier dry/conditioned basis, phase r freezes BOTH residual manufacture-burden fraction f_r and evidenced remaining service capacity C_r; B_kg=M0_kg*f_r*d_r/C_r. All inputs finite, M0_kg>0, C_r>0, f_r in [0,1]; target/other beneficiaries, failed and idle drivers are complete, disjoint, nonnegative and sum<=C_r. Native output remains manufacture-burden-equivalent kg, not physically consumed kg and not the item-capital rule. Prior-period postings plus ALL current-phase allocations and residual conserve original mass; life revision updates residual and remaining capacity together. Unallocated obligations at early loss/retirement use a conserved versioned restatement across responsible lifetime beneficiaries/idle accounts or remain an explicit attribution gap, never disappear. Repeated issue is not repurchase/reallocation; replacement opens a separate original-mass lot. No second shared fraction after this allocation. | ghg-product-2011 |\n\nThe equations are authored accounting implementations of the stated boundary and conservation logic; the cited method supports unit/boundary/allocation principles, not these exact formulae. Reuse, resale proceeds, recoverability or recovered mass alone create no avoided-primary-production credit. Any separate co-product allocation requires documented physical relation and consistent boundary.\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 340
+              line: 9
+              column: 1
+            end:
+              offset: 409
+              line: 9
+              column: 70
+          text: "# Rental of home entertainment equipment and pre-recorded audio media"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 115617
+              line: 1970
+              column: 1
+            end:
+              offset: 115657
+              line: 1970
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_146654"
+      family: "validation"
+      span:
+        start:
+          offset: 146654
+          line: 2037
+          column: 1
+        end:
+          offset: 148700
+          line: 2048
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | reference product | Verify functional stratum, technology/content and all qualifiers; do not pool non-equivalent function-hour outputs without a justified functional basket. | ghg-product-2011 |\n| v_q | rental_output | Reconstruct Q from unioned clipped qualified duty intervals and actual physical resources. Replacements/accessories cannot create extra output; simultaneous incompatible commitments fail. Unknown/nonpositive Q blocks normalized results while raw/idle/failed burdens remain. | ghg-product-2011 |\n| v_types | all inventory rows | Check raw/native/B/Q/R/vector dimensions, source boundary and once-only attribution/expansion. Preserve unexpanded dispatch ledgers and direct elementary emissions; validate inherited vector basis. Do not interpret a finite checker manual_review as methodological approval. | ghg-product-2011 |\n| v_capacity | capital | Reconcile prior and current phase beneficiary/idle postings, residual and capacity with actual raw interval evidence; all inputs finite, fraction bounded, capacity positive. Future obligations and actual replacements/fates use versioned replacement, not duplication. | ghg-product-2011 |\n| v_evidence | all inventory rows | Every conditional row has occurrence/absence evidence. Unlisted actual technologies, consumables, fuels, support, alternative battery chemistry, repairs, emissions and waste require new atomic rows/protocols and exact identity gaps. No invented empirical defaults. All UUID-bearing names and support chains require official evidence; count support alone does not establish rental identity. | ghg-product-2011 |\n| v_fate | retirement | Reconcile custody, actual feed technology/composition and supplier-contained residues. Positive dispatch without actual treatment is pending; preserve an explicit gap or tagged scenario. A route candidate, recyclability label or historical study cannot prove actual fate, release or credit. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 340
+              line: 9
+              column: 1
+            end:
+              offset: 409
+              line: 9
+              column: 70
+          text: "# Rental of home entertainment equipment and pre-recorded audio media"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 146654
+              line: 2037
+              column: 1
+            end:
+              offset: 146676
+              line: 2037
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_lifecycle"
+      identity_kind: "explicit"
+      unit_id: "normative_6640"
+      source_span:
+        start:
+          offset: 7842
+          line: 79
+          column: 1
+        end:
+          offset: 8312
+          line: 79
+          column: 471
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_use"
+      identity_kind: "explicit"
+      unit_id: "normative_6640"
+      source_span:
+        start:
+          offset: 8313
+          line: 80
+          column: 1
+        end:
+          offset: 8803
+          line: 80
+          column: 491
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_6640"
+      source_span:
+        start:
+          offset: 8804
+          line: 81
+          column: 1
+        end:
+          offset: 9285
+          line: 81
+          column: 482
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_future"
+      identity_kind: "explicit"
+      unit_id: "normative_6640"
+      source_span:
+        start:
+          offset: 9286
+          line: 82
+          column: 1
+        end:
+          offset: 9830
+          line: 82
+          column: 545
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_6640"
+      source_span:
+        start:
+          offset: 9831
+          line: 83
+          column: 1
+        end:
+          offset: 10377
+          line: 83
+          column: 547
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_stage"
+      identity_kind: "explicit"
+      unit_id: "normative_115617"
+      source_span:
+        start:
+          offset: 115730
+          line: 1974
+          column: 1
+        end:
+          offset: 116111
+          line: 1974
+          column: 382
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_115617"
+      source_span:
+        start:
+          offset: 116112
+          line: 1975
+          column: 1
+        end:
+          offset: 116592
+          line: 1975
+          column: 481
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_capital"
+      identity_kind: "explicit"
+      unit_id: "normative_115617"
+      source_span:
+        start:
+          offset: 116593
+          line: 1976
+          column: 1
+        end:
+          offset: 117243
+          line: 1976
+          column: 651
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_services"
+      identity_kind: "explicit"
+      unit_id: "normative_115617"
+      source_span:
+        start:
+          offset: 117244
+          line: 1977
+          column: 1
+        end:
+          offset: 117606
+          line: 1977
+          column: 363
+    - pointer: "/allocation_rules/4"
+      rule_id: "a_material"
+      identity_kind: "explicit"
+      unit_id: "normative_115617"
+      source_span:
+        start:
+          offset: 117607
+          line: 1978
+          column: 1
+        end:
+          offset: 118264
+          line: 1978
+          column: 658
+    - pointer: "/allocation_rules/5"
+      rule_id: "a_vector"
+      identity_kind: "explicit"
+      unit_id: "normative_115617"
+      source_span:
+        start:
+          offset: 118265
+          line: 1979
+          column: 1
+        end:
+          offset: 118990
+          line: 1979
+          column: 726
+    - pointer: "/allocation_rules/6"
+      rule_id: "a_reusable"
+      identity_kind: "explicit"
+      unit_id: "normative_115617"
+      source_span:
+        start:
+          offset: 118991
+          line: 1980
+          column: 1
+        end:
+          offset: 120084
+          line: 1980
+          column: 1094
+    - pointer: "/allocation_rules/7"
+      rule_id: "allocation_rule_8"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_115617"
+      source_span:
+        start:
+          offset: 120086
+          line: 1982
+          column: 1
+        end:
+          offset: 120481
+          line: 1982
+          column: 396
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_146654"
+      source_span:
+        start:
+          offset: 146749
+          line: 2041
+          column: 1
+        end:
+          offset: 146955
+          line: 2041
+          column: 207
+    - pointer: "/validation_rules/1"
+      rule_id: "v_q"
+      identity_kind: "explicit"
+      unit_id: "normative_146654"
+      source_span:
+        start:
+          offset: 146956
+          line: 2042
+          column: 1
+        end:
+          offset: 147274
+          line: 2042
+          column: 319
+    - pointer: "/validation_rules/2"
+      rule_id: "v_types"
+      identity_kind: "explicit"
+      unit_id: "normative_146654"
+      source_span:
+        start:
+          offset: 147275
+          line: 2043
+          column: 1
+        end:
+          offset: 147602
+          line: 2043
+          column: 328
+    - pointer: "/validation_rules/3"
+      rule_id: "v_capacity"
+      identity_kind: "explicit"
+      unit_id: "normative_146654"
+      source_span:
+        start:
+          offset: 147603
+          line: 2044
+          column: 1
+        end:
+          offset: 147915
+          line: 2044
+          column: 313
+    - pointer: "/validation_rules/4"
+      rule_id: "v_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_146654"
+      source_span:
+        start:
+          offset: 147916
+          line: 2045
+          column: 1
+        end:
+          offset: 148362
+          line: 2045
+          column: 447
+    - pointer: "/validation_rules/5"
+      rule_id: "v_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_146654"
+      source_span:
+        start:
+          offset: 148363
+          line: 2046
+          column: 1
+        end:
+          offset: 148698
+          line: 2046
+          column: 336
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6640"
+      source_span:
+        start:
+          offset: 6640
+          line: 64
+          column: 1
+        end:
+          offset: 6661
+          line: 64
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6640"
+      source_span:
+        start:
+          offset: 6689
+          line: 68
+          column: 1
+        end:
+          offset: 7769
+          line: 75
+          column: 190
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_115617"
+      source_span:
+        start:
+          offset: 115617
+          line: 1970
+          column: 1
+        end:
+          offset: 115657
+          line: 1970
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_146654"
+      source_span:
+        start:
+          offset: 146654
+          line: 2037
+          column: 1
+        end:
+          offset: 146676
+          line: 2037
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:7d65bbfd6a8d54d825b7fa701c0e97586225f179ff4fc7c198ff68f9bf5e3d53"
+  generated_content_sha256: "sha256:2d2cc719d9abf1c0de6a70088df59d7042067198e871d032f54408f098cbe7f9"

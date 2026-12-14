@@ -1,10 +1,2110 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "73116"
-  title: "Leasing or rental services concerning aircraft without operator"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.leasing-or-rental-services-without-operator.leasing-or-rental-services-concerning-aircraft-without-operator"
+  classification_refs: "CPC 3.0:73116"
+  covered_products: "Aeroplane/helicopter and other non-excluded aircraft operational lease/rental without operator; conventional, alternative and other actual energy/configuration strata retained"
+  excluded_products: "Aircraft with operator (66031/66032); financial lease (71152); gliders/hang gliders (73240)"
+  representative_product: "One fulfilled hour of one contractually specified aircraft duty, independently of brand or model"
+  production_route: "Acquire and maintain aircraft capacity; contract and hand over; operate under explicit responsibility; maintain/replace and recover through lifecycle"
+  market_state: "Short or long operational rental; maintained readiness may be used or idle"
+functional_unit:
+  what: "Fulfilled aircraft availability without operator for one specified duty"
+  how_much: "1 aircraft-hour of compatible fulfilled availability; one countable service quantum"
+  how_well: "Declared airworthiness, payload/seating/mission equipment, propulsion and operating envelope, handover and maintenance responsibilities; incompatible qualities form separate strata"
+  how_long_or_cycle: "Exactly 1 elapsed hour (3600 s) within a stated observation/lifecycle window; actual partial intervals contribute proportionally"
+  reference_flow_link: "rental_output"
+system_boundary:
+  rules:
+    - rule_id: b_lifecycle
+      applies_to: "all processes"
+      rule: "Include aircraft original manufacture and replacements, enabling capital, delivery/ferry, control and office activity, scheduled/unscheduled maintenance and checks, tools, ground and actual linked lessee operation, storage and end of life. Match supplier coverage before adding disaggregated inputs. NLR/DLR source-case exclusions are not rental exclusions. Aircraft without operators defines the rental product, not a zero-use lifecycle."
+      source_ids:
+        - nlr-dlr-aviation-2025
+    - rule_id: b_ownership
+      applies_to: "operation"
+      rule: "Separate provider ferry/test/maintenance/auxiliary operation from lessee flight/ground use using unique flight, meter and duty IDs. Attribute actual operation to the linked rental duty once irrespective of payer. The use module remains separately visible, with a handoff flag preventing downstream recollection. Do not import a complete passenger/freight transport service that already contains this aircraft, fuel or maintenance. Passenger/cargo manufacture and unrelated travel remain outside this rental system."
+      source_ids:
+        - nlr-dlr-aviation-2025
+    - rule_id: b_time
+      applies_to: "lifecycle"
+      rule: "Declare observed-period, completed-lifetime or prospective full-lifecycle inventory. Period data alone is not a completed life. Future maintenance, component replacement and retirement obligations require configuration-specific evidence and uncertainty; assign native lifecycle obligations to responsible beneficiaries before each matching Q. Actual treatment replaces a prior scenario or posts a versioned reconciliation delta. No dumping all retirement burden into the retirement period."
+      source_ids:
+        - nlr-dlr-aviation-2025
+    - rule_id: b_technology
+      applies_to: "all aircraft strata"
+      rule: "Keep rotorcraft, fixed-wing and other non-excluded aircraft forms, piston/turbine/electric/hydrogen and other actual energy configurations, passenger/cargo/special-purpose, capacity and airworthiness/mission quality distinct. These are strata, not brands. Unlisted real configurations (including other batteries, components, fuels, cleaners or gas species) require concrete added cards and evidence gaps; no implicit zero or category exclusion. No empirical all-aircraft coverage claim follows from one fixed-wing case."
+      source_ids:
+        - nlr-dlr-aviation-2025
+    - rule_id: b_nonco2
+      applies_to: "flight emissions"
+      rule: "Retain fuel/feedstock, engine, ground/flight phase, release altitude, location and time. Separately disclose CO2, NO/NO2, SO2, CO, particles, hydrocarbons, water and other actual emissions, plus contrail/non-CO2 characterization coverage, model and uncertainty. Missing species or altitude data is an explicit gap. Do not apply a universal radiative multiplier or substitute a GHG-only inventory for full LCA."
+      source_ids:
+        - nlr-dlr-aviation-2025
+boundary_abstraction:
+  declared_starting_condition: "Specified actual aircraft/asset and supplier cradle-to-gate manufacturing boundary, installed original components and prior lifecycle postings"
+  starting_condition_role: "Collected start state, not a cut-off eliminating manufacture or prior burden"
+  product_classification_scope: "CPC 3.0:73116"
+  recursive_input_rule: "A procured same-category rental is a distinct native service input with supplier R, scope and exact duty lineage; expand its supplier once and exclude those contained assets/operation from own pools. Unknown overlap is unresolved."
+  upstream_dataset_requirement: "Configuration-, geography-, time- and unit-compatible supplier inventories with original reference extent and declared manufacture/maintenance/use/EOL coverage"
+  disclosure: "Separate asset, rental, use, maintenance and recovery modules; lifecycle basis, all actual configurations, responsibility transfers, missing evidence and scenarios. Downstream handoff states whether actual use is already included."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Aircraft rental availability service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "aircraft fixed-wing/rotorcraft/other class"
+    - "propulsion and fuel/feedstock"
+    - "capacity and mission configuration"
+    - "airworthiness and quality"
+    - "duty and asset identifiers"
+    - "actual handover and availability intervals"
+    - "observation window/timezone/calendar convention"
+    - "maintenance/operation responsibility"
+    - "observed/completed/prospective lifetime basis"
+    - "supplier and inherited-vector coverage"
+    - "non-CO2/altitude coverage and uncertainty"
+reference_flows:
+  []
+measurement_rules:
+  - id: m_availability
+    applies_to: "rental output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "H=(sum_d length_seconds(union fulfilled compatible intervals per duty clipped to W))/3600 in h; Q=H/(1 h). Use actual timestamp elapsed seconds, half-open [start,end), declared timezone, leap/calendar handling and observation clipping. Finite H>0 is required. A calendar month is not 30 days and an aircraft-hour is not a flight-hour or passenger-km."
+  - id: m_native
+    applies_to: "all inventory"
+    required_property_ref:
+      name: "Actual native property"
+      uuid: ""
+    required_unit: "Declared compatible units"
+    rule: "Keep raw quantity, unit conversion, attribution, native B, supplier expansion and Q stages distinct. No mass/lifetime/density or aircraft-to-transport conversion is assumed."
+process_map:
+  - id: asset
+    name: "Aircraft and enabling capital"
+    inclusion: "required"
+    inclusion_condition: "Actual occurrence or explicit absence/gap evidence"
+    role: "disjoint lifecycle owner"
+    quantitative_reference: "Native B assigned to same Q duties"
+  - id: rental
+    name: "Rental availability and delivery"
+    inclusion: "required"
+    inclusion_condition: "Actual occurrence or explicit absence/gap evidence"
+    role: "disjoint lifecycle owner"
+    quantitative_reference: "Native B assigned to same Q duties"
+  - id: operation
+    name: "Aircraft flight and ground operation"
+    inclusion: "required"
+    inclusion_condition: "Actual occurrence or explicit absence/gap evidence"
+    role: "disjoint lifecycle owner"
+    quantitative_reference: "Native B assigned to same Q duties"
+  - id: maintenance
+    name: "Maintenance and component replacement"
+    inclusion: "required"
+    inclusion_condition: "Actual occurrence or explicit absence/gap evidence"
+    role: "disjoint lifecycle owner"
+    quantitative_reference: "Native B assigned to same Q duties"
+  - id: recovery
+    name: "Waste and aircraft end of life"
+    inclusion: "required"
+    inclusion_condition: "Actual occurrence or explicit absence/gap evidence"
+    role: "disjoint lifecycle owner"
+    quantitative_reference: "Native B assigned to same Q duties"
+process_inventory:
+  - id: asset
+    label: "Aircraft and enabling capital"
+    inputs:
+      product:
+        - row_id: aircraft
+          role: "Airworthy aircraft"
+          name: "Airworthy aircraft"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Native original quantity N0 times frozen residual fraction f times target driver d/C gives B; expand once as I=(B/R)*v, then divide I by Q. N0 and supplier R use the same original aircraft/configuration or original asset extent, not an attributed size. For zero residual N0*f=0 set B=0 and bypass d/C. For positive residual require finite N0,R,C>0, 0<=f<=1, 0<=d<=C and complete nonnegative disjoint beneficiary/idle drivers summing C; no second time, trip or revenue share. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. When present; a configuration-specific supplier inventory must match the actual assembly. Alternative technology remains in category and requires its own specific additional card and identity/evidence gap until resolved."
+          amount:
+            expression: "Native original quantity N0 times frozen residual fraction f times target driver d/C gives B; expand once as I=(B/R)*v, then divide I by Q. N0 and supplier R use the same original aircraft/configuration or original asset extent, not an attributed size. For zero residual N0*f=0 set B=0 and bypass d/C. For positive residual require finite N0,R,C>0, 0<=f<=1, 0<=d<=C and complete nonnegative disjoint beneficiary/idle drivers summing C; no second time, trip or revenue share."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges: []
+        - row_id: hangar
+          role: "Aircraft maintenance hangar building"
+          name: "Aircraft maintenance hangar building"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Mandatory quantity derivation: Native original quantity N0 times frozen residual fraction f times target driver d/C gives B; expand once as I=(B/R)*v, then divide I by Q. N0 and supplier R use the same original aircraft/configuration or original asset extent, not an attributed size. For zero residual N0*f=0 set B=0 and bypass d/C. For positive residual require finite N0,R,C>0, 0<=f<=1, 0<=d<=C and complete nonnegative disjoint beneficiary/idle drivers summing C; no second time, trip or revenue share. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. When present; a configuration-specific supplier inventory must match the actual assembly. Alternative technology remains in category and requires its own specific additional card and identity/evidence gap until resolved."
+          amount:
+            expression: "Native original quantity N0 times frozen residual fraction f times target driver d/C gives B; expand once as I=(B/R)*v, then divide I by Q. N0 and supplier R use the same original aircraft/configuration or original asset extent, not an attributed size. For zero residual N0*f=0 set B=0 and bypass d/C. For positive residual require finite N0,R,C>0, 0<=f<=1, 0<=d<=C and complete nonnegative disjoint beneficiary/idle drivers summing C; no second time, trip or revenue share."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges: []
+        - row_id: maintenance_tool
+          role: "Aircraft engine maintenance stand"
+          name: "Aircraft engine maintenance stand"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Native original quantity N0 times frozen residual fraction f times target driver d/C gives B; expand once as I=(B/R)*v, then divide I by Q. N0 and supplier R use the same original aircraft/configuration or original asset extent, not an attributed size. For zero residual N0*f=0 set B=0 and bypass d/C. For positive residual require finite N0,R,C>0, 0<=f<=1, 0<=d<=C and complete nonnegative disjoint beneficiary/idle drivers summing C; no second time, trip or revenue share. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. When present; a configuration-specific supplier inventory must match the actual assembly. Alternative technology remains in category and requires its own specific additional card and identity/evidence gap until resolved."
+          amount:
+            expression: "Native original quantity N0 times frozen residual fraction f times target driver d/C gives B; expand once as I=(B/R)*v, then divide I by Q. N0 and supplier R use the same original aircraft/configuration or original asset extent, not an attributed size. For zero residual N0*f=0 set B=0 and bypass d/C. For positive residual require finite N0,R,C>0, 0<=f<=1, 0<=d<=C and complete nonnegative disjoint beneficiary/idle drivers summing C; no second time, trip or revenue share."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: rental
+    label: "Rental availability and delivery"
+    inputs:
+      product:
+        - row_id: office_power
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Office and rental-control electricity only; excludes separately metered ground, maintenance and charging electricity."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rental
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_office_power)"
+                upper: "max(H_office_power)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for office_power"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: subrental
+          role: "Aircraft rental availability service"
+          name: "Aircraft rental availability service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Actual subrental of the same explicitly qualified service quantum only; supplier R and fulfilled duty lineage must match; exclude all contained aircraft, maintenance and operation from own collection."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rental
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges: []
+        - row_id: ferry_service
+          role: "Aircraft ferry flight service"
+          name: "Aircraft ferry flight service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Actual purchased ferry flight with its specified aircraft, route and supplier reference; choose supplier-covered flight inventory or own fuel/emissions, never both."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rental
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_ferry_service)"
+                upper: "max(H_ferry_service)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for ferry_service"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: rental_output
+          role: "Aircraft rental availability service"
+          name: "Aircraft rental availability service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Reference output is Q service quanta; exactly 1 Item(s) per functional unit. Exclude this output from inventory expansion. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: reference output Q, normalized amount 1; excluded from expansion. All fulfilled qualified duty intervals, including a rented aircraft kept ready but not flown."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rental
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: operation
+    label: "Aircraft flight and ground operation"
+    inputs:
+      product:
+        - row_id: kerosene
+          role: "Aviation turbine kerosene"
+          name: "Aviation turbine kerosene"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Only the actual propulsion or auxiliary configuration and evidenced fuel lot; fossil, biogenic or synthetic feedstock and blend composition remain separate supplier strata. Includes linked lessee use, ferry, test, taxi and auxiliary use with disjoint ownership."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_kerosene)"
+                upper: "max(H_kerosene)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for kerosene"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: avgas
+          role: "Aviation gasoline"
+          name: "Aviation gasoline"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Only the actual propulsion or auxiliary configuration and evidenced fuel lot; fossil, biogenic or synthetic feedstock and blend composition remain separate supplier strata. Includes linked lessee use, ferry, test, taxi and auxiliary use with disjoint ownership."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_avgas)"
+                upper: "max(H_avgas)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for avgas"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: hydrogen
+          role: "Liquid hydrogen"
+          name: "Liquid hydrogen"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Only the actual propulsion or auxiliary configuration and evidenced fuel lot; fossil, biogenic or synthetic feedstock and blend composition remain separate supplier strata. Includes linked lessee use, ferry, test, taxi and auxiliary use with disjoint ownership."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_hydrogen)"
+                upper: "max(H_hydrogen)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for hydrogen"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: charging_power
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Aircraft charging and separately metered ground equipment only; actual source and charging loss boundary."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_charging_power)"
+                upper: "max(H_charging_power)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for charging_power"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: propylene_glycol
+          role: "Propylene glycol"
+          name: "Propylene glycol"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Where an actual deicing product contains this measured constituent; water, other constituents, runoff and treatment need separate specific cards."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_propylene_glycol)"
+                upper: "max(H_propylene_glycol)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for propylene_glycol"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: co2_fossil
+          role: "Carbon dioxide, fossil"
+          name: "Carbon dioxide, fossil"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: direct elementary E/Q only, no supplier expansion. Conditional on measured/evidenced engine, fuel and release route; absence requires evidence. Other actual hydrocarbon species, particle classes or releases require additional specific rows. Contrails are an atmospheric effect descriptor, not an invented kg exchange."
+          amount:
+            expression: "Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_co2_fossil)"
+                upper: "max(H_co2_fossil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for co2_fossil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: co2_biogenic
+          role: "Carbon dioxide, biogenic"
+          name: "Carbon dioxide, biogenic"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: direct elementary E/Q only, no supplier expansion. Conditional on measured/evidenced engine, fuel and release route; absence requires evidence. Other actual hydrocarbon species, particle classes or releases require additional specific rows. Contrails are an atmospheric effect descriptor, not an invented kg exchange."
+          amount:
+            expression: "Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_co2_biogenic)"
+                upper: "max(H_co2_biogenic)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for co2_biogenic"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: nitric_oxide
+          role: "Nitric oxide"
+          name: "Nitric oxide"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: direct elementary E/Q only, no supplier expansion. Conditional on measured/evidenced engine, fuel and release route; absence requires evidence. Other actual hydrocarbon species, particle classes or releases require additional specific rows. Contrails are an atmospheric effect descriptor, not an invented kg exchange."
+          amount:
+            expression: "Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_nitric_oxide)"
+                upper: "max(H_nitric_oxide)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for nitric_oxide"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: nitrogen_dioxide
+          role: "Nitrogen dioxide"
+          name: "Nitrogen dioxide"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: direct elementary E/Q only, no supplier expansion. Conditional on measured/evidenced engine, fuel and release route; absence requires evidence. Other actual hydrocarbon species, particle classes or releases require additional specific rows. Contrails are an atmospheric effect descriptor, not an invented kg exchange."
+          amount:
+            expression: "Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_nitrogen_dioxide)"
+                upper: "max(H_nitrogen_dioxide)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for nitrogen_dioxide"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: carbon_monoxide
+          role: "Carbon monoxide"
+          name: "Carbon monoxide"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: direct elementary E/Q only, no supplier expansion. Conditional on measured/evidenced engine, fuel and release route; absence requires evidence. Other actual hydrocarbon species, particle classes or releases require additional specific rows. Contrails are an atmospheric effect descriptor, not an invented kg exchange."
+          amount:
+            expression: "Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_carbon_monoxide)"
+                upper: "max(H_carbon_monoxide)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for carbon_monoxide"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: sulfur_dioxide
+          role: "Sulfur dioxide"
+          name: "Sulfur dioxide"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: direct elementary E/Q only, no supplier expansion. Conditional on measured/evidenced engine, fuel and release route; absence requires evidence. Other actual hydrocarbon species, particle classes or releases require additional specific rows. Contrails are an atmospheric effect descriptor, not an invented kg exchange."
+          amount:
+            expression: "Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_sulfur_dioxide)"
+                upper: "max(H_sulfur_dioxide)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for sulfur_dioxide"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: black_carbon
+          role: "Black carbon particulate"
+          name: "Black carbon particulate"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: direct elementary E/Q only, no supplier expansion. Conditional on measured/evidenced engine, fuel and release route; absence requires evidence. Other actual hydrocarbon species, particle classes or releases require additional specific rows. Contrails are an atmospheric effect descriptor, not an invented kg exchange."
+          amount:
+            expression: "Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_black_carbon)"
+                upper: "max(H_black_carbon)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for black_carbon"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: methane
+          role: "Methane"
+          name: "Methane"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: direct elementary E/Q only, no supplier expansion. Conditional on measured/evidenced engine, fuel and release route; absence requires evidence. Other actual hydrocarbon species, particle classes or releases require additional specific rows. Contrails are an atmospheric effect descriptor, not an invented kg exchange."
+          amount:
+            expression: "Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_methane)"
+                upper: "max(H_methane)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for methane"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: water_vapour
+          role: "Water vapour"
+          name: "Water vapour"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: direct elementary E/Q only, no supplier expansion. Conditional on measured/evidenced engine, fuel and release route; absence requires evidence. Other actual hydrocarbon species, particle classes or releases require additional specific rows. Contrails are an atmospheric effect descriptor, not an invented kg exchange."
+          amount:
+            expression: "Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water_vapour)"
+                upper: "max(H_water_vapour)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water_vapour"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: hydrogen_air
+          role: "Hydrogen"
+          name: "Hydrogen"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: direct elementary E/Q only, no supplier expansion. Conditional on measured/evidenced engine, fuel and release route; absence requires evidence. Other actual hydrocarbon species, particle classes or releases require additional specific rows. Contrails are an atmospheric effect descriptor, not an invented kg exchange."
+          amount:
+            expression: "Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_hydrogen_air)"
+                upper: "max(H_hydrogen_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for hydrogen_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: lead_air
+          role: "Lead"
+          name: "Lead"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: direct elementary E/Q only, no supplier expansion. Conditional on measured/evidenced engine, fuel and release route; absence requires evidence. Other actual hydrocarbon species, particle classes or releases require additional specific rows. Contrails are an atmospheric effect descriptor, not an invented kg exchange."
+          amount:
+            expression: "Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_lead_air)"
+                upper: "max(H_lead_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for lead_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: glycol_freshwater
+          role: "Propylene glycol"
+          name: "Propylene glycol"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: direct elementary E/Q only, no supplier expansion. Only measured/evidenced direct discharge of propylene glycol to freshwater from the responsible deicing activity, with exact receiving compartment and date. E is chemical mass, not wet runoff. Collected runoff dispatched to treatment is not this elementary exchange; supplier-contained treated-effluent releases are not posted again. Uncollected or unverified fate remains a gap, never automatically freshwater discharge or zero."
+          amount:
+            expression: "Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operation
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_glycol_freshwater)"
+                upper: "max(H_glycol_freshwater)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for glycol_freshwater"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: maintenance
+    label: "Maintenance and component replacement"
+    inputs:
+      product:
+        - row_id: engine
+          role: "Replacement aircraft turbine engine"
+          name: "Replacement aircraft turbine engine"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. When present; a configuration-specific supplier inventory must match the actual assembly. Alternative technology remains in category and requires its own specific additional card and identity/evidence gap until resolved."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges: []
+        - row_id: piston_engine
+          role: "Replacement aircraft piston engine"
+          name: "Replacement aircraft piston engine"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. When present; a configuration-specific supplier inventory must match the actual assembly. Alternative technology remains in category and requires its own specific additional card and identity/evidence gap until resolved."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges: []
+        - row_id: rotor_blade
+          role: "Helicopter main rotor blade"
+          name: "Helicopter main rotor blade"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. When present; a configuration-specific supplier inventory must match the actual assembly. Alternative technology remains in category and requires its own specific additional card and identity/evidence gap until resolved."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges: []
+        - row_id: tire
+          role: "Aircraft rubber tire"
+          name: "Aircraft rubber tire"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. When present; a configuration-specific supplier inventory must match the actual assembly. Alternative technology remains in category and requires its own specific additional card and identity/evidence gap until resolved."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges: []
+        - row_id: lubricant
+          role: "Synthetic aircraft turbine lubricating oil"
+          name: "Synthetic aircraft turbine lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. When present; a configuration-specific supplier inventory must match the actual assembly. Alternative technology remains in category and requires its own specific additional card and identity/evidence gap until resolved."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges: []
+        - row_id: battery
+          role: "Nickel-cadmium aircraft battery"
+          name: "Nickel-cadmium aircraft battery"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. When present; a configuration-specific supplier inventory must match the actual assembly. Alternative technology remains in category and requires its own specific additional card and identity/evidence gap until resolved."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges: []
+        - row_id: water
+          role: "Process water"
+          name: "Process water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. When present; a configuration-specific supplier inventory must match the actual assembly. Alternative technology remains in category and requires its own specific additional card and identity/evidence gap until resolved."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water)"
+                upper: "max(H_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: maintenance_power
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Metered hangar and maintenance equipment consumption not included in purchased maintenance datasets."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_maintenance_power)"
+                upper: "max(H_maintenance_power)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for maintenance_power"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a
+          role: "1,1,1,2-Tetrafluoroethane (R134a)"
+          name: "1,1,1,2-Tetrafluoroethane (R134a)"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Only installed equipment using this exact substance; retain unused stock, installed charge and recovered substance ledgers and prior-posting state. Different refrigerants/extinguishants require their own specific cards."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a)"
+                upper: "max(H_r134a)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: halon1301
+          role: "Bromotrifluoromethane (Halon 1301)"
+          name: "Bromotrifluoromethane (Halon 1301)"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Only installed equipment using this exact substance; retain unused stock, installed charge and recovered substance ledgers and prior-posting state. Different refrigerants/extinguishants require their own specific cards."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_halon1301)"
+                upper: "max(H_halon1301)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for halon1301"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: inspection_service
+          role: "Aircraft airworthiness inspection service"
+          name: "Aircraft airworthiness inspection service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Mandatory quantity derivation: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Actual purchased inspection with explicit configuration/task and supplier reference; exclude its contained material, tool, energy and waste inventory from own cards; uncovered actual tasks need specific additional cards."
+          amount:
+            expression: "Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_inspection_service)"
+                upper: "max(H_inspection_service)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for inspection_service"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: r134a_air
+          role: "1,1,1,2-Tetrafluoroethane (R134a)"
+          name: "1,1,1,2-Tetrafluoroethane (R134a)"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: direct elementary E/Q only, no supplier expansion. Only independently evidenced releases of this exact substance from unused stock U, installed equipment A and recovered-stock G handling/storage, including responsible charged-equipment events. cp_maintenance forms E=U_air+A_air+G_air from disjoint releases once; exclude supplier-contained releases and paired internal transfers. Unexplained balance residual is not presumed emission."
+          amount:
+            expression: "Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_air)"
+                upper: "max(H_r134a_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: halon1301_air
+          role: "Bromotrifluoromethane (Halon 1301)"
+          name: "Bromotrifluoromethane (Halon 1301)"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: direct elementary E/Q only, no supplier expansion. Only independently evidenced releases of this exact substance from unused stock U, installed equipment A and recovered-stock G handling/storage, including responsible charged-equipment events. cp_maintenance forms E=U_air+A_air+G_air from disjoint releases once; exclude supplier-contained releases and paired internal transfers. Unexplained balance residual is not presumed emission."
+          amount:
+            expression: "Collect attributable native elementary quantity E by species, fossil/biogenic origin, release compartment, flight phase and altitude; convert units and attribute once, then E/Q. No supplier expansion. Measured net exhaust is not reduced a second time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_halon1301_air)"
+                upper: "max(H_halon1301_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for halon1301_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: recovery
+    label: "Waste and aircraft end of life"
+    inputs:
+      product:
+        - row_id: oil_treatment
+          role: "Vacuum-distillation and hydrofinishing treatment of waste synthetic aircraft lubricating oil"
+          name: "Vacuum-distillation and hydrofinishing treatment of waste synthetic aircraft lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Conditional candidate only when the actual facility confirms vacuum distillation followed by hydrofinishing for this identified synthetic aircraft-oil feed. Match ester/base-oil chemistry, additives, water and contaminant acceptance to the supplier wet-mass reference and recovered-oil quality. Supplier scope must close distillation bottoms, wastewater, catalyst and treatment emissions; uncovered actual residues need specific cards or explicit gaps. Other accepted actual routes remain separate candidates/gaps; no universal route, yield or avoided-production credit."
+          amount:
+            expression: "Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_oil_treatment)"
+                upper: "max(H_oil_treatment)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for oil_treatment"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: battery_treatment
+          role: "Hydrometallurgical treatment of waste nickel-cadmium aircraft batteries"
+          name: "Hydrometallurgical treatment of waste nickel-cadmium aircraft batteries"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Candidate route only when actual receipt confirms chemistry, pack/component scope and facility route; alternative actual routes need their own specific cards. No automatic recycling credit or assumed route share."
+          amount:
+            expression: "Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_battery_treatment)"
+                upper: "max(H_battery_treatment)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for battery_treatment"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: tire_treatment
+          role: "Mechanical recycling treatment of aircraft rubber tires"
+          name: "Mechanical recycling treatment of aircraft rubber tires"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Candidate route only when actual receipt confirms chemistry, pack/component scope and facility route; alternative actual routes need their own specific cards. No automatic recycling credit or assumed route share."
+          amount:
+            expression: "Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges: []
+        - row_id: aluminium_treatment
+          role: "Remelting treatment of aircraft aluminium alloy scrap"
+          name: "Remelting treatment of aircraft aluminium alloy scrap"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Candidate route only when actual receipt confirms chemistry, pack/component scope and facility route; alternative actual routes need their own specific cards. No automatic recycling credit or assumed route share."
+          amount:
+            expression: "Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_aluminium_treatment)"
+                upper: "max(H_aluminium_treatment)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for aluminium_treatment"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: composite_landfill
+          role: "Landfill treatment of aircraft carbon-fibre epoxy composite scrap"
+          name: "Landfill treatment of aircraft carbon-fibre epoxy composite scrap"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Candidate route only when actual receipt confirms chemistry, pack/component scope and facility route; alternative actual routes need their own specific cards. No automatic recycling credit or assumed route share."
+          amount:
+            expression: "Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_composite_landfill)"
+                upper: "max(H_composite_landfill)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for composite_landfill"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: composite_pyrolysis
+          role: "Pyrolysis treatment of aircraft carbon-fibre epoxy composite scrap"
+          name: "Pyrolysis treatment of aircraft carbon-fibre epoxy composite scrap"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Candidate route only when actual receipt confirms chemistry, pack/component scope and facility route; alternative actual routes need their own specific cards. No automatic recycling credit or assumed route share."
+          amount:
+            expression: "Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_composite_pyrolysis)"
+                upper: "max(H_composite_pyrolysis)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for composite_pyrolysis"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a_destroy
+          role: "Rotary-kiln thermal oxidation treatment of waste R134a with acid-gas scrubbing"
+          name: "Rotary-kiln thermal oxidation treatment of waste R134a with acid-gas scrubbing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Conditional candidate only when actual manifests and plant records identify rotary-kiln thermal oxidation with acid-gas scrubbing for this R134a stream. Match measured R134a fraction, water/oil and other contaminants, cylinder-versus-bulk boundary and supplier reference mass; do not treat a mixed refrigerant as pure R134a. Supplier scope must cover flue-gas releases, scrubber liquor/sludge and cylinder residues/treatment; uncovered actual streams require specific cards or explicit gaps. Alternative technologies remain separately evidenced candidates; no universal destruction efficiency or route share."
+          amount:
+            expression: "Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_destroy)"
+                upper: "max(H_r134a_destroy)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_destroy"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: halon_reclaim
+          role: "Reclamation treatment of waste Halon 1301"
+          name: "Reclamation treatment of waste Halon 1301"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Candidate route only when actual receipt confirms chemistry, pack/component scope and facility route; alternative actual routes need their own specific cards. No automatic recycling credit or assumed route share."
+          amount:
+            expression: "Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_halon_reclaim)"
+                upper: "max(H_halon_reclaim)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for halon_reclaim"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: glycol_biological_treatment
+          role: "Aerobic biological treatment of collected propylene-glycol-bearing aircraft deicing runoff"
+          name: "Aerobic biological treatment of collected propylene-glycol-bearing aircraft deicing runoff"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: native attributable B expands once to I=(B/R)*v, then I/Q; no further normalization or attribution. Conditional actual aerobic biological wastewater treatment only when facility acceptance and treatment records match measured wet-runoff reference mass, glycol concentration, COD and other deicing constituents. T is actually treated runoff, not glycol mass or dispatched W; no universal concentration, removal efficiency or treatment share. Supplier scope must cover process emissions, effluent discharge and sludge treatment once; uncovered actual streams need specific cards/gaps. Glycol recovery or another actual treatment route requires a separate evidenced route and never an automatic recycling credit."
+          amount:
+            expression: "Use actual treated native mass T matching this route, chemistry and configuration; assign once to the originating lifecycle beneficiaries, expand (T/R)*v once and divide by their matching Q. Supplier-contained residues have one owner; uncovered residues require specific added cards/gaps. Pending scenarios are tagged separately and replaced by actual treatment, not added."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_glycol_biological_treatment)"
+                upper: "max(H_glycol_biological_treatment)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for glycol_biological_treatment"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: recovered_glycol
+          role: "Recovered propylene glycol"
+          name: "Recovered propylene glycol"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Record measured qualified recovered propylene-glycol mass G and actual purity for reuse as G/Q, retaining prior-posted lineage. This product-output ledger is neither a purchased input nor an elementary flow and has no supplier expansion or automatic avoided-virgin credit. If already contained in a treatment supplier inventory, retain that sole owner instead of duplicating its recovery or benefit. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: recovered product ledger G/Q only; no supplier expansion or automatic substitution credit. Only an actually recovered identified propylene-glycol product meeting evidenced reuse quality; this mass is separate from unrecovered glycol in wet runoff, direct environmental release and retained stock."
+          amount:
+            expression: "Record measured qualified recovered propylene-glycol mass G and actual purity for reuse as G/Q, retaining prior-posted lineage. This product-output ledger is neither a purchased input nor an elementary flow and has no supplier expansion or automatic avoided-virgin credit. If already contained in a treatment supplier inventory, retain that sole owner instead of duplicating its recovery or benefit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges: []
+      waste:
+        - row_id: waste_oil
+          role: "Waste synthetic lubricating oil"
+          name: "Waste synthetic lubricating oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: measured dispatch W/Q ledger only, no supplier expansion or presumed treatment. Actual identified non-emitted stream; distinguish reusable certified components from waste and preserve prior upstream burden. Other actual streams require specific cards."
+          amount:
+            expression: "Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_oil)"
+                upper: "max(H_waste_oil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_oil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_battery
+          role: "Waste nickel-cadmium aircraft battery"
+          name: "Waste nickel-cadmium aircraft battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: measured dispatch W/Q ledger only, no supplier expansion or presumed treatment. Actual identified non-emitted stream; distinguish reusable certified components from waste and preserve prior upstream burden. Other actual streams require specific cards."
+          amount:
+            expression: "Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_battery)"
+                upper: "max(H_waste_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_tire
+          role: "Waste aircraft rubber tire"
+          name: "Waste aircraft rubber tire"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: measured dispatch W/Q ledger only, no supplier expansion or presumed treatment. Actual identified non-emitted stream; distinguish reusable certified components from waste and preserve prior upstream burden. Other actual streams require specific cards."
+          amount:
+            expression: "Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_tire)"
+                upper: "max(H_waste_tire)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_tire"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: aluminium_scrap
+          role: "Aircraft aluminium alloy scrap"
+          name: "Aircraft aluminium alloy scrap"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: measured dispatch W/Q ledger only, no supplier expansion or presumed treatment. Actual identified non-emitted stream; distinguish reusable certified components from waste and preserve prior upstream burden. Other actual streams require specific cards."
+          amount:
+            expression: "Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_aluminium_scrap)"
+                upper: "max(H_aluminium_scrap)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for aluminium_scrap"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cfrp_scrap
+          role: "Aircraft carbon-fibre epoxy composite scrap"
+          name: "Aircraft carbon-fibre epoxy composite scrap"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: measured dispatch W/Q ledger only, no supplier expansion or presumed treatment. Actual identified non-emitted stream; distinguish reusable certified components from waste and preserve prior upstream burden. Other actual streams require specific cards."
+          amount:
+            expression: "Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cfrp_scrap)"
+                upper: "max(H_cfrp_scrap)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for cfrp_scrap"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_r134a
+          role: "Waste R134a refrigerant"
+          name: "Waste R134a refrigerant"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: measured dispatch W/Q ledger only, no supplier expansion or presumed treatment. Actual identified non-emitted stream; distinguish reusable certified components from waste and preserve prior upstream burden. Other actual streams require specific cards."
+          amount:
+            expression: "Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_r134a)"
+                upper: "max(H_waste_r134a)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_r134a"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_halon
+          role: "Waste Halon 1301 extinguishant"
+          name: "Waste Halon 1301 extinguishant"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: measured dispatch W/Q ledger only, no supplier expansion or presumed treatment. Actual identified non-emitted stream; distinguish reusable certified components from waste and preserve prior upstream burden. Other actual streams require specific cards."
+          amount:
+            expression: "Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_halon)"
+                upper: "max(H_waste_halon)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_halon"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: glycol_runoff
+          role: "Propylene-glycol-bearing aircraft deicing runoff"
+          name: "Propylene-glycol-bearing aircraft deicing runoff"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mandatory quantity derivation: Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card. Original collection and normalization context: Per 1 Item(s) of explicitly qualified 1 h rental service: measured dispatch W/Q ledger only, no supplier expansion or presumed treatment. Only actually collected deicing runoff dispatched as waste. W is total measured wet runoff mass with measured propylene-glycol fraction and other constituents, not kg of pure glycol. Keep storage, recovered-for-reuse product and actual environmental discharge disjoint; unknown or uncollected fate is an explicit gap, not assumed treatment or zero."
+          amount:
+            expression: "Record measured dispatch W by stream, destination and date in the waste ledger; W/Q is a waste exchange only, without supplier expansion or automatic treatment credit. Reconcile generation and storage separately; actual treatment has its own service card."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recovery
+              source_ids:
+                - nlr-dlr-aviation-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_glycol_runoff)"
+                upper: "max(H_glycol_runoff)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for glycol_runoff"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_driver
+    applies_to: "shared pools"
+    rule: "Subdivide first. For positive shared native pool X, use B=X*d/sum(d_all), complete finite nonnegative physical drivers and a positive denominator including all beneficiaries, failed activities and idle capacity; target share is bounded. Zero X bypasses division. Direct/already-attributed quantities bypass allocation. Rent, insurance premium, lease price and aircraft value are not universal physical drivers. Retain idle/failed postings in reconciliation; assign their rental-support burden once to responsible duties by evidenced causality or disclose an unallocated completeness gap, never zero. Document causal choice and sensitivity."
+    source_ids:
+      - nlr-dlr-aviation-2025
+  - rule_id: a_capital
+    applies_to: "capital phases"
+    rule: "Capital card formula is N0*f*d/C. Freeze residual f and remaining capacity C together at each phase start; update both consistently only in a versioned restatement. Allocate nonnegative phase shares summing at most N0*f, with beneficiaries/idle disjoint and finite drivers capped by evidenced capacity. A life revision either restates prior phases or conserves the remaining fraction; retirement subtracts all current-phase postings from phase opening, not only older phases. Reconcile whole history separately. Use exclusive aircraft-hours for aircraft, occupied/reserved usable-area-hours for hangar and device-capacity-hours for tools; all drivers in one pool have identical dimensions, physically disjoint occupied/reserved capacity and evidenced bounds. No default life/mass and no inversion of environmental vector into asset quantity."
+    source_ids:
+      - nlr-dlr-aviation-2025
+  - rule_id: a_mro
+    applies_to: "maintenance and retirement"
+    rule: "Assign flight-hour, cycle and calendar-driven maintenance pools separately using evidenced task causality; a single task is never fully charged under all drivers. Reusable engines, blades and certified components retain transfer lineage, prior-posting state and remaining burden across aircraft; procurement, installed original assembly and replacement must not overlap. No automatic avoided virgin-production or end-of-life credits."
+    source_ids:
+      - nlr-dlr-aviation-2025
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_asset
+      process_id: "asset"
+      flow_role: "capital service"
+      record_type: "Asset passport and phase ledger"
+      raw_fields: "asset_id; original configuration; N0; R; supplier v boundary; installation; full-life/period/scenario flag; phase_start; prior postings; f; C; raw beneficiary interval endpoints and occupied/reserved usable area or device capacity; original available area/capacity; idle and downtime intervals; retirement; revised forecast"
+      collection_method: "Match manufacturer/supplier assembly evidence to asset passport. Measure original size/mass when required by supplier reference; derive phase capacity from evidenced elapsed life plan and retained logs, not financial depreciation. Mandatory derivation and reconciliation before delivery: Apply N0*f*d/C as a native quantity; freeze residual and denominator jointly. Separate hangar original area from leased/attributed area; original aircraft assembly includes original engines. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s); m2; kg; h"
+      frequency: "Each event and period close"
+      temporal_coverage: "Declared window plus original lifecycle and future scenario evidence where claimed"
+      site_scope: "All linked providers/lessees/assets/sites, failed work and idle capacity"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset passport; original supplier scope; capacity evidence; complete phase postings; uncertainty"
+    - protocol_id: cp_rental
+      process_id: "rental"
+      flow_role: "availability and control"
+      record_type: "Contract duty and asset substitution ledger"
+      raw_fields: "duty_id; asset_id; promised configuration/capacity/quality; actual assignment start/end timestamps and timezone; fulfilled/suspended/failure; substitution event; window; electricity meters; all office beneficiaries; subrental service reference/amount; ferry supplier reference/amount and covered operation"
+      collection_method: "Join contract promises to actual available airworthy assets and handover evidence; union overlap for same duty, clip observation window, validate physical asset conflicts and meter attribution. Mandatory derivation and reconciliation before delivery: H=sum fulfilled duty union seconds/3600; Q=H/(1 h). One physical asset cannot satisfy simultaneous incompatible duties; replacement/spare overlap does not duplicate one duty. Maintained unused availability counts; downtime/failure/cancellation has no output but retains attributable burden. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "s; h; Item(s); kWh; MJ"
+      frequency: "Each event and period close"
+      temporal_coverage: "Declared window plus original lifecycle and future scenario evidence where claimed"
+      site_scope: "All linked providers/lessees/assets/sites, failed work and idle capacity"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Contracts; airworthiness/configuration evidence; handover; cancellations and fleet conflict audit; meter reconciliation"
+    - protocol_id: cp_operation
+      process_id: "operation"
+      flow_role: "energy and releases"
+      record_type: "Flight-phase, fuel-lot and ground-operation log"
+      raw_fields: "flight/duty/asset/engine_id; payer and collector; timestamps; phase/altitude/location; fuel kind/feedstock; opening lots with prior-posting flags; receipts/transfers/returns; closing fuel; burn; spills; unburned releases; carbon composition; electricity; deicing product/constituent mass; runoff; species measurements; capture; remaining stock; actual direct glycol discharge chemical mass/compartment/date; collected wet-runoff mass and measured composition separate opening/closing surface glycol and stock glycol; external receipts/returns; paired application issue and recovered-return IDs; stock losses/residuals"
+      collection_method: "Link provider and lessee records by unique duty/flight IDs. Reconcile stock mass separately from actual fuel burned; sample fuel carbon and exhaust/species or use applicable evidenced factors with stated technology/altitude. Read charging meters at defined boundary. For glycol use the separate stock and surface balances in c_glycol_fate and cancel paired internal transfers in a combined boundary. Mandatory derivation and reconciliation before delivery: Opening+receipts+inward transfers=closing+burn+outward unused transfers/returns+spills+unburned releases. New upstream B includes consumed previously unposted lots and unposted irreversible loss/discard; prior-posted opening mass has no new manufacture. Net supply deducting unused returns has no second return credit. Burn is not net supply. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; kgC; kWh; MJ; s; h; m"
+      frequency: "Each event and period close"
+      temporal_coverage: "Declared window plus original lifecycle and future scenario evidence where claimed"
+      site_scope: "All linked providers/lessees/assets/sites, failed work and idle capacity"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Fuel tickets and lot chain; actual metering; flight phase/altitude log; emissions method; custody split; stock reconciliation and uncertainty"
+    - protocol_id: cp_maintenance
+      process_id: "maintenance"
+      flow_role: "maintenance and substances"
+      record_type: "Task, component, battery and installed-gas ledger"
+      raw_fields: "task_id; asset/component serial; scheduled/unplanned; calendar/flight-hour/cycle trigger; all benefited duties; material lot and prior postings; purchased inspection task/reference/amount and supplier coverage; battery chemistry/pack/cell/casing/electronics scope; unused stock; issue; direct external charge; recovery; reuse; equipment transfer; installed charge; release ID and exact substance; U_air/A_air/G_air separately with compartment/event and charged-equipment event responsibility; supplier-contained release coverage; dispatch; closing stock"
+      collection_method: "Use actual task/material and component logs plus planning documents for future obligations. Keep unused substance U, installed charge A and recovered substance G as three separate measured ledgers with paired transfer IDs. Record partial lots and state of upstream posting for every child. Mandatory derivation and reconciliation before delivery: Uopen+new receipts+unused_transfer_in=Uclose+issue_to_A+unused returns+unused_transfer_out+unused air+unused waste; Aopen+issue_U+direct_external+reuse_G+charged_equipment_in=Aclose+recovery_to_G+measured_A_air+charged_equipment_out+nonemitted_A_waste; Gopen+recovery_A+external_recovered=Gclose+reuse_A+external_reuse+G_air+G_waste. Paired internal transfers are not emissions or new supply. Prior-posted recovered reuse creates no virgin burden; unposted child installed from stock or directly externally charged, and irreversible unposted unused loss do. Original factory charge already included in aircraft manufacture is excluded from new supply. For each exact substance, E=U_air+A_air+G_air sums all disjoint responsible air releases once, excluding supplier-contained emissions, then E/Q without supplier expansion. Subtract independently evidenced air before naming unexplained residual; residual remains gap. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; Item(s); MJ; h; cycle"
+      frequency: "Each event and period close"
+      temporal_coverage: "Declared window plus original lifecycle and future scenario evidence where claimed"
+      site_scope: "All linked providers/lessees/assets/sites, failed work and idle capacity"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Task plans and actual job cards; supplier coverage; serial/component lineage; chemistry evidence; calibrated gas weighing; paired transfers and waste receipts"
+    - protocol_id: cp_recovery
+      process_id: "recovery"
+      flow_role: "dispatch and treatment"
+      record_type: "Waste generation, storage, dispatch and treatment ledger"
+      raw_fields: "origin asset/task/phase; stream chemistry; generation; opening/closing storage; dispatch weight/date; destination; reused certified component; actual treated mass/date/route; supplier R/v boundary; residual stream; scenario ID and replacement delta; deicing runoff wet mass and actual glycol fraction/COD/other constituents; recovered glycol product mass/purity/use; route acceptance and covered residues; sampling/custody cut before or after recovery and matching residual stream"
+      collection_method: "Weigh dispatch independently; meter/weigh collected wet runoff at the declared recovery sampling/custody cut and obtain batch-representative chemical analysis and recovered-product purity measurements. Trace custody and obtain route-specific actual treatment receipts separately. Audit dismantling, material recovery, battery and gas handlers and all residues; reuse versus waste status needs evidence. Link recovered-stock returns to the same transfer ID; retained recovered stock is not also an external recovered output. Mandatory derivation and reconciliation before delivery: W is measured dispatch, never inferred treatment. Opening storage+generation+receipts=closing storage+dispatch; reconcile without adjusting measured dispatch twice. Track T separately by route; delayed actual T replaces tagged prospective scenario for the original beneficiaries. Unresolved treatment stays gap; no automatic avoided-production credit. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg; Item(s)"
+      frequency: "Each event and period close"
+      temporal_coverage: "Declared window plus original lifecycle and future scenario evidence where claimed"
+      site_scope: "All linked providers/lessees/assets/sites, failed work and idle capacity"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dispatch weighbridge and custody; calibrated runoff metering and representative composition/purity analysis; facility acceptance; distinct treatment certificates and supplier scope; storage reconciliation; residual closure; lineage to lifecycle beneficiaries"
+  calculation_rules:
+    - id: c_reference
+      applies_to: "reference output"
+      rule: "H=(sum_d length_seconds(union fulfilled compatible intervals per duty clipped to W))/3600 in h; Q=H/(1 h). Use actual timestamp elapsed seconds, half-open [start,end), declared timezone, leap/calendar handling and observation clipping. Finite H>0 is required. A calendar month is not 30 days and an aircraft-hour is not a flight-hour or passenger-km."
+      inputs:
+        - "cp_rental duty/asset interval records"
+      output: "Q in counted service Item(s); one item denotes the explicitly defined 1 h service quantum, not a generic time conversion"
+      source_ids:
+        - nlr-dlr-aviation-2025
+    - id: c_capital
+      applies_to: "asset"
+      rule: "Native original quantity N0 times frozen residual fraction f times target driver d/C gives B; expand once as I=(B/R)*v, then divide I by Q. N0 and supplier R use the same original aircraft/configuration or original asset extent, not an attributed size. For zero residual N0*f=0 set B=0 and bypass d/C. For positive residual require finite N0,R,C>0, 0<=f<=1, 0<=d<=C and complete nonnegative disjoint beneficiary/idle drivers summing C; no second time, trip or revenue share."
+      inputs:
+        - "cp_asset native original quantity and phase/reference records"
+      output: "native asset B then expanded I/Q"
+      source_ids:
+        - nlr-dlr-aviation-2025
+    - id: c_carbon
+      applies_to: "fuel emissions"
+      rule: "For a carbon-balance calculation, reconcile burned carbon into carbon actually oxidized to CO2, CO, CH4, other hydrocarbons/particles and residual carbon. Gross CO2=C_to_CO2*(44/12); subtract captured CO2 mass once, converting captured kgC by 44/12 first. Complete oxidation needs evidence and cannot silently coexist with additional carbon-bearing exhaust. Measured net exhaust bypasses this subtraction; origin remains split."
+      inputs:
+        - "cp_operation fuel composition/carbon partition/capture/exhaust"
+      output: "species-specific E/Q with altitude and origin"
+      source_ids:
+        - nlr-dlr-aviation-2025
+    - id: c_units
+      applies_to: "electricity and fuel"
+      rule: "MJ=3.6*kWh; mass fuel from volume requires actual lot density and temperature; energy-to-mass requires actual LHV and compatible basis. No universal density, LHV or emissions factor is supplied."
+      inputs:
+        - "cp_operation and process meter/lot measurements"
+      output: "native MJ or kg before attribution"
+      source_ids:
+        - nlr-dlr-aviation-2025
+    - id: c_final
+      applies_to: "final expanded inventory"
+      rule: "I_FU=[sum disjoint purchased products (B_i/R_i)*v_i + sum owned actual-treatment services (B_t/R_t)*v_t + sum directly collected attributable elementary E_e + sum attributable unnormalized inherited expanded vectors V_u]/Q + sum already-normalized compatible inherited vectors V_n. R_i,R_t>0 unit-compatible. Use either V_u or V_n for a lineage, never both; unknown basis blocks use. Reference output, recovered product output and waste dispatch ledgers are excluded from expansion; W/Q and qualified recovered glycol G/Q are separately reported without automatic substitution credit. Never feed expanded I back as native B or divide again."
+      inputs:
+        - "all process-owned protocols and supplier references plus direct species/lineage basis"
+      output: "one environmental inventory vector per qualified service item, with separate dispatch ledger"
+      source_ids:
+        - nlr-dlr-aviation-2025
+    - id: c_glycol_fate
+      applies_to: "deicing glycol fate"
+      rule: "For each linked deicing batch use the application-surface boundary: opening surface glycol plus applied glycol equals closing surface glycol plus qualified recovered glycol plus glycol remaining in collected wet runoff plus measured direct environmental release plus other independently evidenced fates. Storage is a separate boundary: opening stock plus external receipts plus paired recovered return equals closing stock plus application issue plus external returns/dispatch plus evidenced stock loss plus unexplained residual. Application issue and any recovered return are paired internal transfers when combining stock and application boundaries; cancel them rather than add applied glycol again to total opening stock. Recovered glycol retained in combined closing stock cannot also count as an external recovered output. Measure runoff wet mass and glycol mass fraction separately; glycol_in_runoff=wet_mass*measured_fraction, with compatible sampling. Declare one sampling/custody cut. Before recovery, count complete collected glycol in runoff and do not also add post-recovery G at that cut. After recovery, count measured G plus only the measured residual glycol in runoff. Never combine pre-recovery wet-runoff chemical mass with post-recovery G as additive fates. A glycol quantity entering biological treatment is not also direct environmental discharge or recovered output. Treatment supplier owns its covered transformation/emissions/residues once. Uncollected or unexplained fate remains a disclosed gap; no default loss, purity, removal or treatment factor."
+      inputs:
+        - "cp_operation deicing and discharge records plus cp_recovery runoff/reuse/treatment custody"
+      output: "Disjoint chemical-mass fate ledger and separate wet-mass W/T with matching service Q"
+      source_ids:
+        - nlr-dlr-aviation-2025
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_identity
+      applies_to: "every exchange"
+      requirement: "Verify one atomic identity, official names, unit support and supplier scope; unresolved UUID never validates interchangeability. Count support does not validate rental identity."
+      evidence: "Direct official object/receipt chain or explicit gap"
+    - id: dq_coverage
+      applies_to: "all strata/modules"
+      requirement: "Report technological/geographic/temporal representativeness, observed versus prospective lifetime, completeness, measurement uncertainty, all cutoffs and non-CO2 limitations. No numeric default supplied."
+      evidence: "Source scope, original records, versioned scenarios and sensitivity"
+    - id: dq_owner
+      applies_to: "all quantities"
+      requirement: "Each quantity retains raw-to-native-to-attributed-to-expansion-to-Q provenance; inherited vector basis and downstream use inclusion are explicit."
+      evidence: "Reproducible ledger and supplier coverage matrix"
+validation_rules:
+  - rule_id: v_reference
+    applies_to: "reference output"
+    rule: "Require complete qualifiers, fulfilled compatible duty intervals and finite Q>0. Reject duplicated assets/duties, unknown intervals and unsupported flight/passenger-distance-to-availability conversions."
+    source_ids:
+      - nlr-dlr-aviation-2025
+  - rule_id: v_balance
+    applies_to: "all inventories"
+    rule: "Check native unit conversion, disjoint ownership, capital phase conservation, fuel and substance prior-posting ledgers, waste dispatch versus treatment and supplier coverage. Missing identity, life, operational use or treatment evidence remains a blocking study gap, never zero."
+    source_ids:
+      - nlr-dlr-aviation-2025
+  - rule_id: v_expansion
+    applies_to: "final inventory"
+    rule: "Require one native B and one expansion owner for every purchased product/actual treatment; direct elementary emissions and inherited expanded vectors never expand again. Verify Q is applied exactly once and no reference output enters I. Report performed/skipped checks, uncertainties and incomplete non-CO2 characterization separately; structural checks do not establish scientific approval."
+    source_ids:
+      - nlr-dlr-aviation-2025
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "Qualified rental availability input with explicit lifecycle modules and operation handoff"
+  allowed_use: "Matched configuration, quality, lifecycle basis and supplier boundaries; downstream users read included-use flag before adding use"
+  excluded_use: "Unqualified cross-aircraft comparison; passenger/freight transport claim; full-LCA claim with missing use/EOL/non-CO2 coverage; methodology approval claim"
+  required_metadata: "All reference qualifiers; provider/geography/time; Q/H provenance; native and supplier reference units; phase and transfer lineage; identity gaps"
+  required_quality_disclosure: "Module coverage, scenarios versus actual data, all sources/proxies, identity gaps, uncertainty, allocation, emission altitude and LCIA limitations"
+  update_trigger: "Configuration, fuel/chemistry, useful-life/maintenance plan, provider geography, duty quality, supplier boundary, treatment or emission method changes"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD. CPC Version 3.0 Explanatory Notes, 30 June 2025. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "PDF396–400; division73/731 parent and73116 inclusion/exclusion only; not LCA rules"
+  - id: "nlr-dlr-aviation-2025"
+    type: "literature"
+    reference: "NLR/DLR. Life Cycle Assessment in the Air Transport System. October 2025 Guidance Document. https://reports.nlr.nl/server/api/core/bitstreams/77712636-e2a5-4ad6-bc85-beeb6de9b5da/content"
+    used_for: "PDF1,2,5,6,8–16,33–35,42–43; four-part function, aviation lifecycle/MRO/EOL and altitude/non-CO2 coverage. Research guidance without formal consensus, not rental PCR. No source-case exclusion, numeric default, transport FU or universal factor adopted. Equations and named treatment technologies are authored accounting controls and conditional collection candidates, not source-verified technological or numerical defaults."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:2d232aa9437862659d95b55bd8b1ad27de8f9c7acab57572c198f6939b49ea73"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4681"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4681
+          line: 55
+          column: 1
+        end:
+          offset: 8527
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Specified actual aircraft/asset and supplier cradle-to-gate manufacturing boundary, installed original components and prior lifecycle postings |\n| starting_condition_role | Collected start state, not a cut-off eliminating manufacture or prior burden |\n| product_classification_scope | CPC 3.0:73116 |\n| recursive_input_rule | A procured same-category rental is a distinct native service input with supplier R, scope and exact duty lineage; expand its supplier once and exclude those contained assets/operation from own pools. Unknown overlap is unresolved. |\n| upstream_dataset_requirement | Configuration-, geography-, time- and unit-compatible supplier inventories with original reference extent and declared manufacture/maintenance/use/EOL coverage |\n| disclosure | Separate asset, rental, use, maintenance and recovery modules; lifecycle basis, all actual configurations, responsibility transfers, missing evidence and scenarios. Downstream handoff states whether actual use is already included. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_lifecycle | all processes | Include aircraft original manufacture and replacements, enabling capital, delivery/ferry, control and office activity, scheduled/unscheduled maintenance and checks, tools, ground and actual linked lessee operation, storage and end of life. Match supplier coverage before adding disaggregated inputs. NLR/DLR source-case exclusions are not rental exclusions. Aircraft without operators defines the rental product, not a zero-use lifecycle. | nlr-dlr-aviation-2025 |\n| b_ownership | operation | Separate provider ferry/test/maintenance/auxiliary operation from lessee flight/ground use using unique flight, meter and duty IDs. Attribute actual operation to the linked rental duty once irrespective of payer. The use module remains separately visible, with a handoff flag preventing downstream recollection. Do not import a complete passenger/freight transport service that already contains this aircraft, fuel or maintenance. Passenger/cargo manufacture and unrelated travel remain outside this rental system. | nlr-dlr-aviation-2025 |\n| b_time | lifecycle | Declare observed-period, completed-lifetime or prospective full-lifecycle inventory. Period data alone is not a completed life. Future maintenance, component replacement and retirement obligations require configuration-specific evidence and uncertainty; assign native lifecycle obligations to responsible beneficiaries before each matching Q. Actual treatment replaces a prior scenario or posts a versioned reconciliation delta. No dumping all retirement burden into the retirement period. | nlr-dlr-aviation-2025 |\n| b_technology | all aircraft strata | Keep rotorcraft, fixed-wing and other non-excluded aircraft forms, piston/turbine/electric/hydrogen and other actual energy configurations, passenger/cargo/special-purpose, capacity and airworthiness/mission quality distinct. These are strata, not brands. Unlisted real configurations (including other batteries, components, fuels, cleaners or gas species) require concrete added cards and evidence gaps; no implicit zero or category exclusion. No empirical all-aircraft coverage claim follows from one fixed-wing case. | nlr-dlr-aviation-2025 |\n| b_nonco2 | flight emissions | Retain fuel/feedstock, engine, ground/flight phase, release altitude, location and time. Separately disclose CO2, NO/NO2, SO2, CO, particles, hydrocarbons, water and other actual emissions, plus contrail/non-CO2 characterization coverage, model and uncertainty. Missing species or altitude data is an explicit gap. Do not apply a universal radiative multiplier or substitute a GHG-only inventory for full LCA. | nlr-dlr-aviation-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 307
+              line: 9
+              column: 1
+            end:
+              offset: 354
+              line: 9
+              column: 48
+          text: "# Aircraft rental availability without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4681
+              line: 55
+              column: 1
+            end:
+              offset: 4702
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_114017"
+      family: "allocation"
+      span:
+        start:
+          offset: 114017
+          line: 1654
+          column: 1
+        end:
+          offset: 116223
+          line: 1662
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_driver | shared pools | Subdivide first. For positive shared native pool X, use B=X*d/sum(d_all), complete finite nonnegative physical drivers and a positive denominator including all beneficiaries, failed activities and idle capacity; target share is bounded. Zero X bypasses division. Direct/already-attributed quantities bypass allocation. Rent, insurance premium, lease price and aircraft value are not universal physical drivers. Retain idle/failed postings in reconciliation; assign their rental-support burden once to responsible duties by evidenced causality or disclose an unallocated completeness gap, never zero. Document causal choice and sensitivity. | nlr-dlr-aviation-2025 |\n| a_capital | capital phases | Capital card formula is N0*f*d/C. Freeze residual f and remaining capacity C together at each phase start; update both consistently only in a versioned restatement. Allocate nonnegative phase shares summing at most N0*f, with beneficiaries/idle disjoint and finite drivers capped by evidenced capacity. A life revision either restates prior phases or conserves the remaining fraction; retirement subtracts all current-phase postings from phase opening, not only older phases. Reconcile whole history separately. Use exclusive aircraft-hours for aircraft, occupied/reserved usable-area-hours for hangar and device-capacity-hours for tools; all drivers in one pool have identical dimensions, physically disjoint occupied/reserved capacity and evidenced bounds. No default life/mass and no inversion of environmental vector into asset quantity. | nlr-dlr-aviation-2025 |\n| a_mro | maintenance and retirement | Assign flight-hour, cycle and calendar-driven maintenance pools separately using evidenced task causality; a single task is never fully charged under all drivers. Reusable engines, blades and certified components retain transfer lineage, prior-posting state and remaining burden across aircraft; procurement, installed original assembly and replacement must not overlap. No automatic avoided virgin-production or end-of-life credits. | nlr-dlr-aviation-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 307
+              line: 9
+              column: 1
+            end:
+              offset: 354
+              line: 9
+              column: 48
+          text: "# Aircraft rental availability without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 114017
+              line: 1654
+              column: 1
+            end:
+              offset: 114057
+              line: 1654
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_138922"
+      family: "validation"
+      span:
+        start:
+          offset: 138922
+          line: 1708
+          column: 1
+        end:
+          offset: 140071
+          line: 1716
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | reference output | Require complete qualifiers, fulfilled compatible duty intervals and finite Q>0. Reject duplicated assets/duties, unknown intervals and unsupported flight/passenger-distance-to-availability conversions. | nlr-dlr-aviation-2025 |\n| v_balance | all inventories | Check native unit conversion, disjoint ownership, capital phase conservation, fuel and substance prior-posting ledgers, waste dispatch versus treatment and supplier coverage. Missing identity, life, operational use or treatment evidence remains a blocking study gap, never zero. | nlr-dlr-aviation-2025 |\n| v_expansion | final inventory | Require one native B and one expansion owner for every purchased product/actual treatment; direct elementary emissions and inherited expanded vectors never expand again. Verify Q is applied exactly once and no reference output enters I. Report performed/skipped checks, uncertainties and incomplete non-CO2 characterization separately; structural checks do not establish scientific approval. | nlr-dlr-aviation-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 307
+              line: 9
+              column: 1
+            end:
+              offset: 354
+              line: 9
+              column: 48
+          text: "# Aircraft rental availability without operator"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 138922
+              line: 1708
+              column: 1
+            end:
+              offset: 138944
+              line: 1708
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_lifecycle"
+      identity_kind: "explicit"
+      unit_id: "normative_4681"
+      source_span:
+        start:
+          offset: 5868
+          line: 70
+          column: 1
+        end:
+          offset: 6364
+          line: 70
+          column: 497
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_ownership"
+      identity_kind: "explicit"
+      unit_id: "normative_4681"
+      source_span:
+        start:
+          offset: 6365
+          line: 71
+          column: 1
+        end:
+          offset: 6933
+          line: 71
+          column: 569
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_time"
+      identity_kind: "explicit"
+      unit_id: "normative_4681"
+      source_span:
+        start:
+          offset: 6934
+          line: 72
+          column: 1
+        end:
+          offset: 7472
+          line: 72
+          column: 539
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_technology"
+      identity_kind: "explicit"
+      unit_id: "normative_4681"
+      source_span:
+        start:
+          offset: 7473
+          line: 73
+          column: 1
+        end:
+          offset: 8057
+          line: 73
+          column: 585
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_nonco2"
+      identity_kind: "explicit"
+      unit_id: "normative_4681"
+      source_span:
+        start:
+          offset: 8058
+          line: 74
+          column: 1
+        end:
+          offset: 8525
+          line: 74
+          column: 468
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_driver"
+      identity_kind: "explicit"
+      unit_id: "normative_114017"
+      source_span:
+        start:
+          offset: 114130
+          line: 1658
+          column: 1
+        end:
+          offset: 114823
+          line: 1658
+          column: 694
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_capital"
+      identity_kind: "explicit"
+      unit_id: "normative_114017"
+      source_span:
+        start:
+          offset: 114824
+          line: 1659
+          column: 1
+        end:
+          offset: 115722
+          line: 1659
+          column: 899
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_mro"
+      identity_kind: "explicit"
+      unit_id: "normative_114017"
+      source_span:
+        start:
+          offset: 115723
+          line: 1660
+          column: 1
+        end:
+          offset: 116221
+          line: 1660
+          column: 499
+    - pointer: "/validation_rules/0"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_138922"
+      source_span:
+        start:
+          offset: 139017
+          line: 1712
+          column: 1
+        end:
+          offset: 139280
+          line: 1712
+          column: 264
+    - pointer: "/validation_rules/1"
+      rule_id: "v_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_138922"
+      source_span:
+        start:
+          offset: 139281
+          line: 1713
+          column: 1
+        end:
+          offset: 139617
+          line: 1713
+          column: 337
+    - pointer: "/validation_rules/2"
+      rule_id: "v_expansion"
+      identity_kind: "explicit"
+      unit_id: "normative_138922"
+      source_span:
+        start:
+          offset: 139618
+          line: 1714
+          column: 1
+        end:
+          offset: 140069
+          line: 1714
+          column: 452
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4681"
+      source_span:
+        start:
+          offset: 4681
+          line: 55
+          column: 1
+        end:
+          offset: 4702
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4681"
+      source_span:
+        start:
+          offset: 4730
+          line: 59
+          column: 1
+        end:
+          offset: 5795
+          line: 66
+          column: 248
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_114017"
+      source_span:
+        start:
+          offset: 114017
+          line: 1654
+          column: 1
+        end:
+          offset: 114057
+          line: 1654
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_138922"
+      source_span:
+        start:
+          offset: 138922
+          line: 1708
+          column: 1
+        end:
+          offset: 138944
+          line: 1708
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:2d232aa9437862659d95b55bd8b1ad27de8f9c7acab57572c198f6939b49ea73"
+  generated_content_sha256: "sha256:9ff9bf218406de0f09920a5b6a16d419016514bcce5c87bafe38a98ee5db5a43"

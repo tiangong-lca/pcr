@@ -2,10 +2,10 @@ schema_version: 1
 id: pcr.business-and-production-services.professional-technical-and-business-services-except-research-developmen-146375cf.network-management-services
 title:
   en-US: "Network management services"
-  zh-CN: null
-status: scaffold
+  zh-CN: "网络管理服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,138 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "83161"
     title: "Network management services"
     mapping_type: exact
+review_metadata:
+  inventory_identity_scope:
+    verified_selected_rows: 3
+    unresolved_rows: 9
+    scope: Selected flow IDs and bilingual names were checked against public records. Unselected identities remain
+      unresolved. Flow identity does not establish provider coverage or an inventory factor.
+  quantity_screening:
+    rule: qa_matched_records
+    screened_rows: 8
+    scope: Check normalized reference output separately. For other screened rows, bounds depend on independent
+      comparable observations. Without sufficient evidence the interval remains undetermined. No industry
+      defaults are supplied.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  source_limits:
+    - UN classification supplies category scope only.
+    - GHG Product Standard supports general GHG unit/boundary/allocation principles, not full multi-impact or
+      category defaults.
+    - NIST 2011 supports a limited security monitoring workflow, not LCA intensities or universal law.
+  unresolved_uuid_fields:
+    - reference_flow.reference_product_flow_uuid
+    - inventory.network_service.flow_uuid
+    - inventory.rack_compute.flow_uuid
+    - inventory.rack_compute.flow_property_uuid
+    - inventory.rack_compute.unit_group_uuid
+    - inventory.transmission.flow_uuid
+    - inventory.transmission.flow_property_uuid
+    - inventory.transmission.unit_group_uuid
+    - inventory.monitoring_software.flow_uuid
+    - inventory.monitoring_software.flow_property_uuid
+    - inventory.monitoring_software.unit_group_uuid
+    - inventory.security_subcontract.flow_uuid
+    - inventory.security_subcontract.flow_property_uuid
+    - inventory.security_subcontract.unit_group_uuid
+    - inventory.desktop_manufacture.flow_uuid
+    - inventory.switch_manufacture.flow_uuid
+    - inventory.pcb_waste.flow_uuid
+    - inventory.pcb_waste.flow_property_uuid
+    - inventory.pcb_waste.unit_group_uuid
+    - inventory.pcb_treatment.flow_uuid
+    - inventory.pcb_treatment.flow_property_uuid
+    - inventory.pcb_treatment.unit_group_uuid
+  unresolved_evidence:
+    - Important-flow empirical ranges and technology/quality/site-specific resource intensities remain
+      unverified; collect foreground records.
+    - Actual dataset must screen and add atomic cards for uncovered cooling chemistry, water grade, combustion
+      species, travel and other actual routes before completeness.
+    - Synthetic board-treatment example lacks operator output masses and downstream fate evidence; these
+      remain explicit gaps.
+    - Asset retirement requires retained historical causal responsibility; missing history blocks settlement.
+    - UUID evidence reused historical official full responses and intact original receipts, not a fresh remote
+      lookup.
+    - "The reference service still lacks a verified product-flow identity. Verification of selected inventory flows and their measurement scales cannot establish a match for this service."
+  unresolved:
+    inventory_flow_uuids:
+      - process_id: management
+        row_id: rack_compute
+        direction: inputs
+        flow_type: product
+        selected_flow: Rack-server computation service
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: management
+        row_id: transmission
+        direction: inputs
+        flow_type: product
+        selected_flow: IP packet transmission service
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: management
+        row_id: monitoring_software
+        direction: inputs
+        flow_type: product
+        selected_flow: Network monitoring software entitlement service
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: management
+        row_id: security_subcontract
+        direction: inputs
+        flow_type: product
+        selected_flow: Remote network security operation service
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: management
+        row_id: network_service
+        direction: outputs
+        flow_type: product
+        selected_flow: Defined network-management service interval
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: facilities
+        row_id: desktop_manufacture
+        direction: inputs
+        flow_type: product
+        selected_flow: Desktop computer
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: facilities
+        row_id: switch_manufacture
+        direction: inputs
+        flow_type: product
+        selected_flow: Rack-mounted Ethernet switch
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: retirement
+        row_id: pcb_treatment
+        direction: inputs
+        flow_type: product
+        selected_flow: Mechanical dismantling, shredding and physical separation of waste printed circuit board
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+      - process_id: retirement
+        row_id: pcb_waste
+        direction: outputs
+        flow_type: waste
+        selected_flow: Waste printed circuit board from Ethernet switch
+        reason: No directly verified scope-compatible Tiangong flow identity for this exact exchange and reference
+          basis. Keep the UUID blank; verify before any finalized study binding.
+  reference_flow_identity:
+    status: unresolved
+    reference_output_row_id: network_service
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    note: The reference product UUID is unresolved. Its unique product-output row is identified by
+      reference_flow_link. Property and unit-group identities do not establish the service/product identity.
+updated_at_utc: "2026-12-14T04:41:06.792Z"

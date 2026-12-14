@@ -1,10 +1,2157 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "84210"
-  title: "Internet backbone services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.telecommunications-broadcasting-and-information-supply-services.internet-backbone-services"
+  classification_refs: "CPC 3.0: 84210"
+  covered_products: "ISP-to-ISP Internet transit and peering carriage, paid or settlement-free, with declared terrestrial/submarine/upstream and interconnection boundaries"
+  excluded_products: "Retail/customer Internet access; mobile access; client-exclusive private-network final output; generic carrier circuits alone; hosting or applications"
+  representative_product: "One qualified annual provider-side ISP-to-ISP backbone-service provision"
+  production_route: "Public/private/remote interconnection, actual core routing, terrestrial and conditional submarine paths, purchased upstream transit/capacity, lifecycle assets and operator support"
+  market_state: "Actually provisioned and accepted inter-ISP service with documented reach/capacity, performance and observed traffic; not a fee or nominal port speed"
+functional_unit:
+  what: "Provide Internet-traffic carriage/exchange for another ISP across the declared provider service and canonical handoff accounting plane"
+  how_much: "1 Item(s): one specified annual ISP service class; disclose actual D_AB and D_BA octets, all handoffs and capacity/reach vector"
+  how_well: "Declare ISP roles and prefix/reach policy, handoff locations, geography/route mix, directional committed and peak capacity, sharing/protection, and contractual SLA or explicit best-effort status plus achieved availability, latency, loss/jitter and throughput"
+  how_long_or_cycle: "One specified consecutive year; H_ref is actual UTC elapsed hours. Preserve accepted provision/reservation time separately from uptime and traffic-active time"
+  reference_flow_link: "annual_backbone_service"
+system_boundary:
+  rules:
+    - rule_id: sb_isp_role
+      applies_to: "Applicability"
+      rule: "Verify actual ISP-to-ISP carriage and operational forwarding; settlement-free/paid and public/private/remote arrangements remain eligible on the same physical function. A session-up state, ASN or invoice is insufficient alone."
+      source_ids:
+        - unsd-cpc3-2025
+        - isoc-peering-overview
+    - rule_id: sb_lifecycle
+      applies_to: "Owned and shared resources"
+      rule: "Include manufacture/civil works, deployment/transport, annual operation and standby/protection, software/control/support, repair, replacement and retirement. Separate non-use asset stages from metered use: disaggregate or substitute use-stage power/fuel already in a complete supplier asset package, never add both."
+      source_ids:
+        - itu-l1410-2024
+    - rule_id: sb_route_supplier
+      applies_to: "Physical route and supplier modules"
+      rule: "Map every terrestrial/submarine segment and stage once. Complete purchased capacity/transit/IXP modules replace their covered owned assets, power and retirement. Instantiate unlike supplier/interface/capacity/geography/protection/stage classes separately; unqualified circuit-hours are not additive."
+      source_ids:
+        - itu-l1410-2024
+    - rule_id: sb_submarine
+      applies_to: "Submarine routes"
+      rule: "When present, include actual wet plant, repeaters, landing terminals/power feed, laying/mobilization and repair vessels plus declared end-of-life. No per-km repeater, lifetime or vessel factor is presumed. Removal/recovery and in-situ retention are different scenarios requiring evidence; unknown marine-stage effects are not automatically zero."
+      source_ids:
+        - itu-l1410-2024
+    - rule_id: sb_byte_boundary
+      applies_to: "Provider/path assembly"
+      rule: "A provider-side module is not the entire Internet route or retail endpoint service. For a complete route join disjoint provider segments, counting the common transferred traffic once for the final intensity denominator. Each device may perform real work, but observations at both ends, core hops, mirrors, LAG parents/members or stacked layers do not create extra reference bytes."
+      source_ids:
+        - ietf-rfc2863-2000
+        - itu-l1410-2024
+    - rule_id: sb_extensions
+      applies_to: "Physical completeness"
+      rule: "Add separately supported atomic cards for actual optical terminals, other cable/duct/civil materials, freight, other fuels/refrigerants, treatment, wastes and each combustion or other elementary species not covered. Do not invent NOx/CO/particulate or marine-release factors; unrepresented actual streams keep the full inventory incomplete. General-building exclusions need explicit scope/sensitivity."
+      source_ids:
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "An accepted ISP-to-ISP relationship and annual service configuration with physical segment, handoff and resource-pool map"
+  starting_condition_role: "Annual provider-side carriage capability and actual operations; existing assets still contribute allocated lifecycle burden"
+  product_classification_scope: "Internet traffic carried by one ISP for another; distinguish retail access/private networks and non-Internet carrier inputs"
+  recursive_input_rule: "Stop recursive upstream transit at a documented supplier module with known handoffs, reach/capacity/time or traffic basis and lifecycle stages, retaining its upstream LCI. Unknown supplier scope is a completeness gap, not zero burden"
+  upstream_dataset_requirement: "Matched power/fuel, terrestrial/submarine equipment and civil plant, deployment vessels/transport, maintenance and retirement; purchased IP/capacity/IXP modules disclose covered physical stages"
+  disclosure: "Provider segment versus complete route, canonical byte boundary, actual route mix, idle/protection, supplier overlap, asset/civil/end-of-life scope and measurement gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Annual ISP-to-ISP Internet-backbone provision service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "ISP relationship/roles"
+    - "peering/transit and settlement type"
+    - "canonical handoff/direction map"
+    - "accounting layer and framing/control scope"
+    - "annual H_ref and accepted provision Q_c"
+    - "D_AB/D_BA and traffic coverage"
+    - "committed/peak capacity and protection"
+    - "reach/prefix scope"
+    - "actual route/geography mix"
+    - "required/achieved SLA or best-effort status"
+    - "provider-side versus complete-path boundary"
+    - "supplier stage matrix"
+    - "asset calendar lives"
+    - "idle/variable allocation"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_service
+    applies_to: "annual_backbone_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "One count is one explicitly qualified annual service, not one ASN, router, port or BGP session. Split materially different reach/capacity/SLA/route profiles instead of averaging unqualified counts."
+  - id: annual_time
+    applies_to: "Annual provision"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Use actual annual elapsed H_ref, not assumed8760 h. Q_c=sum accepted whole-service provision hours of matched class c/H_ref. Handoff ports/paths do not multiply the same service interval. Zero customer traffic can coexist with a delivered available service."
+  - id: traffic_measure
+    applies_to: "Directional reference traffic"
+    required_property_ref:
+      name: "Data volume"
+      uuid: ""
+    required_unit: "octet"
+    rule: "Fix A/B directions and one canonical observation plane per eligible transfer. D=D_AB+D_BA for disjoint opposite-direction octets; never max(in,out), port rate or a95th-percentile bill. IF-MIB octets include framing and are not application payload. Specify actual counter/layer and scope before any comparison or conversion."
+  - id: electricity_unit
+    applies_to: "Electricity cards"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "kWh*3.6=MJ at recorded use point; flow/property/unit identity does not establish voltage, geography, supply mix or upstream losses. Select a separate matching supply LCI."
+  - id: gb_conversion
+    applies_to: "Optional traffic intensity"
+    required_property_ref:
+      name: "Data volume"
+      uuid: ""
+    required_unit: "GB"
+    rule: "1GB=10^9 octets at the declared accounting layer, not GiB, bits, bit-rate or guaranteed application delivery. Require D>0 finite with matched numerator period/scope; D=0 or unknown leaves GB intensity unavailable without erasing annual resources."
+process_map:
+  - id: isp_handoff
+    name: "ISP interconnection and handoff"
+    inclusion: "required"
+    inclusion_condition: "Declared public/private/remote interconnection; IXP inputs only when actually used"
+    role: "Annual backbone service module"
+    quantitative_reference: "1 Item(s)"
+  - id: terrestrial_backbone
+    name: "Terrestrial backbone transport"
+    inclusion: "required"
+    inclusion_condition: "Actual routing/transport path and purchased upstream modules; covered owned stages are substituted"
+    role: "Annual backbone service module"
+    quantitative_reference: "1 Item(s)"
+  - id: submarine_backbone
+    name: "Submarine backbone transport"
+    inclusion: "conditional"
+    inclusion_condition: "Only actual owned/attributable/purchased submarine paths in the represented service mix"
+    role: "Annual backbone service module"
+    quantitative_reference: "1 Item(s)"
+  - id: network_support
+    name: "Backbone control and support"
+    inclusion: "required"
+    inclusion_condition: "Actual routing/control, monitoring, software, repair and operator-support activities"
+    role: "Annual backbone service module"
+    quantitative_reference: "1 Item(s)"
+  - id: site_utilities
+    name: "Cooling and backup utilities"
+    inclusion: "conditional"
+    inclusion_condition: "Actual utility/cooling/backup technologies within the chosen physical paths"
+    role: "Annual backbone service module"
+    quantitative_reference: "1 Item(s)"
+  - id: backbone_delivery
+    name: "Annual backbone-service delivery"
+    inclusion: "required"
+    inclusion_condition: "One declared homogeneous ISP service class and annual interval"
+    role: "Annual backbone service module"
+    quantitative_reference: "1 Item(s)"
+process_inventory:
+  - id: isp_handoff
+    label: "ISP interconnection and handoff"
+    inputs:
+      product:
+        - row_id: handoff_electricity
+          role: "Interconnection electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Meter border interfaces and switching within the owned interconnection boundary, including idle ports/protection. Exclude power already inside a complete purchased IXP/cross-connect module; point-of-use AC identity requires a separately qualified supply LCI."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_handoff_electricity)"
+                upper: "max(H_handoff_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for handoff_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: border_router
+          role: "Border-router manufacture share"
+          name: "ISP border router"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Annualize the actual physical border-router stock and calendar useful life; a BGP session or virtual interface is not another whole router. Retain the service/resource share of ports and protection hardware."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: ixp_port
+          role: "Purchased IXP port service"
+          name: "Internet-exchange switch-port service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "When an IXP supplies the forwarding port/fabric, retain port rate, sharing, active interval, geography and included power/assets. Zero peering settlement is not zero infrastructure burden; one purchased port does not itself establish all peer traffic volumes."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_ixp_port)"
+                upper: "max(H_ixp_port)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for ixp_port"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cross_connect
+          role: "Fibre cross-connect service"
+          name: "Fibre-optic cross-connect service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Only actual local/remote interconnection cross-connects; declare both demarcation points, physical route and lifecycle stage coverage. A complete connectivity supplier module substitutes its included cross-connect, not an additional copy."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: terrestrial_backbone
+    label: "Terrestrial backbone transport"
+    inputs:
+      product:
+        - row_id: core_electricity
+          role: "Terrestrial backbone electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Meter actual core routing, terrestrial optical transport and associated power conversion; reconcile total and submeter hierarchy. Each physical device contributes its actual processing work even when the same packet crosses other devices; that work is not extra reference traffic."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_core_electricity)"
+                upper: "max(H_core_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for core_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: core_router
+          role: "Core-router manufacture share"
+          name: "Internet backbone core router"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use model/capacity-specific physical stock, actual shared-resource attribution and calendar life including idle, outages and protection. Do not substitute virtual routing-table count for physical equipment."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: land_line_terminal
+          role: "Terrestrial optical line-terminal manufacture share"
+          name: "Terrestrial optical line-terminal equipment"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional on actual complete backbone optical line-terminal equipment at the represented terrestrial node; collect physical model/count, component scope and its own calendar life. It is distinct from a pluggable transceiver and power-feed equipment. If a complete router/line-system or purchased transmission module already includes it, substitute that coverage rather than add another chassis. Terminal operating power stays in the relevant site meter."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_land_line_terminal)"
+                upper: "max(H_land_line_terminal)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for land_line_terminal"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: optical_module
+          role: "Optical transceiver manufacture share"
+          name: "Optical transceiver module"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include separately only if a host-router/optical-terminal package excludes the actual pluggable module. Retain optical interface, count and lifetime; module power already in a host meter is not added again."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_optical_module)"
+                upper: "max(H_optical_module)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for optical_module"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: land_fibre
+          role: "Terrestrial optical cable manufacture share"
+          name: "Terrestrial optical-fibre telecommunications cable"
+          flow_type: "product"
+          property_unit: "Length / m"
+          description: "For owned or explicitly attributable terrestrial fibre, retain installed route length, cable construction, fibre count and calendar life. Supplier wavelength/circuit data replaces the covered cable stock and power."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_land_fibre)"
+                upper: "max(H_land_fibre)"
+                unit: "m"
+                basis: "Per reference flow, independently screened by qa_matched_records for land_fibre"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: land_duct
+          role: "Terrestrial concrete duct share"
+          name: "Precast concrete cable duct"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only the actual concrete-duct route: use installed mass and documented life. Other civil materials, poles or towers require separate specific cards and actual construction/installation evidence."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: carrier_capacity
+          role: "Purchased terrestrial carrier capacity"
+          name: "Terrestrial optical transmission-capacity service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Use for a purchased wavelength/circuit supporting IP carriage, with actual endpoints, directional capacity, protection, hours and covered asset/operation stages. Optical transport is an upstream input, not by itself an ISP-to-ISP Internet service."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: upstream_transit
+          role: "Purchased upstream ISP transit"
+          name: "Upstream ISP Internet-transit provision service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Bound the upstream ISP module by handoffs, reach, capacity, geography and actual provision hours. A supplier package/GB unit requires a verified function-matched conversion before linking to this hour-denominated input; do not multiply a generic transit fee into physical inventory."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_upstream_transit)"
+                upper: "max(H_upstream_transit)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for upstream_transit"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: land_cable_waste
+          role: "Terrestrial optical-cable retirement share"
+          name: "Waste terrestrial optical-fibre telecommunications cable"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When cable upstream data excludes retirement, convert annual-equivalent installed length with measured/certified kg per metre for that complete cable construction. Retain actual treatment and recycling convention; no universal cable density is supplied."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_land_cable_waste)"
+                upper: "max(H_land_cable_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for land_cable_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: router_waste
+          role: "Router retirement share"
+          name: "Waste electronic network router"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only manufacture-only router packages needing a separate end-of-life stage: use the same calendar stock/life basis and measured per-router retirement mass, with model-specific treatment evidence and no second supplier recovery credit."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_router_waste)"
+                upper: "max(H_router_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for router_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: optical_module_waste
+          role: "Optical-module retirement share"
+          name: "Waste optical transceiver module"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use measured/certified kg per module and the same module calendar-life share when separately modelled. A complete host-device retirement package substitutes this stage; never count the same module both ways."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_optical_module_waste)"
+                upper: "max(H_optical_module_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for optical_module_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: land_line_terminal_waste
+          role: "Terrestrial optical line-terminal retirement share"
+          name: "Waste terrestrial optical line-terminal equipment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only retirement absent from the selected complete upstream terminal package: use model-specific measured/certified kg per complete terminal, its observation-year/calendar-life factor and actual recovered fraction/treatment. Embedded pluggables are not counted again. Nonrecovered/in-situ scenarios are disclosed and assessed separately, not given a recovered-waste credit."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_land_line_terminal_waste)"
+                upper: "max(H_land_line_terminal_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for land_line_terminal_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: land_duct_waste
+          role: "Concrete cable-duct retirement share"
+          name: "Waste precast concrete cable duct"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only where upstream duct data excludes retirement: the installed duct stock is already in kg; use that mass directly with the same observation-period/life factor and evidenced recovered fraction, without an invented item-to-kg coefficient. Retain demolition/treatment evidence; in-situ retained mass is a separate scenario, not collected waste."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_land_duct_waste)"
+                upper: "max(H_land_duct_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for land_duct_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: submarine_backbone
+    label: "Submarine backbone transport"
+    inputs:
+      product:
+        - row_id: landing_electricity
+          role: "Landing-station electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "For owned submarine segments, meter landing terminal and power-feeding AC input, including conversion losses and power delivered to submerged repeaters. Do not add the same DC feed as another purchased-electricity input."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_landing_electricity)"
+                upper: "max(H_landing_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for landing_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: submarine_cable
+          role: "Submarine cable manufacture share"
+          name: "Submarine optical-fibre telecommunications cable"
+          flow_type: "product"
+          property_unit: "Length / m"
+          description: "Only attributable owned wet-plant cable: retain route/cable construction, shore-end and deep-sea sections, length and calendar useful life. A purchased complete submarine-capacity module substitutes its covered wet plant."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: subsea_repeater
+          role: "Submerged optical-repeater manufacture share"
+          name: "Submarine optical repeater"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include actual repeaters on the represented wet path, not a default count per kilometre. Their stock, power-feed relationship, lifetime and manufacture/retirement coverage require supplier records."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_subsea_repeater)"
+                upper: "max(H_subsea_repeater)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for subsea_repeater"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: landing_line_terminal
+          role: "Submarine landing optical line-terminal share"
+          name: "Submarine optical line-terminal equipment"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional on actual landing-side optical line-terminal equipment carrying the represented submarine service. Record complete physical model, included optical modules, own calendar life and stage scope; this is neither the submerged repeater nor the electrical power-feed unit. Exclude it when already covered by a complete landing/capacity package; its operating electricity is included once in landing_electricity."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_landing_line_terminal)"
+                upper: "max(H_landing_line_terminal)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for landing_line_terminal"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: power_feed_unit
+          role: "Submarine power-feed equipment share"
+          name: "Submarine-cable power-feeding equipment"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use actual landing-side power-feed equipment and protection capacity, annualized over calendar life; operating feed energy belongs in landing_electricity. Exclude equipment already included in a complete landing/supplier module."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_power_feed_unit)"
+                upper: "max(H_power_feed_unit)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for power_feed_unit"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cable_lay_vessel
+          role: "Cable-laying vessel operation"
+          name: "Cable-laying vessel operation service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Only deployment/mobilization/commissioning not already in the cable package; retain actual vessel, voyage/activity hours and complete service LCI scope. Annualize initial deployment with its cable asset life; service fuel/emissions are not added again if the vessel module includes them."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cable_lay_vessel)"
+                upper: "max(H_cable_lay_vessel)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for cable_lay_vessel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cable_repair_vessel
+          role: "Cable-repair vessel operation"
+          name: "Submarine-cable repair-vessel operation service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Use attributable actual annual fault-location, mobilization and repair voyage hours. Do not add actual annual repairs to a supplier lifetime package already containing the same expected/actual maintenance stage."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cable_repair_vessel)"
+                upper: "max(H_cable_repair_vessel)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for cable_repair_vessel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: subsea_capacity
+          role: "Purchased submarine capacity"
+          name: "Submarine optical transmission-capacity service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "For leased/consortium capacity, document the service share, wet route, landing handoffs, committed capacity, time and lifecycle coverage of wet plant, landings, vessels, power, repair and end-of-life. Ownership fractions and usable capacity fractions are not automatically equivalent."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_subsea_capacity)"
+                upper: "max(H_subsea_capacity)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for subsea_capacity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: subsea_cable_waste
+          role: "Submarine cable end-of-life share"
+          name: "Waste submarine optical-fibre telecommunications cable"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only cable physically recovered for the declared end-of-life route when not covered upstream. Use construction-specific measured kg per metre and calendar-life attribution. Leaving cable in situ is a distinct disclosed scenario, not recovered waste or automatic zero environmental burden."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_subsea_cable_waste)"
+                upper: "max(H_subsea_cable_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for subsea_cable_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: repeater_waste
+          role: "Submarine repeater end-of-life share"
+          name: "Waste submarine optical repeater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "For physically recovered repeaters outside supplier end-of-life coverage, use measured kg per item, actual recovery/treatment plan and the same calendar-life basis. In-situ devices require separate scenario assessment and cannot receive a recovered-material credit."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_repeater_waste)"
+                upper: "max(H_repeater_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for repeater_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: power_feed_waste
+          role: "Power-feed equipment end-of-life share"
+          name: "Waste submarine-cable power-feeding equipment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use measured/certified mass per recovered unit and treatment records if not inside a complete supplier landing-equipment package; keep the same asset stock/life allocation."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_power_feed_waste)"
+                upper: "max(H_power_feed_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for power_feed_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: landing_line_terminal_waste
+          role: "Landing optical line-terminal retirement share"
+          name: "Waste submarine optical line-terminal equipment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where supplier terminal data excludes end-of-life, use its measured/certified kg per unit, matched observation-period/calendar-life share and evidenced recovered fraction/treatment. A complete landing-terminal package substitutes this stage; do not duplicate embedded modules or power-feed units. Nonrecovery/in-situ retention is explicitly assessed without a recovery credit."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_landing_line_terminal_waste)"
+                upper: "max(H_landing_line_terminal_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for landing_line_terminal_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: network_support
+    label: "Backbone control and support"
+    inputs:
+      product:
+        - row_id: support_electricity
+          role: "Backbone-support electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Attribute monitoring, routing control, provisioning, software development, operations offices and support data centres. Control/test traffic and support work remain resource burdens even when excluded from the customer-carriage byte metric."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_support_electricity)"
+                upper: "max(H_support_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for support_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: management_server
+          role: "Management-server manufacture share"
+          name: "Network-management server"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use actual physical stock, workload/resource allocation and calendar life. Virtual routing/control instances share hardware; a session/instance count cannot independently create a whole server input."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: maintenance_van
+          role: "Diesel-van maintenance travel"
+          name: "Passenger transport by diesel service van"
+          flow_type: "product"
+          property_unit: "Transport service / passenger-km"
+          description: "Only actual terrestrial staff maintenance/repair movement absent from supplier support packages. Retain vehicle mode, occupancy, kilometres, purpose and route; other travel modes need separate cards."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_maintenance_van)"
+                upper: "max(H_maintenance_van)"
+                unit: "passenger-km"
+                basis: "Per reference flow, independently screened by qa_matched_records for maintenance_van"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: management_server_waste
+          role: "Management-server retirement share"
+          name: "Waste network-management server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only when end-of-life is absent from the selected server package: use measured/certified kg per physical server and the same observation-period/calendar-life share with actual recovery/treatment evidence. A complete server lifecycle package replaces this stage; a virtual instance is not another retired server. Nonrecovered routes need their own disclosed assessment."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_management_server_waste)"
+                upper: "max(H_management_server_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for management_server_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: site_utilities
+    label: "Cooling and backup utilities"
+    inputs:
+      product:
+        - row_id: backup_diesel
+          role: "Backup-generator diesel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual fuel use for tests, outages and standby support from mass stock balance, with measured density/temperature for litre conversion. Do not add internally generated electricity as another purchased input."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_backup_diesel)"
+                upper: "max(H_backup_diesel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for backup_diesel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a_receipt
+          role: "External R134a product receipt"
+          name: "1,1,1,2-Tetrafluoroethane refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual R134a systems: P_in is external product received into represented equipment plus associated fresh/recovered on-site storage, with virgin/regenerated/returned routes separated. Internal recovery/recharge cancels and is not new production; charge inside acquired equipment is I_asset, not a second standalone receipt."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cooling_water
+          role: "Cooling make-up water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Only actual water-cooled/evaporative systems: retain native make-up m3 and its source/conditions. Reconcile every water-bearing inlet, blowdown, vapour, liquid drift, other transfer and storage on a common water-component mass basis using that stream's evidenced temperature/composition-specific density and water mass fraction. Other sources need their own atomic identity; do not add raw volumes at unlike conditions."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_water)"
+                upper: "max(H_cooling_water)"
+                unit: "m3"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: backup_battery
+          role: "Lead-acid backup-battery share"
+          name: "Lead-acid stationary battery"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only the actual lead-acid route; retain model/capacity, stock, replacement history and calendar useful life including idle/protection. Other chemistries require separate cards and supplier LCIs."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: r134a_return
+          role: "Usable R134a product returned outside"
+          name: "Reusable 1,1,1,2-Tetrafluoroethane refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "P_out records usable product actually exported/returned, distinct from recovered waste and air loss. It closes the balance and creates no automatic avoided-virgin-production credit."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_return)"
+                upper: "max(H_r134a_return)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_return"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        - row_id: spent_battery
+          role: "Lead-acid battery retirement share"
+          name: "Spent lead-acid battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When not covered by upstream lifecycle data, use the same calendar stock/life share, measured battery mass and actual qualified treatment/recycling route. Do not double count a complete battery-package end-of-life stage."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_spent_battery)"
+                upper: "max(H_spent_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for spent_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cooling_blowdown
+          role: "Cooling blowdown sent to treatment"
+          name: "Cooling-water blowdown"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Meter actual blowdown in its native m3 with its own temperature, composition, density and water mass fraction; send to documented treatment. Use its water-component mass only for the balance, without converting the native exchange twice. Direct water discharge requires separately matched receiving-compartment/pollutant cards; collected liquid drift sent to treatment is not an air emission."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_blowdown)"
+                upper: "max(H_cooling_blowdown)"
+                unit: "m3"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_blowdown"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: recovered_r134a
+          role: "Recovered R134a sent outside"
+          name: "Recovered 1,1,1,2-Tetrafluoroethane refrigerant waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "W_out is recovered waste leaving the equipment/storage boundary for external regeneration or treatment, with weights and destinations. It is neither internal recovery nor a direct air emission; avoid treatment overlap with complete supplier packages."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_recovered_r134a)"
+                upper: "max(H_recovered_r134a)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for recovered_r134a"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: diesel_co2
+          role: "Diesel fossil CO2 to air"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Integrate calibrated load-state-specific CO2 kg/h over matched actual generator operating hours including tests/startups, with fossil provenance. Missing test/load coverage is not a zero factor; other actual combustion species need separate supported cards."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel_co2)"
+                upper: "max(H_diesel_co2)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel_co2"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a_air
+          role: "R134a loss to air"
+          name: "1,1,1,2-Tetrafluoroethane, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Close the complete represented-equipment plus associated on-site storage mass balance under calc_utilities; account external product/waste/charged-equipment movements once. Purchases and internal recovery do not by themselves equal air losses."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_air)"
+                upper: "max(H_r134a_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: water_evaporation
+          role: "Cooling-water evaporation to air"
+          name: "Water vapour, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record water-vapour component kg, not humid-air or mixed-exhaust total mass. A balance-derived value is permitted only when all other water-mass terms including liquid drift, transfers and storage are supported; otherwise the vapour amount remains unresolved. Inventory kg is not converted again. Do not turn an unexplained volume residual or all make-up into evaporation."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water_evaporation)"
+                upper: "max(H_water_evaporation)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water_evaporation"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: water_liquid_drift
+          role: "Liquid cooling-water drift to air"
+          name: "Water, liquid aerosol, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Conditional on actual liquid droplets leaving the cooling system into air: the elementary amount is water-component kg W_drift, obtained from measured droplet solution mass times its evidenced water mass fraction or a once-only volume/density bridge. Vapour is a separate exchange; salts/other carried species require their own cards. Captured drift returned internally is not an air output; a different actual receiving compartment needs a separately matched elementary flow."
+          amount:
+            expression: "Final attributable exchange amount per declared annual service; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water_liquid_drift)"
+                upper: "max(H_water_liquid_drift)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water_liquid_drift"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: backbone_delivery
+    label: "Annual backbone-service delivery"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: annual_backbone_service
+          role: "Annual ISP-to-ISP backbone service"
+          name: "Annual ISP-to-ISP Internet-backbone provision service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One actual accepted annual provider-side service with declared ISP roles, handoffs, reach, capacity/protection, SLA and directional traffic scenario. A partial provider segment does not become an entire end-to-end Internet journey."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_service
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: al_physical
+    applies_to: "Common resource pools"
+    rule: "Separate directly metered service processes first. Otherwise use documented physical reservation/use relationships per actual pool. Settlement-free peering receives its physical burden; revenue-only allocation cannot assign it zero. An organization/economic fallback requires justification and sensitivity, not an invented equal split."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: al_baseline
+    applies_to: "Idle and protection capacity"
+    rule: "Retain baseline availability, active idle ports, unused necessary capacity, outage support and protection/spare assets. Allocate by demonstrated reserved/usable capacity-time or comparable active-port/resource commitment across all sharing services, even zero-traffic peers. Nominal port rate or consortium ownership alone is not proof of shared-core capacity share."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: al_work
+    applies_to: "Load-dependent processing"
+    rule: "Use comparable actual processing/traffic work for demonstrated load-dependent increments per physical device/segment. Work at distinct routers may legitimately repeat for one carried packet; repeated telemetry for the same device/layer may not. Keep those resource-work drivers distinct from deduplicated handoff reference traffic D."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: al_support
+    applies_to: "Operator support"
+    rule: "Attribute routing control, monitoring, software, offices and cooling through measured service workload, active service/port commitments or another supported physical driver. Baseline and variable pools reconcile to total measured resources; no avoided-cost/travel/latency benefit is credited as an environmental output."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: al_assets
+    applies_to: "Asset and recovery stages"
+    rule: "Annualize each asset’s included non-use lifecycle stages using a consistent in-service calendar life and service share. Preserve upstream recycling conventions; assess ITU7.3.3.6 before claiming alignment, including its100/0 fallback when input LCI cannot separate primary acquisition/recycling. No duplicate retirement or recovery credit is added to complete supplier modules."
+    source_ids:
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_service
+      process_id: "backbone_delivery"
+      flow_role: "Annual ISP service and acceptance"
+      record_type: "Operational agreement, provision and quality records"
+      raw_fields: "ISP roles/relationship; ASNs and actual service scope; paid/free peering/transit; reach/prefix policy; handoff map; geography/route mix; capacity/port/protection; SLA or best-effort; annual UTC bounds; accepted whole-service intervals; outage/quality records"
+      collection_method: "Reconcile provision acceptance and actual data-plane capability to the operational relationship; free peering need not have a paid invoice. Split materially different profiles and retain nonconforming/failed-provisioning resources"
+      unit: "h; Item(s); agreed QoS units"
+      frequency: "Event/time-slice collection; monthly reconciliation"
+      temporal_coverage: "Same declared continuous year; sampling/extrapolation explicit"
+      site_scope: "All represented physical routes, suppliers and sharing services"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual quantities, counter validity/gaps, calibrated measurements, supplier boundaries, all denominators and attribution/life workings before normalization"
+    - protocol_id: cp_traffic
+      process_id: "isp_handoff_terrestrial_backbone_submarine_backbone"
+      flow_role: "Directional handoff volume and resource work"
+      record_type: "Counter, interface-map and scoped flow records"
+      raw_fields: "A/B direction; canonical interface/peer/segment map; device/port identity and lifecycle; counter object/width/layer/framing; raw timestamp and in/out value; ifCounterDiscontinuityTime; sysUpTime; rate bounds/poll interval; LAG/subinterface/stack/mirror hierarchy; per-peer scope; control/test/error/out-of-scope partition; sampling weights/gaps; per-resource work"
+      collection_method: "Collect validated64-bit counters where available; reconcile both sides as alternative QA observations, not additive output. Prove layer/scope, discontinuity handling and any sampling expansion. Shared IXP-port totals require a supported disjoint peer allocation before claiming peer-specific D"
+      unit: "octet; bit/s; s"
+      frequency: "Event/time-slice collection; monthly reconciliation"
+      temporal_coverage: "Same declared continuous year; sampling/extrapolation explicit"
+      site_scope: "All represented physical routes, suppliers and sharing services"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual quantities, counter validity/gaps, calibrated measurements, supplier boundaries, all denominators and attribution/life workings before normalization"
+    - protocol_id: cp_capacity
+      process_id: "isp_handoff_terrestrial_backbone_submarine_backbone_network_support"
+      flow_role: "Resource reservation and allocation"
+      record_type: "Port/circuit/route and load records"
+      raw_fields: "physical pool; all sharing services; directional committed versus peak/oversubscribed resources; usable/guard/protection capacity; port/calendar duration; supplier ownership/share; route work; baseline/variable relationship"
+      collection_method: "Map service commitments and actual route work to physical bottlenecks with consistent units; measure load relationships rather than assume all energy proportional to bytes or all ownership fractions equivalent to usable capacity"
+      unit: "resource-specific units; h; octet"
+      frequency: "Event/time-slice collection; monthly reconciliation"
+      temporal_coverage: "Same declared continuous year; sampling/extrapolation explicit"
+      site_scope: "All represented physical routes, suppliers and sharing services"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual quantities, counter validity/gaps, calibrated measurements, supplier boundaries, all denominators and attribution/life workings before normalization"
+    - protocol_id: cp_energy
+      process_id: "isp_handoff_terrestrial_backbone_submarine_backbone_network_support"
+      flow_role: "Electricity and power states"
+      record_type: "Meters and state/load tests"
+      raw_fields: "meter hierarchy; wall kWh; physical device/site/segment; AC/DC boundary and losses; baseline/variable model; idle/outage/protection states; cooling inclusion; period; all service drivers"
+      collection_method: "Reconcile annual top-down meters and nonoverlapping submeters using representative geography/technology/load strata; retain power-feed/standby and missing coverage, never add included DC output as new purchased AC"
+      unit: "kWh; h"
+      frequency: "Event/time-slice collection; monthly reconciliation"
+      temporal_coverage: "Same declared continuous year; sampling/extrapolation explicit"
+      site_scope: "All represented physical routes, suppliers and sharing services"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual quantities, counter validity/gaps, calibrated measurements, supplier boundaries, all denominators and attribution/life workings before normalization"
+    - protocol_id: cp_assets
+      process_id: "isp_handoff_terrestrial_backbone_submarine_backbone_network_support_site_utilities"
+      flow_role: "Asset stock and lifecycle"
+      record_type: "Registry, supplier LCI and retirement plan/records"
+      raw_fields: "asset model and included components; physical count/length/kg stock by nonoverlapping dated slice; observation UTC bounds and H_ref; each asset in-service/held-for-service start/end including idle/off/outage/protection; T_g,s intersection, not age; calendar useful life and year bridge; non-use stage scope; measured/certified kg per metre/item; kg-stock direct; recovery fraction and recovery/in-situ plan; recycling convention; physical slice share"
+      collection_method: "Reconcile stock, replacement and supplier stage coverage; measure exact cable/device mass conversions and actual service allocation. Do not reduce asset manufacture by traffic-active/powered-on hours or invent a cable density/life"
+      unit: "Item(s); m; kg; year"
+      frequency: "Event/time-slice collection; monthly reconciliation"
+      temporal_coverage: "Same declared continuous year; sampling/extrapolation explicit"
+      site_scope: "All represented physical routes, suppliers and sharing services"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual quantities, counter validity/gaps, calibrated measurements, supplier boundaries, all denominators and attribution/life workings before normalization"
+    - protocol_id: cp_supplier
+      process_id: "isp_handoff_terrestrial_backbone_submarine_backbone"
+      flow_role: "Purchased IXP/transit/capacity"
+      record_type: "Supplier service activity and stage matrix"
+      raw_fields: "supplier and ISP/carrier role; interface/route; service unit/conversion; directional reach/capacity/protection; actual hours; geography; owned/purchased split; wet/land/landing/vessel/power/repair/end-of-life coverage; overlaps"
+      collection_method: "Match each supplier module to the physical function and period; instantiate unlike qualified services separately. Require proven conversions to its actual unit; a payment or unspecified telecom label does not establish lifecycle completeness"
+      unit: "h; supplier reference units"
+      frequency: "Event/time-slice collection; monthly reconciliation"
+      temporal_coverage: "Same declared continuous year; sampling/extrapolation explicit"
+      site_scope: "All represented physical routes, suppliers and sharing services"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual quantities, counter validity/gaps, calibrated measurements, supplier boundaries, all denominators and attribution/life workings before normalization"
+    - protocol_id: cp_transport
+      process_id: "submarine_backbone_network_support"
+      flow_role: "Vessel and maintenance travel"
+      record_type: "Voyage/activity and dispatch records"
+      raw_fields: "vessel/vehicle; initial deployment versus observation-year repair/support stage; associated cable/asset package or disjoint project share; initial voyage hours; asset/observation intersection T_g,s and L_g; route/mobilization/return; observed operating h or passengers/km; service LCI scope; supplier overlap; slice service share"
+      collection_method: "Use actual vessel/activity or terrestrial visit records with complete supplier service scope. Distinguish lifetime initial deployment from actual annual repair, include applicable return/mobilization without duplicated fuel/ship capital"
+      unit: "h; passenger-km; year"
+      frequency: "Event/time-slice collection; monthly reconciliation"
+      temporal_coverage: "Same declared continuous year; sampling/extrapolation explicit"
+      site_scope: "All represented physical routes, suppliers and sharing services"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual quantities, counter validity/gaps, calibrated measurements, supplier boundaries, all denominators and attribution/life workings before normalization"
+    - protocol_id: cp_utilities
+      process_id: "site_utilities"
+      flow_role: "Fuel, refrigerant, water and emissions"
+      record_type: "Stock, meter, service and emissions records"
+      raw_fields: "diesel stocks/use/density; calibrated CO2 kg/h and observed h; fossil provenance; R134a installed/storage B0/B1, source-specific P_in, usable P_out, waste W_out, equipment charge I_asset/O_asset and internal recovery; each water stream/source/destination/phase and native m3 or kg; its temperature/composition, density rho_i and water mass fraction f_water,i; vapour water kg; liquid-drift solution mass and water kg plus carried solutes; opening/closing water-component stocks; all water transfers"
+      collection_method: "Reconcile the declared equipment-plus-storage and water boundaries with signed recovery/treatment and calibrated load/coverage evidence; do not replace missing intervals/factors with zero"
+      unit: "kg; kg/h; h; m3; kg/m3; kg/kg; temperature"
+      frequency: "Event/time-slice collection; monthly reconciliation"
+      temporal_coverage: "Same declared continuous year; sampling/extrapolation explicit"
+      site_scope: "All represented physical routes, suppliers and sharing services"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Retain raw annual quantities, counter validity/gaps, calibrated measurements, supplier boundaries, all denominators and attribution/life workings before normalization"
+  calculation_rules:
+    - id: calc_service
+      applies_to: "annual_backbone_service"
+      rule: "H_ref=actual annual elapsed hours; Q_c=sum accepted whole-service hours of matched class c/H_ref, deduplicated across ports, directions, locations and protection paths. Primary output=1 Item(s), not Q_c; retain required/achieved performance and all annual resources."
+      inputs:
+        - cp_service
+        - "accepted service hours"
+        - H_ref
+      output: "Q_c"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_traffic
+      applies_to: "Annual handoff traffic D"
+      rule: "Accept counter differences only for a verified unchanged interface/counter identity and valid discontinuity/uptime sequence. Changed ifCounterDiscontinuityTime or reset/incoherent sysUpTime invalidates the interval difference. A wrap correction requires documented width, no reset and a physical rate/poll bound proving a unique wrap count; never automatically add2^64 to a negative difference. Map eligible ISP data, framing and control/test/error/out-of-scope partitions on a consistent layer. Shared-port/flow sampling needs supported disjoint peer scope and expansion weights. Count each real handoff transfer once per direction; retain actual retransmitted data copies but deduplicate repeated telemetry, both-end copies and parent/member layers. D=D_AB+D_BA, not their max or95th percentile. Control/test resources remain in the inventory even if their traffic is excluded from D; unseparable scope makes D unavailable."
+      inputs:
+        - cp_traffic
+        - "scoped counters"
+        - width
+        - "rate/poll bounds"
+        - "direction map"
+      output: "D_AB; D_BA; D; coverage and missing intervals"
+      source_ids:
+        - ietf-rfc2863-2000
+    - id: calc_attribution
+      applies_to: "All non-reference exchange rows"
+      rule: "Form raw annual X_p per disjoint physical pool. Direct-only service uses share1; shared baseline/variable quantities use demonstrated service weights. X_c=sum attributed raw annual quantities; A_x=X_c/Q_c. Attribute/divide each atomic exchange exactly once. The asset, energy, transport and utility formulas below are expansions of that same final A_x, never extra allocation/normalization rounds. Exclude the fixed reference output."
+      inputs:
+        - X_p
+        - "service weights"
+        - Q_c
+        - cp_capacity
+      output: "A_x per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_energy
+      applies_to: "handoff_electricity; core_electricity; landing_electricity; support_electricity"
+      rule: "MJ=3.6*metered kWh. For each disjoint pool/time slice, w_c=r_c/sum(r_all) allocates measured baseline using comparable evidenced reservation/commitment; v_c=d_c/sum(d_all) allocates demonstrated variable load by actual resource work. X_c=direct+sum(B_p*w_c+V_p*v_c); A=X_c/Q_c. B+V and all service shares reconcile to total measured energy. Zero total work never permits division by zero or deletion of measured load: retain it as a supported availability baseline or report unresolved attribution."
+      inputs:
+        - cp_energy
+        - cp_capacity
+        - r_c
+        - d_c
+        - Q_c
+      output: "MJ per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_assets
+      applies_to: "Asset manufacture and separate retirement cards"
+      rule: "Split every physical asset/group into disjoint stock-change time slices s. T_g,s is only the elapsed overlap of the stated observation year, that asset's in-service/held-for-this-service interval and slice s, divided by H_ref; it is never total historical age. Idle, powered-off, outage and protection/spare time within that intersection remains included. Per physical asset the slices do not overlap and sum to at most one observation year. Express L_g in the same documented reference-calendar-year convention (lifetime elapsed hours/H_ref using evidenced dates or a declared calendar bridge, not an automatic8760 h). Raw annual-equivalent manufacture=sum_s(stock_g,s*T_g,s/L_g). For recovered cable kg apply measured kg_per_m_g to the length stock once; for counted equipment apply measured kg_per_item_g once; already-kg duct stock stays kg without another conversion. Each separate retirement row uses the same observation-period factor and evidenced recovery fraction f_rec,g in[0,1]; retained/in-situ material is not recovered waste. Apply service weights for the corresponding slice and Q_c once. A complete supplier stage substitutes its separate card."
+      inputs:
+        - cp_assets
+        - "observation bounds"
+        - "asset held/service bounds"
+        - "disjoint slices"
+        - stock_g
+        - s
+        - T_g
+        - s
+        - H_ref
+        - L_g
+        - kg_per_m_g
+        - kg_per_item_g
+        - f_rec
+        - g
+        - Q_c
+      output: "Row-unit amount per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_transport
+      applies_to: "cable_lay_vessel; cable_repair_vessel; maintenance_van"
+      rule: "Map each initial laying/mobilization voyage to its cable/asset package or disjoint project shares once. Its raw observation-year service hours=sum_s(initial deployment hours_g*T_g,s/L_g), using the same asset/observation intersection, disjoint slices and year convention as calc_assets and retirement; never total historical age or a second full voyage per repeater. Actual annual repair/support uses measured activity only within the observation year, or passenger-km=sum(passengers*actual km), with applicable dispatch/return and occupancy allocation. Choose actual annual repair or an already covered lifetime maintenance stage without duplication. Use matching complete vessel/vehicle service LCI or supported fuel/asset/emission modules; physical slice share and Q_c are applied once."
+      inputs:
+        - cp_transport
+        - cp_assets
+        - "initial deployment hours_g"
+        - T_g
+        - s
+        - L_g
+        - "observation-year repair/support"
+        - "actual passenger-km"
+        - Q_c
+      output: "h or passenger-km per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_utilities
+      applies_to: "backup_diesel; r134a_receipt; r134a_return; recovered_r134a; r134a_air; diesel_co2; cooling_water; cooling_blowdown; water_evaporation; water_liquid_drift"
+      rule: "Diesel use follows mass stock balance; fossil CO2 annual kg=sum(calibrated load-specific kg/h*matched h), including tests/startups. R134a boundary is represented network equipment plus associated on-site fresh/recovered storage: E=B0+P_in+I_asset-B1-P_out-W_out-O_asset. B0/B1 sum installed/storage stocks; P_in is external product by virgin/regenerated/returned route; P_out usable product exported; W_out recovered waste exported; I_asset/O_asset charge crossing inside equipment. Internal recovery/recharge cancels and is not new production; charge covered in acquired equipment is not another standalone receipt. Each outgoing kg has one class; drained charge is not also O_asset. Negative residuals require investigation. For water use one common water-component kg balance: W_makeup+W_other_in=W_blowdown+W_vapour+W_drift+W_other_out+delta_W_storage. For each liquid volume stream i separately, W_i=V_i*rho_i*f_water,i with its own evidenced temperature/composition density rho_i>0 finite and water mass fraction f_water,i finite in[0,1]. For a native liquid mass use W_i=m_i*f_water,i; native water-component vapour/drift kg is already W_i. Evaluate opening/closing storage water masses under their own conditions before taking delta_W_storage. Never add unlike raw m3 then apply one density to the residual, or allocate all unmeasured loss to vapour. Keep input/blowdown native m3 and elemental water kg in their respective exchanges; each applicable m3-to-kg bridge is used once for balance or supported output calculation, never repeated on an already converted quantity. Include other actual carried solutes as separate species. Attribute each raw annual row and divide by Q_c once."
+      inputs:
+        - cp_utilities
+        - B0
+        - B1
+        - P_in
+        - P_out
+        - W_out
+        - I_asset
+        - O_asset
+        - "stream_i native V_i/m_i"
+        - "temperature/composition"
+        - rho_i
+        - f_water
+        - i
+        - "water stocks"
+        - Q_c
+      output: "kg or m3 per declared reference flow, per row"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_per_gb
+      applies_to: "Optional same-period intensity"
+      rule: "For a matched annual attributed resource X_c and trustworthy same-period scoped D>0: G=D/10^9; J_x=X_c/G. Equivalently J_x=A_x/((D/Q_c)/10^9), using traffic per reference service. Do not divide already normalized A_x by annual D without the Q_c correction. Retain D_AB/D_BA, layer/framing, coverage, geography/reach and SLA; D=0/unknown makes J unavailable while annual A_x remains."
+      inputs:
+        - X_c
+        - A_x
+        - D
+        - Q_c
+        - cp_traffic
+      output: "Optional row-unit/GB, labelled by metric"
+      source_ids:
+        - ietf-rfc2863-2000
+        - itu-l1410-2024
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_identity
+      applies_to: "Service and atomic identities"
+      requirement: "Verify actual ISP role and every product/supplier identity before production use. Generic telecom/software-distribution, a payment or technical count support alone cannot establish backbone-service identity or lifecycle completeness."
+      evidence: "cp_service; cp_supplier"
+    - id: dq_counter
+      applies_to: "Traffic and derived GB"
+      requirement: "Retain actual counter definitions, layer/framing, direction/handoff mapping, reset/uptime proof, rate/poll bounds, peer partition and sampled/missing intervals. IF octets are not automatically IP/application bytes; unavailable scope stays unavailable."
+      evidence: "cp_traffic; ietf-rfc2863-2000"
+    - id: dq_temporal
+      applies_to: "Resource/traffic match"
+      requirement: "Match annual period, service population, routes/geography and workload between resources and denominators. Disclose power states, seasonality, sampling/extrapolation and uncertainty; a measured annual average is not a marginal factor."
+      evidence: "cp_energy; cp_capacity; cp_traffic"
+    - id: dq_lifecycle
+      applies_to: "Terrestrial/submarine completeness"
+      requirement: "Disclose manufacture/civil, laying/transport, operation/repair and end-of-life coverage with actual calendar lives and mass conversions. Missing marine/landing/vessel or supplier stages require review or a partial boundary, not an assumed zero or global per-GB coefficient."
+      evidence: "cp_assets; cp_transport; cp_supplier"
+validation_rules:
+  - rule_id: vr_reference
+    applies_to: "Annual service"
+    rule: "Require all ISP/reach/handoff/capacity/SLA/route qualifiers, accepted actual provision, positive finite H_ref/Q_c and exactly1 Item(s) output. Free peering may not be rejected for lacking a paid bill; an ASN/session/fee alone cannot create output."
+    source_ids:
+      - unsd-cpc3-2025
+      - isoc-peering-overview
+      - itu-l1410-2024
+  - rule_id: vr_traffic
+    applies_to: "Counter validity and deduplication"
+    rule: "Reject interval deltas with unresolved counter identity, reset/discontinuity or unsupported wrap. Validate disjoint A/B traffic, one observation plane per transfer and peer/layer scope; no summed both-end/core-hop duplicates, max(in,out) or95th-percentile substitution. Distinct device work is retained in resource allocation."
+    source_ids:
+      - ietf-rfc2863-2000
+  - rule_id: vr_allocation
+    applies_to: "Shared physical pools"
+    rule: "Fractions are finite in[0,1] and sum to one across all sharing services for every disjoint pool/time slice. Reconcile baseline+variable energy and idle/protection; zero-price/zero-traffic services keep evidenced baseline shares. No mixed-unit denominators or unproven port/ownership shortcuts."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: vr_finite_stages
+    applies_to: "Calculations and lifecycle"
+    rule: "Every used denominator/life/conversion density is positive finite, quantities finite and physical negatives investigated; water mass fractions and recovery fractions are finite in[0,1]. Validate disjoint observation/asset-held intersections, not historical ages, and the common water-mass balance with per-stream conditions; native m3/kg quantities are not converted twice. Attribution/Q_c normalization occurs once; GB derives from matched annual X_c and D or correctly normalized traffic. Check owned/purchased and use/non-use stages, cable-vessel-lifetime, retirement and refrigerant/water balances for overlap/omission."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: vr_claims
+    applies_to: "Scope and interpretation"
+    rule: "Unverified reference/supplier identities and required evidence remain explicit. A partial ISP segment is not a whole Internet/user journey; average GB intensity is not marginal impact or avoided peering benefit. Structural checks do not establish scientific approval, counter conformity or full ITU alignment."
+    source_ids:
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "Annual qualified ISP-to-ISP backbone-service inventory with optional same-period directional-traffic intensity; provider-side scope explicit"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "A matching ISP-carriage segment in a larger ICT system; full-route assembly from disjoint modules with one final transferred-traffic denominator"
+  excluded_use: "Retail access/application delivery by default; unqualified global per-GB factor; unlike SLA/reach/route comparisons; billing-rate traffic; marginal or avoided impacts"
+  required_metadata: "All reference qualifiers; H_ref/Q_c; annual resources and D_AB/D_BA; accounting layer/framing/control scope and gaps; capacity/route work; supplier segment/stage matrix; asset calendar lives; conversion/retirement scenarios; exact upstream dataset pins"
+  required_quality_disclosure: "Counter/reset/wrap/peer-scope proof, missing/modelled traffic, baseline allocation, lifetime and marine-stage uncertainty, supplier/UUID gaps, complete-versus-partial status; GB metric unavailable if denominator unsupported"
+  update_trigger: "Interconnection/ISP role/reach or capacity/SLA change; material route/geography/submarine supplier change; counter/layer firmware or topology change; load/idle power/life/cooling change"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Version3.0 Explanatory Notes,30June2025, original PDF439 subclass84210 and adjacent8422;84110 exclusion onPDF436. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "ISP-to-ISP Internet traffic carriage versus retail access/generic carrier boundary; no environmental factor"
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "ITU-T L.1410(11/2024), Methodology for environmental life cycle assessments of information and communication technology goods, networks and services;7.2.2.4,7.2.3.4–5,7.3.2.3,7.3.3.1,7.3.3.6,7.3.3.8–9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Annual ICT service, network/asset lifecycle, idle and transport/service allocation hierarchy. Foreground reservation/work, vessel and utility equations implement the declared boundary; no universal life, distance or per-GB coefficient adopted."
+  - id: "ietf-rfc2863-2000"
+    type: "standard"
+    reference: "IETF RFC2863, The Interfaces Group MIB,June2000, section3.1.6 and objects ifHCInOctets/ifHCOutOctets/ifCounterDiscontinuityTime, printed pp.40–41,44–45. https://www.rfc-editor.org/rfc/rfc2863.txt"
+    used_for: "Interface octet/framing semantics and discontinuity context; actual counter conformance, rate/poll proof, peer scope and payload conversion require foreground evidence"
+  - id: "isoc-peering-overview"
+    type: "official_guidance"
+    reference: "Internet Society, Peering: Building an Affordable and Reliable Internet, Peering/IXP FAQs, retained current webpage. https://www.internetsociety.org/our-work/connectivity/peering/"
+    used_for: "Settlement-free exchange and physical/virtual interconnection at IXP or other facilities; overview does not exclude paid peering or determine CPC classification, and supplies no LCA coefficient"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:1ca3ca6061d4c3cbfbdf807d6f9cabbfab4a7459a675ad82bdd6b74a5e233b4c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6285"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6285
+          line: 61
+          column: 1
+        end:
+          offset: 9990
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An accepted ISP-to-ISP relationship and annual service configuration with physical segment, handoff and resource-pool map |\n| starting_condition_role | Annual provider-side carriage capability and actual operations; existing assets still contribute allocated lifecycle burden |\n| product_classification_scope | Internet traffic carried by one ISP for another; distinguish retail access/private networks and non-Internet carrier inputs |\n| recursive_input_rule | Stop recursive upstream transit at a documented supplier module with known handoffs, reach/capacity/time or traffic basis and lifecycle stages, retaining its upstream LCI. Unknown supplier scope is a completeness gap, not zero burden |\n| upstream_dataset_requirement | Matched power/fuel, terrestrial/submarine equipment and civil plant, deployment vessels/transport, maintenance and retirement; purchased IP/capacity/IXP modules disclose covered physical stages |\n| disclosure | Provider segment versus complete route, canonical byte boundary, actual route mix, idle/protection, supplier overlap, asset/civil/end-of-life scope and measurement gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| sb_isp_role | Applicability | Verify actual ISP-to-ISP carriage and operational forwarding; settlement-free/paid and public/private/remote arrangements remain eligible on the same physical function. A session-up state, ASN or invoice is insufficient alone. | `unsd-cpc3-2025`; `isoc-peering-overview` |\n| sb_lifecycle | Owned and shared resources | Include manufacture/civil works, deployment/transport, annual operation and standby/protection, software/control/support, repair, replacement and retirement. Separate non-use asset stages from metered use: disaggregate or substitute use-stage power/fuel already in a complete supplier asset package, never add both. | `itu-l1410-2024` |\n| sb_route_supplier | Physical route and supplier modules | Map every terrestrial/submarine segment and stage once. Complete purchased capacity/transit/IXP modules replace their covered owned assets, power and retirement. Instantiate unlike supplier/interface/capacity/geography/protection/stage classes separately; unqualified circuit-hours are not additive. | `itu-l1410-2024` |\n| sb_submarine | Submarine routes | When present, include actual wet plant, repeaters, landing terminals/power feed, laying/mobilization and repair vessels plus declared end-of-life. No per-km repeater, lifetime or vessel factor is presumed. Removal/recovery and in-situ retention are different scenarios requiring evidence; unknown marine-stage effects are not automatically zero. | `itu-l1410-2024` |\n| sb_byte_boundary | Provider/path assembly | A provider-side module is not the entire Internet route or retail endpoint service. For a complete route join disjoint provider segments, counting the common transferred traffic once for the final intensity denominator. Each device may perform real work, but observations at both ends, core hops, mirrors, LAG parents/members or stacked layers do not create extra reference bytes. | `ietf-rfc2863-2000`; `itu-l1410-2024` |\n| sb_extensions | Physical completeness | Add separately supported atomic cards for actual optical terminals, other cable/duct/civil materials, freight, other fuels/refrigerants, treatment, wastes and each combustion or other elementary species not covered. Do not invent NOx/CO/particulate or marine-release factors; unrepresented actual streams keep the full inventory incomplete. General-building exclusions need explicit scope/sensitivity. | `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 272
+              line: 10
+              column: 1
+            end:
+              offset: 300
+              line: 10
+              column: 29
+          text: "# Internet backbone services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6285
+              line: 61
+              column: 1
+            end:
+              offset: 6306
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_67354"
+      family: "allocation"
+      span:
+        start:
+          offset: 67354
+          line: 1138
+          column: 1
+        end:
+          offset: 69511
+          line: 1148
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| al_physical | Common resource pools | Separate directly metered service processes first. Otherwise use documented physical reservation/use relationships per actual pool. Settlement-free peering receives its physical burden; revenue-only allocation cannot assign it zero. An organization/economic fallback requires justification and sensitivity, not an invented equal split. | `itu-l1410-2024` |\n| al_baseline | Idle and protection capacity | Retain baseline availability, active idle ports, unused necessary capacity, outage support and protection/spare assets. Allocate by demonstrated reserved/usable capacity-time or comparable active-port/resource commitment across all sharing services, even zero-traffic peers. Nominal port rate or consortium ownership alone is not proof of shared-core capacity share. | `itu-l1410-2024` |\n| al_work | Load-dependent processing | Use comparable actual processing/traffic work for demonstrated load-dependent increments per physical device/segment. Work at distinct routers may legitimately repeat for one carried packet; repeated telemetry for the same device/layer may not. Keep those resource-work drivers distinct from deduplicated handoff reference traffic D. | `itu-l1410-2024` |\n| al_support | Operator support | Attribute routing control, monitoring, software, offices and cooling through measured service workload, active service/port commitments or another supported physical driver. Baseline and variable pools reconcile to total measured resources; no avoided-cost/travel/latency benefit is credited as an environmental output. | `itu-l1410-2024` |\n| al_assets | Asset and recovery stages | Annualize each asset’s included non-use lifecycle stages using a consistent in-service calendar life and service share. Preserve upstream recycling conventions; assess ITU7.3.3.6 before claiming alignment, including its100/0 fallback when input LCI cannot separate primary acquisition/recycling. No duplicate retirement or recovery credit is added to complete supplier modules. | `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 272
+              line: 10
+              column: 1
+            end:
+              offset: 300
+              line: 10
+              column: 29
+          text: "# Internet backbone services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 67354
+              line: 1138
+              column: 1
+            end:
+              offset: 67394
+              line: 1138
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_90063"
+      family: "validation"
+      span:
+        start:
+          offset: 90063
+          line: 1190
+          column: 1
+        end:
+          offset: 92332
+          line: 1200
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| vr_reference | Annual service | Require all ISP/reach/handoff/capacity/SLA/route qualifiers, accepted actual provision, positive finite H_ref/Q_c and exactly1 Item(s) output. Free peering may not be rejected for lacking a paid bill; an ASN/session/fee alone cannot create output. | `unsd-cpc3-2025`; `isoc-peering-overview`; `itu-l1410-2024` |\n| vr_traffic | Counter validity and deduplication | Reject interval deltas with unresolved counter identity, reset/discontinuity or unsupported wrap. Validate disjoint A/B traffic, one observation plane per transfer and peer/layer scope; no summed both-end/core-hop duplicates, max(in,out) or95th-percentile substitution. Distinct device work is retained in resource allocation. | `ietf-rfc2863-2000` |\n| vr_allocation | Shared physical pools | Fractions are finite in[0,1] and sum to one across all sharing services for every disjoint pool/time slice. Reconcile baseline+variable energy and idle/protection; zero-price/zero-traffic services keep evidenced baseline shares. No mixed-unit denominators or unproven port/ownership shortcuts. | `itu-l1410-2024` |\n| vr_finite_stages | Calculations and lifecycle | Every used denominator/life/conversion density is positive finite, quantities finite and physical negatives investigated; water mass fractions and recovery fractions are finite in[0,1]. Validate disjoint observation/asset-held intersections, not historical ages, and the common water-mass balance with per-stream conditions; native m3/kg quantities are not converted twice. Attribution/Q_c normalization occurs once; GB derives from matched annual X_c and D or correctly normalized traffic. Check owned/purchased and use/non-use stages, cable-vessel-lifetime, retirement and refrigerant/water balances for overlap/omission. | `itu-l1410-2024` |\n| vr_claims | Scope and interpretation | Unverified reference/supplier identities and required evidence remain explicit. A partial ISP segment is not a whole Internet/user journey; average GB intensity is not marginal impact or avoided peering benefit. Structural checks do not establish scientific approval, counter conformity or full ITU alignment. | `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 272
+              line: 10
+              column: 1
+            end:
+              offset: 300
+              line: 10
+              column: 29
+          text: "# Internet backbone services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 90063
+              line: 1190
+              column: 1
+            end:
+              offset: 90085
+              line: 1190
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_isp_role"
+      identity_kind: "explicit"
+      unit_id: "normative_6285"
+      source_span:
+        start:
+          offset: 7583
+          line: 76
+          column: 1
+        end:
+          offset: 7887
+          line: 76
+          column: 305
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_lifecycle"
+      identity_kind: "explicit"
+      unit_id: "normative_6285"
+      source_span:
+        start:
+          offset: 7888
+          line: 77
+          column: 1
+        end:
+          offset: 8270
+          line: 77
+          column: 383
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_route_supplier"
+      identity_kind: "explicit"
+      unit_id: "normative_6285"
+      source_span:
+        start:
+          offset: 8271
+          line: 78
+          column: 1
+        end:
+          offset: 8651
+          line: 78
+          column: 381
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_submarine"
+      identity_kind: "explicit"
+      unit_id: "normative_6285"
+      source_span:
+        start:
+          offset: 8652
+          line: 79
+          column: 1
+        end:
+          offset: 9054
+          line: 79
+          column: 403
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "sb_byte_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6285"
+      source_span:
+        start:
+          offset: 9055
+          line: 80
+          column: 1
+        end:
+          offset: 9523
+          line: 80
+          column: 469
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "sb_extensions"
+      identity_kind: "explicit"
+      unit_id: "normative_6285"
+      source_span:
+        start:
+          offset: 9524
+          line: 81
+          column: 1
+        end:
+          offset: 9988
+          line: 81
+          column: 465
+    - pointer: "/allocation_rules/0"
+      rule_id: "al_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_67354"
+      source_span:
+        start:
+          offset: 67467
+          line: 1142
+          column: 1
+        end:
+          offset: 67863
+          line: 1142
+          column: 397
+    - pointer: "/allocation_rules/1"
+      rule_id: "al_baseline"
+      identity_kind: "explicit"
+      unit_id: "normative_67354"
+      source_span:
+        start:
+          offset: 67864
+          line: 1143
+          column: 1
+        end:
+          offset: 68298
+          line: 1143
+          column: 435
+    - pointer: "/allocation_rules/2"
+      rule_id: "al_work"
+      identity_kind: "explicit"
+      unit_id: "normative_67354"
+      source_span:
+        start:
+          offset: 68299
+          line: 1144
+          column: 1
+        end:
+          offset: 68693
+          line: 1144
+          column: 395
+    - pointer: "/allocation_rules/3"
+      rule_id: "al_support"
+      identity_kind: "explicit"
+      unit_id: "normative_67354"
+      source_span:
+        start:
+          offset: 68694
+          line: 1145
+          column: 1
+        end:
+          offset: 69068
+          line: 1145
+          column: 375
+    - pointer: "/allocation_rules/4"
+      rule_id: "al_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_67354"
+      source_span:
+        start:
+          offset: 69069
+          line: 1146
+          column: 1
+        end:
+          offset: 69509
+          line: 1146
+          column: 441
+    - pointer: "/validation_rules/0"
+      rule_id: "vr_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_90063"
+      source_span:
+        start:
+          offset: 90158
+          line: 1194
+          column: 1
+        end:
+          offset: 90503
+          line: 1194
+          column: 346
+    - pointer: "/validation_rules/1"
+      rule_id: "vr_traffic"
+      identity_kind: "explicit"
+      unit_id: "normative_90063"
+      source_span:
+        start:
+          offset: 90504
+          line: 1195
+          column: 1
+        end:
+          offset: 90906
+          line: 1195
+          column: 403
+    - pointer: "/validation_rules/2"
+      rule_id: "vr_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_90063"
+      source_span:
+        start:
+          offset: 90907
+          line: 1196
+          column: 1
+        end:
+          offset: 91263
+          line: 1196
+          column: 357
+    - pointer: "/validation_rules/3"
+      rule_id: "vr_finite_stages"
+      identity_kind: "explicit"
+      unit_id: "normative_90063"
+      source_span:
+        start:
+          offset: 91264
+          line: 1197
+          column: 1
+        end:
+          offset: 91958
+          line: 1197
+          column: 695
+    - pointer: "/validation_rules/4"
+      rule_id: "vr_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_90063"
+      source_span:
+        start:
+          offset: 91959
+          line: 1198
+          column: 1
+        end:
+          offset: 92330
+          line: 1198
+          column: 372
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6285"
+      source_span:
+        start:
+          offset: 6285
+          line: 61
+          column: 1
+        end:
+          offset: 6306
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6285"
+      source_span:
+        start:
+          offset: 6334
+          line: 65
+          column: 1
+        end:
+          offset: 7510
+          line: 72
+          column: 186
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_67354"
+      source_span:
+        start:
+          offset: 67354
+          line: 1138
+          column: 1
+        end:
+          offset: 67394
+          line: 1138
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_90063"
+      source_span:
+        start:
+          offset: 90063
+          line: 1190
+          column: 1
+        end:
+          offset: 90085
+          line: 1190
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:1ca3ca6061d4c3cbfbdf807d6f9cabbfab4a7459a675ad82bdd6b74a5e233b4c"
+  generated_content_sha256: "sha256:6b75c598619b7cdf84bfd1a4de35dba3bcdee8eb6567d4c2aa9b5b83f4aef4c6"

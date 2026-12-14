@@ -1,10 +1,2247 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "84132"
-  title: "Mobile text services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.telecommunications-broadcasting-and-information-supply-services.mobile-text-services"
+  classification_refs: "CPC 3.0 84132 Mobile text services; classification context does not establish an accepted mapping"
+  covered_products: "Access to send/receive mobile SMS text; MO/MT; inbound/outbound charging; metered, allowance and temporal/unlimited plans; actual concatenated and encoded text variants"
+  excluded_products: "MMS body and attachments; RCS/OTT messages and general mobile data; mobile voice; fixed-location SMS access; notification application/campaign service; private circuits; specialised telemetry; wholesale carrier facilities"
+  representative_product: "One equivalent annual SMS-capable mobile account with declared access quality, network/terminal configuration and actual SMS use profile"
+  production_route: "Mobile device through SMS-supporting access/control/core, SMS service centre/store-and-forward, interconnect/roaming and destination endpoint; actual CS, packet/IMS or satellite SMS route disclosed"
+  market_state: "Operational SMS access and use under a declared mobile account entitlement; tariffs do not define physical output"
+functional_unit:
+  what: "Make SMS sending and receiving available to a mobile account and carry its declared actual SMS traffic to the stated delivery endpoints"
+  how_much: "One equivalent annual SMS account service, with separately declared logical messages, transfer segments, attempts and confirmed delivery outcomes"
+  how_well: "Declared coverage, bearer, service availability, delivery evidence endpoint, delay/expiry policy, encoding and concatenation support; no implied guarantee of human reading"
+  how_long_or_cycle: "One specified consecutive twelve-month calendar service period; actual available account-hours and calendar hours retained"
+  reference_flow_link: "mobile_sms_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_complete
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable sender and recipient terminal manufacture, transport, use and end-of-life, SIM/charging equipment when not already included, radio access, backhaul, signalling/control, SMS service centre, storage, interconnect/roaming, power/cooling and support infrastructure. This is a complete service boundary. An operator-only network slice is separately identified as partial and cannot be presented as the complete reference service."
+      source_ids:
+        - itu-l1410-2024
+    - rule_id: boundary_devices
+      applies_to: "foreground_system_boundary"
+      rule: "Include SMS composing, transmission, reception and observed reading/display activity in the declared scenario, plus attributable availability/standby. Do not infer read time from a delivery acknowledgement. For application-originated SMS, the SMS gateway and bearer are included; the bank/advertising application producing the notification remains outside this SMS service. For a non-mobile short-message entity, include its SMS interface/gateway while excluding the downstream notification application. Supplier segments and endpoint records must partition these activities without overlap."
+      source_ids:
+        - itu-l1410-2024
+        - etsi-sms-23040
+        - unsd-cpc30-mobile-text
+    - rule_id: boundary_routes
+      applies_to: "foreground_system_boundary"
+      rule: "Include all actual terrestrial, IP/IMS/Wi-Fi-assisted or satellite SMS resources. Supplier SMS services must disclose their own access/core/endpoint scope. Satellite supply must include its attributable space, launch and ground segments with life/capacity allocation and disposal assumptions; missing or uncharacterized upper-atmosphere/re-entry impacts remain explicit."
+      source_ids:
+        - itu-l1410-2024
+        - arcep-ict-gap-2023
+    - rule_id: boundary_omissions
+      applies_to: "foreground_system_boundary"
+      rule: "Screen manufacture, transport, operation, software development, consumables, offices and field travel for completeness; include all actual significant physical exchanges as individual atomic rows. Evaluate cut-offs jointly for mass, energy, environmental importance and cumulative effects. Missing data, low traffic, pre-existing or leased assets and no direct emissions do not establish zero upstream burdens. Building/civil works scope and any optional data-centre building exclusion require disclosure and materiality sensitivity."
+      source_ids:
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "Declared annual mobile SMS account availability, actual SMS network path and relevant sender/recipient devices, with purchased energy, assets and separately bounded interconnect/roaming inputs"
+  starting_condition_role: "A service-supply and network-handover description; not a zero-burden starting point for equipment, terminals or upstream SMS transport"
+  product_classification_scope: "Retail mobile SMS access and text transfer under 84132, with explicit exclusions above"
+  recursive_input_rule: "Purchased same-category SMS transfer is recorded at a declared handover and linked to a supplier dataset whose included nodes/endpoints/life stages are explicit. Terminate recursion at that supplier boundary; do not reconstruct and charge its included resources again."
+  upstream_dataset_requirement: "Compatible electricity/material supply, equipment/terminal manufacture and transport, treatment, and supplier SMS/roaming segments; documented delivery, allocation and lifespan scope"
+  disclosure: "Sender and recipient scope; own/leased/cloud resources; access availability; buffering and retries; actual bearer/routes; embedded versus separately modelled device/network parts; upstream segment coverage; allocation, cut-offs and missing identity/data"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Annual mobile SMS access and use service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "account entitlement and tariff type"
+    - "study year and actual hours"
+    - "available SMS account-hours"
+    - "access coverage and SLA"
+    - "device types and sender/recipient endpoint boundary"
+    - "SMS bearer and network topology"
+    - "MO/MT and on-net/off-net/roaming mix"
+    - "encoding and concatenation scheme"
+    - "logical message and segment definitions"
+    - attempted
+    - accepted
+    - delivered
+    - failed
+    - "expired and unknown counts"
+    - "deduplication key"
+    - "confirmation endpoint"
+    - "latency/validity policy"
+    - "SMS versus MMS/OTT exclusions"
+    - "network/terminal/support allocation drivers"
+    - "supplier boundaries"
+reference_flows:
+  []
+measurement_rules:
+  - id: service_supply_basis
+    applies_to: "reference product and all inventory rows"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "One reference flow is one equivalent annual SMS account service; report every exchange per reference flow. Use actual account availability, not purchased text allowance or sales revenue, to establish the access denominator."
+  - id: sms_counting
+    applies_to: "SMS use records"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Preserve logical messages, unique segment transfers, hop-specific attempts, retries and billed units as separate counters. One concatenated logical message can require multiple transfer units. Report complete, deduplicated destination-confirmed segment sets separately from application-confirmed logical reassembly; neither establishes human reading."
+  - id: encoding_units
+    applies_to: "text/segment metadata"
+    required_property_ref:
+      name: "Data quantity"
+      uuid: ""
+    required_unit: "octet; character"
+    rule: "Record actual encoding, encoded octets, user-data header and segment counts. Do not infer segments by dividing character count by a universal 160 or infer attachment traffic from text length. A billed unit conversion requires the actual tariff rule and reconciliation."
+  - id: electrical_units
+    applies_to: "purchased electricity rows"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Electrical kWh multiplied by 3.6 gives MJ. Whole-site, cooling and UPS/charger losses are counted once; purchased end-use electricity identities already including distribution losses must not receive the same losses again."
+  - id: electricity_lv_identity
+    applies_to: "network_electricity_lv, terminal_electricity, support_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Use verified Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66; MJ factor1 and kWh factor3.6. This identity rule does not verify the medium-voltage flow."
+  - id: asset_units
+    applies_to: "asset inputs and retirement"
+    required_property_ref:
+      name: "Number of items; Length; Volume; Mass"
+      uuid: ""
+    required_unit: "item; m; m3; kg"
+    rule: "Derive annual physical consumption equivalents from asset-specific calendar lives and installation/retirement dates, including idle, shutdown and repair periods held for service. Convert item to kg with measured kg/item, cable m to kg with kg/m and concrete m3 to kg with kg/m3. Assets collected in kg stay in kg without a second mass multiplier."
+process_map:
+  - id: network
+    name: "SMS access and network operation"
+    inclusion: "required"
+    inclusion_condition: "All services; each exchange only when present in the actual route"
+    role: "Access availability, transfer, store-and-forward and output"
+    quantitative_reference: "1 item annual SMS account service"
+  - id: assets
+    name: "Network asset provision and retirement"
+    inclusion: "required"
+    inclusion_condition: "Actual owned/leased access, core and site assets outside supplier-service datasets"
+    role: "Annualized manufacture, transport and end-of-life"
+    quantitative_reference: "Per reference flow"
+  - id: endpoints
+    name: "SMS endpoint devices and charging"
+    inclusion: "required"
+    inclusion_condition: "Relevant mobile sender/recipient devices and SMS gateways per declared complete route"
+    role: "Terminal life cycle and attributed electricity"
+    quantitative_reference: "Per reference flow"
+  - id: support
+    name: "Service provisioning and support"
+    inclusion: "required"
+    inclusion_condition: "Management, software, billing, offices and field maintenance attributable to SMS"
+    role: "Support services and energy"
+    quantitative_reference: "Per reference flow"
+process_inventory:
+  - id: network
+    label: "SMS access and network operation"
+    inputs:
+      product:
+        - row_id: network_electricity_lv
+          role: "Low-voltage network electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66) / MJ"
+          description: "Calculation rules: normalize_sms. Use only purchased end-use supply below 1 kV with compatible geography, year and consumption mix. The identity includes MV-LV transformer and terminal distribution losses; do not add them again. Include SMS radio/control/SMSC/storage, cooling, UPS and standby in disjoint meter pools. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_network_electricity_lv)"
+                upper: "max(H_network_electricity_lv)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for network_electricity_lv"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: network_electricity_mv
+          role: "Medium-voltage network electricity"
+          name: "Electricity, alternating current, medium voltage"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Calculation rules: normalize_sms. Where purchased at medium voltage, preserve its supply boundary and own conversion losses; do not also count the same purchase as low-voltage electricity."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_network_electricity_mv)"
+                upper: "max(H_network_electricity_mv)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for network_electricity_mv"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: backup_diesel
+          role: "Backup diesel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: normalize_sms. Include actual backup tests and outages. Upstream fuel supply must exclude separately modelled onsite combustion."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fuel
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_backup_diesel)"
+                upper: "max(H_backup_diesel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for backup_diesel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cooling_water
+          role: "Cooling make-up water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Calculation rules: normalize_sms. For water-cooled sites only, record purchased make-up and discharge destinations; absence requires site evidence."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_water)"
+                upper: "max(H_cooling_water)"
+                unit: "m3"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r410a_input
+          role: "R410A make-up"
+          name: "Refrigerant R410A"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: normalize_sms. Only R410A systems use this row; other actual refrigerants require separate chemical-specific cards. Purchased refrigerant is not automatically leaked mass."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: upstream_sms
+          role: "Purchased SMS transfer segment"
+          name: "SMS transfer service, one transfer unit"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Calculation rules: normalize_sms. Record actual interconnect/roaming transfer units at the declared hop and acceptance/delivery endpoint; reconcile supplier billing units, failed attempts and included infrastructure. Do not treat one segment as one concatenated logical message."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_upstream
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: satellite_sms
+          role: "Purchased satellite SMS transfer"
+          name: "Satellite SMS transfer service, one transfer unit"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Calculation rules: normalize_sms. Conditional on actual satellite SMS support, never assumed for every satellite device. Supplier scope includes attributable space/launch/ground manufacture and operation and disposal, with disclosed lifetime/capacity allocation and impact gaps. Keep this segment disjoint from upstream_sms and own endpoint devices."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_upstream
+              source_ids:
+                - itu-l1410-2024
+                - arcep-ict-gap-2023
+            ranges: []
+        - row_id: reserved_sms_access
+          role: "Reserved terrestrial SMS access"
+          name: "Reserved terrestrial SMS transfer capacity service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Calculation rules: normalize_sms. Include when purchased terrestrial SMS access/capacity is kept available, including zero-message periods. Record reservation start/end, MO/MT capability, gateway/handover, committed SMS throughput/capacity, delay/SLA and protection configuration; unlike configurations are separate. In split supplier data this row contains the availability baseline and per-transfer rows contain only disjoint variable transfer burdens. A complete bundled supplier dataset is used once and excludes duplicate reservation or per-transfer baseline quantities; per-delivered-unit factors alone cannot demonstrate zero-use reserved supply."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_upstream
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: reserved_satellite_sms_access
+          role: "Reserved satellite SMS access"
+          name: "Reserved satellite SMS transfer capacity service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Calculation rules: normalize_sms. Include actual reserved satellite SMS availability even at zero transfers. Declare orbit/beam, frequency/bandwidth or contracted SMS throughput, directional entitlement, handovers, SLA, redundancy and hours. Supplier inventory covers disjoint attributable space/launch/ground lifecycle baseline. Do not add this baseline when already included in a complete bundled satellite service; variable transfer service is separately bounded."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_upstream
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: mobile_sms_service
+          role: "Annual SMS service output"
+          name: "Annual mobile SMS access and use service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Exactly one equivalent annual account service is the reference output. Logical messages, segments and attempts describe its use profile and are not interchangeable co-product outputs."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              collection_protocol_id: cp_access
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: recovered_r410a_product
+          role: "Recovered R410A exported for reuse"
+          name: "Recovered refrigerant R410A"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: normalize_sms. Only actual recovered R410A exported as a reusable product after its classification and recipient acceptance are verified. Internal recovery to on-site store is not this output. Product export is distinct from the waste-treatment route and is deducted once as external mass in the release balance; no automatic avoided-production credit is granted."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_recovered_r410a_product)"
+                upper: "max(H_recovered_r410a_product)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for recovered_r410a_product"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        - row_id: waste_r410a
+          role: "Recovered R410A exported as waste"
+          name: "Waste refrigerant R410A"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: normalize_sms. Only externally exported recovered R410A classified as waste for reclamation/destruction. Record actual kg and receiving treatment. Internal recovery/charging is not an export. Deduct exported mass once from the onsite release balance; subsequent treatment emissions belong to the treatment dataset, not onsite air release. Keep this route disjoint from reusable-product export."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_r410a)"
+                upper: "max(H_waste_r410a)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_r410a"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cooling_blowdown
+          role: "Cooling blowdown"
+          name: "Cooling tower blowdown wastewater"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Calculation rules: normalize_sms. Record actual wastewater sent to treatment, independently of evaporated water. Do not represent a treatment transfer as an elementary discharge."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_blowdown)"
+                upper: "max(H_cooling_blowdown)"
+                unit: "m3"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_blowdown"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: cooling_water_vapour
+          role: "Cooling water evaporation"
+          name: "Water vapour, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: water_balance; normalize_sms. Record actual water evaporated to air, independently of blowdown and liquid drift. Derive a water-only mass balance only when all storage and non-vapour terms are measured or supported; unknown residuals are not automatically called evaporation."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_water_vapour)"
+                upper: "max(H_cooling_water_vapour)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_water_vapour"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cooling_water_drift
+          role: "Cooling water droplet drift"
+          name: "Water droplets, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: water_balance; normalize_sms. Include actual liquid-water drift where present and measurable, separate from vapour and treated wastewater. This card is water mass only; any material chemical carried in drift requires its own specific emission row."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_water_drift)"
+                upper: "max(H_cooling_water_drift)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_water_drift"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: diesel_co2
+          role: "Diesel carbon dioxide"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: combustion_species; normalize_sms. Use actual generator fuel and a documented matched combustion factor; no grid-generation emissions here."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fuel
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel_co2)"
+                upper: "max(H_diesel_co2)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel_co2"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: diesel_nox
+          role: "Diesel nitrogen oxides"
+          name: "Nitrogen oxides, as NO2, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: combustion_species; normalize_sms. Use measured or engine/load/control-specific factor, retaining the NO2-equivalent mass convention."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fuel
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel_nox)"
+                upper: "max(H_diesel_nox)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel_nox"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: diesel_pm25
+          role: "Diesel fine particles"
+          name: "Particulate matter, below 2.5 micrometres, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: combustion_species; normalize_sms. Record PM2.5 separately from NOx and CO2 using the actual engine-control configuration."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fuel
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel_pm25)"
+                upper: "max(H_diesel_pm25)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel_pm25"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: hfc32_air
+          role: "HFC-32 release"
+          name: "Difluoromethane (HFC-32), to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: refrigerant_release; normalize_sms. Derive species mass from the verified whole-boundary release and actual composition; retain chemical mass, not CO2-equivalent."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_hfc32_air)"
+                upper: "max(H_hfc32_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for hfc32_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: hfc125_air
+          role: "HFC-125 release"
+          name: "Pentafluoroethane (HFC-125), to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: refrigerant_release; normalize_sms. Derive species mass from the verified whole-boundary release and actual composition; retain chemical mass, not CO2-equivalent."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_hfc125_air)"
+                upper: "max(H_hfc125_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for hfc125_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: assets
+    label: "Network asset provision and retirement"
+    inputs:
+      product:
+        - row_id: radio_station_asset
+          role: "Cellular radio base station manufacture equivalent"
+          name: "Cellular radio base station"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Calculation rules: asset_equivalents; normalize_sms. For the actual SMS radio route; identify the radio generation and capacity. Manufacturing data exclude separately inventoried power, towers and foundations."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_radio_station_asset)"
+                upper: "max(H_radio_station_asset)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for radio_station_asset"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: smsc_server_asset
+          role: "SMS service-centre server manufacture equivalent"
+          name: "SMS service-centre server"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Include SMS relay/store-and-forward and associated storage/control hardware; hosted processing already in a complete purchased service is excluded here."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: fibre_cable_asset
+          role: "Optical fibre cable manufacture equivalent"
+          name: "Optical fibre cable"
+          flow_type: "product"
+          property_unit: "Length / m"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Use actual backhaul/core route length, specification and shared capacity."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: lead_battery_asset
+          role: "Stationary lead-acid battery manufacture equivalent"
+          name: "Stationary lead-acid battery"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. For lead-acid site backup only; annual input kg remain kg in retirement calculations. Other actual battery chemistries require their own rows."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: steel_tower_asset
+          role: "Steel telecommunications tower manufacture equivalent"
+          name: "Steel telecommunications tower"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. For tower-supported sites when not included in another asset LCI; retain foundation boundary separately."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: concrete_foundation_asset
+          role: "Reinforced concrete radio-tower foundation manufacture equivalent"
+          name: "Reinforced concrete radio-tower foundation"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Calculation rules: asset_equivalents; normalize_sms. For actual tower foundations outside the tower package; record measured concrete volume and supplier composition, including reinforcing steel in the foundation dataset only once."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_concrete_foundation_asset)"
+                upper: "max(H_concrete_foundation_asset)"
+                unit: "m3"
+                basis: "Per reference flow, independently screened by qa_matched_records for concrete_foundation_asset"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_radio_station
+          role: "Retired cellular radio base station"
+          name: "Waste cellular radio base station"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Derive prospective end-of-life mass from the same unallocated annual asset equivalent using its proper item/m/m3/kg conversion. Declare collection/recovery/retention and treatment fractions. Do not add disposal already included in the input asset dataset."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_radio_station)"
+                upper: "max(H_waste_radio_station)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_radio_station"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_smsc_server
+          role: "Retired sms service-centre server"
+          name: "Waste sms service-centre server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Derive prospective end-of-life mass from the same unallocated annual asset equivalent using its proper item/m/m3/kg conversion. Declare collection/recovery/retention and treatment fractions. Do not add disposal already included in the input asset dataset."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_smsc_server)"
+                upper: "max(H_waste_smsc_server)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_smsc_server"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_fibre_cable
+          role: "Retired optical fibre cable"
+          name: "Waste optical fibre cable"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Derive prospective end-of-life mass from the same unallocated annual asset equivalent using its proper item/m/m3/kg conversion. Declare collection/recovery/retention and treatment fractions. Do not add disposal already included in the input asset dataset."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_fibre_cable)"
+                upper: "max(H_waste_fibre_cable)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_fibre_cable"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_lead_battery
+          role: "Retired stationary lead-acid battery"
+          name: "Waste stationary lead-acid battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Derive prospective end-of-life mass from the same unallocated annual asset equivalent using its proper item/m/m3/kg conversion. Declare collection/recovery/retention and treatment fractions. Do not add disposal already included in the input asset dataset."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_lead_battery)"
+                upper: "max(H_waste_lead_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_lead_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_steel_tower
+          role: "Retired steel telecommunications tower"
+          name: "Waste steel telecommunications tower"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Derive prospective end-of-life mass from the same unallocated annual asset equivalent using its proper item/m/m3/kg conversion. Declare collection/recovery/retention and treatment fractions. Do not add disposal already included in the input asset dataset."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_steel_tower)"
+                upper: "max(H_waste_steel_tower)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_steel_tower"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_concrete_foundation
+          role: "Retired reinforced concrete radio-tower foundation"
+          name: "Waste reinforced concrete radio-tower foundation"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Derive prospective end-of-life mass from the same unallocated annual asset equivalent using its proper item/m/m3/kg conversion. Declare collection/recovery/retention and treatment fractions. Do not add disposal already included in the input asset dataset."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_concrete_foundation)"
+                upper: "max(H_waste_concrete_foundation)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_concrete_foundation"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: endpoints
+    label: "SMS endpoint devices and charging"
+    inputs:
+      product:
+        - row_id: smartphone_asset
+          role: "Smartphone manufacture equivalent"
+          name: "Smartphone"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Calculation rules: asset_equivalents; normalize_sms. For actual smartphone endpoints, including supplier-defined battery/components; do not add these components again."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: feature_phone_asset
+          role: "Mobile feature phone manufacture equivalent"
+          name: "Mobile feature phone"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Calculation rules: asset_equivalents; normalize_sms. For actual feature-phone SMS endpoints, independent of smartphone assumptions."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: tablet_asset
+          role: "Tablet computer manufacture equivalent"
+          name: "Tablet computer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Only an actual SMS-capable host in the route, with the complete host inventory and its SMS allocation."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: laptop_asset
+          role: "Laptop computer manufacture equivalent"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Only an actual portable SMS host; preserve its distinct manufacture and use-time profile."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: sms_modem_asset
+          role: "Cellular SMS modem manufacture equivalent"
+          name: "Cellular SMS modem"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Only separately supplied hardware not already included in the host equipment dataset; the host remains included."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: satellite_phone_asset
+          role: "Satellite telephone handset manufacture equivalent"
+          name: "Satellite telephone handset"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Only when the actual handset and service support SMS text. Satellite network service and handset manufacture are distinct burdens."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: sim_card_asset
+          role: "Physical SIM card manufacture equivalent"
+          name: "Physical SIM card"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Only separately supplied physical SIM cards; embedded SIM manufacture already in the device is not an additional card."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: charger_asset
+          role: "Mobile-device charger manufacture equivalent"
+          name: "Mobile-device charger"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Only a physical charger outside an included device sales package; retain its own life and charging losses in the electricity boundary once."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_charger_asset)"
+                upper: "max(H_charger_asset)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for charger_asset"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: terminal_electricity
+          role: "Endpoint charging electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66) / MJ"
+          description: "Calculation rules: normalize_sms. Use wall-socket charging measurements with device/charger losses counted once. Split SMS active and standby/availability contributions; keep both endpoints and all other functions in the allocation register without duplicating supplier-included endpoints. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_terminal
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_terminal_electricity)"
+                upper: "max(H_terminal_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for terminal_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_smartphone
+          role: "Retired smartphone"
+          name: "Waste smartphone"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Derive prospective end-of-life mass from the same unallocated annual asset equivalent using its proper item/m/m3/kg conversion. Declare collection/recovery/retention and treatment fractions. Do not add disposal already included in the input asset dataset."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_smartphone)"
+                upper: "max(H_waste_smartphone)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_smartphone"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_feature_phone
+          role: "Retired mobile feature phone"
+          name: "Waste mobile feature phone"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Derive prospective end-of-life mass from the same unallocated annual asset equivalent using its proper item/m/m3/kg conversion. Declare collection/recovery/retention and treatment fractions. Do not add disposal already included in the input asset dataset."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_feature_phone)"
+                upper: "max(H_waste_feature_phone)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_feature_phone"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_tablet
+          role: "Retired tablet computer"
+          name: "Waste tablet computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Derive prospective end-of-life mass from the same unallocated annual asset equivalent using its proper item/m/m3/kg conversion. Declare collection/recovery/retention and treatment fractions. Do not add disposal already included in the input asset dataset."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_tablet)"
+                upper: "max(H_waste_tablet)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_tablet"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_laptop
+          role: "Retired laptop computer"
+          name: "Waste laptop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Derive prospective end-of-life mass from the same unallocated annual asset equivalent using its proper item/m/m3/kg conversion. Declare collection/recovery/retention and treatment fractions. Do not add disposal already included in the input asset dataset."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_laptop)"
+                upper: "max(H_waste_laptop)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_laptop"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_sms_modem
+          role: "Retired cellular sms modem"
+          name: "Waste cellular sms modem"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Derive prospective end-of-life mass from the same unallocated annual asset equivalent using its proper item/m/m3/kg conversion. Declare collection/recovery/retention and treatment fractions. Do not add disposal already included in the input asset dataset."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_sms_modem)"
+                upper: "max(H_waste_sms_modem)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_sms_modem"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_satellite_phone
+          role: "Retired satellite telephone handset"
+          name: "Waste satellite telephone handset"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Derive prospective end-of-life mass from the same unallocated annual asset equivalent using its proper item/m/m3/kg conversion. Declare collection/recovery/retention and treatment fractions. Do not add disposal already included in the input asset dataset."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_satellite_phone)"
+                upper: "max(H_waste_satellite_phone)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_satellite_phone"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_sim_card
+          role: "Retired physical sim card"
+          name: "Waste physical sim card"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Derive prospective end-of-life mass from the same unallocated annual asset equivalent using its proper item/m/m3/kg conversion. Declare collection/recovery/retention and treatment fractions. Do not add disposal already included in the input asset dataset."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_sim_card)"
+                upper: "max(H_waste_sim_card)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_sim_card"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: waste_charger
+          role: "Retired mobile-device charger"
+          name: "Waste mobile-device charger"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: asset_equivalents; normalize_sms. Derive prospective end-of-life mass from the same unallocated annual asset equivalent using its proper item/m/m3/kg conversion. Declare collection/recovery/retention and treatment fractions. Do not add disposal already included in the input asset dataset."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoint_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_charger)"
+                upper: "max(H_waste_charger)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_charger"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: support
+    label: "Service provisioning and support"
+    inputs:
+      product:
+        - row_id: support_electricity
+          role: "Support electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66) / MJ"
+          description: "Calculation rules: normalize_sms. Include separately metered low-voltage billing, provisioning, software and office work, excluding all network and endpoint meter pools and purchased cloud electricity. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_support_electricity)"
+                upper: "max(H_support_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for support_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: support_travel
+          role: "Field maintenance travel"
+          name: "Passenger transport by diesel passenger car"
+          flow_type: "product"
+          property_unit: "Transport / person-km"
+          description: "Calculation rules: normalize_sms. For actual travel by this mode; use a complete transport service and do not separately charge its fuel or vehicle life cycle."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_support_travel)"
+                upper: "max(H_support_travel)"
+                unit: "person-km"
+                basis: "Per reference flow, independently screened by qa_matched_records for support_travel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cloud_processing
+          role: "Purchased SMS management compute"
+          name: "Virtual machine compute service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Calculation rules: normalize_sms. For externally hosted SMS management/billing only, with actual vCPU/RAM configuration and provider scope. Keep supplier hardware/power and own-site server inventory disjoint."
+          amount:
+            expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cloud_processing)"
+                upper: "max(H_cloud_processing)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for cloud_processing"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_pools
+    applies_to: "foreground_burden_allocation"
+    rule: "Directly assign dedicated meters, assets and purchased segments first. Define disjoint annual pools with all sharing voice, SMS, data, other services and users in each denominator. Keep radio, core, SMSC/storage, endpoints, cooling and support pools separate where their drivers differ. A price, purchased message allowance or billed text count alone does not establish physical resource use."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: allocation_access
+    applies_to: "foreground_burden_allocation"
+    rule: "Preserve load-independent availability/standby burdens. Allocate shared access/control resources using measured use time or another evidenced physical driver where load dependence is material; separate measured traffic-dependent demand. Dedicated SMS capacity and active access remain burden-bearing at zero delivered messages. Do not apply a total-network byte factor blindly to small control-plane SMS transactions. Any transaction/time/capacity model must be validated against measured resource demand."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: allocation_sms_centres
+    applies_to: "foreground_burden_allocation"
+    rule: "For SMSC, relay and storage pools, use measured processing occupancy, store-and-forward byte-hours or validated transaction workload that includes failed attempts, retries and reports; record why the driver represents each pool. Shared transmission uses actual carried traffic where appropriate. State the complete denominator and test alternative load/availability drivers when uncertain."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: allocation_terminal
+    applies_to: "foreground_burden_allocation"
+    rule: "Allocate end-user devices to SMS by observed active use time, separating SMS composing, transmit/receive and known reading/display from other applications. Split standby/availability only with a defensible disclosed model across all supported functions; do not allocate the whole standby device independently to every service. Keep sender/recipient device-event registries disjoint and deduplicate physical device inventory when both ends occur within the study population."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: allocation_once
+    applies_to: "foreground_burden_allocation"
+    rule: "Convert unallocated physical records into annual energy, asset equivalents and each pollutant first. Apply the target SMS share and divide by equivalent account-years once, at the final normalization stage. Purchased supplier services already allocated to the studied SMS segment use target share 1; do not repeat supplier allocation. Avoid double counting shared support, included chargers/SIMs, provider cloud assets or upstream energy/EOL. For purchased reserved availability, use either one complete bundled supplier model or an explicitly disjoint availability-hour baseline plus variable-transfer model. At zero transfers a per-delivered-unit factor alone cannot represent contracted available supply; obtain its availability inventory rather than declaring zero."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: allocation_recycling_support
+    applies_to: "foreground_burden_allocation"
+    rule: "Record recycled-content, treatment allocation and included credits from supplier datasets; do not add avoided-production credit already included upstream. Allocate support by measured work/transactions or a justified compatible physical driver. If physical allocation cannot be established, retain manual review or disclose and sensitivity-test an economic fallback for the same complete pool; never use money as service output."
+    source_ids:
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_access
+      process_id: "network"
+      flow_role: "annual account access and output"
+      record_type: "entitlement and network registration records"
+      raw_fields: "study dates; actual calendar hours H; account IDs; directional entitlement intervals; suspension/expiry/outage; available account-hours A; plan/SLA/coverage; radio/device mix"
+      collection_method: "Reconcile operator entitlement, registration and outage logs; union overlapping account access intervals without adding send and receive hours twice; derive account_years and retain directional availability profiles"
+      unit: "h; item"
+      frequency: "Event changes with monthly close"
+      temporal_coverage: "Same consecutive twelve months"
+      site_scope: "All accounts in the defined coherent service stratum"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Plan terms; access logs; outage reconciliation; account inclusion rules"
+    - protocol_id: cp_traffic
+      process_id: "network"
+      flow_role: "message, transfer and delivery quality records"
+      record_type: "SMSC and endpoint event ledgers"
+      raw_fields: "stable message ID; source/destination/SC/time context; MO/MT; encoding; octets; UDH; expected and actual segment index/count; hop; attempt ID; retry; acceptance time; destination receipt/reassembly evidence; expiry; status timestamp; cutoff; deduplication rule; tariff units; opening/closing queue; carry-in/out IDs; final required completion event time"
+      collection_method: "Reconcile message/segment/attempt and billing ledgers with endpoint evidence; preserve event-time operational counts and submission cohorts separately; ambiguous, partial and unknown outcomes remain explicit; no message-body text is needed for these counters"
+      unit: "logical message; segment; attempt; octet; h"
+      frequency: "Continuous events with monthly reconciliation"
+      temporal_coverage: "Resource events in the study year; cohort/status follow-up cutoff separately declared"
+      site_scope: "Own and purchased SMS hops and declared endpoint confirmation scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Counter schema; traceable ID linkage; provider status meaning; duplicate checks; missing-status fraction"
+    - protocol_id: cp_energy
+      process_id: "network"
+      flow_role: "purchased network power"
+      record_type: "meters and bills"
+      raw_fields: "site; voltage; supply mix/delivery; kWh; time; meter hierarchy; cooling/UPS/battery loss boundaries; demand and allocation drivers"
+      collection_method: "Reconcile whole-site purchase and disjoint submeters; include standby/testing/outage operation; convert kWh to MJ, establish annual unallocated pools and apply normalize_sms once"
+      unit: "kWh; MJ"
+      frequency: "Interval meters and monthly bills"
+      temporal_coverage: "Same complete twelve months"
+      site_scope: "All included access, transport, core, SMSC and hosting locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration; bills; meter hierarchy; model validation and missing-data fraction"
+    - protocol_id: cp_fuel
+      process_id: "network"
+      flow_role: "backup diesel and each exhaust species"
+      record_type: "tank, generator and engine records"
+      raw_fields: "opening/closing stock; receipts; external transfers; density; fuel mass; model/load/hours; each species factor/unit or measurement Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. Opening and closing stock by fuel lot, external movements, metered burner feed, measured pre-combustion leakage and discard by destination, prior supply postings."
+      collection_method: "Reconcile fuel mass balance and engine log; obtain actual engine/load/control-specific factors or direct species measurements; calculate combustion_species, then normalize once Reconcile source-specific releases with the net total on the same boundary."
+      unit: "kg; h; kg pollutant/kg fuel"
+      frequency: "Every receipt/run and annual balance"
+      temporal_coverage: "Same complete twelve months"
+      site_scope: "Included own-site generators only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Tank survey; density evidence; matched factor or test report; uncertainty"
+    - protocol_id: cp_cooling
+      process_id: "network"
+      flow_role: "water, refrigerant and effluent"
+      record_type: "meters and maintenance balances"
+      raw_fields: "opening/closing water storage; make-up; blowdown; evaporation; drift/other water exports; measured stream density/temperature and material water fraction; system and on-site store opening/closing refrigerant mass; external receipts/exports; internal transfers; composition; recovered-export waste/product classification and recipient acceptance; mass by export route; treatment route"
+      collection_method: "Apply water_balance on a common mass basis, including storage changes, measured stream densities and non-vapour exports; unknown residuals require investigation. Reconcile water separately from refrigerant. For refrigerant, installed charge plus store is one boundary; internal charging/recovery cancels. Obtain actual constituent fractions, calculate refrigerant_release and normalize once"
+      unit: "m3; kg"
+      frequency: "Monthly meters and each service event"
+      temporal_coverage: "Same complete twelve months"
+      site_scope: "Included network cooling systems"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter checks; service logs; external recovery receipts; blend specification; treatment records"
+    - protocol_id: cp_upstream
+      process_id: "network"
+      flow_role: "each purchased interconnect/roaming/satellite SMS segment"
+      record_type: "supplier contract, hop counters and LCI"
+      raw_fields: "provider; demarcations; transfer-unit definition; accepted/delivered/failed/retry counts; tariff conversion; reserved access hours and SMS throughput/bandwidth; configuration; SLA; bundle/baseline boundary; included nodes/endpoints; manufacturing/use/EOL; allocation; life/capacity; satellite space/launch/ground scope"
+      collection_method: "Match counted hops, reserved capacity-hour configurations and tariff records to supplier reference units; retain reserved availability and failed transfers, not just successful billing. Partition suppliers, own network and endpoints. Already target-attributed supplier quantities use share1 before division by account-years; match its actual reference unit and do not add failed/retry units again when its per-delivered-unit inventory already includes failure/retry burdens"
+      unit: "item; h; octet"
+      frequency: "Monthly plus topology/contract changes"
+      temporal_coverage: "Same complete twelve months"
+      site_scope: "Every purchased route segment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier unit and boundary; hop reconciliation; life/capacity allocation; documented gaps"
+    - protocol_id: cp_assets
+      process_id: "assets"
+      flow_role: "individual network asset inputs and retirement"
+      record_type: "network asset register and supplier LCI"
+      raw_fields: "model; installed quantity in item/m/m3/kg; dates; total useful life; calendar fraction-year held for service, including idle/shutdown; kg/item or kg/m or kg/m3; allocation drivers; collection/retrieval/retention; EOL route; included stages"
+      collection_method: "Reconcile GIS/topology and installed stock; obtain evidenced lives and actual mass conversions; calculate unallocated annual asset_equivalents, then normalize once. Preserve manufacture/transport/EOL boundaries and the treatment scenario"
+      unit: "item; m; m3; kg; year"
+      frequency: "Annual survey and every replacement"
+      temporal_coverage: "Same study year; asset-life evidence separately dated"
+      site_scope: "Own/leased radio, SMSC, cable, batteries, towers, foundations and every actual support asset"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset register; manufacturer LCI; weighing/drawings; life rationale; treatment/retention evidence"
+    - protocol_id: cp_endpoint_assets
+      process_id: "endpoints"
+      flow_role: "individual device/charger/SIM inputs and retirement"
+      record_type: "endpoint population, package scope and supplier LCI"
+      raw_fields: "physical device ID/type; complete package; count; host/modem/SIM/charger overlap; actual life; calendar period held for service, including idle/shutdown; measured kg/item; SMS and all-function drivers; sender/recipient role; EOL route"
+      collection_method: "Sample the actual device population, including counterpart devices or SMS gateways not covered by upstream suppliers. Deduplicate device stock and package components. Apply unallocated asset_equivalents then normalize once using the observed SMS allocation"
+      unit: "item; kg; year; h"
+      frequency: "Annual population survey and replacement events"
+      temporal_coverage: "Same study year with evidenced useful lives"
+      site_scope: "Relevant sender/recipient phone, tablet, laptop, modem, satellite-phone, charger and SIM population"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Sample design; supplier full-device LCI and package; weighing/life records; duplicate audit; counterpart coverage"
+    - protocol_id: cp_terminal
+      process_id: "endpoints"
+      flow_role: "charging and active/standby electricity"
+      record_type: "socket meters and device-use sampling"
+      raw_fields: "endpoint/device; socket kWh; charging efficiency boundary; SMS composing/transmit/receive/display duration; read status evidence; total active time by all functions; standby time/power; account availability; counterpart/supplier inclusion"
+      collection_method: "Measure representative charging and device activity by type and network state, without deriving human read time from SMS status. Build disjoint active and standby energy pools and use evidenced SMS shares across all functions, then normalize once"
+      unit: "kWh; MJ; h"
+      frequency: "Meter trials and repeated usage samples with monthly population weights"
+      temporal_coverage: "Representative of the complete study year, season and device mix"
+      site_scope: "Every relevant endpoint/charger or explicit documented counterpart proxy"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter calibration; sample coverage; active/standby reconciliation; model uncertainty; endpoint boundary"
+    - protocol_id: cp_support
+      process_id: "support"
+      flow_role: "support power, travel and hosted compute"
+      record_type: "work logs, bills and supplier LCI"
+      raw_fields: "provisioning/billing/software hours; direct/pooled work; low-voltage kWh; actual travel mode/occupancy/person-km; VM hours/vCPU/RAM; supplier scope; drivers"
+      collection_method: "Directly attribute SMS tasks first; reconcile shared support to all supported services; use complete purchased travel/compute datasets and avoid own-site duplicate power/hardware; normalize once"
+      unit: "kWh; person-km; h"
+      frequency: "Monthly and each field visit"
+      temporal_coverage: "Same complete twelve months"
+      site_scope: "Operations centre, offices, maintenance trips and contracted SMS-support cloud"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Work sampling; receipts; invoices/configurations; full-pool reconciliation"
+  calculation_rules:
+    - id: account_years
+      applies_to: "mobile_sms_service"
+      rule: "H = exact calendar hours in the declared consecutive twelve months; Clip each account interval to the study year and form its union, with each account's available hours between 0 and H. A = sum of those account-specific available hours; U = A / H. Preserve send/receive availability separately, never sum overlapping MO and MT hours twice. Only compare strata with compatible entitlement, quality and traffic profiles."
+      inputs:
+        - cp_access
+        - H
+        - A
+      output: "U equivalent annual account services"
+      source_ids:
+        - itu-l1410-2024
+        - unsd-cpc30-mobile-text
+    - id: normalize_sms
+      applies_to: "all inventory rows except mobile_sms_service"
+      rule: "The fixed mobile_sms_service output remains 1 item by definition and is never allocated or divided by U. For every other row, in each disjoint annual resource pool, target share f = target SMS physical-driver total / complete all-service/all-user driver total. Annual reference quantity = (sum of pool quantity multiplied by f) / U. Directly target-attributed records use f=1. Asset and pollutant calculations first produce unallocated annual quantities; this is their only allocation and account-year normalization. All shares of a complete pool sum to 1. An idle/availability pool uses its evidenced availability driver, not zero traffic."
+      inputs:
+        - cp_access
+        - U
+        - "annual raw pools"
+        - "complete drivers"
+        - "relevant row protocol"
+      output: "Inventory exchange per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: traffic_ledger
+      applies_to: "mobile_sms_service"
+      rule: "Link actual transfer segments to their logical messages using provider ID and source/destination/time/concatenation/sequence context; do not deduplicate solely by equal text or a reused concatenation number. Count resource events and each attempt by its actual date/hop, including retries, reports and expiry. Reconcile opening/carry-in and closing/carry-out queues and retain every in-year resource event, including those of messages submitted before or completed after the year. Record subsequent follow-up/retries separately without retroactively mixing them into the annual resource window. Track submission-cohort outcomes at a stated cutoff separately; complete, terminal-unsuccessful, pending/partial and unknown categories are disjoint and reconcile to cohort submissions. A service-centre receipt is not destination delivery. A complete set of destination-received segments is reported separately from application-confirmed reassembly; reading requires separate evidence."
+      inputs:
+        - cp_traffic
+        - "expected segments"
+        - "attempt and destination status records"
+      output: "Separate logical, segment, attempt, status and evidence-class counters"
+      source_ids:
+        - etsi-sms-23040
+    - id: conditional_intensities
+      applies_to: "mobile_sms_service"
+      rule: "Use only an explicitly labelled same-year completion-event throughput ratio: Q_year is this PCR's annual target-attributed inventory: all in-year operating resource events plus that year's allocated asset, availability and support equivalents; N_year counts completions whose final required receipt/reassembly event occurs inside that same year, for one declared evidence class and endpoint. With q_ref=Q_year/U and D_ref=N_year/U, intensity=q_ref/D_ref=Q_year/N_year, only when N_year is positive. Retain carried-in and carried-out messages and all their in-year resource events; later retries remain outside this annual numerator. This is an annual throughput average, not a complete individual-message or submission-cohort footprint. Submission-cohort outcomes at a later cutoff are quality statistics only and must never divide Q_year; a full-cohort footprint requires a separate matching all-period resource model. Do not pool evidence classes or count retries as extra successful completions. At zero N_year retain annual access inventory and mark the ratio unavailable."
+      inputs:
+        - cp_traffic
+        - Q_year
+        - "same-year N_year"
+        - U
+        - "declared completion event/evidence class"
+      output: "Same-year completion-event throughput ratio, not a complete message/cohort footprint or access-supply replacement"
+      source_ids:
+        - itu-l1410-2024
+        - etsi-sms-23040
+    - id: asset_equivalents
+      applies_to: "radio_station_asset, waste_radio_station, smsc_server_asset, waste_smsc_server, fibre_cable_asset, waste_fibre_cable, lead_battery_asset, waste_lead_battery, steel_tower_asset, waste_steel_tower, concrete_foundation_asset, waste_concrete_foundation, smartphone_asset, waste_smartphone, feature_phone_asset, waste_feature_phone, tablet_asset, waste_tablet, laptop_asset, waste_laptop, sms_modem_asset, waste_sms_modem, satellite_phone_asset, waste_satellite_phone, sim_card_asset, waste_sim_card, charger_asset, waste_charger"
+      rule: "Unallocated annual asset equivalent = installed quantity multiplied by fraction of the year in service / evidenced total useful life in years. For treatment mass use measured kg/item for item stock, kg/m for cable, kg/m3 for foundation volume, and no further mass multiplier for kg stock. Apply collection/retrieval/retention and treatment fractions and reconcile every destination. Then apply normalize_sms once. Supplier datasets containing EOL are not charged the same waste treatment again. Calendar time held for service includes idle, standby, shutdown and repair days; use installation/retirement dates rather than powered-on hours for the in-service fraction."
+      inputs:
+        - cp_assets
+        - cp_endpoint_assets
+        - quantities
+        - lives
+        - conversions
+        - "treatment and retention fractions"
+      output: "Annual asset inputs and disjoint prospective EOL quantities, then per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: combustion_species
+      applies_to: "diesel_co2, diesel_nox, diesel_pm25"
+      rule: "Fuel consumed = opening stock + external receipts - closing stock - external non-generator exports - pre-combustion leakage and discard. Calculate each species separately from actual fuel mass and a documented matched factor, or use measured species totals; no universal default factor is supplied. Apply normalize_sms once after the unallocated annual species quantity is established. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission."
+      inputs:
+        - cp_fuel
+        - "actual density/mass"
+        - "matched species factor or measurement"
+      output: "Individual combustion emission masses per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: refrigerant_release
+      applies_to: "hfc32_air, hfc125_air"
+      rule: "Whole-boundary release = opening installed-plus-store mass + external receipts - closing installed-plus-store mass - external exports, including recovered refrigerant actually exported. Internal recovery/charging between equipment and on-site store cancels and is not subtracted again. Investigate negative balances. Each species mass uses actual documented release composition; apply normalize_sms once."
+      inputs:
+        - cp_cooling
+        - "boundary inventories"
+        - "external movements"
+        - "actual component fractions"
+      output: "Individual refrigerant-species masses per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: water_balance
+      applies_to: "cooling_water, cooling_blowdown, cooling_water_vapour, cooling_water_drift"
+      rule: "Reconcile water mass: opening stored water + external water inputs = closing stored water + blowdown + vapour + drift + every other external water output. Convert each liquid volume using its measured density at stated temperature and water mass fraction where materially different from1; dissolved chemicals/solids are separate. A vapour residual is usable only after all non-vapour terms and storage changes are supported; otherwise measure/model evaporation explicitly and flag the gap. Reject negative or unreconciled residuals. Produce unallocated annual stream quantities first, then normalize_sms once."
+      inputs:
+        - cp_cooling
+        - "stream volumes"
+        - densities
+        - "water fractions"
+        - storage
+        - "drift/other outputs"
+      output: "Separate water input, wastewater, vapour and liquid-drift quantities per reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_access
+      applies_to: "service supply"
+      requirement: "Retain annual calendar/account availability denominators, zero-use accounts, plan/coverage/directional entitlements and exclusions. An SMS tariff is not evidence of delivered physical message volume."
+      evidence: "cp_access; cp_traffic"
+    - id: dq_status
+      applies_to: "message quality"
+      requirement: "Preserve evidence endpoint and timestamp; distinguish SC acceptance, destination segment receipt, complete segment set, application reassembly, unknown outcome and human reading. Report missing linkage/status and incomplete follow-up rather than treating unknown as success/failure."
+      evidence: "cp_traffic; etsi-sms-23040"
+    - id: dq_coverage
+      applies_to: "all stages and sites"
+      requirement: "Reconcile all-service/all-user meter and allocation totals, terminal counterpart sampling, manufacturing/transport/EOL, active/idle energy and supplier boundaries. Include all actual additional devices, refrigerants, fuels, chemicals, waste and emissions as separate atomic exchanges."
+      evidence: "cp_energy; cp_assets; cp_endpoint_assets; cp_terminal; supplier boundaries"
+    - id: dq_representative
+      applies_to: "all data"
+      requirement: "Use a complete representative twelve-month period or disclose extrapolation, outages and missing intervals; retain device mix, roaming route, encoding/segmentation and SMS traffic mix. Evidence supports each model/factor/life assumption and sensitivities."
+      evidence: "All collection protocols; itu-l1410-2024"
+    - id: dq_identity
+      applies_to: "all referenced flows"
+      requirement: "Unresolved UUIDs are explicit identity gaps; generic telecommunication services or hardware do not establish the annual SMS product identity. Retain direct-read identity and unit evidence outside canonical content, and recheck all missing identities before identity-complete delivery."
+      evidence: "Manifest unresolved-flow records; verified source identities"
+validation_rules:
+  - rule_id: validation_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require the SMS service boundary and all reference qualifiers. Reject incorporation of MMS attachments, OTT/RCS/general data, bank/advertising application service or fixed-location access into the SMS reference output. Require complete relevant network and endpoint coverage or explicitly mark a partial slice."
+    source_ids:
+      - unsd-cpc30-mobile-text
+      - itu-l1410-2024
+  - rule_id: validation_counts
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile logical/segment/attempt/hop counters and submission-cohort statuses with encoding, concatenation, deduplication and the actual receipt endpoint. Never equate SC acceptance with destination delivery, all segment receipts with proven reassembly, or receipt with human reading. Separate billing conversions and resource-year events."
+    source_ids:
+      - etsi-sms-23040
+  - rule_id: validation_numeric
+    applies_to: "foreground_dataset_conformance"
+    rule: "All measured/modelled quantities, drivers, factors, densities, lives, fractions and intensities must be finite; counts/quantities and weights are nonnegative. H, A, U, useful lives, applicable stream densities and allocation-driver totals are strictly positive. Every density used in volume-to-mass conversion must be finite and strictly positive; every water mass fraction must be finite and within [0,1]. In-service, allocation, retrieval and treatment fractions lie within 0–1 and reconcile. Require positive denominators for each optional intensity. Unknown status, negative release, missing driver or unit conflict triggers error or manual review; no invented zero or division by zero."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: validation_balance
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile meter hierarchy, water/fuel/refrigerant balances, asset mass/life/destination conversions and all physical allocation pools. Confirm one final allocation/normalization, no repeated supplier/device/charger/EOL burdens and retained idle, failed, retry, expiry and zero-use supply burdens."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: validation_identity
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify reference-product/flow/property/group identity, unit compatibility and bilingual official names before identity-complete release. Candidate mechanical checks do not establish scientific approval, complete identity or publication authority."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: verify_fossil_origin
+    applies_to: "foreground_dataset_conformance"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: verify_fuel_draw
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved."
+    source_ids:
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "Attributional annual mobile SMS access-and-use inventory with declared traffic, endpoint and delivery-evidence profiles"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Modelling the same SMS entitlement, availability, network/device/roaming mix and traffic scenario after identity and methodological review"
+  excluded_use: "Generic messaging-app/MMS factors; comparisons with different encoding, segmentation, receipt endpoint or access quality without adjustment; avoided-travel/carbon claims; operator-only slice presented as full service"
+  required_metadata: "Study period H/A/U; plan/directional entitlement; service availability; MO/MT and route; logical/segment/attempt/status counters; encoding/UDH and tariff conversion; delivery/reassembly evidence and cutoff; device/counterpart scope; asset lives; supply voltage/mix; allocation and supplier boundaries"
+  required_quality_disclosure: "Primary-data and terminal sample coverage; unknown/partial outcomes; end-of-life and provider overlap; idle allocation; proxy/model/factor uncertainties; life-stage and identity gaps; all cut-offs and sensitivities"
+  update_trigger: "Changes in SMS technology/bearer, plans, coverage, network/device mix, routing/roaming, encoding/segmentation, delivery policy, supplier boundaries, electricity mix, lifetimes or material new evidence/identities"
+data_sources:
+  - id: "unsd-cpc30-mobile-text"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version3.0 Explanatory Notes, 30June2025, printed pages437–439, https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Exact SMS access, inbound/outbound and tariff scope; adjacent fixed MMS, non-text data and notification-application boundaries"
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "ITU-T Recommendation L.1410 (11/2024), https://www.itu.int/rec/T-REC-L.1410-202411-I/en ; clauses7.2.2–7.2.5 and7.3.1–7.3.3.9"
+    used_for: "Annual service scenarios; goods/network/service and terminal life-cycle boundary; data quality and allocation. Site-specific protocols and calculations here are declared implementations, not source-provided numeric intensity factors."
+  - id: "etsi-sms-23040"
+    type: "standard"
+    reference: "ETSI TS123040 V18.0.0 (2024-05), 3GPP TS23.040 Release18, https://www.etsi.org/deliver/etsi_ts/123000_123099/123040/18.00.00_60/ts_123040v180000p.pdf ; clauses2.1.1,3.1,3.3 and9.2.3.24.1"
+    used_for: "SMS MO/MT, report/recipient distinctions, store-and-forward, failure and concatenated transfer-unit semantics; no universal character-to-message inventory factor adopted"
+  - id: "arcep-ict-gap-2023"
+    type: "official_guidance"
+    reference: "ARCEP/ADEME Technical Experts Committee, Assessment of the environmental impact of the ICT sector: methodological gap analysis, April2023, AppendixIV, https://en.arcep.fr/uploads/tx_gspublication/environment-impact-ICT-sector-methdological-gap-analysis_april2023.pdf"
+    used_for: "Conditional satellite supply boundary and space/launch/ground lifecycle coverage; method/impact coverage limitations remain disclosed"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:22bb1b2f5353b3dd1f82eaa645a08192a625d30f45dc8a2fabca445952b54b18"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8833"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8833
+          line: 64
+          column: 1
+        end:
+          offset: 12432
+          line: 84
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Declared annual mobile SMS account availability, actual SMS network path and relevant sender/recipient devices, with purchased energy, assets and separately bounded interconnect/roaming inputs |\n| starting_condition_role | A service-supply and network-handover description; not a zero-burden starting point for equipment, terminals or upstream SMS transport |\n| product_classification_scope | Retail mobile SMS access and text transfer under 84132, with explicit exclusions above |\n| recursive_input_rule | Purchased same-category SMS transfer is recorded at a declared handover and linked to a supplier dataset whose included nodes/endpoints/life stages are explicit. Terminate recursion at that supplier boundary; do not reconstruct and charge its included resources again. |\n| upstream_dataset_requirement | Compatible electricity/material supply, equipment/terminal manufacture and transport, treatment, and supplier SMS/roaming segments; documented delivery, allocation and lifespan scope |\n| disclosure | Sender and recipient scope; own/leased/cloud resources; access availability; buffering and retries; actual bearer/routes; embedded versus separately modelled device/network parts; upstream segment coverage; allocation, cut-offs and missing identity/data |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| boundary_complete | Include attributable sender and recipient terminal manufacture, transport, use and end-of-life, SIM/charging equipment when not already included, radio access, backhaul, signalling/control, SMS service centre, storage, interconnect/roaming, power/cooling and support infrastructure. This is a complete service boundary. An operator-only network slice is separately identified as partial and cannot be presented as the complete reference service. | itu-l1410-2024 |\n| boundary_devices | Include SMS composing, transmission, reception and observed reading/display activity in the declared scenario, plus attributable availability/standby. Do not infer read time from a delivery acknowledgement. For application-originated SMS, the SMS gateway and bearer are included; the bank/advertising application producing the notification remains outside this SMS service. For a non-mobile short-message entity, include its SMS interface/gateway while excluding the downstream notification application. Supplier segments and endpoint records must partition these activities without overlap. | itu-l1410-2024; etsi-sms-23040; unsd-cpc30-mobile-text |\n| boundary_routes | Include all actual terrestrial, IP/IMS/Wi-Fi-assisted or satellite SMS resources. Supplier SMS services must disclose their own access/core/endpoint scope. Satellite supply must include its attributable space, launch and ground segments with life/capacity allocation and disposal assumptions; missing or uncharacterized upper-atmosphere/re-entry impacts remain explicit. | itu-l1410-2024; arcep-ict-gap-2023 |\n| boundary_omissions | Screen manufacture, transport, operation, software development, consumables, offices and field travel for completeness; include all actual significant physical exchanges as individual atomic rows. Evaluate cut-offs jointly for mass, energy, environmental importance and cumulative effects. Missing data, low traffic, pre-existing or leased assets and no direct emissions do not establish zero upstream burdens. Building/civil works scope and any optional data-centre building exclusion require disclosure and materiality sensitivity. | itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 8
+              column: 1
+            end:
+              offset: 219
+              line: 8
+              column: 23
+          text: "# Mobile text services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8833
+              line: 64
+              column: 1
+            end:
+              offset: 8854
+              line: 64
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_72512"
+      family: "allocation"
+      span:
+        start:
+          offset: 72512
+          line: 1299
+          column: 1
+        end:
+          offset: 75830
+          line: 1310
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_pools | Directly assign dedicated meters, assets and purchased segments first. Define disjoint annual pools with all sharing voice, SMS, data, other services and users in each denominator. Keep radio, core, SMSC/storage, endpoints, cooling and support pools separate where their drivers differ. A price, purchased message allowance or billed text count alone does not establish physical resource use. | itu-l1410-2024 |\n| allocation_access | Preserve load-independent availability/standby burdens. Allocate shared access/control resources using measured use time or another evidenced physical driver where load dependence is material; separate measured traffic-dependent demand. Dedicated SMS capacity and active access remain burden-bearing at zero delivered messages. Do not apply a total-network byte factor blindly to small control-plane SMS transactions. Any transaction/time/capacity model must be validated against measured resource demand. | itu-l1410-2024 |\n| allocation_sms_centres | For SMSC, relay and storage pools, use measured processing occupancy, store-and-forward byte-hours or validated transaction workload that includes failed attempts, retries and reports; record why the driver represents each pool. Shared transmission uses actual carried traffic where appropriate. State the complete denominator and test alternative load/availability drivers when uncertain. | itu-l1410-2024 |\n| allocation_terminal | Allocate end-user devices to SMS by observed active use time, separating SMS composing, transmit/receive and known reading/display from other applications. Split standby/availability only with a defensible disclosed model across all supported functions; do not allocate the whole standby device independently to every service. Keep sender/recipient device-event registries disjoint and deduplicate physical device inventory when both ends occur within the study population. | itu-l1410-2024 |\n| allocation_once | Convert unallocated physical records into annual energy, asset equivalents and each pollutant first. Apply the target SMS share and divide by equivalent account-years once, at the final normalization stage. Purchased supplier services already allocated to the studied SMS segment use target share 1; do not repeat supplier allocation. Avoid double counting shared support, included chargers/SIMs, provider cloud assets or upstream energy/EOL. For purchased reserved availability, use either one complete bundled supplier model or an explicitly disjoint availability-hour baseline plus variable-transfer model. At zero transfers a per-delivered-unit factor alone cannot represent contracted available supply; obtain its availability inventory rather than declaring zero. | itu-l1410-2024 |\n| allocation_recycling_support | Record recycled-content, treatment allocation and included credits from supplier datasets; do not add avoided-production credit already included upstream. Allocate support by measured work/transactions or a justified compatible physical driver. If physical allocation cannot be established, retain manual review or disclose and sensitivity-test an economic fallback for the same complete pool; never use money as service output. | itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 8
+              column: 1
+            end:
+              offset: 219
+              line: 8
+              column: 23
+          text: "# Mobile text services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 72512
+              line: 1299
+              column: 1
+            end:
+              offset: 72552
+              line: 1299
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_96629"
+      family: "validation"
+      span:
+        start:
+          offset: 96629
+          line: 1351
+          column: 1
+        end:
+          offset: 99168
+          line: 1363
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validation_scope | Require the SMS service boundary and all reference qualifiers. Reject incorporation of MMS attachments, OTT/RCS/general data, bank/advertising application service or fixed-location access into the SMS reference output. Require complete relevant network and endpoint coverage or explicitly mark a partial slice. | unsd-cpc30-mobile-text; itu-l1410-2024 |\n| validation_counts | Reconcile logical/segment/attempt/hop counters and submission-cohort statuses with encoding, concatenation, deduplication and the actual receipt endpoint. Never equate SC acceptance with destination delivery, all segment receipts with proven reassembly, or receipt with human reading. Separate billing conversions and resource-year events. | etsi-sms-23040 |\n| validation_numeric | All measured/modelled quantities, drivers, factors, densities, lives, fractions and intensities must be finite; counts/quantities and weights are nonnegative. H, A, U, useful lives, applicable stream densities and allocation-driver totals are strictly positive. Every density used in volume-to-mass conversion must be finite and strictly positive; every water mass fraction must be finite and within [0,1]. In-service, allocation, retrieval and treatment fractions lie within 0–1 and reconcile. Require positive denominators for each optional intensity. Unknown status, negative release, missing driver or unit conflict triggers error or manual review; no invented zero or division by zero. | itu-l1410-2024 |\n| validation_balance | Reconcile meter hierarchy, water/fuel/refrigerant balances, asset mass/life/destination conversions and all physical allocation pools. Confirm one final allocation/normalization, no repeated supplier/device/charger/EOL burdens and retained idle, failed, retry, expiry and zero-use supply burdens. | itu-l1410-2024 |\n| validation_identity | Verify reference-product/flow/property/group identity, unit compatibility and bilingual official names before identity-complete release. Candidate mechanical checks do not establish scientific approval, complete identity or publication authority. | itu-l1410-2024 |\n| verify_fossil_origin | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | itu-l1410-2024 |\n| verify_fuel_draw | Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved. | itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 8
+              column: 1
+            end:
+              offset: 219
+              line: 8
+              column: 23
+          text: "# Mobile text services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 96629
+              line: 1351
+              column: 1
+            end:
+              offset: 96651
+              line: 1351
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_complete"
+      identity_kind: "explicit"
+      unit_id: "normative_8833"
+      source_span:
+        start:
+          offset: 10266
+          line: 79
+          column: 1
+        end:
+          offset: 10752
+          line: 79
+          column: 487
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_devices"
+      identity_kind: "explicit"
+      unit_id: "normative_8833"
+      source_span:
+        start:
+          offset: 10753
+          line: 80
+          column: 1
+        end:
+          offset: 11424
+          line: 80
+          column: 672
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_8833"
+      source_span:
+        start:
+          offset: 11425
+          line: 81
+          column: 1
+        end:
+          offset: 11854
+          line: 81
+          column: 430
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_omissions"
+      identity_kind: "explicit"
+      unit_id: "normative_8833"
+      source_span:
+        start:
+          offset: 11855
+          line: 82
+          column: 1
+        end:
+          offset: 12430
+          line: 82
+          column: 576
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_pools"
+      identity_kind: "explicit"
+      unit_id: "normative_72512"
+      source_span:
+        start:
+          offset: 72606
+          line: 1303
+          column: 1
+        end:
+          offset: 73038
+          line: 1303
+          column: 433
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_access"
+      identity_kind: "explicit"
+      unit_id: "normative_72512"
+      source_span:
+        start:
+          offset: 73039
+          line: 1304
+          column: 1
+        end:
+          offset: 73585
+          line: 1304
+          column: 547
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_sms_centres"
+      identity_kind: "explicit"
+      unit_id: "normative_72512"
+      source_span:
+        start:
+          offset: 73586
+          line: 1305
+          column: 1
+        end:
+          offset: 74021
+          line: 1305
+          column: 436
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_terminal"
+      identity_kind: "explicit"
+      unit_id: "normative_72512"
+      source_span:
+        start:
+          offset: 74022
+          line: 1306
+          column: 1
+        end:
+          offset: 74538
+          line: 1306
+          column: 517
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocation_once"
+      identity_kind: "explicit"
+      unit_id: "normative_72512"
+      source_span:
+        start:
+          offset: 74539
+          line: 1307
+          column: 1
+        end:
+          offset: 75347
+          line: 1307
+          column: 809
+    - pointer: "/allocation_rules/5"
+      rule_id: "allocation_recycling_support"
+      identity_kind: "explicit"
+      unit_id: "normative_72512"
+      source_span:
+        start:
+          offset: 75348
+          line: 1308
+          column: 1
+        end:
+          offset: 75828
+          line: 1308
+          column: 481
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_96629"
+      source_span:
+        start:
+          offset: 96705
+          line: 1355
+          column: 1
+        end:
+          offset: 97079
+          line: 1355
+          column: 375
+    - pointer: "/validation_rules/1"
+      rule_id: "validation_counts"
+      identity_kind: "explicit"
+      unit_id: "normative_96629"
+      source_span:
+        start:
+          offset: 97080
+          line: 1356
+          column: 1
+        end:
+          offset: 97460
+          line: 1356
+          column: 381
+    - pointer: "/validation_rules/2"
+      rule_id: "validation_numeric"
+      identity_kind: "explicit"
+      unit_id: "normative_96629"
+      source_span:
+        start:
+          offset: 97461
+          line: 1357
+          column: 1
+        end:
+          offset: 98193
+          line: 1357
+          column: 733
+    - pointer: "/validation_rules/3"
+      rule_id: "validation_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_96629"
+      source_span:
+        start:
+          offset: 98194
+          line: 1358
+          column: 1
+        end:
+          offset: 98532
+          line: 1358
+          column: 339
+    - pointer: "/validation_rules/4"
+      rule_id: "validation_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_96629"
+      source_span:
+        start:
+          offset: 98533
+          line: 1359
+          column: 1
+        end:
+          offset: 98822
+          line: 1359
+          column: 290
+    - pointer: "/validation_rules/5"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_96629"
+      source_span:
+        start:
+          offset: 98823
+          line: 1360
+          column: 1
+        end:
+          offset: 98978
+          line: 1360
+          column: 156
+    - pointer: "/validation_rules/6"
+      rule_id: "verify_fuel_draw"
+      identity_kind: "explicit"
+      unit_id: "normative_96629"
+      source_span:
+        start:
+          offset: 98979
+          line: 1361
+          column: 1
+        end:
+          offset: 99166
+          line: 1361
+          column: 188
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8833"
+      source_span:
+        start:
+          offset: 8833
+          line: 64
+          column: 1
+        end:
+          offset: 8854
+          line: 64
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8833"
+      source_span:
+        start:
+          offset: 8882
+          line: 68
+          column: 1
+        end:
+          offset: 10212
+          line: 75
+          column: 271
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_72512"
+      source_span:
+        start:
+          offset: 72512
+          line: 1299
+          column: 1
+        end:
+          offset: 72552
+          line: 1299
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_96629"
+      source_span:
+        start:
+          offset: 96629
+          line: 1351
+          column: 1
+        end:
+          offset: 96651
+          line: 1351
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:22bb1b2f5353b3dd1f82eaa645a08192a625d30f45dc8a2fabca445952b54b18"
+  generated_content_sha256: "sha256:caed2a4204b3408abfbdeddf2f0cb24091f60a96fb1cac8fc9dcf7ce117fbcc5"

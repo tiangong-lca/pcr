@@ -1,10 +1,1527 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "73312"
-  title: "Licensing services for the right to use databases"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.leasing-or-rental-services-without-operator.licensing-services-for-the-right-to-use-databases"
+  classification_refs: "CPC3.0:73312; classification context only, not an accepted mapping decision"
+  covered_products: "Rights to reproduce/distribute database compilations; rights to incorporate database components into other databases/applications"
+  excluded_products: "Packaged non-customized databases; limited end-user licenses; database software73311; general SaaS/hosting; separately supplied legal and rights management services"
+  representative_product: "One specified factual database snapshot reproduction/distribution grant with a declared term, territory, extent and delivery obligation"
+  production_route: "Content acquisition/compilation/curation → rights qualification → authorized export or component fulfillment → declared updates/support → actual waste reconciliation; conditional physical media"
+  market_state: "Intangible licensed exploitation right accompanied by actual content fulfillment; physical carrier optional"
+functional_unit:
+  what: "Database-content reproduction/distribution or incorporation licensing service for one identified snapshot/component and grant scope"
+  how_much: "1 completed qualified grant, counted as1 Item(s); aggregate only equivalent rights and obligations"
+  how_well: "Authorized scope, integrity checksum, agreed coverage/completeness, format/schema and acceptance criteria met; data accuracy limits disclosed"
+  how_long_or_cycle: "Declared grant term and actual fulfillment/update/support obligation period; no default year or per-user hour"
+  reference_flow_link: "license_output"
+system_boundary:
+  rules:
+    - rule_id: b_scope
+      applies_to: "category"
+      rule: "Cover cross-provider reproduction/distribution grants and component incorporation grants for compilations of facts/information. Database engine/software rights belong to73311; packaged non-customized databases and limited end-user licenses, general SaaS/hosting, legal preparation/certification82130 and standalone rights management85999/96140/96290 are excluded as product outputs. Separable inputs actually needed for fulfillment remain inventoried with their own scope."
+      source_ids:
+        - un-cpc3-2025
+    - rule_id: b_original
+      applies_to: "content provenance"
+      rule: "Include actual original acquisition/compilation, verification, curation and relevant updates, or the evidenced carried original upstream inventory. Original burden is neither zero because facts are intangible nor repeated in full for every grant. Differentiate originally generated facts, acquisition of existing facts, compilation and associated research: unrelated original fact-generating industries do not automatically become database burdens. Trace the actual purchased/in-house content boundary and disclose exclusions."
+      source_ids:
+        - un-cpc3-2025
+    - rule_id: b_fulfillment
+      applies_to: "grant obligations"
+      rule: "Include actual grant fulfillment, authorized export, delivered snapshot checks, updates and retention/support obligations with their real period and infrastructure. Downstream independent licensee copying, products, query operations and unrelated user devices are not automatically attributed; include only a declared causally connected obligation/scenario, separately identified. There is no universal per-user-hour multiplier."
+      source_ids:
+        - un-cpc3-2025
+        - gsf-sci-1-1-0
+    - rule_id: b_completeness
+      applies_to: "route completeness"
+      rule: "Cards are concrete common exemplars, never the category limit. Add actual printing ink, other coolant species, fuels, data acquisition survey travel, measuring equipment, media materials, process water/discharge, specific emissions and treatment technology exchanges as separate atomic cards with process-owned protocols. Unsupported routes remain incomplete/manual review; no generic disposal or non-CO2 default is supplied."
+      source_ids:
+        - un-cpc3-2025
+        - gsf-sci-1-1-0
+    - rule_id: b_source_limits
+      applies_to: "source interpretation"
+      rule: "UN establishes classification only. SCI1.1.0 supports the operational software GHG submodel: reserved/provisioned energy, supporting systems, hardware time/resource shares and compatible functional-unit conversion. It does not authorize an all-impact licensing lifecycle, original-content allocation, default lives/quantities or royalty-based allocation. All-impact vectors, allocation choices and authored equations here require study-specific evidence and independent review."
+      source_ids:
+        - un-cpc3-2025
+        - gsf-sci-1-1-0
+boundary_abstraction:
+  declared_starting_condition: "Content provenance and actual original compilation history, purchased components, resource assets and carried inventories at documented opening date"
+  starting_condition_role: "Collection starting point; never a zero-burden cutoff for pre-existing database content or hardware"
+  product_classification_scope: "Database-content exploitation licensing defined by UN73312 and parent733"
+  recursive_input_rule: "Purchased same-category component rights terminate at a pinned upstream native reference/boundary and carried vector; disclose missing original data; prevent circular expansion and duplicate original compilation"
+  upstream_dataset_requirement: "Configuration/content-matched native inventories for original component, hardware, cloud, media, transport and actual treatment; missing data blocks complete all-impact claim"
+  disclosure: "Rights/obligation scope; original/current beneficiaries; site/period; allocation alternatives; supplier overlaps; pending/scenario/actual treatment; unmeasured or excluded exchanges"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Database-content reproduction, distribution or incorporation licensing service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "content_snapshot_checksum/version"
+    - grant_stratum
+    - "licensed_content/component_extent"
+    - "reproduction/distribution/incorporation_rights"
+    - territory
+    - grant_term
+    - "authorized_copy/incorporation_limits"
+    - fulfillment_method
+    - "accuracy/coverage_acceptance"
+    - "updates/support/retention_obligations"
+    - original_content_provenance
+    - original_and_current_beneficiaries
+    - original_burden_history
+    - Q_and_equivalence
+    - supplier_boundary
+    - infrastructure_scope
+    - treatment_status
+reference_flows:
+  []
+measurement_rules:
+  - id: m_grants
+    applies_to: "reference output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Reference amount is1; inventory is per1 completed qualified grant. Collect cohort totals and Q equivalent accepted grants, divide once by Q>0. Non-equivalent rights stay in separate strata."
+  - id: m_energy
+    applies_to: "electricity rows"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Energy unitgroup93a60a57-a3c8-11da-a746-0800200c9a66 has1 kWh=3.6 MJ; record supplier boundary before expansion."
+  - id: m_native
+    applies_to: "all native exchanges"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "native unit and declared R_s"
+    rule: "Retain quantities in native units; x/R_s is dimensionless only for compatible properties and boundaries. GB-day, vehicle-km, kg, server item equivalents and grant counts are not interchangeable. Unknown conversion requires review."
+process_map:
+  - id: content
+    name: "Original content acquisition, compilation and curation"
+    inclusion: "required"
+    inclusion_condition: "Evaluate actual provenance; include own original creation and updates or a verified upstream original inventory, with shared-beneficiary attribution."
+    role: "content original and update cohorts"
+    quantitative_reference: "Native process totals allocated to Q qualified grants"
+  - id: grant
+    name: "Rights definition and grant fulfillment"
+    inclusion: "required"
+    inclusion_condition: "Every qualified grant, including failed/reworked fulfillment resources attributable to the grant cohort."
+    role: "completed qualified grants"
+    quantitative_reference: "Native process totals allocated to Q qualified grants"
+  - id: infrastructure
+    name: "Shared compilation and fulfillment infrastructure"
+    inclusion: "conditional"
+    inclusion_condition: "Actual owned or purchased computing/storage/network/supporting resources; separate from supplier-inclusive cloud inventory."
+    role: "resource reservations by interval and beneficiary"
+    quantitative_reference: "Native process totals allocated to Q qualified grants"
+  - id: media
+    name: "Conditional physical carrier and delivery"
+    inclusion: "conditional"
+    inclusion_condition: "Only actual media, packaging and transport supplied to fulfill the licensed database-content grant."
+    role: "carrier batches and dispatch records"
+    quantitative_reference: "Native process totals allocated to Q qualified grants"
+  - id: treatment
+    name: "Waste fate and actual treatment reconciliation"
+    inclusion: "conditional"
+    inclusion_condition: "Waste generated by included activity, plus historical stored waste under its original responsibility; select actual operator routes."
+    role: "identified waste lots and treatment milestones"
+    quantitative_reference: "Native process totals allocated to Q qualified grants"
+process_inventory:
+  - id: content
+    label: "Original content acquisition, compilation and curation"
+    inputs:
+      product:
+        - row_id: content_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "For actual data acquisition, scanning, cleaning, deduplication, verification, schema/metadata preparation and curation. Human hours identify activity; human metabolism is not an exchange."
+          amount:
+            expression: "Record collected kWh and disjoint meter scope; convert E_MJ=3.6×E_kWh once. Use source route_id and native stage1 share before expansion: original_vintage→B_v→actual license beneficiaries; current_duty→specified duty cohort/Q; other→its ledger. Reconcile supplier overlaps. Cooling overhead is added only for verified IT-only scope; include failed/idle reservations and preserve future/unposted history."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_content_electricity
+              source_ids:
+                - gsf-sci-1-1-0
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_content_electricity)"
+                upper: "max(H_content_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for content_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: source_content_right
+          role: "Licensed factual database compilation component"
+          name: "Licensed factual database compilation component"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "A specific externally acquired database-content component is incorporated into the licensed compilation; record scope and upstream inventory. A price alone supplies no environmental quantity."
+          amount:
+            expression: "Preserve actual native component-grant quantity and compatible supplier R_s; the royalty price is not an environmental quantity. Use the identified source lot/native reference and conserved route history. Stage1 assign native quantities and expand once to original_vintage→B_v, current_duty→its obligation, or other→its beneficiary. Stage2 distributes only the original-vintage vector through the vintage license ledger; no duplicate direct-Q posting. Retain future reservations unposted."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_source_content_right
+              source_ids:
+                - un-cpc3-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: grant
+    label: "Rights definition and grant fulfillment"
+    inputs:
+      product:
+        - row_id: grant_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual rights checking, preparation of licensed content snapshot/export, entitlement administration, checksum verification and contractually included updates/support."
+          amount:
+            expression: "Record collected kWh and disjoint meter scope; convert E_MJ=3.6×E_kWh once. Use source route_id and native stage1 share before expansion: original_vintage→B_v→actual license beneficiaries; current_duty→specified duty cohort/Q; other→its ledger. Reconcile supplier overlaps. Cooling overhead is added only for verified IT-only scope; include failed/idle reservations and preserve future/unposted history."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grant_electricity
+              source_ids:
+                - gsf-sci-1-1-0
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_grant_electricity)"
+                upper: "max(H_grant_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for grant_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: license_output
+          role: "Database-content reproduction, distribution or incorporation licensing service"
+          name: "Database-content reproduction, distribution or incorporation licensing service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Mandatory quantity derivation: Reference amount 1 Item(s); Q accepted equivalent grants in the declared cohort are normalized to 1 once. Original collection and normalization context: per declared reference flow Only a completed grant meeting all declared rights and fulfillment qualifiers. A royalty payment, download, API request or end-user account alone is not this service."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_license_output
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+  - id: infrastructure
+    label: "Shared compilation and fulfillment infrastructure"
+    inputs:
+      product:
+        - row_id: infra_electricity
+          role: "Alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Owned/shared hardware energy, cooling and supporting infrastructure not already included in content/grant meters or supplier inventory. Include backup, redundancy, failed and idle reservations."
+          amount:
+            expression: "Record collected kWh and disjoint meter scope; convert E_MJ=3.6×E_kWh once. Use source route_id and native stage1 share before expansion: original_vintage→B_v→actual license beneficiaries; current_duty→specified duty cohort/Q; other→its ledger. Reconcile supplier overlaps. Cooling overhead is added only for verified IT-only scope; include failed/idle reservations and preserve future/unposted history."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_infra_electricity
+              source_ids:
+                - gsf-sci-1-1-0
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_infra_electricity)"
+                upper: "max(H_infra_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for infra_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: server_asset
+          role: "Rack-mounted database server"
+          name: "Rack-mounted database server"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "A specific owned server whose manufacture is not included in a supplier service. Use actual configuration and original inventory, not a default machine mass or life."
+          amount:
+            expression: "At original acquisition store N0/R_h and B0 once. After historical P_N/P_B and any capacity revision, use n_route=N_rem×d_route/K_rem and B_route=B_rem×d_route/K_rem, not N0 times the new phase fraction. Expand n_route/R_h only if the unchanged uniform supplier vector proves equality to B_route. Send original-vintage share only into B_v; current-duty share only into its duty, then normalize at the appropriate final ledger once."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_server_asset
+              source_ids:
+                - gsf-sci-1-1-0
+                - un-cpc3-2025
+            ranges: []
+        - row_id: cloud_storage
+          role: "Managed database-snapshot storage service"
+          name: "Managed database-snapshot storage service"
+          flow_type: "product"
+          property_unit: "Data volume-time / GB-day"
+          description: "Specific supplier storage service when actually purchased, with replication, backup, retention and transfer boundaries documented."
+          amount:
+            expression: "Native storage quantity is the integral of actual decimal GB stored over days, with explicit replication/retention boundary; divide by matching supplier R_s GB-day without a generic GB-to-energy conversion. Use the identified source lot/native reference and conserved route history. Stage1 assign native quantities and expand once to original_vintage→B_v, current_duty→its obligation, or other→its beneficiary. Stage2 distributes only the original-vintage vector through the vintage license ledger; no duplicate direct-Q posting. Retain future reservations unposted."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cloud_storage
+              source_ids:
+                - gsf-sci-1-1-0
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cloud_storage)"
+                upper: "max(H_cloud_storage)"
+                unit: "GB-day"
+                basis: "Per reference flow, independently screened by qa_matched_records for cloud_storage"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: cooling_water
+          role: "Mains water for evaporative cooling"
+          name: "Mains water for evaporative cooling"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Only actual water-cooled supporting infrastructure outside supplier-inclusive service. Distinguish withdrawal, discharge and evaporation."
+          amount:
+            expression: "Use submeter water withdrawals in m3 and supported disjoint interval shares; distinguish withdrawals from consumption by the measured discharge/evaporation/storage balance. Use the identified source lot/native reference and conserved route history. Stage1 assign native quantities and expand once to original_vintage→B_v, current_duty→its obligation, or other→its beneficiary. Stage2 distributes only the original-vintage vector through the vintage license ledger; no duplicate direct-Q posting. Retain future reservations unposted."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling_water
+              source_ids:
+                - gsf-sci-1-1-0
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_water)"
+                upper: "max(H_cooling_water)"
+                unit: "m3"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: r134a_input
+          role: "1,1,1,2-Tetrafluoroethane refrigerant"
+          name: "1,1,1,2-Tetrafluoroethane refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only an actual HFC-134a circuit outside supplier-inclusive inventory. The same chemical may come from external fresh acquisition or inherited stock/charge, each with a separate source lot and previously posted versus carried burden. Internal stock-to-circuit transfers are not fresh purchases."
+          amount:
+            expression: "Keep external fresh acquisition kg as a raw source inflow, distinct from inherited quantities. The reference attributable native drawdown/loss excludes retained stock/charge and cancelling internal issues/returns; expand only its unposted source-lot share or carry the existing unposted vector once. Previously posted manufacture stays in its original history; do not multiply all purchases or stock issues by Q. Air release and waste mass are separately reported, with no repeated upstream posting."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_r134a_input
+              source_ids:
+                - gsf-sci-1-1-0
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_input)"
+                upper: "max(H_r134a_input)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_input"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: r134a_waste
+          role: "Recovered 1,1,1,2-tetrafluoroethane waste"
+          name: "Recovered 1,1,1,2-tetrafluoroethane waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only identified HFC-134a removed irreversibly from reusable stock/circuit and transferred to external waste custody. Recovery returned to usable stock remains internal; mixed oil-contaminated waste requires a different atomic identity. No default destruction or regeneration route is assumed."
+          amount:
+            expression: "Weigh external HFC-134a waste by source lot; reconcile against stock/circuit loss and carried upstream vector, preserving original responsibility/Q. Generation and external custody do not prove completed treatment; actual chemistry-specific treatment needs its own technology card and supplier reference."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_r134a_waste
+              source_ids:
+                - un-cpc3-2025
+                - gsf-sci-1-1-0
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_waste)"
+                upper: "max(H_r134a_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: server_waste
+          role: "Discarded rack-mounted database server"
+          name: "Discarded rack-mounted database server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual server retirement in included owned asset ledger. Lifetime service allocation and present waste responsibility remain separate."
+          amount:
+            expression: "Measured net mass of retired configuration, not invented per-machine weight; assign waste to original asset responsibility and treatment history."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_server_waste
+              source_ids:
+                - gsf-sci-1-1-0
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_server_waste)"
+                upper: "max(H_server_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for server_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        - row_id: r134a_air
+          role: "1,1,1,2-Tetrafluoroethane to air"
+          name: "1,1,1,2-Tetrafluoroethane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual HFC-134a loss to air with species and compartment confirmed; no universal leakage rate or combustion-CO2 formula."
+          amount:
+            expression: "Report only confirmed HFC-134a air release separately for stock and circuit, with species/compartment evidence. Stock equation: opening+external+unused_returns+recovered_returns=issues+closing+intact_external_transfer+confirmed_air+waste. Circuit equation: opening+issues=unused_returns+recovered_returns+closing_charge+intact_external_transfer+confirmed_air+waste. Internal transfers cancel; unknown discrepancy remains unresolved rather than automatic air release. Use original-vintage/duty responsibility for routing and Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_r134a_air
+              source_ids:
+                - gsf-sci-1-1-0
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_air)"
+                upper: "max(H_r134a_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+  - id: media
+    label: "Conditional physical carrier and delivery"
+    inputs:
+      product:
+        - row_id: usb_carrier
+          role: "USB flash drive for licensed database delivery"
+          name: "USB flash drive for licensed database delivery"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only actual USB-based fulfillment; downloads do not consume this carrier. Inventory is configuration-specific."
+          amount:
+            expression: "Issued drives and attributable irreversible unused losses, with stock reconciliation and previously posted manufacturing separated."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_usb_carrier
+              source_ids:
+                - un-cpc3-2025
+            ranges: []
+        - row_id: paper_insert
+          role: "Uncoated printing paper"
+          name: "Uncoated printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual printed license instructions, not all administrative office supplies."
+          amount:
+            expression: "Measured net paper mass including attributable spoilage; count-to-mass conversion uses measured sheet mass/configuration."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper_insert
+              source_ids:
+                - un-cpc3-2025
+            ranges: []
+        - row_id: box
+          role: "Corrugated fibreboard box"
+          name: "Corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual boxed carrier delivery; no default package mass."
+          amount:
+            expression: "Weighed new box mass including attributable damage/loss; returnable boxes require their own reuse history."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_box
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_box)"
+                upper: "max(H_box)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for box"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: delivery_vkm
+          role: "Light-goods van transport service"
+          name: "Light-goods van transport service"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Actual physical dispatch/return with loaded, empty and failed trips. Select compatible supplier vehicle-km scope."
+          amount:
+            expression: "Trip vehicle-km × justified route beneficiary share, with all trips reconciled; use included-empty supplier scope only if verified."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_delivery_vkm
+              source_ids:
+                - un-cpc3-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: usb_waste
+          role: "Discarded USB flash drive"
+          name: "Discarded USB flash drive"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual failed/unused-loss carrier leaving use for waste custody; retained stock is not yet treated waste."
+          amount:
+            expression: "Weighed discarded drive mass by lot; generation, storage, dispatch, receipt and completed treatment remain distinct."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_usb_waste
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_usb_waste)"
+                upper: "max(H_usb_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for usb_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      elementary:
+        []
+  - id: treatment
+    label: "Waste fate and actual treatment reconciliation"
+    inputs:
+      product:
+        - row_id: usb_treatment
+          role: "Mechanical casing separation and shredding service for battery-free USB flash drives"
+          name: "Mechanical casing separation and shredding service for battery-free USB flash drives"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional fixed exemplar: an operator mechanically separates casings and shreds the remaining battery-free USB drive fraction; actual casing/board composition, excluded batteries and input mass scope must match the supplier reference. No thermal destruction, metal refining or universal recovery yield is included. Completed service refers only to this named preparation stage; record separated outputs and every downstream route/fate separately before claiming full treatment completion. If the actual route differs, add a distinct atomic technology card. UN/SCI does not select this empirical route."
+          amount:
+            expression: "Only actual completed input kg of this fixed technology stage divided by matching R_s kg, expanded once under original responsibility/Q; scenario/prospective amounts stay explicitly scenario. Preserve separation outputs and all downstream pending stages. Replace the matched event scenario or post its unique versioned delta; do not count custody receipt as completion or duplicate asset-supplier included EOL."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_usb_treatment
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_usb_treatment)"
+                upper: "max(H_usb_treatment)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for usb_treatment"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+        - row_id: server_treatment
+          role: "Manual depollution and dismantling service for rack-mounted database servers"
+          name: "Manual depollution and dismantling service for rack-mounted database servers"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional fixed exemplar: an operator manually removes batteries/other documented hazardous components and dismantles the identified server into separated component fractions. Actual configuration, removed parts, input mass and separation balance must match the supplier reference. This manual preparation service excludes shredding, smelting, refrigerant destruction and downstream recycling/disposal. Stage completion is not terminal treatment completion; retain each downstream fraction/route and pending duty. Different routes require separate atomic cards. No source-prescribed recovery yield is assumed."
+          amount:
+            expression: "Only actual completed input kg of this fixed technology stage divided by matching R_s kg, expanded once under original responsibility/Q; scenario/prospective amounts stay explicitly scenario. Preserve separation outputs and all downstream pending stages. Replace the matched event scenario or post its unique versioned delta; do not count custody receipt as completion or duplicate asset-supplier included EOL."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_server_treatment
+              source_ids:
+                - un-cpc3-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_server_treatment)"
+                upper: "max(H_server_treatment)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for server_treatment"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_status
+    applies_to: "allocation scope"
+    rule: "The following conservation and beneficiary rules are authored candidate requirements, not empirical rules mandated by UN or a claim that SCI governs original rights. They require independent methodological review and study-specific drivers."
+    source_ids:
+      - un-cpc3-2025
+      - gsf-sci-1-1-0
+  - rule_id: a_disjoint
+    applies_to: "every source and route"
+    rule: "First subdivide direct activities. For shared source k define mutually exclusive route_id and route_kind=original_vintage/current_duty/other, with vintage_id, duty_id or other beneficiary and measured causal driver. Stage1 native shares beta_kr, including failed/idle/unassigned overhead and all non-license beneficiaries, plus explicit residual sum to1. Original-vintage shares enter only that content inventory B_v; ongoing-duty shares enter only the specified grant obligation ledger. Stage2 allocates B_v to actual license beneficiaries by supported alpha_vj; never also post its infrastructure directly to Q. Keep native x_k, supplier R_s, vector version, posted/remaining history and source-overlap keys. Revenue and arbitrary user time are not automatic drivers; unsupported drivers remain review."
+    source_ids:
+      - un-cpc3-2025
+      - gsf-sci-1-1-0
+  - rule_id: a_content_history
+    applies_to: "non-rival original content"
+    rule: "For each vintage retain source-route ledger entries comprising original native activities, acquired component references and stage1 infrastructure shares; B_v is their disjoint expanded vector. Store posted-to-actual-beneficiaries P_v, unposted B_rem=B_v-P_v and future beneficiary reservations in a separate prospective plan W_rem, not a physical rental capacity. A future reservation is not an actual posting. On realization consume its identified reservation, post once and reduce B_rem; revisions redistribute only the remaining vector without rewriting historical P_v. New curation/update is another vintage. Retire unposted residual explicitly. Unlimited rights and unknown beneficiaries do not justify fabricated finite capacity."
+    source_ids:
+      - un-cpc3-2025
+      - gsf-sci-1-1-0
+  - rule_id: a_hardware_history
+    applies_to: "reusable hardware and route history"
+    rule: "Original item quantity N0 [Item(s)], supplier native reference R_h [Item(s)] and V_h per R_h establish B0=N0/R_h×V_h once. Keep posted item-quantity history P_N [Item(s)] and vector P_B by source route; remaining item quantity N_rem=N0-P_N [Item(s)] and B_rem=B0-P_B, with evidence for any nonuniform configuration/component split. N0, P_N, N_rem and route item quantity n_r are all Item(s), never dimensionless supplier invocations. Original K0, actual interval usage and remaining phase K_rem use compatible resource-time units and include all beneficiaries/idle/failed/residual. A revised phase assigns n_r=N_rem×d_r/K_rem [Item(s)] and B_r=B_rem×d_r/K_rem; do not multiply N0 again or reset B0 when life/capacity changes. Separately, supplier invocation count n_r/R_h is dimensionless; never subtract n_r/R_h or another supplier invocation from N0 or other Item(s) quantities. Expansion (n_r/R_h)×V_h is allowed only when the unchanged uniform supplier vector proves equivalence to B_r; otherwise retain actual vector history. Route original-vintage B_r into B_v only and current-duty B_r to its duty only. Future reservations stay unposted until used; retirement unused residual is explicit. Exclude duplicated supplier-inclusive hardware or a second full purchase."
+    source_ids:
+      - un-cpc3-2025
+      - gsf-sci-1-1-0
+  - rule_id: a_stock
+    applies_to: "existing stock and loss"
+    rule: "Stock mass/count closes opening+receipts=issued+irreversible_unused_loss+closing. For each lot keep previously posted manufacturing and carried unposted vector separately. Consumed/lost stock posts its unposted carried share once; already posted manufacture is not repeated. Irreversible unused loss is assigned to its generating purpose or residual, never disappears because it produces no grant. Waste treatment remains a separate responsibility ledger."
+    source_ids:
+      - un-cpc3-2025
+  - rule_id: a_treatment
+    applies_to: "full-period treatment duties and events"
+    rule: "Generation, storage, dispatch, receipt, named technology-stage completion and terminal fate completion are distinct. Keep original generator/vintage/duty beneficiaries and Q for historical waste. Actual included contract duties cover their entire term, including future events after the reporting period; maintain obligation_id, duty_start/end, unique event_id, scenario/pending/actual vector, remaining events and supplier overlaps. Unknown quantities/routes remain disclosed incomplete scenarios rather than zero or excluded duties. On actual completion replace the matching scenario or post a unique versioned actual-minus-scenario delta once under original Q. Current treatment does not automatically acquire hardware/content lifetime shares. This PCR establishes no independent lifetime-capacity amortization algorithm; no L0/R_t or borrowed K/W allocation is authorized. Keep real future responsibility through event-specific accounting, not exclusion. No default route or recovery credit."
+    source_ids:
+      - un-cpc3-2025
+      - gsf-sci-1-1-0
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_content_electricity
+      process_id: "content"
+      flow_role: "content_electricity"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "meter_id; meter_scope; kWh_open; kWh_close; E_kWh_collected; E_MJ_target; conversion_factor_3.6_MJ_per_kWh; conversion_posting_id; PUE_scope; supplier_overlap; source_ledger_id; source_interval; route_id; route_kind original_vintage/current_duty/other; vintage_id or duty_id; source_native_quantity; supplier_R_s; supplier_vector_version; stage1_native_share; posted_native/vector_history; remaining_native/vector; meter/supplier_overlap_key; stage2_license_beneficiary_id; stage2_weight; Q_owner; future_reserved_vs_posted"
+      collection_method: "Reconcile compilation-job telemetry with calibrated meter and utility statement; separate current update from original batch. Mandatory derivation and reconciliation before delivery: E_kWh_collected=kWh_close-kWh_open, adjusted only for documented meter scope; E_MJ_target=3.6×E_kWh_collected once, before compatible supplier MJ/R_s expansion. Stage1 allocate disjoint native source quantities to route_id: original_vintage→identified B_v only; current_duty→identified obligation/grant cohort; other→its own beneficiary ledger. Expand matching R_s once; retain unused carried and future-reserved vectors. Stage2 distribute only B_v to actual license beneficiaries under the vintage ledger; do not also post its infrastructure directly to Q. Current_duty vector divides once by its own Q after complete obligation-period attribution; future reservations remain unposted. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "collected kWh; target MJ"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_source_content_right
+      process_id: "content"
+      flow_role: "source_content_right"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "component_id; component_version; grant_rights; native_quantity; R_s; supplier_boundary; vector_version; beneficiary_weights; source_ledger_id; source_interval; route_id; route_kind original_vintage/current_duty/other; vintage_id or duty_id; source_native_quantity; supplier_R_s; supplier_vector_version; stage1_native_share; posted_native/vector_history; remaining_native/vector; meter/supplier_overlap_key; stage2_license_beneficiary_id; stage2_weight; Q_owner; future_reserved_vs_posted"
+      collection_method: "Read grant and content provenance; obtain supplier native-reference inventory or disclose missing original production. Mandatory derivation and reconciliation before delivery: Stage1 allocate disjoint native source quantities to route_id: original_vintage→identified B_v only; current_duty→identified obligation/grant cohort; other→its own beneficiary ledger. Expand matching R_s once; retain unused carried and future-reserved vectors. Stage2 distribute only B_v to actual license beneficiaries under the vintage ledger; do not also post its infrastructure directly to Q. Current_duty vector divides once by its own Q after complete obligation-period attribution; future reservations remain unposted. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s)"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_grant_electricity
+      process_id: "grant"
+      flow_role: "grant_electricity"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "meter_id; meter_scope; kWh_open; kWh_close; E_kWh_collected; E_MJ_target; conversion_factor_3.6_MJ_per_kWh; conversion_posting_id; PUE_scope; supplier_overlap; source_ledger_id; source_interval; route_id; route_kind original_vintage/current_duty/other; vintage_id or duty_id; source_native_quantity; supplier_R_s; supplier_vector_version; stage1_native_share; posted_native/vector_history; remaining_native/vector; meter/supplier_overlap_key; stage2_license_beneficiary_id; stage2_weight; Q_owner; future_reserved_vs_posted"
+      collection_method: "Reconcile export/entitlement logs, meter and fulfillment acceptance; retain failed jobs in numerator and outside Q. Mandatory derivation and reconciliation before delivery: E_kWh_collected=kWh_close-kWh_open, adjusted only for documented meter scope; E_MJ_target=3.6×E_kWh_collected once, before compatible supplier MJ/R_s expansion. Stage1 allocate disjoint native source quantities to route_id: original_vintage→identified B_v only; current_duty→identified obligation/grant cohort; other→its own beneficiary ledger. Expand matching R_s once; retain unused carried and future-reserved vectors. Stage2 distribute only B_v to actual license beneficiaries under the vintage ledger; do not also post its infrastructure directly to Q. Current_duty vector divides once by its own Q after complete obligation-period attribution; future reservations remain unposted. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "collected kWh; target MJ"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_license_output
+      process_id: "grant"
+      flow_role: "license_output"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "grant_id; content_checksum; scope; reproduction/distribution/incorporation; territory; term; rights_limit; acceptance; exclusions; Q"
+      collection_method: "Audit signed grant, authorized snapshot and acceptance record; equivalent qualification required before aggregation."
+      unit: "Item(s)"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "Close native ledger; direct assignment or supported conserved share; compatible R_s expansion; divide once by Q; historical treatment uses original Q"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_infra_electricity
+      process_id: "infrastructure"
+      flow_role: "infra_electricity"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "meter_id; meter_scope; kWh_open; kWh_close; E_kWh_collected; E_MJ_target; conversion_factor_3.6_MJ_per_kWh; conversion_posting_id; PUE_scope; supplier_overlap; source_ledger_id; source_interval; route_id; route_kind original_vintage/current_duty/other; vintage_id or duty_id; source_native_quantity; supplier_R_s; supplier_vector_version; stage1_native_share; posted_native/vector_history; remaining_native/vector; meter/supplier_overlap_key; stage2_license_beneficiary_id; stage2_weight; Q_owner; future_reserved_vs_posted"
+      collection_method: "Match reservation scheduler to meter period; reconcile shares including unassigned overhead with the complete facility total. Mandatory derivation and reconciliation before delivery: E_kWh_collected=kWh_close-kWh_open, adjusted only for documented meter scope; E_MJ_target=3.6×E_kWh_collected once, before compatible supplier MJ/R_s expansion. Stage1 allocate disjoint native source quantities to route_id: original_vintage→identified B_v only; current_duty→identified obligation/grant cohort; other→its own beneficiary ledger. Expand matching R_s once; retain unused carried and future-reserved vectors. Stage2 distribute only B_v to actual license beneficiaries under the vintage ledger; do not also post its infrastructure directly to Q. Current_duty vector divides once by its own Q after complete obligation-period attribution; future reservations remain unposted. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "collected kWh; target MJ"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_server_asset
+      process_id: "infrastructure"
+      flow_role: "server_asset"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "asset_id; configuration; N0_Item(s); R_h_Item(s); V_h_per_R_h; original_B0; original_K0; P_N_Item(s); P_B; N_rem_Item(s); B_rem; phase_K_rem; capacity_revision_evidence; route_reserved_resource_time; n_r_Item(s)_by_route; supplier_invocations_n_r_over_R_h_dimensionless; actual_posted_vs_future_reserved; retirement_native/vector_residual; source_ledger_id; source_interval; route_id; route_kind original_vintage/current_duty/other; vintage_id or duty_id; source_native_quantity; supplier_R_s; supplier_vector_version; stage1_native_share; posted_native/vector_history; remaining_native/vector; meter/supplier_overlap_key; stage2_license_beneficiary_id; stage2_weight; Q_owner; future_reserved_vs_posted"
+      collection_method: "Read asset register, supplier native inventory and reservations; close original, posted, remaining and retirement residual ledgers. Mandatory derivation and reconciliation before delivery: Stage1 allocate disjoint native source quantities to route_id: original_vintage→identified B_v only; current_duty→identified obligation/grant cohort; other→its own beneficiary ledger. Expand matching R_s once; retain unused carried and future-reserved vectors. Stage2 distribute only B_v to actual license beneficiaries under the vintage ledger; do not also post its infrastructure directly to Q. Current_duty vector divides once by its own Q after complete obligation-period attribution; future reservations remain unposted. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s)"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_cloud_storage
+      process_id: "infrastructure"
+      flow_role: "cloud_storage"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "supplier; service_tier; GB_time_series; replicas; retention_days; R_s; region; included_energy/hardware/network; vector; source_ledger_id; source_interval; route_id; route_kind original_vintage/current_duty/other; vintage_id or duty_id; source_native_quantity; supplier_R_s; supplier_vector_version; stage1_native_share; posted_native/vector_history; remaining_native/vector; meter/supplier_overlap_key; stage2_license_beneficiary_id; stage2_weight; Q_owner; future_reserved_vs_posted"
+      collection_method: "Reconcile supplier usage export and invoice with snapshot retention and verified service inventory. No universal GB-to-kWh factor. Mandatory derivation and reconciliation before delivery: Stage1 allocate disjoint native source quantities to route_id: original_vintage→identified B_v only; current_duty→identified obligation/grant cohort; other→its own beneficiary ledger. Expand matching R_s once; retain unused carried and future-reserved vectors. Stage2 distribute only B_v to actual license beneficiaries under the vintage ledger; do not also post its infrastructure directly to Q. Current_duty vector divides once by its own Q after complete obligation-period attribution; future reservations remain unposted. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "GB-day"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_cooling_water
+      process_id: "infrastructure"
+      flow_role: "cooling_water"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "water_meter; m3_withdrawn; discharged_m3; evaporated_m3; storage_change; interval; reservation_share; source_ledger_id; source_interval; route_id; route_kind original_vintage/current_duty/other; vintage_id or duty_id; source_native_quantity; supplier_R_s; supplier_vector_version; stage1_native_share; posted_native/vector_history; remaining_native/vector; meter/supplier_overlap_key; stage2_license_beneficiary_id; stage2_weight; Q_owner; future_reserved_vs_posted"
+      collection_method: "Close water balance from submeter, operating logs and discharge measurement; attach treatment route for actual discharge. Mandatory derivation and reconciliation before delivery: Stage1 allocate disjoint native source quantities to route_id: original_vintage→identified B_v only; current_duty→identified obligation/grant cohort; other→its own beneficiary ledger. Expand matching R_s once; retain unused carried and future-reserved vectors. Stage2 distribute only B_v to actual license beneficiaries under the vintage ledger; do not also post its infrastructure directly to Q. Current_duty vector divides once by its own Q after complete obligation-period attribution; future reservations remain unposted. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "m3"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_r134a_input
+      process_id: "infrastructure"
+      flow_role: "r134a_input"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "CAS811-97-2; source_lot; route_id/vintage_id/duty_id; supplier_R_s_kg; supplier_vector; external_fresh_acquired_kg; inherited_stock_kg; inherited_charge_kg; previously_posted_native/vector; inherited_carried_native/vector; stock_issues_to_circuit_kg; unused_return_to_stock_kg; recovered_return_to_stock_kg; intact_external_transfer_kg; stock/circuit_confirmed_air_kg; stock/circuit_irreversible_waste_kg; retained_stock_kg; retained_charge_kg; fresh_carried_vector; unposted_drawdown/loss_vector; unresolved_discrepancy; origin_Q; weighing_uncertainty ; route_kind original_vintage/current_duty/other; stage1_native_share; vintage_B_v_posting_id; stage2_license_beneficiary_and_weight; all_beneficiaries_and_residual; source_overlap_key"
+      collection_method: "Weigh service cylinders and stock; reconcile circuit and storage separately with service engineer records. Mandatory derivation and reconciliation before delivery: Close stock and circuit separately, cancelling issues, unused returns and recovered returns in the combined balance. External fresh acquisition first enters its native source lot; do not charge retained stock or internal transfers to a grant. Allocate only unposted attributable drawdown/loss vector once, keeping prior posting and retained vectors; route original_vintage through B_v then license beneficiaries, current_duty through its Q. Air and external waste are separately measured outputs, not additional manufacturing postings. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_r134a_air
+      process_id: "infrastructure"
+      flow_role: "r134a_air"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "CAS811-97-2; source_lot; route_id/vintage_id/duty_id; supplier_R_s_kg; supplier_vector; external_fresh_acquired_kg; inherited_stock_kg; inherited_charge_kg; previously_posted_native/vector; inherited_carried_native/vector; stock_issues_to_circuit_kg; unused_return_to_stock_kg; recovered_return_to_stock_kg; intact_external_transfer_kg; stock/circuit_confirmed_air_kg; stock/circuit_irreversible_waste_kg; retained_stock_kg; retained_charge_kg; fresh_carried_vector; unposted_drawdown/loss_vector; unresolved_discrepancy; origin_Q; weighing_uncertainty ; route_kind original_vintage/current_duty/other; stage1_native_share; vintage_B_v_posting_id; stage2_license_beneficiary_and_weight; all_beneficiaries_and_residual; source_overlap_key"
+      collection_method: "Use species-specific mass balance or measured leak report; unexplained discrepancy remains unresolved, not assumed air emission or zero. Mandatory derivation and reconciliation before delivery: Close stock and circuit separately, cancelling issues, unused returns and recovered returns in the combined balance. External fresh acquisition first enters its native source lot; do not charge retained stock or internal transfers to a grant. Allocate only unposted attributable drawdown/loss vector once, keeping prior posting and retained vectors; route original_vintage through B_v then license beneficiaries, current_duty through its Q. Air and external waste are separately measured outputs, not additional manufacturing postings. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_r134a_waste
+      process_id: "infrastructure"
+      flow_role: "r134a_waste"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "CAS811-97-2; source_lot; route_id/vintage_id/duty_id; supplier_R_s_kg; supplier_vector; external_fresh_acquired_kg; inherited_stock_kg; inherited_charge_kg; previously_posted_native/vector; inherited_carried_native/vector; stock_issues_to_circuit_kg; unused_return_to_stock_kg; recovered_return_to_stock_kg; intact_external_transfer_kg; stock/circuit_confirmed_air_kg; stock/circuit_irreversible_waste_kg; retained_stock_kg; retained_charge_kg; fresh_carried_vector; unposted_drawdown/loss_vector; unresolved_discrepancy; origin_Q; weighing_uncertainty; waste_lot; composition/purity; custody; dispatch/receipt; treatment_pending_or_actual; operator_route_unresolved ; route_kind original_vintage/current_duty/other; stage1_native_share; vintage_B_v_posting_id; stage2_license_beneficiary_and_weight; all_beneficiaries_and_residual; source_overlap_key"
+      collection_method: "Weigh source-lot waste, verify chemical composition/purity and custody/dispatch/receipt, and match stock/circuit balances plus posted/carried vectors; actual treatment requires its own route evidence. Mandatory derivation and reconciliation before delivery: Close stock and circuit separately, cancelling issues, unused returns and recovered returns in the combined balance. External fresh acquisition first enters its native source lot; do not charge retained stock or internal transfers to a grant. Allocate only unposted attributable drawdown/loss vector once, keeping prior posting and retained vectors; route original_vintage through B_v then license beneficiaries, current_duty through its Q. Air and external waste are separately measured outputs, not additional manufacturing postings. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_usb_carrier
+      process_id: "media"
+      flow_role: "usb_carrier"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "sku; capacity; opening; receipts; issued; unused_lost; closing; carried_vector; manufacture_posted"
+      collection_method: "Count by stockkeeping lot; obtain supplier per-drive vector; historical stock carries only unposted burden. Mandatory derivation and reconciliation before delivery: Close native ledger; direct assignment or supported conserved share; compatible R_s expansion; divide once by Q; historical treatment uses original Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "Item(s)"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_paper_insert
+      process_id: "media"
+      flow_role: "paper_insert"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "paper_grade; sheet_size; counted_sheets; sampled_mass; balance; spoils; opening/receipts/closing; carried_vector"
+      collection_method: "Weigh representative configuration and reconcile issued mass to stock and spoilage; add separate ink card for actual printing. Mandatory derivation and reconciliation before delivery: Close native ledger; direct assignment or supported conserved share; compatible R_s expansion; divide once by Q; historical treatment uses original Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_box
+      process_id: "media"
+      flow_role: "box"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "box_spec; tare; count; net_kg; opening/receipts/issued/lost/closing; prior_posted; carried_vector"
+      collection_method: "Calibrated scale and warehouse reconciliation per box configuration; separate tape and inserts if present. Mandatory derivation and reconciliation before delivery: Close native ledger; direct assignment or supported conserved share; compatible R_s expansion; divide once by Q; historical treatment uses original Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_delivery_vkm
+      process_id: "media"
+      flow_role: "delivery_vkm"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "trip; odometer/GPS; loaded_km; empty_km; failed_km; route_share; all_consignees; supplier_R_s; included_empty"
+      collection_method: "Read complete trip chain; use volume/time/stop driver where causal and documented. Zero cargo tonne-km does not erase empty travel. Mandatory derivation and reconciliation before delivery: Close native ledger; direct assignment or supported conserved share; compatible R_s expansion; divide once by Q; historical treatment uses original Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "vehicle-km"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_usb_waste
+      process_id: "media"
+      flow_role: "usb_waste"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "waste_lot; drive_configuration; kg_generated; kg_stored; kg_dispatched; origin_Q; responsibility; receipt; treatment_status"
+      collection_method: "Weigh actual rejected drives and trace custody to treatment ledger; no inferred material recovery credit. Mandatory derivation and reconciliation before delivery: Close native ledger; direct assignment or supported conserved share; compatible R_s expansion; divide once by Q; historical treatment uses original Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_server_waste
+      process_id: "infrastructure"
+      flow_role: "server_waste"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "asset_id; retired_configuration; measured_kg; weighing_scope; origin_beneficiaries; origin_Q; waste_lot; prior_scenario"
+      collection_method: "Reconcile asset retirement and calibrated net weighing with component removals and custody records. Mandatory derivation and reconciliation before delivery: Close native ledger; direct assignment or supported conserved share; compatible R_s expansion; divide once by Q; historical treatment uses original Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Matched grant cohort and original historical periods; retain opening/closing dates"
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_usb_treatment
+      process_id: "treatment"
+      flow_role: "usb_treatment"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "contract_duty_id; duty_start/end; full_period_future_event_id; source_lot; original_generator; original_vintage/duty/beneficiary; origin_Q; projected_kg; stored/dispatch/receipt/stage_completed_kg; terminal_completed_kg; pending_kg; actual_composition; excluded_components; segregation_mass_balance; operator; fixed_technology_stage; supplier_input_boundary; supplier_R_s_kg; vector_version; downstream_stage_ids/fates; scenario_version/vector; actual_version/vector; replaced_event_id; posted_delta_id/vector; remaining_future_event_vector; supplier_included_EOL_overlap ; scheduled_event_date; actual_stage_completion_date; status_as_of"
+      collection_method: "Read weighbridge, transfer and actual operator completion certificates plus supplier route inventory; no completion from transfer receipt alone. Mandatory derivation and reconciliation before delivery: For this named technology stage, expand actual completed compatible input kg/R_s once under original responsibility and origin_Q; distinguish stage completion from terminal fate completion. Maintain full included contract-duty horizon with unique future event scenarios and pending/actual states, including events after the reporting period. Replace that event scenario or post one versioned actual-minus-scenario delta; retain remaining future events. No lifetime-capacity amortization is established here. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Original generating period and entire contract duty_start/end, including scheduled post-report events; distinguish actual/pending/scenario at status_as_of."
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+    - protocol_id: cp_server_treatment
+      process_id: "treatment"
+      flow_role: "server_treatment"
+      record_type: "Primary activity record plus attributable calculation"
+      raw_fields: "contract_duty_id; duty_start/end; full_period_future_event_id; source_lot; original_generator; original_vintage/duty/beneficiary; origin_Q; projected_kg; stored/dispatch/receipt/stage_completed_kg; terminal_completed_kg; pending_kg; actual_composition; excluded_components; segregation_mass_balance; operator; fixed_technology_stage; supplier_input_boundary; supplier_R_s_kg; vector_version; downstream_stage_ids/fates; scenario_version/vector; actual_version/vector; replaced_event_id; posted_delta_id/vector; remaining_future_event_vector; supplier_included_EOL_overlap ; scheduled_event_date; actual_stage_completion_date; status_as_of"
+      collection_method: "Link asset inventory and actual treatment records; reconcile completed/pending mass and previously provisioned treatment component. Mandatory derivation and reconciliation before delivery: For this named technology stage, expand actual completed compatible input kg/R_s once under original responsibility and origin_Q; distinguish stage completion from terminal fate completion. Maintain full included contract-duty horizon with unique future event scenarios and pending/actual states, including events after the reporting period. Replace that event scenario or post one versioned actual-minus-scenario delta; retain remaining future events. No lifetime-capacity amortization is established here. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      unit: "kg"
+      frequency: "Each event/lot plus interval close"
+      temporal_coverage: "Original generating period and entire contract duty_start/end, including scheduled post-report events; distinguish actual/pending/scenario at status_as_of."
+      site_scope: "Named supplier/site, configuration, content version and responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable signed/exported primary records; calibration or supplier boundary; duplicate/missing record audit; uncertainty and review gaps"
+  calculation_rules:
+    - id: c_normalize
+      applies_to: "all rows"
+      rule: "For native source x_k and vector V_k per R_k, Stage1 allocate beta_kr×x_k by original_vintage/current_duty/other route before expansion. Store original-vintage expanded vector only in B_v; Stage2 distributes only its unposted remaining vintage vector to realized license beneficiaries by alpha_vj, leaving future reservations unposted. Current-duty vectors enter their own full-period obligation/event ledger. Sum only disjoint final paths and divide once by the corresponding Q>0; never also post original infrastructure directly. Retained stock/carried vectors are not consumed reference exchanges. Hardware uses remaining native/vector history rather than resetting N0."
+      inputs:
+        - x_k
+        - R_k
+        - V_k
+        - "route_id/kind"
+        - beta
+        - "vintage_id/B_v/P_v/B_rem"
+        - actual_vs_reserved_alpha
+        - "duty/event_id"
+        - Q_owner
+        - overlap_keys
+      output: "unique final normalized inventory paths plus unposted reservations/carried balances"
+      source_ids:
+        - un-cpc3-2025
+        - gsf-sci-1-1-0
+    - id: c_energy
+      applies_to: "electricity cards"
+      rule: "E_MJ=3.6×E_kWh after disjoint boundary/share reconciliation. Data-center overhead multiplier applies only to IT-only energy with absent supplier overhead; otherwise1. SCI carbon calculation E_kWh×region-specific factor is a separate GHG result, never a substitute for the all-impact inventory."
+      inputs:
+        - "meter kWh"
+        - "interval shares"
+        - "meter/supplier scope"
+        - "verified overhead"
+      output: "native electricity MJ; separately labelled operational GHG if supported"
+      source_ids:
+        - gsf-sci-1-1-0
+    - id: c_reservations
+      applies_to: "hardware and supporting energy"
+      rule: "For phase p, d_jp=integral of reserved resource_j(t) dt; K_p=integral of available resource(t) dt. Reconcile all reservations plus idle/unassigned capacity to K_p; no overlapping double reservations. Hardware fractions and operational energy fractions are distinct and use causally compatible driver units. Native GB-day storage does not become server hours without a measured mapping."
+      inputs:
+        - "reservation telemetry"
+        - "phase configurations"
+        - "available capacity"
+        - "all beneficiaries"
+      output: "conserved phase shares and remaining history"
+      source_ids:
+        - gsf-sci-1-1-0
+    - id: c_stock
+      applies_to: "stock and refrigerant"
+      rule: "Stock/charge physical ledgers distinguish inherited amounts, external fresh acquisition, internal issues/unused returns/recovered returns, retained stock/charge, intact external transfers, confirmed species-specific air and irreversible waste. Reconcile the two equations in r134a_air; internal transfers cancel. Upstream original vector=prior_posted+new_postings+retained_unposted, including fresh acquisition vector in the relevant source lot. Post only attributable unposted consumption/loss once; air/waste is not a second manufacturing posting. Unexplained discrepancy remains a gap. General stock opening+receipts=issued+unused_loss+closing; water withdrawal=discharge+evaporation+storage_change with matched scope."
+      inputs:
+        - "source lots"
+        - "external/inherited stock and charge"
+        - "all transfers"
+        - "prior/carried/new vectors"
+        - "confirmed air"
+        - "external waste"
+        - "retained balances"
+        - "route/Q"
+      output: "closed native stock/circuit and conserved upstream vectors, separate emissions/waste"
+      source_ids:
+        - un-cpc3-2025
+        - gsf-sci-1-1-0
+    - id: c_fate
+      applies_to: "waste lots"
+      rule: "Opening stored+generated=dispatched+closing stored; operator opening custody+received=stage_completed+pending+documented transfers for the named stage. Stage-completed separated fractions remain pending downstream until terminal fate evidence. Keep all included contract future events through duty_end. For each matched event post actual vector once by replacing scenario, or delta=V_actual-V_scenario; keep other future scenario vectors and original Q unchanged. Incomplete routes remain gaps; no lifetime-capacity distribution is used."
+      inputs:
+        - "duty_start/end"
+        - event_id
+        - "stage and terminal milestones"
+        - "source responsibility/Q"
+        - R_s
+        - "matched actual/scenario"
+        - "unique delta"
+        - "future remaining events"
+      output: "full-period actual/pending/scenario event inventory with unique settlements"
+      source_ids:
+        - un-cpc3-2025
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_scope
+      applies_to: "grant and Q"
+      requirement: "Retain content snapshot checksum/version, rights, territory, term, authorized extent and fulfillment evidence. Failed/non-equivalent grants never inflate Q."
+      evidence: "Signed grants; acceptance and equivalence ledger"
+    - id: dq_sources
+      applies_to: "source support"
+      requirement: "Separate UN classification support, SCI operational GHG method and authored candidate allocation/conservation equations. No quantitative source defaults are adopted. Obtain product-specific original/upstream vectors before complete all-impact claims."
+      evidence: "Provenance; supplier inventory boundaries; method review"
+    - id: dq_meters
+      applies_to: "each active card"
+      requirement: "Actual process-owned protocol, native unit, synchronized period/site, calibrated meter or traceable primary source and uncertainty are mandatory; absence is unresolved, not zero."
+      evidence: "Meter certificates; usage exports; bills; reconciliations"
+    - id: dq_history
+      applies_to: "all original and durable ledgers"
+      requirement: "Preserve original quantities/references, posted and remaining vectors, historical beneficiaries, prospective revisions and residual disposition. Expose missing life/driver support and allocation sensitivity."
+      evidence: "Versioned native asset/content/stock/treatment ledger"
+    - id: dq_fate
+      applies_to: "route completeness"
+      requirement: "Actual chemistry, carrier composition, treatment operator technology and terminal fates need specific evidence; unresolved species/route identities remain review blockers. No universal treatment credit or CO2-derived non-CO2 estimate."
+      evidence: "Safety sheets; manifests; completion certificates; specific factors"
+validation_rules:
+  - rule_id: v_identity
+    applies_to: "reference output"
+    rule: "Require complete grant qualifiers and content/software distinction. Flow UUID is unresolved; verified item property/unit support cannot establish licensing service identity. Never substitute a software/hosting flow by name or unit compatibility."
+    source_ids:
+      - un-cpc3-2025
+  - rule_id: v_inventory
+    applies_to: "every applicable row"
+    rule: "Require one atomic exchange, matching property/unit and process-owned protocol with real records. Add all applicable route-specific exchanges; verify direct-read UUID/support chains and exact Chinese official display where present. Unavailable identities stay blank."
+    source_ids:
+      - un-cpc3-2025
+      - gsf-sci-1-1-0
+  - rule_id: v_balance
+    applies_to: "allocation and conversion"
+    rule: "Check native reference factors, all beneficiary/residual conservation, original and remaining history, stock/circuit/water/trip/waste balances, no supplier overlap and exactly one Q normalization. Q<=0 or unsupported driver is incomplete/manual review."
+    source_ids:
+      - un-cpc3-2025
+      - gsf-sci-1-1-0
+  - rule_id: v_treatment
+    applies_to: "full-period waste duties and actual stage/fate"
+    rule: "Require original responsibility/Q, contract-duty horizon, event IDs and state-specific evidence. A receipt is not stage completion and stage completion is not terminal fate. All included future duties retain identified scenarios/pending events after the report date; missing estimates/routes remain gaps. Actual evidence replaces only its matched event scenario or creates one versioned delta. No independent lifetime-capacity amortization is established; duties remain fully covered through event accounting."
+    source_ids:
+      - un-cpc3-2025
+      - gsf-sci-1-1-0
+  - rule_id: v_limit
+    applies_to: "reported result"
+    rule: "Distinguish accepted input, performed/skipped checks, unresolved flow identities, supplier gaps, allocation uncertainty and GHG versus all-impact scope. Mechanical checks do not establish scientific, translation or publication approval."
+    source_ids:
+      - un-cpc3-2025
+      - gsf-sci-1-1-0
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset after study-specific qualification"
+  downstream_use: "One equivalent qualified database-content exploitation grant with declared obligations and original burden share"
+  allowed_use: "Matched content/grant stratum, territory/term, extent, production provenance and actual infrastructure boundary"
+  excluded_use: "Generic per-user SaaS, database software rights, all databases default, unrelated downstream operations or unverified complete all-impact claims"
+  required_metadata: "All required qualifiers; native references; supplier versions; original/remaining ledgers; Q; periods/sites; allocation and treatment status"
+  required_quality_disclosure: "Unresolved flow/property/unit identities; missing original/supplier inventory; drivers and sensitivity; skipped checks; SCI GHG scope versus all-impact inventory"
+  update_trigger: "Content/version or grant changes; revised original beneficiaries; capacity/life change; new primary data; actual treatment replacing scenario; supplier boundary/factor change"
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Version3.0 Explanatory Notes,30June2025, PDF396,401–403. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Parent733 and leaf73312 product boundary and exclusions only; does not support quantities, allocation drivers, lifetimes or empirical recipes."
+  - id: "gsf-sci-1-1-0"
+    type: "method_factor"
+    reference: "Green Software Foundation, Software Carbon Intensity Specification1.1.0. https://sci.greensoftware.foundation/"
+    used_for: "Operational software GHG submodel: reserved energy, hardware resource/time shares, supporting systems and functional-unit compatibility. Not all-impact licensing/original-content authority; examples and linked standards not adopted. Authored ledger extensions require independent review."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:087fee60c9474434d70b606297892bf502d440df1b0b79532b4ad48880eea44f"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5141"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5141
+          line: 57
+          column: 1
+        end:
+          offset: 9034
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Content provenance and actual original compilation history, purchased components, resource assets and carried inventories at documented opening date |\n| starting_condition_role | Collection starting point; never a zero-burden cutoff for pre-existing database content or hardware |\n| product_classification_scope | Database-content exploitation licensing defined by UN73312 and parent733 |\n| recursive_input_rule | Purchased same-category component rights terminate at a pinned upstream native reference/boundary and carried vector; disclose missing original data; prevent circular expansion and duplicate original compilation |\n| upstream_dataset_requirement | Configuration/content-matched native inventories for original component, hardware, cloud, media, transport and actual treatment; missing data blocks complete all-impact claim |\n| disclosure | Rights/obligation scope; original/current beneficiaries; site/period; allocation alternatives; supplier overlaps; pending/scenario/actual treatment; unmeasured or excluded exchanges |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `b_scope` | category | Cover cross-provider reproduction/distribution grants and component incorporation grants for compilations of facts/information. Database engine/software rights belong to73311; packaged non-customized databases and limited end-user licenses, general SaaS/hosting, legal preparation/certification82130 and standalone rights management85999/96140/96290 are excluded as product outputs. Separable inputs actually needed for fulfillment remain inventoried with their own scope. | `un-cpc3-2025` |\n| `b_original` | content provenance | Include actual original acquisition/compilation, verification, curation and relevant updates, or the evidenced carried original upstream inventory. Original burden is neither zero because facts are intangible nor repeated in full for every grant. Differentiate originally generated facts, acquisition of existing facts, compilation and associated research: unrelated original fact-generating industries do not automatically become database burdens. Trace the actual purchased/in-house content boundary and disclose exclusions. | `un-cpc3-2025` |\n| `b_fulfillment` | grant obligations | Include actual grant fulfillment, authorized export, delivered snapshot checks, updates and retention/support obligations with their real period and infrastructure. Downstream independent licensee copying, products, query operations and unrelated user devices are not automatically attributed; include only a declared causally connected obligation/scenario, separately identified. There is no universal per-user-hour multiplier. | `un-cpc3-2025`; `gsf-sci-1-1-0` |\n| `b_completeness` | route completeness | Cards are concrete common exemplars, never the category limit. Add actual printing ink, other coolant species, fuels, data acquisition survey travel, measuring equipment, media materials, process water/discharge, specific emissions and treatment technology exchanges as separate atomic cards with process-owned protocols. Unsupported routes remain incomplete/manual review; no generic disposal or non-CO2 default is supplied. | `un-cpc3-2025`; `gsf-sci-1-1-0` |\n| `b_source_limits` | source interpretation | UN establishes classification only. SCI1.1.0 supports the operational software GHG submodel: reserved/provisioned energy, supporting systems, hardware time/resource shares and compatible functional-unit conversion. It does not authorize an all-impact licensing lifecycle, original-content allocation, default lives/quantities or royalty-based allocation. All-impact vectors, allocation choices and authored equations here require study-specific evidence and independent review. | `un-cpc3-2025`; `gsf-sci-1-1-0` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 323
+              line: 10
+              column: 1
+            end:
+              offset: 381
+              line: 10
+              column: 59
+          text: "# Licensing services for the right to use database content"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5141
+              line: 57
+              column: 1
+            end:
+              offset: 5162
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_38703"
+      family: "allocation"
+      span:
+        start:
+          offset: 38703
+          line: 624
+          column: 1
+        end:
+          offset: 43814
+          line: 635
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `a_status` | allocation scope | The following conservation and beneficiary rules are authored candidate requirements, not empirical rules mandated by UN or a claim that SCI governs original rights. They require independent methodological review and study-specific drivers. | `un-cpc3-2025`; `gsf-sci-1-1-0` |\n| `a_disjoint` | every source and route | First subdivide direct activities. For shared source k define mutually exclusive route_id and route_kind=original_vintage/current_duty/other, with vintage_id, duty_id or other beneficiary and measured causal driver. Stage1 native shares beta_kr, including failed/idle/unassigned overhead and all non-license beneficiaries, plus explicit residual sum to1. Original-vintage shares enter only that content inventory B_v; ongoing-duty shares enter only the specified grant obligation ledger. Stage2 allocates B_v to actual license beneficiaries by supported alpha_vj; never also post its infrastructure directly to Q. Keep native x_k, supplier R_s, vector version, posted/remaining history and source-overlap keys. Revenue and arbitrary user time are not automatic drivers; unsupported drivers remain review. | `un-cpc3-2025`; `gsf-sci-1-1-0` |\n| `a_content_history` | non-rival original content | For each vintage retain source-route ledger entries comprising original native activities, acquired component references and stage1 infrastructure shares; B_v is their disjoint expanded vector. Store posted-to-actual-beneficiaries P_v, unposted B_rem=B_v-P_v and future beneficiary reservations in a separate prospective plan W_rem, not a physical rental capacity. A future reservation is not an actual posting. On realization consume its identified reservation, post once and reduce B_rem; revisions redistribute only the remaining vector without rewriting historical P_v. New curation/update is another vintage. Retire unposted residual explicitly. Unlimited rights and unknown beneficiaries do not justify fabricated finite capacity. | `un-cpc3-2025`; `gsf-sci-1-1-0` |\n| `a_hardware_history` | reusable hardware and route history | Original item quantity N0 [Item(s)], supplier native reference R_h [Item(s)] and V_h per R_h establish B0=N0/R_h×V_h once. Keep posted item-quantity history P_N [Item(s)] and vector P_B by source route; remaining item quantity N_rem=N0-P_N [Item(s)] and B_rem=B0-P_B, with evidence for any nonuniform configuration/component split. N0, P_N, N_rem and route item quantity n_r are all Item(s), never dimensionless supplier invocations. Original K0, actual interval usage and remaining phase K_rem use compatible resource-time units and include all beneficiaries/idle/failed/residual. A revised phase assigns n_r=N_rem×d_r/K_rem [Item(s)] and B_r=B_rem×d_r/K_rem; do not multiply N0 again or reset B0 when life/capacity changes. Separately, supplier invocation count n_r/R_h is dimensionless; never subtract n_r/R_h or another supplier invocation from N0 or other Item(s) quantities. Expansion (n_r/R_h)×V_h is allowed only when the unchanged uniform supplier vector proves equivalence to B_r; otherwise retain actual vector history. Route original-vintage B_r into B_v only and current-duty B_r to its duty only. Future reservations stay unposted until used; retirement unused residual is explicit. Exclude duplicated supplier-inclusive hardware or a second full purchase. | `un-cpc3-2025`; `gsf-sci-1-1-0` |\n| `a_stock` | existing stock and loss | Stock mass/count closes opening+receipts=issued+irreversible_unused_loss+closing. For each lot keep previously posted manufacturing and carried unposted vector separately. Consumed/lost stock posts its unposted carried share once; already posted manufacture is not repeated. Irreversible unused loss is assigned to its generating purpose or residual, never disappears because it produces no grant. Waste treatment remains a separate responsibility ledger. | `un-cpc3-2025` |\n| `a_treatment` | full-period treatment duties and events | Generation, storage, dispatch, receipt, named technology-stage completion and terminal fate completion are distinct. Keep original generator/vintage/duty beneficiaries and Q for historical waste. Actual included contract duties cover their entire term, including future events after the reporting period; maintain obligation_id, duty_start/end, unique event_id, scenario/pending/actual vector, remaining events and supplier overlaps. Unknown quantities/routes remain disclosed incomplete scenarios rather than zero or excluded duties. On actual completion replace the matching scenario or post a unique versioned actual-minus-scenario delta once under original Q. Current treatment does not automatically acquire hardware/content lifetime shares. This PCR establishes no independent lifetime-capacity amortization algorithm; no L0/R_t or borrowed K/W allocation is authorized. Keep real future responsibility through event-specific accounting, not exclusion. No default route or recovery credit. | `un-cpc3-2025`; `gsf-sci-1-1-0` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 323
+              line: 10
+              column: 1
+            end:
+              offset: 381
+              line: 10
+              column: 59
+          text: "# Licensing services for the right to use database content"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 38703
+              line: 624
+              column: 1
+            end:
+              offset: 38743
+              line: 624
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_96489"
+      family: "validation"
+      span:
+        start:
+          offset: 96489
+          line: 702
+          column: 1
+        end:
+          offset: 98481
+          line: 712
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `v_identity` | reference output | Require complete grant qualifiers and content/software distinction. Flow UUID is unresolved; verified item property/unit support cannot establish licensing service identity. Never substitute a software/hosting flow by name or unit compatibility. | `un-cpc3-2025` |\n| `v_inventory` | every applicable row | Require one atomic exchange, matching property/unit and process-owned protocol with real records. Add all applicable route-specific exchanges; verify direct-read UUID/support chains and exact Chinese official display where present. Unavailable identities stay blank. | `un-cpc3-2025`; `gsf-sci-1-1-0` |\n| `v_balance` | allocation and conversion | Check native reference factors, all beneficiary/residual conservation, original and remaining history, stock/circuit/water/trip/waste balances, no supplier overlap and exactly one Q normalization. Q<=0 or unsupported driver is incomplete/manual review. | `un-cpc3-2025`; `gsf-sci-1-1-0` |\n| `v_treatment` | full-period waste duties and actual stage/fate | Require original responsibility/Q, contract-duty horizon, event IDs and state-specific evidence. A receipt is not stage completion and stage completion is not terminal fate. All included future duties retain identified scenarios/pending events after the report date; missing estimates/routes remain gaps. Actual evidence replaces only its matched event scenario or creates one versioned delta. No independent lifetime-capacity amortization is established; duties remain fully covered through event accounting. | `un-cpc3-2025`; `gsf-sci-1-1-0` |\n| `v_limit` | reported result | Distinguish accepted input, performed/skipped checks, unresolved flow identities, supplier gaps, allocation uncertainty and GHG versus all-impact scope. Mechanical checks do not establish scientific, translation or publication approval. | `un-cpc3-2025`; `gsf-sci-1-1-0` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 323
+              line: 10
+              column: 1
+            end:
+              offset: 381
+              line: 10
+              column: 59
+          text: "# Licensing services for the right to use database content"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 96489
+              line: 702
+              column: 1
+            end:
+              offset: 96511
+              line: 702
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_5141"
+      source_span:
+        start:
+          offset: 6363
+          line: 72
+          column: 1
+        end:
+          offset: 6879
+          line: 72
+          column: 517
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_original"
+      identity_kind: "explicit"
+      unit_id: "normative_5141"
+      source_span:
+        start:
+          offset: 6880
+          line: 73
+          column: 1
+        end:
+          offset: 7463
+          line: 73
+          column: 584
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_fulfillment"
+      identity_kind: "explicit"
+      unit_id: "normative_5141"
+      source_span:
+        start:
+          offset: 7464
+          line: 74
+          column: 1
+        end:
+          offset: 7968
+          line: 74
+          column: 505
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_5141"
+      source_span:
+        start:
+          offset: 7969
+          line: 75
+          column: 1
+        end:
+          offset: 8472
+          line: 75
+          column: 504
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_source_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_5141"
+      source_span:
+        start:
+          offset: 8473
+          line: 76
+          column: 1
+        end:
+          offset: 9032
+          line: 76
+          column: 560
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_status"
+      identity_kind: "explicit"
+      unit_id: "normative_38703"
+      source_span:
+        start:
+          offset: 38816
+          line: 628
+          column: 1
+        end:
+          offset: 39126
+          line: 628
+          column: 311
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_disjoint"
+      identity_kind: "explicit"
+      unit_id: "normative_38703"
+      source_span:
+        start:
+          offset: 39127
+          line: 629
+          column: 1
+        end:
+          offset: 40009
+          line: 629
+          column: 883
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_content_history"
+      identity_kind: "explicit"
+      unit_id: "normative_38703"
+      source_span:
+        start:
+          offset: 40010
+          line: 630
+          column: 1
+        end:
+          offset: 40835
+          line: 630
+          column: 826
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_hardware_history"
+      identity_kind: "explicit"
+      unit_id: "normative_38703"
+      source_span:
+        start:
+          offset: 40836
+          line: 631
+          column: 1
+        end:
+          offset: 42205
+          line: 631
+          column: 1370
+    - pointer: "/allocation_rules/4"
+      rule_id: "a_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_38703"
+      source_span:
+        start:
+          offset: 42206
+          line: 632
+          column: 1
+        end:
+          offset: 42720
+          line: 632
+          column: 515
+    - pointer: "/allocation_rules/5"
+      rule_id: "a_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_38703"
+      source_span:
+        start:
+          offset: 42721
+          line: 633
+          column: 1
+        end:
+          offset: 43812
+          line: 633
+          column: 1092
+    - pointer: "/validation_rules/0"
+      rule_id: "v_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_96489"
+      source_span:
+        start:
+          offset: 96584
+          line: 706
+          column: 1
+        end:
+          offset: 96884
+          line: 706
+          column: 301
+    - pointer: "/validation_rules/1"
+      rule_id: "v_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_96489"
+      source_span:
+        start:
+          offset: 96885
+          line: 707
+          column: 1
+        end:
+          offset: 97228
+          line: 707
+          column: 344
+    - pointer: "/validation_rules/2"
+      rule_id: "v_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_96489"
+      source_span:
+        start:
+          offset: 97229
+          line: 708
+          column: 1
+        end:
+          offset: 97561
+          line: 708
+          column: 333
+    - pointer: "/validation_rules/3"
+      rule_id: "v_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_96489"
+      source_span:
+        start:
+          offset: 97562
+          line: 709
+          column: 1
+        end:
+          offset: 98174
+          line: 709
+          column: 613
+    - pointer: "/validation_rules/4"
+      rule_id: "v_limit"
+      identity_kind: "explicit"
+      unit_id: "normative_96489"
+      source_span:
+        start:
+          offset: 98175
+          line: 710
+          column: 1
+        end:
+          offset: 98479
+          line: 710
+          column: 305
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5141"
+      source_span:
+        start:
+          offset: 5141
+          line: 57
+          column: 1
+        end:
+          offset: 5162
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5141"
+      source_span:
+        start:
+          offset: 5190
+          line: 61
+          column: 1
+        end:
+          offset: 6290
+          line: 68
+          column: 199
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_38703"
+      source_span:
+        start:
+          offset: 38703
+          line: 624
+          column: 1
+        end:
+          offset: 38743
+          line: 624
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_96489"
+      source_span:
+        start:
+          offset: 96489
+          line: 702
+          column: 1
+        end:
+          offset: 96511
+          line: 702
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:087fee60c9474434d70b606297892bf502d440df1b0b79532b4ad48880eea44f"
+  generated_content_sha256: "sha256:111887834e9aa8025bd18b04ce14c6f43130abee72618b4af809de4a322aceb0"
