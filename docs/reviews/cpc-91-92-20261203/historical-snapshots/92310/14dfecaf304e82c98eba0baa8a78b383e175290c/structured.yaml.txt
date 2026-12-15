@@ -1,0 +1,1706 @@
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.education-services.lower-secondary-education-services-general"
+  classification_refs: "CPC 3.0 92310, narrower in-person general subject programme with scheduled practical teaching"
+  covered_products: "Regular lower secondary general curriculum with verified in-person subject lessons and practical science and design/technology activities"
+  excluded_products: "Primary and upper secondary programmes, occupation-specific vocational training, separately provided adult or second-chance routes, independently provided specialist services, after-hours enrichment and remote or home delivery"
+  representative_product: "Delivered subject-teaching unit of the declared lower secondary general programme"
+  production_route: "Subject and technician preparation, delivery of classes and practical rotations, and attributable campus and teaching support"
+  market_state: "Delivered school curriculum service measured over an observed school cycle"
+functional_unit:
+  what: "Delivery of the declared broad lower secondary general subject mix in person, with practical teaching where specified by that mix"
+  how_much: "One unit equals 1,000 verified pupil-minutes in delivered eligible subject lessons or curriculum assessments. The unit retains the observed mix of subject groups and teaching modes."
+  how_well: "State the curriculum, subject allocation and intended stage outcomes, including how practical science and design/technology were actually delivered. Report lesson, assessment and practical coverage evidence. Do not use test results to scale quantity."
+  how_long_or_cycle: "Combine eligible minute intervals over a complete declared academic operating cycle, including term breaks in the resource ledger. One unit may aggregate intervals from multiple pupils and lessons."
+  reference_flow_link: "subject_mix_delivery_unit"
+system_boundary:
+  rules:
+    - rule_id: subjects_and_labs
+      applies_to: "curriculum and practical rotations"
+      rule: "Include subject planning, teacher and technician preparation, distribution or copying of learning materials, actual classroom and practical activity, marking, laboratory resets, machine cleaning and tank or filter servicing where used. Preserve materials and energy already consumed in an interrupted or cancelled practical even if no qualifying minutes are generated."
+      source_ids:
+        - dfe-key-stage-3
+        - wilmslow-ks3
+        - dfe-school-estates
+    - rule_id: specialist_spaces
+      applies_to: "environmental control and assets"
+      rule: "Inventory actual general-zone operation and separately attribute laboratory extraction, preparatory room storage, workbench machine use, workshop local exhaust and make-up air, machine standby and wash-up. Include relevant manufacture, delivery, installation, upkeep, replacement and retirement of rooms, extraction systems and teaching equipment. Document evidence of relevance or any screening exclusion."
+      source_ids:
+        - dfe-school-estates
+        - jain-burntwood-2020
+        - ec-pef-2021
+    - rule_id: separate_other_users
+      applies_to: "shared campuses and routes"
+      rule: "Subdivide school stages and general/vocational programmes using actual governance, rosters and teaching schedules before attributing shared resources. Retain unrelated entities in the allocation ledger, including after-hours clubs and external room users. Distinguish support to the eligible school day before and after lessons from lessons themselves."
+      source_ids:
+        - un-cpc3-2025
+        - oecd-england-isced-2023
+        - wilmslow-school-day
+        - ec-pef-2021
+    - rule_id: support_boundaries
+      applies_to: "catering and school-managed journeys"
+      rule: "Include attributable support for school-day meals, practical food lessons, and school-arranged regular or curriculum trip transport. Differentiate teaching food from cafeteria food. Include actual preparation, vehicle journey stages and catering waste. Treat independently arranged pupil journeys, household food production and ordinary employee commuting as outside this product boundary. Record site handling of pupil-brought food."
+      source_ids:
+        - wilmslow-ks3
+        - wilmslow-catering
+        - wilmslow-visits
+        - ec-pef-2021
+    - rule_id: practical_residues
+      applies_to: "instructional exchanges and final routes"
+      rule: "Follow returned stock, reusable apparatus, retained pupil project products, sorted offcuts, captured dust, spent solutions and cafeteria residues to distinct destinations. Offcuts and projects going home remain attributable to the teaching activity unless independently supplying a verified co-product. Record direct releases at their real point of emission, and link collected material to its separate treatment. Select a sewer discharge only with route-specific authorization and identity evidence."
+      source_ids:
+        - wilmslow-ks3
+        - dfe-school-estates
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "A school prepares a confirmed lower secondary general programme with departmental staff, subject timetable, subject rooms, equipment and booked practical rotations."
+  starting_condition_role: "Include resource preparation and use through classroom instruction, practical work and curriculum assessment, plus supporting facility, supply chain and downstream treatment."
+  product_classification_scope: "Regular school-campus ISCED 2 general teaching with a broad subject basket and scheduled practical science and general design/technology."
+  recursive_input_rule: "For a shared or externally provided eligible subject period, consolidate either the verified service inventory or its underlying activities once. Cross-check unique pupil lesson participation across sites and assign its minutes only in the consolidated service."
+  upstream_dataset_requirement: "Match physical carrier, material, device, supply chain and treatment profiles to actual place and period. Distinguish components already covered by a whole-asset or contractor inventory, and identify freight and energy held outside campus accounts."
+  disclosure: "Record curriculum level and orientation, observed subject mix, cancelled sessions, specialist room modes, material and destination identities, asset usage and evidence, imported or exported utility boundaries, and included or excluded school support."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered lower secondary general subject-teaching unit"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Jurisdiction and verified education stage and orientation"
+    - "campus and programme year groups"
+    - "formal subject timetable and curriculum"
+    - "reported actual subject-class duration and attendance coverage"
+    - "science laboratory and workshop mode and actual minute shares"
+    - "planned versus delivered group rotations and closure coverage"
+    - "reporting period and scope of included support"
+    - "utility zones and shared programmes"
+    - "asset stock and equipment routes"
+    - "assessment and progression framework."
+reference_flows:
+  []
+measurement_rules:
+  - id: taught_intervals
+    applies_to: "pupil presence and lessons"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "pupil-min"
+    rule: "Intersect presence and registration validity with the actual eligible taught interval and its subject and mode. Clip shortened or interrupted delivery, late arrival and early departure. Deduplicate intervals per pupil across class lists, support records, and sites. When a practical rotation splits a class, assign each participant to the setting actually attended. A co-taught interval contributes once."
+  - id: delivery_scaling
+    applies_to: "programme quantity and reported mix"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Sum verified eligible pupil-minutes across disjoint subject-by-mode cells. Divide the total by 1,000 to obtain delivered units. Each observed cell's share equals its minutes divided by the same total. Keep fractional units and shares. Do not use planned timetable minutes, morning/afternoon register flags alone, capacity or enrolment as delivered minutes."
+  - id: practical_use_units
+    applies_to: "materials, ventilation and equipment"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Site-measured physical unit"
+    rule: "Record chemicals by supplied identity, formulation mass or volume and concentration. For actual dosing or stock withdrawal keep the measured unit and disclose any composition-based conversion. Track material stock and process waste separately from equipment runtime and electricity."
+  - id: cycle_alignment
+    applies_to: "inventory and normalized exchanges"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Quantity per reference flow"
+    rule: "Use physical quantities attributable to the same programme and annual observation window as the delivery denominator. Use the whole cycle, including preparation, closure and retained standby. A partial-period dataset fails full-cycle coverage and must be explicitly scoped."
+process_map:
+  - id: subject_delivery
+    name: "Departmental teaching and assessment"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Deliver the general timetable across subject rooms and curriculum settings."
+    quantitative_reference: "1 Item(s)"
+  - id: science_practicals
+    name: "Science preparation, practicals and cleanup"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Account for actual lab sections, reagent stock, generated and retained residues."
+    quantitative_reference: "Per reference flow"
+  - id: design_workshop
+    name: "Design, technology and food practical rotations"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Account for pupil models, work materials, shop capture and food-teaching quantities where applicable."
+    quantitative_reference: "Per reference flow"
+  - id: campus_services
+    name: "General and specialist environmental services"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Account for metered utilities, specialist extraction, cleaning and direct building emissions."
+    quantitative_reference: "Per reference flow"
+  - id: support_services
+    name: "Canteen and provider-arranged pupil travel"
+    inclusion: "conditional"
+    inclusion_condition: "School provides service or arranges transportation within the declared scope."
+    role: "Account for meals, treatment and attributable journeys."
+    quantitative_reference: "Per reference flow"
+  - id: facility_stock
+    name: "Building, specialist fit-out and teaching equipment"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Attribute construction, fit-out, maintenance, replacement and treatment to the actual beneficiary matrix."
+    quantitative_reference: "Per reference flow"
+process_inventory:
+  - id: subject_delivery
+    label: "Departmental teaching and assessment"
+    inputs:
+      product:
+        - row_id: exercise_book
+          role: "Paper school exercise book"
+          name: "Paper school exercise book"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Net mass issued by the actual subject departments, after returns and stock adjustments. Exclude copies purchased and retained outside school unless the study explicitly traces their actual programme use."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_subject_store
+              source_ids:
+                - wilmslow-ks3
+            ranges: []
+        - row_id: copy_paper
+          role: "Uncoated office copy paper"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Copy paper physically consumed by teaching handouts and curriculum assessment. Reconcile print and stores records."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_subject_store
+              source_ids:
+                - wilmslow-ks3
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: subject_mix_delivery_unit
+          role: "Delivered lower secondary general subject-teaching unit"
+          name: "Delivered lower secondary general subject-teaching unit"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One reference unit represents 1,000 verified eligible pupil-minutes. Report the associated subject-by-mode mix."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_period_attendance
+              source_ids:
+                - oecd-england-isced-2023
+                - wilmslow-ks3
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: science_practicals
+    label: "Science preparation, practicals and cleanup"
+    inputs:
+      product:
+        - row_id: lab_deionized_water
+          role: "Purchased deionized water"
+          name: "Purchased deionized water"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Water of this specification provided to the lab from purchased stock, distinct from mains water or water produced in an onsite purifier."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_science_lab
+              source_ids:
+                - dfe-school-estates
+            ranges: []
+        - row_id: sodium_chloride
+          role: "Sodium chloride"
+          name: "Sodium chloride"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the mass of identified sodium chloride allocated from stock to eligible science work where actually used."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_science_lab
+              source_ids:
+                - wilmslow-ks3
+            ranges: []
+        - row_id: calcium_carbonate
+          role: "Calcium carbonate"
+          name: "Calcium carbonate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify the actual laboratory supplied calcium carbonate grade and net issue where used."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_science_lab
+              source_ids:
+                - wilmslow-ks3
+            ranges: []
+        - row_id: copper_sulfate
+          role: "Copper sulfate pentahydrate"
+          name: "Copper sulfate pentahydrate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the confirmed pentahydrate grade and mass used where it is actually separately issued. Do not use a generic reagent mass."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_science_lab
+              source_ids:
+                - wilmslow-ks3
+            ranges: []
+        - row_id: disposable_nitrile_glove
+          role: "Disposable nitrile laboratory glove"
+          name: "Disposable nitrile laboratory glove"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Net mass of the identified disposable glove issued for eligible lab work, including verified pre-use handling."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_science_lab
+              source_ids:
+                - dfe-school-estates
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: spent_copper_sulfate
+          role: "Collected spent aqueous copper sulfate solution"
+          name: "Collected spent aqueous copper sulfate solution"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the actual segregated solution and record concentration and recovery destination if this pathway exists. Check its last treatment route, not an assumed sink."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - dfe-school-estates
+                - ec-pef-2021
+            ranges: []
+        - row_id: broken_lab_glass
+          role: "Broken borosilicate laboratory glass"
+          name: "Broken borosilicate laboratory glass"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mass of disposed identified breakages by documented glass collection and receiving route."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - dfe-school-estates
+            ranges: []
+      elementary:
+        []
+  - id: design_workshop
+    label: "Design, technology and food practical rotations"
+    inputs:
+      product:
+        - row_id: aluminium_sheet
+          role: "Aluminium sheet"
+          name: "Aluminium sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh net sheet stock consumption from eligible pupil fabrication after removing reusable sheet returns. Record the alloy specification."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workshop
+              source_ids:
+                - wilmslow-ks3
+            ranges: []
+        - row_id: pmma_sheet
+          role: "Cast polymethyl methacrylate sheet"
+          name: "Cast polymethyl methacrylate sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this card only for documented cast PMMA stock used in the workshop. Record the actual panel count and net material mass."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workshop
+              source_ids:
+                - wilmslow-ks3
+            ranges: []
+        - row_id: pine_board
+          role: "Pine wood board"
+          name: "Pine wood board"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Net volume of identified pine boards issued for student timber work where supplied. Keep the material specification and the moisture basis of any mass conversion."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workshop
+              source_ids:
+                - wilmslow-ks3
+            ranges: []
+        - row_id: copper_wire
+          role: "Insulated copper wire"
+          name: "Insulated copper wire"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mass of the specified insulated wire consumed by project work, after returns. Track polymer insulation only separately where the inventory is component-based."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workshop
+              source_ids:
+                - wilmslow-ks3
+            ranges: []
+        - row_id: food_class_flour
+          role: "Wheat flour"
+          name: "Wheat flour"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record flour issued to a food and nutrition teaching project where used, distinguishing class work from the school canteen."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workshop
+              source_ids:
+                - wilmslow-ks3
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: aluminium_offcut
+          role: "Source-separated aluminium fabrication offcut"
+          name: "Source-separated aluminium fabrication offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh aluminium offcuts sent to external recovery after separating store returns."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - wilmslow-ks3
+                - ec-pef-2021
+            ranges: []
+        - row_id: pmma_offcut
+          role: "Discarded polymethyl methacrylate offcut"
+          name: "Discarded polymethyl methacrylate offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the specific polymer offcuts and record their actual collection and route."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - wilmslow-ks3
+                - ec-pef-2021
+            ranges: []
+        - row_id: extracted_wood_dust
+          role: "Collected pine wood machining dust"
+          name: "Collected pine wood machining dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Register separately collected dust from documented pine-only work. For a physically different combined collection, use the actual verified flow and avoid an unsupported species split."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - dfe-school-estates
+                - ec-pef-2021
+            ranges: []
+        - row_id: food_class_organic_waste
+          role: "Source-separated food preparation waste"
+          name: "Source-separated food preparation waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure wet discarded preparation residues from eligible food teaching if separately routed from mixed waste."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - wilmslow-ks3
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: campus_services
+    label: "General and specialist environmental services"
+    inputs:
+      product:
+        - row_id: campus_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Gross electricity imported. Submeter subject equipment, lab extract, workshop extract or kitchen if feasible and reconcile to the total."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - dfe-school-estates
+                - jain-burntwood-2020
+            ranges: []
+        - row_id: campus_natural_gas
+          role: "Pipeline natural gas"
+          name: "Pipeline natural gas"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Fuel measured at the metered boundary and stated reference conditions. Separate actual carrier users including options that never operated."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - jain-burntwood-2020
+            ranges: []
+        - row_id: mains_water
+          role: "Municipal potable water"
+          name: "Municipal potable water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Campus potable supply, separating measured lab, sanitation, workshop and catering uses when the plumbing system permits."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - dfe-school-estates
+            ranges: []
+        - row_id: campus_r32
+          role: "R-32 refrigerant"
+          name: "R-32 refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Added charge of explicitly identified R-32 from equipment maintenance or repair. Separate the initial charge where included in asset supply."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_service_emissions
+              source_ids:
+                - dfe-school-estates
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: sanitary_wastewater
+          role: "Sanitary wastewater to sewer"
+          name: "Sanitary wastewater to sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Account for sanitary sewered discharge without assigning segregated educational chemical waste to this stream."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - dfe-school-estates
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        - row_id: direct_fossil_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Direct stationary carbon dioxide measured or derived from assigned gas use and a matching technology-specific factor."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_service_emissions
+              source_ids:
+                - jain-burntwood-2020
+                - ec-pef-2021
+            ranges: []
+        - row_id: direct_n2o
+          role: "Nitrous oxide to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Direct stationary nitrous oxide for the identified combustion activity, based on compatible site evidence."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_service_emissions
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: r32_air
+          role: "Difluoromethane to air"
+          name: "Difluoromethane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Unrecovered R-32 loss to air, calculated per confirmed unit and linked zone."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_service_emissions
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+  - id: support_services
+    label: "Canteen and provider-arranged pupil travel"
+    inputs:
+      product:
+        - row_id: hot_catered_lunch
+          role: "Prepared hot school lunch portion"
+          name: "Prepared hot school lunch portion"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Identify a catering profile for the actual purchased meal and its declared composition, delivery and site scope. Keep separately provided drinks and packaging separate where not included."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_catering
+              source_ids:
+                - wilmslow-catering
+            ranges: []
+        - row_id: contract_coach
+          role: "Contracted pupil coach transport"
+          name: "Contracted pupil coach transport"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Confirm actual school venue, booked journey class and supporting carrier scope. Account separately where mode or powertrain differs."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - wilmslow-visits
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: canteen_food_waste
+          role: "Source-separated canteen food waste"
+          name: "Source-separated canteen food waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record catering preparation and serving waste where collected separately. Differentiate practical food-line waste from this stream."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_catering
+              source_ids:
+                - wilmslow-catering
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: facility_stock
+    label: "Building, specialist fit-out and teaching equipment"
+    inputs:
+      product:
+        - row_id: precast_concrete
+          role: "Precast structural concrete panel"
+          name: "Precast structural concrete panel"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use the verified installed quantity, measured geometry and compatible concrete data from the actual construction schedule when modeling by component and this panel type is present."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - jain-burntwood-2020
+                - ec-pef-2021
+            ranges: []
+        - row_id: ducted_fume_cupboard
+          role: "Ducted laboratory fume cupboard"
+          name: "Ducted laboratory fume cupboard"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Allocate this installed asset where verified. Identify fume cupboard assembly, duct and fan scope once, apart from actual electricity and air conditioning."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - dfe-school-estates
+            ranges: []
+        - row_id: dust_extraction_unit
+          role: "Woodworking dust extraction unit"
+          name: "Woodworking dust extraction unit"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Registered equipment with collection and filtration where installed. Keep emissions evidence and replacement media separate from the original asset scope."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - dfe-school-estates
+            ranges: []
+        - row_id: laser_cutter
+          role: "Enclosed laser cutting machine"
+          name: "Enclosed laser cutting machine"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "If installed, record the actual machine service life, uses and retirement. Import only asset phases not already reflected in supplier inventory."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - wilmslow-ks3
+                - dfe-school-estates
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: spent_dust_filter
+          role: "Spent woodworking dust extractor filter"
+          name: "Spent woodworking dust extractor filter"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where replaced, track used filter to its identified collector and treatment route. Record captured dust once using the weighed scope of the filter or the separate collection. The cards specify potential exchanges, each requiring local identity and route evidence. For other materials used in practical lessons, record each chemical, product, packaging component, fuel, waste and direct emission separately. Verify physical identity, concentration and destination with the actual stock, equipment and treatment records. For an operated vehicle, model its actual fuel or electricity and direct releases in separate exchanges. Subdivide purchased transport or supplier services before adding any exchange already counted in their inventories."
+          amount:
+            expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - dfe-school-estates
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: room_and_batch
+    applies_to: "directly attributable teaching exchanges"
+    rule: "Assign curriculum stock issues, pupil-project material, assessment copies and lesson prep to the actual subject group or documented intended group where the batch was prepared but not taught. Account for shared prep batches with weighed issues or returned material. Record consumable contributions to both practical and theory without multiplying them by the number of pupil hours."
+    source_ids:
+      - wilmslow-ks3
+      - ec-pef-2021
+  - rule_id: specialist_loads
+    applies_to: "variable campus heat, lighting and extraction"
+    rule: "First separate physical submeters and dedicated loads. Reconcile remaining pumps, fans, fume cupboards and heat to whole-zone or campus supply. Allocate machine and extract electricity by logged operating modes and metered or verified load by mode. For make-up air heating or cooling, use measured air volume and matched temperature or enthalpy difference where necessary. Normal occupancy alone is not a proxy for specialist ventilation."
+    source_ids:
+      - dfe-school-estates
+      - jain-burntwood-2020
+      - ec-pef-2021
+  - rule_id: banked_baseload
+    applies_to: "shared service kept available during nonteaching time"
+    rule: "Assign controls, storage, standby extract, security and frost protection to the served zones and retained beneficiary capacity. If a separately maintained zone supports multiple programme stages or an after-hours user, identify beneficiary reservations in the same period before dividing that metered residual. Account for preparation, cleanup and cancellations even with low attendance, using the booked purpose unless measured physical evidence assigns them elsewhere."
+    source_ids:
+      - wilmslow-school-day
+      - dfe-school-estates
+      - jain-burntwood-2020
+      - ec-pef-2021
+  - rule_id: asset_use_and_wear
+    applies_to: "specialist equipment, fixtures and buildings"
+    rule: "Establish each asset cohort's complete lifecycle exchange amounts, time boundaries and all beneficiaries for its expected useful life. For wear-limited machines use verified effective machine cycles or runtime by mode and assign maintenance-causing checks where evidenced. For room fit-out, building fabric and kept-ready cabinets use occupied and reserved service-area/time data appropriate to the asset. Use one consistent driver within each cohort or coverage phase, track reuse and other users, and assign retained capacity during idle periods to its beneficiaries. Re-evaluate remaining use and retirements on evidence and reconcile to the whole-life cohort."
+    source_ids:
+      - dfe-school-estates
+      - jain-burntwood-2020
+      - ec-pef-2021
+  - rule_id: separate_food_and_travel
+    applies_to: "mixed catering and pupil travel"
+    rule: "Allocate kitchen supplies by direct batch, equivalent served portion or verified physical preparation workload. Partition journeys using actual pupil passenger-distance by segment for mixed service or verified exclusive group booking, plus the associated empty operation. Separately identify curricular trips and journeys serving excluded activities. Do not attribute service based on assessed grades, school charges or nominal places."
+    source_ids:
+      - wilmslow-catering
+      - wilmslow-visits
+      - ec-pef-2021
+  - rule_id: material_exits
+    applies_to: "outputs other than attended curriculum delivery"
+    rule: "Count reusable workpieces and unused material on store return, and reduce net consumption only by the verified reusable return. Do not count student projects as an independent product simply because the student can take them home. Disclose measured output, actual downstream use and grade allocation if a separately supplied product exists. Subdivide any power export and use gross grid supply, assigning shared export generation equipment by verified lifetime physical output. No substituted-material or avoided-electricity credit is permitted here."
+    source_ids:
+      - wilmslow-ks3
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_period_attendance
+      process_id: "subject_delivery"
+      flow_role: "subject-mode instruction and presence"
+      record_type: "timetable, teacher and pupil attendance logs"
+      raw_fields: "academic level, timetable version, pupil pseudonym, grade, department, room, taught start and end, attendance interval, practical or theory, combined instruction, cancellations, late arrival, departure and transfers"
+      collection_method: "Intersect actual delivery with valid attendance and roster, using period records and recorded exceptions. Termly check timetable coverage and source limitations. Record conflicts and use only anonymized validated aggregates outside the school."
+      unit: "pupil-minute, Item(s)"
+      frequency: "by taught period, reconcile each term"
+      temporal_coverage: "full declared cycle, including non-delivery events"
+      site_scope: "every subject, host room and external classroom contributing eligible time"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "department-confirmed subject map, teacher and pupil attendance reconciliation, cancellations and exceptions"
+    - protocol_id: cp_subject_store
+      process_id: "subject_delivery"
+      flow_role: "paper and prepared instructional supply"
+      record_type: "stock issue and print record"
+      raw_fields: "product/SKU, grade or department, delivered mass or count, actual issue, returned stock, quantity conversion, date and supplier"
+      collection_method: "Cross-check departmental orders and stores movement against paper, copy and classroom distribution records. Measure or verify net unit weight for count conversion."
+      unit: "kg by product, copy count as driver"
+      frequency: "issue or copy event, term closes"
+      temporal_coverage: "continuous cycle"
+      site_scope: "classrooms, print room and accountable supplier locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "stock balance, print reports, measured pack content and installed equipment mapping"
+    - protocol_id: cp_science_lab
+      process_id: "science_practicals"
+      flow_role: "science inventory and batch preparation"
+      record_type: "laboratory technician issue and stock ledger"
+      raw_fields: "reagent specification, chemical identity, concentration, stock withdrawals, leftover returns, prep room, batch or work ticket, section, approved period, actual apparatus use and cancelled preparation"
+      collection_method: "Verify school chemical inventory and records, collect physical issue and return and identify supplier stabilization, package and dilution coverage separately. Document rinsing and waste destinations through the receiving records."
+      unit: "kg or L by reagent, L water, apparatus-hours as driver"
+      frequency: "each batch or logged session, term stocktake"
+      temporal_coverage: "same year, including prep and cancelled sessions"
+      site_scope: "preparation room, science lab, receiving and storage points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "labelled goods, balance of issued and tracked returned or spent material, lab technician records"
+    - protocol_id: cp_workshop
+      process_id: "design_workshop"
+      flow_role: "stock, project material and machine use"
+      record_type: "workshop job and preparation record"
+      raw_fields: "project type, programme, grade, class, actual supplied materials, material dimensions and measured mass, returns, remaining workpieces, machine on-time, capture system and food recipe where applicable"
+      collection_method: "Match unique stock issues and actual sections to machine or food preparation logs. Track net completion, retained projects, reusable pieces and waste routes. Register mixed collections on their measured route."
+      unit: "kg, m3 or m2 each material; runtime hours or cycles"
+      frequency: "each cutting, job issue or teaching batch"
+      temporal_coverage: "full cycle, including work postponed or cancelled"
+      site_scope: "specialist workroom and shared fabrication/food spaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "measured thickness or specification, project register, usage logs and residual labels"
+    - protocol_id: cp_facility
+      process_id: "campus_services"
+      flow_role: "utilities and controls"
+      record_type: "utility meter, BMS and environment logs"
+      raw_fields: "meter ID and commodity, readings, import/export, zone, use schedule, operating mode and elapsed time, nameplate, actual power, airflow, supply and outdoor temperature, system control and reservation period"
+      collection_method: "Reconcile bills and measured profiles, identify main meter and all submeters, compare to in-use logs and commissioning evidence. Separate idle and ventilation effects including make-up air from the underlying annual load."
+      unit: "kWh, m3, hour, m3 air, temperature differential"
+      frequency: "billing cycle and relevant event or short mode interval"
+      temporal_coverage: "complete academic operating cycle including holidays"
+      site_scope: "campus, science block, workshop, canteen and all sharing entities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "utility evidence, meter boundary map, observed control settings and operating condition checks"
+    - protocol_id: cp_service_emissions
+      process_id: "campus_services"
+      flow_role: "direct releases"
+      record_type: "equipment charge, fuel and discharge record"
+      raw_fields: "asset, identity and compound charge, added/recovered/closing charge, emitted species, fuel, units, meter basis, reporting period, factors or measurements"
+      collection_method: "Reconcile appliance fuel and service tickets. Use verified compound balances and technology/fuel-based species factors or source-specific measured emissions."
+      unit: "kg by substance or emission, fuel in meter unit"
+      frequency: "equipment events, billing cycles and annual closure"
+      temporal_coverage: "whole year"
+      site_scope: "fixed campus sources, with zone mapping where shared"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "service and recovery notes, factor provenance and equipment/zone linkage"
+    - protocol_id: cp_residues
+      process_id: "campus_services"
+      flow_role: "segregated collections and sewer"
+      record_type: "residue ticket and discharge register"
+      raw_fields: "generating department, substance or stream, mass, reported concentration, documented transport and final accepting facility, returns or recycle, wastewater routes"
+      collection_method: "Separate lesson preparation, workshop, meal and sanitary records. Reconcile stock or water balance and the actual receiver. Sample only when adequately documented and separate different unit bases."
+      unit: "kg per named waste and m3 per actual wastewater route"
+      frequency: "each stored transfer or metering period"
+      temporal_coverage: "whole year, including stock clear-outs"
+      site_scope: "source workspaces and verified receiving destinations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "manifests, labelled collection units, relevant water balance and route authorization"
+    - protocol_id: cp_catering
+      process_id: "support_services"
+      flow_role: "ordinary school meal activities"
+      record_type: "catering order, issue and wastage log"
+      raw_fields: "serving point, provider, meal type, counted portions by programme, route scope, measured waste, packaging, unused portions, sector utility use"
+      collection_method: "Match deliveries and cafeteria service to verified dates and school users. Capture separate deliveries where missing from the food profile. Keep practical food classes in the instructional ledger."
+      unit: "count by meal and kg by food or waste item"
+      frequency: "daily and periodically by supplier"
+      temporal_coverage: "whole year"
+      site_scope: "school dining and in-scope food supplier locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "menus, invoices, service log, supply and discard reconciliation"
+    - protocol_id: cp_travel
+      process_id: "support_services"
+      flow_role: "school-arranged journeys"
+      record_type: "school booking, carrier and segment log"
+      raw_fields: "vehicle, powertrain, trip purpose, booked and observed segments, pupil ridership by programme, vehicle distances, matching emissions or fuel, deadheading and supplier scope"
+      collection_method: "Verify actual trips and occupancy from manifests and carrier records. Split a trip accommodating other programmes using segment loads, maintaining actual full trip coverage."
+      unit: "vehicle-km, passenger-km, energy, fuel and mass by species"
+      frequency: "booking, delivered journey and invoice"
+      temporal_coverage: "whole cycle"
+      site_scope: "curricular and recurring managed school journeys only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "trip and carrier records, driver evidence, reconciliation of relevant empty mileage and technology"
+    - protocol_id: cp_assets
+      process_id: "facility_stock"
+      flow_role: "asset origin, usage and retirement"
+      record_type: "physical asset and maintenance ledger"
+      raw_fields: "asset cohort and component inventory, served zones and programmes, installation and commissioning, rated and measured operation, lifetime evidence, future capacity hours, repairs and replacement, retirement or reuse route"
+      collection_method: "Verify the building and machinery register including shared and out-of-hours beneficiaries. Check measured machine cycles and reserved room service from asset operation, commissioning and maintenance records. Preserve future use assumptions until replaced by traceable evidence."
+      unit: "each asset's physical unit, served area-hours, operating cycles or mode-hours"
+      frequency: "release, maintenance, stock transfer and annual review"
+      temporal_coverage: "completed lifetime with explicit observed and forecast subperiods"
+      site_scope: "room, campus and verified cross-school assets"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "technical schedule, quantity takeoff, lifecycle phase list, capacity/use ledger and treatment outcome"
+  calculation_rules:
+    - id: eligible_delivery_units
+      applies_to: "actual instruction by subject and mode"
+      rule: "Let M_s be the sum of eligible pupil-minutes for one declared subject and mode. Allocate co-taught or concurrent records to one verified lesson state or an evidenced disjoint split. For unresolved integrated activities preserve one reported integrated category and reject double counting. T = sum of M_s; D = T / 1000; subject-mode share = M_s / T. Require finite positive T and D. Preserve per-cell duration and contribution, and do not assign cancelled time to D."
+      inputs:
+        - "programme rosters and stage assignments"
+        - "actual delivered periods"
+        - "attendance and practical mode status"
+      output: "total delivered units and verified unit composition"
+      source_ids:
+        - oecd-england-isced-2023
+        - wilmslow-school-day
+        - dfe-attendance-2026
+        - ec-pef-2021
+    - id: material_and_waste_balance
+      applies_to: "batch inputs and outputs"
+      rule: "Derive net issue by material from physical issues and returns and verify against closing stock. Check remaining workpieces, incorporated or consumed amounts, actual residues and reasonable process change or losses. Check chemical solution on a consistent volume, concentration or mass basis, and record component outputs only if consistent with the selected stream model. Do not total wet residue and component mass as two separate discarded quantities."
+      inputs:
+        - "store data"
+        - "actual preparation"
+        - "returned stock"
+        - "finished or retained pieces"
+        - "waste tickets and documented routes"
+      output: "verified programme quantity per affected exchange before normalization"
+      source_ids:
+        - wilmslow-ks3
+        - dfe-school-estates
+        - ec-pef-2021
+    - id: meter_and_extract_partition
+      applies_to: "attributable shared utility quantity"
+      rule: "Subtract room-level and process quantities already recorded separately. For each disjoint residual pool, multiply verified total Q by resource-specific eligible driver U divided by the total of this same driver across beneficiaries. Reconcile sums including excluded programmes and standby to the original quantities, and preserve study separation between gross grid supply and export."
+      inputs:
+        - "main/submeter sequence"
+        - "cause-specific airflow or demand by mode"
+        - schedule
+        - "beneficiary reservations and measured totals"
+      output: "annual attributable quantity by carrier and zone"
+      source_ids:
+        - dfe-school-estates
+        - jain-burntwood-2020
+        - ec-pef-2021
+    - id: whole_life_share
+      applies_to: "one asset cohort or distinct lifecycle phase"
+      rule: "Assign each cohort or nonoverlapping phase vector V by q = V × U_report / U_life. U_report is its driver assigned to the eligible programme in the reporting period. U_life is the sum of verified or justified quantities of that same driver across all life periods and all beneficiaries. Reconcile weights for all life periods, reserve, other-stage teaching, external beneficiaries and later reuse to sum to one, and all attributed vectors to V; keep documented future quantities visible. A zero, negative, nonfinite, physically inconsistent or unknown U_life blocks allocation. Check replacement dates, phase overlap and treatment once."
+      inputs:
+        - "original asset exchanges"
+        - "documented periods of service"
+        - "approved causal driver"
+        - "beneficiary schedule"
+        - "planned and actual repair/reuse/retirement"
+      output: "programme-period amounts per life-cycle exchange"
+      source_ids:
+        - dfe-school-estates
+        - jain-burntwood-2020
+        - ec-pef-2021
+    - id: charge_and_release_balance
+      applies_to: "direct releases and segregated discharges"
+      rule: "Compute charged refrigerant loss as initial charge plus additions less final charge, verified recovered mass and non-emitting transfers. Repair a negative or unverified balance. Link stationary combustion to species-specific measured or fuel-factor emissions without duplicating the supplier emissions. Use an evidenced water balance or measured sewer quantity, with separately handled chemical waste excluded."
+      inputs:
+        - "fixed equipment charges"
+        - "recovered stock"
+        - "assigned fuel and species data"
+        - "sewer or water evidence"
+      output: "direct emissions separately by species and actual waste exchange by route"
+      source_ids:
+        - dfe-school-estates
+        - jain-burntwood-2020
+        - ec-pef-2021
+    - id: normalise_subject_basket
+      applies_to: "all verified physical exchanges"
+      rule: "For each exchange, divide the attributed measured or evidenced quantity for the observation cycle by D for the same declared subject basket. Combine compatible subject-basket study groups by summing attributable physical quantities and delivered units before division, and report resulting subject weights. Do not use blind averages of separate subject intensities."
+      inputs:
+        - "eligible annual exchange quantities"
+        - "actual reference delivery and subject-mode shares"
+      output: "physical exchange quantity for the defined reference flow"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: subject_event_coverage
+      applies_to: "delivery and subject mix"
+      requirement: "Report observed coverage by subject and room, eligible mode, presence evidence and cancelled practical sessions. Separate timetable, observed delivery, actual attendance and assessment outcomes."
+      evidence: "timetable revision, class log, anonymized attendance audit and staged programme notes"
+    - id: technical_usage_coverage
+      applies_to: "equipment, extraction and standby"
+      requirement: "Confirm that recorded technology actually operated. Report which heat and ventilation loads are measured and which are modeled. Verify plausible power and airflow totals and real physical configurations."
+      evidence: "bills, submeter scope, log export, sample measurements and fault or intervention records"
+    - id: material_route_coverage
+      applies_to: "issued stock and residual material"
+      requirement: "Preserve any measured/warranted composition of procured materials and downstream treatments. Require a route evidence trail for laboratory residues and workshop capture. Verify a physical zero or record a gap as unmeasured."
+      evidence: "ingredient labels, machine project records, material returns and waste receiver tickets"
+    - id: phase_accounting
+      applies_to: "durable equipment, buildings and other lifetime assets"
+      requirement: "Check full service life coverage and stage boundaries for manufacture, installation, repairs, replacement and final treatment. Explain material exclusions and sensitivity to timing, variable occupancy and operating modes."
+      evidence: "complete asset list, evidence of life and availability, treatment and regional profile coverage"
+validation_rules:
+  - rule_id: verify_route_stage
+    applies_to: "education route"
+    rule: "Require verified national ISCED 2 correspondence or equivalent documented programme classification and broad subject intent. Verify scheduled science and workshop practice. Reject a stage inferred only from age or campus name, and refuse models with inseparable upper/lower stage or general/vocational use."
+    source_ids:
+      - un-cpc3-2025
+      - oecd-england-isced-2023
+      - dfe-key-stage-3
+      - wilmslow-ks3
+  - rule_id: verify_reference_delivery
+    applies_to: "pupil-minutes and subject mix"
+    rule: "Require a finite positive delivered total from consistent, unique, in-scope pupil intervals. Reject uncorroborated half-day attendance extrapolation, capacity, enrolment, duplicates, unresolved overlapping records and nonteaching periods. Require positive substantiated delivery in both practical science and design/technology within the programme period. If either is absent or unmeasured, withhold use as a complete model of this route. Confirm share sum one and identify differences from planned mix."
+    source_ids:
+      - dfe-attendance-2026
+      - wilmslow-attendance
+      - wilmslow-school-day
+      - wilmslow-ks3
+  - rule_id: verify_shared_drivers
+    applies_to: "specialist, general and idle allocation"
+    rule: "Reject missing beneficiaries or unresolved negative residuals, inconsistent units, nonpositive or nonfinite driver totals, overlaps between fuel/electric and contractor boundaries, or allocation based only on building enrolment. Confirm the observed mode controls and retain resources consumed for shortened or cancelled delivery."
+    source_ids:
+      - dfe-school-estates
+      - jain-burntwood-2020
+      - ec-pef-2021
+  - rule_id: verify_full_asset
+    applies_to: "re-used or shared asset cohorts"
+    rule: "Require evidenced service life and usage or capacity totals that account for all life intervals and beneficiaries. Reject extrapolated life or phases without evidence, double-counted replacement, common asset outputs with no assignment, or unreconciled final treatment."
+    source_ids:
+      - dfe-school-estates
+      - jain-burntwood-2020
+      - ec-pef-2021
+  - rule_id: verify_identified_exchange
+    applies_to: "physical product, residue and release pathways"
+    rule: "Require one identified flow and property per exchange. Validate matching physical identities, treatment, carrier and supplier boundaries. Reject double counting a retained material as waste, a laboratory discharge already transferred as collected waste, shared ventilation included in campus supply, or travel energy included in purchased service."
+    source_ids:
+      - dfe-school-estates
+      - wilmslow-visits
+      - ec-pef-2021
+  - rule_id: verify_comparability
+    applies_to: "data used downstream"
+    rule: "For comparisons require comparable subject and teaching mode mix, grades, in-person practical evidence, facility control and climate, full annual operating cycles and support scope. Declare differences and sensitivity. School learning outcomes or certified competencies are not inferred from the count of delivered units or the environmental result."
+    source_ids:
+      - dfe-key-stage-3
+      - wilmslow-ks3
+      - jain-burntwood-2020
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Foreground-derived inventory for a specified lower secondary general subject mix and mode profile"
+  allowed_use: "Model an equivalent campus-based general curriculum basket with disclosed actual lesson participation, practice share, building and service boundary"
+  excluded_use: "Vocational qualification delivery, primary, upper secondary, remote, community and out-of-hours educational services; generic pupil places; grading educational quality"
+  required_metadata: "ISCED mapping and route, campus, recorded groups, grade rotation, actual subject and mode vector, attendance and cancellation records, report period, included supports, utility controls, allocation matrices and asset scope"
+  required_quality_disclosure: "Covered periods and subject groups, modeled data and measurement gaps, inventory routes, higher/lower stage separation, jurisdiction, climate, operational and lifetime sensitivity and any extrapolation limits"
+  update_trigger: "Changes in curriculum stage, planned practical route, learner attendance records, subject hours, extraction or thermal systems, campus plans, outsourcing, stock and supplier scope"
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 500–501"
+    used_for: "General and vocational lower secondary subclass boundaries and adjacent level"
+  - id: "oecd-england-isced-2023"
+    type: "official_guidance"
+    reference: "[OECD Education GPS, UK England education system map](https://gpseducation.oecd.org/Content/MapOfEducationSystem/ENG/ENG_2011_EN.pdf), 2023 England diagram, p. 1"
+    used_for: "ISCED level 2 for England Key Stage 3, distinct from primary and upper secondary"
+  - id: "dfe-key-stage-3"
+    type: "official_guidance"
+    reference: "[Department for Education, The national curriculum: Key stage 3 and 4](https://www.gov.uk/national-curriculum/key-stage-3-and-4), Key stage 3"
+    used_for: "Broad subject requirements and adjacent Key Stage 4 distinction"
+  - id: "wilmslow-ks3"
+    type: "official_guidance"
+    reference: "[Wilmslow High School, Key Stage 3 Curriculum Overview](https://www.wilmslowhigh.com/formal-curriculum/key-stage-3-curriculum-overview/), Science and Design & Technology programme table"
+    used_for: "Actual provider subject sequence and practical rotation or material examples"
+  - id: "wilmslow-school-day"
+    type: "official_guidance"
+    reference: "[Wilmslow High School, Our School Day](https://www.wilmslowhigh.com/our-school-day/), timetable and separate lunch periods"
+    used_for: "Observed programme organization; timetable hours require actual delivery and attendance evidence"
+  - id: "wilmslow-attendance"
+    type: "official_guidance"
+    reference: "[Wilmslow High School, Attendance](https://www.wilmslowhigh.com/attendance/), arrival and leaving school procedure"
+    used_for: "Example of recorded absence and partial presence, without individual duration evidence"
+  - id: "dfe-attendance-2026"
+    type: "official_guidance"
+    reference: "[Department for Education, Working Together to Improve School Attendance](https://assets.publishing.service.gov.uk/media/6a4f9ec6a6586e258d371bd0/Working_together_to_improve_school_attendance_2026.pdf), July 2026, p. 81"
+    used_for: "Morning and afternoon statutory attendance records, which differ from lesson attendance"
+  - id: "dfe-school-estates"
+    type: "official_guidance"
+    reference: "[Department for Education, Good estate management for schools: Health and safety](https://www.gov.uk/guidance/good-estate-management-for-schools/health-and-safety), local exhaust ventilation in specialist rooms"
+    used_for: "Fume cupboards, workshop extraction and room service boundaries"
+  - id: "jain-burntwood-2020"
+    type: "literature"
+    reference: "[Jain et al., Building performance evaluation: Balancing energy and indoor environmental quality in a UK school building](https://doi.org/10.1177/0143624419897397), accepted manuscript PDF pp. 5–6 and 12"
+    used_for: "Measured science rooms, building systems and actual operation versus design energy case"
+  - id: "wilmslow-catering"
+    type: "official_guidance"
+    reference: "[Wilmslow High School, Catering and Menus](https://www.wilmslowhigh.com/catering-menus/), campus catering points"
+    used_for: "Actual supporting canteen and lunch arrangement. No standard portion or quantity is derived."
+  - id: "wilmslow-visits"
+    type: "official_guidance"
+    reference: "[Wilmslow High School, Educational Visits Key Information for Parents](https://www.wilmslowhigh.com/wp-content/uploads/2025/06/Educational-Visits-Key-Information-for-parents.pdf), p. 2, coach and minibus section"
+    used_for: "School-related coach or minibus transport, without representative vehicle quantities"
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§3.2.1, 4.4.4 and 4.5"
+    used_for: "Functional unit, documented capital relevance and physical allocation. Subject unit and lifetime ledger are PCR-specific choices."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b7f7761c321f073e10328647081d4b76641ac5772792ea5fe013aaec28b72064"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6806"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6806
+          line: 58
+          column: 1
+        end:
+          offset: 11087
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A school prepares a confirmed lower secondary general programme with departmental staff, subject timetable, subject rooms, equipment and booked practical rotations. |\n| starting_condition_role | Include resource preparation and use through classroom instruction, practical work and curriculum assessment, plus supporting facility, supply chain and downstream treatment. |\n| product_classification_scope | Regular school-campus ISCED 2 general teaching with a broad subject basket and scheduled practical science and general design/technology. |\n| recursive_input_rule | For a shared or externally provided eligible subject period, consolidate either the verified service inventory or its underlying activities once. Cross-check unique pupil lesson participation across sites and assign its minutes only in the consolidated service. |\n| upstream_dataset_requirement | Match physical carrier, material, device, supply chain and treatment profiles to actual place and period. Distinguish components already covered by a whole-asset or contractor inventory, and identify freight and energy held outside campus accounts. |\n| disclosure | Record curriculum level and orientation, observed subject mix, cancelled sessions, specialist room modes, material and destination identities, asset usage and evidence, imported or exported utility boundaries, and included or excluded school support. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `subjects_and_labs` | curriculum and practical rotations | Include subject planning, teacher and technician preparation, distribution or copying of learning materials, actual classroom and practical activity, marking, laboratory resets, machine cleaning and tank or filter servicing where used. Preserve materials and energy already consumed in an interrupted or cancelled practical even if no qualifying minutes are generated. | `dfe-key-stage-3`, `wilmslow-ks3`, `dfe-school-estates` |\n| `specialist_spaces` | environmental control and assets | Inventory actual general-zone operation and separately attribute laboratory extraction, preparatory room storage, workbench machine use, workshop local exhaust and make-up air, machine standby and wash-up. Include relevant manufacture, delivery, installation, upkeep, replacement and retirement of rooms, extraction systems and teaching equipment. Document evidence of relevance or any screening exclusion. | `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `separate_other_users` | shared campuses and routes | Subdivide school stages and general/vocational programmes using actual governance, rosters and teaching schedules before attributing shared resources. Retain unrelated entities in the allocation ledger, including after-hours clubs and external room users. Distinguish support to the eligible school day before and after lessons from lessons themselves. | `un-cpc3-2025`, `oecd-england-isced-2023`, `wilmslow-school-day`, `ec-pef-2021` |\n| `support_boundaries` | catering and school-managed journeys | Include attributable support for school-day meals, practical food lessons, and school-arranged regular or curriculum trip transport. Differentiate teaching food from cafeteria food. Include actual preparation, vehicle journey stages and catering waste. Treat independently arranged pupil journeys, household food production and ordinary employee commuting as outside this product boundary. Record site handling of pupil-brought food. | `wilmslow-ks3`, `wilmslow-catering`, `wilmslow-visits`, `ec-pef-2021` |\n| `practical_residues` | instructional exchanges and final routes | Follow returned stock, reusable apparatus, retained pupil project products, sorted offcuts, captured dust, spent solutions and cafeteria residues to distinct destinations. Offcuts and projects going home remain attributable to the teaching activity unless independently supplying a verified co-product. Record direct releases at their real point of emission, and link collected material to its separate treatment. Select a sewer discharge only with route-specific authorization and identity evidence. | `wilmslow-ks3`, `dfe-school-estates`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 180
+              line: 8
+              column: 1
+            end:
+              offset: 225
+              line: 8
+              column: 46
+          text: "# Lower secondary education services, general"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6806
+              line: 58
+              column: 1
+            end:
+              offset: 6827
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_38675"
+      family: "allocation"
+      span:
+        start:
+          offset: 38675
+          line: 681
+          column: 1
+        end:
+          offset: 42491
+          line: 692
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `room_and_batch` | directly attributable teaching exchanges | Assign curriculum stock issues, pupil-project material, assessment copies and lesson prep to the actual subject group or documented intended group where the batch was prepared but not taught. Account for shared prep batches with weighed issues or returned material. Record consumable contributions to both practical and theory without multiplying them by the number of pupil hours. | `wilmslow-ks3`, `ec-pef-2021` |\n| `specialist_loads` | variable campus heat, lighting and extraction | First separate physical submeters and dedicated loads. Reconcile remaining pumps, fans, fume cupboards and heat to whole-zone or campus supply. Allocate machine and extract electricity by logged operating modes and metered or verified load by mode. For make-up air heating or cooling, use measured air volume and matched temperature or enthalpy difference where necessary. Normal occupancy alone is not a proxy for specialist ventilation. | `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `banked_baseload` | shared service kept available during nonteaching time | Assign controls, storage, standby extract, security and frost protection to the served zones and retained beneficiary capacity. If a separately maintained zone supports multiple programme stages or an after-hours user, identify beneficiary reservations in the same period before dividing that metered residual. Account for preparation, cleanup and cancellations even with low attendance, using the booked purpose unless measured physical evidence assigns them elsewhere. | `wilmslow-school-day`, `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `asset_use_and_wear` | specialist equipment, fixtures and buildings | Establish each asset cohort's complete lifecycle exchange amounts, time boundaries and all beneficiaries for its expected useful life. For wear-limited machines use verified effective machine cycles or runtime by mode and assign maintenance-causing checks where evidenced. For room fit-out, building fabric and kept-ready cabinets use occupied and reserved service-area/time data appropriate to the asset. Use one consistent driver within each cohort or coverage phase, track reuse and other users, and assign retained capacity during idle periods to its beneficiaries. Re-evaluate remaining use and retirements on evidence and reconcile to the whole-life cohort. | `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `separate_food_and_travel` | mixed catering and pupil travel | Allocate kitchen supplies by direct batch, equivalent served portion or verified physical preparation workload. Partition journeys using actual pupil passenger-distance by segment for mixed service or verified exclusive group booking, plus the associated empty operation. Separately identify curricular trips and journeys serving excluded activities. Do not attribute service based on assessed grades, school charges or nominal places. | `wilmslow-catering`, `wilmslow-visits`, `ec-pef-2021` |\n| `material_exits` | outputs other than attended curriculum delivery | Count reusable workpieces and unused material on store return, and reduce net consumption only by the verified reusable return. Do not count student projects as an independent product simply because the student can take them home. Disclose measured output, actual downstream use and grade allocation if a separately supplied product exists. Subdivide any power export and use gross grid supply, assigning shared export generation equipment by verified lifetime physical output. No substituted-material or avoided-electricity credit is permitted here. | `wilmslow-ks3`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 180
+              line: 8
+              column: 1
+            end:
+              offset: 225
+              line: 8
+              column: 46
+          text: "# Lower secondary education services, general"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 38675
+              line: 681
+              column: 1
+            end:
+              offset: 38715
+              line: 681
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_57266"
+      family: "validation"
+      span:
+        start:
+          offset: 57266
+          line: 729
+          column: 1
+        end:
+          offset: 60269
+          line: 740
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_route_stage` | education route | Require verified national ISCED 2 correspondence or equivalent documented programme classification and broad subject intent. Verify scheduled science and workshop practice. Reject a stage inferred only from age or campus name, and refuse models with inseparable upper/lower stage or general/vocational use. | `un-cpc3-2025`, `oecd-england-isced-2023`, `dfe-key-stage-3`, `wilmslow-ks3` |\n| `verify_reference_delivery` | pupil-minutes and subject mix | Require a finite positive delivered total from consistent, unique, in-scope pupil intervals. Reject uncorroborated half-day attendance extrapolation, capacity, enrolment, duplicates, unresolved overlapping records and nonteaching periods. Require positive substantiated delivery in both practical science and design/technology within the programme period. If either is absent or unmeasured, withhold use as a complete model of this route. Confirm share sum one and identify differences from planned mix. | `dfe-attendance-2026`, `wilmslow-attendance`, `wilmslow-school-day`, `wilmslow-ks3` |\n| `verify_shared_drivers` | specialist, general and idle allocation | Reject missing beneficiaries or unresolved negative residuals, inconsistent units, nonpositive or nonfinite driver totals, overlaps between fuel/electric and contractor boundaries, or allocation based only on building enrolment. Confirm the observed mode controls and retain resources consumed for shortened or cancelled delivery. | `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `verify_full_asset` | re-used or shared asset cohorts | Require evidenced service life and usage or capacity totals that account for all life intervals and beneficiaries. Reject extrapolated life or phases without evidence, double-counted replacement, common asset outputs with no assignment, or unreconciled final treatment. | `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `verify_identified_exchange` | physical product, residue and release pathways | Require one identified flow and property per exchange. Validate matching physical identities, treatment, carrier and supplier boundaries. Reject double counting a retained material as waste, a laboratory discharge already transferred as collected waste, shared ventilation included in campus supply, or travel energy included in purchased service. | `dfe-school-estates`, `wilmslow-visits`, `ec-pef-2021` |\n| `verify_comparability` | data used downstream | For comparisons require comparable subject and teaching mode mix, grades, in-person practical evidence, facility control and climate, full annual operating cycles and support scope. Declare differences and sensitivity. School learning outcomes or certified competencies are not inferred from the count of delivered units or the environmental result. | `dfe-key-stage-3`, `wilmslow-ks3`, `jain-burntwood-2020`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 180
+              line: 8
+              column: 1
+            end:
+              offset: 225
+              line: 8
+              column: 46
+          text: "# Lower secondary education services, general"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 57266
+              line: 729
+              column: 1
+            end:
+              offset: 57288
+              line: 729
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "subjects_and_labs"
+      identity_kind: "explicit"
+      unit_id: "normative_6806"
+      source_span:
+        start:
+          offset: 8377
+          line: 73
+          column: 1
+        end:
+          offset: 8866
+          line: 73
+          column: 490
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "specialist_spaces"
+      identity_kind: "explicit"
+      unit_id: "normative_6806"
+      source_span:
+        start:
+          offset: 8867
+          line: 74
+          column: 1
+        end:
+          offset: 9395
+          line: 74
+          column: 529
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "separate_other_users"
+      identity_kind: "explicit"
+      unit_id: "normative_6806"
+      source_span:
+        start:
+          offset: 9396
+          line: 75
+          column: 1
+        end:
+          offset: 9888
+          line: 75
+          column: 493
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "support_boundaries"
+      identity_kind: "explicit"
+      unit_id: "normative_6806"
+      source_span:
+        start:
+          offset: 9889
+          line: 76
+          column: 1
+        end:
+          offset: 10460
+          line: 76
+          column: 572
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "practical_residues"
+      identity_kind: "explicit"
+      unit_id: "normative_6806"
+      source_span:
+        start:
+          offset: 10461
+          line: 77
+          column: 1
+        end:
+          offset: 11085
+          line: 77
+          column: 625
+    - pointer: "/allocation_rules/0"
+      rule_id: "room_and_batch"
+      identity_kind: "explicit"
+      unit_id: "normative_38675"
+      source_span:
+        start:
+          offset: 38788
+          line: 685
+          column: 1
+        end:
+          offset: 39267
+          line: 685
+          column: 480
+    - pointer: "/allocation_rules/1"
+      rule_id: "specialist_loads"
+      identity_kind: "explicit"
+      unit_id: "normative_38675"
+      source_span:
+        start:
+          offset: 39268
+          line: 686
+          column: 1
+        end:
+          offset: 39840
+          line: 686
+          column: 573
+    - pointer: "/allocation_rules/2"
+      rule_id: "banked_baseload"
+      identity_kind: "explicit"
+      unit_id: "normative_38675"
+      source_span:
+        start:
+          offset: 39841
+          line: 687
+          column: 1
+        end:
+          offset: 40475
+          line: 687
+          column: 635
+    - pointer: "/allocation_rules/3"
+      rule_id: "asset_use_and_wear"
+      identity_kind: "explicit"
+      unit_id: "normative_38675"
+      source_span:
+        start:
+          offset: 40476
+          line: 688
+          column: 1
+        end:
+          offset: 41274
+          line: 688
+          column: 799
+    - pointer: "/allocation_rules/4"
+      rule_id: "separate_food_and_travel"
+      identity_kind: "explicit"
+      unit_id: "normative_38675"
+      source_span:
+        start:
+          offset: 41275
+          line: 689
+          column: 1
+        end:
+          offset: 41833
+          line: 689
+          column: 559
+    - pointer: "/allocation_rules/5"
+      rule_id: "material_exits"
+      identity_kind: "explicit"
+      unit_id: "normative_38675"
+      source_span:
+        start:
+          offset: 41834
+          line: 690
+          column: 1
+        end:
+          offset: 42489
+          line: 690
+          column: 656
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_route_stage"
+      identity_kind: "explicit"
+      unit_id: "normative_57266"
+      source_span:
+        start:
+          offset: 57361
+          line: 733
+          column: 1
+        end:
+          offset: 57791
+          line: 733
+          column: 431
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_reference_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_57266"
+      source_span:
+        start:
+          offset: 57792
+          line: 734
+          column: 1
+        end:
+          offset: 58447
+          line: 734
+          column: 656
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_shared_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_57266"
+      source_span:
+        start:
+          offset: 58448
+          line: 735
+          column: 1
+        end:
+          offset: 58911
+          line: 735
+          column: 464
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_full_asset"
+      identity_kind: "explicit"
+      unit_id: "normative_57266"
+      source_span:
+        start:
+          offset: 58912
+          line: 736
+          column: 1
+        end:
+          offset: 59302
+          line: 736
+          column: 391
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_identified_exchange"
+      identity_kind: "explicit"
+      unit_id: "normative_57266"
+      source_span:
+        start:
+          offset: 59303
+          line: 737
+          column: 1
+        end:
+          offset: 59791
+          line: 737
+          column: 489
+    - pointer: "/validation_rules/5"
+      rule_id: "verify_comparability"
+      identity_kind: "explicit"
+      unit_id: "normative_57266"
+      source_span:
+        start:
+          offset: 59792
+          line: 738
+          column: 1
+        end:
+          offset: 60267
+          line: 738
+          column: 476
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6806"
+      source_span:
+        start:
+          offset: 6806
+          line: 58
+          column: 1
+        end:
+          offset: 6827
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6806"
+      source_span:
+        start:
+          offset: 6855
+          line: 62
+          column: 1
+        end:
+          offset: 8304
+          line: 69
+          column: 268
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_38675"
+      source_span:
+        start:
+          offset: 38675
+          line: 681
+          column: 1
+        end:
+          offset: 38715
+          line: 681
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_57266"
+      source_span:
+        start:
+          offset: 57266
+          line: 729
+          column: 1
+        end:
+          offset: 57288
+          line: 729
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b7f7761c321f073e10328647081d4b76641ac5772792ea5fe013aaec28b72064"
+  generated_content_sha256: "sha256:c18e091f270252e03a700ce7af7efa28dea96918f0cc8534634724442971bb1c"

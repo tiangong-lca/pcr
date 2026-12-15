@@ -1,10 +1,895 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "44730"
-  title: "Revolvers, pistols, other firearms and similar devices; other arms"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.metal-products-machinery-and-equipment.special-purpose-machinery.revolvers-pistols-other-firearms-and-similar-devices-other-arms"
+  classification_refs: "CPC 3.0 44730, narrower. Require a preassigned HS 2022 heading within the scope documented in unsd-cpc. Keep 9302, 9303 and 9304 in distinct accounts."
+  covered_products: "New complete goods produced on own account and released as finished inventory under one documented family, with no ammunition or energetic contents in the delivered scope"
+  excluded_products: "Other classes including 44720, separately supplied parts, ammunition, mixed bundles, unfinished or used goods, reconditioned goods, resale, repacking and contract processing sold as a service"
+  representative_product: "The mass-weighted mix of eligible lots at first release to the producer's finished stock"
+  production_route: "Own-account manufacturing at the declared plant, with separately recorded outside services, plant utilities and any pre-release packaging"
+  market_state: "Complete new goods ready for sale at the producer gate, whether dispatched or retained in stock"
+functional_unit:
+  what: "Supply of the declared finished production mix at the factory gate"
+  how_much: "1 kg of net accepted output"
+  how_well: "Released to saleable stock with matching classification, ownership, weighing and acceptance records"
+  how_long_or_cycle: "One first release within the declared production period, without a service-life assumption"
+  reference_flow_link: "finished_mix"
+system_boundary:
+  rules:
+    - rule_id: eligible_lots
+      applies_to: "production account"
+      rule: "Match each coded lot to proof of ownership, declared delivery state and signed first release. Resolve incompatible headings or mixed sales records before inclusion. Separate current output, sales, returns and subcontract fees."
+      source_ids:
+        - unsd-cpc
+        - prodcom
+    - rule_id: plant_scope
+      applies_to: "site inventory"
+      rule: "Include actual input consumption, production losses, rejects, rework, direct releases, on-site treatment, attributable shared services and packaging applied before first release. Carry opening work into the matched lots and defer closing work with its burdens."
+      source_ids:
+        - ilcd
+    - rule_id: external_scope
+      applies_to: "outside the gate"
+      rule: "Disclose capital goods, upstream supply, external treatment, post-release storage, subsequent packing, distribution, use and end of life outside this foreground. Preserve the exchanges crossing the gate. No cradle-to-gate claim follows from the foreground alone."
+      source_ids:
+        - ilcd
+    - rule_id: complete_register
+      applies_to: "inventory coverage"
+      rule: "Populate a separate exchange for every actual material, fuel, utility, service, waste and emitted substance by medium, including exchanges absent from the cards below. Keep independently reviewable source inventories where public data must be aggregated. Withheld and unverified flows remain gaps."
+      source_ids:
+        - ilcd
+boundary_abstraction:
+  declared_starting_condition: "Plant receipts and opening stocks of inputs and work in progress with their associated inventories"
+  starting_condition_role: "Gate-to-gate foreground from receipt through first transfer to saleable stock"
+  product_classification_scope: "Require independent CPC 3.0 44730 documentation for one family of new, complete own-account goods, first released at one plant in one period with measured net mass. Exclude other classes including 44720, separate parts, ammunition or energetic contents, mixed bundles, unfinished, used or reconditioned goods, resale, repacking and processing services."
+  recursive_input_rule: "Segregate finished purchases, returns and transfers from new output. Do not link this mix to itself. Trace outside work once at the supplier boundary and cancel matched internal transfers."
+  upstream_dataset_requirement: "For an extended system match each actual purchase, utility, transport leg, contracted service and waste destination to a reviewed provider inventory with compatible scope, place, period and units. Reconcile overlaps before linking."
+  disclosure: "Report gate, period cut-offs, inventory coverage, excluded stages, confidential evidence available for review, gaps and sensitivity to uncertain shares."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Revolvers, pistols, other firearms and similar devices, other arms"
+    uuid: "04306d03-5db2-4bcb-8c2d-1ec0fa152737"
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "preassigned classification and edition"
+    - "single family and evidence reference"
+    - "plant and period"
+    - "producer ownership"
+    - "complete new delivery state"
+    - "anonymized lot and first-release records"
+    - "gross and tare readings or direct net weighing with documented exclusions"
+    - "net eligible kg"
+    - "stock reconciliation"
+    - "outsourced scope"
+    - "packaging at release"
+    - "utility and waste boundaries"
+    - "allocation drivers"
+    - "omitted or restricted records"
+reference_flows:
+  []
+measurement_rules:
+  - id: release_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Sum positive net weights of eligible lots from calibrated readings. Subtract measured packaging, carriers and other tare exactly once from gross weight. Keep direct net readings unchanged. Reject catalogue weights, counts, revenue and gross shipment weight as denominators."
+  - id: electricity_basis
+    applies_to: "site_power"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Convert metered kWh to MJ once using nist-si. Record supply and voltage separately. This energy property does not imply a fuel input."
+  - id: water_basis
+    applies_to: "water accounts"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Reconcile water on a mass basis. Keep the wastewater transfer in its native m3. For a volume V use measured stream density and, for contained water, the measured water mass fraction. Retain sampling conditions and uncertainty."
+process_map:
+  - id: plant
+    name: "Plant production and environmental accounts"
+    inclusion: "required"
+    inclusion_condition: "All eligible lots"
+    role: "Attributed production inventory"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: packing
+    name: "Packaging before release"
+    inclusion: "conditional"
+    inclusion_condition: "Packaging applied before first release"
+    role: "Packaging inputs and on-site losses"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: release
+    name: "Finished stock acceptance"
+    inclusion: "required"
+    inclusion_condition: "Every first release"
+    role: "Sole reference output"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: plant
+    label: "Plant production and environmental accounts"
+    inputs:
+      product:
+        - row_id: site_power
+          role: "Electricity supplied at the point of use"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Metered AC supplied to the covered plant activities, including pre-release packing. Subtract overlapping submeters before allocating the residual."
+          amount:
+            expression: "Attributed electrical energy divided by accepted net mass"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ilcd
+                - nist-si
+            ranges: []
+        - row_id: tap_supply
+          role: "Purchased tap water"
+          name: "Tap water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record metered purchased tap water only. Reconcile supply with on-site stocks and separately recorded water sources. Exclude recirculation from purchases."
+          amount:
+            expression: "Attributed mass of fresh tap water divided by accepted net mass"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ilcd
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: liquid_transfer
+          role: "Wastewater sent off site"
+          name: "Wastewater"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "d2d44ce1-c0f4-461d-9413-f4b33e0d200f"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Use for one metered transfer with generic wastewater identity at the plant. Document composition, receiver and treatment separately. Split distinct streams and direct environmental discharges."
+          amount:
+            expression: "Attributed volume sent to the documented receiver divided by accepted net mass"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ilcd
+            ranges: []
+      elementary:
+        - row_id: air_water
+          role: "Water vapour emitted to air"
+          name: "water vapour"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac04-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for substantiated vapour emissions to unspecified air. Record a measured release or a validated evaporation balance. Unexplained water loss cannot be assigned to evaporation."
+          amount:
+            expression: "Attributed mass released to air divided by accepted net mass"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ilcd
+            ranges: []
+  - id: packing
+    label: "Packaging before release"
+    inputs:
+      product:
+        - row_id: board_in
+          role: "Corrugated board supplied for packaging"
+          name: "Corrugated cardboard"
+          flow_type: "product"
+          flow_ref:
+            uuid: "8bde297e-98df-463f-bcb4-0db52bf6e0b5"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Apply only to purchased multilayer board with recycled content, type C, E or F and at least 80% fibre as qualified by this flow. A purchased finished box needs its own record."
+          amount:
+            expression: "Net board consumption including on-site losses divided by accepted net mass"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - ilcd
+            ranges: []
+        - row_id: film_in
+          role: "Low-density polyethylene packaging film"
+          name: "Low-density polyethylene foil (PE-LD)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "2cecd3a7-d90e-44b4-aec5-1d9dfb907477"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record actual issues of conventional PE-LD film less unused returns. Keep other polymers separate."
+          amount:
+            expression: "Net film consumption including on-site losses divided by accepted net mass"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - ilcd
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: board_waste
+          role: "Discarded cardboard at the plant"
+          name: "Packaging waste, cardboard"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "72270223-04b1-4986-a546-94e5a0821317"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Weigh segregated pre-release packaging scrap. Trace custody through the waste store to the receiver. No default waste fraction applies."
+          amount:
+            expression: "Attributed cardboard waste generated divided by accepted net mass"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - ilcd
+            ranges: []
+        - row_id: film_waste
+          role: "Discarded film at the plant"
+          name: "Packaging waste, plastic"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "1cc18dac-e06b-424b-98af-b4d25043db56"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Limit this plant waste record to the separately weighed PE-LD packaging stream. Record its polymer and actual destination. Exclude packaging leaving with saleable goods."
+          amount:
+            expression: "Attributed film waste generated divided by accepted net mass"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - ilcd
+            ranges: []
+      elementary:
+        []
+  - id: release
+    label: "Finished stock acceptance"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: finished_mix
+          role: "Accepted net output"
+          name: "Revolvers, pistols, other firearms and similar devices, other arms"
+          flow_type: "product"
+          flow_ref:
+            uuid: "04306d03-5db2-4bcb-8c2d-1ec0fa152737"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Credit each eligible lot at first release only. Reconcile it to stock entries, including goods still unsold."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_release
+              source_ids:
+                - ilcd
+                - prodcom
+                - unsd-cpc
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: split_first
+    applies_to: "shared accounts"
+    rule: "Subtract each disjoint dedicated reading once from the same total. Reject a negative residual R. At R = 0 keep dedicated amounts only, without division. For R > 0 allocate R × dᵢ / Σd using documented nonnegative physical drivers for every user, including excluded lines. Require a positive sum, shares summing to one, reconciliation to R and a sensitivity check. Keep unsupported splits unresolved."
+    source_ids:
+      - ilcd
+  - rule_id: rejects
+    applies_to: "rejects and recirculation"
+    rule: "Retain attributable loss and rework burdens with the eligible production. Cancel internal loops in the external balance while retaining their resource use. A returned or re-entered lot generates no new output."
+    source_ids:
+      - ilcd
+  - rule_id: joint_outputs
+    applies_to: "residual materials"
+    rule: "Keep waste handling separate from co-product allocation. Require receiver evidence and a documented product function for co-product status. Subdivide first, justify remaining physical causality by exchange and test sensitivity. No automatic credit for recovery or resale. Allocation shares never replace physical quantities."
+    source_ids:
+      - ilcd
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_release
+      process_id: "release"
+      flow_role: "reference_product"
+      record_type: "finished stock ledger"
+      raw_fields: "lot key, classification edition and heading, ownership, delivery state, first release date, gross and tare or direct net readings, exclusions, returns, transfers, dispatches, write-offs, opening and closing stock"
+      collection_method: "Match signed release and calibrated lot weights to stock entries. Deduplicate reversals and repeat entries."
+      unit: "kg"
+      frequency: "each release and movement"
+      temporal_coverage: "full reporting period with opening and closing cut-offs"
+      site_scope: "producer's finished stock"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "dated classification, producer declaration, scale checks and signed reconciliation"
+    - protocol_id: cp_register
+      process_id: "plant"
+      flow_role: "inventory"
+      record_type: "environmental register"
+      raw_fields: "lot link, flow, direction, period, supplier or receiver, quantities, stock changes, losses, work in progress, emissions medium, meter scope, shared drivers"
+      collection_method: "Reconcile physical ledgers and supplier inventories to monitoring and transfer records. Track each exchange separately."
+      unit: "native unit of each exchange"
+      frequency: "each receipt, issue or release and period close"
+      temporal_coverage: "all current-period activity for the same family, including closing work in progress, with separate opening and closing carry records"
+      site_scope: "producer and contracted interfaces"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "audited register, provider boundaries, waste tickets and monitoring coverage"
+    - protocol_id: cp_power
+      process_id: "plant"
+      flow_role: "inventory"
+      record_type: "electricity account"
+      raw_fields: "meter ID, supply, voltage, start and end readings, multiplier, on-site generation, export, submeter coverage and drivers"
+      collection_method: "Reconcile interval data and invoices. Distinguish self-supply and its inputs from purchased electricity."
+      unit: "kWh converted to MJ"
+      frequency: "each meter interval"
+      temporal_coverage: "production period including attributable downtime"
+      site_scope: "plant and pre-release packing"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, meter hierarchy and supply balance"
+    - protocol_id: cp_water
+      process_id: "plant"
+      flow_role: "inventory"
+      record_type: "water ledger"
+      raw_fields: "intake by source, outfall volume, density, water fraction, receiver, stocks, reuse, vapour, sampling dates and medium"
+      collection_method: "Match meters to sampled streams and receiver records. Check independent evaporation evidence and account for retained water."
+      unit: "kg for water, m3 for wastewater, kg/m3 for density"
+      frequency: "each interval and transfer"
+      temporal_coverage: "matched production and monitoring periods"
+      site_scope: "site water boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "meter checks, analyses, measurement uncertainty and destination records"
+    - protocol_id: cp_pack
+      process_id: "packing"
+      flow_role: "inventory"
+      record_type: "packaging ledger"
+      raw_fields: "material, specification, purchases, issues, unused returns, opening and closing balances, tare, scrap, receiver and lot key"
+      collection_method: "Weigh by material and reconcile issues to packaging applied at first release (including unsold stock) and waste records."
+      unit: "kg"
+      frequency: "each issue, return and waste movement"
+      temporal_coverage: "through first release with waste stock cut-off"
+      site_scope: "on-site packing"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "material declarations, scale logs and transfer tickets"
+  calculation_rules:
+    - id: net_output
+      applies_to: "finished_mix"
+      rule: "D = sum of eligible first-release net kg. Check opening finished stock + D + returns + other receipts = closing finished stock + dispatches + write-offs + other withdrawals. Keep movement classes mutually exclusive."
+      inputs:
+        - cp_release
+      output: "positive D in kg"
+      source_ids:
+        - prodcom
+        - ilcd
+    - id: period_match
+      applies_to: "plant register"
+      rule: "Choose one basis per exchange. On the period ledger take opening carry + all current family activity including work still open − closing carry. With a fully matched lot ledger use released-lot totals already including the relevant opening carry and excluding closing work directly. Never apply the bridge twice. Trace rejects to affected production and reconcile successive periods."
+      inputs:
+        - cp_register
+        - cp_release
+      output: "matched exchange totals"
+      source_ids:
+        - ilcd
+    - id: power_mj
+      applies_to: "site_power"
+      rule: "Multiply attributed kWh by 3.6. Count internally generated electricity as an internal transfer when generation inputs and emissions are included."
+      inputs:
+        - cp_power
+      output: "electrical energy in MJ"
+      source_ids:
+        - nist-si
+    - id: water_closure
+      applies_to: "water accounts"
+      rule: "For each transferred stream, contained water kg = V in m3 × density in kg/m3 × water mass fraction. Reconcile opening water and external inflows with closing water, transfers, direct releases, vapour and retained water without overlapping terms."
+      inputs:
+        - cp_water
+      output: "water balance in kg"
+      source_ids:
+        - ilcd
+    - id: pack_closure
+      applies_to: "packing"
+      rule: "Net issues = gross issues − unused returns. Consumption = opening stock at the packing station + net issues − closing stock there. Reconcile consumed mass to applied packaging and losses. Waste generated = transfers + closing waste − opening waste for an isolated waste store with no other movements. Account separately for every other movement."
+      inputs:
+        - cp_pack
+      output: "kg by material and destination"
+      source_ids:
+        - ilcd
+    - id: mix_intensity
+      applies_to: "all inventory rows"
+      rule: "Use cp_pack only when packing applies. Divide each matched exchange total by D once. For the reference output D / D = 1. Sum period totals before division. Never average unweighted lot intensities."
+      inputs:
+        - cp_release
+        - cp_register
+        - cp_power
+        - cp_water
+        - cp_pack
+      output: "amounts per 1 kg reference flow"
+      source_ids:
+        - ilcd
+  data_quality_requirements:
+    - id: population
+      applies_to: "production mix"
+      requirement: "Reconcile the full eligible release population by period and heading. Record missing lots and unmatched stock movements. A sale or an invoice cannot establish current production."
+      evidence: "release, ownership and movement ledgers"
+    - id: balance
+      applies_to: "plant"
+      requirement: "For each material reconcile opening stocks and receipts to closing stocks, quantity in output, other destinations, waste and releases using consistent constituents and states. Include work in progress once. Record measurement uncertainty and investigate unexplained residuals before reporting."
+      evidence: "independent physical balances and calibration records"
+    - id: traceability
+      applies_to: "all exchanges"
+      requirement: "Distinguish measured, calculated, missing and evidenced absent values. Preserve the original unit, route, time coverage and conversion. Verify confidential inputs through an independent review of underlying records."
+      evidence: "dated source register, sampling records and review scope"
+validation_rules:
+  - rule_id: check_scope
+    applies_to: "eligibility"
+    rule: "Reject an unclassified, mixed-heading, service-only or unverified delivery population. Check that eligible unsold lots are included and dispatches from prior production, external purchases and returns do not increase D."
+    source_ids:
+      - unsd-cpc
+      - prodcom
+  - rule_id: check_mass
+    applies_to: "finished_mix"
+    rule: "Require a unique output link, positive measured D, documented tare or verified direct net weight, stock reconciliation and exactly 1 kg after normalization. Reject duplicate releases, nonfinite amounts and division by counts."
+    source_ids:
+      - ilcd
+  - rule_id: check_register
+    applies_to: "plant and packing"
+    rule: "Verify complete atomic inputs, outputs, losses, waste receivers and direct emissions against site records. Check packaging outside net weight, water and material closure, meter overlap, allocation totals and carryover. An unsupported zero, unresolved discrepancy or inaccessible required inventory blocks a complete result. Reject negative residuals even if allocations sum to the meter total. Verify dedicated amounts alone at zero residual and driver coverage for positive residuals."
+    source_ids:
+      - ilcd
+  - rule_id: check_links
+    applies_to: "exchange records"
+    rule: "Verify each flow's actual state, property, unit, destination and protocol. Check kWh conversion once and ensure a waste transfer is never repeated as a direct emission. Report excluded external stages and prevent double counting linked services."
+    source_ids:
+      - nist-si
+      - ilcd
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset after inventory completion and review"
+  downstream_use: "Plant production contribution to a separately scoped product system"
+  allowed_use: "Environmental accounting for a matching statistical family, plant mix, period and release boundary"
+  excluded_use: "Product classification, individual performance comparisons, sector-wide factors, standalone cradle-to-gate claims or later lifecycle stages"
+  required_metadata: "Reference qualifiers, gate, coverage period, net mass, eligible lots, stock movements, provider boundaries, packaging and allocation basis"
+  required_quality_disclosure: "Source coverage, measurements, uncertainty, residuals, sensitivity, independent review of restricted data, omissions and unresolved links"
+  update_trigger: "Change in classification, producer ownership, family mix, site, gate, suppliers, metering, packaging, waste destination or allocation method"
+data_sources:
+  - id: "unsd-cpc"
+    type: "official_guidance"
+    reference: "[UNSD, Central Product Classification 3.0, October 2026 pre-edited white cover](https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf), PDF p. 508, subclass 44730"
+    used_for: "Statistical scope only. Actual lot classification and release require separate records."
+  - id: "prodcom"
+    type: "official_guidance"
+    reference: "[Eurostat, Prodcom information on data](https://ec.europa.eu/eurostat/en/web/prodcom/information-data), Available variables, retrieved 2026-12-12"
+    used_for: "Distinction between actual, sold and subcontracted production. The eligible denominator and stock check are specific to this PCR."
+  - id: "ilcd"
+    type: "official_guidance"
+    reference: "[European Commission JRC, ILCD Handbook, General guide for LCA, Detailed guidance, first edition, 2010](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf), sections 7.4.2.6, 7.4.2.9–11, 7.9.2–3"
+    used_for: "Reference quantity, scaling, confidential review, consistency, subdivision and physical causality. The foreground gates, balances and evidence requirements implement these principles for this account. No site factors adopted."
+  - id: "nist-si"
+    type: "official_guidance"
+    reference: "[NIST SP 811, Guide to the SI, Appendix B.9](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9), Energy, kilowatt hour to megajoule, snapshot 2026-12-03"
+    used_for: "Exact energy conversion only."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:fc3586a0531d3a2ca5eed3f37d80b08dafa5706cbc7372950aebbf249ccc3bda"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4940"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4940
+          line: 57
+          column: 1
+        end:
+          offset: 7645
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Plant receipts and opening stocks of inputs and work in progress with their associated inventories |\n| starting_condition_role | Gate-to-gate foreground from receipt through first transfer to saleable stock |\n| product_classification_scope | Require independent CPC 3.0 44730 documentation for one family of new, complete own-account goods, first released at one plant in one period with measured net mass. Exclude other classes including 44720, separate parts, ammunition or energetic contents, mixed bundles, unfinished, used or reconditioned goods, resale, repacking and processing services. |\n| recursive_input_rule | Segregate finished purchases, returns and transfers from new output. Do not link this mix to itself. Trace outside work once at the supplier boundary and cancel matched internal transfers. |\n| upstream_dataset_requirement | For an extended system match each actual purchase, utility, transport leg, contracted service and waste destination to a reviewed provider inventory with compatible scope, place, period and units. Reconcile overlaps before linking. |\n| disclosure | Report gate, period cut-offs, inventory coverage, excluded stages, confidential evidence available for review, gaps and sensitivity to uncertain shares. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `eligible_lots` | production account | Match each coded lot to proof of ownership, declared delivery state and signed first release. Resolve incompatible headings or mixed sales records before inclusion. Separate current output, sales, returns and subcontract fees. | `unsd-cpc`, `prodcom` |\n| `plant_scope` | site inventory | Include actual input consumption, production losses, rejects, rework, direct releases, on-site treatment, attributable shared services and packaging applied before first release. Carry opening work into the matched lots and defer closing work with its burdens. | `ilcd` |\n| `external_scope` | outside the gate | Disclose capital goods, upstream supply, external treatment, post-release storage, subsequent packing, distribution, use and end of life outside this foreground. Preserve the exchanges crossing the gate. No cradle-to-gate claim follows from the foreground alone. | `ilcd` |\n| `complete_register` | inventory coverage | Populate a separate exchange for every actual material, fuel, utility, service, waste and emitted substance by medium, including exchanges absent from the cards below. Keep independently reviewable source inventories where public data must be aggregated. Withheld and unverified flows remain gaps. | `ilcd` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 76
+          text: "# Factory-gate environmental inventory for finished firearms and other arms"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4940
+              line: 57
+              column: 1
+            end:
+              offset: 4961
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15107"
+      family: "allocation"
+      span:
+        start:
+          offset: 15107
+          line: 252
+          column: 1
+        end:
+          offset: 16308
+          line: 260
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `split_first` | shared accounts | Subtract each disjoint dedicated reading once from the same total. Reject a negative residual R. At R = 0 keep dedicated amounts only, without division. For R > 0 allocate R × dᵢ / Σd using documented nonnegative physical drivers for every user, including excluded lines. Require a positive sum, shares summing to one, reconciliation to R and a sensitivity check. Keep unsupported splits unresolved. | `ilcd` |\n| `rejects` | rejects and recirculation | Retain attributable loss and rework burdens with the eligible production. Cancel internal loops in the external balance while retaining their resource use. A returned or re-entered lot generates no new output. | `ilcd` |\n| `joint_outputs` | residual materials | Keep waste handling separate from co-product allocation. Require receiver evidence and a documented product function for co-product status. Subdivide first, justify remaining physical causality by exchange and test sensitivity. No automatic credit for recovery or resale. Allocation shares never replace physical quantities. | `ilcd` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 76
+          text: "# Factory-gate environmental inventory for finished firearms and other arms"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15107
+              line: 252
+              column: 1
+            end:
+              offset: 15147
+              line: 252
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22828"
+      family: "validation"
+      span:
+        start:
+          offset: 22828
+          line: 291
+          column: 1
+        end:
+          offset: 24314
+          line: 300
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `check_scope` | eligibility | Reject an unclassified, mixed-heading, service-only or unverified delivery population. Check that eligible unsold lots are included and dispatches from prior production, external purchases and returns do not increase D. | `unsd-cpc`, `prodcom` |\n| `check_mass` | finished_mix | Require a unique output link, positive measured D, documented tare or verified direct net weight, stock reconciliation and exactly 1 kg after normalization. Reject duplicate releases, nonfinite amounts and division by counts. | `ilcd` |\n| `check_register` | plant and packing | Verify complete atomic inputs, outputs, losses, waste receivers and direct emissions against site records. Check packaging outside net weight, water and material closure, meter overlap, allocation totals and carryover. An unsupported zero, unresolved discrepancy or inaccessible required inventory blocks a complete result. Reject negative residuals even if allocations sum to the meter total. Verify dedicated amounts alone at zero residual and driver coverage for positive residuals. | `ilcd` |\n| `check_links` | exchange records | Verify each flow's actual state, property, unit, destination and protocol. Check kWh conversion once and ensure a waste transfer is never repeated as a direct emission. Report excluded external stages and prevent double counting linked services. | `nist-si`, `ilcd` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 76
+          text: "# Factory-gate environmental inventory for finished firearms and other arms"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22828
+              line: 291
+              column: 1
+            end:
+              offset: 22850
+              line: 291
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "eligible_lots"
+      identity_kind: "explicit"
+      unit_id: "normative_4940"
+      source_span:
+        start:
+          offset: 6375
+          line: 72
+          column: 1
+        end:
+          offset: 6668
+          line: 72
+          column: 294
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "plant_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_4940"
+      source_span:
+        start:
+          offset: 6669
+          line: 73
+          column: 1
+        end:
+          offset: 6975
+          line: 73
+          column: 307
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "external_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_4940"
+      source_span:
+        start:
+          offset: 6976
+          line: 74
+          column: 1
+        end:
+          offset: 7289
+          line: 74
+          column: 314
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "complete_register"
+      identity_kind: "explicit"
+      unit_id: "normative_4940"
+      source_span:
+        start:
+          offset: 7290
+          line: 75
+          column: 1
+        end:
+          offset: 7643
+          line: 75
+          column: 354
+    - pointer: "/allocation_rules/0"
+      rule_id: "split_first"
+      identity_kind: "explicit"
+      unit_id: "normative_15107"
+      source_span:
+        start:
+          offset: 15220
+          line: 256
+          column: 1
+        end:
+          offset: 15666
+          line: 256
+          column: 447
+    - pointer: "/allocation_rules/1"
+      rule_id: "rejects"
+      identity_kind: "explicit"
+      unit_id: "normative_15107"
+      source_span:
+        start:
+          offset: 15667
+          line: 257
+          column: 1
+        end:
+          offset: 15929
+          line: 257
+          column: 263
+    - pointer: "/allocation_rules/2"
+      rule_id: "joint_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_15107"
+      source_span:
+        start:
+          offset: 15930
+          line: 258
+          column: 1
+        end:
+          offset: 16306
+          line: 258
+          column: 377
+    - pointer: "/validation_rules/0"
+      rule_id: "check_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_22828"
+      source_span:
+        start:
+          offset: 22923
+          line: 295
+          column: 1
+        end:
+          offset: 23200
+          line: 295
+          column: 278
+    - pointer: "/validation_rules/1"
+      rule_id: "check_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_22828"
+      source_span:
+        start:
+          offset: 23201
+          line: 296
+          column: 1
+        end:
+          offset: 23469
+          line: 296
+          column: 269
+    - pointer: "/validation_rules/2"
+      rule_id: "check_register"
+      identity_kind: "explicit"
+      unit_id: "normative_22828"
+      source_span:
+        start:
+          offset: 23470
+          line: 297
+          column: 1
+        end:
+          offset: 24007
+          line: 297
+          column: 538
+    - pointer: "/validation_rules/3"
+      rule_id: "check_links"
+      identity_kind: "explicit"
+      unit_id: "normative_22828"
+      source_span:
+        start:
+          offset: 24008
+          line: 298
+          column: 1
+        end:
+          offset: 24312
+          line: 298
+          column: 305
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4940"
+      source_span:
+        start:
+          offset: 4940
+          line: 57
+          column: 1
+        end:
+          offset: 4961
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4940"
+      source_span:
+        start:
+          offset: 4989
+          line: 61
+          column: 1
+        end:
+          offset: 6302
+          line: 68
+          column: 170
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15107"
+      source_span:
+        start:
+          offset: 15107
+          line: 252
+          column: 1
+        end:
+          offset: 15147
+          line: 252
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22828"
+      source_span:
+        start:
+          offset: 22828
+          line: 291
+          column: 1
+        end:
+          offset: 22850
+          line: 291
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:fc3586a0531d3a2ca5eed3f37d80b08dafa5706cbc7372950aebbf249ccc3bda"
+  generated_content_sha256: "sha256:2a66e5000c97c4ff1928b453c92ac63035276efc782bb05fdc1285ee9971c92b"

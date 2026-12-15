@@ -1,0 +1,1898 @@
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.education-services.early-childhood-development-services"
+  classification_refs: "CPC 3.0 92110, bounded to this center-based classroom route. Adjacent pre-primary education 92120 and care-only child day-care 93510 are separate services."
+  covered_products: "Scheduled, curriculum-led, center-based developmental classroom education for infants and toddlers under 36 months at attendance."
+  excluded_products: "Pre-primary education for ages 3–5, care-only provision, day camps, home-based provision and separately delivered support or specialist services."
+  representative_product: "In-person Early Head Start infant and toddler classroom education with an organized learning environment and integrated daily routines."
+  production_route: "Classroom and curriculum preparation, in-person provision with routine support and hygiene, facility and equipment service, and waste treatment."
+  market_state: "Delivered and recorded classroom education at the center."
+functional_unit:
+  what: "Delivered center-based infant and toddler development education at one eligible classroom."
+  how_much: "One child-hour of eligible attendance. One counted delivery unit represents 60 eligible child-minutes."
+  how_well: "Educator-led provision under an identified curriculum with age-appropriate developmental activities, documented staffing and group configuration, and evidence of delivery."
+  how_long_or_cycle: "One hour of actual attendance within eligible delivered classroom intervals. Fractions are counted from recorded minutes. Use a complete representative operating year, including preparation and closure intervals, as the site observation period."
+  reference_flow_link: "delivered_child_hour"
+system_boundary:
+  rules:
+    - rule_id: boundary_curriculum
+      applies_to: "provision"
+      rule: "Include preparation, educator planning and documentation, classroom learning, integrated rest, feeding and toileting, room turnover and supporting utilities. Include the operation attributable to keeping the room ready during closures. Record process groups as contributions to the single service output."
+      source_ids:
+        - un-cpc3-2025
+        - hhs-head-start-2025
+        - options-infant-toddler
+        - cdss-options-inspection
+    - rule_id: boundary_carriers
+      applies_to: "material supply and facilities"
+      rule: "Include upstream materials, electricity and fuels, water supply, on-site fuel combustion and direct refrigerant losses when present. Include the attributable life cycle of rooms, durable equipment, replacement and final treatment, including leased assets."
+      source_ids:
+        - hhs-head-start-2025
+        - cdss-options-inspection
+        - ec-pef-2021
+    - rule_id: boundary_routines
+      applies_to: "meal and hygiene"
+      rule: "Account for operator-supplied food actually consumed or discarded within the programme, plus its preparation and cleaning. Include diapers, wipes and laundry attributable to the centre, including brought-in articles consumed or treated by the service when evidenced. Identify home-prepared food brought by participants and document the supplied ingredient data or assess coverage for missing data."
+      source_ids:
+        - hhs-head-start-2025
+        - cdss-options-inspection
+        - cdc-ece-hygiene-2024
+    - rule_id: boundary_transport
+      applies_to: "logistics"
+      rule: "Include attributable delivery of materials and operator-managed journeys serving eligible sessions, including empty return legs attributable to the service. Independent household travel, personal staff commuting and household use outside the center are outside this declared product boundary. Disclose these exclusions for comparisons."
+      source_ids:
+        - ec-pef-2021
+    - rule_id: boundary_residues
+      applies_to: "residues and asset retirement"
+      rule: "Track separately the wastewater discharge, putrescible food, used diapers, recycling and residual disposal streams, and asset recovery routes. Use actual collection and treatment contracts, including the relevant journey. Record an elementary emission only at its actual direct release or inside the linked treatment inventory."
+      source_ids:
+        - cdss-options-inspection
+        - cdc-ece-hygiene-2024
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Classroom-based developmental programme preparing to deliver eligible sessions from an identified center, with metered utilities, acquired classroom inputs and a traceable room and equipment stock."
+  starting_condition_role: "Foreground activity collection starts with programme and site preparation. Include upstream production and delivery of attributable goods and utilities, the life cycle of used assets, and downstream treatment of attributable residues."
+  product_classification_scope: "Intentional, age-appropriate group learning at a center for children younger than 36 months, including integrated daily routines within delivered learning sessions."
+  recursive_input_rule: "For a subcontracted eligible classroom interval, account for the supplier's verified service inventory once, or directly model its underlying exchanges once. Exclude the interval from the operator's own delivered-hours denominator unless the operator is reporting the consolidated service."
+  upstream_dataset_requirement: "Match commodities, asset composition or full asset profiles, food and purchased services to actual geography, date, technology and unit. Check whether supplier boundaries include delivery, utility generation, refrigeration, maintenance or treatment."
+  disclosure: "Disclose site and reporting period, eligible room and session boundaries, actual ages and curriculum, colocated services, treatment routes, optional activities, asset coverage, excluded household activity and foreground evidence gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered center-based infant and toddler development education attendance unit"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Center and classroom cohort"
+    - "age at attendance and age bands"
+    - "curriculum and evidence of implementation"
+    - "schedule and actual attendance method"
+    - "group size and educator ratio"
+    - "delivery and support inclusions"
+    - "operating year and location"
+    - "meter and asset boundaries"
+    - "shared programme splits"
+    - "transport boundary."
+reference_flows:
+  []
+measurement_rules:
+  - id: attendance_hours
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "For each child and date, intersect the check-in to check-out intervals with the eligible classroom session actually delivered and the period before the child's 36-month birthday. Remove overlaps, merge duplicate attendance, sum eligible child-minutes and divide by 60 child-minutes per delivery unit. Preserve the fractional result without rounding per child or session. One delivery unit corresponds to one child-hour of actual eligible attendance, regardless of how the 60 eligible minutes are distributed across records. Room operating hours, child places, staff hours and enrolment are separate records."
+  - id: utility_units
+    applies_to: "utility records"
+    required_property_ref:
+      name: "Recorded physical property"
+      uuid: ""
+    required_unit: "kWh, m3, kg"
+    rule: "Keep metered commodities separate. Preserve the meter multiplier and interval. State the natural-gas standard conditions where applicable and the measured conversion basis if using heating values. Keep water as volume unless a documented density conversion is required."
+  - id: inventory_ratio
+    applies_to: "inventory exchanges"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Quantity per reference flow"
+    rule: "Divide the attributable quantity for the same site and observation period by the total eligible delivery unit count for the same period. Sum quantities and attendance before division when combining compatible cohorts."
+process_map:
+  - id: classroom_provision
+    name: "Curriculum preparation and learning delivery"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Plan and deliver eligible classroom learning and record attendance."
+    quantitative_reference: "1 Item(s)"
+  - id: facility_operation
+    name: "Classroom environment and utilities"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Maintain learning rooms and common support areas, including heating, cooling, ventilation and lighting."
+    quantitative_reference: "Per reference flow"
+  - id: hygiene_laundry
+    name: "Diapering, sanitation and bedding laundry"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Account for classroom hygiene, handwashing, cleaning and on-site or contracted laundry where used."
+    quantitative_reference: "Per reference flow"
+  - id: feeding
+    name: "Integrated meal and bottle service"
+    inclusion: "conditional"
+    inclusion_condition: "Food or drink is provided, prepared or served during eligible attendance."
+    role: "Account for ingredients, serving, refrigeration, washing and food waste."
+    quantitative_reference: "Per reference flow"
+  - id: capital_service
+    name: "Room, playground and durable equipment provision"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Allocate each asset's component manufacture, installation, major replacements and retirement across its complete service life."
+    quantitative_reference: "Per reference flow"
+  - id: service_logistics
+    name: "Supply and programme-related journeys"
+    inclusion: "conditional"
+    inclusion_condition: "The provider causes a delivery, collection or dedicated staff or child trip within this boundary."
+    role: "Inventory transport separately when outside upstream or treatment profiles."
+    quantitative_reference: "Per reference flow"
+  - id: residue_management
+    name: "Operational residue collection and treatment"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Reconcile generated waste to actual treatment and wastewater discharge."
+    quantitative_reference: "Per reference flow"
+process_inventory:
+  - id: classroom_provision
+    label: "Curriculum preparation and learning delivery"
+    inputs:
+      product:
+        - row_id: classroom_paper
+          role: "Classroom printing paper"
+          name: "Classroom printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Print planning records or classroom materials only where physically used."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_classroom_goods
+              source_ids:
+                - hhs-head-start-2025
+            ranges: []
+        - row_id: paper_board_book
+          role: "Paperboard picture book"
+          name: "Paperboard picture book"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For short-lived programme copies, use net consumption. Record a long-lived copy as an asset instead under the asset ledger."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_classroom_goods
+              source_ids:
+                - hhs-head-start-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_child_hour
+          role: "Delivered center-based infant and toddler development education attendance unit"
+          name: "Delivered center-based infant and toddler development education attendance unit"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One delivered attendance unit represents 60 eligible child-minutes. Preserve fractional units from actual records and aggregate before normalization."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_attendance
+              source_ids:
+                - options-infant-toddler
+                - un-cpc3-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: facility_operation
+    label: "Classroom environment and utilities"
+    inputs:
+      product:
+        - row_id: site_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record electricity at the supply boundary, disaggregating classroom, kitchen, laundry and common circuits where measured. Reconcile submeter totals to mains."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: site_natural_gas
+          role: "Pipeline natural gas"
+          name: "Pipeline natural gas"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include only where a gas-fired appliance serves the eligible operation. Use the invoice and combustion equipment log."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_combustion
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: site_district_heat
+          role: "Purchased district heat"
+          name: "Purchased district heat"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include only where a network supplies thermal energy. Reconcile the supply boundary with any separately recorded equipment energy."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_combustion
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: site_mains_water
+          role: "Municipal tap water"
+          name: "Municipal tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Capture supply to handwashing, toilets, drinking, kitchen, laundry and cleaning where attributable, reconciling end uses to one supply total."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - cdss-options-inspection
+                - cdc-ece-hygiene-2024
+            ranges: []
+        - row_id: r134a_service_fill
+          role: "R-134a refrigerant"
+          name: "R-134a refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Example for an appliance charged with this refrigerant. Record the purchased service refill, keeping initial charge in the asset profile when covered there."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_refrigerants
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: direct_fossil_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For actual on-site fossil fuel use, use measurement or a documented equipment and fuel-specific emission factor. Keep combustion outside fuel-supply profiles where represented here."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_combustion
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: direct_fossil_methane
+          role: "Fossil methane to air"
+          name: "Fossil methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify the direct release for the actual on-site equipment and fuel when applicable."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_combustion
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: direct_n2o
+          role: "Nitrous oxide to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify the direct release for the actual on-site equipment and fuel when applicable."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_combustion
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: direct_r134a
+          role: "R-134a to air"
+          name: "R-134a to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record the documented escaped mass only. Exclude refrigerant recovered for treatment and losses already covered by the asset or contractor profile."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_refrigerants
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+  - id: hygiene_laundry
+    label: "Diapering, sanitation and bedding laundry"
+    inputs:
+      product:
+        - row_id: disposable_diaper
+          role: "Disposable infant diaper"
+          name: "Disposable infant diaper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use clean net article mass and reconciled issues to eligible classrooms. Keep added moisture and excreta in the distinct waste measurement."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hygiene
+              source_ids:
+                - cdss-options-inspection
+                - cdc-ece-hygiene-2024
+            ranges: []
+        - row_id: disposable_wipe
+          role: "Pre-moistened disposable wipe"
+          name: "Pre-moistened disposable wipe"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count actual wipe consumption and use the article mass in its supplied moisture state."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hygiene
+              source_ids:
+                - cdc-ece-hygiene-2024
+            ranges: []
+        - row_id: hand_soap
+          role: "Liquid hand soap"
+          name: "Liquid hand soap"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use net issued formulation mass and associated packaging records."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hygiene
+              source_ids:
+                - cdc-ece-hygiene-2024
+            ranges: []
+        - row_id: sodium_hypochlorite
+          role: "Sodium hypochlorite solution"
+          name: "Sodium hypochlorite solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual as-supplied formulation and concentration when this chemical is used. Count newly added dilution water in the water balance."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hygiene
+              source_ids:
+                - cdc-ece-hygiene-2024
+            ranges: []
+        - row_id: laundry_detergent
+          role: "Liquid laundry detergent"
+          name: "Liquid laundry detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record formulated detergent mass for on-site laundering of assigned textiles and reconcile dosing and load records."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hygiene
+              source_ids:
+                - cdss-options-inspection
+                - cdc-ece-hygiene-2024
+            ranges: []
+        - row_id: contract_laundry
+          role: "Commercial bedding laundry service"
+          name: "Commercial bedding laundry service"
+          flow_type: "product"
+          property_unit: "Dry textile mass / kg"
+          description: "For off-site service, use dry textile mass and a verified service profile. Add only transport outside the supplier's profile."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laundry
+              source_ids:
+                - cdss-options-inspection
+                - ec-pef-2021
+            ranges: []
+        - row_id: waste_liner
+          role: "Polyethylene bin liner"
+          name: "Polyethylene bin liner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Model issued liner mass independently from the moist waste contents."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hygiene
+              source_ids:
+                - cdss-options-inspection
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: feeding
+    label: "Integrated meal and bottle service"
+    inputs:
+      product:
+        - row_id: infant_formula
+          role: "Powdered infant formula"
+          name: "Powdered infant formula"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the issued dry powder mass if served. Record preparation water separately and resolve the actual product and supplier."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food
+              source_ids:
+                - hhs-head-start-2025
+            ranges: []
+        - row_id: food_milk
+          role: "Pasteurized cow milk"
+          name: "Pasteurized cow milk"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use measured or supplier-certified milk mass where served. Retain the conversion basis if receipts record volume."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food
+              source_ids:
+                - hhs-head-start-2025
+                - cdss-options-inspection
+            ranges: []
+        - row_id: food_rice
+          role: "Dry milled rice"
+          name: "Dry milled rice"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Example ingredient. Link raw quantities to recipes and portions actually served, including preparation losses."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food
+              source_ids:
+                - hhs-head-start-2025
+                - cdss-options-inspection
+            ranges: []
+        - row_id: food_banana
+          role: "Fresh banana"
+          name: "Fresh banana"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Example ingredient. Record received mass and account for peel and uneaten food in the correct waste route."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food
+              source_ids:
+                - hhs-head-start-2025
+                - cdss-options-inspection
+            ranges: []
+        - row_id: meal_dish_detergent
+          role: "Liquid dishwashing detergent"
+          name: "Liquid dishwashing detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use dosing and stock reconciliation for actual center cleaning of cups, feeding items or dishes."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food
+              source_ids:
+                - hhs-head-start-2025
+                - cdc-ece-hygiene-2024
+            ranges: []
+        - row_id: food_pack_carton
+          role: "Aseptic liquid-food carton"
+          name: "Aseptic liquid-food carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only where an actual carton is separately attributable and upstream food inventory does not include it."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: capital_service
+    label: "Room, playground and durable equipment provision"
+    inputs:
+      product:
+        - row_id: building_concrete
+          role: "Ready-mixed structural concrete"
+          name: "Ready-mixed structural concrete"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Example building component when present and modelled from quantities. Use the installed mix and lifetime share, including attributable installation loss without duplication."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - hhs-head-start-2025
+                - ec-pef-2021
+            ranges: []
+        - row_id: building_timber
+          role: "Structural sawn timber"
+          name: "Structural sawn timber"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For timber construction, reconcile the actual installed material and any separately recorded replacement to lifetime share."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - hhs-head-start-2025
+                - ec-pef-2021
+            ranges: []
+        - row_id: building_glass
+          role: "Flat window glass"
+          name: "Flat window glass"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where glazing is inventoried separately, document the actual glazing and replacement schedule."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - hhs-head-start-2025
+                - ec-pef-2021
+            ranges: []
+        - row_id: building_gypsum_board
+          role: "Gypsum wallboard"
+          name: "Gypsum wallboard"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual fit-out and major refits when separated from the full facility dataset."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - hhs-head-start-2025
+                - ec-pef-2021
+            ranges: []
+        - row_id: classroom_crib
+          role: "Portable infant crib"
+          name: "Portable infant crib"
+          flow_type: "product"
+          property_unit: "Item count / item"
+          description: "Use actual configured crib profile and the eligible lifetime share. Specify separately included mattress or bedding."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - cdss-options-inspection
+                - ec-pef-2021
+            ranges: []
+        - row_id: classroom_sheet
+          role: "Cotton fitted crib sheet"
+          name: "Cotton fitted crib sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual material and recorded textile replacement. Keep routine washing in the hygiene process."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - cdss-options-inspection
+                - ec-pef-2021
+            ranges: []
+        - row_id: outdoor_play_frame
+          role: "Fixed timber playground climbing frame"
+          name: "Fixed timber playground climbing frame"
+          flow_type: "product"
+          property_unit: "Item count / item"
+          description: "Example durable play item if used. Use installed configuration and verified access-time allocation."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - cdss-options-inspection
+                - ec-pef-2021
+            ranges: []
+        - row_id: classroom_toy
+          role: "Moulded polyethylene stacking toy"
+          name: "Moulded polyethylene stacking toy"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Example durable learning item. Document the actual polymer or use a supplier whole-product profile and retain the actual service life."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - hhs-head-start-2025
+                - ec-pef-2021
+            ranges: []
+        - row_id: building_heatpump
+          role: "Electric air-source heat pump"
+          name: "Electric air-source heat pump"
+          flow_type: "product"
+          property_unit: "Item count / item"
+          description: "Where used, identify size and initial refrigerant coverage in the asset profile and account for operation and leaked mass through the facility ledger once."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: site_tablet
+          role: "Tablet computer"
+          name: "Tablet computer"
+          flow_type: "product"
+          property_unit: "Item count / item"
+          description: "Allocate attendance or teaching tablets using attributable device use, including replacements."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - cdss-options-inspection
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_tablet
+          role: "Discarded tablet computer"
+          name: "Discarded tablet computer"
+          flow_type: "waste"
+          property_unit: "Item count / item"
+          description: "Use a retired-asset treatment record or a verified prospective route when still in use. Omit the separate exchange where the asset dataset already includes matching treatment."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset_end
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: retired_concrete
+          role: "Clean demolition concrete"
+          name: "Clean demolition concrete"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "For concrete removal, reconcile recovered and disposed fractions to the actual demolished mass and the attributable lifetime share."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset_end
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: recovered_r134a
+          role: "Recovered R-134a refrigerant for reclamation"
+          name: "Recovered R-134a refrigerant for reclamation"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If applicable, maintain a manifest of recovered refrigerant and its destination. Record destruction separately from reclamation when used."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset_end
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: service_logistics
+    label: "Supply and programme-related journeys"
+    inputs:
+      product:
+        - row_id: diesel_van_freight
+          role: "Freight transport by diesel light van"
+          name: "Freight transport by diesel light van"
+          flow_type: "product"
+          property_unit: "Freight transport work / t km"
+          description: "Example purchased inbound supply transport. Match vehicle class, geography, load basis and reserved or empty-service legs to the chosen dataset."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: diesel_minibus_transport
+          role: "Passenger transport by diesel minibus"
+          name: "Passenger transport by diesel minibus"
+          flow_type: "product"
+          property_unit: "Passenger transport work / person km"
+          description: "Example purchased programme trip. Use actual eligible passengers and vehicle kilometres to assign load and account for empty return burdens once."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: vehicle_diesel
+          role: "Road diesel fuel"
+          name: "Road diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Use where the provider operates an allocated diesel vehicle without a complete purchased transport dataset. Include the separate vehicle lifetime and operating inventory."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: vehicle_fossil_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Add direct combustion for owned diesel operation if absent from the modelled transport profile. Add each other evidenced combustion release as a separate flow."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+  - id: residue_management
+    label: "Operational residue collection and treatment"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: wastewater_to_sewer
+          role: "Sanitary wastewater to municipal sewer"
+          name: "Sanitary wastewater to municipal sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "For the sewer route use metered discharge or reconcile supply, verified non-sewer uses and identified storage changes. Apply loading data where material to treatment."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_discharge
+              source_ids:
+                - cdss-options-inspection
+                - cdc-ece-hygiene-2024
+            ranges: []
+        - row_id: used_diapers
+          role: "Used disposable infant diapers"
+          name: "Used disposable infant diapers"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use the as-discarded wet mass and actual authorized treatment. Follow separate classification where an operator has a distinct waste profile."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - cdss-options-inspection
+                - cdc-ece-hygiene-2024
+            ranges: []
+        - row_id: used_wipes
+          role: "Discarded disposable wipes"
+          name: "Discarded disposable wipes"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure separately or estimate the wipe fraction of a shared stream based on representative weighed audits. Allocate the one treatment route once."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - cdc-ece-hygiene-2024
+            ranges: []
+        - row_id: food_waste
+          role: "Source-separated food waste"
+          name: "Source-separated food waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use separately weighed preparation and plate residues when routed as food waste. Document anaerobic digestion, composting or actual destination."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - cdss-options-inspection
+                - ec-pef-2021
+            ranges: []
+        - row_id: paper_recycling
+          role: "Waste corrugated cardboard"
+          name: "Waste corrugated cardboard"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record measured discarded transport cartons and their actual route, without duplicating packaging included upstream."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: site_residual_waste
+          role: "Mixed residual municipal solid waste"
+          name: "Mixed residual municipal solid waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this distinct collected stream for the residual mass after removing separately inventoried fractions. Reconcile component estimates to actual contractor lift weights."
+          amount:
+            expression: "Attributable period quantity divided by the total eligible delivery unit count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - cdss-options-inspection
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "exclusive quantities and overlapping services"
+    rule: "Subdivide by attributable room, activity, time, actual issues or submeter. A clock minute for one child counts once in the service delivering it. Separately classify pre-primary attendance, care-only sessions and unrelated uses of shared space. Treat feeding and hygiene inside an eligible integrated session as support rather than separate outputs; allocate separately delivered services to their own outputs."
+    source_ids:
+      - un-cpc3-2025
+      - hhs-head-start-2025
+      - ec-pef-2021
+  - rule_id: allocate_shared
+    applies_to: "common operations"
+    rule: "Partition each shared pool by a verified physical cause. Prefer measured electricity, heat, or water demand by zone or task. For otherwise comparable rooms, use conditioned zone area times actual conditioning time for building baseload, supported by zone schedules and load checks. For shared laundry and kitchen use actual dry loads, equipment cycles or recipe issues, depending on the measured flow. Allocate preparation, turnover and closed-hour standing loads to beneficiary programmes using their attributable room reservation or zone service. Keep building bound or utilities allocated away from the cohort visible in the balance."
+    source_ids:
+      - cdss-options-inspection
+      - ec-pef-2021
+  - rule_id: allocate_assets
+    applies_to: "each durable asset or independently replaced component"
+    rule: "Assemble the full quantities for acquisition or construction, delivery, installation, maintenance and replacement, and retirement for each asset or component. Use causally relevant lifetime drivers in nonoverlapping intervals across every user, e.g. reserved conditioned area-hours for the building, assigned child-place-hours for cribs, verified reservation time for shared play fixtures or device use-hours for tablets. Assign dedicated standby and idle reservation to the beneficiary programme. Track truly unassigned periods as a separate residual and report their impact and cause. For each component and burden pool the sum of lifetime driver shares over all programmes, activities, sites or onward use and unassigned residual equals one. Use an evidenced lifetime scenario for future periods and test sensitivity to remaining life and utilization."
+    source_ids:
+      - cdss-options-inspection
+      - hhs-head-start-2025
+      - ec-pef-2021
+  - rule_id: allocate_asset_replacement
+    applies_to: "asset retirement, reuse and replacement"
+    rule: "Model separately identifiable replacements over their own years and beneficiaries, or include them in a complete component profile once. Retain historical and projected uses when an asset changes programme, is leased, or gets a second user. Report which programme or residual bears early retirement and reconcile treatment or onward stock transfer to one complete original. Use mass fractions for material treatment routes and document the chosen recycling convention without a duplicate avoided-production credit."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: allocate_denominators
+    applies_to: "reporting cohort and burden pools"
+    rule: "Reject zero or missing eligible attendance and impossible, missing or unclosed allocation drivers. Do not replace the denominator with enrolled places or paid hours. If some classes are vacant, canceled or only partly attended, retain their consumed readiness resources in the appropriate shares. A separate child development outcome, fee, grant or staff headcount cannot allocate a physical burden without measured causal support."
+    source_ids:
+      - ec-pef-2021
+      - cdss-options-inspection
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_attendance
+      process_id: "classroom_provision"
+      flow_role: "Eligible delivered attendance"
+      record_type: "Attendance and teaching record"
+      raw_fields: "Pseudonymous attendance key, age eligibility at visit, date, time zone, classroom, check-in and check-out, delivery segment, curriculum activity, staffing and supervision, closure reason"
+      collection_method: "Match classroom delivery and corrected sign-in/out; deduplicate transfers by child and minute. Aggregate after applying age and service filters."
+      unit: "h"
+      frequency: "Daily"
+      temporal_coverage: "Full operating year"
+      site_scope: "Check classroom and operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Attendance export and correction log, session record, age and overlap checks, privacy-preserving totals"
+    - protocol_id: cp_classroom_goods
+      process_id: "classroom_provision"
+      flow_role: "Learning consumables"
+      record_type: "Stock issue and procurement"
+      raw_fields: "SKU, material, receipt and issue, net mass or unit count and checked net mass, stock, damaged or returned quantity, beneficiary classroom"
+      collection_method: "Verify item master and weigh representative units where necessary; reconcile stocks, returns and issues to classroom."
+      unit: "kg"
+      frequency: "Per issue and monthly close"
+      temporal_coverage: "Full operating year"
+      site_scope: "Classroom and relevant storeroom"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Purchase receipts, weights, stock difference explanations"
+    - protocol_id: cp_electricity
+      process_id: "facility_operation"
+      flow_role: "Electrical supply"
+      record_type: "Meter"
+      raw_fields: "Supply and zone meter IDs, readings, dates, multiplier, tariffs, equipment schedule, meter coverage"
+      collection_method: "Reconcile mains and submeter readings, including closures and standing loads. If unmetered at end use, derive and check a physical load estimate from appliance or circuit data."
+      unit: "kWh"
+      frequency: "Interval reading or bill"
+      temporal_coverage: "Full operating year"
+      site_scope: "Center, affiliated circuits and supported zones"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Bills, interval exports, meter map and balance"
+    - protocol_id: cp_combustion
+      process_id: "facility_operation"
+      flow_role: "Heat, fuel and direct combustion"
+      record_type: "Bill, equipment and emission record"
+      raw_fields: "Fuel quantity and standard conditions, heat meter, auxiliary equipment, run logs, fuel analysis or factor reference, releasing equipment and pollutant"
+      collection_method: "Reconcile bills to site equipment and operating scopes; calculate distinct direct species from confirmed fuel use where measured releases are unavailable."
+      unit: "m3, MJ, kg"
+      frequency: "Per bill, delivery or test"
+      temporal_coverage: "Full operating year"
+      site_scope: "Center heat network and appliances"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Gas or heat bills, volume and calorific basis, factor applicability and conversion check"
+    - protocol_id: cp_water
+      process_id: "facility_operation"
+      flow_role: "Water supply and end uses"
+      record_type: "Meter and end-use log"
+      raw_fields: "Main and submeter values, fixture flow and usage, kitchen and laundry cycles, losses or leaks, source and units"
+      collection_method: "Meter or estimate end uses and reconcile to the supply total. Use records during closures where available."
+      unit: "m3"
+      frequency: "Monthly plus representative activity measurements"
+      temporal_coverage: "Full operating year"
+      site_scope: "Study building, dedicated rooms and common services"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Water bills, meter map, end-use reconciliation"
+    - protocol_id: cp_refrigerants
+      process_id: "facility_operation"
+      flow_role: "Service refill and direct leak"
+      record_type: "Refrigerant service record"
+      raw_fields: "Equipment ID and refrigerant, opening and closing charge, top-ups, transfers, recovered mass and measured releases"
+      collection_method: "Close the refrigerant ledger by appliance and date. For blends use documented mass composition where emission identity requires individual species."
+      unit: "kg"
+      frequency: "Per maintenance event, annual review"
+      temporal_coverage: "Full operating year"
+      site_scope: "Refrigerators and HVAC assigned to the centre"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Certified service logs and charge/recovery balance"
+    - protocol_id: cp_hygiene
+      process_id: "hygiene_laundry"
+      flow_role: "Hygiene and cleaning product provisions"
+      record_type: "Issues, usage and dilution"
+      raw_fields: "Product SKU, formulation concentration, container weight, quantity received, stock change, issue and use location, cleaning operation and on-site wash load"
+      collection_method: "Reconcile purchase and issue data. Weigh articles and record the supplied formulation mass. Reconcile doses with activity counts where direct issue data are absent."
+      unit: "kg"
+      frequency: "Per issue, daily log or monthly close"
+      temporal_coverage: "Full operating year"
+      site_scope: "Eligible classrooms, toilets, laundry and common areas"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Receipts, issues, supplier composition, weight, stock and dose check"
+    - protocol_id: cp_laundry
+      process_id: "hygiene_laundry"
+      flow_role: "Contract bedding laundering"
+      record_type: "Contractor batch"
+      raw_fields: "Batch, textile type, dry weight, centre issue and return, route, scope of utilities and wastewater"
+      collection_method: "Weigh dry loads by beneficiary. Reconcile issued and returned bedding and disaggregate off-site supplier coverage from central utility records."
+      unit: "kg dry textile"
+      frequency: "Per load or pickup"
+      temporal_coverage: "Full operating year"
+      site_scope: "Center and documented off-site provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weigh slips, invoices, textile count, contractor profile"
+    - protocol_id: cp_food
+      process_id: "feeding"
+      flow_role: "Ingredients, feeding and dishwashing"
+      record_type: "Stock, recipe and allocation"
+      raw_fields: "Food identity, unit and mass, recipe, served portions, infant bottle and kitchen logs, stock change, serving losses, cleaning issues and package use"
+      collection_method: "Reconcile purchases, stocks, recipes and production with actual group portions. Record supplying boundaries, package and waste destinations. Keep kitchen meter quantities in the utilities balance."
+      unit: "kg"
+      frequency: "Daily by batch and monthly stock close"
+      temporal_coverage: "Full operating year"
+      site_scope: "Eligible rooms and serving kitchen, including documented caterer boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Menu, receipt, portion and waste weights, documented data for outside provision"
+    - protocol_id: cp_assets
+      process_id: "capital_service"
+      flow_role: "Infrastructure and equipment shares"
+      record_type: "Asset ledger and room schedule"
+      raw_fields: "Asset and component ID, measured amount, build and commissioning dates, ownership, expected and observed lifetime, reporting and prior or future beneficiary use, materials, maintenance and replacement"
+      collection_method: "Reconcile plans, takeoffs and acquisition records with room, fixture or device service schedules. Maintain disjoint whole-life component intervals and test support for future use and retirement."
+      unit: "kg, item, asset-specific physical driver"
+      frequency: "At installation, replacement or transfer; review annually"
+      temporal_coverage: "Full asset or component life and reporting-year intersection"
+      site_scope: "Used asset and all other users, including leased or shared assets"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Bill of quantities, fit-out scope, equipment register, sources and whole-life reconciliation"
+    - protocol_id: cp_asset_end
+      process_id: "capital_service"
+      flow_role: "Retirement and final routes"
+      record_type: "Work order and treatment manifest"
+      raw_fields: "Asset or component ID, removal date, removed amount, shipped fraction and receiver, actual or evidenced prospective fate, associated transport"
+      collection_method: "Reconcile disposed, reclaimed and transferred quantities to one removed component and its lifetime attribution. Check treatment coverage in the upstream profile."
+      unit: "kg or item"
+      frequency: "Per removal, annual scenario check"
+      temporal_coverage: "Full component life and attributable reporting period"
+      site_scope: "Asset and receiving route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Removal record, waste and recovery documents or traceable pathway scenario"
+    - protocol_id: cp_transport
+      process_id: "service_logistics"
+      flow_role: "Purchased and operated journeys"
+      record_type: "Dispatch, trip and fuel records"
+      raw_fields: "Origin and destination, vehicle class and fuel, route distance, legs, actual cargo or passengers, allocation class, empty and return distance, fuel volume and profile coverage"
+      collection_method: "Reconcile dispatch records to invoices and fuel where relevant. Use actual tonne-kilometres or passenger-kilometres and the profile's loading convention. Add empty movements outside that profile using an applicable vehicle activity record."
+      unit: "t km, person km, L, kg"
+      frequency: "Per trip and monthly close"
+      temporal_coverage: "Full operating year"
+      site_scope: "Center, delivery partners and programme trips"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dispatch and load records, vehicle scope, transport factor sources"
+    - protocol_id: cp_discharge
+      process_id: "residue_management"
+      flow_role: "Wastewater volume and load"
+      record_type: "Discharge and water balance"
+      raw_fields: "Meter or billed volume, total supply, consumption, retained water, non-sewer losses, storage change, discharge route, measured load where relevant"
+      collection_method: "Compare meters or derive discharge from the water balance. Record actual receiving treatment and sample load where treatment requires it."
+      unit: "m3"
+      frequency: "Monthly or discharge event"
+      temporal_coverage: "Full operating year"
+      site_scope: "Center connection and treatment catchment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Utility bills, balance worksheet and destination evidence"
+    - protocol_id: cp_residues
+      process_id: "residue_management"
+      flow_role: "Operational solid waste"
+      record_type: "Waste weighing and carrier record"
+      raw_fields: "Stream ID, container tare, date, wet or dry state, weight, separation or audit fraction, destination and hauler"
+      collection_method: "Weigh by stream where feasible; reconcile any representative audits with actual collected loads. Record product packaging, wet waste and recoverable outputs distinctly."
+      unit: "kg"
+      frequency: "Per collection plus composition audits"
+      temporal_coverage: "Full operating year"
+      site_scope: "Center and actual treatment route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weigh tickets, weights reconciled across fractions, hauler and facility record"
+  calculation_rules:
+    - id: eligible_attendance
+      applies_to: "delivered_child_hour"
+      rule: "Sum unique eligible child-minutes after age and service interval filtering, then divide by 60 child-minutes per attendance unit without rounding. Reject negative or reversed intervals and exclude absence, cancelled sessions and care-only or pre-primary hours."
+      inputs:
+        - cp_attendance
+      output: "H, total equivalent eligible child-hours expressed as attendance units for the site-period"
+      source_ids:
+        - un-cpc3-2025
+        - hhs-head-start-2025
+        - cdss-options-inspection
+    - id: physical_pool_share
+      applies_to: "shared operational quantities"
+      rule: "Deduct reconciled direct uses from the metered or purchased pool exactly once. Multiply the remaining shared total by the cohort's measured driver divided by the sum of the same driver over all beneficiaries. Include tracked residual use in the pool balance; retain readiness loads. Require nonnegative shares and verify allocated quantities plus explicitly unassigned remainder equal the original pool within documented measurement uncertainty."
+      inputs:
+        - "Measured pool and direct uses"
+        - "programme physical drivers"
+      output: "Attributable operational quantity per atomic exchange for the reporting period"
+      source_ids:
+        - ec-pef-2021
+    - id: whole_life_share
+      applies_to: "capital quantities and retirement"
+      rule: "For each independently tracked asset or component burden pool B, compute period-cohort quantity B × X / L, with X the cohort's physical driver for this period and L the sum of the same driver over all nonoverlapping lifetime intervals, all beneficiaries and any unassigned residual. Require L positive, X between zero and L, total shares across all cells equal to one, and duplicate-stage check against upstream profiles."
+      inputs:
+        - cp_assets
+        - cp_asset_end
+        - "full lifetime driver schedule"
+      output: "Attributable period amount per durable asset or component exchange"
+      source_ids:
+        - ec-pef-2021
+    - id: refrigerant_balance
+      applies_to: "refrigerant flows"
+      rule: "Determine direct loss as opening charge plus documented additions less closing charge, measured removals and verified transfers out. Reconcile measured losses with the same ledger, inspect negative balances, and use actual blend composition if individual releases are required."
+      inputs:
+        - cp_refrigerants
+      output: "Lost mass by refrigerant identity"
+      source_ids:
+        - ec-pef-2021
+    - id: normalise_attendance
+      applies_to: "all attributable quantities"
+      rule: "Divide each attributable period quantity by H after completing attribution and physical balances. Use the same site, period and cohort on both sides of the division. For compatible aggregation, divide the sum of attributable period quantities by the sum of H."
+      inputs:
+        - "Eligible attendance H and attributable period quantities"
+      output: "Inventory quantities per 1 Item(s), equal to 1 eligible child-hour"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: qualify_service
+      applies_to: "output"
+      requirement: "Retain curriculum version, actual delivery evidence, privacy-preserving age status and actual attendance with nonoverlapping sessions. Retain staffing and operational group size."
+      evidence: "Curriculum and delivery record, validated attendance extracts, programme cohort definition"
+    - id: close_site_pools
+      applies_to: "operation and treatment"
+      requirement: "Ensure opening stock and receipts reconcile to issues, returns, waste and closing stock. Meter intervals must reconcile to site boundaries; separate utility uses and distinct waste quantities, resolve unexplained negative or missing values, record treatment match."
+      evidence: "Ledger, bill, log and route cross-check"
+    - id: close_asset_life
+      applies_to: "assets"
+      requirement: "Document component lifetime, all user periods, conditional gaps and recovery route. Test sensitivity to evidence-based changes in lifetime and use, flag material unknowns and state why assets matter."
+      evidence: "Full asset inventory and lifetime allocation table with supporting records"
+    - id: data_coverage
+      applies_to: "all"
+      requirement: "Report the data coverage of route activities, substitutions and measured uncertainty. Document absence separately from missing values. Do not report a quantitative benchmark when missing attendance, boundary, inventory, treatment or allocation evidence could materially bias the result."
+      evidence: "Primary records, supplier profiles, sensitivity and coverage register"
+validation_rules:
+  - rule_id: validate_subclass
+    applies_to: "scope"
+    rule: "Require the documented under-36-month cohort, planned educational content and actual center-based delivery. Reject undifferentiated childcare, mixed ages or mixed programmes when eligible intervals and their resource attribution cannot be recovered."
+    source_ids:
+      - un-cpc3-2025
+      - hhs-head-start-2025
+  - rule_id: validate_attendance
+    applies_to: "reference output"
+    rule: "Require positive, finite and supported H from unique eligible child-minutes, reconciliation to room schedules and duration, and exactly one declared output of 1 Item(s), defined as 60 eligible child-minutes. Reject unsupported, missing, negative, duplicate or overlapping attendance, or conflicting cohort age. Investigate any attendance outside verified delivery or above recorded room capacity."
+    source_ids:
+      - hhs-head-start-2025
+      - cdss-options-inspection
+  - rule_id: validate_boundaries
+    applies_to: "inventory completeness"
+    rule: "Verify each actual branch, support operation and treatment route. Reject missing material quantities, missing controlled input identities at dataset use, duplicate purchased-service components or ignored shared meter and treatment balances. Trace wet waste and supplied clean product on their own bases."
+    source_ids:
+      - cdc-ece-hygiene-2024
+      - cdss-options-inspection
+      - ec-pef-2021
+  - rule_id: validate_capital
+    applies_to: "asset ledger"
+    rule: "Require a positive supported lifetime denominator, finite fractions within zero and one, total lifetime shares of one for every component burden pool, and treatment or onward stock reconciliation. Reject missing lifetime intervals, unexplained residuals, duplicated capital profiles or replacement burdens, and treatment counted twice."
+    source_ids:
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Attribute environmental inventory to center-based infant and toddler developmental classroom education supplied by a documented compatible center."
+  allowed_use: "Model eligible attended service hours with equivalent ages, educational route, service inclusions, service conditions and boundary. Use cohort-stratified comparison where age, staffing or meal and transport options change."
+  excluded_use: "Do not apply to care-only sessions, older preschool, home visits or household transport, or treat the dataset as a developmental effectiveness or educational quality score."
+  required_metadata: "Reference flow and time basis; geography and reporting year; qualifying age, curriculum and scope; staffing, occupancy, attendance and operating hours; included routes; asset and site boundaries; lifetime and operational allocation drivers."
+  required_quality_disclosure: "Primary and supplier data coverage; route decisions; direct emission factors; unresolved gaps; non-sewer discharges; capital lifetime uncertainty and projected treatment; documented exclusions and comparison limitations."
+  update_trigger: "Changes to classroom or age scope, schedule, occupancy, conditioning, lease or inventory stock, support provision, transport, waste handling or key data quality and estimation assumptions."
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 498–499 and 511"
+    used_for: "Educational content and age scope; adjacent pre-primary and child day-care definitions."
+  - id: "hhs-head-start-2025"
+    type: "standard"
+    reference: "[United States, 45 CFR Part 1302, 2025 edition](https://www.govinfo.gov/content/pkg/CFR-2025-title45-vol5/pdf/CFR-2025-title45-vol5-part1302.pdf), §§ 1302.21, 1302.31–32 and 1302.44"
+    used_for: "Example center-based route, infant/toddler learning environment, space, materials and nutritional support."
+  - id: "options-infant-toddler"
+    type: "handbook"
+    reference: "[Options for Learning, Infant and Toddler Care](https://www.optionsforlearning.org/programs/infant-toddler-care), Infant and Toddler Care and Learning Through Play sections"
+    used_for: "Provider evidence of center-based infant and toddler programme design and developmental learning."
+  - id: "cdss-options-inspection"
+    type: "dataset"
+    reference: "[California Department of Social Services, Options Early Head Start facility 198015784 annual inspection, 8 November 2024](https://www.ccld.dss.ca.gov/TransparencyAPI/api/FacilityReports?facNum=198015784&inx=1), report pp. 1–2"
+    used_for: "Observed classrooms and room use, integrated meals, sleep and bedding, hygiene, digital attendance, equipment and play facilities."
+  - id: "cdc-ece-hygiene-2024"
+    type: "official_guidance"
+    reference: "[CDC, How To Clean and Disinfect Early Care and Education Settings, 19 April 2024](https://www.cdc.gov/hygiene/about/how-to-clean-and-disinfect-early-care-and-education-settings.html), Overview and Reducing the spread of germs"
+    used_for: "Operational hygiene decomposition and cleaning, sanitization and disinfection distinctions."
+  - id: "ec-pef-2021"
+    type: "method_factor"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§ 3.2, 4.4.3–4.4.4 and 4.5"
+    used_for: "Functional unit, relevant transport and capital disclosure, and subdivision followed by physically causal allocation. The PCR specifies the foreground attendance and lifetime rules for this service."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:04b15cda5c26e72cff7360dddf3beac96bdc9d3695cfaafcd7fd14f34dd0aeff"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6083"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6083
+          line: 59
+          column: 1
+        end:
+          offset: 9969
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Classroom-based developmental programme preparing to deliver eligible sessions from an identified center, with metered utilities, acquired classroom inputs and a traceable room and equipment stock. |\n| starting_condition_role | Foreground activity collection starts with programme and site preparation. Include upstream production and delivery of attributable goods and utilities, the life cycle of used assets, and downstream treatment of attributable residues. |\n| product_classification_scope | Intentional, age-appropriate group learning at a center for children younger than 36 months, including integrated daily routines within delivered learning sessions. |\n| recursive_input_rule | For a subcontracted eligible classroom interval, account for the supplier's verified service inventory once, or directly model its underlying exchanges once. Exclude the interval from the operator's own delivered-hours denominator unless the operator is reporting the consolidated service. |\n| upstream_dataset_requirement | Match commodities, asset composition or full asset profiles, food and purchased services to actual geography, date, technology and unit. Check whether supplier boundaries include delivery, utility generation, refrigeration, maintenance or treatment. |\n| disclosure | Disclose site and reporting period, eligible room and session boundaries, actual ages and curriculum, colocated services, treatment routes, optional activities, asset coverage, excluded household activity and foreground evidence gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_curriculum` | provision | Include preparation, educator planning and documentation, classroom learning, integrated rest, feeding and toileting, room turnover and supporting utilities. Include the operation attributable to keeping the room ready during closures. Record process groups as contributions to the single service output. | `un-cpc3-2025`, `hhs-head-start-2025`, `options-infant-toddler`, `cdss-options-inspection` |\n| `boundary_carriers` | material supply and facilities | Include upstream materials, electricity and fuels, water supply, on-site fuel combustion and direct refrigerant losses when present. Include the attributable life cycle of rooms, durable equipment, replacement and final treatment, including leased assets. | `hhs-head-start-2025`, `cdss-options-inspection`, `ec-pef-2021` |\n| `boundary_routines` | meal and hygiene | Account for operator-supplied food actually consumed or discarded within the programme, plus its preparation and cleaning. Include diapers, wipes and laundry attributable to the centre, including brought-in articles consumed or treated by the service when evidenced. Identify home-prepared food brought by participants and document the supplied ingredient data or assess coverage for missing data. | `hhs-head-start-2025`, `cdss-options-inspection`, `cdc-ece-hygiene-2024` |\n| `boundary_transport` | logistics | Include attributable delivery of materials and operator-managed journeys serving eligible sessions, including empty return legs attributable to the service. Independent household travel, personal staff commuting and household use outside the center are outside this declared product boundary. Disclose these exclusions for comparisons. | `ec-pef-2021` |\n| `boundary_residues` | residues and asset retirement | Track separately the wastewater discharge, putrescible food, used diapers, recycling and residual disposal streams, and asset recovery routes. Use actual collection and treatment contracts, including the relevant journey. Record an elementary emission only at its actual direct release or inside the linked treatment inventory. | `cdss-options-inspection`, `cdc-ece-hygiene-2024`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 174
+              line: 8
+              column: 1
+            end:
+              offset: 229
+              line: 8
+              column: 56
+          text: "# Center-based infant and toddler development education"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6083
+              line: 59
+              column: 1
+            end:
+              offset: 6104
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_46341"
+      family: "allocation"
+      span:
+        start:
+          offset: 46341
+          line: 874
+          column: 1
+        end:
+          offset: 49868
+          line: 884
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct` | exclusive quantities and overlapping services | Subdivide by attributable room, activity, time, actual issues or submeter. A clock minute for one child counts once in the service delivering it. Separately classify pre-primary attendance, care-only sessions and unrelated uses of shared space. Treat feeding and hygiene inside an eligible integrated session as support rather than separate outputs; allocate separately delivered services to their own outputs. | `un-cpc3-2025`, `hhs-head-start-2025`, `ec-pef-2021` |\n| `allocate_shared` | common operations | Partition each shared pool by a verified physical cause. Prefer measured electricity, heat, or water demand by zone or task. For otherwise comparable rooms, use conditioned zone area times actual conditioning time for building baseload, supported by zone schedules and load checks. For shared laundry and kitchen use actual dry loads, equipment cycles or recipe issues, depending on the measured flow. Allocate preparation, turnover and closed-hour standing loads to beneficiary programmes using their attributable room reservation or zone service. Keep building bound or utilities allocated away from the cohort visible in the balance. | `cdss-options-inspection`, `ec-pef-2021` |\n| `allocate_assets` | each durable asset or independently replaced component | Assemble the full quantities for acquisition or construction, delivery, installation, maintenance and replacement, and retirement for each asset or component. Use causally relevant lifetime drivers in nonoverlapping intervals across every user, e.g. reserved conditioned area-hours for the building, assigned child-place-hours for cribs, verified reservation time for shared play fixtures or device use-hours for tablets. Assign dedicated standby and idle reservation to the beneficiary programme. Track truly unassigned periods as a separate residual and report their impact and cause. For each component and burden pool the sum of lifetime driver shares over all programmes, activities, sites or onward use and unassigned residual equals one. Use an evidenced lifetime scenario for future periods and test sensitivity to remaining life and utilization. | `cdss-options-inspection`, `hhs-head-start-2025`, `ec-pef-2021` |\n| `allocate_asset_replacement` | asset retirement, reuse and replacement | Model separately identifiable replacements over their own years and beneficiaries, or include them in a complete component profile once. Retain historical and projected uses when an asset changes programme, is leased, or gets a second user. Report which programme or residual bears early retirement and reconcile treatment or onward stock transfer to one complete original. Use mass fractions for material treatment routes and document the chosen recycling convention without a duplicate avoided-production credit. | `ec-pef-2021` |\n| `allocate_denominators` | reporting cohort and burden pools | Reject zero or missing eligible attendance and impossible, missing or unclosed allocation drivers. Do not replace the denominator with enrolled places or paid hours. If some classes are vacant, canceled or only partly attended, retain their consumed readiness resources in the appropriate shares. A separate child development outcome, fee, grant or staff headcount cannot allocate a physical burden without measured causal support. | `ec-pef-2021`, `cdss-options-inspection` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 174
+              line: 8
+              column: 1
+            end:
+              offset: 229
+              line: 8
+              column: 56
+          text: "# Center-based infant and toddler development education"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 46341
+              line: 874
+              column: 1
+            end:
+              offset: 46381
+              line: 874
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_63159"
+      family: "validation"
+      span:
+        start:
+          offset: 63159
+          line: 924
+          column: 1
+        end:
+          offset: 64890
+          line: 933
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_subclass` | scope | Require the documented under-36-month cohort, planned educational content and actual center-based delivery. Reject undifferentiated childcare, mixed ages or mixed programmes when eligible intervals and their resource attribution cannot be recovered. | `un-cpc3-2025`, `hhs-head-start-2025` |\n| `validate_attendance` | reference output | Require positive, finite and supported H from unique eligible child-minutes, reconciliation to room schedules and duration, and exactly one declared output of 1 Item(s), defined as 60 eligible child-minutes. Reject unsupported, missing, negative, duplicate or overlapping attendance, or conflicting cohort age. Investigate any attendance outside verified delivery or above recorded room capacity. | `hhs-head-start-2025`, `cdss-options-inspection` |\n| `validate_boundaries` | inventory completeness | Verify each actual branch, support operation and treatment route. Reject missing material quantities, missing controlled input identities at dataset use, duplicate purchased-service components or ignored shared meter and treatment balances. Trace wet waste and supplied clean product on their own bases. | `cdc-ece-hygiene-2024`, `cdss-options-inspection`, `ec-pef-2021` |\n| `validate_capital` | asset ledger | Require a positive supported lifetime denominator, finite fractions within zero and one, total lifetime shares of one for every component burden pool, and treatment or onward stock reconciliation. Reject missing lifetime intervals, unexplained residuals, duplicated capital profiles or replacement burdens, and treatment counted twice. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 174
+              line: 8
+              column: 1
+            end:
+              offset: 229
+              line: 8
+              column: 56
+          text: "# Center-based infant and toddler development education"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 63159
+              line: 924
+              column: 1
+            end:
+              offset: 63181
+              line: 924
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_curriculum"
+      identity_kind: "explicit"
+      unit_id: "normative_6083"
+      source_span:
+        start:
+          offset: 7787
+          line: 74
+          column: 1
+        end:
+          offset: 8224
+          line: 74
+          column: 438
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_carriers"
+      identity_kind: "explicit"
+      unit_id: "normative_6083"
+      source_span:
+        start:
+          offset: 8225
+          line: 75
+          column: 1
+        end:
+          offset: 8605
+          line: 75
+          column: 381
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_routines"
+      identity_kind: "explicit"
+      unit_id: "normative_6083"
+      source_span:
+        start:
+          offset: 8606
+          line: 76
+          column: 1
+        end:
+          offset: 9123
+          line: 76
+          column: 518
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_transport"
+      identity_kind: "explicit"
+      unit_id: "normative_6083"
+      source_span:
+        start:
+          offset: 9124
+          line: 77
+          column: 1
+        end:
+          offset: 9514
+          line: 77
+          column: 391
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_residues"
+      identity_kind: "explicit"
+      unit_id: "normative_6083"
+      source_span:
+        start:
+          offset: 9515
+          line: 78
+          column: 1
+        end:
+          offset: 9967
+          line: 78
+          column: 453
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_46341"
+      source_span:
+        start:
+          offset: 46454
+          line: 878
+          column: 1
+        end:
+          offset: 46991
+          line: 878
+          column: 538
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_46341"
+      source_span:
+        start:
+          offset: 46992
+          line: 879
+          column: 1
+        end:
+          offset: 47715
+          line: 879
+          column: 724
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_46341"
+      source_span:
+        start:
+          offset: 47716
+          line: 880
+          column: 1
+        end:
+          offset: 48717
+          line: 880
+          column: 1002
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_asset_replacement"
+      identity_kind: "explicit"
+      unit_id: "normative_46341"
+      source_span:
+        start:
+          offset: 48718
+          line: 881
+          column: 1
+        end:
+          offset: 49325
+          line: 881
+          column: 608
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocate_denominators"
+      identity_kind: "explicit"
+      unit_id: "normative_46341"
+      source_span:
+        start:
+          offset: 49326
+          line: 882
+          column: 1
+        end:
+          offset: 49866
+          line: 882
+          column: 541
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_subclass"
+      identity_kind: "explicit"
+      unit_id: "normative_63159"
+      source_span:
+        start:
+          offset: 63254
+          line: 928
+          column: 1
+        end:
+          offset: 63577
+          line: 928
+          column: 324
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_attendance"
+      identity_kind: "explicit"
+      unit_id: "normative_63159"
+      source_span:
+        start:
+          offset: 63578
+          line: 929
+          column: 1
+        end:
+          offset: 64072
+          line: 929
+          column: 495
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_boundaries"
+      identity_kind: "explicit"
+      unit_id: "normative_63159"
+      source_span:
+        start:
+          offset: 64073
+          line: 930
+          column: 1
+        end:
+          offset: 64496
+          line: 930
+          column: 424
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_capital"
+      identity_kind: "explicit"
+      unit_id: "normative_63159"
+      source_span:
+        start:
+          offset: 64497
+          line: 931
+          column: 1
+        end:
+          offset: 64888
+          line: 931
+          column: 392
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6083"
+      source_span:
+        start:
+          offset: 6083
+          line: 59
+          column: 1
+        end:
+          offset: 6104
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6083"
+      source_span:
+        start:
+          offset: 6132
+          line: 63
+          column: 1
+        end:
+          offset: 7714
+          line: 70
+          column: 252
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_46341"
+      source_span:
+        start:
+          offset: 46341
+          line: 874
+          column: 1
+        end:
+          offset: 46381
+          line: 874
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_63159"
+      source_span:
+        start:
+          offset: 63159
+          line: 924
+          column: 1
+        end:
+          offset: 63181
+          line: 924
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:04b15cda5c26e72cff7360dddf3beac96bdc9d3695cfaafcd7fd14f34dd0aeff"
+  generated_content_sha256: "sha256:246a26754ef849880f90050f17a3902c3e2af8a432c206fa46badb57488ba5d7"

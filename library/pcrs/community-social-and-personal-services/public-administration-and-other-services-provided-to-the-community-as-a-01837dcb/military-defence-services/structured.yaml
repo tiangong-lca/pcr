@@ -1,10 +1,1247 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91240"
-  title: "Military defence services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.military-defence-services"
+  classification_refs: "CPC 3.0 91240 Military defence services (narrower scope)"
+  covered_products: "Historical first approved regular Class A posting of one qualifying DND payroll case and recording period"
+  excluded_products: "Unpaid/volunteer activity, Class B/C, underlying duty, separate civilian HR, exception checks or contingency, enrollment or later corrections, actual financial disbursement, pension or veteran assistance"
+  representative_product: "First approved regular DND Class A Reserve Force payroll case posting"
+  production_route: "Existing paid-attendance administrative evidence receipt, case linkage and verification, routine entry and reconciliation, authorized first operative ledger posting"
+  market_state: "Historically confirmed first approved regular-payroll posting"
+functional_unit:
+  what: "Complete administrative processing of one first authorized regular payroll record for eligible Class A Reserve Force pay"
+  how_much: "One independent eligible masked person and payroll recording period with first approved regular Class A posting"
+  how_well: "Verify applicable historical rules, paid attendance evidence status, actually completed verification and authorization, and first operative regular payroll posting in the official record"
+  how_long_or_cycle: "From first administrative receipt of linked eligible payroll evidence to the first approved routine posting, including only case support contemporaneous with this boundary"
+  reference_flow_link: "first_class_a_regular_payroll_posting"
+system_boundary:
+  rules:
+    - rule_id: regular_class_a_intake
+      applies_to: "Existing Class A eligibility and office intake"
+      rule: "Include administration to receive and identify actual paid Class A eligibility, apply the recorded policy edition and link the evidence to the original individual-period case. Class B/C, volunteer/unpaid attendance, enrollment, civilian employment administration and any underlying duty or attendance support are outside. Do not record precise attendance details. Distinct evidence templates and older signatures should be assessed using actual authority and period records, not a newly imposed signature requirement."
+      source_ids:
+        - unsd-cpc3-2025
+        - dnd-review-reserve-payroll-2017
+        - dnd-reserve-pension-evidence-2020
+    - rule_id: verify_record_and_authority
+      applies_to: "Case entry, relevant source comparison and approval"
+      rule: "Include actual clerical transcription/handling, distinct comparison to supporting evidence, recorded case validation and authorized regular approval sufficient in the selected historical case and edition. The audit distinguishes policy controls from evidence that they were performed. Verify real approvals, actual preposting correction and actual full introduction to the regular payroll record. Keep roster or eligibility authorization, data entry and unverified batch states distinct from a proven first approved posting."
+      source_ids:
+        - dnd-review-reserve-payroll-2017
+        - dnd-reserve-pension-evidence-2020
+        - eu-pef-2021
+    - rule_id: first_regular_posting_cutoff
+      applies_to: "Regular posting and distinct later operations"
+      rule: "Use the recorded actual first authorized regular ledger event and contemporaneous administrative evidence. Exclude money transfer instructions, bank clearing, exceptional local or contingency issue, subsequent salary adjustments, follow-up audit, pension processing and service training. An initially held or failed entry on the regular route may contribute pre-gate work without a posting count. If the only successful transaction is exception-only, classify no eligible regular first output in the study cohort."
+      source_ids:
+        - dnd-review-reserve-payroll-2017
+        - dnd-reserve-pension-evidence-2020
+    - rule_id: office_supply_distinct_stages
+      applies_to: "Administration-only resources and privacy"
+      rule: "Measure actual payroll offices, tangible documents and stores, devices, recorded electronic services and disjoint resource ownership for verified local and central roles. Include contemporaneous office recording needed to evidence the first approved posting only and exclude later archiving or pension uses. Prevent dependence on physical document contents, duty timing or operational data. Report no military-site linkage or named personnel, and no invented payroll configuration, role timings or security details."
+      source_ids:
+        - dnd-review-reserve-payroll-2017
+        - dnd-reserve-pension-evidence-2020
+        - eu-pef-2021
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "First administrative receipt of existing authorized or reviewable Class A paid-attendance evidence linked to an eligible distinct regular payroll case and period."
+  starting_condition_role: "Starts the historical office payroll case. Independent duty, attendance performance and generation of operational records remain upstream facts. Include only office evidence receipt and case verification."
+  product_classification_scope: "CPC 3.0 91240 expressly includes administrative services for reserve forces within defence. Scope is a verified regular Class A first payroll posting, distinct from service itself, civil public workforce administration, military aid, general safety, pensions and operational support."
+  recursive_input_rule: "Transfer the same case and masked pay-period records without counting a repeated transfer, additional attendance document or analytical report as a different service output. Occurring office and directly instructed provider tasks may be modeled as actual disjoint stages, excluding underlying activities and later reuse."
+  upstream_dataset_requirement: "Use electricity, communications, computing, actual office media or supplier services, equipment and material scopes from observed relevant regional sources. Include separable scoped useful life and treatment. Do not collect workplace or event locations, pay identifiers, or technology controls beyond the nonidentifying dataset-region and actual physical accounting data."
+  disclosure: "Report only verified historical programme edition, anonymous case period and status references, records required to show ordinary approval and posting, actual administrative quantities and allocated scopes without duty details, precise operational times, workplace references or names."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First approved regular DND Class A Reserve Force payroll case posting"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Canadian DND historical regular-pay authority and applicable policy"
+    - "Class A paid eligibility status"
+    - "masked distinct person and payroll recording period key"
+    - "approved case evidence linkage at actual intake"
+    - "verified office reconciliation and actual authority approval"
+    - "actual first approved routine posting status"
+    - "explicit excluded correction or exception state"
+    - "administrative scope of local and central roles"
+    - "case cohort with disjoint site and provider stage coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_first_approved_posting
+    applies_to: "Distinct person and payroll recording period"
+    required_property_ref:
+      name: "Eligible first approved regular Class A case postings"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count once per verified paid Class A case key and the recording period when both original approval and actual routine posting have occurred. Link multiple support documents, manual pay transactions or bulk rows to the same reporting key. Do not infer count from attendance sheets, signatures, paid hours, remuneration or number of people. A correction or duplicate posting after the first posting does not add to count."
+  - id: distinguish_actual_checks
+    applies_to: "Administrative receipt and authorized reconciliation chronology"
+    required_property_ref:
+      name: "Approved, held, failed or withdrawn phase evidence and observed task resources"
+      uuid: ""
+    required_unit: "recorded source unit"
+    rule: "Match actual reconciliation or intake completion states, grant of authority and operative RPSR posting evidence under the applicable historical edition. Distinguish rules from proven checks in a case. Report only actual processing/holding chronology and measured workload, with no underlying military attendance times or positions."
+  - id: measure_office_activity
+    applies_to: "Office, supplier and shared operations through posting"
+    required_property_ref:
+      name: "Matched actual physical quantities and allocation workloads"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Measure actual physical/digital carrier use, verified office processing time, procurement service quantities and scoped technology use. Preserve site facility, RPSR workload or supplier role quantities separately, with disjoint physical and lifetime coverage. Do not use posted pay, pay hours or Reserve staffing statistics as physically measured input."
+process_map:
+  - id: receive_paid_attendance
+    name: "Administrative intake of existing Class A pay evidence"
+    inclusion: "required"
+    inclusion_condition: "Verified ordinary historical paid Class A evidence with masked case key"
+    role: "Link qualifying status and payroll recording period without use of duty details"
+    quantitative_reference: "One verified Class A pay intake dossier"
+  - id: validate_routine_payroll
+    name: "Ordinary Class A payroll entry, reconciliation and approval"
+    inclusion: "required"
+    inclusion_condition: "Actual case document registration and applicable authorized release into payroll processing"
+    role: "Separate and reconcile evidence validation, routine clerical handling and actual authority decision"
+    quantitative_reference: "One reconciled initial Class A regular approved payroll dossier"
+  - id: post_first_regular_payroll
+    name: "First approved operative regular payroll posting"
+    inclusion: "required"
+    inclusion_condition: "Documented authorized and operative first posting in the original pay case"
+    role: "Verify status and first version match in authoritative payroll records"
+    quantitative_reference: "One first approved regular Class A posting"
+  - id: payroll_office_support
+    name: "Local and central office and supplier support"
+    inclusion: "required"
+    inclusion_condition: "Measured documented in-gate office resources"
+    role: "Reconcile codes for actual administrative support, shared sites, ICT and equipment across all relevant users"
+    quantitative_reference: "One allocated physical resource set per verified first posting"
+process_inventory:
+  - id: receive_paid_attendance
+    label: "Administrative intake of existing Class A pay evidence"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: verified_class_a_pay_intake
+          role: "Verified historical Class A regular payroll intake dossier"
+          name: "Verified historical Class A regular payroll intake dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Transfer the masked case matched to eligible professional payroll intake records and a distinct recording period. Prior duty or source attendance production is outside."
+          amount:
+            expression: "Attributable quantity from cp_reception per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reception
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - dnd-reserve-pension-evidence-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: validate_routine_payroll
+    label: "Ordinary Class A payroll entry, reconciliation and approval"
+    inputs:
+      product:
+        - row_id: received_class_a_pay_intake
+          role: "Verified historical Class A regular payroll intake dossier"
+          name: "Verified historical Class A regular payroll intake dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Match the same linked masked case and acknowledged payroll evidence for actual clerical entry and review; additional documents support the same file."
+          amount:
+            expression: "Attributable quantity from cp_reception per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reception
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: approved_class_a_pay_dossier
+          role: "Reconciled authorized regular Class A payroll dossier"
+          name: "Reconciled authorized regular Class A payroll dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Transfer the internally approved original case version, with actual reconciliation evidence and the applicable authority confirmation."
+          amount:
+            expression: "Attributable quantity from cp_review per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_review
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - dnd-reserve-pension-evidence-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: post_first_regular_payroll
+    label: "First approved operative regular payroll posting"
+    inputs:
+      product:
+        - row_id: received_approved_class_a_pay_dossier
+          role: "Reconciled authorized regular Class A payroll dossier"
+          name: "Reconciled authorized regular Class A payroll dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Accept the same approved, reconciled version in the routine payroll record. Match original approval rather than infer it from a later statement."
+          amount:
+            expression: "Attributable quantity from cp_review per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_review
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: first_class_a_regular_payroll_posting
+          role: "First approved regular DND Class A Reserve Force payroll case posting"
+          name: "First approved regular DND Class A Reserve Force payroll case posting"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Deliver one verified first approved operative regular payroll posting for the eligible distinct case and recording period. Do not count copying, financial disbursement or later correction."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_post
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - dnd-reserve-pension-evidence-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: payroll_office_support
+    label: "Local and central office and supplier support"
+    inputs:
+      product:
+        - row_id: class_a_office_paper
+          role: "Uncoated letter-size office paper used for verified Class A payroll documents"
+          name: "Uncoated letter-size office paper used for verified Class A payroll documents"
+          flow_type: "product"
+          property_unit: "Number of items / sheet"
+          description: "Measure actual office-issued or printed sheets used in case intake, reconciliation and contemporaneous posting support. Keep attendance sheets as historical payroll input records without inferring original production within this boundary."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - dnd-reserve-pension-evidence-2020
+                - eu-pef-2021
+            ranges: []
+        - row_id: class_a_printer_toner
+          role: "Black dry office printer toner consumed for regular Class A payroll casework"
+          name: "Black dry office printer toner consumed for regular Class A payroll casework"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only observed consumed toner of the specified product type. Separate casing or remaining stock from the actual powder taken."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - eu-pef-2021
+            ranges: []
+        - row_id: class_a_preposting_envelope
+          role: "Paper envelope used for documented pre-posting office payroll transfer"
+          name: "Paper envelope used for documented pre-posting office payroll transfer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use counted actual packaging from a documented authorized pre-posting office-to-office transfer when it is part of the approved payroll process. Keep authority and supplier packing scopes disjoint."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - eu-pef-2021
+            ranges: []
+        - row_id: class_a_scanned_pages_service
+          role: "Externally supplied scanning service for qualifying payroll documents"
+          name: "Externally supplied scanning service for qualifying payroll documents"
+          flow_type: "product"
+          property_unit: "Number of pages / page"
+          description: "Use actually delivered per-page or equivalent measured unit for a verified outsourced administrative scanning job. Partition supplier electricity and equipment without adding the same in direct office operation."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - dnd-reserve-pension-evidence-2020
+                - eu-pef-2021
+            ranges: []
+        - row_id: class_a_office_courier
+          role: "Hired road courier transport of actual pre-posting payroll documents"
+          name: "Hired road courier transport of actual pre-posting payroll documents"
+          flow_type: "product"
+          property_unit: "Transport work / tonne-km"
+          description: "Include only verified authority-directed carriage within the administrative gate. Use aggregated and deidentified shipment data or equivalent physically supported workload, not postal addresses or operational routes. Exclude pay cheque delivery or post-posting archives."
+          amount:
+            expression: "Attributable quantity from cp_transfer per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transfer
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - eu-pef-2021
+            ranges: []
+        - row_id: class_a_office_grid_electricity
+          role: "Grid electricity supplied to payroll-serving offices"
+          name: "Grid electricity supplied to payroll-serving offices"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use observed metered and allocated administrative electricity by broad compatible grid region. Exclude operations consumption and already embedded ICT or supplier power."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide the allocated shared historical payroll-office electricity on administration-only submeters or a verified administrative pool by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+                  - itu-l1410-2024
+        - row_id: class_a_payroll_room_service
+          role: "Externally supplied office meeting-room occupancy for payroll review"
+          name: "Externally supplied office meeting-room occupancy for payroll review"
+          flow_type: "product"
+          property_unit: "Area-time / m²·h"
+          description: "Use actual purchased room occupancy area-time only for administrative reconciliation or correction before first posting. No operational meeting work or procurement default is inferred."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - eu-pef-2021
+            ranges: []
+        - row_id: class_a_rpsr_compute
+          role: "Attributable processor time supplied to the historical RPSR payroll workflow"
+          name: "Attributable processor time supplied to the historical RPSR payroll workflow"
+          flow_type: "product"
+          property_unit: "Compute duration / CPU·h"
+          description: "Require observed or supported measured processing time for the selected payroll job, linked to actual technology and operator scope. A web-based system label does not prove cloud or virtual CPU use."
+          amount:
+            expression: "Attributable quantity from cp_platform per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_platform
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - itu-l1410-2024
+            ranges: []
+        - row_id: class_a_payroll_record_storage
+          role: "Data storage service for actual payroll records through first approved posting"
+          name: "Data storage service for actual payroll records through first approved posting"
+          flow_type: "product"
+          property_unit: "Storage-time / GB·h"
+          description: "Measure attributable stored volume and residence time only during the original period. Keep contemporaneous creation of proof separate from later archiving or pension records and other platform uses."
+          amount:
+            expression: "Attributable quantity from cp_platform per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_platform
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - dnd-reserve-pension-evidence-2020
+                - itu-l1410-2024
+            ranges: []
+        - row_id: class_a_office_voice
+          role: "Fixed-network voice service for actual ordinary payroll reconciliation"
+          name: "Fixed-network voice service for actual ordinary payroll reconciliation"
+          flow_type: "product"
+          property_unit: "Duration / min"
+          description: "Measure actual pre-posting call duration solely for approved casework. Retain aggregate work durations only, with no identifying participants, site or issue detail."
+          amount:
+            expression: "Attributable quantity from cp_platform per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_platform
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - itu-l1410-2024
+            ranges: []
+        - row_id: class_a_casework_computer
+          role: "Office laptop computer used for attributable payroll work"
+          name: "Office laptop computer used for attributable payroll work"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate the relevant equipment stage by measured casework shares through total useful life including all other users. Keep operating electricity or externally supplied ICT stages from overlapping."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Attributed items per verified historical payroll laptop for this separate stage. Use actual cohort active device-service hours divided by positive, compatible full-life all-user active device-service hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+                  - itu-l1410-2024
+        - row_id: class_a_office_printer
+          role: "Office laser printer used for historical payroll casework"
+          name: "Office laser printer used for historical payroll casework"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use the documented printer attributable throughput or operating time and whole-life capacity used by all other jobs. Exclude separately procured paper document production stages already including this equipment."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - eu-pef-2021
+            ranges: []
+        - row_id: class_a_payroll_office_fitout
+          role: "Office fit-out for space serving actual Class A payroll casework"
+          name: "Office fit-out for space serving actual Class A payroll casework"
+          flow_type: "product"
+          property_unit: "Area / m²"
+          description: "If separately important and evidenced, use observed attributable occupancy and matched full-life area-time. Retain no building identity and avoid overlapping premises lease or meeting venue coverage."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: class_a_waste_paper_recycling
+          role: "Discarded payroll office paper sent for documented recycling"
+          name: "Discarded payroll office paper sent for documented recycling"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure attributable actual discarded office paper where the treatment route confirms recycling. Retained records and other or unverified discard destinations stay distinct."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - dnd-review-reserve-payroll-2017
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the measured mass in kg of historical payroll office paper discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - dnd-review-reserve-payroll-2017
+                  - eu-pef-2021
+        - row_id: class_a_retired_payroll_laptop
+          role: "Waste office laptop delivered to confirmed electronics treatment"
+          name: "Waste office laptop delivered to confirmed electronics treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Attribute actual validated or documented life-end treatment for the scoped device if not embedded in another supplied stage. Keep reused or retained equipment distinct from recognized waste."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges:
+              - role: default_estimate
+                lower: "1"
+                upper: "3.5"
+                unit: "kg/item"
+                basis: "Per complete historical payroll office laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: actual_payroll_roles
+    applies_to: "Direct office work and provider attribution"
+    rule: "Assign actual paid-Class-A evidence handling, transcription, reconciliation, approval and posting once by the linked historical case, office role, workload and stage. Shared central and local confirmations of the same activity are one physical event. Count supplier output and underlying workload only with mutually exclusive stages. A later pension user of the same record does not contribute to initial payroll burdens."
+    source_ids:
+      - dnd-review-reserve-payroll-2017
+      - dnd-reserve-pension-evidence-2020
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: allocate_all_users
+    applies_to: "Whole administrative pool and separable uses"
+    rule: "Subdivide actual direct office tasks, site and digital resources first. Allocate only documented shared quantities using compatible physical clerical time, office space-time, measured electricity/ICT use, material throughput or actual transport load. Include other pay routes, office users, nonpayroll uses and idle or baseload purpose shares in the applicable all-user basis, assigning their shares outside the reference service. Do not use military service time, number of signatures, headcount without equivalent workload evidence, or pay amounts as physical attribution."
+    source_ids:
+      - dnd-review-reserve-payroll-2017
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: closed_no_output_work
+    applies_to: "Incomplete, exception and nonposting case branches"
+    rule: "Track held, failed, incomplete, refused and cancelled work of the regular Class A service family without adding outputs. Nonregular contingency-only or local-issued cases produce no qualifying output, and any separately identifiable nonregular branch work remains outside. Reconcile failed or abandoned regular-route effort attributable to the closed service family and actual pending eligible work across study periods. Use a complete cohort with linked earlier work or a consistent interval bridge for pending resources, without omitting or duplicating measured physical work. Disclose incomplete shared pools and leave material unsupported quantities unresolved."
+    source_ids:
+      - dnd-review-reserve-payroll-2017
+      - eu-pef-2021
+  - rule_id: whole_life_staff_assets
+    applies_to: "Office asset and provider full useful life"
+    rule: "For each actual attributable capital and disposal stage use the same measured or supported full-life unit as its case-use numerator. Include administrative and other eligible uses and idle/base fractions covering full documented life. Keep asset production, upkeep, replacements, operations and separately documented treatment disjoint. An annual case count is not whole-life evidence and later observed technology is not a substitute for historical quantities."
+    source_ids:
+      - dnd-review-reserve-payroll-2017
+      - eu-pef-2021
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_reception
+      process_id: "receive_paid_attendance"
+      flow_role: "Qualifying historical paid Class A intake and administrative period"
+      record_type: "Masked existing evidence and intake case ledger"
+      raw_fields: "Nonidentifying person-period key; eligible paid Class A status and applicable history/edition; evidence receipt and version quality; observed office handling event and time; masked cohort and nonoutput status"
+      collection_method: "Confirm historical authorized case intake using covered scope, official receipt and evidence linkage without reproducing source attendance or identifying detail. Keep incomplete submissions, unpaid cases and pending eligibility states traceable to physical office workload where relevant. Require records independent of the number of forms or signatures."
+      unit: "item; task-hour"
+      frequency: "Each documented historical event or reconciled interval"
+      temporal_coverage: "Administrative receipt through eligible intake transfer"
+      site_scope: "Covered historical local or central payroll administrative function only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified masked evidence status, policy applicability and reconstructed administrative intake linkage"
+    - protocol_id: cp_review
+      process_id: "validate_routine_payroll"
+      flow_role: "Routine payroll entry, reconciliation and approved decision dossier"
+      record_type: "Historical documented office intake/transcription, actual reconciliations and authorized decisions"
+      raw_fields: "Anonymous key and input versions; applicability of historical evidence and controls; initial transcription, adjustment and review status; administrative task effort and whether a historical rule was actually evidenced; eligibility and approval state"
+      collection_method: "Trace documented actual entry, comparison and authority review. Use each actual recipient's scope and record any verification or work completed and confirmed without rule-based presumption. Match case and authorized evidence version before first posting. Do not capture source military attendance, system settings or personal payroll details."
+      unit: "item; task-hour"
+      frequency: "Each documented historical event or reconciled interval"
+      temporal_coverage: "Verified intake handover until applicable case approval"
+      site_scope: "Observed payroll processing and approval functions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Deidentified approval and completed comparison status under documented historical policy"
+    - protocol_id: cp_post
+      process_id: "post_first_regular_payroll"
+      flow_role: "Confirmed actual first approved regular Class A posting"
+      record_type: "Anonymized historical ordinary payroll status and original posting evidence"
+      raw_fields: "Masked distinct person-period key; regular route, approval provenance and case version; first operative posting record/status and chronologically matched accounting period; held/exception/correction labels; confirmation sufficient to distinguish first posting from other actions"
+      collection_method: "Use a masked historical ledger confirmation, check actual authorized operative first posting for the same original individual and recording period. If approval or posting evidence is unavailable, keep outcome unresolved. Do not store amounts, bank details, workplace information or dates of any operational activities. Exclude only-prepared, only-exception and postapproval-only correction records from the strict count."
+      unit: "item"
+      frequency: "Each documented historical event or reconciled interval"
+      temporal_coverage: "Authorized routine case evidence through historical first regular posting"
+      site_scope: "Ordinary payroll authorization and accounting office roles"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Linked original approval and effective first ordinary posted status"
+    - protocol_id: cp_media
+      process_id: "payroll_office_support"
+      flow_role: "Actual administrative paper, scan work and discard/retention"
+      record_type: "Office materials, printing/scan log and accepted treatment ledger"
+      raw_fields: "Actual medium type and quantity; issued, retained or returned stock, disposal and receiving route; toner mass; separable scanner throughput, provider scope and matched work unit; aggregate case attribution"
+      collection_method: "Measure only actual office carrier usage through the posting gate and attributable treatment. Distinguish document receipt, local copy, existing outside-origin form, issued stock, retained paper and disposed materials. Count only documented paper recycling in recycling rows. Do not reproduce contents or assume all old documents were physically recopied or scanned."
+      unit: "sheet; item; page; kg"
+      frequency: "Each documented historical event or reconciled interval"
+      temporal_coverage: "Gated actual use and associated material treatment only"
+      site_scope: "Payroll administrative office and documented paper provider or treatment role"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Observed historical office stock, consumed factual quantity and real disposition evidence"
+    - protocol_id: cp_transfer
+      process_id: "payroll_office_support"
+      flow_role: "Actual inter-office administrative carriage"
+      record_type: "Deidentified authorized transport evidence"
+      raw_fields: "Verified date interval within administrative gate, media type and load, physical activity/distance aggregate, delivery provider and scope, share of total trip/load across case work and other uses"
+      collection_method: "Where actually evidenced, assign courier or office dispatch work from preposting administrative support. Use aggregate physical distance and load or comparable provider work with nonoverlapping custody. Keep any site-specific routes and later pay or archive transport out of model inputs."
+      unit: "kg; tonne-km"
+      frequency: "Each documented historical event or reconciled interval"
+      temporal_coverage: "Preposting administrative evidence transfer only"
+      site_scope: "Applicable broad provider geography and role"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Anonymous invoice/activity and gate period reconciliation to actual use"
+    - protocol_id: cp_site
+      process_id: "payroll_office_support"
+      flow_role: "Actual historical office resource use"
+      record_type: "Meter, relevant masked occupancy and work share log"
+      raw_fields: "Broad utility market, administrative measure period, actual metered electricity, other official user groups and facility-purpose split, room occupancy area-time and provider coverage where used"
+      collection_method: "Reconcile actual supported office floor/resource use with all appropriate shared facility users and idle or base load. Do not extrapolate historical energy from a current site average or allocate duty/installation services to payroll. Record only broad regional grouping and masked physical workload. Separate verified room embeds and platform electricity."
+      unit: "kWh; m²·h"
+      frequency: "Each documented historical event or reconciled interval"
+      temporal_coverage: "Observed historical office work and compatible resource pool"
+      site_scope: "Historical payroll office groups and actual service/utility supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter coverage, verified all-user administrative physical denominator and supplier boundary"
+    - protocol_id: cp_platform
+      process_id: "payroll_office_support"
+      flow_role: "Historical payroll ledger administrative ICT and communications load"
+      record_type: "Masked ICT work telemetry and observed case service/provider scopes"
+      raw_fields: "Processor and storage-time or voice service physical amounts for matching case interval; technology and supplier stage coverage at aggregate level; actual shared payroll and other work usage and idle/reserved load"
+      collection_method: "Collect and reconcile aggregated physical quantities for actual historical case support, using disjoint provider and in-office boundaries. Use verified RPSR workload where supported. Do not infer deployment, security controls or capacity from audit description; no personal profiles, duty records, technical credentials or administrative account details."
+      unit: "CPU·h; GB·h; min"
+      frequency: "Each documented historical event or reconciled interval"
+      temporal_coverage: "Actual measured administrative handling through first posting"
+      site_scope: "Broad supply/hosting coverage or internal support role"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Corroborated time/workload source, physical service measure and supplier-stage scope"
+    - protocol_id: cp_assets
+      process_id: "payroll_office_support"
+      flow_role: "Observed asset scope and full-life physical quantities"
+      record_type: "Lifecycle, actual office utilization and treatment evidence"
+      raw_fields: "Equipment or fit-out type, actual procurement/usage stage boundary, observed office duty, compatible all-user lifetime activity and idle/maintenance, incurred waste and treatment records"
+      collection_method: "Match observed in-boundary case resource use with comparable complete documented asset life. Distinguish leased building, external service or ICT capital inputs and actual disposal/retirement scope. Do not expose unit assignments, serial numbers, site identity or source public-sector payroll amounts."
+      unit: "item; m²; use-hour; kg"
+      frequency: "Each documented historical event or reconciled interval"
+      temporal_coverage: "Full useful life as denominator, real in-gate use as numerator"
+      site_scope: "Broadly recorded asset holder and documented supplier or destination"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset stage evidence, observed or justified full life and actual treatment chain trace"
+  calculation_rules:
+    - id: calc_first_posting_count
+      applies_to: "Distinct approved regular payroll events"
+      rule: "N = distinct masked eligible original person-and-recording-period case keys with valid authorization and earliest operative regular posting in the declared cohort. Link repeated corroboration and multiple data entry rows under the same case key. Neither sheets/signatures nor dollar disbursements count as eligible outputs."
+      inputs:
+        - "Masked eligible case records"
+        - "actual approval and confirmed first regular ledger posting"
+      output: "Eligible first postings, item"
+      source_ids:
+        - dnd-review-reserve-payroll-2017
+        - dnd-reserve-pension-evidence-2020
+    - id: calc_closed_cohort
+      applies_to: "Match completion cohort or work-in-progress interval"
+      rule: "Within the same physical unit, closed-family activity = verified pending opening quantity + measured current work − matching verified closing pending quantity after separately documenting adjustments. For a completed posting cohort attribute earlier verified in-scope work to its same masked original lineage only once. Keep closed regular no-output work in its applicable resource family; separate outside exception work."
+      inputs:
+        - "Matched anonymous roles and cohort"
+        - "pending/closed work quantity"
+        - "period logs"
+      output: "Reconciled closed-family quantity per material physical exchange"
+      source_ids:
+        - dnd-review-reserve-payroll-2017
+        - eu-pef-2021
+    - id: calc_local_and_central_share
+      applies_to: "Comparable shared support allocation"
+      rule: "Attributed quantity = observed disjoint resource pool quantity × attributable scope physical activity / all compatible user physical activity. Match process, source and same time basis. Reconcile idle load, noncase work shares and any unassigned measured residual with the source pool."
+      inputs:
+        - "Actual energy"
+        - "asset and workload observations for matched case and all pool users"
+      output: "Attributable physical same-unit activity amount"
+      source_ids:
+        - dnd-review-reserve-payroll-2017
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: calc_physical_units
+      applies_to: "Paper, transport and storage quantities if used"
+      rule: "For actual paperwork when needed, kg = sheets × each sheet area m² × measured g/m² / 1000. Reconcile issued material with actual consumption, retained records, returned stock and discarded material with correct receiving pathway. Office transport tonne-km = attributable carried tonnes × observed aggregate distance km for compatible legs. Storage GB·h = actual occupied GB × actual period hours, summed over distinct intervals."
+      inputs:
+        - "Observed activity-compatible stock"
+        - "transport and ICT records with no military particulars"
+      output: "Compatible observed or converted physical row quantity"
+      source_ids:
+        - dnd-review-reserve-payroll-2017
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: calc_asset_share
+      applies_to: "Whole useful life stage share"
+      rule: "Case stage quantity = complete distinct asset stage quantity × verified physical in-gate use / full-life use in same unit across all relevant users. Resolve included manufacture, operation, renewal and waste treatment source before assigning separate physical stage outputs."
+      inputs:
+        - "Actual asset stages plus useful life utilization and focused office work"
+      output: "A physically assigned and distinct capital or treatment stage quantity"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: calc_per_approved_case
+      applies_to: "All variable exchanges"
+      rule: "Physical result per first posted case = (reconciled direct quantity + nonoverlapping allocated quantity for the closed service family) / N. Require positive N and adequate observed material coverage; the reference flow is one item. Do not compute a result from audit sample counts or disbursement."
+      inputs:
+        - "Observed resource amounts"
+        - "reconciled physical shares and verified count N"
+      output: "Compatible physical exchange quantity per approved first posted case"
+      source_ids:
+        - dnd-review-reserve-payroll-2017
+        - dnd-reserve-pension-evidence-2020
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: quality_original_cutoff
+      applies_to: "Historic documented approval and ordinary posting"
+      requirement: "Verify applicable historical edition, actual routine posting and eligibility, validated approval state, matched evidence, and actual authorizing office role. Neither review sampling nor bank settlement is proof by itself."
+      evidence: "Original anonymized status linkage and temporal evidence for both stage authorities"
+    - id: quality_resources_and_scope
+      applies_to: "Verified administrative technology and physical resource stages"
+      requirement: "Record measured, estimated, zero, inapplicable and unresolved exchanges separately. Audit describes actual historical workflow and discrepancies; it does not establish site utility, quantities, staffing levels or uniform approval. Reveal only nonidentifying role-level workload evidence."
+      evidence: "Observed document and equipment/resource parameters, actual geography grouping and provider coverage"
+    - id: quality_complete_and_disjoint
+      applies_to: "Office shared loads, omitted branches and full-life resources"
+      requirement: "Check user group coverage, disjoint output and provider definitions, temporal compatibility, supplying useful-life work and treatment evidence. Do not move unobserved historical quantities, later corrections or pension support into the first posting to fill a gap."
+      evidence: "All-user workload reconciliation, historical scoped asset and treatment statements and limits"
+validation_rules:
+  - rule_id: validate_reference
+    applies_to: "Eligible ordinary count"
+    rule: "Require historical eligible paid Class A status, unique masked original individual-period case, actual administrative approval and first confirmed ordinary posting. Reject unpaid, only drafted, duplicate, only local cheque or contingency, correction-only and pensions or disbursement as original outputs."
+    source_ids:
+      - unsd-cpc3-2025
+      - dnd-review-reserve-payroll-2017
+      - dnd-reserve-pension-evidence-2020
+  - rule_id: validate_actual_observation
+    applies_to: "Evidence of actual processing and edition"
+    rule: "Confirm both matched internal dossier handoffs, actual source linkage, reconciliation and approved posting evidence per scope and applicable historical policy. A template with a signature block or one recorded signature is not proof of payroll authorization or operational attendance. Do not use the sample of 56 as a study denominator."
+    source_ids:
+      - dnd-review-reserve-payroll-2017
+      - dnd-reserve-pension-evidence-2020
+  - rule_id: validate_physical_boundary
+    applies_to: "Nonoverlapping office flows and supplier work"
+    rule: "Confirm physical paper and equipment balances where applicable, real consumption and full-life use, actual operator scope, and covered case work with the complete all-user physical denominator. An unconfirmed flow identity or unmeasured quantity remains an explicit unresolved item. Model an actual administrative site share only, not defence activities or site-wide work."
+    source_ids:
+      - dnd-review-reserve-payroll-2017
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: validate_temporal_privacy
+    applies_to: "Historically scoped anonymous outputs"
+    rule: "Reconcile actual nonposting and pending work, retained administrative evidence, and distinct later exception or pension stages. Check that no specific duty, personnel, fine-grained location or operational time can be reconstructed from the study report. Record actual posting case counts only for the historical deidentified interval."
+    source_ids:
+      - dnd-review-reserve-payroll-2017
+      - dnd-reserve-pension-evidence-2020
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "Upon publication, secondary_dataset for one eligible historical Class A Reserve Force regular payroll case first approved and actually posted by Canada’s Department of National Defence."
+  downstream_use: "Use one approved and posted case as a payroll-office administrative input in a downstream environmental study within the verified historical period and region grouping."
+  allowed_use: "Reuse for equivalent ordinary Class A cases with matching historical rules, original approval and actual posting, administrative roles and supplier coverage. Reconcile shared office and payroll-system inputs already counted elsewhere."
+  excluded_use: "Military activity, attendance-performance or force metrics, underlying duty hours and locations, monetary payroll/cash amounts, and life-cycle pensions or recruitment."
+  required_metadata: "Historical authorizing/payroll regime, anonymized personnel/period linkage and actual administrative endpoint, physical office work, operator scope, region grouping and cohort/allocation."
+  required_quality_disclosure: "Real supported data, case timing state, unresolved physical identity or amounts, complete general administrative usage and full-life boundaries, and findings about data consistency."
+  update_trigger: "New authenticated historical payroll or conduct evidence, changed historical period scope, actual verified resource quantities or revised interpretation of the approved routine office route."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Frozen CPC 3.0 Explanatory Notes, PDF p. 495, subclass 91240 and its inclusion and exclusion notes. The subclass includes administrative services for reserve and auxiliary forces attached to the department of defence."
+  - id: "dnd-review-reserve-payroll-2017"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/department-national-defence/corporate/reports-publications/audit-evaluation/review-military-reserve-payroll.html"
+    used_for: "Archived DND 2017 Review of Military Reserve Payroll, Scope and Observations 1–2. Actual ordinary office work and distinct exceptions. 56 Class A attendance sheets comprised 38 older and 18 newer templates; sample is not a count of first approved postings or people."
+  - id: "dnd-reserve-pension-evidence-2020"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/department-national-defence/corporate/reports-publications/audit-evaluation/audit-supporting-info-reserve-force-pension-plan.html"
+    used_for: "DND October 2020 Audit of Supporting Information for the Reserve Force Pension Plan, Scope and §2.1 HR & Pay Information. Historical payroll record reuse and manually handled paperwork confirm distinct later pension processing; no inference of individual attendance/posting or environmental quantities."
+  - id: "eu-pef-2021"
+    type: "standard"
+    reference: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Corrected EU Recommendation 2021/2279 Annex I §§3.2.1, 4.4.3–4.4.4 and 4.5. Functional reference unit, actual transport and capital information, and physically supported allocation only. No quantity borrowed."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ITU-T L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9. Distinct matched ICT device and provider service stages, without inferring historical system implementation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0ffb30b3eee1ce59fa818e08ff9502a3e5b0344adfa6417a111bb3b6d54bdf87"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6944"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6944
+          line: 59
+          column: 1
+        end:
+          offset: 11643
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First administrative receipt of existing authorized or reviewable Class A paid-attendance evidence linked to an eligible distinct regular payroll case and period. |\n| starting_condition_role | Starts the historical office payroll case. Independent duty, attendance performance and generation of operational records remain upstream facts. Include only office evidence receipt and case verification. |\n| product_classification_scope | CPC 3.0 91240 expressly includes administrative services for reserve forces within defence. Scope is a verified regular Class A first payroll posting, distinct from service itself, civil public workforce administration, military aid, general safety, pensions and operational support. |\n| recursive_input_rule | Transfer the same case and masked pay-period records without counting a repeated transfer, additional attendance document or analytical report as a different service output. Occurring office and directly instructed provider tasks may be modeled as actual disjoint stages, excluding underlying activities and later reuse. |\n| upstream_dataset_requirement | Use electricity, communications, computing, actual office media or supplier services, equipment and material scopes from observed relevant regional sources. Include separable scoped useful life and treatment. Do not collect workplace or event locations, pay identifiers, or technology controls beyond the nonidentifying dataset-region and actual physical accounting data. |\n| disclosure | Report only verified historical programme edition, anonymous case period and status references, records required to show ordinary approval and posting, actual administrative quantities and allocated scopes without duty details, precise operational times, workplace references or names. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| regular_class_a_intake | Existing Class A eligibility and office intake | Include administration to receive and identify actual paid Class A eligibility, apply the recorded policy edition and link the evidence to the original individual-period case. Class B/C, volunteer/unpaid attendance, enrollment, civilian employment administration and any underlying duty or attendance support are outside. Do not record precise attendance details. Distinct evidence templates and older signatures should be assessed using actual authority and period records, not a newly imposed signature requirement. | unsd-cpc3-2025, dnd-review-reserve-payroll-2017, dnd-reserve-pension-evidence-2020 |\n| verify_record_and_authority | Case entry, relevant source comparison and approval | Include actual clerical transcription/handling, distinct comparison to supporting evidence, recorded case validation and authorized regular approval sufficient in the selected historical case and edition. The audit distinguishes policy controls from evidence that they were performed. Verify real approvals, actual preposting correction and actual full introduction to the regular payroll record. Keep roster or eligibility authorization, data entry and unverified batch states distinct from a proven first approved posting. | dnd-review-reserve-payroll-2017, dnd-reserve-pension-evidence-2020, eu-pef-2021 |\n| first_regular_posting_cutoff | Regular posting and distinct later operations | Use the recorded actual first authorized regular ledger event and contemporaneous administrative evidence. Exclude money transfer instructions, bank clearing, exceptional local or contingency issue, subsequent salary adjustments, follow-up audit, pension processing and service training. An initially held or failed entry on the regular route may contribute pre-gate work without a posting count. If the only successful transaction is exception-only, classify no eligible regular first output in the study cohort. | dnd-review-reserve-payroll-2017, dnd-reserve-pension-evidence-2020 |\n| office_supply_distinct_stages | Administration-only resources and privacy | Measure actual payroll offices, tangible documents and stores, devices, recorded electronic services and disjoint resource ownership for verified local and central roles. Include contemporaneous office recording needed to evidence the first approved posting only and exclude later archiving or pension uses. Prevent dependence on physical document contents, duty timing or operational data. Report no military-site linkage or named personnel, and no invented payroll configuration, role timings or security details. | dnd-review-reserve-payroll-2017, dnd-reserve-pension-evidence-2020, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 225
+              line: 8
+              column: 1
+            end:
+              offset: 330
+              line: 8
+              column: 106
+          text: "# First approved regular Class A Reserve Force payroll posting in Canada’s Department of National Defence"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6944
+              line: 59
+              column: 1
+            end:
+              offset: 6965
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34222"
+      family: "allocation"
+      span:
+        start:
+          offset: 34222
+          line: 463
+          column: 1
+        end:
+          offset: 37033
+          line: 472
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| actual_payroll_roles | Direct office work and provider attribution | Assign actual paid-Class-A evidence handling, transcription, reconciliation, approval and posting once by the linked historical case, office role, workload and stage. Shared central and local confirmations of the same activity are one physical event. Count supplier output and underlying workload only with mutually exclusive stages. A later pension user of the same record does not contribute to initial payroll burdens. | dnd-review-reserve-payroll-2017, dnd-reserve-pension-evidence-2020, eu-pef-2021, itu-l1410-2024 |\n| allocate_all_users | Whole administrative pool and separable uses | Subdivide actual direct office tasks, site and digital resources first. Allocate only documented shared quantities using compatible physical clerical time, office space-time, measured electricity/ICT use, material throughput or actual transport load. Include other pay routes, office users, nonpayroll uses and idle or baseload purpose shares in the applicable all-user basis, assigning their shares outside the reference service. Do not use military service time, number of signatures, headcount without equivalent workload evidence, or pay amounts as physical attribution. | dnd-review-reserve-payroll-2017, eu-pef-2021, itu-l1410-2024 |\n| closed_no_output_work | Incomplete, exception and nonposting case branches | Track held, failed, incomplete, refused and cancelled work of the regular Class A service family without adding outputs. Nonregular contingency-only or local-issued cases produce no qualifying output, and any separately identifiable nonregular branch work remains outside. Reconcile failed or abandoned regular-route effort attributable to the closed service family and actual pending eligible work across study periods. Use a complete cohort with linked earlier work or a consistent interval bridge for pending resources, without omitting or duplicating measured physical work. Disclose incomplete shared pools and leave material unsupported quantities unresolved. | dnd-review-reserve-payroll-2017, eu-pef-2021 |\n| whole_life_staff_assets | Office asset and provider full useful life | For each actual attributable capital and disposal stage use the same measured or supported full-life unit as its case-use numerator. Include administrative and other eligible uses and idle/base fractions covering full documented life. Keep asset production, upkeep, replacements, operations and separately documented treatment disjoint. An annual case count is not whole-life evidence and later observed technology is not a substitute for historical quantities. | dnd-review-reserve-payroll-2017, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 225
+              line: 8
+              column: 1
+            end:
+              offset: 330
+              line: 8
+              column: 106
+          text: "# First approved regular Class A Reserve Force payroll posting in Canada’s Department of National Defence"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34222
+              line: 463
+              column: 1
+            end:
+              offset: 34262
+              line: 463
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_50988"
+      family: "validation"
+      span:
+        start:
+          offset: 50988
+          line: 506
+          column: 1
+        end:
+          offset: 53015
+          line: 515
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | Eligible ordinary count | Require historical eligible paid Class A status, unique masked original individual-period case, actual administrative approval and first confirmed ordinary posting. Reject unpaid, only drafted, duplicate, only local cheque or contingency, correction-only and pensions or disbursement as original outputs. | unsd-cpc3-2025, dnd-review-reserve-payroll-2017, dnd-reserve-pension-evidence-2020 |\n| validate_actual_observation | Evidence of actual processing and edition | Confirm both matched internal dossier handoffs, actual source linkage, reconciliation and approved posting evidence per scope and applicable historical policy. A template with a signature block or one recorded signature is not proof of payroll authorization or operational attendance. Do not use the sample of 56 as a study denominator. | dnd-review-reserve-payroll-2017, dnd-reserve-pension-evidence-2020 |\n| validate_physical_boundary | Nonoverlapping office flows and supplier work | Confirm physical paper and equipment balances where applicable, real consumption and full-life use, actual operator scope, and covered case work with the complete all-user physical denominator. An unconfirmed flow identity or unmeasured quantity remains an explicit unresolved item. Model an actual administrative site share only, not defence activities or site-wide work. | dnd-review-reserve-payroll-2017, eu-pef-2021, itu-l1410-2024 |\n| validate_temporal_privacy | Historically scoped anonymous outputs | Reconcile actual nonposting and pending work, retained administrative evidence, and distinct later exception or pension stages. Check that no specific duty, personnel, fine-grained location or operational time can be reconstructed from the study report. Record actual posting case counts only for the historical deidentified interval. | dnd-review-reserve-payroll-2017, dnd-reserve-pension-evidence-2020, eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 225
+              line: 8
+              column: 1
+            end:
+              offset: 330
+              line: 8
+              column: 106
+          text: "# First approved regular Class A Reserve Force payroll posting in Canada’s Department of National Defence"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 50988
+              line: 506
+              column: 1
+            end:
+              offset: 51010
+              line: 506
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "regular_class_a_intake"
+      identity_kind: "explicit"
+      unit_id: "normative_6944"
+      source_span:
+        start:
+          offset: 8906
+          line: 74
+          column: 1
+        end:
+          offset: 9586
+          line: 74
+          column: 681
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "verify_record_and_authority"
+      identity_kind: "explicit"
+      unit_id: "normative_6944"
+      source_span:
+        start:
+          offset: 9587
+          line: 75
+          column: 1
+        end:
+          offset: 10281
+          line: 75
+          column: 695
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "first_regular_posting_cutoff"
+      identity_kind: "explicit"
+      unit_id: "normative_6944"
+      source_span:
+        start:
+          offset: 10282
+          line: 76
+          column: 1
+        end:
+          offset: 10947
+          line: 76
+          column: 666
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "office_supply_distinct_stages"
+      identity_kind: "explicit"
+      unit_id: "normative_6944"
+      source_span:
+        start:
+          offset: 10948
+          line: 77
+          column: 1
+        end:
+          offset: 11641
+          line: 77
+          column: 694
+    - pointer: "/allocation_rules/0"
+      rule_id: "actual_payroll_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_34222"
+      source_span:
+        start:
+          offset: 34335
+          line: 467
+          column: 1
+        end:
+          offset: 34927
+          line: 467
+          column: 593
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_all_users"
+      identity_kind: "explicit"
+      unit_id: "normative_34222"
+      source_span:
+        start:
+          offset: 34928
+          line: 468
+          column: 1
+        end:
+          offset: 35637
+          line: 468
+          column: 710
+    - pointer: "/allocation_rules/2"
+      rule_id: "closed_no_output_work"
+      identity_kind: "explicit"
+      unit_id: "normative_34222"
+      source_span:
+        start:
+          offset: 35638
+          line: 469
+          column: 1
+        end:
+          offset: 36431
+          line: 469
+          column: 794
+    - pointer: "/allocation_rules/3"
+      rule_id: "whole_life_staff_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_34222"
+      source_span:
+        start:
+          offset: 36432
+          line: 470
+          column: 1
+        end:
+          offset: 37031
+          line: 470
+          column: 600
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_50988"
+      source_span:
+        start:
+          offset: 51083
+          line: 510
+          column: 1
+        end:
+          offset: 51523
+          line: 510
+          column: 441
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_actual_observation"
+      identity_kind: "explicit"
+      unit_id: "normative_50988"
+      source_span:
+        start:
+          offset: 51524
+          line: 511
+          column: 1
+        end:
+          offset: 52007
+          line: 511
+          column: 484
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_physical_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_50988"
+      source_span:
+        start:
+          offset: 52008
+          line: 512
+          column: 1
+        end:
+          offset: 52524
+          line: 512
+          column: 517
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_temporal_privacy"
+      identity_kind: "explicit"
+      unit_id: "normative_50988"
+      source_span:
+        start:
+          offset: 52525
+          line: 513
+          column: 1
+        end:
+          offset: 53013
+          line: 513
+          column: 489
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6944"
+      source_span:
+        start:
+          offset: 6944
+          line: 59
+          column: 1
+        end:
+          offset: 6965
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6944"
+      source_span:
+        start:
+          offset: 6993
+          line: 63
+          column: 1
+        end:
+          offset: 8833
+          line: 70
+          column: 303
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34222"
+      source_span:
+        start:
+          offset: 34222
+          line: 463
+          column: 1
+        end:
+          offset: 34262
+          line: 463
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_50988"
+      source_span:
+        start:
+          offset: 50988
+          line: 506
+          column: 1
+        end:
+          offset: 51010
+          line: 506
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0ffb30b3eee1ce59fa818e08ff9502a3e5b0344adfa6417a111bb3b6d54bdf87"
+  generated_content_sha256: "sha256:f7134b1b4fa26984aee0e99eb90d203e4fe8950b282c1f5cb57a44924963b43e"

@@ -1,0 +1,724 @@
+{
+  "code": "92310",
+  "files": {
+    "manifest.yaml": "1d505210c21f426d1ed78abf1c2ef852bf221ffc4cf2b07bd205355d71ae0409",
+    "pcr.en-US.md": "b1ca8a53774994e5beaf16bf8c8c39f0212a015286435dfe84ac4108f6cb26a5",
+    "pcr.zh-CN.md": "368665dd526377319bd237dcd7929286bed002b637bbb18a3c4fe291798b2f1d",
+    "structured.yaml": "7b44eaa2d38761da7244398caab8538972142da8236d754dc31a3eb9a8d1e607"
+  },
+  "exchanges": [
+    {
+      "process": "campus_services",
+      "row": "direct_n2o",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_service_emissions",
+      "baseline_name": "Nitrous oxide to air",
+      "searched": true,
+      "status": "bound",
+      "identity": "08a91e70-3ddc-11dd-94c3-0050c2490048@03.00.004",
+      "conditions": "Direct stationary nitrous oxide for the identified combustion activity, based on compatible site evidence. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "IPCC Table 2.4 natural gas commercial/institutional row gives the published N2O interval 0.03–0.3 kg/TJ NCV. Foreground matched fossil natural-gas combustion records provide a compatible fuel numerator before service normalization.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0.03",
+            "upper": "0.3",
+            "unit": "kg/TJ",
+            "basis": "kg N2O per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-combustion-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "campus_services",
+      "row": "r32_air",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_service_emissions",
+      "baseline_name": "Difluoromethane to air",
+      "searched": true,
+      "status": "bound",
+      "identity": "4d9a8790-3ddd-11dd-9ca4-0050c2490048@03.00.004",
+      "conditions": "Unrecovered R-32 loss to air, calculated per confirmed unit and linked zone. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.",
+      "quantity": {
+        "previous_warning": false,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Equation 4 preserves kg of the individual R-32 species. Release and recovery are separate fates. Opening charge plus all inflows is the cap, including periods with no service fill.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "For active R-32 equipment, divide kg released by measured kg of the same species available in the same equipment boundary and period: opening installed charge plus all additions and transfers in. Reconcile closing charge and documented transfers out including recovery. Apply only with a positive denominator and test zero release against the records.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "epa-refrigerant-balance-2023"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "campus_services",
+      "row": "direct_fossil_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_service_emissions",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "Direct stationary carbon dioxide measured or derived from assigned gas use and a matching technology-specific factor. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "IPCC Table 2.4 natural gas commercial/institutional row gives the published CO2 interval 54300–58300 kg/TJ NCV. Foreground matched fossil natural-gas combustion records provide a compatible fuel numerator before service normalization.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "54300",
+            "upper": "58300",
+            "unit": "kg/TJ",
+            "basis": "kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-combustion-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "subject_delivery",
+      "row": "exercise_book",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_subject_store",
+      "baseline_name": "Paper school exercise book",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Paper school exercise book",
+      "verify_with": "stock issue and print record",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "subject_delivery",
+      "row": "copy_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_subject_store",
+      "baseline_name": "Uncoated office copy paper",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Copy paper physically consumed by teaching handouts and curriculum assessment. Reconcile print and stores records. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
+    },
+    {
+      "process": "subject_delivery",
+      "row": "subject_mix_delivery_unit",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_period_attendance",
+      "baseline_name": "Delivered lower secondary general subject-teaching unit",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Delivered lower secondary general subject-teaching unit",
+      "verify_with": "timetable, teacher and pupil attendance logs"
+    },
+    {
+      "process": "science_practicals",
+      "row": "lab_deionized_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / L",
+      "collection": "cp_science_lab",
+      "baseline_name": "Purchased deionized water",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Purchased deionized water",
+      "verify_with": "laboratory technician issue and stock ledger",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Lab class descriptions do not show purchased versus purified water or dilution quantities. Reconcile purchased stock volume to practical issues and separately model onsite purification where actually used."
+      }
+    },
+    {
+      "process": "science_practicals",
+      "row": "sodium_chloride",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_science_lab",
+      "baseline_name": "Sodium chloride",
+      "searched": true,
+      "status": "bound",
+      "identity": "a413ea86-0887-42c8-be77-3bee86d5863b@01.01.001",
+      "conditions": "Record the mass of identified sodium chloride allocated from stock to eligible science work where actually used. Use this plant-gate product when the laboratory stock matches the declared solid sodium chloride purity of at least 99.5%. Quantify the dry supplied mass, then track solution preparation water separately.",
+      "quantity": {
+        "previous_warning": false,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Laboratory concentration or stock purity alone leaves the mass unbounded. Reconcile weighed dry withdrawals and usable returns for actual practical groups, check prepared solution volumes separately, and allocate once to the eligible teaching output."
+      }
+    },
+    {
+      "process": "science_practicals",
+      "row": "calcium_carbonate",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_science_lab",
+      "baseline_name": "Calcium carbonate",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Calcium carbonate",
+      "verify_with": "laboratory technician issue and stock ledger"
+    },
+    {
+      "process": "science_practicals",
+      "row": "copper_sulfate",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_science_lab",
+      "baseline_name": "Copper sulfate pentahydrate",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Copper sulfate pentahydrate",
+      "verify_with": "laboratory technician issue and stock ledger"
+    },
+    {
+      "process": "science_practicals",
+      "row": "disposable_nitrile_glove",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_science_lab",
+      "baseline_name": "Disposable nitrile laboratory glove",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Disposable nitrile laboratory glove",
+      "verify_with": "laboratory technician issue and stock ledger"
+    },
+    {
+      "process": "science_practicals",
+      "row": "spent_copper_sulfate",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_residues",
+      "baseline_name": "Collected spent aqueous copper sulfate solution",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Collected spent aqueous copper sulfate solution",
+      "verify_with": "residue ticket and discharge register",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The spent solution wet mass depends on preparation dilution, rinses and mixing. Weigh individual contained solution and check the Cu mass balance from actual copper sulfate pentahydrate assays and compatible volume/density or measured concentration; never compare wet solution kg against neat salt kg."
+      }
+    },
+    {
+      "process": "science_practicals",
+      "row": "broken_lab_glass",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_residues",
+      "baseline_name": "Broken borosilicate laboratory glass",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Broken borosilicate laboratory glass",
+      "verify_with": "residue ticket and discharge register",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Source lacks equipment stock, breakage events and product glass composition. Confirm actual borosilicate, measure segregated pieces after cleaning or record contaminated waste separately, and match event documentation to the teaching activity."
+      }
+    },
+    {
+      "process": "design_workshop",
+      "row": "aluminium_sheet",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_workshop",
+      "baseline_name": "Aluminium sheet",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Aluminium sheet",
+      "verify_with": "workshop job and preparation record"
+    },
+    {
+      "process": "design_workshop",
+      "row": "pmma_sheet",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_workshop",
+      "baseline_name": "Cast polymethyl methacrylate sheet",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Cast polymethyl methacrylate sheet",
+      "verify_with": "workshop job and preparation record"
+    },
+    {
+      "process": "design_workshop",
+      "row": "pine_board",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_workshop",
+      "baseline_name": "Pine wood board",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Pine wood board",
+      "verify_with": "workshop job and preparation record"
+    },
+    {
+      "process": "design_workshop",
+      "row": "copper_wire",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_workshop",
+      "baseline_name": "Insulated copper wire",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Insulated copper wire",
+      "verify_with": "workshop job and preparation record"
+    },
+    {
+      "process": "design_workshop",
+      "row": "food_class_flour",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_workshop",
+      "baseline_name": "Wheat flour",
+      "searched": true,
+      "status": "bound",
+      "identity": "f87532de-91ec-4971-8cde-7cb05b236b0f@01.01.002",
+      "conditions": "Record flour issued to a food and nutrition teaching project where used, distinguishing class work from the school canteen. Use this flow for conventionally milled wheat flour at plant gate. Confirm the flour specification and add the unaccounted delivery leg to the actual workshop."
+    },
+    {
+      "process": "design_workshop",
+      "row": "aluminium_offcut",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_residues",
+      "baseline_name": "Source-separated aluminium fabrication offcut",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Source-separated aluminium fabrication offcut",
+      "verify_with": "residue ticket and discharge register",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Matched mass conservation against aluminium sheet stock issued net of reusable returns to the matched fabrication batches. This screen is conditional on traceable batches and comparable weighing; a disjoint stream can be zero.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Divide the separated outgoing mass by the independently recorded kg of aluminium sheet stock issued net of reusable returns to the matched fabrication batches on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "ec-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "design_workshop",
+      "row": "pmma_offcut",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_residues",
+      "baseline_name": "Discarded polymethyl methacrylate offcut",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Discarded polymethyl methacrylate offcut",
+      "verify_with": "residue ticket and discharge register",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Matched mass conservation against PMMA sheet stock issued net of reusable returns to the matched cutting batches. This screen is conditional on traceable batches and comparable weighing; a disjoint stream can be zero.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Divide the separated outgoing mass by the independently recorded kg of PMMA sheet stock issued net of reusable returns to the matched cutting batches on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "ec-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "design_workshop",
+      "row": "extracted_wood_dust",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_residues",
+      "baseline_name": "Collected pine wood machining dust",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Collected pine wood machining dust",
+      "verify_with": "residue ticket and discharge register",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Matched mass conservation against dry pine entering the matched wood-machining operation. This screen is conditional on traceable batches and comparable weighing; a disjoint stream can be zero.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Divide the separated outgoing mass by the independently recorded kg of dry pine entering the matched wood-machining operation on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "ec-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "design_workshop",
+      "row": "food_class_organic_waste",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_residues",
+      "baseline_name": "Source-separated food preparation waste",
+      "searched": true,
+      "status": "bound",
+      "identity": "55feef47-26fa-48d1-bcf5-1eb581143bd7@01.01.002",
+      "conditions": "Measure wet discarded preparation residues from eligible food teaching if separately routed from mixed waste. Use this UUID for separately collected discarded food intended for human consumption at the handoff before treatment. Keep packaging, nonfood components and the receiving treatment distinct.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Workshop activities do not identify recipe or actual segregated wet prep residues. Collect batch-specific stock and water inputs, wet residue net-tare weights and documented destination independently of canteen catering."
+      }
+    },
+    {
+      "process": "campus_services",
+      "row": "campus_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_facility",
+      "baseline_name": "Grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity",
+      "verify_with": "utility meter, BMS and environment logs",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Published site timetable does not expose end-use and shared-meter quantities. Gather contemporaneous campus gross import and science, workshop and catered kitchen readings by fixture or circuit, then reconcile direct users and residuals."
+      }
+    },
+    {
+      "process": "campus_services",
+      "row": "campus_natural_gas",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_facility",
+      "baseline_name": "Pipeline natural gas",
+      "searched": true,
+      "status": "bound",
+      "identity": "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66@01.01.002",
+      "conditions": "Fuel measured at the metered boundary and stated reference conditions. Separate actual carrier users including options that never operated. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "No local appliance inventory and supplier fuel bills establish the volume per programme delivered. For metered pipeline gas record matched handover conditions and end users, and include combustion only when separately evidenced."
+      }
+    },
+    {
+      "process": "campus_services",
+      "row": "mains_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_facility",
+      "baseline_name": "Municipal potable water",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Municipal potable water",
+      "verify_with": "utility meter, BMS and environment logs",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Building use and curriculum do not quantify plumbing branch volumes. Gather lab, sanitary, workshop and catering submeter or measured fixture uses, and reconcile them to actual campus inlet without mixing collected or process waters."
+      }
+    },
+    {
+      "process": "campus_services",
+      "row": "campus_r32",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_service_emissions",
+      "baseline_name": "R-32 refrigerant",
+      "searched": true,
+      "status": "bound",
+      "identity": "7a62f5d4-1037-46ec-b1af-52418a986c4b@01.00.000",
+      "conditions": "Added charge of explicitly identified R-32 from equipment maintenance or repair. Separate the initial charge where included in asset supply. Use the plant-gate product only for kilograms of separately supplied R-32, as verified against the equipment and service record. Account for unbundled delivery and keep actual atmospheric losses in the separate elementary exchange."
+    },
+    {
+      "process": "campus_services",
+      "row": "sanitary_wastewater",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m3",
+      "collection": "cp_residues",
+      "baseline_name": "Sanitary wastewater to sewer",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Sanitary wastewater to sewer",
+      "verify_with": "residue ticket and discharge register",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Campus route and ordinary fixture return volumes lack meter or water-balance records. Compare metered sanitary flow or close the water balance, excluding segregated chemistry wastes and other non-sanitary routes."
+      }
+    },
+    {
+      "process": "support_services",
+      "row": "hot_catered_lunch",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_catering",
+      "baseline_name": "Prepared hot school lunch portion",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Prepared hot school lunch portion",
+      "verify_with": "catering order, issue and wastage log",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Menu and provider evidence describe offered lunches but no individually attributable meal portions. Count actual covered hot meals of pupils in the eligible subject cohort and identify kitchen utility and pack boundaries in the seller's process record."
+      }
+    },
+    {
+      "process": "support_services",
+      "row": "contract_coach",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Vehicle distance / vehicle-km",
+      "collection": "cp_travel",
+      "baseline_name": "Contracted pupil coach transport",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Contracted pupil coach transport",
+      "verify_with": "school booking, carrier and segment log"
+    },
+    {
+      "process": "support_services",
+      "row": "canteen_food_waste",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_catering",
+      "baseline_name": "Source-separated canteen food waste",
+      "searched": true,
+      "status": "bound",
+      "identity": "55feef47-26fa-48d1-bcf5-1eb581143bd7@01.01.002",
+      "conditions": "Record catering preparation and serving waste where collected separately. Differentiate practical food-line waste from this stream. Use this UUID for separately collected discarded food intended for human consumption at the handoff before treatment. Keep packaging, nonfood components and the receiving treatment distinct.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Food provision source gives no plate/preparation waste amount and supplier coverage is uncertain. Weigh source-separated canteen wet loads following actual service and split contracted disposal, in-class food waste and other users."
+      }
+    },
+    {
+      "process": "facility_stock",
+      "row": "precast_concrete",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_assets",
+      "baseline_name": "Precast structural concrete panel",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Precast structural concrete panel",
+      "verify_with": "physical asset and maintenance ledger"
+    },
+    {
+      "process": "facility_stock",
+      "row": "ducted_fume_cupboard",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Ducted laboratory fume cupboard",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Ducted laboratory fume cupboard",
+      "verify_with": "physical asset and maintenance ledger",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Science education and guidance do not establish installed equipment count or life profile at the chosen laboratory. Inventory actual ducted units and commissioning evidence; distinguish capital count from fan consumption and include lab reservation life drivers."
+      }
+    },
+    {
+      "process": "facility_stock",
+      "row": "dust_extraction_unit",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Woodworking dust extraction unit",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Woodworking dust extraction unit",
+      "verify_with": "physical asset and maintenance ledger",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "A documented design workshop does not establish extraction plant make, capacity or shared utilisation. Asset register and installed load/branch evidence must link actual units and lifetime usage shares to the workshop and other beneficiaries."
+      }
+    },
+    {
+      "process": "facility_stock",
+      "row": "laser_cutter",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Enclosed laser cutting machine",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Enclosed laser cutting machine",
+      "verify_with": "physical asset and maintenance ledger"
+    },
+    {
+      "process": "facility_stock",
+      "row": "spent_dust_filter",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_residues",
+      "baseline_name": "Spent woodworking dust extractor filter",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Spent woodworking dust extractor filter",
+      "verify_with": "residue ticket and discharge register",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The collector filter service interval, material, captured dust mass and actual disposal destination are unknown. Weigh removed filters, define whether retained dust is included and reconcile separately weighed collector dust so it enters one stream."
+      }
+    }
+  ]
+}

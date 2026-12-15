@@ -1,0 +1,320 @@
+{
+  "code": "92511",
+  "files": {
+    "manifest.yaml": "a2f8053fdc7e82cdd79a3711440f8d6c243be3000527c766fd55d0c9af33a87e",
+    "pcr.en-US.md": "cc9b4b728901b7c2dd4260f0efb19dbcb945ba2eaf9aef86fc746c3a732ea5dd",
+    "pcr.zh-CN.md": "5ff672e3aabd94ae8f0087395b9a8b8bfa062726656a67e9a97794f73e4e23ce",
+    "structured.yaml": "e6a41576b6816f61f72a44c741dae6eae6c9787f0a724f4a8e8df4c2654b08b5"
+  },
+  "exchanges": [
+    {
+      "process": "academic_delivery",
+      "row": "delivered_economics_aat_pathway",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "pathway_record",
+      "baseline_name": "Delivered ARC Economics AA-T pathway",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Delivered ARC Economics AA-T pathway",
+      "verify_with": "De-identified degree audit, enrolment and actual section records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "fixed_count",
+        "basis": "The existing 1 item amount is the declared output unit and is checked against D and the complete-pathway qualification. A strict closed interval requires distinct endpoints, and adding variation would misstate this fixed identity."
+      }
+    },
+    {
+      "process": "campus_resources",
+      "row": "campus_supplied_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "campus_meters",
+      "baseline_name": "Grid electricity supplied to ARC teaching space",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity supplied to ARC teaching space",
+      "verify_with": "Meter, utility billing, room schedules, utilisation and building records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "A matching post-submeter residual caps the shared component before directly assigned kWh are recombined.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "ARC pathway kWh assigned from the common campus account after directly metered loads have been assigned divided by independently metered common-account kWh for the same site and interval less all isolated compatible child-meter loads. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "campus_resources",
+      "row": "campus_supplied_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "campus_meters",
+      "baseline_name": "Potable water supplied to ARC teaching facilities",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable water supplied to ARC teaching facilities",
+      "verify_with": "Meter, utility billing, room schedules, utilisation and building records",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The parent account gives a physical numerator/denominator check for pathway water and unrelated occupants.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m3/m3",
+            "basis": "potable water assigned to the AA-T pathway from a particular billed account divided by accounted incoming potable water in the same meter and dates, with independently billed supply and upstream overlaps removed. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "digital_delivery",
+      "row": "learner_endpoint_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "digital_measure",
+      "baseline_name": "Electricity supplied to off-campus learner device",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity supplied to off-campus learner device",
+      "verify_with": "Platform provider disclosure, course activity logs, device tests and study records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Broad class screen anchored to light work and common portable power delivery. Replace with wall-side readings by learner stratum.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0.005",
+            "upper": "0.09",
+            "unit": "kWh/device-hour",
+            "basis": "one measured active wall-powered hour of a single Chromebook-class portable endpoint without separately powered peripherals during required ARC coursework, using a provisional 5–90 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "digital_delivery",
+      "row": "course_hosting_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "digital_measure",
+      "baseline_name": "Electricity supplied to course hosting",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity supplied to course hosting",
+      "verify_with": "Platform provider disclosure, course activity logs, device tests and study records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Only metered matched provider kWh, with host/network boundaries reconciled, permits a conservation check.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "ARC module electricity allocated among recorded tenants divided by provider-metered electricity for the same workload pool, site and date, including overhead that it actually serves. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "required_learner_transport",
+      "row": "required_class_bus_passenger_service",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger transport / pkm",
+      "collection": "learner_travel_legs",
+      "baseline_name": "Bus passenger transport for required course activity",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Bus passenger transport for required course activity",
+      "verify_with": "Verified required activity, mode and journey record, route observation, vehicle log or scoped carrier inventory"
+    },
+    {
+      "process": "required_learner_transport",
+      "row": "required_class_car_passenger_service",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger transport / pkm",
+      "collection": "learner_travel_legs",
+      "baseline_name": "Passenger car transport service for required course activity",
+      "searched": true,
+      "status": "open",
+      "screen": "passenger car",
+      "reason": "The public passenger-car hit uses goods mass-distance for a forest collection route. Verify passenger-km and bus, car or other mode coverage separately.",
+      "scope": "Passenger car transport service for required course activity",
+      "verify_with": "Verified required activity, mode and journey record, route observation, vehicle log or scoped carrier inventory",
+      "screened_identity": "44ab0ffe-8818-4086-9406-d61d3c2e28e5@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Checks documented occupant and purpose attribution before pkm service modelling. Empty returns remain a distinct physical vehicle calculation.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "pkm/pkm",
+            "basis": "teaching-purpose pkm on the unique observed car leg divided by the positive total of all actual passenger pkm on that leg. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "required_learner_transport",
+      "row": "required_class_private_car_gasoline",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / L",
+      "collection": "learner_travel_legs",
+      "baseline_name": "Gasoline for directly modelled learner car travel",
+      "searched": true,
+      "status": "bound",
+      "identity": "1611d42e-3a3f-46ff-b994-466fa33ca65d@01.01.000",
+      "conditions": "Use this card for measured gasoline within a complete direct inventory of the observed gasoline vehicle. The linked vehicle dataset must use the matched measured fuel as its input and cover upstream fuel supply, vehicle operation and its tailpipe elementary emissions, and other stages material to the study, including relevant non-exhaust emissions and vehicle and infrastructure life cycles. Enter the measured gasoline once within that dataset. A gasoline supply dataset alone does not model the vehicle leg. Use this volume identity for verified unleaded motor petrol received at the point of use. When the linked inventory requests m3, convert recorded litres using 1 L = 0.001 m3. Record the actual fuel blend and supplying process, and include supply and direct combustion coverage once.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "This tests litres against a physical pre-allocation route basis for the named car class. Metering remains authoritative and a dedicated empty return is separately included when uncovered.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "4",
+            "upper": "20",
+            "unit": "L/100 vehicle-km",
+            "basis": "100 measured vehicle-km for a conventional gasoline passenger car in mixed non-towing operation. Broad 0.04–0.20 L per vehicle-km screen allows warm running and urban stops. Use actual linked fuel totals and separate cold starts or long idling where they materially change the duty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "learning_materials",
+      "row": "course_printing_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "material_trace",
+      "baseline_name": "Paper for course printing",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Collect the actual mass or validated sheet-to-mass conversion for course handouts and paper assessments with actual paper grade and duplex data. Collect separately documented externally purchased material where used. Apply the linked identity only to confirmed uncoated copy paper in kg at the paper plant boundary. Document the actual paper grade and include delivery separately when it is outside the supply dataset. Track any other material print substrate separately."
+    },
+    {
+      "process": "learning_materials",
+      "row": "education_paper_waste",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "material_trace",
+      "baseline_name": "Discarded course paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Discarded course paper",
+      "verify_with": "Purchasing, printing, inventory, weighing and waste recipient records",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Compare grade-matched dry paper mass to available material before assigning downstream treatment. Investigate outside paper and moisture separately.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "eligible discarded course-paper dry mass divided by same-grade dry paper issued plus opening course-paper stock available for discard, matched by period and classroom and net of incoming transfers counted elsewhere. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "capital_services",
+      "row": "capital_chromebook",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "asset_service",
+      "baseline_name": "Chromebook used for the academic pathway",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Chromebook used for the academic pathway",
+      "verify_with": "Asset register, maintenance, room bookings, use records and retirement documents"
+    }
+  ]
+}

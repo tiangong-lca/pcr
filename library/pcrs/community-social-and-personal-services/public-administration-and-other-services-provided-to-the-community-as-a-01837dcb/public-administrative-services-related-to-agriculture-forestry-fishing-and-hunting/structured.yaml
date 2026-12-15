@@ -1,10 +1,1310 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91131"
-  title: "Public administrative services related to agriculture, forestry, fishing and hunting"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.public-administrative-services-related-to-agriculture-forestry-fishing-and-hunting"
+  classification_refs: "CPC 3.0 91131 Public administrative services related to agriculture, forestry, fishing and hunting (narrower scope)"
+  covered_products: "Statutory first issued, distinct woodland tree-felling licence in England, with or without conditions"
+  excluded_products: "Substitute grant/plan permissions, separate EIA, planning/permitting outside the felling decision, appeals, renewals, actual forestry work and independently supplied consultancy"
+  representative_product: "One authorized woodland felling licence at documented first availability"
+  production_route: "Case receipt, spatial and evidence review, conditional consultation and site check, determination and first release"
+  market_state: "Completed public regulatory service"
+functional_unit:
+  what: "Assess a woodland felling proposal and issue the Forestry Commission’s first statutory authorization including any required conditions and map"
+  how_much: "One distinct first-issued and made-available felling licence for one qualifying case"
+  how_well: "Record eligible legal route, felling plans and case constraints reviewed, required consultation and checks, authorized positive decision and first delivery evidence"
+  how_long_or_cycle: "First official authority receipt through completed first release, including case-linked corrections, visits and reviewer queries before issue"
+  reference_flow_link: "issued_felling_licence"
+system_boundary:
+  rules:
+    - rule_id: authority_only
+      applies_to: "case validation and pre-issue review"
+      rule: "Include authority intake, eligibility and map checks, constraints review, site verification when carried out, consultation and pre-issue register processing where required for the licence, assessment and drafting of felling and restocking conditions, sign-off and initial notice/document delivery. Case work by a contracted supplier on the regulator's behalf belongs within this boundary when verified. Applicant commissioning of forest surveys and independently supplied professional advice is outside."
+      source_ids:
+        - uk-forestry-act-1967
+        - fc-tree-felling-2025
+        - fc-flo-2025
+        - fc-public-register
+    - rule_id: coordinated_dossier
+      applies_to: "linked environmental and other approvals"
+      rule: "Retain the regulator's consideration of existing ecological/designation evidence and any required licence consultation as licence work. Exclude an independently issued EIA screening or consent, wildlife licence, grant or woodland-plan approval. Separate the authority's consumption of supporting data or procured work from independent delivery and use physical attribution for any shared case work. Reject materially inseparable scopes."
+      source_ids:
+        - unsd-cpc3-2025
+        - fc-tree-felling-2025
+        - fc-public-register
+        - eu-pef-2021
+    - rule_id: first_release
+      applies_to: "authorization and publishing"
+      rule: "End at the first authorized issue that makes the approved licence and required communication available to the recipient. Include associated case record and first register write only when required as part of that release. Separate register viewing, later publication, retention, post-issue restocking monitoring and licence enforcement. Approval in a spatial register supports the identity and approval date and is insufficient by itself to infer actual issue channel or field activity."
+      source_ids:
+        - fc-tree-felling-2025
+        - fc-flo-2025
+        - fc-public-register
+        - fc-approved-map
+        - fc-felling-case
+    - rule_id: land_and_asset
+      applies_to: "forestry output and support"
+      rule: "Exclude felling, skidding, timber marketing, hauling and restoration implementation, as well as landscape carbon or habitat changes under the permit. Include physically attributable authority office, field and supplier support through first issue, with procurement, operating use, upkeep and end-of-life stages of administrative assets partitioned to avoid duplicates."
+      source_ids:
+        - unsd-cpc3-2025
+        - fc-tree-felling-2025
+        - fc-annual-2025-26
+        - eu-pef-2021
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "Forestry Commission first receives an application linked to one statutory woodland tree-felling case, including a first submission needing clarification."
+  starting_condition_role: "Starts linked regulatory handling and resources before validity determination and first issue."
+  product_classification_scope: "Initial tree-felling licence issuance is administrating a forestry operation explicitly covered by CPC 3.0 91131. Fuel regulation, general environmental administration and actual forestry are separate."
+  recursive_input_rule: "Carry each validated dossier and determined record through the case once. Include qualifying outsourced assessment procured by the authority following either physical coverage or the supplier's documented inventory, with complete non-overlap."
+  upstream_dataset_requirement: "Link attributable energy, GIS/hosting, field and office supplies, duty travel, equipment, premises, maintenance and treatment to compatible datasets with delivery and covered stages documented."
+  disclosure: "Declare statutory route and edition, case and first release evidence, channel, forestry map and decision evidence boundaries, actual visit and consultation work, co-delivered outputs, resources and all attribution rules."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First-issued woodland tree-felling licence"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "issuer and applicable England instrument edition"
+    - "stable case and application lineage"
+    - "qualifying woodland scope and statutory route"
+    - "conditional or unconditional first grant"
+    - "exact issue and initial availability evidence"
+    - "issuance channel"
+    - "consultation and visit status"
+    - "standalone or defensibly separable output"
+    - "cohort and relevant provider boundaries"
+reference_flows:
+  []
+measurement_rules:
+  - id: licence_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "First issuance count"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count by authority case lineage and first approved issue event. Deduplicate compartments, polygons, mapped operation descriptors, notices, downloads and the same active case's linked resubmissions. Do not use hectares, planned wood volume, fee, visits or staff numbers as the denominator."
+  - id: record_evidence
+    applies_to: "proposed felling attributes"
+    required_property_ref:
+      name: "Case-specific area, spatial, proposal and constraint facts"
+      uuid: ""
+    required_unit: "original geometry and recorded units"
+    rule: "Keep the operative plan version, map lineage, geographic and temporal scope of constraint evidence, proposed operations and attached conditions traceable to the case. Use them to identify the authority's work. Actual biomass, water, machinery or forest emissions are outside the service inventory."
+  - id: physical_basis
+    applies_to: "inventory quantities"
+    required_property_ref:
+      name: "Exchange-specific physical quantity"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Preserve observed source units and conversions by exchange with technology, measurement scope and period. Reconcile the same cohort calculation basis for operating, field, and lifetime asset stages."
+process_map:
+  - id: licence_intake
+    name: "Linked application intake and validation"
+    inclusion: "required"
+    inclusion_condition: "Every eligible first-issue case"
+    role: "Establish operator right, linked case, map completeness and corrections"
+    quantitative_reference: "One validated case package for the issued scope"
+  - id: woodland_assessment
+    name: "Woodland spatial review and conditional consultation"
+    inclusion: "required"
+    inclusion_condition: "Every eligible case, with field and public steps conditioned on observed route"
+    role: "Check felling plans, map and land designations, consult and inspect where required; formulate recommended scope and conditions"
+    quantitative_reference: "One assessed regulatory case passed to first issue"
+  - id: licence_issue
+    name: "Licence sign-off and first availability"
+    inclusion: "required"
+    inclusion_condition: "Positive approval and documented first issue"
+    role: "Authorize licence, conditions and map; issue through the applicable channel"
+    quantitative_reference: "One first-issued woodland tree-felling licence"
+  - id: regulator_support
+    name: "Regulatory field, office and digital support"
+    inclusion: "required"
+    inclusion_condition: "Observed authority and commissioned resources related to the receipt-to-issue gate"
+    role: "Measure non-overlapping operations, supplier stage and capital shares; apply conditional site or paper resource cards only if used"
+    quantitative_reference: "Reconciled resource quantity per first-issued licence"
+process_inventory:
+  - id: licence_intake
+    label: "Linked application intake and validation"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: validated_felling_dossier
+          role: "Validated linked woodland felling dossier"
+          name: "Validated linked woodland felling dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The authority packages the verified standing, corrected map and linked plan version for handover to assessment. Count one logical dossier regardless of files or corrections."
+          amount:
+            expression: "Attributable quantity from cp_intake per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - uk-forestry-act-1967
+                - fc-tree-felling-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: woodland_assessment
+    label: "Woodland spatial review and conditional consultation"
+    inputs:
+      product:
+        - row_id: validated_dossier_received
+          role: "Validated linked woodland felling dossier"
+          name: "Validated linked woodland felling dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Match receipt by the assessing team to the intake output using authority case lineage. Keep the dossier internal and avoid a second background supply."
+          amount:
+            expression: "Attributable quantity from cp_intake per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - fc-tree-felling-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: assessed_felling_record
+          role: "Assessed woodland felling regulatory record"
+          name: "Assessed woodland felling regulatory record"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Hand over one assessed case with reviewed maps, recorded consultation and verification decisions, recommendations and proposed conditions. The work is attributable to the licensing decision."
+          amount:
+            expression: "Attributable quantity from cp_assessment per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assessment
+              source_ids:
+                - fc-tree-felling-2025
+                - fc-public-register
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: licence_issue
+    label: "Licence sign-off and first availability"
+    inputs:
+      product:
+        - row_id: assessed_record_received
+          role: "Assessed woodland felling regulatory record"
+          name: "Assessed woodland felling regulatory record"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Match the sign-off input to the assessment output on the same case and plan version. Treat the handover as an internal exchange."
+          amount:
+            expression: "Attributable quantity from cp_assessment per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assessment
+              source_ids:
+                - fc-tree-felling-2025
+                - fc-flo-2025
+            ranges: []
+        - row_id: issue_paper
+          role: "Uncoated A4 office paper"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Include office paper consumed for evidenced qualifying issue documentation, with spoiled or corrected print attributed by print job. Convert sheets using evidenced grade, size and grammage. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - fc-flo-2025
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For woodland licence print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: issue_toner
+          role: "Black laser-printer toner"
+          name: "Black laser-printer toner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure toner consumed by observed black laser print runs from replacement or usage evidence. Partition the cartridge from its toner only when the product dataset allows non-overlapping treatment."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - fc-flo-2025
+                - eu-pef-2021
+            ranges: []
+        - row_id: issue_envelope
+          role: "Paper mailing envelope"
+          name: "Paper mailing envelope"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count envelopes uniquely dispatched for qualifying first issue and convert from documented unit mass. Model physical delivery separately when used and material."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - fc-flo-2025
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: issued_felling_licence
+          role: "First-issued woodland tree-felling licence"
+          name: "First-issued woodland tree-felling licence"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Issue one approved licence with all required conditions, map and associated notice at first authorized availability. The authority record links paper or digital delivery evidence to its case."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_issue
+              source_ids:
+                - uk-forestry-act-1967
+                - fc-flo-2025
+                - fc-felling-case
+            ranges: []
+      waste:
+        - row_id: spoiled_licence_paper
+          role: "Waste office paper from spoiled licence printing"
+          name: "Waste office paper from spoiled licence printing"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Assign defective, replaced or discarded prints before first issue to the observed paper waste route. Retained or dispatched documents remain with the corresponding records."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - fc-flo-2025
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For spoiled licence print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      elementary:
+        []
+  - id: regulator_support
+    label: "Regulatory field, office and digital support"
+    inputs:
+      product:
+        - row_id: visit_car_travel
+          role: "Petrol passenger-car transport service for a site verification visit"
+          name: "Petrol passenger-car transport service for a site verification visit"
+          flow_type: "product"
+          property_unit: "Transport performance / passenger-km"
+          description: "Use this row for evidenced procured petrol-car passenger transport. From each leg's distance and travelling authority staff, derive passenger-km, then attribute joint stops once. Authority-operated vehicles instead use atomic fuel and emissions rows with vehicle lifetime when relevant."
+          amount:
+            expression: "Attributable quantity from cp_visit per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_visit
+              source_ids:
+                - fc-tree-felling-2025
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "4"
+                unit: "passenger-km/vehicle-km"
+                basis: "For procured petrol-car woodland verification segments, use this check only when one to four documented relevant passengers ride a conventional car for the complete measured segment. Multiply the measured vehicle distance by each actual passenger’s occupancy and apply the shared-leg attribution once. Keep empty repositioning separate and document passenger grouping and driver treatment."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: office_electricity
+          role: "Grid electricity delivered to the regulator office"
+          name: "Grid electricity delivered to the regulator office"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter the relevant office load and derive the licensing share. Keep a metered office computer's electricity in this pool and separately bounded hosting electricity with the supplier."
+          amount:
+            expression: "Attributable quantity from cp_office per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - fc-annual-2025-26
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Use for woodland licensing regulator office circuits with case workstation measurements. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: office_gas
+          role: "Natural gas supplied to the regulator office for heating"
+          name: "Natural gas supplied to the regulator office for heating"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include a site boiler's purchased gas only where its consumption and combustion are inside the study boundary. Convert billed volume using the documented calorific basis and allocate heating using relevant occupancy and serviced floor area."
+          amount:
+            expression: "Attributable quantity from cp_office per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - fc-annual-2025-26
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "MJ/MJ"
+                basis: "Divide assigned residual the woodland regulator office’s metered boiler gas input on one calorific basis by positive residual metered supply after subtracting direct assignments at the same meter and over the same delivery period. Check closure among any unrelated zones and direct gas loads, the case cohort and any unassigned residual. Keep separately supplied heat, boiler fuel and electricity in their respective pools."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: gis_hosted_compute
+          role: "Hosted virtual CPU service for regulatory GIS and case assessment"
+          name: "Hosted virtual CPU service for regulatory GIS and case assessment"
+          flow_type: "product"
+          property_unit: "Virtual CPU service time / vCPU·h"
+          description: "Record attributed compute for map checks and case processing when the supplier accounts for virtual CPU hours. Match provider generation, region and service window with the measured workload."
+          amount:
+            expression: "Attributable quantity from cp_hosting per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - fc-tree-felling-2025
+                - fc-flo-2025
+                - itu-l1410-2024
+            ranges: []
+        - row_id: gis_hosted_storage
+          role: "Hosted active block-storage service for regulatory case files"
+          name: "Hosted active block-storage service for regulatory case files"
+          flow_type: "product"
+          property_unit: "Storage capacity-time / GB·h"
+          description: "Measure the attributable in-boundary active storage capacity-time for case documents and maps when the storage stage is distinct. Exclude post-release retention and overlapping storage supplied within compute."
+          amount:
+            expression: "Attributable quantity from cp_hosting per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - fc-flo-2025
+                - itu-l1410-2024
+            ranges: []
+        - row_id: survey_gnss_receiver
+          role: "Handheld GNSS receiver for field verification"
+          name: "Handheld GNSS receiver for field verification"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Charge the recorded lifetime share of a dedicated receiver only when it was used on qualifying checks. Leave its operating electricity and independently modelled battery outside the receiver stage if already counted."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - fc-tree-felling-2025
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "For the tagged receiver actually used during woodland checks, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via logged active survey time and positive full-life survey capability on the same basis. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: regulator_laptop
+          role: "Laptop computer used for woodland case work"
+          name: "Laptop computer used for woodland case work"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Charge case work a share of embodied laptop manufacture and separately tracked maintenance or treatment from useful lifetime. Measure the operating load only once with a compatible boundary."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - fc-tree-felling-2025
+                - fc-annual-2025-26
+                - itu-l1410-2024
+            ranges: []
+        - row_id: regulator_office_space
+          role: "Office fit-out area for the regulatory team"
+          name: "Office fit-out area for the regulatory team"
+          flow_type: "product"
+          property_unit: "Area / m²"
+          description: "Attribute a documented share of embodied fit-out, maintenance and replacement of the relevant office area across its useful life and all users. Use only where a distinct premises or fit-out dataset and measured space exist."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - fc-annual-2025-26
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_office_laptop
+          role: "Waste laptop routed to electronics treatment"
+          name: "Waste laptop routed to electronics treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If laptop treatment is outside the embodied product dataset, assign documented retired laptop mass and treatment route using the same full-life case share. A covered supplier treatment stage suppresses this separate waste exchange."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - fc-annual-2025-26
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "For one documented retired woodland licensing laptop handover, divide apportioned waste mass by positive the independently weighed net discard mass of the same unit. Allocate via matched lifetime device use including other work served by that unit. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      elementary:
+        - row_id: boiler_fossil_co2
+          role: "Carbon dioxide, fossil, emitted to air by office gas boiler"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "For qualifying onsite combustion quantify atmospheric fossil CO₂ using the attributed gas load and documented compatible factor. Add other measured or material pollutants as separate elementary exchanges. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory. Apply the named fossil CO₂ exchange for direct release to non-long-term air with no evidenced finer receiving compartment. Confirm the fuel fossil carbon share separately for a blend."
+          amount:
+            expression: "Attributable quantity from cp_office per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - epa-ghg-hub-2024
+            ranges:
+              - role: uncertainty_range
+                lower: "54300"
+                upper: "58300"
+                unit: "kg/TJ"
+                basis: "Per TJ of attributed pipeline natural gas at net calorific value for commercial and institutional stationary combustion, IPCC Energy Table 2.4. Multiply by the documented fossil-fuel energy and keep all non-fossil contributions separate. Use direct measurements or a better matched fuel-specific factor where available."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
+allocation_rules:
+  - rule_id: case_direct
+    applies_to: "dedicated qualifying administrative work"
+    rule: "Assign authority and commissioned work to the beneficiary case from linked records, including intake corrections and field checks. Subdivide distinct activities and outputs first. Treat a true independent authorization issued from the same dossier as a separate output. If a material component remains inseparable on physical evidence, withhold a qualifying dataset."
+    source_ids:
+      - fc-tree-felling-2025
+      - eu-pef-2021
+  - rule_id: non_issue_case
+    applies_to: "refused, withdrawn, pending and repeated records"
+    rule: "Keep refused and withdrawn case work as separately recorded regulatory work with zero qualifying output. Preserve its shares in every shared driver. Record pending work with an opening and closing case ledger and carry linked quantities to the period of first issue only if completed. Link corrections and resubmissions still inside the initial licence lineage to the same result. Disclose and reconcile distinct later cases and unlinked overhead separately without recasting any negative outcome as a licence."
+    source_ids:
+      - uk-forestry-act-1967
+      - fc-tree-felling-2025
+      - fc-flo-2025
+      - eu-pef-2021
+  - rule_id: pool_partition
+    applies_to: "shared transport, site, consultation and digital pools"
+    rule: "For each measured period and compatible exchange, use the causally relevant driver covering every user before summing the issued-case shares. Use officer minutes for shared review sessions and case-support tasks, leg distances and passengers for transport, metered demand or connected-load time for electricity, occupancy and floor area for thermal/site pools, and compute time, capacity-time or documented load metrics for digital pools. Subdivide heterogeneous workloads and cover common work, idle or unassigned shares explicitly. Use a supplier composite only if all included activities and stages are declared, partitioned once and compatible."
+    source_ids:
+      - fc-tree-felling-2025
+      - fc-annual-2025-26
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: asset_life
+    applies_to: "full lifetime and end-of-life partition"
+    rule: "Across all users and both qualifying and other uses, reconcile each relevant asset's full useful-life workload against the same driver for the cohort. Use actual or documented forward lifetime asset-use time, office area-time, or vehicle lifetime distance for the corresponding stage. Apply the share to manufacture, maintenance, replacements and end of life. Track the numerator and denominator per stage if activity or life differs. Avoid double-counting supplier hardware, facilities, use-phase energy or treatment already present in another dataset."
+    source_ids:
+      - fc-annual-2025-26
+      - eu-pef-2021
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake
+      process_id: "licence_intake"
+      flow_role: "Linked case dossier at handover"
+      record_type: "Authority intake and handover ledger"
+      raw_fields: "Case lineage, applicant authority verified, first authority receipt time, plan/version ID, geometry revision, handover ID and time"
+      collection_method: "Join office intake, correction and transfer records. Use a de-identified case key in the model. Deduplicate versions into one validated case dossier. Reconcile assessment receipts to handovers."
+      unit: "item"
+      frequency: "Per application and correction"
+      temporal_coverage: "Linked receipt through validation"
+      site_scope: "Responsible Forestry Commission team and its intake provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated intake and transfer event, link audit"
+    - protocol_id: cp_assessment
+      process_id: "woodland_assessment"
+      flow_role: "Assessed decision-ready case"
+      record_type: "Spatial review and consultation case record"
+      raw_fields: "Case and map version, reviewed designations or evidence, consultations and authority response, visit reason/disposition, separate approval links, proposed conditions, handover ID"
+      collection_method: "Join the review log, consultation record and plan package. Mark field activity only where the visit record supports it. Keep one operative assessed dossier per authorized case and link all authority case work by scope."
+      unit: "item"
+      frequency: "Per review, consultation and completed assessment"
+      temporal_coverage: "Case review through sign-off handover"
+      site_scope: "Responsible regulator and commissioned case provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Map revision history and consultation and handover record"
+    - protocol_id: cp_issue
+      process_id: "licence_issue"
+      flow_role: "First-issued felling licence"
+      record_type: "Authorized decision register and first delivery audit"
+      raw_fields: "Case lineage, original licence identifier, approval time, conditions status, map version, channel, availability time, first notice evidence, linked repeat and correction IDs"
+      collection_method: "Join the signed or electronic approval to portal availability and notification or dispatch/collection proof. Verify both approval and actual first release. Count distinct original licences first made available. Keep notice non-duplicates linked to the licence."
+      unit: "item"
+      frequency: "Per issue event"
+      temporal_coverage: "Through first authorized availability, by completion cohort"
+      site_scope: "Authority, relevant release service and authorized recipient interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original approval and independently evidenced first release channel and time"
+    - protocol_id: cp_media
+      process_id: "licence_issue"
+      flow_role: "Paper, toner, envelope and spoiled paper exchanges"
+      record_type: "Print, mailing and waste records"
+      raw_fields: "Licence or job linkage, paper sheets and grammage, toner usage or cartridge balance, envelopes and unit mass, waste weight and route"
+      collection_method: "Link output queue or job ticket to material measurements, printer service stock and waste records. Reconcile mass separately for each exchange. Directly assign measured issues; for shared releases use covered print counts or dispatch records and reconcile stock and waste."
+      unit: "kg"
+      frequency: "Per print/dispatch and waste pickup"
+      temporal_coverage: "Actual issue preparation through first release"
+      site_scope: "Authority or commissioned print and dispatch facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter/job logs, stock records and treatment manifest"
+    - protocol_id: cp_visit
+      process_id: "regulator_support"
+      flow_role: "Procured site verification travel"
+      record_type: "Field officer itinerary and supplier travel record"
+      raw_fields: "Case-linked order and route, stop purpose, legs and distance, passengers on each leg, travel mode, separate field activities and return leg"
+      collection_method: "Join verified visit log to supplier journey records and reconcile reported trip distance to itinerary. Record and separate all public and other stops. Directly assign single-purpose legs. Share common and return legs across actual stop purposes using evidenced distances or route-specific incremental contribution."
+      unit: "passenger-km"
+      frequency: "Per journey and leg"
+      temporal_coverage: "Trips actually undertaken during the pre-issue gate"
+      site_scope: "Operator route including shared stops and return"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Visit report, diary, route and passenger record, operator dataset scope"
+    - protocol_id: cp_office
+      process_id: "regulator_support"
+      flow_role: "Office electricity, gas and direct combustion"
+      record_type: "Site meter, invoice and relevant reporting boundary"
+      raw_fields: "Service location, occupiers and landlord, meter scope, time and kWh, billed gas and heating value, assignment driver, emission factors, outside-period reconciliation"
+      collection_method: "Obtain authority or landlord/site records. Match energy and emission calculations to each source unit and stages, recording an unallocated residual if the pool cannot be reconciled. Separate office loads and drivers before assigning case cohorts. Reconcile all occupiers and tasks. Apply a documented compatible emission factor to assigned boiler gas."
+      unit: "kWh / MJ / kg"
+      frequency: "Each covered meter cycle"
+      temporal_coverage: "All occupied periods touched by the linked cohort"
+      site_scope: "Covered authority office, occupiers, meters and separately supplied facilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter interval, invoice, floor/occupancy register, fuel specification and factor"
+    - protocol_id: cp_hosting
+      process_id: "regulator_support"
+      flow_role: "Regulator case GIS compute and storage"
+      record_type: "Workload telemetry and provider system boundary declaration"
+      raw_fields: "Applicable case or workload, job vCPU-hours, GB-hours, region, capacity, facility load, network and hardware stage coverage, common workload and billing window"
+      collection_method: "Join platform or host metering to case GIS and document records. Obtain provider environmental and delivery-stage inventories for the actual service. Assign dedicated use directly and allocate shared operation, idle capacity and supplier stages with physically relevant usage accounting. Remove overlapping compute and storage services."
+      unit: "vCPU·h / GB·h"
+      frequency: "Per job or billing period"
+      temporal_coverage: "Pre-issue service intervals; track the cutoff by case"
+      site_scope: "FLO or other applicable case environment, GIS and covered host region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider workload metrics, allocation drivers and covered stage attestation"
+    - protocol_id: cp_assets
+      process_id: "regulator_support"
+      flow_role: "Regulator survey device, laptop, office fit-out and waste"
+      record_type: "Asset card, useful-life and disposal records"
+      raw_fields: "Asset identity or serviced area, in-service and disposal dates, observed or justified total lifetime workload, qualified use and other use, stage coverage, maintenance and treatment evidence"
+      collection_method: "Link authority and relevant supplier asset registers to field assignment, occupancy and support records. Reconcile embodied quantity, upkeep and waste separately. Share manufacture, servicing, replacement and treatment over all user loads with matched full-life drivers. Partition operating energy separately."
+      unit: "item / m² / kg"
+      frequency: "At acquisition, deployment, upkeep and disposal; periodically for usage"
+      temporal_coverage: "Full justified useful life by asset and stage"
+      site_scope: "Observed regulator or supplier assets; exclude the licence holder's assets"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Acquisition and disposal records, useful life evidence, measurements and dataset stage coverage"
+  calculation_rules:
+    - id: issue_cohort
+      applies_to: "first-issue denominator"
+      rule: "N = count of distinct first-issued licences made available within the selected completion cohort. Deduplicate one statutory disposition by original authorization and linkage. If N = 0, do not report an intensity."
+      inputs:
+        - "Case lineage"
+        - "approval reference"
+        - "approved plan"
+        - "issue event and availability proof"
+      output: "N in item"
+      source_ids:
+        - fc-tree-felling-2025
+        - fc-flo-2025
+        - fc-felling-case
+    - id: shared_physical
+      applies_to: "operation pools"
+      rule: "Each period/pool share = measured pool quantity × cohort beneficiary driver / total matched driver. Include the resource-bearing cohort activities from every touched period. Cover all beneficiaries including non-output work and record any unresolvable residual as a completeness gap."
+      inputs:
+        - "Metered pool"
+        - intervals
+        - "a complete observed driver and attribution ledger"
+      output: "Attributable source quantity in the row unit"
+      source_ids:
+        - fc-annual-2025-26
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: non_output_bridge
+      applies_to: "cross-period case balances"
+      rule: "For each physical quantity and period, reconcile opening linked work + new occurrence = completed qualifying + separately disposed non-qualifying + closing linked work, with unrelated work and residual identified outside the linked bridge. Count first availability once. Carry body and stages with the identified cases until closure."
+      inputs:
+        - "Case status over time"
+        - "linked exchanges"
+        - "units and issue date"
+      output: "Period and completion-cohort reconciliation"
+      source_ids:
+        - fc-flo-2025
+        - eu-pef-2021
+    - id: leg_and_energy_units
+      applies_to: "conversion for selected exchanges"
+      rule: "Procured leg service = recorded kilometres × attributable passenger count after route attribution. Convert sheets using sheet area × paper grammage, envelopes by unit mass, gas by documented calorific value, and fossil CO₂ by attributable gas quantity × compatible factor. Keep each resulting quantity separate."
+      inputs:
+        - Distance
+        - occupancy
+        - "supplier basis"
+        - "paper specifications and gas measurements and factor"
+      output: "Passenger-km, kg, MJ and kg as applicable"
+      source_ids:
+        - fc-tree-felling-2025
+        - fc-annual-2025-26
+        - eu-pef-2021
+    - id: lifetime_share
+      applies_to: "capital and separate treatment stages"
+      rule: "Attributable asset quantity for a stage = measured complete asset stage quantity × beneficiary use / documented all-user full-life use, using the same physical driver and basis. Use non-overlapping provider, premises, travel and device inventories and disclose projected life assumptions."
+      inputs:
+        - "asset/site records"
+        - scope
+        - "full life"
+        - "driver use and stage coverage"
+      output: "Fractional item, area or stage mass attributable to the cohort"
+      source_ids:
+        - fc-annual-2025-26
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: normalize_inventory
+      applies_to: "each foreground exchange"
+      rule: "Quantity per reference flow = (dedicated linked quantity + reconciled shared cohort quantity + relevant full-life stage quantity) / N. Include only non-overlapping components in the exchange's physical unit. Report the authorized output as one item and balance intermediate records internally."
+      inputs:
+        - "One completion population"
+        - "eligible units and exchange calculation records"
+      output: "Atomic physical exchange per issued licence"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+  data_quality_requirements:
+    - id: quality_issue_identity
+      applies_to: "first licence and historical evidence"
+      requirement: "Use case and authorization lineage with contemporaneous delivery records, actual version and channel. Approval polygons alone are insufficient for issue availability or resource claims."
+      evidence: "Authority issue log, case lineage and release proof"
+    - id: quality_assessment_scope
+      applies_to: "review, consultations, visits and co-bundles"
+      requirement: "Confirm scope and timing with regulator map, requirement, consultation and visit records. Use observed activity for conditional pathways. Compare metadata and evidence of any separate environmental or plan approval."
+      evidence: "Versioned file and recorded visit, co-delivery boundaries and terms"
+    - id: quality_physical_pool
+      applies_to: "energy, field activity, provider and assets"
+      requirement: "Obtain boundary-aligned physical consumption, user loads and lifetime records by exchange. Do not substitute group-wide totals or registration counts for case-specific inventory evidence. Document geography, technology, periods, cutoffs and conversion factors."
+      evidence: "Site and supplier datasets, metering, fleet and capacity records, allocation and lifecycle coverage"
+    - id: quality_unresolved
+      applies_to: "unobserved physical amounts and dataset links"
+      requirement: "Distinguish absent conditional activity, zero measured usage and missing data. Disclose unsupported flows, assumptions and material gaps and test sensitivity to driver, visits and capital lifetime where defensible. A documented applicability or materiality judgement cannot supply a missing quantity."
+      evidence: "Completeness and sensitivity register, verified dataset identifiers and residual check"
+validation_rules:
+  - rule_id: validate_output
+    applies_to: "reference flow and completion cohort"
+    rule: "Reject a reference without one item for a first-approved Forestry Commission woodland licence with evidence that the licence and its first issue notice were made available. Validate date/edition scope and stable case-to-authorization lineage including repeated polygons, corrections, permits and channels."
+    source_ids:
+      - uk-forestry-act-1967
+      - fc-flo-2025
+      - fc-felling-case
+  - rule_id: validate_intermediate
+    applies_to: "linked regulatory process"
+    rule: "Check that the validated dossier and assessed record match the corresponding handovers and conserve amounts on both sides. Verify qualifying maps, scope and conditions, actual consultation and field status and the independently modelled or excluded adjacent decisions."
+    source_ids:
+      - fc-tree-felling-2025
+      - fc-public-register
+      - fc-flo-2025
+  - rule_id: validate_quantities
+    applies_to: "foreground physical exchanges"
+    rule: "Check direction, dimensions, source-to-row conversions, provider boundary and data coverage. One exchange per row. Assert conditional flows only with evidence. Quantify missing relevant flows or flag and withhold a qualified result if the material gap remains."
+    source_ids:
+      - fc-tree-felling-2025
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: validate_reconcile
+    applies_to: "shared pools and assets"
+    rule: "Check driver coverage over all activities, refusal and withdrawal shares, full-life documented denominators, period carryover and attribution reconciliation. Reject material double counting or out-of-scope forestry operations, post-issue activity and separately delivered regulatory outputs."
+    source_ids:
+      - fc-tree-felling-2025
+      - fc-annual-2025-26
+      - eu-pef-2021
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "secondary_dataset representing case-level Forestry Commission administration through first issue of a woodland tree felling licence"
+  downstream_use: "Link one qualifying first-issue service as an administrative input in a downstream woodland management or project LCA, or assess that service in a standalone study. Match the jurisdiction, statutory route, issue evidence and workflow scope."
+  allowed_use: "Comparable Forestry Commission first-issue service of an evidenced historical or contemporary workflow with case-level foreground boundaries and separate physical supplies"
+  excluded_use: "Proxy for all forestry or 91131 administration, resource factors from the 2018 approval map, timber production, general environmental consent or control after issue"
+  required_metadata: "Jurisdiction, legal and workflow edition, case and authorization key, approved scope, issue availability evidence and channel, actual conditions/work, periods and cohort, shared driver and supplier coverage"
+  required_quality_disclosure: "Spatial record limitations, unresolved dataset links, candidate scientific status, exclusions, gaps, residuals and sensitivity treatment"
+  update_trigger: "A changed statutory licensing route, change to FLO issuance or consultation, altered provider scope, significant change of resource use or resolution of material evidence gaps"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 491 (91131), pp. 492 and 494 (91132 and 91140). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Explicit assignment of issuing tree-felling licences to forestry administration, with adjacent boundaries."
+  - id: "uk-forestry-act-1967"
+    type: "official_guidance"
+    reference: "Forestry Act 1967, §§1, 9 and 10, legislation.gov.uk revised texts. https://www.legislation.gov.uk/ukpga/1967/10/section/1/data.xml https://www.legislation.gov.uk/ukpga/1967/10/section/9/data.xml https://www.legislation.gov.uk/ukpga/1967/10/section/10/data.xml"
+    used_for: "Authority, cases requiring forestry approval and statutory power to grant conditions; apply the legally relevant edition."
+  - id: "fc-tree-felling-2025"
+    type: "official_guidance"
+    reference: "Forestry Commission, Tree felling: getting permission, July 2025, PDF pp. 15–19, §§5.3, 6.1–6.5.1. https://assets.publishing.service.gov.uk/media/689ef6c7b4b6acd341133a26/FC_Tree_Felling_July_2025.pdf"
+    used_for: "Intake, potential site visits, map and woodland review, statutory consultation, environmental constraints, approvals and proposed conditions."
+  - id: "fc-flo-2025"
+    type: "official_guidance"
+    reference: "Forestry Commission Operations Note 045, Felling Licence Online external user guide v2.6, December 2025, PDF pp. 19–21. https://assets.publishing.service.gov.uk/media/69442ffc9273c48f554cf636/FLO_external_user_guide_--_operations_note_45_full__v2.6_.pdf"
+    used_for: "Asynchronous review requests, first notification and available approved downloadable document; a contemporary workflow only."
+  - id: "fc-public-register"
+    type: "official_guidance"
+    reference: "Forestry Commission, Consultation and the public registers, felling licence proposal, consultation and register decisions sections. https://www.gov.uk/guidance/consultation-and-the-public-registers"
+    used_for: "Required pre-issue consultation and public record steps, timing, exclusions; distinguish records independent of issuance."
+  - id: "fc-approved-map"
+    type: "official_guidance"
+    reference: "Forestry Commission national Felling Licence Applications (England), publisher catalogue, dataset scope and field schema. https://www.data.gov.uk/dataset/470a3d60-612a-444d-8605-b7db96b89804/felling-licence-applications-england https://services2.arcgis.com/mHXjwgl3OARRqqD4/ArcGIS/rest/services/FellingLicenceApplicationsEngland/FeatureServer/0?f=pjson"
+    used_for: "Mapped approved areas and a shared FELLREF across individual operation areas. Identity and dates, without actual handling or resource telemetry."
+  - id: "fc-felling-case"
+    type: "official_guidance"
+    reference: "Forestry Commission ArcGIS approved felling features for FELLREF 019/526/17-18, OBJECTID 8830 and 23134; both show conditional approval on 30 April 2018. https://services2.arcgis.com/mHXjwgl3OARRqqD4/ArcGIS/rest/services/FellingLicenceApplicationsEngland/FeatureServer/0/query?where=FELLREF%20%3D%20%27019%2F526%2F17-18%27&outFields=OBJECTID%2CFELLREF%2CFEATDESC%2Cdate_registered%2Cdate_approved%2Cdate_expires&orderByFields=OBJECTID%20ASC&returnGeometry=false&f=pjson"
+    used_for: "One historical statutory positive approval spanning multiple operations. The metadata do not establish issue channel, delivery time, visit, actual felling or physical flow quantity."
+  - id: "fc-annual-2025-26"
+    type: "official_guidance"
+    reference: "Forestry Commission Annual Report and Accounts 2025–26, Sustainability (PDF pp. 24–25, printed pp. 21–22). https://assets.publishing.service.gov.uk/media/6a54f8392467584757371e49/E03631961_Forestry_Commission_ARA_2025-26_ACCESSIBLE.pdf"
+    used_for: "Agency, landlord and shared-estate energy and travel coverage. The Core Forestry Commission estate is not independently occupied or apportioned by the landlord report. Group totals do not measure this licence."
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279, consolidated Annex I, §§3.2.1, 4.4.3–4.4.4 and 4.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Function, transport, capital relevance and physical attribution methods; use measured local sources."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "ITU-T Recommendation L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Disjoint ICT hosting, supplier operations, equipment and covered stages; no numerical defaults."
+  - id: "epa-ghg-hub-2024"
+    type: "method_factor"
+    reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
+    used_for: "Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
+  - id: "ipcc-energy-2006"
+    type: "method_factor"
+    reference: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Table 2.4. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)"
+    used_for: "CO₂ factor uncertainty for matched fuel and combustion categories on a net calorific value basis."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:9cd108e82e03215614cc377f21823c133db66c72fe9139115fffafd685724bf2"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5846"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5846
+          line: 59
+          column: 1
+        end:
+          offset: 9641
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Forestry Commission first receives an application linked to one statutory woodland tree-felling case, including a first submission needing clarification. |\n| starting_condition_role | Starts linked regulatory handling and resources before validity determination and first issue. |\n| product_classification_scope | Initial tree-felling licence issuance is administrating a forestry operation explicitly covered by CPC 3.0 91131. Fuel regulation, general environmental administration and actual forestry are separate. |\n| recursive_input_rule | Carry each validated dossier and determined record through the case once. Include qualifying outsourced assessment procured by the authority following either physical coverage or the supplier's documented inventory, with complete non-overlap. |\n| upstream_dataset_requirement | Link attributable energy, GIS/hosting, field and office supplies, duty travel, equipment, premises, maintenance and treatment to compatible datasets with delivery and covered stages documented. |\n| disclosure | Declare statutory route and edition, case and first release evidence, channel, forestry map and decision evidence boundaries, actual visit and consultation work, co-delivered outputs, resources and all attribution rules. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| authority_only | case validation and pre-issue review | Include authority intake, eligibility and map checks, constraints review, site verification when carried out, consultation and pre-issue register processing where required for the licence, assessment and drafting of felling and restocking conditions, sign-off and initial notice/document delivery. Case work by a contracted supplier on the regulator's behalf belongs within this boundary when verified. Applicant commissioning of forest surveys and independently supplied professional advice is outside. | uk-forestry-act-1967, fc-tree-felling-2025, fc-flo-2025, fc-public-register |\n| coordinated_dossier | linked environmental and other approvals | Retain the regulator's consideration of existing ecological/designation evidence and any required licence consultation as licence work. Exclude an independently issued EIA screening or consent, wildlife licence, grant or woodland-plan approval. Separate the authority's consumption of supporting data or procured work from independent delivery and use physical attribution for any shared case work. Reject materially inseparable scopes. | unsd-cpc3-2025, fc-tree-felling-2025, fc-public-register, eu-pef-2021 |\n| first_release | authorization and publishing | End at the first authorized issue that makes the approved licence and required communication available to the recipient. Include associated case record and first register write only when required as part of that release. Separate register viewing, later publication, retention, post-issue restocking monitoring and licence enforcement. Approval in a spatial register supports the identity and approval date and is insufficient by itself to infer actual issue channel or field activity. | fc-tree-felling-2025, fc-flo-2025, fc-public-register, fc-approved-map, fc-felling-case |\n| land_and_asset | forestry output and support | Exclude felling, skidding, timber marketing, hauling and restoration implementation, as well as landscape carbon or habitat changes under the permit. Include physically attributable authority office, field and supplier support through first issue, with procurement, operating use, upkeep and end-of-life stages of administrative assets partitioned to avoid duplicates. | unsd-cpc3-2025, fc-tree-felling-2025, fc-annual-2025-26, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 282
+              line: 8
+              column: 1
+            end:
+              offset: 343
+              line: 8
+              column: 62
+          text: "# First issuance of woodland tree-felling licences in England"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5846
+              line: 59
+              column: 1
+            end:
+              offset: 5867
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33516"
+      family: "allocation"
+      span:
+        start:
+          offset: 33516
+          line: 487
+          column: 1
+        end:
+          offset: 36208
+          line: 496
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| case_direct | dedicated qualifying administrative work | Assign authority and commissioned work to the beneficiary case from linked records, including intake corrections and field checks. Subdivide distinct activities and outputs first. Treat a true independent authorization issued from the same dossier as a separate output. If a material component remains inseparable on physical evidence, withhold a qualifying dataset. | fc-tree-felling-2025, eu-pef-2021 |\n| non_issue_case | refused, withdrawn, pending and repeated records | Keep refused and withdrawn case work as separately recorded regulatory work with zero qualifying output. Preserve its shares in every shared driver. Record pending work with an opening and closing case ledger and carry linked quantities to the period of first issue only if completed. Link corrections and resubmissions still inside the initial licence lineage to the same result. Disclose and reconcile distinct later cases and unlinked overhead separately without recasting any negative outcome as a licence. | uk-forestry-act-1967, fc-tree-felling-2025, fc-flo-2025, eu-pef-2021 |\n| pool_partition | shared transport, site, consultation and digital pools | For each measured period and compatible exchange, use the causally relevant driver covering every user before summing the issued-case shares. Use officer minutes for shared review sessions and case-support tasks, leg distances and passengers for transport, metered demand or connected-load time for electricity, occupancy and floor area for thermal/site pools, and compute time, capacity-time or documented load metrics for digital pools. Subdivide heterogeneous workloads and cover common work, idle or unassigned shares explicitly. Use a supplier composite only if all included activities and stages are declared, partitioned once and compatible. | fc-tree-felling-2025, fc-annual-2025-26, eu-pef-2021, itu-l1410-2024 |\n| asset_life | full lifetime and end-of-life partition | Across all users and both qualifying and other uses, reconcile each relevant asset's full useful-life workload against the same driver for the cohort. Use actual or documented forward lifetime asset-use time, office area-time, or vehicle lifetime distance for the corresponding stage. Apply the share to manufacture, maintenance, replacements and end of life. Track the numerator and denominator per stage if activity or life differs. Avoid double-counting supplier hardware, facilities, use-phase energy or treatment already present in another dataset. | fc-annual-2025-26, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 282
+              line: 8
+              column: 1
+            end:
+              offset: 343
+              line: 8
+              column: 62
+          text: "# First issuance of woodland tree-felling licences in England"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33516
+              line: 487
+              column: 1
+            end:
+              offset: 33556
+              line: 487
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_48018"
+      family: "validation"
+      span:
+        start:
+          offset: 48018
+          line: 531
+          column: 1
+        end:
+          offset: 49700
+          line: 540
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_output | reference flow and completion cohort | Reject a reference without one item for a first-approved Forestry Commission woodland licence with evidence that the licence and its first issue notice were made available. Validate date/edition scope and stable case-to-authorization lineage including repeated polygons, corrections, permits and channels. | uk-forestry-act-1967, fc-flo-2025, fc-felling-case |\n| validate_intermediate | linked regulatory process | Check that the validated dossier and assessed record match the corresponding handovers and conserve amounts on both sides. Verify qualifying maps, scope and conditions, actual consultation and field status and the independently modelled or excluded adjacent decisions. | fc-tree-felling-2025, fc-public-register, fc-flo-2025 |\n| validate_quantities | foreground physical exchanges | Check direction, dimensions, source-to-row conversions, provider boundary and data coverage. One exchange per row. Assert conditional flows only with evidence. Quantify missing relevant flows or flag and withhold a qualified result if the material gap remains. | fc-tree-felling-2025, eu-pef-2021, itu-l1410-2024 |\n| validate_reconcile | shared pools and assets | Check driver coverage over all activities, refusal and withdrawal shares, full-life documented denominators, period carryover and attribution reconciliation. Reject material double counting or out-of-scope forestry operations, post-issue activity and separately delivered regulatory outputs. | fc-tree-felling-2025, fc-annual-2025-26, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 282
+              line: 8
+              column: 1
+            end:
+              offset: 343
+              line: 8
+              column: 62
+          text: "# First issuance of woodland tree-felling licences in England"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 48018
+              line: 531
+              column: 1
+            end:
+              offset: 48040
+              line: 531
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "authority_only"
+      identity_kind: "explicit"
+      unit_id: "normative_5846"
+      source_span:
+        start:
+          offset: 7286
+          line: 74
+          column: 1
+        end:
+          offset: 7927
+          line: 74
+          column: 642
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "coordinated_dossier"
+      identity_kind: "explicit"
+      unit_id: "normative_5846"
+      source_span:
+        start:
+          offset: 7928
+          line: 75
+          column: 1
+        end:
+          offset: 8505
+          line: 75
+          column: 578
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "first_release"
+      identity_kind: "explicit"
+      unit_id: "normative_5846"
+      source_span:
+        start:
+          offset: 8506
+          line: 76
+          column: 1
+        end:
+          offset: 9132
+          line: 76
+          column: 627
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "land_and_asset"
+      identity_kind: "explicit"
+      unit_id: "normative_5846"
+      source_span:
+        start:
+          offset: 9133
+          line: 77
+          column: 1
+        end:
+          offset: 9639
+          line: 77
+          column: 507
+    - pointer: "/allocation_rules/0"
+      rule_id: "case_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_33516"
+      source_span:
+        start:
+          offset: 33629
+          line: 491
+          column: 1
+        end:
+          offset: 34092
+          line: 491
+          column: 464
+    - pointer: "/allocation_rules/1"
+      rule_id: "non_issue_case"
+      identity_kind: "explicit"
+      unit_id: "normative_33516"
+      source_span:
+        start:
+          offset: 34093
+          line: 492
+          column: 1
+        end:
+          offset: 34746
+          line: 492
+          column: 654
+    - pointer: "/allocation_rules/2"
+      rule_id: "pool_partition"
+      identity_kind: "explicit"
+      unit_id: "normative_33516"
+      source_span:
+        start:
+          offset: 34747
+          line: 493
+          column: 1
+        end:
+          offset: 35544
+          line: 493
+          column: 798
+    - pointer: "/allocation_rules/3"
+      rule_id: "asset_life"
+      identity_kind: "explicit"
+      unit_id: "normative_33516"
+      source_span:
+        start:
+          offset: 35545
+          line: 494
+          column: 1
+        end:
+          offset: 36206
+          line: 494
+          column: 662
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_48018"
+      source_span:
+        start:
+          offset: 48113
+          line: 535
+          column: 1
+        end:
+          offset: 48532
+          line: 535
+          column: 420
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_intermediate"
+      identity_kind: "explicit"
+      unit_id: "normative_48018"
+      source_span:
+        start:
+          offset: 48533
+          line: 536
+          column: 1
+        end:
+          offset: 48913
+          line: 536
+          column: 381
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_quantities"
+      identity_kind: "explicit"
+      unit_id: "normative_48018"
+      source_span:
+        start:
+          offset: 48914
+          line: 537
+          column: 1
+        end:
+          offset: 49284
+          line: 537
+          column: 371
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_reconcile"
+      identity_kind: "explicit"
+      unit_id: "normative_48018"
+      source_span:
+        start:
+          offset: 49285
+          line: 538
+          column: 1
+        end:
+          offset: 49698
+          line: 538
+          column: 414
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5846"
+      source_span:
+        start:
+          offset: 5846
+          line: 59
+          column: 1
+        end:
+          offset: 5867
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5846"
+      source_span:
+        start:
+          offset: 5895
+          line: 63
+          column: 1
+        end:
+          offset: 7213
+          line: 70
+          column: 238
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33516"
+      source_span:
+        start:
+          offset: 33516
+          line: 487
+          column: 1
+        end:
+          offset: 33556
+          line: 487
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_48018"
+      source_span:
+        start:
+          offset: 48018
+          line: 531
+          column: 1
+        end:
+          offset: 48040
+          line: 531
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:9cd108e82e03215614cc377f21823c133db66c72fe9139115fffafd685724bf2"
+  generated_content_sha256: "sha256:1787d07fa62814410bb74a9b465dbb5bb69874d9e1a7b71516da246a4b74b0cf"

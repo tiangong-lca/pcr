@@ -1,10 +1,1142 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91140"
-  title: "Public administrative services related to the provision on environmental services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.public-administrative-services-related-to-the-provision-on-environmental-services"
+  classification_refs: "CPC 3.0 91140, narrower"
+  covered_products: "An EPA Track I project Grant Agreement first signed and officially issued under the Environmental and Climate Justice Community Change programme, federal assistance type 04."
+  excluded_products: "Cooperative agreements, other grant tracks, duplicate copies or replacement notices, recipient activities, cash transfers, permitting, municipal water and waste administration, post-issue monitoring, amendments and closeout."
+  representative_product: "Initial EPA Track I project Grant Agreement for Treasure Island Connects, FAIN 97T24301."
+  production_route: "Authority case intake and eligibility handling, applicable Track I review and selection, case-specific award preparation, EPA signature and recorded first official issuance."
+  market_state: "New authorised project grant with a documented first issuing action."
+functional_unit:
+  what: "First officially issued EPA Track I project Grant Agreement."
+  how_much: "1 item"
+  how_well: "The Track I case, type 04 instrument, new award action, EPA signature and first official issuance are linked through the same grant identifier and action lineage."
+  how_long_or_cycle: "From documented receipt of the linked application by the authority through the supported first official issue of the signed initial grant."
+  reference_flow_link: "first_issued_grant"
+system_boundary:
+  rules:
+    - rule_id: case_intake_boundary
+      applies_to: "receipt, completeness and eligibility"
+      rule: "Include authority receipt, checking and recording of completeness and eligibility and communications supporting the decision. Retain actual nonqualifying, withdrawn and repeat submissions by docket status. Exclude applicant-side preparation, access to general assistance before case receipt and recipient activities."
+      source_ids:
+        - epa-nofo-mod3-2024
+        - epa-track-i-oig
+    - rule_id: case_review_boundary
+      applies_to: "actual programme review and award preparation"
+      rule: "Include only evidenced authority or commissioned activities, for example merit review, quality verification, selection preparation, and any applicable, evidenced pre-award administrative or technical check. Require a dated instruction and case or workload records for each activity. An oral-presentation requirement alone does not evidence that the activity occurred, its modality or the workers and equipment involved. Model a commissioned review on its actual task and matched supplier boundary."
+      source_ids:
+        - epa-nofo-mod3-2024
+        - epa-track-i-oig
+    - rule_id: first_issue_boundary
+      applies_to: "initial signature and official first issue"
+      rule: "Include preparing the authorised agreement, signing, administering the instrument and first official issuance to the applicant or recorded availability to the applicant in an authorized channel. Retain case-linked failed attempts as work. Use separately evidenced receipt or delivery media where available. Exclude private receipt and acceptance actions, payments, implementing any recipient activity, permit decisions, subsequent oversight, litigation and closeout."
+      source_ids:
+        - epa-nofo-mod3-2024
+        - epa-award-documentation
+        - court-doc-29-8
+        - treasury-timma-97t24301
+        - unsd-cpc-3-2025
+    - rule_id: support_boundary
+      applies_to: "attributable service and assets"
+      rule: "Include physical exchanges during authority and commissioned activity, including premises, endpoints, case systems and host infrastructure, any actual print and dispatch, and material support assets. Separate operational activities from equipment and building life-cycle burdens."
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "First documented authority receipt of a case-linked application under EPA Track I."
+  starting_condition_role: "Identifies government intake work before completeness or eligibility is determined and preserves links to any actual resubmission."
+  product_classification_scope: "Initial issuance of an environmental programme project-grant instrument by EPA under Track I."
+  recursive_input_rule: "Link evidenced case records internally. For authority-commissioned support, use one matching supplier footprint or its underlying attributable physical exchanges with reconciled boundaries."
+  upstream_dataset_requirement: "Match each energy, water, consumable, asset, communication or treatment dataset to physical unit, actual technology and covering site, region and period. Separate provider footprints from constituent inventories for the same service."
+  disclosure: "Report eligible award type and issuance status, procedure version, actual or unknown modality, includable activities, exclusions, case-cohort and period links, shared operating and capital coverage and allocation uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First officially issued EPA Track I project Grant Agreement"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "authority and Track I programme"
+    - "funding and applicable review instructions with version"
+    - "non-personal study case key and linked FAIN with initial action and type 04"
+    - "application and recorded stage dispositions"
+    - "EPA signature date and first official issuance date and evidence basis"
+    - "actual channel or its unknown status"
+    - "award cohort and data coverage for authority and supplier resources"
+reference_flows:
+  []
+measurement_rules:
+  - id: issued_grant_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "First officially issued grant count"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one matched type 04 first issuing action with EPA signature per FAIN and initial award lineage. Duplicate copies, a selection announcement, an unsigned draft, signed-only evidence, a failed dispatch, an amendment and recipient acceptance do not add an output."
+  - id: physical_row_measure
+    applies_to: "administrative exchanges"
+    required_property_ref:
+      name: "Row quantity in its stated physical property"
+      uuid: ""
+    required_unit: "physical unit stated on the row"
+    rule: "Measure the actual operational or asset exchange at the matched activity boundary. Retain verified zero use, missing data and inapplicability separately. Grant face amount, the date interval and proposed recipient activities provide no conversion to physical inventory."
+  - id: normalize_first_issue
+    applies_to: "award case and workload cohorts"
+    required_property_ref:
+      name: "Attributed exchange per issued grant"
+      uuid: ""
+    required_unit: "physical row unit per item"
+    rule: "Reconcile activity and shared-resource records across periods before dividing the distinct attributed exchanges by the positive evidenced count of first issues in the same defined cohort."
+process_map:
+  - id: grant_intake
+    name: "Track I receipt and eligibility handling"
+    inclusion: "required"
+    inclusion_condition: "Documented intake and actual receipt, completeness or eligibility work"
+    role: "Open the case and record applicable dispositions"
+    quantitative_reference: "One case-linked intake decision record for the continuing case"
+  - id: programme_review
+    name: "Environmental programme review and pre-award decision"
+    inclusion: "required"
+    inclusion_condition: "Documented review or pre-award processing under the applicable case route"
+    role: "Match actual reviewer, quality and decision work and any authorized commissioned review"
+    quantitative_reference: "One linked award decision dossier for the continuing case"
+  - id: initial_issuance
+    name: "New project grant signature and first official issuance"
+    inclusion: "required"
+    inclusion_condition: "Signed new type 04 award with a supported first official issuing action"
+    role: "Prepare the authorised agreement and link the first issue and its distinct administration activities"
+    quantitative_reference: "One first officially issued EPA Track I project Grant Agreement"
+  - id: administrative_support
+    name: "Award administration premises, digital operations and capital"
+    inclusion: "required"
+    inclusion_condition: "Recorded authority or supplier support serving one or more of the processes"
+    role: "Attribute actual resources and equipment across the full sharing population"
+    quantitative_reference: "Physically attributed support per first issued grant"
+process_inventory:
+  - id: grant_intake
+    label: "Track I receipt and eligibility handling"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: track_i_intake_record
+          role: "Linked Track I intake decision record"
+          name: "Linked Track I intake decision record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Use the continuing dossier's recorded receipt and disposition. Internal transfer carries no separate service inventory."
+          amount:
+            expression: "Attributable quantity calculated from cp_intake per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - epa-nofo-mod3-2024
+                - epa-track-i-oig
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: programme_review
+    label: "Environmental programme review and pre-award decision"
+    inputs:
+      product:
+        - row_id: review_intake_input
+          role: "Linked Track I intake decision record"
+          name: "Linked Track I intake decision record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Match the case and intake record transferred out by grant intake once. Retain subsequent case efforts under their actual stage."
+          amount:
+            expression: "Attributable quantity calculated from cp_intake per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - epa-nofo-mod3-2024
+                - epa-track-i-oig
+            ranges: []
+        - row_id: commissioned_case_review
+          role: "Commissioned Track I case assessment report"
+          name: "Commissioned Track I case assessment report"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Conditional on documented commissioned review of this case. Use the accepted report count and one matched supplier inventory, or model the verified underlying task exchanges without double counting."
+          amount:
+            expression: "Attributable quantity calculated from cp_review per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_review
+              source_ids:
+                - epa-track-i-oig
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: linked_award_dossier
+          role: "Linked Track I award decision dossier"
+          name: "Linked Track I award decision dossier"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Link the documented review and decision record when transferred to prepare the eligible award. No additional market footprint is carried by this internal record."
+          amount:
+            expression: "Attributable quantity calculated from cp_review per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_review
+              source_ids:
+                - epa-nofo-mod3-2024
+                - epa-track-i-oig
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: initial_issuance
+    label: "New project grant signature and first official issuance"
+    inputs:
+      product:
+        - row_id: issue_dossier_input
+          role: "Linked Track I award decision dossier"
+          name: "Linked Track I award decision dossier"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Use the same linked decision dossier at issue preparation and retain separate attempt records without creating additional dossiers."
+          amount:
+            expression: "Attributable quantity calculated from cp_review per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_review
+              source_ids:
+                - epa-nofo-mod3-2024
+                - epa-track-i-oig
+            ranges: []
+        - row_id: office_copy_paper
+          role: "Uncoated office copy paper"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Apply where activity records actually show this paper is used in preparing and issuing the signed instrument. Record measured consumption, including spoiled sheets, no later than the issue gate. Link this mass flow only for actual uncoated copy stock procured for the case. Check the supplier paper grade and use the plant production boundary. Include delivery separately when outside the linked dataset."
+          amount:
+            expression: "Attributable quantity calculated from cp_dispatch per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_dispatch
+              source_ids:
+                - eu-pef-2021
+                - epa-award-documentation
+            ranges:
+              - role: default_estimate
+                lower: "0.004223"
+                upper: "0.006237"
+                unit: "kg/sheet"
+                basis: "Per blank A4 or US Letter office sheet, assuming ordinary copy stock of 70–100 g/m² and using sheet area times grammage divided by 1,000. Verify actual area and stock grammage or weigh sheets. Count physical sheets regardless of printed sides."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: official_letter_dispatch
+          role: "Letter postal delivery service"
+          name: "Letter postal delivery service"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Apply where the case was actually sent by letter. Match a physical dispatch record and compatible supplier profile and include failed attempts within the issuing boundary where evidenced. The representative face-page mailing-date field alone cannot identify this service."
+          amount:
+            expression: "Attributable quantity calculated from cp_dispatch per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_dispatch
+              source_ids:
+                - court-doc-29-8
+                - epa-award-documentation
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: first_issued_grant
+          role: "First officially issued EPA Track I project Grant Agreement"
+          name: "First officially issued EPA Track I project Grant Agreement"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "The verified initial issuing action for one signed project grant is the reference product. Assign one item to the matched FAIN and initial award lineage."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_issue
+              source_ids:
+                - court-doc-29-8
+                - treasury-timma-97t24301
+                - epa-selections-summary
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: administrative_support
+    label: "Award administration premises, digital operations and capital"
+    inputs:
+      product:
+        - row_id: office_grid_electricity
+          role: "Office grid electricity"
+          name: "Office grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use metered activity electricity or a matched occupancy share of building grid supply. Preserve the supply mix and scope of workstation and premises loads. Reconcile supplier or tenancy profiles that already contain the same consumption."
+          amount:
+            expression: "Attributable quantity calculated from cp_premises per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_premises
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide the allocated shared case-support tenancy grid kWh reconciled to the office meter by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: office_tap_water
+          role: "Potable tap water"
+          name: "Potable tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include metered office use or the matched occupancy-related share of the potable supply. Use the measured office time and meter boundary, with any attributable wastewater treatment recorded as a separate exchange when evidenced."
+          amount:
+            expression: "Attributable quantity calculated from cp_premises per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_premises
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "Divide the allocated shared potable water volume within the grant office tenancy meter and actual occupancy period by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: data_centre_grid_electricity
+          role: "Data centre grid electricity"
+          name: "Data centre grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "When a case system uses an included hosting service, measure its attributed electricity using directly monitored service activity or a matched provider physical-use share. Use actual electricity coverage and do not repeat electricity already covered by the provider footprint."
+          amount:
+            expression: "Attributable quantity calculated from cp_digital per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide the allocated shared provider electricity kWh after separating electricity already included in an external hosting bundle by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
+                  - eu-pef-2021
+        - row_id: administrative_packet_data
+          role: "Packet data transmission service"
+          name: "Packet data transmission service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Include communication service when an actual digital review or official transmission uses an identifiable data network. Measure the attributed transferred data volume with consistent directions and units and apply a geographically and technically matched provider profile, or measure its underlying physical inventory. Exclude overlap with an already complete hosted-service profile. Case or attachment count alone supplies no GB."
+          amount:
+            expression: "Attributable quantity calculated from cp_network per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_network
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges: []
+        - row_id: office_notebook_capital
+          role: "Notebook computer"
+          name: "Notebook computer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Model the applicable asset life-cycle inventory times the verified share of attributable over total lifetime notebook service-hours. Keep embedded manufacturing and end-of-life distinct from separately metered operating electricity."
+          amount:
+            expression: "Attributable quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Attributed items per verified grant-office notebook for this separate stage. Use actual cohort device-service hours divided by positive, compatible full-life all-user device-service hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+                  - itu-l1410-2024
+        - row_id: office_building_capital
+          role: "Office building"
+          name: "Office building"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Use the constructed floor area at the inventory basis of the matching building asset and apportion its non-operating footprint across matched lifetime usable floor-area-hours. Reconcile capital already carried by a serviced-office profile."
+          amount:
+            expression: "Attributable quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: hosting_server_capital
+          role: "Rack-mounted compute server"
+          name: "Rack-mounted compute server"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Use a server asset only when required by the case-system boundary and attributable as part of the hosting service. Allocate the same server's life-cycle inventory using compatible case and lifetime service-hours. Do not repeat capital already contained in a hosted service footprint."
+          amount:
+            expression: "Attributable quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: office_paper_waste
+          role: "Segregated waste office paper"
+          name: "Segregated waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Attribute actual segregated waste paper to the relevant administrative activity and identify the receiving treatment. Paper sent to the applicant and unknown treatment are tracked separately."
+          amount:
+            expression: "Attributable quantity calculated from cp_waste per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the measured mass in kg of actual award dispatch and office paper discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_and_shared
+    applies_to: "direct exchanges and each shared pool"
+    rule: "Trace actually metered and case-linked resources directly before allocating a residual shared pool. Match the physical driver to the supplied resource and align facility, end users and time. Use all measured beneficial usage of the same pool, including use for failed or open cases, unrelated programmes and administrative support users, in the denominator. A successful grant count never describes total resource use."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: cohort_closure
+    applies_to: "resubmissions and non-award work"
+    rule: "Link work on incomplete, withdrawn, rejected, duplicate and resubmitted applications to actual docket records, including efforts that produced no output. Carry open case activity to the matched closure without counting it twice. Include traceable prior attempts in a qualifying lineage. Report closed non-award activity separately by status before adding it as competition overhead only if records attribute the activity to the same completed accountable contest cohort. Keep unrelated or unassignable work in a separately reported ledger and justify the coverage gap. A closed cohort with no outputs retains its absolute inventory without division or redistribution to an unrelated cohort."
+    source_ids:
+      - epa-track-i-oig
+      - eu-pef-2021
+  - rule_id: asset_use_share
+    applies_to: "office and information technology capital"
+    rule: "Use total lifetime beneficial capacity on the same denominator basis as the measured case activity. For an office use case floor-area-hours and documented lifetime usable floor-area-hours. For a notebook or a compute server use attributable service-hours and documented lifetime service-hours. Match asset coverage, replacements, maintenance and end-of-life against any embedded supplier profiles. Unknown life or utilization is a gap requiring bounds and sensitivity."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake
+      process_id: "grant_intake"
+      flow_role: "case receipt and disposition"
+      record_type: "linked applicant docket"
+      raw_fields: "cohort, case key, FAIN when assigned, receipt and attempt identifiers, stage, status, transferred record"
+      collection_method: "Reconcile timestamped receipt and disposition fields against the case system. Preserve fates of all attempted cases and trace same-lineage work without duplicating inventory. Match one actual transferred internal record identity. Keep non-forwarded work in the case ledger."
+      unit: "item and record dates"
+      frequency: "Each submission and disposition"
+      temporal_coverage: "Linked lifetime of case through cutoff, including earlier attempts"
+      site_scope: "EPA and authority-appointed handlers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Intake register and disposition audit"
+    - protocol_id: cp_review
+      process_id: "programme_review"
+      flow_role: "actual review and commissioned work"
+      record_type: "decision docket, staffing and supplier task records"
+      raw_fields: "stage version, modality, record key, actual handling time where available, reviewed case linkage, validated report order and placement, provider coverage"
+      collection_method: "Join work orders, review records and logged delivery certificates under one case key. Use actual verified meeting modality and system or reliable time records to collect physical exchanges separately. Separate discretionary or uncompleted stages, count a linked accepted dossier once and reconcile supplier coverage."
+      unit: "item, h, row units"
+      frequency: "Each review activity and actual supplier delivery"
+      temporal_coverage: "Actual review and award-preparation periods"
+      site_scope: "EPA or documented commissioned work site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped review history, signed-off history or provider evidence"
+    - protocol_id: cp_issue
+      process_id: "initial_issuance"
+      flow_role: "authorised new award and first sending"
+      record_type: "signed instrument and official issue record"
+      raw_fields: "FAIN, Track, type, action and amendment lineage, signed version, signature and dated issue evidence, actual or unknown delivery modality, duplicates and failed sends"
+      collection_method: "Match initial signature to the earliest recorded official issuance action of the same instrument. Record the evidence basis, including when the issue is documented only by the award face mailing-date field. Deduplicate on initial award lineage and keep failed work visible. Separate receipt and later acceptance."
+      unit: "item and record dates"
+      frequency: "Each issuing action or attempt"
+      temporal_coverage: "First signature through supported first issue"
+      site_scope: "EPA and dispatched supplier scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed award face and matching recorded issue evidence"
+    - protocol_id: cp_dispatch
+      process_id: "initial_issuance"
+      flow_role: "physical dispatch and printing when evidenced"
+      record_type: "printer job log, material specification and dispatch manifest"
+      raw_fields: "job and case link, paper type and actual sheet quantity or weighed consumption, grams per square metre, sheet dimensions, postal item count, documented dispatch scope"
+      collection_method: "Match actual print jobs to physical shipment records. Weigh supplied paper or multiply measured sheet area by actual areal density. Verify postal scope separately. Add actual attributable inputs once, including process scrap. Keep ancillary material flows separate."
+      unit: "kg and item"
+      frequency: "Each evidenced printing or dispatch run"
+      temporal_coverage: "Through first official issue, including failed attempts"
+      site_scope: "EPA print centre and dispatch supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Printer or issue log, stock or lot sheet and supplier manifest"
+    - protocol_id: cp_digital
+      process_id: "administrative_support"
+      flow_role: "data centre operating service"
+      record_type: "hosting meter and resource-usage records"
+      raw_fields: "tenant and service, case and operation keys, reporting window, total kWh, total matched active compute-driver units, beneficiary driver units, embedded coverage"
+      collection_method: "Obtain provider metering or physically matched service inventory. Distinguish host electricity from local endpoints and from supplier footprints, and use a use driver supported by the system. Allocate eligible provider load against all matched provider use before case normalization. A portal action count alone gives no kWh."
+      unit: "kWh and matching compute units"
+      frequency: "Each usage or billing interval"
+      temporal_coverage: "Full matched case cohort activity intervals"
+      site_scope: "Actual data-centre site or identified supplier coverage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter, service terms, time and utilization report"
+    - protocol_id: cp_network
+      process_id: "administrative_support"
+      flow_role: "observed digital traffic"
+      record_type: "network counter or provider usage record"
+      raw_fields: "associated case, call or transmission, time window, transfer bytes by direction, technology and geography, provider boundary"
+      collection_method: "Collect network usage or activity telemetry with deduplicated counted traffic. Convert decimal GB from bytes using 10^9 bytes per GB. Compare infrastructure, network access and case-host boundaries. Assign directly monitored case traffic or use a physically justified share of matched total traffic. Avoid counting both ends of the same link twice."
+      unit: "GB"
+      frequency: "Each observed workflow activity or provider interval"
+      temporal_coverage: "Actual identified digital review and official transmission"
+      site_scope: "Verified communications account or provider coverage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "System-use record and provider dataset boundary"
+    - protocol_id: cp_premises
+      process_id: "administrative_support"
+      flow_role: "office electricity and tap water"
+      record_type: "utility meter, occupancy or access records"
+      raw_fields: "meter window, kWh, m3, administrative zones, attributable area-hours and person-hours, total corresponding driver values, embedded coverage"
+      collection_method: "Reconcile utility bills or interval meter records and tenant or staff schedules at each included building. Select a causal driver by resource and keep different units in separate pools. Give priority to direct measurement. Split residual common electricity and water with independently matched beneficiary fractions."
+      unit: "kWh, m3, m2 h and person-h"
+      frequency: "Each meter interval"
+      temporal_coverage: "All included administrative operation dates"
+      site_scope: "EPA building or verified commissioned site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Utility record, meter boundary, floor plan and time basis"
+    - protocol_id: cp_assets
+      process_id: "administrative_support"
+      flow_role: "notebook, compute server and office capital"
+      record_type: "asset register and service-use evidence"
+      raw_fields: "asset, concrete asset quantity, location, life and replacement history, lifetime use denominator, attributable use, scope of upstream profile"
+      collection_method: "Match actual eligible equipment usage and footprint to support stage. Get lifetime utilization from service records or documented scenarios. Confirm replacement boundary and also covered provider capital. Prorate each distinct asset over matched lifetime use and record scenario sensitivities separately."
+      unit: "item, m2, h and m2 h"
+      frequency: "Each asset change and review period"
+      temporal_coverage: "Service lives spanning the recorded case activity"
+      site_scope: "Authority or attributable supplier asset pool"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Register, support records and coverage declaration"
+    - protocol_id: cp_waste
+      process_id: "administrative_support"
+      flow_role: "segregated waste office paper"
+      record_type: "actual waste docket or weighing records"
+      raw_fields: "net mass, grade, process origin, treatment and location, recovery boundary"
+      collection_method: "Verify relevant weigh records and office fraction for mixed collection routes. Establish treatment and retain transfer evidence. Aggregate the attributable segregated office-paper stream without counting its collection or treatment twice."
+      unit: "kg"
+      frequency: "Each attributable waste collection"
+      temporal_coverage: "Same administrative window, including identifiable deferred collection"
+      site_scope: "Authority or documented supplier office"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weight record, collection record and destination evidence"
+  calculation_rules:
+    - id: dispatch_paper_mass
+      applies_to: "evidenced blank or spoiled and issued pages through the issue gate"
+      rule: "If directly weighed mass is unavailable, sum actual sheet count times sheet area in m2 times the recorded areal density in g/m2, divided by 1000. Use actual print media and avoid treating electronic pages as physical sheets."
+      inputs:
+        - "cp_dispatch count"
+        - size
+        - "media weight"
+      output: "kg of office paper"
+      source_ids:
+        - eu-pef-2021
+        - court-doc-29-8
+    - id: matching_pool_share
+      applies_to: "ordinary shared administrative exchange i in pool k"
+      rule: "A_i,k = X_i,k × d_case,k / D_all,k. Use a positive D_all,k for the same unit and pool, including all use, and preserve the shares of open and closed unsuccessful cases in the ledger. For an unresolvable or zero denominator, retain the residual exchange as a coverage gap."
+      inputs:
+        - "Total pool exchange X"
+        - "attributed use d"
+        - "total matching use D from cp_digital or cp_premises"
+      output: "case-attributed physical exchange"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: capital_fraction
+      applies_to: "included asset"
+      rule: "C_case = C_total × U_case / U_life. Use m2 h for building use and h for notebook and server use and count each asset once."
+      inputs:
+        - "cp_assets total asset amount C"
+        - "case use U_case and matched positive lifetime use U_life"
+      output: "m2 building or item notebook or compute server attributed to case"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: cohort_result
+      applies_to: "normalized exchange i in a closed comparison cohort"
+      rule: "q_i = T_i / N. Build T_i by adding nonoverlapping direct exchanges, assigned shared and capital exchanges, and attributable same-competition overhead for the closed cohort. Report open, other and unassigned balances separately. N counts unique evidenced initial issues. If N = 0, report absolute workload and no per-item value."
+      inputs:
+        - "cp_issue issue count"
+        - "matching records of direct and assigned exchanges and non-award ledger"
+      output: "physical unit per first issued grant"
+      source_ids:
+        - eu-pef-2021
+        - court-doc-29-8
+        - treasury-timma-97t24301
+  data_quality_requirements:
+    - id: authenticate_initial_issue
+      applies_to: "reference lineage and qualifying denominator"
+      requirement: "Confirm award type, programme track and matched original action, signature and first official issuing indicator. Distinguish procurement records, generic programme terms, a selection notice and termination litigation from the original initial instrument."
+      evidence: "Official selection, signed issue face, Treasury award class and documented issuing action"
+    - id: case_route_evidence
+      applies_to: "historical programme and each process"
+      requirement: "Preserve stage provenance, applicable instructions, actually observed modality and missing data. No reconstruction from dates, grant amount or attendance assumptions. Separate measured foreground from supplier averages, documented estimates and unknown quantities."
+      evidence: "Case audit trail or deidentified case work records, actual period and provider documentation"
+    - id: pool_reconciliation
+      applies_to: "pools, supporting assets and case-period bridge"
+      requirement: "Trace the entire measured pool to case, unresolved and outside-study users. Document relevant data completeness, double counting exclusions, uncertainty and sensitivity for asset life, meter coverage, route and open-case burden."
+      evidence: "Pool balance and audit trail, use metric, asset lifetime support, profile coverage and sensitivity records"
+validation_rules:
+  - rule_id: valid_issue_unit
+    applies_to: "output count"
+    rule: "Reject an output unless its FAIN and original action link a Track I type 04 project grant to a signed instrument and verified first official issue. Count one qualifying first issue per lineage. Reject a selection announcement, a signature without issuing evidence, a repeated send or a post-award action as the reference product."
+    source_ids:
+      - epa-selections-summary
+      - treasury-timma-97t24301
+      - court-doc-29-8
+      - epa-award-documentation
+  - rule_id: valid_pool_normalization
+    applies_to: "attributable resource inventory"
+    rule: "Reject per-grant results with an absent or nonpositive verified first-issue count, incompatible pool units, incomplete pool-user coverage or unreconciled resource balances. Reconcile attributable, open, closed non-award and outside-scope quantities and count each physical quantity once."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: valid_supply_boundary
+    applies_to: "physical scope and data quality"
+    rule: "Reject material exchanges with untraceable activity or unresolved overlap across technology, service, capital and treatment stages. Reject amounts converted from grant or budget values. Disclose unconfirmed case stages, medium and physical records without treating unconfirmed activity as observed."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use the inventory per first issue as a grant-administration input in a broader study, or compare matched EPA Track I project-grant cohorts with the same instrument and documented issuing stages."
+  allowed_use: "Footprint or process analysis of first issue within the stated instrument, boundaries, route, geography and period."
+  excluded_use: "Cooperative agreements, other tracks, grants management after issue, cash payment, quantified recipient project outcomes, recipient construction or adoption as an emissions factor for environmental projects."
+  required_metadata: "Scope, track, version, clear first action and issue discriminator, actual route and modality status, site and period, case-cohort definitions, operating and capital coverage, evidence and attribution."
+  required_quality_disclosure: "Unknown stages or channel, receipt gap, non-award and unfinished activity, direct and allocated loads, overlap checks, data completeness and sensitivity."
+  update_trigger: "Change of track instrument type, issuing authority process or evidence gate, collection or allocation basis, or material procedural and supply changes."
+data_sources:
+  - id: "court-doc-29-8"
+    type: "official_guidance"
+    reference: "https://storage.courtlistener.com/recap/gov.uscourts.dcd.281951/gov.uscourts.dcd.281951.29.8.pdf"
+    used_for: "Filed original EPA Grant Agreement in D.D.C. 1:25-cv-01982, document 29-8, physical pp. 9–10. The award face records the New action, modification 0, 25 November 2024 EPA signature and 29 November 2024 Mailing Date. It does not identify the actual medium or recipient receipt."
+  - id: "treasury-timma-97t24301"
+    type: "dataset"
+    reference: "https://api.usaspending.gov/api/v2/awards/ASST_NON_97T24301_068/"
+    used_for: "U.S. Treasury award identity, signature date and assistance type fields for FAIN 97T24301. Type 04 project grant classification."
+  - id: "epa-selections-summary"
+    type: "official_guidance"
+    reference: "https://www.epa.gov/system/files/documents/2024-12/community-change-grants-program-summary-of-selections-december-2024.pdf"
+    used_for: "EPA December 2024 selections summary, physical p. 9. Identifies Treasure Island Connects and its Track I selection, before award evidence is assessed independently."
+  - id: "epa-nofo-mod3-2024"
+    type: "official_guidance"
+    reference: "https://www.epa.gov/system/files/documents/2024-08/environmental-and-climate-justice-community-change-grants-program-notice-of-funding-opportunity-nofo-august-2024.pdf"
+    used_for: "EPA Modification 3, 6 August 2024, §§II.H, III, V and VI.A. Covers planned instrument, eligibility, review and selection, and distinction between a selection notice and a signed award notification. Study-specific applicability is required."
+  - id: "epa-track-i-oig"
+    type: "official_guidance"
+    reference: "https://www.epa.gov/system/files/documents/2026-03/_epaoig_20260304-26-e-0016_cert_.pdf"
+    used_for: "EPA OIG report 26-E-0016, 4 March 2026, programme workflow in physical pp. 12–17. Supports potential administrative and review stages, handling of oral presentations across review cycles and aggregate historical context. It supplies no case route for Treasure Island."
+  - id: "epa-award-documentation"
+    type: "official_guidance"
+    reference: "https://www.epa.gov/grants/understanding-your-award-agreement-documentation-responsibilities-and-terms-and-conditions"
+    used_for: "EPA general award documentation distinguishing provided award agreement, recipient acceptance and later actions. Actual historical issue media remain case-dependent."
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "CPC v3.0 explanatory notes pp. 493–494, environmental protection programme administration and adjacent exclusions."
+  - id: "eu-pef-2021"
+    type: "method_factor"
+    reference: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Recommendation (EU) 2021/2279, Annex I §§4.4.3–4.5. Supports foreground processes, representative data and allocation by measured physical relationships."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ITU-T L.1410 November 2024, §§7.1.5, 7.2.3.5 and 7.3.3.9. Supports ICT boundaries and infrastructure use allocation over appropriate operational or lifetime bases."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:83c8176d1b0963d24074ffac3c48e8e7f19117879a764b50cb163287bbc5de05"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6040"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6040
+          line: 59
+          column: 1
+        end:
+          offset: 9373
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First documented authority receipt of a case-linked application under EPA Track I. |\n| starting_condition_role | Identifies government intake work before completeness or eligibility is determined and preserves links to any actual resubmission. |\n| product_classification_scope | Initial issuance of an environmental programme project-grant instrument by EPA under Track I. |\n| recursive_input_rule | Link evidenced case records internally. For authority-commissioned support, use one matching supplier footprint or its underlying attributable physical exchanges with reconciled boundaries. |\n| upstream_dataset_requirement | Match each energy, water, consumable, asset, communication or treatment dataset to physical unit, actual technology and covering site, region and period. Separate provider footprints from constituent inventories for the same service. |\n| disclosure | Report eligible award type and issuance status, procedure version, actual or unknown modality, includable activities, exclusions, case-cohort and period links, shared operating and capital coverage and allocation uncertainty. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| case_intake_boundary | receipt, completeness and eligibility | Include authority receipt, checking and recording of completeness and eligibility and communications supporting the decision. Retain actual nonqualifying, withdrawn and repeat submissions by docket status. Exclude applicant-side preparation, access to general assistance before case receipt and recipient activities. | epa-nofo-mod3-2024, epa-track-i-oig |\n| case_review_boundary | actual programme review and award preparation | Include only evidenced authority or commissioned activities, for example merit review, quality verification, selection preparation, and any applicable, evidenced pre-award administrative or technical check. Require a dated instruction and case or workload records for each activity. An oral-presentation requirement alone does not evidence that the activity occurred, its modality or the workers and equipment involved. Model a commissioned review on its actual task and matched supplier boundary. | epa-nofo-mod3-2024, epa-track-i-oig |\n| first_issue_boundary | initial signature and official first issue | Include preparing the authorised agreement, signing, administering the instrument and first official issuance to the applicant or recorded availability to the applicant in an authorized channel. Retain case-linked failed attempts as work. Use separately evidenced receipt or delivery media where available. Exclude private receipt and acceptance actions, payments, implementing any recipient activity, permit decisions, subsequent oversight, litigation and closeout. | epa-nofo-mod3-2024, epa-award-documentation, court-doc-29-8, treasury-timma-97t24301, unsd-cpc-3-2025 |\n| support_boundary | attributable service and assets | Include physical exchanges during authority and commissioned activity, including premises, endpoints, case systems and host infrastructure, any actual print and dispatch, and material support assets. Separate operational activities from equipment and building life-cycle burdens. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 281
+              line: 8
+              column: 1
+            end:
+              offset: 342
+              line: 8
+              column: 62
+          text: "# Initial issue of an EPA Track I environmental project grant"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6040
+              line: 59
+              column: 1
+            end:
+              offset: 6061
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28846"
+      family: "allocation"
+      span:
+        start:
+          offset: 28846
+          line: 421
+          column: 1
+        end:
+          offset: 30816
+          line: 429
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_and_shared | direct exchanges and each shared pool | Trace actually metered and case-linked resources directly before allocating a residual shared pool. Match the physical driver to the supplied resource and align facility, end users and time. Use all measured beneficial usage of the same pool, including use for failed or open cases, unrelated programmes and administrative support users, in the denominator. A successful grant count never describes total resource use. | eu-pef-2021, itu-l1410-2024 |\n| cohort_closure | resubmissions and non-award work | Link work on incomplete, withdrawn, rejected, duplicate and resubmitted applications to actual docket records, including efforts that produced no output. Carry open case activity to the matched closure without counting it twice. Include traceable prior attempts in a qualifying lineage. Report closed non-award activity separately by status before adding it as competition overhead only if records attribute the activity to the same completed accountable contest cohort. Keep unrelated or unassignable work in a separately reported ledger and justify the coverage gap. A closed cohort with no outputs retains its absolute inventory without division or redistribution to an unrelated cohort. | epa-track-i-oig, eu-pef-2021 |\n| asset_use_share | office and information technology capital | Use total lifetime beneficial capacity on the same denominator basis as the measured case activity. For an office use case floor-area-hours and documented lifetime usable floor-area-hours. For a notebook or a compute server use attributable service-hours and documented lifetime service-hours. Match asset coverage, replacements, maintenance and end-of-life against any embedded supplier profiles. Unknown life or utilization is a gap requiring bounds and sensitivity. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 281
+              line: 8
+              column: 1
+            end:
+              offset: 342
+              line: 8
+              column: 62
+          text: "# Initial issue of an EPA Track I environmental project grant"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28846
+              line: 421
+              column: 1
+            end:
+              offset: 28886
+              line: 421
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_41716"
+      family: "validation"
+      span:
+        start:
+          offset: 41716
+          line: 462
+          column: 1
+        end:
+          offset: 43029
+          line: 470
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_issue_unit | output count | Reject an output unless its FAIN and original action link a Track I type 04 project grant to a signed instrument and verified first official issue. Count one qualifying first issue per lineage. Reject a selection announcement, a signature without issuing evidence, a repeated send or a post-award action as the reference product. | epa-selections-summary, treasury-timma-97t24301, court-doc-29-8, epa-award-documentation |\n| valid_pool_normalization | attributable resource inventory | Reject per-grant results with an absent or nonpositive verified first-issue count, incompatible pool units, incomplete pool-user coverage or unreconciled resource balances. Reconcile attributable, open, closed non-award and outside-scope quantities and count each physical quantity once. | eu-pef-2021 |\n| valid_supply_boundary | physical scope and data quality | Reject material exchanges with untraceable activity or unresolved overlap across technology, service, capital and treatment stages. Reject amounts converted from grant or budget values. Disclose unconfirmed case stages, medium and physical records without treating unconfirmed activity as observed. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 281
+              line: 8
+              column: 1
+            end:
+              offset: 342
+              line: 8
+              column: 62
+          text: "# Initial issue of an EPA Track I environmental project grant"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 41716
+              line: 462
+              column: 1
+            end:
+              offset: 41738
+              line: 462
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "case_intake_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6040"
+      source_span:
+        start:
+          offset: 7329
+          line: 74
+          column: 1
+        end:
+          offset: 7750
+          line: 74
+          column: 422
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "case_review_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6040"
+      source_span:
+        start:
+          offset: 7751
+          line: 75
+          column: 1
+        end:
+          offset: 8361
+          line: 75
+          column: 611
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "first_issue_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6040"
+      source_span:
+        start:
+          offset: 8362
+          line: 76
+          column: 1
+        end:
+          offset: 9004
+          line: 76
+          column: 643
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "support_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6040"
+      source_span:
+        start:
+          offset: 9005
+          line: 77
+          column: 1
+        end:
+          offset: 9371
+          line: 77
+          column: 367
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_and_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_28846"
+      source_span:
+        start:
+          offset: 28959
+          line: 425
+          column: 1
+        end:
+          offset: 29471
+          line: 425
+          column: 513
+    - pointer: "/allocation_rules/1"
+      rule_id: "cohort_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_28846"
+      source_span:
+        start:
+          offset: 29472
+          line: 426
+          column: 1
+        end:
+          offset: 30249
+          line: 426
+          column: 778
+    - pointer: "/allocation_rules/2"
+      rule_id: "asset_use_share"
+      identity_kind: "explicit"
+      unit_id: "normative_28846"
+      source_span:
+        start:
+          offset: 30250
+          line: 427
+          column: 1
+        end:
+          offset: 30814
+          line: 427
+          column: 565
+    - pointer: "/validation_rules/0"
+      rule_id: "valid_issue_unit"
+      identity_kind: "explicit"
+      unit_id: "normative_41716"
+      source_span:
+        start:
+          offset: 41811
+          line: 466
+          column: 1
+        end:
+          offset: 42269
+          line: 466
+          column: 459
+    - pointer: "/validation_rules/1"
+      rule_id: "valid_pool_normalization"
+      identity_kind: "explicit"
+      unit_id: "normative_41716"
+      source_span:
+        start:
+          offset: 42270
+          line: 467
+          column: 1
+        end:
+          offset: 42636
+          line: 467
+          column: 367
+    - pointer: "/validation_rules/2"
+      rule_id: "valid_supply_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_41716"
+      source_span:
+        start:
+          offset: 42637
+          line: 468
+          column: 1
+        end:
+          offset: 43027
+          line: 468
+          column: 391
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6040"
+      source_span:
+        start:
+          offset: 6040
+          line: 59
+          column: 1
+        end:
+          offset: 6061
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6040"
+      source_span:
+        start:
+          offset: 6089
+          line: 63
+          column: 1
+        end:
+          offset: 7256
+          line: 70
+          column: 243
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28846"
+      source_span:
+        start:
+          offset: 28846
+          line: 421
+          column: 1
+        end:
+          offset: 28886
+          line: 421
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_41716"
+      source_span:
+        start:
+          offset: 41716
+          line: 462
+          column: 1
+        end:
+          offset: 41738
+          line: 462
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:83c8176d1b0963d24074ffac3c48e8e7f19117879a764b50cb163287bbc5de05"
+  generated_content_sha256: "sha256:85eac2d20945003c9d38b6ccb35de22f7bcd4404e0e8e4b68372d09929ceca6b"

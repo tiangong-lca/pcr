@@ -1,10 +1,1051 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "92912"
-  title: "Sports and recreation education services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.education-services.sports-and-recreation-education-services"
+  classification_refs: "CPC 3.0 92912, narrower. Non-academic YMCA adult swimming instruction as a sports education service."
+  covered_products: "Actual completed instructor-led YMCA of Greater New York indoor adult swim lesson by the provider’s verified class stage and branch."
+  excluded_products: "Open swim and lap lane access, non-instructional pool hire, sports camp accommodation, school curriculum, swim team training, stand-alone certification or testing, therapy and ordinary membership."
+  representative_product: "One completed participant-lesson of adult swimming instruction in the documented stage at the actual branch."
+  production_route: "Instructor-led staged teaching, with observed in-water and any integrated deck instruction and actual operation supporting the taught lane."
+  market_state: "Delivered non-academic swim teaching service"
+functional_unit:
+  what: "Supervised adult swimming instruction in an actual YMCA group lesson at the learner’s applicable stage and declared branch."
+  how_much: "One participant receiving one actual completed instructor-delivered lesson."
+  how_well: "Accept a distinct lesson-participant pair with verified full actual applicable participation, instructor instruction and documented stage. Record actual wet and integrated deck duration separately. Do not count no-shows, withdrawals before the applicable lesson end, cancelled slots, independent practice, booked places or swimming proficiency as complete delivery. Accept a separately documented make-up lesson only once for the applicable occurrence."
+  how_long_or_cycle: "An observed actual lesson and connected preparation and changeover that enable delivery. Report research period using real basin operation, all-user occupancy and asset life recorded on separately matched time windows."
+  reference_flow_link: "delivered_adult_ymca_swim_lesson"
+system_boundary:
+  rules:
+    - rule_id: verify_staged_activity
+      applies_to: "Instructor group, real water and dry deck time"
+      rule: "Match unique schedule ID and stage with actual group, attending adult, teaching and wet-use start and end and supervised deck work if part of the lesson. Exclude independently purchased facility access and unrelated use before or after class. Partial participation and declined, no-show or cancelled bookings are logged separately. Do not assign water time from the provider’s typical duration range."
+      source_ids:
+        - un-cpc-3-2025
+        - ymcanyc-adult-swim
+        - ymcanyc-community-2024
+    - rule_id: establish_matched_pool_circuits
+      applies_to: "Basin, recirculation, heat, hygiene and waste"
+      rule: "Use actual pool and equipment topology, shared circuits, meter and heating boundaries and observed all-user profiles. Distinguish replacement, first fill, splash, water retained, wet cleaning and backwash or other waste. Separate required, demonstrably service-linked common readiness from closed or drain-down periods with no linked provision. Track unrelated closures and activities outside the numerator. Shared operation outside lesson clock hours enters only a supported causal matched pool, never a reference lesson count."
+      source_ids:
+        - ymcanyc-adult-swim
+        - nyc-bathing-health-code
+        - eu-pef-2021
+    - rule_id: separate_provider_and_personal_scope
+      applies_to: "Required operation and optional outside services"
+      rule: "Use the actual YMCA branch and the served basin, connected recirculation and filtration, associated showers and hall, and documented supporting utilities and treatment services. Match any contracted treatment to the actual waste stream and destination. Independent participant and staff travel, household resource use, personal food and personal membership use are outside the foreground. Use a compatible upstream dataset for any transport included in a purchased utility or equipment supply and count that transport once."
+      source_ids:
+        - ymcanyc-adult-swim
+        - nyc-bathing-health-code
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Actual eligible instructor’s preparation for a named adult stage and staffed taught space at the observed YMCA branch. Observe utility and material inputs where they support the delivered course."
+  starting_condition_role: "Include relevant in-water and deck teaching, assigned preparation, changeover, actual water and heat and conditioning attributable to the served basin, circulation and verified treatment, real disposal and asset shares, and explicitly matched ancillary activity."
+  product_classification_scope: "The staged adult YMCA non-academic pool lesson only. A school-partnership swim unit, open admission, therapy, aquatic facility rental and separate lifeguard or swimming certificate are distinct service scopes."
+  recursive_input_rule: "Trace qualifying branch water, thermal and electrical supplies, confirmed treatment and cleaning products used, equipment and waste treatment. Match combined supplier, rented facility or drain services to the actual physical operations before adding components; avoid double counting treatment already included."
+  upstream_dataset_requirement: "Match water supply and approved discharge location, energy supplier or verified heat generation boundary, commercial form of the real product, actual grade and equipment lifetime, and measured disposal. Use no standard recipe, temperature, loading or chemical consumption as foreground."
+  disclosure: "Report branch, basin and common circuits, actual stage and instructor-led session conditions and eligible attendance, covered dates and all users, confirmed utility and product scope, unresolved residual and disposition, and excluded periods with no linked provision."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered YMCA adult swimming participant-lesson"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "branch and pool basin"
+    - "stage and actual taught duration"
+    - "instructor and observed participants"
+    - "wet versus deck time"
+    - "shared circuits and relevant utility period"
+    - "source water supply"
+    - "measured heat source and chemical product"
+    - "wastewater destination and asset life scope"
+    - "explicitly separated non-lesson uses"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_participant_lesson
+    applies_to: "Completed participant-lesson"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count only one distinct adult completing one observed eligible taught lesson. Participant-lesson count D is not the number of scheduled classes, attendance registrations, distinct yearly members, or minutes."
+  - id: measure_water_stock_and_flows
+    applies_to: "Make-up, initial fill stock, circulation and wastewater"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Measure actual fresh water addition and actual discharged water separately in cubic metres. Divide L by 1000. Use actual pool dimensions or validated design stock and change in levels for stock balance, not as make-up amount. Internal pump throughput is a circulation driver, never added to fresh water input."
+  - id: meter_pool_heat_and_power
+    applies_to: "Thermal heat and related electrical operation"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ and kWh"
+    rule: "Record delivered heating separately from electricity for recirculation, lighting and room conditioning. Measure net heat at the coil or heat exchanger or use documented flow and matched supply-return temperature and physical fluid properties. Use vetted metering units and matched conversion. A heater capacity or thermostat setting is not consumed heat. Avoid double counts when using plant fuel, heat-pump power and delivered heat."
+  - id: weigh_consumed_treatment
+    applies_to: "Pool water treatment product as supplied"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record actual stock consumed per distinct confirmed product using verified as-supplied mass. Convert metered dosing volume to mass only by actual matched batch density or directly measured density. Document strength or form from supplied material records. Water quality test concentrations establish neither the product nor its use amount."
+process_map:
+  - id: adult_swim_instruction
+    name: "Instructor-led adult swimming lesson"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Verify stage-specific instruction actually delivered to each eligible participant and distinguish nontraining use."
+    quantitative_reference: "1 item"
+  - id: basin_water_management
+    name: "Pool make-up water and wastewater handling"
+    inclusion: "conditional"
+    inclusion_condition: "The basin serving actual teaching received a documented fill or make-up, or produced identified wastewater in the matched operating period."
+    role: "Track plant and basin stock and replacement, common shower use where applicable, and separately evidenced wastewater fates."
+    quantitative_reference: "Per reference flow"
+  - id: thermal_and_circulation_operation
+    name: "Basin heat, circulation and indoor hall operation"
+    inclusion: "conditional"
+    inclusion_condition: "The delivered lesson contributes to verified basin or hall service operation within a matched resource pool."
+    role: "Distinguish net basin heating, pump load and hall dehumidification or ventilation electricity without overlapping site supplies."
+    quantitative_reference: "Per reference flow"
+  - id: verified_water_treatment
+    name: "Water treatment product use"
+    inclusion: "conditional"
+    inclusion_condition: "A recorded treatment or cleaning product supports the actual basin’s operation during its assigned window."
+    role: "Record supplied formulation and measured use and actual material or waste handling without modelling generic water quality readings as dosing."
+    quantitative_reference: "Per reference flow"
+  - id: pool_and_equipment_lifetimes
+    name: "Assigned pool and equipment capital"
+    inclusion: "conditional"
+    inclusion_condition: "Facilities or reusable training equipment materially support the actual service and enter the defined capital boundary."
+    role: "Allocate using known assets and full life of all pool uses, training, mixed users, maintenance and disposition."
+    quantitative_reference: "Per reference flow"
+process_inventory:
+  - id: adult_swim_instruction
+    label: "Instructor-led adult swimming lesson"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_adult_ymca_swim_lesson
+          role: "Delivered YMCA adult swimming participant-lesson"
+          name: "Delivered YMCA adult swimming participant-lesson"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one adult completing actual instructor-led service for its documented stage, time and branch."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: attendance_and_stage
+              source_ids:
+                - ymcanyc-adult-swim
+                - ymcanyc-aquatics-2024
+                - ymcanyc-community-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: basin_water_management
+    label: "Pool make-up water and wastewater handling"
+    inputs:
+      product:
+        - row_id: pool_potable_makeup_water
+          role: "Potable water supplied for swimming-pool make-up"
+          name: "Potable water supplied for swimming-pool make-up"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Measure water from a verified potable supply used to replenish this basin. Separate intake from internal filter and pipe circulation and other meters. Collect any actual bulk fill under the separate fill flow."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: basin_water_period_balance
+              source_ids:
+                - ymcanyc-adult-swim
+                - nyc-bathing-health-code
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "verified lesson share of potable make-up water exclusive of first fill and separate shower use divided by independently measured positive fresh make-up volume on the matching basin circuit and dates, free of internal recirculation. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: pool_potable_first_fill_water
+          role: "Potable water supplied for first fill of the pool basin"
+          name: "Potable water supplied for first fill of the pool basin"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use only for an actual first fill of the installed basin or a separately documented fresh refill following a complete drain. Keep it out of replacement-water quantities. Attribute the evidenced basin level stock and verified supply volume over the actual serving interval and use groups it supports."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: basin_water_period_balance
+              source_ids:
+                - nyc-bathing-health-code
+                - eu-pef-2021
+            ranges: []
+        - row_id: swim_lesson_shower_water
+          role: "Potable water used for lesson-related showers"
+          name: "Potable water used for lesson-related showers"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use for actual observed showers directly associated with taught users where material, separating dressing room, personal use and shared facility occupancy. Include only an allocated volume not already captured by basin make-up water."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: basin_water_period_balance
+              source_ids:
+                - nyc-bathing-health-code
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "5"
+                upper: "20"
+                unit: "L/shower-minute"
+                basis: "one observed water-on minute from a single standard shower fitting. Provisional 5–20 L/min spans low-flow to unrestricted fixtures. Apply to actual attributable flow-on times only, excluding adjacent fixtures, recirculation and water left running for cleaning."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: pool_filter_backwash_wastewater
+          role: "Swimming-pool filter backwash wastewater"
+          name: "Swimming-pool filter backwash wastewater"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Enable only for actual filter backwashing and verify physical volume and treatment route. Include separately verified waste streams (such as whole-basin drain water, captured overflow or shower drainage) as distinct exchanges when material. Do not presume a specific installed filter or sewer route from legal documentation."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: basin_water_period_balance
+              source_ids:
+                - nyc-bathing-health-code
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "12"
+                upper: "15"
+                unit: "US gal/(min·ft2)"
+                basis: "per running minute and square foot of verified sand-filter area during actual backwash under NYC Health Code §165.29(f)(1)(C), where the facility follows that band rather than the alternative manufacturer design rate. Multiply observed backwash rate, active filter area and actual duration, convert US gallons to m3 and check the discharge balance."
+                basis_kind: "process_output"
+                evidence_kind: "external_source"
+                source_ids:
+                  - nyc-bathing-health-code
+        - row_id: lesson_shower_wastewater
+          role: "Wastewater from lesson-related showers"
+          name: "Wastewater from lesson-related showers"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use measured or reconciled discharge from verified lesson-associated shower usage. Keep the confirmed sanitary drainage route, and separate shares of other locker room uses and independently modelled treatment. Do not assign shower drainage to the pool backwash stream."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: basin_water_period_balance
+              source_ids:
+                - nyc-bathing-health-code
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "verified shower-only sanitary discharge from actual lesson shower use divided by positive measured shower water supplied to the matching exclusive drain catchment and interval including separately measured cold and hot streams, conditional on no extra inflow or stock release. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      elementary:
+        []
+  - id: thermal_and_circulation_operation
+    label: "Basin heat, circulation and indoor hall operation"
+    inputs:
+      product:
+        - row_id: measured_heat_to_swim_basin
+          role: "Heat delivered to the swimming-pool basin"
+          name: "Heat delivered to the swimming-pool basin"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record actual net heat at the basin boundary or match interval flow and temperature difference to that branch circuit. When the same heat is represented by direct conversion and allocation of boiler fuel or heat-pump energy and equipment, use that instead of a duplicate bought heat input."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: pool_heat_metering
+              source_ids:
+                - ymcanyc-adult-swim
+                - nyc-bathing-health-code
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "4.12"
+                upper: "4.21"
+                unit: "MJ/(m3·K)"
+                basis: "per cubic metre and kelvin for verified non-glycol clean water at about 10–45 °C. The provisional water density band 990–1000 kg/m3 times heat capacity 4.17–4.20 kJ/(kg·K), expressed in MJ, gives approximately 4.13–4.20. Use measured delivered heat, or actual loop water properties and synchronized temperature difference and flow."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: pool_recirculation_grid_electricity
+          role: "Grid electricity for the pool recirculation pump"
+          name: "Grid electricity for the pool recirculation pump"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include verified pump circuit electricity at actual operating loads. Assign necessary service-linked readiness using the same shared pool as its supported operation where relevant. Distinguish shared or separate circulation loops and verify use of filtration-unit power against the meter."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: pool_power_and_hall
+              source_ids:
+                - nyc-bathing-health-code
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "eligible lesson recirculation electricity attributed to a measured basin or common pump channel divided by independently metered matched pump circuit electricity over the same actual circulation interval across all served basins and users. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: pool_hall_dehumidifier_electricity
+          role: "Electricity for pool hall dehumidification"
+          name: "Electricity for pool hall dehumidification"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Apply for actual indoor dehumidification device use attributed to the basin and shared space. Record recovery and other plant boundaries and exclude any duplicate coil heat delivery or total hall electricity in upstream or building datasets."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: pool_power_and_hall
+              source_ids:
+                - ymcanyc-adult-swim
+                - nyc-bathing-health-code
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: verified_water_treatment
+    label: "Water treatment product use"
+    inputs:
+      product:
+        - row_id: confirmed_sodium_hypochlorite_solution
+          role: "Sodium hypochlorite solution for observed pool treatment"
+          name: "Sodium hypochlorite solution for observed pool treatment"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Enable only where the product is confirmed for that basin and study period by the actual operator’s supply record and consumption. Use as-supplied solution mass. Match density, strength and actual delivery form to the lot and exclude unrelated treatment use or spilled stock already accounted separately. Create separate verified exchanges for other products rather than combining chemicals."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: treatment_material_by_lot
+              source_ids:
+                - nyc-bathing-health-code
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: pool_and_equipment_lifetimes
+    label: "Assigned pool and equipment capital"
+    inputs:
+      product:
+        - row_id: reusable_lesson_kickboard
+          role: "Reusable swimming lesson kickboard"
+          name: "Reusable swimming lesson kickboard"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Apply only to an actual recorded item used in taught activity. Match form and construction to the physically verified equipment. Allocate relevant life cycle and maintenance over the entire observed or validated life and all users, separately from pool building, shared equipment and consumables."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: pool_asset_full_life
+              source_ids:
+                - ymcanyc-adult-swim
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_group_and_shared_lanes
+    applies_to: "Taught group and concurrent or sequential independent pool demand"
+    rule: "Assign dedicated teaching and support directly to the actual lesson if known. Split distinct lanes, depth zones and circuits where measured. For a shared facility service use room or lane area-time only where it reflects conditioning, occupation or physical capacity. Allocate wet use-driven load by participant immersion time or verified activity load including all users on the actual circuit. Separate beginner lessons, stroke levels and other swimming activities where conditions differ materially. Do not assign all resources to the staged adult class just because a lane was scheduled."
+    source_ids:
+      - ymcanyc-adult-swim
+      - nyc-bathing-health-code
+      - eu-pef-2021
+  - rule_id: allocate_linked_readiness
+    applies_to: "Water treatment, circulation, net heat and indoor hall standby"
+    rule: "Assign identifiable fill, backwash, chemical issues, heat and circulation to the actual assisted circuit and period directly where possible. Separate measured use-induced and baseline pools when supported. Allocate necessary continuing operation that actually enables documented services over all supported uses under the same physically matched regime. Exclude documented unrelated closure, and retain residual amounts or explain observed unassigned loads. Shared operating circuits can run outside granted classes, which creates no reference units."
+    source_ids:
+      - nyc-bathing-health-code
+      - ymcanyc-adult-swim
+      - eu-pef-2021
+  - rule_id: reconcile_capital_unit_life
+    applies_to: "Basin, hall, equipment and instructional aids"
+    rule: "Check capital relevance under the stated study method. For each included identified asset multiply its physical life-cycle inventory by actual documented use for delivered instruction divided by total corresponding service use across the full useful life. Use evidenced teaching aid use counts or equipment runtime, or appropriate basin area-time for relevant installed assets and all operation branches. Validate partly observed life models and maintenance, replacements, idle and end-of-life. A single season, class, branch’s inspection interval or present membership is not an asset lifetime."
+    source_ids:
+      - ymcanyc-adult-swim
+      - eu-pef-2021
+  - rule_id: treat_cancellations_and_partial_use
+    applies_to: "Sessions not completed or supplies separately delivered"
+    rule: "Count only completed lesson-participant pairs. Record partial or aborted activity as actual resource use attributable to the coherent teaching pool only when justified. Report canceled or unsupplied sessions separately, accounting for any actual preparation already linked to delivered provision where documented. Do not attribute independent lane access or rental output to the adult instruction. Remove separate supplies with their matched resources before normalizing."
+    source_ids:
+      - ymcanyc-adult-swim
+      - ymcanyc-community-2024
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: attendance_and_stage
+      process_id: "adult_swim_instruction"
+      flow_role: "Taught lesson and actual participation"
+      record_type: "Branch class schedule, actual instructor report and de-identified session attendance"
+      raw_fields: "Unique session, actual date, branch, lane and basin, class stage, instructor, start/end for deck and in-water instruction, attendance and completion, corrections and make-up, all concurrent session uses"
+      collection_method: "Confirm actual taught session, matching participating adult and completed status through instructor and attendance evidence. Separate integrated pool-deck instruction from locker room wait or personal swimming after class. Reconcile held, curtailed, no-show and canceled events."
+      unit: "item, recorded participant minutes and class lane minutes retained as source drivers"
+      frequency: "Per actual class episode"
+      temporal_coverage: "Declared offered period and actual observing and liability windows"
+      site_scope: "Actual branch pool and integrated deck"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Auditable unique pairs and whole basin use roster for the matched period"
+    - protocol_id: basin_water_period_balance
+      process_id: "basin_water_management"
+      flow_role: "Fresh intake, basin stock and wastewater"
+      record_type: "Meter and valve operation logs, basin dimensions, water levels, treatment and sewer records"
+      raw_fields: "Fresh water and shower meters, exact connection and shared basins, pool volume at beginning and end, first fill and make-up, backwash timing and drained volume, overflow or captured splash water, disposition and loss evidence"
+      collection_method: "Read branch and circuit meters at matched dates. Match operator logs and measured replacement and discharge separately. Identify documented evaporation/transported water or other actual loss and custody flows. Reconcile separate shower line and relevant treatment. For mixed-use circuits use observed bather, pool and facility operation with physically suitable basis."
+      unit: "m3, own-level observations and recirculated m3 separately identified"
+      frequency: "Daily or operator metering interval with bulk events separated"
+      temporal_coverage: "Same period for stock, use and waste including actual fill and treatment episodes"
+      site_scope: "Actual basin/circuit or shared shower area; locally identified public or contracted treatment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and stock balance, actual disposal destination and measured driver record"
+    - protocol_id: pool_heat_metering
+      process_id: "thermal_and_circulation_operation"
+      flow_role: "Actual delivered thermal energy"
+      record_type: "Calibrated heat meter, circuit diagram, actual flow, temperature and utility or plant readings"
+      raw_fields: "Basin, heated loop, period, delivered heat, where available synchronized flow and supply/return sensor records, plant fuel or electricity, recipients, recovery and equipment boundaries"
+      collection_method: "Record actual heated circuit, supply conditions and net independently metered output. If no direct meter derive only from observed treated flow/supply-return difference with actual relevant fluid physical data and temporal match. Treat actual additional start-up and relevant thermal losses separately from other basins. Reconcile the plant meter or fuel account and any measured delivery before choosing the model boundary."
+      unit: "MJ, source meter units and temperature difference in K"
+      frequency: "Per meter interval and actual supply use"
+      temporal_coverage: "Operating span matched to actual provision, supported readiness and unrelated shutdown as separate pools"
+      site_scope: "Actual boiler, heat exchanger or heat-pump boundary and basin location"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Electrical and thermal source independence, heat balance and meter coverage"
+    - protocol_id: pool_power_and_hall
+      process_id: "thermal_and_circulation_operation"
+      flow_role: "Electrical recirculation and hall operation"
+      record_type: "Submeters, pumps records, room and HVAC meter sheets, pool maintenance reports"
+      raw_fields: "Meter map, circuit, attached basins and shared hall areas, interval power and runtime, measured occupied use or flow, controls and idle hours, closed periods, recoveries and separate refrigeration supply"
+      collection_method: "Measure actual facility and end-use electricity. Use matched observed pump required duty, flow or measured load change, and hall conditioned area-time or measured demand only with verified cause. Reconcile totals and subtract explicitly overlapping usage. Identify mandated or actual conditioning and readiness and evidenced causal beneficiaries without generic duty schedules."
+      unit: "kWh, measured kW and h, m3 of internal throughput as driver when appropriate"
+      frequency: "Per meter interval and actual cycle or zone use"
+      temporal_coverage: "Observed pool use operating periods, closed and standby separated"
+      site_scope: "Actual basin circuits, pump stations and indoor hall service boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified meter overlaps, actual pool users, electrical time series and shared pool reconciliation"
+    - protocol_id: treatment_material_by_lot
+      process_id: "verified_water_treatment"
+      flow_role: "Verified supplied water treatment and cleaning chemicals"
+      record_type: "Actual supplier product sheet, bill, sealed lot, dosing or issue meter and inventory records"
+      raw_fields: "Exact product name, grade and batch, measured amount issued or consumption volume and batch density, opening and closing stock, branch/control system, supplied date, source strength record, separate returned or wasted mass"
+      collection_method: "Match actual product and delivery to basin using operator use record. Reconcile actual amount consumed with opening stock, delivered additions, unused or returned volume and other uses. If relevant and measured document wash-off, and avoid using operational concentration in pool water to reverse derive kg."
+      unit: "kg product as supplied, L and batch density if used for conversion"
+      frequency: "Per qualified product lot and material issue time"
+      temporal_coverage: "All relevant actual duty and use periods within the matching site and utility pool"
+      site_scope: "Actual branch and basin circuit, specified owner/operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched purchase and use, independently reconciled stock and embedded-treatment scope"
+    - protocol_id: pool_asset_full_life
+      process_id: "pool_and_equipment_lifetimes"
+      flow_role: "Actual basin and teaching equipment capital share"
+      record_type: "Verified asset/infrastructure register, specifications, usage and retirement records"
+      raw_fields: "Original asset or asset class, installation and removal or estimated full life, real stock and upkeep, actual independent activities and full basin user population, unit and physical driver"
+      collection_method: "Use documented facility and equipment scope. Include attributable maintenance and end-of-life separately by component where materially heterogeneous. Confirm causal full-life driver and actual eligible usage. Treat unrelated closed facility and other users as identified distinct conditions, never allocate complete acquisition to one cohort or season."
+      unit: "item, observed uses/h, pool surface area-time, and other verified site-specific lifetime units"
+      frequency: "Per asset lifetime record and exposed use interval"
+      temporal_coverage: "Full physical service life including installation, useful operation, maintenance, replacement and treatment"
+      site_scope: "Actual programme branch facilities and allocated equipment service sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Lifetime asset validation, full user reconciliation and no redundant appliance or facility volume"
+  calculation_rules:
+    - id: normalize_adult_lesson
+      applies_to: "Reference output and measured flows"
+      rule: "D is the positive integer count of distinct complete participant-lesson pairs for the declared eligible stage, site and time stratum. Sum relevant dedicated quantities and supported shared shares for this observed stratum and divide each physical numerator by D once. Verify incomparable stages or periods before aggregation. The 4,900 reported institution figure, registered people, coach hours, scheduled places and course packages are not D."
+      inputs:
+        - "Actual matched and closed lesson records"
+        - "actual complete attendance and metered foreground"
+      output: "Quantity in its own unit per participant-lesson"
+      source_ids:
+        - ymcanyc-adult-swim
+        - ymcanyc-aquatics-2024
+        - ymcanyc-community-2024
+    - id: reconcile_basin_water
+      applies_to: "Basin water stock and real waste"
+      rule: "For the same basin and time window reconcile actual opening water volume plus first fill, make-up and any independent other verified inflow against closing volume, real sewer/backwash/other discharges and evidenced evaporated, transferred or otherwise lost water. Display any unmeasured residual explicitly and compare with justified uncertainty. Recovered water returned to the same basin is internal to the balance. Assign separately metered locker or shower usage and drain flows without reusing a whole-building total."
+      inputs:
+        - "Metered and recorded inflows/outflows"
+        - "stock and verified actual loss or route"
+      output: "m3 by physical flow and receiving route per reference flow"
+      source_ids:
+        - nyc-bathing-health-code
+        - eu-pef-2021
+    - id: calculate_net_pool_heat
+      applies_to: "Net thermal supply and separate electrical demand"
+      rule: "Use difference of cumulative heat meter readings, or sum the mean measured heating circuit flow in m3 per hour multiplied by interval hours, actual fluid density in kg per m3, specific heat in kJ per kg K and actual supply-return difference in K. Divide the resulting kJ by 1000 to obtain MJ. Align each interval and circuit to the attributed activity. If a purchased heat service or its direct heating source inventory already includes an energy input, remove overlap before calculating any other power share."
+      inputs:
+        - "Actual logged heat or measured synchronized flow"
+        - "supply/return temperature and verified fluid properties and site scope"
+      output: "MJ net heat per reference flow, electricity kWh separate"
+      source_ids:
+        - ymcanyc-adult-swim
+        - nyc-bathing-health-code
+        - eu-pef-2021
+    - id: reconcile_actual_treatment_mass
+      applies_to: "Verified treatment product use"
+      rule: "Assign issued quantity of each confirmed product from actual measured consumption or reconciled lot inventory. Convert actual L times verified density in kg per L if a meter reports volume. Stock change, returns and measured spill or genuine separate disposal stay distinguished. After attribution divide kilograms for each separate used product by D. Residual chlorine or other water testing does not yield a measured dosing amount."
+      inputs:
+        - "Verified product supplier"
+        - "batch form and mass or volume with density"
+        - "usage period"
+        - "stock and return/disposition"
+      output: "kg as-supplied by individual product per reference flow"
+      source_ids:
+        - nyc-bathing-health-code
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: audit_activity_performance
+      applies_to: "Reference lesson delivery record"
+      requirement: "Use records of actual minutes, site, stage, group and adult eligibility for unit counts. Keep authored published booking duration or number, enrolment, local attendance evidence and pool hour categories distinct. Count participants by stages or comparable durations, and note proposed versus real schedule explicitly."
+      evidence: "Facilitator, venue, event and pseudonymous attendance ledger."
+    - id: document_material_balance
+      applies_to: "Water, heat, treatment, wastewater and capital actual scope"
+      requirement: "Record physical measurement and result geography and period, operational matching, pool sharing, treatment stock and actual supplier and waste case. Preserve real estimated bounds and data quality for material unobserved amounts. Explain water balance above measurement uncertainty and whether appropriate remedial evidence is available."
+      evidence: "Submeters, stock reconciliation, documented use, allocation ledger and verified destinations."
+    - id: qualify_compared_pool_paths
+      applies_to: "Comparable training site scope"
+      requirement: "Document actual swimming stage, class teaching and wet lesson duration, body of water, heat and shared service type, independent consumer activities and exclusions. Do not claim equal training from equal pool hours alone. Distinguish observed absence of use from unavailable measurements, different activity and unverified chemical or treatment routing."
+      evidence: "Actual branch scope, matched cohort and modality, underlying physical uncertainty and sensitivity."
+validation_rules:
+  - rule_id: select_club_instruction
+    applies_to: "Scope and claim of provided service"
+    rule: "Require real instructor delivery to an eligible adult from the observed YMCA stage identified in records. Reject use for ordinary open access, unsupervised exercise, adult school instruction, sports camp lodging or exams for life-saving credentials."
+    source_ids:
+      - un-cpc-3-2025
+      - ymcanyc-adult-swim
+      - ymcanyc-community-2024
+  - rule_id: validate_participant_lesson_denominator
+    applies_to: "Observed unit basis and cohorts"
+    rule: "Reject zero, missing, negative, nonfinite or fractional D. Reject estimated attendance from institutional impact counts, a scheduled class multiplied by advertised duration, membership records or nominal numbers of swimmers. Check fixed cohort strata, actual complete participants, and removal of duplicated or absent cases."
+    source_ids:
+      - ymcanyc-adult-swim
+      - ymcanyc-aquatics-2024
+      - ymcanyc-community-2024
+  - rule_id: validate_basin_cause_and_balance
+    applies_to: "Unrelated pool periods and residual balance"
+    rule: "Reject unsupported excess discrepancy, unknown material additions and discharge route, shared pools without all served user profiles, unlinked closure charged as taught activity, or estimates of process quantities from internal turnover. Require documented evidence for necessary service-linked operation outside the teaching slot. Where materially unknown closure or common operation cannot be bounded, withhold an audited complete result."
+    source_ids:
+      - nyc-bathing-health-code
+      - ymcanyc-adult-swim
+      - eu-pef-2021
+  - rule_id: validate_distinct_plant_and_material
+    applies_to: "Energy, treatment identities and asset life"
+    rule: "Verify the measured branch, served basin and relevant circuit for each utility exchange, and confirm any external treatment operator and actual receiving route. Keep household resource use and personal journeys outside the foreground. Reject overlapping heat, fuel and electrical boundaries for the same provision, generic estimates of chemical use without a proven product identity and batch, prohibited normalization on partial current asset life, or an unverified disposal stream. Withhold a complete inventory if a material heat, water, chemical or waste uncertainty remains unbounded."
+    source_ids:
+      - nyc-bathing-health-code
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use the inventory per completed adult participant-lesson as an input to a downstream LCA of compatible staged indoor adult swimming instruction."
+  allowed_use: "Match the stage, observed lesson duration, branch and basin conditions, and energy, water, travel and allocation boundaries. Use measured or physically justified pool-resource shares."
+  excluded_use: "Open and lap swim, facility rental, academic provision, lifeguard training or credential, therapy, personal travel and unrelated closure."
+  required_metadata: "Branch and basin, stage, observation and matching utility period, actual wet and deck times, pupil/instructor actual scope, physical sharing and lifetime model, actual water, verified treatment product and heat boundary or validated alternative, destination and exclusions."
+  required_quality_disclosure: "Actual supplied participants, allocation and closure scope, major quantities and uncertainties, real physical destination and uncertainties affecting comparability."
+  update_trigger: "Reassess for material changes in class structure or location, duration, heat and water supply, pool treatment, discharge, sharing and asset lifetime."
+data_sources:
+  - id: "un-cpc-3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), PDF p. 505, 92912 and adjacent 92919"
+    used_for: "Swimming instruction and distinction from academic instruction and associated services."
+  - id: "ymcanyc-adult-swim"
+    type: "official_guidance"
+    reference: "[YMCA of Greater New York Adult Swim Lessons](https://ymcanyc.org/programs/swimming-ymca/swim-lessons/adult-swim-lessons), Adult Swim Lessons, Stages 1–6 overview and individual stage details"
+    used_for: "Published coached adult class structure, location-dependent duration and the progression stages. No branch utility quantities or actual attendance."
+  - id: "ymcanyc-aquatics-2024"
+    type: "official_guidance"
+    reference: "[YMCA of Greater New York Aquatics Center for Excellence 2024 results](https://ymcanyc.org/sites/default/files/2025-03/YGNY24_Aquatics_Center.pdf), PDF p. 1, The Y’s Impact in 2024"
+    used_for: "Institution’s record of actual adult swim lessons as provider activity. Not a denominator or site record."
+  - id: "ymcanyc-community-2024"
+    type: "official_guidance"
+    reference: "[YMCA of Greater New York 2024 Community Benefit report](https://ymcanyc.org/sites/default/files/2025-03/2024_Community_BenefitAO_FINAL.pdf), PDF p. 2, Teaching New Yorkers to Swim; Training Lifeguards"
+    used_for: "Cross-checks the repeated adult lesson count and distinguishes participants, youth, school and lifeguard services."
+  - id: "nyc-bathing-health-code"
+    type: "official_guidance"
+    reference: "[New York City Health Code Article 165, Bathing Establishments](https://home4.nyc.gov/assets/doh/downloads/pdf/about/healthcode/health-code-article165.pdf), §§165.29, 165.31, 165.33 and 165.39, PDF pp. 20–24"
+    used_for: "Records and operating conditions for circulation, water supply and waste separation. §165.29(f)(1)(C), PDF p. 21, gives the sand-filter backwash flow band or the manufacturer design alternative. Verify the installed equipment, selected operating basis and actual foreground values."
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I PDF pp. 59 and 87"
+    used_for: "General capital relevance and physical allocation principles, not swimming pool defaults."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:9b5d0eaf53998563dc2e220bfc785081ab609df1496fa6b3c1cccdbb2bb1e2fb"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6435"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6435
+          line: 60
+          column: 1
+        end:
+          offset: 10217
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual eligible instructor’s preparation for a named adult stage and staffed taught space at the observed YMCA branch. Observe utility and material inputs where they support the delivered course. |\n| starting_condition_role | Include relevant in-water and deck teaching, assigned preparation, changeover, actual water and heat and conditioning attributable to the served basin, circulation and verified treatment, real disposal and asset shares, and explicitly matched ancillary activity. |\n| product_classification_scope | The staged adult YMCA non-academic pool lesson only. A school-partnership swim unit, open admission, therapy, aquatic facility rental and separate lifeguard or swimming certificate are distinct service scopes. |\n| recursive_input_rule | Trace qualifying branch water, thermal and electrical supplies, confirmed treatment and cleaning products used, equipment and waste treatment. Match combined supplier, rented facility or drain services to the actual physical operations before adding components; avoid double counting treatment already included. |\n| upstream_dataset_requirement | Match water supply and approved discharge location, energy supplier or verified heat generation boundary, commercial form of the real product, actual grade and equipment lifetime, and measured disposal. Use no standard recipe, temperature, loading or chemical consumption as foreground. |\n| disclosure | Report branch, basin and common circuits, actual stage and instructor-led session conditions and eligible attendance, covered dates and all users, confirmed utility and product scope, unresolved residual and disposition, and excluded periods with no linked provision. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_staged_activity` | Instructor group, real water and dry deck time | Match unique schedule ID and stage with actual group, attending adult, teaching and wet-use start and end and supervised deck work if part of the lesson. Exclude independently purchased facility access and unrelated use before or after class. Partial participation and declined, no-show or cancelled bookings are logged separately. Do not assign water time from the provider’s typical duration range. | `un-cpc-3-2025`, `ymcanyc-adult-swim`, `ymcanyc-community-2024` |\n| `establish_matched_pool_circuits` | Basin, recirculation, heat, hygiene and waste | Use actual pool and equipment topology, shared circuits, meter and heating boundaries and observed all-user profiles. Distinguish replacement, first fill, splash, water retained, wet cleaning and backwash or other waste. Separate required, demonstrably service-linked common readiness from closed or drain-down periods with no linked provision. Track unrelated closures and activities outside the numerator. Shared operation outside lesson clock hours enters only a supported causal matched pool, never a reference lesson count. | `ymcanyc-adult-swim`, `nyc-bathing-health-code`, `eu-pef-2021` |\n| `separate_provider_and_personal_scope` | Required operation and optional outside services | Use the actual YMCA branch and the served basin, connected recirculation and filtration, associated showers and hall, and documented supporting utilities and treatment services. Match any contracted treatment to the actual waste stream and destination. Independent participant and staff travel, household resource use, personal food and personal membership use are outside the foreground. Use a compatible upstream dataset for any transport included in a purchased utility or equipment supply and count that transport once. | `ymcanyc-adult-swim`, `nyc-bathing-health-code`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 178
+              line: 8
+              column: 1
+            end:
+              offset: 241
+              line: 8
+              column: 64
+          text: "# YMCA of Greater New York staged adult indoor swimming lessons"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6435
+              line: 60
+              column: 1
+            end:
+              offset: 6456
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26862"
+      family: "allocation"
+      span:
+        start:
+          offset: 26862
+          line: 346
+          column: 1
+        end:
+          offset: 29812
+          line: 355
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_group_and_shared_lanes` | Taught group and concurrent or sequential independent pool demand | Assign dedicated teaching and support directly to the actual lesson if known. Split distinct lanes, depth zones and circuits where measured. For a shared facility service use room or lane area-time only where it reflects conditioning, occupation or physical capacity. Allocate wet use-driven load by participant immersion time or verified activity load including all users on the actual circuit. Separate beginner lessons, stroke levels and other swimming activities where conditions differ materially. Do not assign all resources to the staged adult class just because a lane was scheduled. | `ymcanyc-adult-swim`, `nyc-bathing-health-code`, `eu-pef-2021` |\n| `allocate_linked_readiness` | Water treatment, circulation, net heat and indoor hall standby | Assign identifiable fill, backwash, chemical issues, heat and circulation to the actual assisted circuit and period directly where possible. Separate measured use-induced and baseline pools when supported. Allocate necessary continuing operation that actually enables documented services over all supported uses under the same physically matched regime. Exclude documented unrelated closure, and retain residual amounts or explain observed unassigned loads. Shared operating circuits can run outside granted classes, which creates no reference units. | `nyc-bathing-health-code`, `ymcanyc-adult-swim`, `eu-pef-2021` |\n| `reconcile_capital_unit_life` | Basin, hall, equipment and instructional aids | Check capital relevance under the stated study method. For each included identified asset multiply its physical life-cycle inventory by actual documented use for delivered instruction divided by total corresponding service use across the full useful life. Use evidenced teaching aid use counts or equipment runtime, or appropriate basin area-time for relevant installed assets and all operation branches. Validate partly observed life models and maintenance, replacements, idle and end-of-life. A single season, class, branch’s inspection interval or present membership is not an asset lifetime. | `ymcanyc-adult-swim`, `eu-pef-2021` |\n| `treat_cancellations_and_partial_use` | Sessions not completed or supplies separately delivered | Count only completed lesson-participant pairs. Record partial or aborted activity as actual resource use attributable to the coherent teaching pool only when justified. Report canceled or unsupplied sessions separately, accounting for any actual preparation already linked to delivered provision where documented. Do not attribute independent lane access or rental output to the adult instruction. Remove separate supplies with their matched resources before normalizing. | `ymcanyc-adult-swim`, `ymcanyc-community-2024`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 178
+              line: 8
+              column: 1
+            end:
+              offset: 241
+              line: 8
+              column: 64
+          text: "# YMCA of Greater New York staged adult indoor swimming lessons"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26862
+              line: 346
+              column: 1
+            end:
+              offset: 26902
+              line: 346
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_41874"
+      family: "validation"
+      span:
+        start:
+          offset: 41874
+          line: 385
+          column: 1
+        end:
+          offset: 44154
+          line: 394
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `select_club_instruction` | Scope and claim of provided service | Require real instructor delivery to an eligible adult from the observed YMCA stage identified in records. Reject use for ordinary open access, unsupervised exercise, adult school instruction, sports camp lodging or exams for life-saving credentials. | `un-cpc-3-2025`, `ymcanyc-adult-swim`, `ymcanyc-community-2024` |\n| `validate_participant_lesson_denominator` | Observed unit basis and cohorts | Reject zero, missing, negative, nonfinite or fractional D. Reject estimated attendance from institutional impact counts, a scheduled class multiplied by advertised duration, membership records or nominal numbers of swimmers. Check fixed cohort strata, actual complete participants, and removal of duplicated or absent cases. | `ymcanyc-adult-swim`, `ymcanyc-aquatics-2024`, `ymcanyc-community-2024` |\n| `validate_basin_cause_and_balance` | Unrelated pool periods and residual balance | Reject unsupported excess discrepancy, unknown material additions and discharge route, shared pools without all served user profiles, unlinked closure charged as taught activity, or estimates of process quantities from internal turnover. Require documented evidence for necessary service-linked operation outside the teaching slot. Where materially unknown closure or common operation cannot be bounded, withhold an audited complete result. | `nyc-bathing-health-code`, `ymcanyc-adult-swim`, `eu-pef-2021` |\n| `validate_distinct_plant_and_material` | Energy, treatment identities and asset life | Verify the measured branch, served basin and relevant circuit for each utility exchange, and confirm any external treatment operator and actual receiving route. Keep household resource use and personal journeys outside the foreground. Reject overlapping heat, fuel and electrical boundaries for the same provision, generic estimates of chemical use without a proven product identity and batch, prohibited normalization on partial current asset life, or an unverified disposal stream. Withhold a complete inventory if a material heat, water, chemical or waste uncertainty remains unbounded. | `nyc-bathing-health-code`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 178
+              line: 8
+              column: 1
+            end:
+              offset: 241
+              line: 8
+              column: 64
+          text: "# YMCA of Greater New York staged adult indoor swimming lessons"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 41874
+              line: 385
+              column: 1
+            end:
+              offset: 41896
+              line: 385
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "verify_staged_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_6435"
+      source_span:
+        start:
+          offset: 8302
+          line: 75
+          column: 1
+        end:
+          offset: 8848
+          line: 75
+          column: 547
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "establish_matched_pool_circuits"
+      identity_kind: "explicit"
+      unit_id: "normative_6435"
+      source_span:
+        start:
+          offset: 8849
+          line: 76
+          column: 1
+        end:
+          offset: 9530
+          line: 76
+          column: 682
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "separate_provider_and_personal_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_6435"
+      source_span:
+        start:
+          offset: 9531
+          line: 77
+          column: 1
+        end:
+          offset: 10215
+          line: 77
+          column: 685
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_group_and_shared_lanes"
+      identity_kind: "explicit"
+      unit_id: "normative_26862"
+      source_span:
+        start:
+          offset: 26975
+          line: 350
+          column: 1
+        end:
+          offset: 27739
+          line: 350
+          column: 765
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_linked_readiness"
+      identity_kind: "explicit"
+      unit_id: "normative_26862"
+      source_span:
+        start:
+          offset: 27740
+          line: 351
+          column: 1
+        end:
+          offset: 28454
+          line: 351
+          column: 715
+    - pointer: "/allocation_rules/2"
+      rule_id: "reconcile_capital_unit_life"
+      identity_kind: "explicit"
+      unit_id: "normative_26862"
+      source_span:
+        start:
+          offset: 28455
+          line: 352
+          column: 1
+        end:
+          offset: 29172
+          line: 352
+          column: 718
+    - pointer: "/allocation_rules/3"
+      rule_id: "treat_cancellations_and_partial_use"
+      identity_kind: "explicit"
+      unit_id: "normative_26862"
+      source_span:
+        start:
+          offset: 29173
+          line: 353
+          column: 1
+        end:
+          offset: 29810
+          line: 353
+          column: 638
+    - pointer: "/validation_rules/0"
+      rule_id: "select_club_instruction"
+      identity_kind: "explicit"
+      unit_id: "normative_41874"
+      source_span:
+        start:
+          offset: 41969
+          line: 389
+          column: 1
+        end:
+          offset: 42354
+          line: 389
+          column: 386
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_participant_lesson_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_41874"
+      source_span:
+        start:
+          offset: 42355
+          line: 390
+          column: 1
+        end:
+          offset: 42835
+          line: 390
+          column: 481
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_basin_cause_and_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_41874"
+      source_span:
+        start:
+          offset: 42836
+          line: 391
+          column: 1
+        end:
+          offset: 43428
+          line: 391
+          column: 593
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_distinct_plant_and_material"
+      identity_kind: "explicit"
+      unit_id: "normative_41874"
+      source_span:
+        start:
+          offset: 43429
+          line: 392
+          column: 1
+        end:
+          offset: 44152
+          line: 392
+          column: 724
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6435"
+      source_span:
+        start:
+          offset: 6435
+          line: 60
+          column: 1
+        end:
+          offset: 6456
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6435"
+      source_span:
+        start:
+          offset: 6484
+          line: 64
+          column: 1
+        end:
+          offset: 8229
+          line: 71
+          column: 285
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26862"
+      source_span:
+        start:
+          offset: 26862
+          line: 346
+          column: 1
+        end:
+          offset: 26902
+          line: 346
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_41874"
+      source_span:
+        start:
+          offset: 41874
+          line: 385
+          column: 1
+        end:
+          offset: 41896
+          line: 385
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:9b5d0eaf53998563dc2e220bfc785081ab609df1496fa6b3c1cccdbb2bb1e2fb"
+  generated_content_sha256: "sha256:2c2361515b5cb75d69452dcd78f62898820ed9e14959c8c3663fd3af748f2a3f"

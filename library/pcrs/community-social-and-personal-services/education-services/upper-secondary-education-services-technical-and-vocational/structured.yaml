@@ -1,10 +1,1242 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "92340"
-  title: "Upper secondary education services, technical and vocational"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.education-services.upper-secondary-education-services-technical-and-vocational"
+  classification_refs: "CPC 3.0 92340, narrower Poiares Automotive Mechatronics Professional Programme, ISCED-P 354"
+  covered_products: "Complete upper secondary automotive mechatronics programme with its own school teaching, FCT and integrated PAP assessment"
+  excluded_products: "Separate vehicle diagnosis and repair, other educational levels or programmes, stand-alone examination and later occupational activity"
+  representative_product: "Complete delivery of the declared three-year vocational pathway to one learner"
+  production_route: "Required school subjects, technological classes and workshops, supervised FCT and PAP development and defence"
+  market_state: "Delivered occupational upper secondary education"
+functional_unit:
+  what: "The declared three-year Poiares upper secondary Automotive Mechatronics pathway incorporating school teaching, verified workplace training and its integrated PAP assessment"
+  how_much: "One complete pathway delivered to one distinct eligible learner"
+  how_well: "Document actual delivery and learner participation in the required sociocultural, scientific and technological components, supervised FCT and PAP individual assessment and defence as applicable under the approved pathway. Record results, certification and later employment separately."
+  how_long_or_cycle: "One actual three-year programme cycle with cohort preparation, covered academic periods, placements, linked approved deferred activities and attributable assessment closure"
+  reference_flow_link: "delivered_mechatronics_pathway"
+system_boundary:
+  rules:
+    - rule_id: bound_school_instruction
+      applies_to: "School subjects and workshop modules"
+      rule: "Identify the actual three-year curriculum and supplied activity by the sociocultural, scientific and technological components. Include required printed work, school workshop preparation, supervised practice, technical feedback and measured direct and allocated workshop resources. Keep non-curricular activity and other classes separate, including sessions that use the same shop equipment."
+      source_ids:
+        - pt-portaria-235a
+        - anqep-professional-programmes
+        - poiares-vet-operations
+    - rule_id: bound_workplace
+      applies_to: "FCT site and learning work"
+      rule: "Require the school-host protocol, learner work plan, actual supervision, practice and completion or interruption logs. Include documented attributable preparation, structured supervised work, feedback and support. Distinguish host business operations, guest visits, Sales and other participants, approved partial simulation and standalone work. Include material arranged transport where a matching trip and allocated purpose are confirmed. Classify approved partial simulation as a distinct school activity only when it satisfies the applicable authorization, remaining placement and recorded FCT requirements."
+      source_ids:
+        - pt-portaria-235a
+        - poiares-jep35
+    - rule_id: bound_assessment
+      applies_to: "PAP project and defence"
+      rule: "Match group and individual PAP activities to the actual curriculum and scheduled or actual defence record. Include design, construction or other project work as actually supplied, supervision, validation, assessment and attributable rework. Record individual contributions and collaboration. Distinguish test pieces, reused training assets, discarded parts and items or repair services with actual external delivery."
+      source_ids:
+        - pt-portaria-235a
+        - poiares-jep35
+        - poiares-2022-pap
+    - rule_id: bound_physical_routes
+      applies_to: "Workshop and waste boundaries"
+      rule: "Use site records for actual diagnostic equipment, tools, vehicles, bench and utility loads and processing or treatment. Document any distinct moment of vehicle testing and actual power or fuel and releases if present. Collect and classify waste by actual origin, contents, custody and receiving route. Student projects and regulator stream lists do not establish fuel use, chemical disposal, workshop exhaust or permits at a study site."
+      source_ids:
+        - poiares-2022-pap
+        - apa-waste-streams
+        - apa-used-oils
+boundary_abstraction:
+  declared_starting_condition: "A defined Poiares three-year Automotive Mechatronics cohort has a verified approved curriculum and recorded school and FCT arrangements for eligible learners."
+  starting_condition_role: "Account for attributable programme preparation, school teaching, technical practice, placement design and supervised host delivery, and PAP preparation, delivered assessment and closure. Capture relevant pre-use, idle, cancellation and repeat-work resource use by actual event."
+  product_classification_scope: "ISCED-P 354 professional upper secondary education for a declared occupational pathway as provided by the named school. PAP and FCT are curricular, including distinct vocational technical work. Disaggregate activity delivered jointly with other courses."
+  recursive_input_rule: "Use actual observed school and workplace activities and the physical boundaries of contracted instruction, technical services, transportation or waste handling. Model the host's incremental and shared training contribution once. Remove underlying operations that are already covered by a matching contracted profile."
+  upstream_dataset_requirement: "Match the actual parts, material grades, electricity by site and interval, equipment and vehicle technology, treatment and externally released product or service to their real state and process route."
+  disclosure: "Disclose school and placement site, cohorts and framework editions, valid activity and assessment coverage, FCT/PAP role, commercial and prototype disposition, actual resources, shared asset boundaries and attribution uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Complete delivered Poiares Automotive Mechatronics vocational pathway"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Provider and route and CNQ edition"
+    - "learner cohort and dates"
+    - "actual teaching by component"
+    - "school workshop activities and assets"
+    - "FCT host and location and actual assigned activities"
+    - "PAP record and disposition"
+    - "used or produced vehicle and part custody"
+    - "commercial service boundary"
+    - "physical allocation and lifetime"
+    - "data coverage and gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_full_pathway
+    applies_to: "Pathway and stage participation"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count each cohort learner once after documented actual provision and participation in the required school and technological components, eligible supervised FCT and applicable integrated PAP assessment including individual participation. A recognized equivalent task or deferred assessment may count only with actual linked delivery and approval records. A PAP grade, occupational certification, registration or a scheduled FCT hour cannot establish the number of completed deliveries."
+  - id: measure_component_intervals
+    applies_to: "Sociocultural and scientific classes, technological practice and workplace time"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "min"
+    rule: "Match actual events and participants to class, modular subject, supervisor, assigned job and site. Separate scheduled, observed, interrupted, reworked and cancelled activity. A group demonstration or one joint school-host task is one physical event, while participation is recorded for each engaged learner without duplicate learner time. Separate teaching and production time where evidenced."
+  - id: measure_workshop_exchange
+    applies_to: "Workshop materials and delivered use"
+    required_property_ref:
+      name: "Mass and energy"
+      uuid: ""
+    required_unit: "kg and kWh"
+    rule: "Track actual material grades, physical form, stocks and units by job. Use measured material quantity, compatible product density or observed article mass for supported conversions only. Attribute electrical demand from meters and actual duty or by a verified physical alternative. Keep vehicle fuel use, stored materials, residual wastes and actual exhaust separate."
+process_map:
+  - id: school_learning
+    name: "Sociocultural and scientific school teaching and pathway delivery"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Record the curriculum, full delivery and actual participation across school, FCT and PAP."
+    quantitative_reference: "1 item"
+  - id: school_workshop
+    name: "Technological modules and school workshop tasks"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Trace the demonstrated or practiced job, work bay, vehicle or tool and consumable stocks."
+    quantitative_reference: "Per reference flow"
+  - id: host_fct
+    name: "Approved supervised FCT supplied by hosts"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Identify actual supervised training time, tasks and material contributions separately from host repair."
+    quantitative_reference: "Per reference flow"
+  - id: pap_assessment
+    name: "PAP development, defence and disposition"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Record physical projects and collaborative work and verify individual assessment and project fate."
+    quantitative_reference: "Per reference flow"
+  - id: material_residues
+    name: "School and workplace residues and capture routes"
+    inclusion: "conditional"
+    inclusion_condition: "Use actual material residues and wastewater or other transfers where generated."
+    role: "Trace materials, balance supported transfers and establish receiving facility."
+    quantitative_reference: "Per reference flow"
+  - id: facilities_and_assets
+    name: "Shared site utilities and long-lived workshop assets"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Allocate material shared utilities and capital to verified stage and site over the correct period or lifetime."
+    quantitative_reference: "Per reference flow"
+process_inventory:
+  - id: school_learning
+    label: "Sociocultural and scientific school teaching and pathway delivery"
+    inputs:
+      product:
+        - row_id: school_module_copy_paper
+          role: "Uncoated copy paper for delivered school subjects"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Count the actual prepared and used paper for the declared subjects. Separate other programmes, training checklists and PAP print where tracked independently. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_school
+              source_ids:
+                - anqep-professional-programmes
+                - poiares-vet-operations
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_mechatronics_pathway
+          role: "Complete delivered Poiares Automotive Mechatronics vocational pathway"
+          name: "Complete delivered Poiares Automotive Mechatronics vocational pathway"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the learner once with documented full path delivery, eligible supervised FCT and applicable individual PAP participation. Awards and passing results are separate."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: collect_school
+              source_ids:
+                - cedefop-pt-354
+                - pt-portaria-235a
+                - poiares-jep35
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: school_workshop
+    label: "Technological modules and school workshop tasks"
+    inputs:
+      product:
+        - row_id: school_workshop_grid_electricity
+          role: "Grid electricity for metered school automotive workshop end uses"
+          name: "Grid electricity for metered school automotive workshop end uses"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use actual active workshop duty and separately attributable start-up, ventilation or standby with a matched meter. Deduct end use from any overlapping common meter quantity."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_school_shop
+              source_ids:
+                - poiares-2022-pap
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide metered electricity attributed to cars and workshop equipment by same-period total grid electricity on the serving workshop circuits including distinct end uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: school_training_engine_oil
+          role: "Engine lubricating oil issued for school workshop training"
+          name: "Engine lubricating oil issued for school workshop training"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record product specification and actual net use only for documented teaching tasks. Reconcile weighed, retained and discarded oil. A past PAP with oil does not establish use during this cohort."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_school_shop
+              source_ids:
+                - poiares-2022-pap
+                - apa-used-oils
+            ranges: []
+        - row_id: school_training_engine_filter
+          role: "Automotive engine oil filter issued for school workshop training"
+          name: "Automotive engine oil filter issued for school workshop training"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include actual supplied stock after confirming filter type and custody. Distinguish retained, fitted, reusable and discarded items and training-only from customer work."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_school_shop
+              source_ids:
+                - poiares-2022-pap
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: host_fct
+    label: "Approved supervised FCT supplied by hosts"
+    inputs:
+      product:
+        - row_id: host_fct_grid_electricity
+          role: "Grid electricity for attributable end use at the FCT host"
+          name: "Grid electricity for attributable end use at the FCT host"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Collect metered or reconciled host electricity by actual training place and shift. Use directly tagged training load or a documented causal share of a joint bay. Keep measured standalone commercial-use energy separate."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_fct
+              source_ids:
+                - pt-portaria-235a
+                - poiares-jep35
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide attributed FCT bay electricity by same shift and carrier at the parent bay or workshop meter after removing independently metered standalone commercial loads. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: host_training_engine_oil
+          role: "Engine lubricating oil issued by an FCT host for verified training work"
+          name: "Engine lubricating oil issued by an FCT host for verified training work"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record a separate supplier product specification and net attributed amount only when actual host records establish the material and the training share. Keep ordinary parts stock for commercial repair separate."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_fct
+              source_ids:
+                - pt-portaria-235a
+                - apa-used-oils
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: pap_assessment
+    label: "PAP development, defence and disposition"
+    inputs:
+      product:
+        - row_id: pap_project_engine_gasket
+          role: "Replacement engine gasket for an evidenced PAP project"
+          name: "Replacement engine gasket for an evidenced PAP project"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record the actual gasket type and retained, fitted or discarded quantity based on the project bill. Add other verified parts in their distinct physical rows. Keep project supply separate from activities documented for school modules or host jobs."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_pap
+              source_ids:
+                - poiares-2022-pap
+            ranges: []
+        - row_id: pap_defence_report_paper
+          role: "Uncoated paper for the PAP project report and defence"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Measure actual report and assessment print by paper class and consignment where used. Count shared print once and separate photos or electronic submission where no paper exchange occurs. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_pap
+              source_ids:
+                - pt-portaria-235a
+                - poiares-jep35
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: material_residues
+    label: "School and workplace residues and capture routes"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: used_training_engine_oil
+          role: "Separated spent engine lubricating oil from recorded training work"
+          name: "Separated spent engine lubricating oil from recorded training work"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record weighed separated quantity, applicable classification and actual receiver. Reconcile transfers and stored waste at each school or host. No value or treatment is inferred from the name of a local waste scheme."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_waste
+              source_ids:
+                - poiares-2022-pap
+                - apa-used-oils
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the separated outgoing mass by the independently recorded kg of matched training engines’ measured opening oil charge plus additions before drain on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - apa-used-oils
+        - row_id: spent_oil_filter
+          role: "Discarded oil-contaminated automotive engine oil filter"
+          name: "Discarded oil-contaminated automotive engine oil filter"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record actual discarded assembly and its weighed mass with relevant contents and route. Do not count separately drained and recorded oil again as part of the disposal mass."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_waste
+              source_ids:
+                - poiares-2022-pap
+                - apa-waste-streams
+                - apa-used-oils
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the separated outgoing mass by the independently recorded kg of same removed filters before draining, weighed as assemblies and excluding other debris on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - apa-used-oils
+      elementary:
+        []
+  - id: facilities_and_assets
+    label: "Shared site utilities and long-lived workshop assets"
+    inputs:
+      product:
+        - row_id: school_shared_room_electricity
+          role: "Grid electricity for shared school classrooms"
+          name: "Grid electricity for shared school classrooms"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Allocate actual classroom electricity to the served rooms from matching end-use data and calendars. Deduct school workshop loads already in separate exchanges, identify purchased site activities that include power use and document any separate common loads with their own meter boundaries."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_site
+              source_ids:
+                - poiares-vet-operations
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide shared teaching room grid electricity after programme attribution by same-period main grid import less the distinct metered workshop and other separately inventoried grid uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: school_workshop_tap_water
+          role: "Potable tap water used by the school workshop"
+          name: "Potable tap water used by the school workshop"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Activate only for actual measured or reconciled purpose, such as support or documented cleanup. Match parent meters and actual wastewater destinations. Distinguish any liquids brought into the workshop from water supplies."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_site
+              source_ids:
+                - poiares-2022-pap
+                - eu-pef-2021
+            ranges: []
+        - row_id: workshop_air_compressor
+          role: "Stationary electric workshop air compressor used in training"
+          name: "Stationary electric workshop air compressor used in training"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use actual equipment identification, site, external service scope and complete phases. Attribute stand-by and production electricity from matched time or end use separately unless included in a contracted air profile."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_assets
+              source_ids:
+                - poiares-2022-pap
+                - eu-pef-2021
+            ranges: []
+        - row_id: workshop_socket_wrench
+          role: "Hand-operated socket wrench used for automotive instruction"
+          name: "Hand-operated socket wrench used for automotive instruction"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Verify the actual tool and institutional use after reviewing the asset register. Attribute manufacture and replacement across its full service life and count actual disposal using a physical record."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_assets
+              source_ids:
+                - poiares-2022-pap
+                - eu-pef-2021
+            ranges: []
+        - row_id: dedicated_training_vehicle
+          role: "Passenger vehicle assigned as a dedicated teaching asset"
+          name: "Passenger vehicle assigned as a dedicated teaching asset"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use only for a verified dedicated school or host teaching asset and substantiate its prior use, transfer and training life. A customer vehicle or pictured PAP project is not a newly purchased training asset. Handle any actual refurbishment stage and reuse with matched records."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_assets
+              source_ids:
+                - poiares-jep35
+                - poiares-2022-pap
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_school_and_host
+    applies_to: "School, FCT and PAP direct and mixed activities"
+    rule: "Assign materials, tasks, physical measurements and equipment use directly to the contributing job and site whenever records allow. Link school oversight and separately delivered host supervision without counting common events twice. Separate preparation for other programmes, non-instructional host work and learner time on distinct simultaneous tasks. For the residual joint activity use a causal physical driver such as recorded staffed bay-time, affected parts, device duty or actual shared supervisory time matched to the resource."
+    source_ids:
+      - pt-portaria-235a
+      - poiares-jep35
+      - eu-pef-2021
+  - rule_id: allocate_commercial_delivery
+    applies_to: "Commercial service or externally supplied part"
+    rule: "Separate host work orders that would occur without the training and separately meter or trace extra supervised work, practise, consumables and rework caused by training. Confirm actual goods or repair services released to an external user from job acceptance, dispatch, invoicing or documented transfer, and retain the output's physical quantity and scope. Where joint operation remains, allocate the recorded physical burden to both contributors once by evidenced affected parts, metered operation or other resource-specific drivers. Document counterfactual and uncertainty where used. If the commercial and instructional claims cannot be separated, report a joint-data gap and withhold a complete normalized education result. Do not infer sale from presence of a working item or give an automatic repair credit."
+    source_ids:
+      - poiares-jep35
+      - poiares-2022-pap
+      - eu-pef-2021
+  - rule_id: trace_project_item
+    applies_to: "Projects, training asset retention and waste"
+    rule: "Record assembled, returned, reused, externally transferred, discarded and unknown fates separately. A project kept for demonstration, further learning or evaluation is not a second educational output. If documented retention creates a durable teaching asset, assign its capital-stage burden only once across the complete justified future and current uses and isolate pedagogical work completed in the original cohort. Do not burden the education system with manufacture or subsequent use of a customer-owned vehicle merely because the learner accessed it."
+    source_ids:
+      - poiares-jep35
+      - poiares-2022-pap
+      - apa-waste-streams
+      - eu-pef-2021
+  - rule_id: allocate_workshop_utility
+    applies_to: "Mixed plant and building loads"
+    rule: "Trace school and host parent and child meters separately. Assign directly metered events. For common loads use recorded simultaneous end-use duty, compressor operating profiles or pressure-zone usage, and served-area-time with observed operating states for shared light, heat or ventilation. Include all user groups, non-programme and commercial activity, closure, standby and unused capacity in closure. Allocate justified common idle load among actual beneficiaries once and disclose any separate residual."
+    source_ids:
+      - poiares-2022-pap
+      - eu-pef-2021
+  - rule_id: allocate_complete_asset_life
+    applies_to: "Relevant buildings, tools, fixtures and vehicles"
+    rule: "Screen which phases and assets are material under the chosen study method. Attribute each documented initial acquisition or contributed asset phase, relevant maintenance, material replacement or retirement once using complete useful-life asset hours, served-area-time or another matched driver. Include all other courses, host commercial tasks, earlier or later uses, appropriate transfer, standby and retirement; model actual and supported forecast drivers separately. Disclose the declared reuse convention and which capital phases supplier tools, transport or building profiles already cover."
+    source_ids:
+      - poiares-2022-pap
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: collect_school
+      process_id: "school_learning"
+      flow_role: "Eligible completed pathways and school resources"
+      record_type: "Authorized cohort timetable, learner event, attendance and school records"
+      raw_fields: "pseudonymous learner, cohort and actual subjects by component and module, planned and actual dates, attendance and assignment, transferred credits and received delivery, school resource and print issues, FCT logs and PAP personal participation, deferral, withdrawal and awards"
+      collection_method: "Link the learner and assigned school activities to real host participation and PAP records. Reconcile eligibility and non-duplicated phases including prior or deferred work. Allocate print from documented quantity and representative sheet mass as relevant."
+      unit: "item, min and kg"
+      frequency: "Per recorded learning episode, transfer and programme closure"
+      temporal_coverage: "Full three-year applicable cycle with linked earlier or deferred records"
+      site_scope: "Poiares delivery sites and associated approved host venues separately"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual records, syllabus version, joined role and date coverage, authorized participation"
+    - protocol_id: collect_school_shop
+      process_id: "school_workshop"
+      flow_role: "School training tasks, direct power and material issue"
+      record_type: "Workshop event, asset log, end-use meters and stock issue"
+      raw_fields: "module and task, learner group and actual use, bay and tool, equipment and vehicle identity and ownership, duty times, meter boundaries and loads, material identity, issue, return, retention, replacement and receipts; observed resources for any test activity"
+      collection_method: "Observe attributable use and support sessions, calibrate or reconcile electricity and stock per job, and record supporting utilities and verified fuel or emissions only if measurement or compatible activity data exist."
+      unit: "min, kWh, kg and Item(s)"
+      frequency: "Per actual workshop event and stock or meter closure"
+      temporal_coverage: "Actual delivered work, attributable equipment prep and relevant idle"
+      site_scope: "Declared school workshop and named end uses only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated activity, actual equipment ID and balances and valid measurements"
+    - protocol_id: collect_fct
+      process_id: "host_fct"
+      flow_role: "Actual supervised FCT, commercial interface and physical host or transport activity"
+      record_type: "School-host protocol, work plan, task and tutor logs, invoices and work orders, scoped meters and trip record"
+      raw_fields: "site and host, date, tutor, distinct class, supervised learner and job, approved partial simulation, allocated relevant equipment and energy or consumables, baseline commercial job and actual release and quantity, documented trip mode, legs and participants or practical travel needs"
+      collection_method: "Join assigned placement by student and date to observed work, support and FCT participation. Match charge or fuel or electricity records to task, vehicle and site where applicable. Use actual transport legs and occupancy when supplied. Separate other vocational routes and exclusively commercial work before shared attribution."
+      unit: "min, kWh, kg, Item(s) and person-km as applicable"
+      frequency: "Per site workday or task and actual placement intervals"
+      temporal_coverage: "School placement preparation through actual host and linked closure"
+      site_scope: "Each actual host or authorized alternative and separate qualifying journey"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "School agreement, signed duty and use logs, corroborated release and measured physical quantities"
+    - protocol_id: collect_pap
+      process_id: "pap_assessment"
+      flow_role: "PAP physical project contribution and assessed pathway attendance"
+      record_type: "Project and parts ledger, recorded supervisors and jury, ownership and disposition evidence"
+      raw_fields: "project ID and type, group and individual contributions, actual dates, printed or electronic submissions, monitored working time, actual equipment or shared inputs, parts weight and count, linked rework, defence and assessment records, ownership and transfer"
+      collection_method: "Match project and assessment records to actual stage and actor. Include acquired or recovered supplied material only once; match group input to actual contributors and disposition evidence to handling route. Do not count exhibits as sales."
+      unit: "min, kg and Item(s)"
+      frequency: "Per project event, stock issue, defence and close"
+      temporal_coverage: "Actual development through scheduled and observed terminal assessment and disposition"
+      site_scope: "Actual school or host project sites and jury venue"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Individual and group audit, physical stock and documented disposition"
+    - protocol_id: collect_waste
+      process_id: "material_residues"
+      flow_role: "Documented separated and mixed residues and treatment"
+      record_type: "Job stock-out or waste custody, scale, receiver and transfer manifests"
+      raw_fields: "material and class, actual condition and contaminants, source task and establishment, measured recipient quantity, retained in process, opening and closing stocks, next handover, verified operation and scope"
+      collection_method: "Reconcile chemical or article input, use, retained and discard stock without assuming linear waste yield. Trace defined source site and each transfer, including separate captured residues or any actual discharge where evidenced. Validate route under relevant study-site permits or classification rules."
+      unit: "kg and m3 when volume applies"
+      frequency: "Per outgoing and returned lot and stock take"
+      temporal_coverage: "Aligned with the actual school, host or PAP period and documented final route"
+      site_scope: "Each quantity's actual source, custody chain and recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Scale ticket, retained amount, approved handler and actual treatment evidence"
+    - protocol_id: collect_site
+      process_id: "facilities_and_assets"
+      flow_role: "Site electricity, water, and shared service boundaries"
+      record_type: "Physical meter tree and bills, intervals, rooms, allocations and end use logs"
+      raw_fields: "facility and covered meter, interval and loads, submeter exclusion, numerical utility unit, occupancy and served area and use time, machine duty and standby, loads shared between school, multiple users and host, counterpart contracted boundaries"
+      collection_method: "Reconcile bill and meter topology against actual operation and onsite supply; assign distinct direct loads and allocate remaining totals with physical drivers including all users. Separate delivered compressed air or other utilities already covered by its supplier dataset."
+      unit: "kWh, m3 and served area-time"
+      frequency: "Per relevant meter and calendar interval"
+      temporal_coverage: "Match teaching, preparation, FCT, PAP and assigned standby"
+      site_scope: "Actual distinct school, host and contracted zones"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter lineage, resource accounts and physical-use evidence"
+    - protocol_id: collect_assets
+      process_id: "facilities_and_assets"
+      flow_role: "School, PAP and host assets across their actual life"
+      record_type: "Asset and material register, procurement, operating and end-of-life data"
+      raw_fields: "asset identity, physical assembly and site, contribution and prior ownership, included stages, interim repair and replacement, actual and forecast cycles and use by all beneficiaries, held or removed equipment, transfer and end-of-life chain"
+      collection_method: "Verify technically appropriate expected complete useful life using maintenance and use history or bounded documented scenario. Assign each case phase once on the relevant driver and separate ordinary operation, host ownership and former use. Include documented asset reuse in attribution."
+      unit: "Item(s), kg, equipment-hours and area-time"
+      frequency: "Per register change, supported usage interval and review"
+      temporal_coverage: "All elapsed and documented remaining useful life"
+      site_scope: "Verified school, host, contributed or PAP assets only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Technical specification, asset register and phase coverage, actual future or disposal evidence"
+  calculation_rules:
+    - id: calculate_pathway_count
+      applies_to: "Complete actual delivery and D"
+      rule: "Reconcile initial registrations to actual starts, received school components, host participation, individual PAP, transfers, interruptions, withdrawals, deferred and independent reassessment and awards. Count only each distinct eligible learner with verified delivered school components and participation in required FCT and PAP. Credited prior modules or transfers qualify only if their actual delivered activities and relevant resource boundary are included and traced once. Otherwise report a partial pathway. Record D independently of results and awards."
+      inputs:
+        - "Linked records of school"
+        - "actual host work and individual PAP including defined exceptions"
+      output: "Verified distinct complete programme deliveries D in item"
+      source_ids:
+        - pt-portaria-235a
+        - anqep-professional-programmes
+        - poiares-jep35
+    - id: close_material_and_waste
+      applies_to: "Workshop and PAP stock balance and receiving routes"
+      rule: "Reconcile opening stock and receipts with closing stock, actual net issues, verified returns and transfers. Trace item or material-specific delivery and remained installed, reused and discarded amounts across school, host, shared projects and receiver. Track used oil, remaining oil and separately weighed oil-bearing assemblies where actually present. Convert volume or count to mass only with matched measured or documented density or article mass. Reconcile documented water use or releases by actual route. Missing amounts and unknown custody remain gaps."
+      inputs:
+        - Meter
+        - stock
+        - "measured weight and part count"
+        - "design and custody evidence"
+      output: "Physical flows for identified part, oil, water and waste routes and documented residuals"
+      source_ids:
+        - poiares-2022-pap
+        - apa-waste-streams
+        - apa-used-oils
+    - id: calculate_joint_activity
+      applies_to: "Eligible shared jobs, plant and trips"
+      rule: "Allocate documented dedicated training quantities first. For each remaining homogeneous physical pool multiply the reconciled remaining quantity by the training workload driver divided by the full matched driver for all verified beneficiaries and residual categories. Use actual work-order separation for commercial goods or repairs and reconcile all quantities. Where travel is materially procured, collect actual leg distance and passenger count for passenger-distance, or the matching native supplier basis with supported occupancy. Use the actual materials, energy, site and operating record for any indirect estimate and disclose measured or supported uncertainty."
+      inputs:
+        - "Job and site classification"
+        - "matching actual usage and total quantity"
+        - "itinerary or supplied transport"
+      output: "Reconciled eligible and other-use masses, energy, waste and travel quantities"
+      source_ids:
+        - poiares-jep35
+        - eu-pef-2021
+    - id: calculate_asset_phase_share
+      applies_to: "Capital phases matched to entire use life"
+      rule: "For each included physical equipment or facility phase multiply its actual phase exchange measure by the applicable eligible use share of full service life. Match equipment operation, area-time or equivalent causal capacity with complete historical and supported future use and explicit residual. Separate vehicles or machinery when retained as a training asset, customer vehicles or products dispatched externally. Avoid a second capital charge if a purchased service, used asset policy or prior assigned stage already covers the exchange."
+      inputs:
+        - "Actual phase inventory"
+        - "asset and lifetime use ledger across relevant users"
+      output: "Matched physically defined phase attribution and shares by role"
+      source_ids:
+        - poiares-2022-pap
+        - eu-pef-2021
+    - id: normalize_full_vet
+      applies_to: "Attributed cohort inventory and D"
+      rule: "Aggregate each physically compatible stage exchange from programme preparation through attributable closure. Include actual preparation, booked and unused shared load, supervised activities, withdrawal, incomplete delivery, assessment failures, project rework and linked repeat work when attributable to the declared cohort. Exclude independent tests or sales, and keep noneligible pathways out of D. Divide eligible exchange totals by the same verified positive whole D."
+      inputs:
+        - "Compatible fully attributed exchanges and eligible D"
+      output: "Physical exchange per verified full vocational pathway"
+      source_ids:
+        - pt-portaria-235a
+        - poiares-jep35
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: linked_teaching_and_host
+      applies_to: "Study edition and programme activity"
+      requirement: "Reconcile school times, host supervision and PAP records at learner and site level, identifying actual scope and version of approved occupations and module requirements. Publication of a cohort activity supports occurrence only. Maintain anonymized learner and customer records."
+      evidence: "Dated curriculum, placement protocol and activity/assessment records with authorized scope"
+    - id: actual_material_basis
+      applies_to: "Materials, facilities and licensed waste results"
+      requirement: "Record physical scope, supplier boundary and site- and interval-matched observations for each included exchange. Distinguish true zeroes and unknowns. Verify fuel, emissions, chemical, wastewater or commercial quantities independently whenever relevant. Regulatory classifications and historical PAP examples provide no default study value or permitted receiving facility identity."
+      evidence: "Purchase and stock logs, metering, job notes and custodian’s actual receipts"
+    - id: show_joint_use_and_lifetime
+      applies_to: "Allocation, reuse and comparison"
+      requirement: "Disclose direct observations, measured and supported estimated environmental coverage, site and period split, shared claim driver and evidence for relevant use life, maintenance and fate. Record differences between school delivery and host task arrangements and check sensitivity to defensible physical splits."
+      evidence: "Meter and beneficiary register, documented external outputs, lifetime and waste evidence"
+validation_rules:
+  - rule_id: check_vet_route_and_sites
+    applies_to: "Programme route, framework and actual venue"
+    rule: "Verify ISCED-P 354 and Poiares-specific Curso Profissional of Automotive Mechatronics, approved curriculum and actual programme boundaries in all three years. Confirm specified school workshop, host placement and PAP evidence. Reject low-level vocational, general school, other subject, post-secondary or examination-only services used as substitutes."
+    source_ids:
+      - unsd-cpc-92340
+      - cedefop-pt-354
+      - pt-portaria-235a
+      - poiares-jep35
+  - rule_id: reject_invalid_delivery_count
+    applies_to: "Complete eligible pathway count D"
+    rule: "Reject absent, zero, negative, fractional or non-finite D, unresolved duplicate deliveries or missing mandatory stage evidence. Admissions, designated capacity, approved FCT hours, visits, certificates, passing results and reported enrolment or school funding cannot replace actual complete delivery. Reconcile documented explicit exceptions and data gaps."
+    source_ids:
+      - pt-portaria-235a
+      - poiares-jep35
+      - poiares-vet-operations
+  - rule_id: reject_joint_scope_or_bad_units
+    applies_to: "Site, commerce and material attribution"
+    rule: "Reject incompatible or zero use denominators, non-finite data, shares outside zero to one, repeated assignment, unsupported treatment or unknown material joint production scope. Reconcile stock, waste, host and school burden totals and prove independent output delivery and allocated attribution where a commercial joint output is claimed. Unresolved substantial inventories require a partial result or no eligible per-pathway result."
+    source_ids:
+      - poiares-2022-pap
+      - apa-used-oils
+      - eu-pef-2021
+  - rule_id: check_equivalent_vet
+    applies_to: "Comparability and dataset re-use"
+    rule: "Compare only documented equivalent occupational provision, school and host training, compulsory placement and terminal assessment scope, version and physical reporting boundaries. Describe layout, workshop and vehicle types, shared production and actual learning periods separately. Do not compare environmental results as trade competency, performance or certification rates."
+    source_ids:
+      - unsd-cpc-92340
+      - cedefop-pt-354
+      - pt-portaria-235a
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Cohort-specific environmental inventory of the delivered Poiares upper secondary automotive vocational pathway"
+  allowed_use: "Verified Poiares programme route with comparable curriculum, actual workshop and supervised FCT and PAP, disclosed sites, commercial exclusions and resource coverage"
+  excluded_use: "Commercial repair or vehicle manufacture, unrelated upper secondary subjects, industrial vocational transitions of other levels and independent assessments"
+  required_metadata: "Cohort, sites and curriculum edition, evidence of complete delivery and attendance, School and FCT activities, PAP, actual resources and handling, commercial records, split and full-life basis"
+  required_quality_disclosure: "Activity and the physical scope, true zero and data gaps, estimation and valuation basis, commercial and lifecycle allocation and uncertainty"
+  update_trigger: "New curriculum or qualification edition, changed host or delivery model, material changes in equipment or workshops and vehicles, assessment or shared commercial boundary or treatment change"
+data_sources:
+  - id: "unsd-cpc-92340"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), June 2025, pp. 501–502"
+    used_for: "Upper secondary technical and vocational scope and adjacent subclasses"
+  - id: "cedefop-pt-354"
+    type: "official_guidance"
+    reference: "[Cedefop, Portugal VET system chart](https://www.cedefop.europa.eu/files/PT_system_chart_2023.pdf), 2023, PDF p. 1"
+    used_for: "Portuguese three-year Professional Programmes ISCED 354 versus general 344 and post-secondary CET 454"
+  - id: "pt-portaria-235a"
+    type: "official_guidance"
+    reference: "[Diário da República, Portaria n.º 235-A/2018](https://files.diariodarepublica.pt/1s/2018/08/16201/0000200017.pdf), Arts. 6–7, 16–17 and 29–30"
+    used_for: "Curriculum components, actual supervised FCT and individual assessable PAP contribution"
+  - id: "anqep-professional-programmes"
+    type: "official_guidance"
+    reference: "[ANQEP, Cursos Profissionais](https://anqep.gov.pt/np4/36.html), structure, entry and completion"
+    used_for: "Formal three-year programme, components and integrated final assessment; no actual cohort hours"
+  - id: "poiares-jep35"
+    type: "official_guidance"
+    reference: "[Agrupamento de Escolas de Vila Nova de Poiares, JEP 35](https://www.aepoiares.edu.pt/documento/1/422/jep-35-mai-jun-2025-aepoiares), 2025 May–June edition, PDF pp. 11, 16 and 40"
+    used_for: "Reported automotive PAP projects, mixed-course international FCT and separately reported completed FCT with identifiable automotive classes"
+  - id: "poiares-vet-operations"
+    type: "official_guidance"
+    reference: "[Agrupamento de Escolas de Vila Nova de Poiares, Cursos Profissionais 2024/2025](https://www.aepoiares.edu.pt/comunicacao/noticia-aviso/cursos-profissionais-2024-2025), co-financing and multi-course scope"
+    used_for: "Poiares institutional operation across distinct courses; aggregates cannot establish D"
+  - id: "poiares-2022-pap"
+    type: "official_guidance"
+    reference: "[Agrupamento de Escolas de Vila Nova de Poiares, Automotive Mechatronics PAP 2021/2022](https://www.aepoiares.edu.pt/documento/2/69/pap-leandro-pimenta-mecatronica-automovel-2021-2022), PDF pp. 5 and 46, abstract and Annex figures 37–38"
+    used_for: "Actual historical restoration and tooling example, without cohort norms, actual future asset identity or commercial disposition"
+  - id: "apa-waste-streams"
+    type: "official_guidance"
+    reference: "[Agência Portuguesa do Ambiente, Fluxos Específicos de Resíduos](https://apambiente.pt/residuos/fluxos-especificos-de-residuos), scope of separate Portuguese waste streams"
+    used_for: "Identify applicable used oils, batteries and vehicle-related categories, subject to actual origin"
+  - id: "apa-used-oils"
+    type: "official_guidance"
+    reference: "[Agência Portuguesa do Ambiente, FAQ Óleos Usados](https://apambiente.pt/sites/default/files/_Residuos/FluxosEspecificosResiduos/OU/FAQ-OU.pdf), PDF p. 9, questions 17–18"
+    used_for: "Portuguese operator responsibility for classifying and appropriately transferring used oil and workshop waste"
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, PEF Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§4.4.3, 4.4.4 and 4.5, PDF pp. 54, 59 and 87"
+    used_for: "Generic transport, conditional capital relevance and subdivision or physical allocation. No quantitative transfer."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:13730f6eded0444faec52694dda414649f3a30dbd421bdb4e5100dd38f56b68b"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6463"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6463
+          line: 59
+          column: 1
+        end:
+          offset: 10564
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A defined Poiares three-year Automotive Mechatronics cohort has a verified approved curriculum and recorded school and FCT arrangements for eligible learners. |\n| starting_condition_role | Account for attributable programme preparation, school teaching, technical practice, placement design and supervised host delivery, and PAP preparation, delivered assessment and closure. Capture relevant pre-use, idle, cancellation and repeat-work resource use by actual event. |\n| product_classification_scope | ISCED-P 354 professional upper secondary education for a declared occupational pathway as provided by the named school. PAP and FCT are curricular, including distinct vocational technical work. Disaggregate activity delivered jointly with other courses. |\n| recursive_input_rule | Use actual observed school and workplace activities and the physical boundaries of contracted instruction, technical services, transportation or waste handling. Model the host's incremental and shared training contribution once. Remove underlying operations that are already covered by a matching contracted profile. |\n| upstream_dataset_requirement | Match the actual parts, material grades, electricity by site and interval, equipment and vehicle technology, treatment and externally released product or service to their real state and process route. |\n| disclosure | Disclose school and placement site, cohorts and framework editions, valid activity and assessment coverage, FCT/PAP role, commercial and prototype disposition, actual resources, shared asset boundaries and attribution uncertainty. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `bound_school_instruction` | School subjects and workshop modules | Identify the actual three-year curriculum and supplied activity by the sociocultural, scientific and technological components. Include required printed work, school workshop preparation, supervised practice, technical feedback and measured direct and allocated workshop resources. Keep non-curricular activity and other classes separate, including sessions that use the same shop equipment. | `pt-portaria-235a`, `anqep-professional-programmes`, `poiares-vet-operations` |\n| `bound_workplace` | FCT site and learning work | Require the school-host protocol, learner work plan, actual supervision, practice and completion or interruption logs. Include documented attributable preparation, structured supervised work, feedback and support. Distinguish host business operations, guest visits, Sales and other participants, approved partial simulation and standalone work. Include material arranged transport where a matching trip and allocated purpose are confirmed. Classify approved partial simulation as a distinct school activity only when it satisfies the applicable authorization, remaining placement and recorded FCT requirements. | `pt-portaria-235a`, `poiares-jep35` |\n| `bound_assessment` | PAP project and defence | Match group and individual PAP activities to the actual curriculum and scheduled or actual defence record. Include design, construction or other project work as actually supplied, supervision, validation, assessment and attributable rework. Record individual contributions and collaboration. Distinguish test pieces, reused training assets, discarded parts and items or repair services with actual external delivery. | `pt-portaria-235a`, `poiares-jep35`, `poiares-2022-pap` |\n| `bound_physical_routes` | Workshop and waste boundaries | Use site records for actual diagnostic equipment, tools, vehicles, bench and utility loads and processing or treatment. Document any distinct moment of vehicle testing and actual power or fuel and releases if present. Collect and classify waste by actual origin, contents, custody and receiving route. Student projects and regulator stream lists do not establish fuel use, chemical disposal, workshop exhaust or permits at a study site. | `poiares-2022-pap`, `apa-waste-streams`, `apa-used-oils` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 8
+              column: 1
+            end:
+              offset: 269
+              line: 8
+              column: 73
+          text: "# Vila Nova de Poiares upper secondary automotive mechatronics programme"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6463
+              line: 59
+              column: 1
+            end:
+              offset: 6484
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29794"
+      family: "allocation"
+      span:
+        start:
+          offset: 29794
+          line: 421
+          column: 1
+        end:
+          offset: 33569
+          line: 431
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_school_and_host` | School, FCT and PAP direct and mixed activities | Assign materials, tasks, physical measurements and equipment use directly to the contributing job and site whenever records allow. Link school oversight and separately delivered host supervision without counting common events twice. Separate preparation for other programmes, non-instructional host work and learner time on distinct simultaneous tasks. For the residual joint activity use a causal physical driver such as recorded staffed bay-time, affected parts, device duty or actual shared supervisory time matched to the resource. | `pt-portaria-235a`, `poiares-jep35`, `eu-pef-2021` |\n| `allocate_commercial_delivery` | Commercial service or externally supplied part | Separate host work orders that would occur without the training and separately meter or trace extra supervised work, practise, consumables and rework caused by training. Confirm actual goods or repair services released to an external user from job acceptance, dispatch, invoicing or documented transfer, and retain the output's physical quantity and scope. Where joint operation remains, allocate the recorded physical burden to both contributors once by evidenced affected parts, metered operation or other resource-specific drivers. Document counterfactual and uncertainty where used. If the commercial and instructional claims cannot be separated, report a joint-data gap and withhold a complete normalized education result. Do not infer sale from presence of a working item or give an automatic repair credit. | `poiares-jep35`, `poiares-2022-pap`, `eu-pef-2021` |\n| `trace_project_item` | Projects, training asset retention and waste | Record assembled, returned, reused, externally transferred, discarded and unknown fates separately. A project kept for demonstration, further learning or evaluation is not a second educational output. If documented retention creates a durable teaching asset, assign its capital-stage burden only once across the complete justified future and current uses and isolate pedagogical work completed in the original cohort. Do not burden the education system with manufacture or subsequent use of a customer-owned vehicle merely because the learner accessed it. | `poiares-jep35`, `poiares-2022-pap`, `apa-waste-streams`, `eu-pef-2021` |\n| `allocate_workshop_utility` | Mixed plant and building loads | Trace school and host parent and child meters separately. Assign directly metered events. For common loads use recorded simultaneous end-use duty, compressor operating profiles or pressure-zone usage, and served-area-time with observed operating states for shared light, heat or ventilation. Include all user groups, non-programme and commercial activity, closure, standby and unused capacity in closure. Allocate justified common idle load among actual beneficiaries once and disclose any separate residual. | `poiares-2022-pap`, `eu-pef-2021` |\n| `allocate_complete_asset_life` | Relevant buildings, tools, fixtures and vehicles | Screen which phases and assets are material under the chosen study method. Attribute each documented initial acquisition or contributed asset phase, relevant maintenance, material replacement or retirement once using complete useful-life asset hours, served-area-time or another matched driver. Include all other courses, host commercial tasks, earlier or later uses, appropriate transfer, standby and retirement; model actual and supported forecast drivers separately. Disclose the declared reuse convention and which capital phases supplier tools, transport or building profiles already cover. | `poiares-2022-pap`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 8
+              column: 1
+            end:
+              offset: 269
+              line: 8
+              column: 73
+          text: "# Vila Nova de Poiares upper secondary automotive mechatronics programme"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29794
+              line: 421
+              column: 1
+            end:
+              offset: 29834
+              line: 421
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_47061"
+      family: "validation"
+      span:
+        start:
+          offset: 47061
+          line: 463
+          column: 1
+        end:
+          offset: 49226
+          line: 472
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `check_vet_route_and_sites` | Programme route, framework and actual venue | Verify ISCED-P 354 and Poiares-specific Curso Profissional of Automotive Mechatronics, approved curriculum and actual programme boundaries in all three years. Confirm specified school workshop, host placement and PAP evidence. Reject low-level vocational, general school, other subject, post-secondary or examination-only services used as substitutes. | `unsd-cpc-92340`, `cedefop-pt-354`, `pt-portaria-235a`, `poiares-jep35` |\n| `reject_invalid_delivery_count` | Complete eligible pathway count D | Reject absent, zero, negative, fractional or non-finite D, unresolved duplicate deliveries or missing mandatory stage evidence. Admissions, designated capacity, approved FCT hours, visits, certificates, passing results and reported enrolment or school funding cannot replace actual complete delivery. Reconcile documented explicit exceptions and data gaps. | `pt-portaria-235a`, `poiares-jep35`, `poiares-vet-operations` |\n| `reject_joint_scope_or_bad_units` | Site, commerce and material attribution | Reject incompatible or zero use denominators, non-finite data, shares outside zero to one, repeated assignment, unsupported treatment or unknown material joint production scope. Reconcile stock, waste, host and school burden totals and prove independent output delivery and allocated attribution where a commercial joint output is claimed. Unresolved substantial inventories require a partial result or no eligible per-pathway result. | `poiares-2022-pap`, `apa-used-oils`, `eu-pef-2021` |\n| `check_equivalent_vet` | Comparability and dataset re-use | Compare only documented equivalent occupational provision, school and host training, compulsory placement and terminal assessment scope, version and physical reporting boundaries. Describe layout, workshop and vehicle types, shared production and actual learning periods separately. Do not compare environmental results as trade competency, performance or certification rates. | `unsd-cpc-92340`, `cedefop-pt-354`, `pt-portaria-235a` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 8
+              column: 1
+            end:
+              offset: 269
+              line: 8
+              column: 73
+          text: "# Vila Nova de Poiares upper secondary automotive mechatronics programme"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 47061
+              line: 463
+              column: 1
+            end:
+              offset: 47083
+              line: 463
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "bound_school_instruction"
+      identity_kind: "explicit"
+      unit_id: "normative_6463"
+      source_span:
+        start:
+          offset: 8234
+          line: 74
+          column: 1
+        end:
+          offset: 8776
+          line: 74
+          column: 543
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "bound_workplace"
+      identity_kind: "explicit"
+      unit_id: "normative_6463"
+      source_span:
+        start:
+          offset: 8777
+          line: 75
+          column: 1
+        end:
+          offset: 9478
+          line: 75
+          column: 702
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "bound_assessment"
+      identity_kind: "explicit"
+      unit_id: "normative_6463"
+      source_span:
+        start:
+          offset: 9479
+          line: 76
+          column: 1
+        end:
+          offset: 10004
+          line: 76
+          column: 526
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "bound_physical_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_6463"
+      source_span:
+        start:
+          offset: 10005
+          line: 77
+          column: 1
+        end:
+          offset: 10562
+          line: 77
+          column: 558
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_school_and_host"
+      identity_kind: "explicit"
+      unit_id: "normative_29794"
+      source_span:
+        start:
+          offset: 29907
+          line: 425
+          column: 1
+        end:
+          offset: 30578
+          line: 425
+          column: 672
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_commercial_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_29794"
+      source_span:
+        start:
+          offset: 30579
+          line: 426
+          column: 1
+        end:
+          offset: 31531
+          line: 426
+          column: 953
+    - pointer: "/allocation_rules/2"
+      rule_id: "trace_project_item"
+      identity_kind: "explicit"
+      unit_id: "normative_29794"
+      source_span:
+        start:
+          offset: 31532
+          line: 427
+          column: 1
+        end:
+          offset: 32235
+          line: 427
+          column: 704
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_workshop_utility"
+      identity_kind: "explicit"
+      unit_id: "normative_29794"
+      source_span:
+        start:
+          offset: 32236
+          line: 428
+          column: 1
+        end:
+          offset: 32847
+          line: 428
+          column: 612
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocate_complete_asset_life"
+      identity_kind: "explicit"
+      unit_id: "normative_29794"
+      source_span:
+        start:
+          offset: 32848
+          line: 429
+          column: 1
+        end:
+          offset: 33567
+          line: 429
+          column: 720
+    - pointer: "/validation_rules/0"
+      rule_id: "check_vet_route_and_sites"
+      identity_kind: "explicit"
+      unit_id: "normative_47061"
+      source_span:
+        start:
+          offset: 47156
+          line: 467
+          column: 1
+        end:
+          offset: 47661
+          line: 467
+          column: 506
+    - pointer: "/validation_rules/1"
+      rule_id: "reject_invalid_delivery_count"
+      identity_kind: "explicit"
+      unit_id: "normative_47061"
+      source_span:
+        start:
+          offset: 47662
+          line: 468
+          column: 1
+        end:
+          offset: 48156
+          line: 468
+          column: 495
+    - pointer: "/validation_rules/2"
+      rule_id: "reject_joint_scope_or_bad_units"
+      identity_kind: "explicit"
+      unit_id: "normative_47061"
+      source_span:
+        start:
+          offset: 48157
+          line: 469
+          column: 1
+        end:
+          offset: 48726
+          line: 469
+          column: 570
+    - pointer: "/validation_rules/3"
+      rule_id: "check_equivalent_vet"
+      identity_kind: "explicit"
+      unit_id: "normative_47061"
+      source_span:
+        start:
+          offset: 48727
+          line: 470
+          column: 1
+        end:
+          offset: 49224
+          line: 470
+          column: 498
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6463"
+      source_span:
+        start:
+          offset: 6463
+          line: 59
+          column: 1
+        end:
+          offset: 6484
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6463"
+      source_span:
+        start:
+          offset: 6512
+          line: 63
+          column: 1
+        end:
+          offset: 8161
+          line: 70
+          column: 248
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29794"
+      source_span:
+        start:
+          offset: 29794
+          line: 421
+          column: 1
+        end:
+          offset: 29834
+          line: 421
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_47061"
+      source_span:
+        start:
+          offset: 47061
+          line: 463
+          column: 1
+        end:
+          offset: 47083
+          line: 463
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:13730f6eded0444faec52694dda414649f3a30dbd421bdb4e5100dd38f56b68b"
+  generated_content_sha256: "sha256:5c0d15af678fd450d6f3f70a879f70b46ff905ae22774eed56f6c6d97eb4e903"

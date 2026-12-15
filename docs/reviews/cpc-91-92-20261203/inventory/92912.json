@@ -1,0 +1,311 @@
+{
+  "code": "92912",
+  "files": {
+    "manifest.yaml": "7f0d09be13420e59513e2e07092057454c3827a79f0d439708d6e36df5e81b92",
+    "pcr.en-US.md": "9b5d0eaf53998563dc2e220bfc785081ab609df1496fa6b3c1cccdbb2bb1e2fb",
+    "pcr.zh-CN.md": "f0c60128daa47602975f1a6444bdd45a2a7505d5b885470f1860d24fa96eb513",
+    "structured.yaml": "25fef497b066945e5eb694fd3d5c95ce17bd269842352bbac081d4725e56b96f"
+  },
+  "exchanges": [
+    {
+      "process": "adult_swim_instruction",
+      "row": "delivered_adult_ymca_swim_lesson",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "attendance_and_stage",
+      "baseline_name": "Delivered YMCA adult swimming participant-lesson",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Delivered YMCA adult swimming participant-lesson",
+      "verify_with": "Branch class schedule, actual instructor report and de-identified session attendance"
+    },
+    {
+      "process": "basin_water_management",
+      "row": "pool_potable_makeup_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "basin_water_period_balance",
+      "baseline_name": "Potable water supplied for swimming-pool make-up",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable water supplied for swimming-pool make-up",
+      "verify_with": "Meter and valve operation logs, basin dimensions, water levels, treatment and sewer records",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Checks assigned volume against the actual fresh make-up meter; it does not estimate pool-to-lesson use or compare backwash against fresh use alone.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m3/m3",
+            "basis": "verified lesson share of potable make-up water exclusive of first fill and separate shower use divided by independently measured positive fresh make-up volume on the matching basin circuit and dates, free of internal recirculation. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "basin_water_management",
+      "row": "pool_potable_first_fill_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "basin_water_period_balance",
+      "baseline_name": "Potable water supplied for first fill of the pool basin",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable water supplied for first fill of the pool basin",
+      "verify_with": "Meter and valve operation logs, basin dimensions, water levels, treatment and sewer records",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Basin geometry, actual initial fill, starting stock and later replacement events are unidentified. First fill may be zero in an ordinary study interval. Obtain calibrated volume or fill meter and valve logs for start and finish; apportion a verified actual fill across same-basin served use according to declared lifetime or fill cycle."
+      }
+    },
+    {
+      "process": "basin_water_management",
+      "row": "swim_lesson_shower_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "basin_water_period_balance",
+      "baseline_name": "Potable water used for lesson-related showers",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable water used for lesson-related showers",
+      "verify_with": "Meter and valve operation logs, basin dimensions, water levels, treatment and sewer records",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Use direct fixture collection or calibrated flow meter and actual attributable use. This physical rate does not impose showers or duration per lesson.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "5",
+            "upper": "20",
+            "unit": "L/shower-minute",
+            "basis": "one observed water-on minute from a single standard shower fitting. Provisional 5–20 L/min spans low-flow to unrestricted fixtures. Apply to actual attributable flow-on times only, excluding adjacent fixtures, recirculation and water left running for cleaning.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "basin_water_management",
+      "row": "pool_filter_backwash_wastewater",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m3",
+      "collection": "basin_water_period_balance",
+      "baseline_name": "Swimming-pool filter backwash wastewater",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Swimming-pool filter backwash wastewater",
+      "verify_with": "Meter and valve operation logs, basin dimensions, water levels, treatment and sewer records",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The original provision allows this prescribed sand-filter interval or the manufacturer design rate. No assumption of installed filter type, frequency, duration or actual discharge.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "12",
+            "upper": "15",
+            "unit": "US gal/(min·ft2)",
+            "basis": "per running minute and square foot of verified sand-filter area during actual backwash under NYC Health Code §165.29(f)(1)(C), where the facility follows that band rather than the alternative manufacturer design rate. Multiply observed backwash rate, active filter area and actual duration, convert US gallons to m3 and check the discharge balance.",
+            "basis_kind": "process_output",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "nyc-bathing-health-code"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "basin_water_management",
+      "row": "lesson_shower_wastewater",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m3",
+      "collection": "basin_water_period_balance",
+      "baseline_name": "Wastewater from lesson-related showers",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Wastewater from lesson-related showers",
+      "verify_with": "Meter and valve operation logs, basin dimensions, water levels, treatment and sewer records",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Exclude mixed basin/backwash and other sanitary flows unless physically subdivided; capture other inputs before making this closed-shower balance check.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m3/m3",
+            "basis": "verified shower-only sanitary discharge from actual lesson shower use divided by positive measured shower water supplied to the matching exclusive drain catchment and interval including separately measured cold and hot streams, conditional on no extra inflow or stock release. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "thermal_and_circulation_operation",
+      "row": "measured_heat_to_swim_basin",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / MJ",
+      "collection": "pool_heat_metering",
+      "baseline_name": "Heat delivered to the swimming-pool basin",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Heat delivered to the swimming-pool basin",
+      "verify_with": "Calibrated heat meter, circuit diagram, actual flow, temperature and utility or plant readings",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Physical coefficient screen for actual clean-water instrumentation only; do not use for integrated absolute basin or lesson heat demand.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "4.12",
+            "upper": "4.21",
+            "unit": "MJ/(m3·K)",
+            "basis": "per cubic metre and kelvin for verified non-glycol clean water at about 10–45 °C. The provisional water density band 990–1000 kg/m3 times heat capacity 4.17–4.20 kJ/(kg·K), expressed in MJ, gives approximately 4.13–4.20. Use measured delivered heat, or actual loop water properties and synchronized temperature difference and flow.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "thermal_and_circulation_operation",
+      "row": "pool_recirculation_grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "pool_power_and_hall",
+      "baseline_name": "Grid electricity for the pool recirculation pump",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for the pool recirculation pump",
+      "verify_with": "Submeters, pumps records, room and HVAC meter sheets, pool maintenance reports",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Recirculation conditions and operating time, including necessary readiness, derive from actual pump records and site scope.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "eligible lesson recirculation electricity attributed to a measured basin or common pump channel divided by independently metered matched pump circuit electricity over the same actual circulation interval across all served basins and users. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "thermal_and_circulation_operation",
+      "row": "pool_hall_dehumidifier_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "pool_power_and_hall",
+      "baseline_name": "Electricity for pool hall dehumidification",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity for pool hall dehumidification",
+      "verify_with": "Submeters, pumps records, room and HVAC meter sheets, pool maintenance reports",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Without hall meter topology and controls, building HVAC may include unrelated areas, heat recovery and shared pumps. Occupancy does not predict dehumidification consumption. Match dehumidifier submeter or logged power and runtime to actual humidity control and conditioned hall, subtract measured shared heat recovery and unrelated facility loads only when distinct, allocate by verified need."
+      }
+    },
+    {
+      "process": "verified_water_treatment",
+      "row": "confirmed_sodium_hypochlorite_solution",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "treatment_material_by_lot",
+      "baseline_name": "Sodium hypochlorite solution for observed pool treatment",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Sodium hypochlorite solution for observed pool treatment",
+      "verify_with": "Actual supplier product sheet, bill, sealed lot, dosing or issue meter and inventory records"
+    },
+    {
+      "process": "pool_and_equipment_lifetimes",
+      "row": "reusable_lesson_kickboard",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "pool_asset_full_life",
+      "baseline_name": "Reusable swimming lesson kickboard",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Reusable swimming lesson kickboard",
+      "verify_with": "Verified asset/infrastructure register, specifications, usage and retirement records"
+    }
+  ]
+}

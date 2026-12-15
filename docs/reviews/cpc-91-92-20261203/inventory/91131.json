@@ -1,0 +1,453 @@
+{
+  "code": "91131",
+  "files": {
+    "manifest.yaml": "63ac7b049aa2423a4c0138d2950c9a8ac6ca96fc1f43baf29343108633833723",
+    "pcr.en-US.md": "9cd108e82e03215614cc377f21823c133db66c72fe9139115fffafd685724bf2",
+    "pcr.zh-CN.md": "4203033fa4f265285ad125eb25f8e0bd415d478b5223a239e718a3fd113d0427",
+    "structured.yaml": "ba5ab7866ea260c778285e938294fd6cf433e3cdaab345e506d056e2fbfee8b1"
+  },
+  "exchanges": [
+    {
+      "process": "regulator_support",
+      "row": "boiler_fossil_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_office",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "For qualifying onsite combustion quantify atmospheric fossil CO₂ using the attributed gas load and documented compatible factor. Add other measured or material pollutants as separate elementary exchanges. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory. Apply the named fossil CO₂ exchange for direct release to non-long-term air with no evidenced finer receiving compartment. Confirm the fuel fossil carbon share separately for a blend.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Reproduces IPCC Vol. 2 Table 2.4 lower and upper for pipeline natural gas. The number is a factor interval and depends on the matched fuel, fuel energy and operation.",
+        "ranges": [
+          {
+            "role": "uncertainty_range",
+            "lower": "54300",
+            "upper": "58300",
+            "unit": "kg/TJ",
+            "basis": "Per TJ of attributed pipeline natural gas at net calorific value for commercial and institutional stationary combustion, IPCC Energy Table 2.4. Multiply by the documented fossil-fuel energy and keep all non-fossil contributions separate. Use direct measurements or a better matched fuel-specific factor where available.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "licence_intake",
+      "row": "validated_felling_dossier",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_intake",
+      "baseline_name": "Validated linked woodland felling dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Validated linked woodland felling dossier",
+      "verify_with": "Authority intake and handover ledger"
+    },
+    {
+      "process": "woodland_assessment",
+      "row": "validated_dossier_received",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_intake",
+      "baseline_name": "Validated linked woodland felling dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Validated linked woodland felling dossier",
+      "verify_with": "Authority intake and handover ledger"
+    },
+    {
+      "process": "woodland_assessment",
+      "row": "assessed_felling_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assessment",
+      "baseline_name": "Assessed woodland felling regulatory record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Assessed woodland felling regulatory record",
+      "verify_with": "Spatial review and consultation case record"
+    },
+    {
+      "process": "licence_issue",
+      "row": "assessed_record_received",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assessment",
+      "baseline_name": "Assessed woodland felling regulatory record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Assessed woodland felling regulatory record",
+      "verify_with": "Spatial review and consultation case record"
+    },
+    {
+      "process": "licence_issue",
+      "row": "issue_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Uncoated A4 office paper",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Include office paper consumed for evidenced qualifying issue documentation, with spoiled or corrected print attributed by print job. Convert sheets using evidenced grade, size and grammage. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade.",
+      "quantity": {
+        "previous_warning": false,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "For woodland licence print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00436",
+            "upper": "0.00624",
+            "unit": "kg/sheet",
+            "basis": "For woodland licence print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "licence_issue",
+      "row": "issue_toner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Black laser-printer toner",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Black laser-printer toner",
+      "verify_with": "Print, mailing and waste records"
+    },
+    {
+      "process": "licence_issue",
+      "row": "issue_envelope",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Paper mailing envelope",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Paper mailing envelope",
+      "verify_with": "Print, mailing and waste records"
+    },
+    {
+      "process": "licence_issue",
+      "row": "issued_felling_licence",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_issue",
+      "baseline_name": "First-issued woodland tree-felling licence",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "First-issued woodland tree-felling licence",
+      "verify_with": "Authorized decision register and first delivery audit"
+    },
+    {
+      "process": "licence_issue",
+      "row": "spoiled_licence_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Waste office paper from spoiled licence printing",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Waste office paper from spoiled licence printing",
+      "verify_with": "Print, mailing and waste records",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Area times provisional grammage for spoiled licence print stock gives 4.3659–6.237 g per sheet, rounded outward. Matched stock and physical sheet counts or waste-specific weights are required.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00436",
+            "upper": "0.00624",
+            "unit": "kg/sheet",
+            "basis": "For spoiled licence print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "regulator_support",
+      "row": "visit_car_travel",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Transport performance / passenger-km",
+      "collection": "cp_visit",
+      "baseline_name": "Petrol passenger-car transport service for a site verification visit",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Petrol passenger-car transport service for a site verification visit",
+      "verify_with": "Field officer itinerary and supplier travel record",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Observed occupancy times matching leg distance gives passenger-km, with capacity and actual riders checked. Empty and noncomparable legs require separate accounting.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "1",
+            "upper": "4",
+            "unit": "passenger-km/vehicle-km",
+            "basis": "For procured petrol-car woodland verification segments, use this check only when one to four documented relevant passengers ride a conventional car for the complete measured segment. Multiply the measured vehicle distance by each actual passenger’s occupancy and apply the shared-leg attribution once. Keep empty repositioning separate and document passenger grouping and driver treatment.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "regulator_support",
+      "row": "office_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_office",
+      "baseline_name": "Grid electricity delivered to the regulator office",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity delivered to the regulator office",
+      "verify_with": "Site meter, invoice and relevant reporting boundary",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Measured residual subdivision for woodland licensing regulator office circuits with case workstation measurements. Requires same-meter and time matches. All unattributed uses remain visible. Foreground meters and the eligible output count establish the service intensity.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Use for woodland licensing regulator office circuits with case workstation measurements. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "regulator_support",
+      "row": "office_gas",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / MJ",
+      "collection": "cp_office",
+      "baseline_name": "Natural gas supplied to the regulator office for heating",
+      "searched": true,
+      "status": "open",
+      "screen": "gas",
+      "reason": "Confirm compressed pipeline delivery in m³ at supplier reference conditions. Energy and mass need matched composition, heating-value basis or density.",
+      "scope": "Natural gas supplied to the regulator office for heating",
+      "verify_with": "Site meter, invoice and relevant reporting boundary",
+      "screened_identity": "4f19ca0a-7b3b-11dd-ad8b-0800200c9a66@27.00.006",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Actual metered thermal carrier and causal share for the woodland regulator office’s metered boiler gas input on one calorific basis. No assumed heat demand, efficiency or gas-to-heat substitution.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "MJ/MJ",
+            "basis": "Divide assigned residual the woodland regulator office’s metered boiler gas input on one calorific basis by positive residual metered supply after subtracting direct assignments at the same meter and over the same delivery period. Check closure among any unrelated zones and direct gas loads, the case cohort and any unassigned residual. Keep separately supplied heat, boiler fuel and electricity in their respective pools.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "regulator_support",
+      "row": "gis_hosted_compute",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Virtual CPU service time / vCPU·h",
+      "collection": "cp_hosting",
+      "baseline_name": "Hosted virtual CPU service for regulatory GIS and case assessment",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted virtual CPU service for regulatory GIS and case assessment",
+      "verify_with": "Workload telemetry and provider system boundary declaration"
+    },
+    {
+      "process": "regulator_support",
+      "row": "gis_hosted_storage",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Storage capacity-time / GB·h",
+      "collection": "cp_hosting",
+      "baseline_name": "Hosted active block-storage service for regulatory case files",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted active block-storage service for regulatory case files",
+      "verify_with": "Workload telemetry and provider system boundary declaration"
+    },
+    {
+      "process": "regulator_support",
+      "row": "survey_gnss_receiver",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Handheld GNSS receiver for field verification",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Handheld GNSS receiver for field verification",
+      "verify_with": "Asset card, useful-life and disposal records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Check the attributed amount against the independently tracked asset or measured handover quantity for the tagged receiver actually used during woodland checks. The appropriate native unit is item/item. A complete positive compatible lifetime driver and all other uses are required.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/item",
+            "basis": "For the tagged receiver actually used during woodland checks, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via logged active survey time and positive full-life survey capability on the same basis. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "regulator_support",
+      "row": "regulator_laptop",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Laptop computer used for woodland case work",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Laptop computer used for woodland case work",
+      "verify_with": "Asset card, useful-life and disposal records",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000"
+    },
+    {
+      "process": "regulator_support",
+      "row": "regulator_office_space",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m²",
+      "collection": "cp_assets",
+      "baseline_name": "Office fit-out area for the regulatory team",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Office fit-out area for the regulatory team",
+      "verify_with": "Asset card, useful-life and disposal records"
+    },
+    {
+      "process": "regulator_support",
+      "row": "retired_office_laptop",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_assets",
+      "baseline_name": "Waste laptop routed to electronics treatment",
+      "searched": true,
+      "status": "open",
+      "screen": "e-waste",
+      "reason": "The WEEE candidate is mixed manufacturing scrap. Check the actual retired equipment class, handover mass or unit count and collector or treatment boundary.",
+      "scope": "Waste laptop routed to electronics treatment",
+      "verify_with": "Asset card, useful-life and disposal records",
+      "screened_identity": "26d0c8c6-6f1e-4fe2-8d42-32d356a3c689@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Check the attributed amount against the independently tracked asset or measured handover quantity for one documented retired woodland licensing laptop handover. The appropriate native unit is kg/kg. A complete positive compatible lifetime driver and all other uses are required.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "For one documented retired woodland licensing laptop handover, divide apportioned waste mass by positive the independently weighed net discard mass of the same unit. Allocate via matched lifetime device use including other work served by that unit. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

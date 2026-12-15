@@ -1,10 +1,1450 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91137"
-  title: "Public administrative services related to multipurpose development projects"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.public-administrative-services-related-to-multipurpose-development-projects"
+  classification_refs: "CPC 3.0 91137, narrower"
+  covered_products: "First jointly signed and issued US federal ROD adopting one coordinated configuration and operations alternative after linked public review for an existing integrated multipurpose reservoir system."
+  excluded_products: "Separate single-purpose or stand-alone permits and findings, routine operation, power and water supply, construction and repair, physical mitigation and restoration, later amendments and implementation."
+  representative_product: "One first issued joint federal ROD for an existing integrated multipurpose reservoir system."
+  production_route: "Joint docket and scoping, evidence assembly and alternatives comparison, linked public review and response, consolidation and first joint issue."
+  market_state: "Completed joint federal administrative decision with an authoritative issuance record."
+functional_unit:
+  what: "First jointly signed and issued federal decision adopting one coordinated alternative for the integrated reservoir system."
+  how_much: "1 item"
+  how_well: "Competent co-leads complete linked public review and record the same selected coordinated alternative. The document and issue record identify the signatories, decision scope and issued version."
+  how_long_or_cycle: "From documented initiation of the joint system alternatives docket through the first official issuance of the jointly signed ROD."
+  reference_flow_link: "initial_joint_rod"
+system_boundary:
+  rules:
+    - rule_id: integrated_docket
+      applies_to: "covered authority action"
+      rule: "Include formal joint scoping, coordinated development and comparison of integrated alternatives, the public review and responses, necessary interagency resolution, joint decision preparation and first issue. Require the same selected system alternative across co-lead decisions even when statutory roles differ. Independent issue of a single-sector permit or study is outside this product."
+      source_ids:
+        - unsd-cpc-3-2025
+        - joint-rod-2020
+        - federal-register-2020
+    - rule_id: actual_participation
+      applies_to: "public, Tribal and expert consultation"
+      rule: "Record actual producer-side notices, sessions, accessibility and technical support, transcripts, summary and response work. Distinguish consultation with Tribal governments from the public-comment channel and retain cross-references rather than duplicating work. Include travel or material specifically commissioned or provided by the agencies. Independently organised public participation and travel is outside the authority supply inventory. Replacements for cancelled sessions use the actual route, with evidenced residual resources accounted separately."
+      source_ids:
+        - joint-rod-2020
+        - bpa-final-eis-vol1-2020
+        - eu-pef-2021
+    - rule_id: assessment_increment
+      applies_to: "evidence and commissioned studies"
+      rule: "Include attributable analyst and expert activity, measured model execution and incremental commissioned study inputs before issue. Add actual field resources only with a task record and authority or supplier coverage. Existing basin records and modelled operating results enter as information. Keep unrelated laboratory research, routine monitoring and operation out."
+      source_ids:
+        - joint-rod-2020
+        - federal-register-2020
+        - eu-pef-2021
+    - rule_id: issuance_gate
+      applies_to: "issue, keeping records and implementation"
+      rule: "End the service at the first official joint issuance. Include document assembly, signatures and the first delivery channel. A separate later Federal Register publication of the same issued decision is corroborating evidence and adds neither an output nor later activity to the case boundary. Exclude implementation of mitigation, routine system dispatch and operations, construction, physical restoration, post-decision monitoring and distinct amendments."
+      source_ids:
+        - joint-rod-2020
+        - federal-register-2020
+boundary_abstraction:
+  declared_starting_condition: "First recorded official direction or assignment to prepare the linked joint system alternatives decision, traceable to the later decision docket."
+  starting_condition_role: "Links authority scope formation and notice preparation before other stages to one docket. Work from a previous study enters only as an attributable commissioned service or as reused information."
+  product_classification_scope: "Joint public administration of linked purposes in an integrated multipurpose reservoir system, within CPC 91137."
+  recursive_input_rule: "Match each interagency record once at the internal boundary. Model contracted activity through a disjoint matching supplier inventory or its component exchanges. Reuse past studies as decision information and count only actual incremental retrieval, analysis or commissioning for the defined docket."
+  upstream_dataset_requirement: "Link actual consulted venue, travel, digital service, office utilities, document material, and field or office equipment and waste to the relevant geography, technology, time and covered stages."
+  disclosure: "Identify docket and first issue evidence, participating authorities and contractors, consultation modes, reused studies, incremental study work, accounting periods, shared drivers and remaining gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First jointly issued federal multipurpose reservoir system Record of Decision"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "responsible co-leads and linked system scope"
+    - "multiple system purposes and selected alternative identity"
+    - "decision docket and linked review versions"
+    - "joint signatures with official first issue date and evidence"
+    - "documented participation modes and agency or supplier coverage"
+    - "linked work windows with treatment of incomplete dockets and shared users"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_joint_issue
+    applies_to: "reference flow"
+    required_property_ref:
+      name: "First completed joint decision count"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one ROD by authoritative joint docket, system scope and decision lineage. All signatories, evaluated alternatives, facility components, annexes, copied versions, and a later parallel publication of the same decision count zero additional units. Confirm both joint signature and first issue using cp_issue."
+  - id: separate_evidence_units
+    applies_to: "underlying studies and participation"
+    required_property_ref:
+      name: "Quantity for physical exchange actually incurred"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Preserve the source basis for travel, materials, agency or provider power and computing. Modelled flows, power generation estimates and hydrological observations used in analysis are not foreground flows for this administrative service. Counts of facilities, purposes, meetings, comments and documents do not replace the delivered-output divisor."
+  - id: normalize_docket
+    applies_to: "administrative operating and capital inventory"
+    required_property_ref:
+      name: "Attributed exchange quantity and first issue count"
+      uuid: ""
+    required_unit: "row unit per item"
+    rule: "Reconcile active, closed and carried-forward workload across the issue cohort and original activity periods. Attribute each resource once on a compatible basis, then divide by the positive number of evidenced eligible first issues."
+process_map:
+  - id: docket_scope
+    name: "Open and scope a coordinated docket"
+    inclusion: "required"
+    inclusion_condition: "Traceable joint system assignment"
+    role: "Link the integrated purposes, shared agency roles and start of the alternatives review"
+    quantitative_reference: "One linked scoped system docket"
+  - id: consultation
+    name: "Scoping participation, linked review and response"
+    inclusion: "required"
+    inclusion_condition: "Actual hosted or commissioned activity in the joint review"
+    role: "Record consultations and responses across actual modes and distinct governance channels"
+    quantitative_reference: "One linked reviewed participation record for each qualifying docket"
+  - id: technical_review
+    name: "Joint alternatives analysis and technical review"
+    inclusion: "required"
+    inclusion_condition: "Study and review work used by the joint system decision"
+    role: "Reconcile agency and commissioned review, incremental simulation and any attributable field or measurement work"
+    quantitative_reference: "One linked integrated technical assessment record"
+  - id: joint_issuance
+    name: "Consolidation, signature and first official issue"
+    inclusion: "required"
+    inclusion_condition: "Linked public review and joint adoption completed"
+    role: "Match the signed decision to its first authoritative issue and record the publication crosswalk"
+    quantitative_reference: "One first issued jointly signed ROD"
+  - id: shared_support
+    name: "Shared administration and asset support"
+    inclusion: "required"
+    inclusion_condition: "Physical working resources documented within the case and provider scopes"
+    role: "Apportion actual physical resources and relevant capital across users and disjoint periods"
+    quantitative_reference: "Resources allocated per first joint issue"
+process_inventory:
+  - id: docket_scope
+    label: "Open and scope a coordinated docket"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: scoped_docket
+          role: "Linked joint system alternatives docket"
+          name: "Linked joint system alternatives docket"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Maintain the scoping decisions, roles and original work periods under one case lineage. Match subsequent internal use by docket key and charge no market inventory to internal copies."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_docket per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_docket
+              source_ids:
+                - joint-rod-2020
+                - bpa-final-eis-vol1-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: consultation
+    label: "Scoping participation, linked review and response"
+    inputs:
+      product:
+        - row_id: scoped_docket_consultation
+          role: "Linked joint system alternatives docket"
+          name: "Linked joint system alternatives docket"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Link the internal dossier to actual scoping, public and intergovernmental sessions without recording an external exchange. Match the case cross-reference to technical analysis."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_docket per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_docket
+              source_ids:
+                - joint-rod-2020
+                - bpa-final-eis-vol1-2020
+            ranges: []
+        - row_id: hosted_meeting_venue
+          role: "Conference room provision service"
+          name: "Conference room provision service"
+          flow_type: "product"
+          property_unit: "Occupied floor-area time / m²·h"
+          description: "Use only recorded physical use of a purchased meeting room and a profile matched to the occupied area and time. If premises utilities are included in that profile, exclude them from separate venue utility amounts."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_session per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_session
+              source_ids:
+                - bpa-final-eis-vol1-2020
+                - eu-pef-2021
+            ranges: []
+        - row_id: hosted_telephone_audio
+          role: "Teleconference voice connection service"
+          name: "Teleconference voice connection service"
+          flow_type: "product"
+          property_unit: "Participant connection time / participant-minute"
+          description: "Use actual connection records with a matching service scope for phone-in meetings. Separate telecommunications from transcript preparation and any shared venue. Avoid adding an excluded in-person route for a replacement session."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_session per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_session
+              source_ids:
+                - bpa-final-eis-vol1-2020
+                - itu-l1410-2024
+            ranges: []
+        - row_id: case_webinar_data
+          role: "Data transmission through fixed broadband access"
+          name: "Data transmission through fixed broadband access"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Trace actual webinar, public posting and permitted digital-session data within the agency service. Count overlapping provider network coverage once."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_session per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_session
+              source_ids:
+                - bpa-final-eis-vol1-2020
+                - itu-l1410-2024
+            ranges: []
+        - row_id: session_passenger_car
+          role: "Passenger transport by petrol passenger car"
+          name: "Passenger transport by petrol passenger car"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "Record actual producer-side or commissioned travel matching this mode and occupancy. Apply the shared-leg driver to other beneficiaries before the docket share. Travel by an agency-operated fleet is represented once on its actual vehicle or fuel basis."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_access per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_access
+              source_ids:
+                - bpa-final-eis-vol1-2020
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "4"
+                unit: "passenger-km/vehicle-km"
+                basis: "For occupied procured consultation-trip segments, use this check only when one to four documented relevant passengers ride a conventional car for the complete measured segment. Multiply the measured vehicle distance by each actual passenger’s occupancy and apply the shared-leg attribution once. Keep empty repositioning separate and document passenger grouping and driver treatment."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: session_intercity_rail
+          role: "Passenger transport by intercity rail"
+          name: "Passenger transport by intercity rail"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "Use only documented case-related travel in this mode. Attribute actual outbound and return movements using an inventory matching traction technology and service coverage."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_access per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_access
+              source_ids:
+                - bpa-final-eis-vol1-2020
+                - eu-pef-2021
+            ranges: []
+        - row_id: notice_postal_delivery
+          role: "Domestic letter-post delivery service"
+          name: "Domestic letter-post delivery service"
+          flow_type: "product"
+          property_unit: "Dispatch count / item"
+          description: "If the authority posted notices, match actual dispatches to the provider weight band and service boundary. Remove duplicate sorting or transport from other records and do not equate notice volume with decision output."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_session per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_session
+              source_ids:
+                - bpa-final-eis-vol1-2020
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: consultation_record
+          role: "Resolved consultation input record"
+          name: "Resolved consultation input record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Link received comments, Tribal consultation, reviewed summaries and authorised responses by their respective records to the final joint dossier. Do not equate counts of comments, calls or responses with completed product quantity."
+          amount:
+            expression: "Use cp_session to match the docket, record type and final version ID. For each eligible docket, transfer out one matched final record (1 item). Reconcile under validate_internal_transfers."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_session
+              source_ids:
+                - joint-rod-2020
+                - bpa-final-eis-vol1-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: technical_review
+    label: "Joint alternatives analysis and technical review"
+    inputs:
+      product:
+        - row_id: study_hosted_compute
+          role: "Hosted virtual compute service"
+          name: "Hosted virtual compute service"
+          flow_type: "product"
+          property_unit: "Compute use / vCPU·h"
+          description: "Use actual job time or matching compute allocation for new and rerun analyses attributable to the docket. Model either a disjoint supplier profile or separate electricity and capital resources, with no duplicate computing effort."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_analysis per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis
+              source_ids:
+                - joint-rod-2020
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "vCPU·h/(vCPU·h)"
+                basis: "For documented in-scope reservoir decision analysis and reruns, divide attributable provider-reported vCPU·h by the positive total vCPU·h reported for the same account, metric and complete billing interval. Independently trace job identifiers, reruns and other billed workloads. A provisioned reservation, cluster core-hour or differently normalized provider metric requires a separate ledger. Count a bundled hosting profile once."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: new_study_passenger_car
+          role: "Passenger transport by petrol passenger car"
+          name: "Passenger transport by petrol passenger car"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "Use only documented additional study trips in this transport mode. Keep any trip already booked to consultation or included in a study provider inventory out of this exchange."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_analysis per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis
+              source_ids:
+                - joint-rod-2020
+                - eu-pef-2021
+            ranges: []
+        - row_id: study_sampling_bottle
+          role: "High-density polyethylene sampling bottle"
+          name: "High-density polyethylene sampling bottle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional material flow for an attributable newly commissioned field activity, if this specific item is actually used. Obtain mass and retained or discarded fate from supplier or issue records. No use can be inferred from a scenario or technical appendix."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_analysis per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis
+              source_ids:
+                - joint-rod-2020
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: coordinated_study_record
+          role: "Reviewed integrated alternatives assessment record"
+          name: "Reviewed integrated alternatives assessment record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Match reviewed technical and scientific assessments for the integrated system to the decision docket. Internal drafts and separate agency analyses do not count as RODs."
+          amount:
+            expression: "Use cp_analysis to match the docket, record type and final version ID. For each eligible docket, transfer out one matched final record (1 item). Reconcile under validate_internal_transfers."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis
+              source_ids:
+                - joint-rod-2020
+                - federal-register-2020
+            ranges: []
+      waste:
+        - row_id: discarded_sampling_bottle
+          role: "Discarded high-density polyethylene sampling bottle"
+          name: "Discarded high-density polyethylene sampling bottle"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If used in a documented direct field task, report the actual discarded mass and treatment classification. Keep bottles held in stock or returned for reuse out of the waste output."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_analysis per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis
+              source_ids:
+                - joint-rod-2020
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "For dry empty HDPE sampling bottles with no added material and unchanged container scope, compare discarded net bottle mass with positive issued net bottle mass for the same direct field task. Reconcile unused, reused, retained and missing stock. Remove any separately treated sample contents, caps outside the original stock scope and transport tare."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      elementary:
+        []
+  - id: joint_issuance
+    label: "Consolidation, signature and first official issue"
+    inputs:
+      product:
+        - row_id: consultation_record_input
+          role: "Resolved consultation input record"
+          name: "Resolved consultation input record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Match the docket's documented public review and other recorded consultation to the selected issued dossier without adding separate preparation again."
+          amount:
+            expression: "Use cp_session to match the docket, record type and final version ID. For each eligible docket, receive one matched final record (1 item). Reconcile under validate_internal_transfers."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_session
+              source_ids:
+                - joint-rod-2020
+                - bpa-final-eis-vol1-2020
+            ranges: []
+        - row_id: agreed_study_input
+          role: "Reviewed integrated alternatives assessment record"
+          name: "Reviewed integrated alternatives assessment record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Carry forward the reviewed study record across the internal boundary for this docket. Count no external reuse or second upstream charge."
+          amount:
+            expression: "Use cp_analysis to match the docket, record type and final version ID. For each eligible docket, receive one matched final record (1 item). Reconcile under validate_internal_transfers."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis
+              source_ids:
+                - joint-rod-2020
+                - federal-register-2020
+            ranges: []
+        - row_id: rod_report_paper
+          role: "Uncoated office printing paper"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Include attributable paper actually used for authorised issue. Use direct weighing or calculate mass from the physical sheet counts by size and grammage under cp_media. Record issued and discarded sheets separately. Only actually discarded sheets enter the producer waste amount. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - bpa-final-eis-vol1-2020
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For first joint-decision issue prints only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: rod_print_toner
+          role: "Black printer toner"
+          name: "Black printer toner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual printer or provider material records when this toner is used and absent from a complete outsourced print profile."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: first_issue_data_transfer
+          role: "Data transmission through fixed broadband access"
+          name: "Data transmission through fixed broadband access"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Trace actual measured data transfer for first official issuance. Reconcile its separate issue-stage workload with consultation-stage network use and deduplicate any complete supplier profile."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_issue per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_issue
+              source_ids:
+                - joint-rod-2020
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: initial_joint_rod
+          role: "First jointly issued federal multipurpose reservoir system Record of Decision"
+          name: "First jointly issued federal multipurpose reservoir system Record of Decision"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "This is the qualifying jointly signed decision first officially issued on its case record. Count the same administrative decision once across authorised copies and formats."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_issue
+              source_ids:
+                - joint-rod-2020
+                - federal-register-2020
+            ranges: []
+      waste:
+        - row_id: rod_discarded_paper
+          role: "Discarded uncoated office printing paper"
+          name: "Discarded uncoated office printing paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use the actual discarded mass from document preparation and first issue, supported by the defined waste pool and treatment destination."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For discarded joint-decision print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      elementary:
+        []
+  - id: shared_support
+    label: "Shared administration and asset support"
+    inputs:
+      product:
+        - row_id: office_grid_power
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Allocate actual agency office and meeting energy only within the matching meter or estate boundary. Distinguish use during administration from system electricity and separately metered hosted services."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_office per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Use for agency office and meeting circuits attributable to the joint decision. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: estate_mains_water
+          role: "Potable mains water"
+          name: "Potable mains water"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Trace the attributable administrative site quantity from a matching pool. Reservoir storage, managed supply and river flow quantities are outside the inventory."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_office per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.0045"
+                upper: "0.012"
+                unit: "m³/visit"
+                basis: "For observed uses of a conventional plumbed washroom in administrative estate premises outside the managed reservoir, assume one 4–9 L flush plus one 0.5–3 L handwash. Multiply by attributed fixture-use counts. Measure actual flush and basin draw and account for clean-up, drinking and other loads separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: analysis_workstation
+          role: "Office workstation computer"
+          name: "Office workstation computer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Allocate the manufacture and applicable maintenance of equipment actually employed with matched full-life use of all dockets and other users. Exclude server equipment already covered by purchased hosting."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: joint_office_area
+          role: "Constructed administrative office floor area"
+          name: "Constructed administrative office floor area"
+          flow_type: "product"
+          property_unit: "Area / m²"
+          description: "Allocate relevant administrative and meeting premises over recorded lifetime use. Dam structures and unused baseline facilities do not enter this asset pool. Remove any matching venue infrastructure already contained in a paid profile."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: estate_sanitary_wastewater
+          role: "Sanitary wastewater sent to municipal treatment"
+          name: "Untreated municipal wastewater influent"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "41eb8873-6852-40fe-8b5d-b792fe4d4754"
+          property_unit: "Volume / m³"
+          description: "Match office water discharge and treatment to the same administrative site and period. Use actual wastewater quantity or a documented balance that reconciles losses and separately treated streams. Use the listed exchange for untreated municipal wastewater at the receiving plant inlet, where that volume and the office discharge can be reconciled. Verify the receiving route, attribute the inlet quantity to the office and count conveyance and treatment once."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_office per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "For the administrative estate outside the reservoir system, divide measured sewer flow by positive total liquid input plus documented net storage depletion. Match site, time, physical allocation scope and volumetric conditions. Include all contributing mains and other liquid inputs, and reconcile other outlets, losses and metering uncertainty. At a treatment inlet use only the reconciled site-attributable volume. If the balance cannot close, use individual discharge records."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: retired_analysis_workstation
+          role: "Discarded office workstation computer"
+          name: "Discarded office workstation computer"
+          flow_type: "waste"
+          property_unit: "Count / item"
+          description: "Reconcile retirement records for agency analysis workstations with receiving records for the same asset ID or traceable cohort of matching devices. Distinguish discarded equipment from units still in use, transferred for continued use or accepted for reuse. Use this count-based exchange only where the verified receiving treatment measures matching devices and treatment scope per item. For mass-native treatment, use a matching kg waste exchange. Use the net received kg on the receiver’s scale ticket for the same device or cohort. If the ticket records gross mass, subtract packaging and container tare. Account separately for removed accessories or components sent to a different treatment, deducting their mass from this exchange only if it was included in the received weight. A documented prospective scenario may estimate net kg using a mass specification for the matching configuration and handover scope. Label the result as estimated. Apply the existing lifetime-use driver once to the matching treatment burden. Model the treatment separately only when the acquisition or asset profile excludes it. Record the exchange as unresolved if the receiving route, unit or quantity lacks evidence."
+          amount:
+            expression: "Use verified discarded items for matched per-device treatment. Apply the existing lifetime driver and report per reference flow. For mass-native treatment, link the corresponding kg waste exchange using net received mass of the same device or cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Use only when the receiver measures matching agency analysis workstations and treatment scope per item. Divide attributable item-equivalents by the positive discarded item count accepted by the receiver for the same asset ID or cohort. Use the existing lifetime-use driver and reconcile other uses and the residual. Exclude equipment still in use, transferred for continued use or accepted for reuse from the discarded count. Reconcile mass-native treatment on net received kg for the matched device or cohort."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_joint
+    applies_to: "authority, workshop, vendor and cooperating body"
+    rule: "Subdivide direct and separately metered work to the actual docket and stage before sharing. Deduplicate the underlying invoice, employee trip, model job, transcript or signature across co-lead records. A contractor or coordinating agency charge does not add a second physical inventory for the same task."
+    source_ids:
+      - joint-rod-2020
+      - eu-pef-2021
+  - rule_id: joint_pool_share
+    applies_to: "venues, transport, processing and shared estate"
+    rule: "For each resource pool allocate Q × x / X, where x is compatible use for this docket and X is the positive total for all matching beneficiaries in the same measured units and period. If X is zero or remains unverified, retain the measured pool and report the allocation gap. Use venue area and occupancy time, actual participant or vehicle use, machine time or matching end-use measurements as relevant. Retain unrelated, abandoned and still-open users. Reconcile idle, unassigned and shared work with all assigned shares. No division by stakeholder count, number of agencies or project cost as a default proxy."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: contracted_study_share
+    applies_to: "shared baseline review and incremental commissioned evidence"
+    rule: "Tag studies and compute jobs to their documented tasks. Attribute commissioning, changes or new runs and surveys only for work actually needed by the linked docket. Split multi-docket work by measured tasks or independently supportable workload drivers. Reused observations and simulated system energy and water quantities do not enter the physical inventory."
+    source_ids:
+      - joint-rod-2020
+      - eu-pef-2021
+  - rule_id: assets_over_life
+    applies_to: "computers, meeting systems, office and venue infrastructure"
+    rule: "Attribute relevant manufacture, maintenance, replacement and end-of-life exchanges using compatible shares of complete asset-life use. Include other roles, dockets and unassigned capacity in the same lifetime ledger. Reconcile operating electricity and disposal to avoid a second entry where a capital or supplier profile already contains them."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: cohort_bridge
+    applies_to: "first issue cohort and incomplete work"
+    rule: "Reconcile start-of-period open dockets plus newly started cases against jointly issued, closed without issue and end-of-period open dockets. Link work spanning periods to its own case. For non-output work, retain its own ledger and include an attributable share in a closed service cohort only when it belongs to that cohort and is absent from other accounts. Output eligibility never filters a shared resource denominator. If the eligible output count is zero, report quantities and withhold a unit result."
+    source_ids:
+      - joint-rod-2020
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_docket
+      process_id: "docket_scope"
+      flow_role: "System scope and workload lineage"
+      record_type: "Authority case register"
+      raw_fields: "docket, co-leads, mandate and date, project boundary, integrated purposes, scoping and review dates, status, periods and version links"
+      collection_method: "Trace each original directive to the linked docket and map approaching, incomplete, closed and first-issued pathways. Reconcile activity to docket status in each period without counting co-lead records twice."
+      unit: "item by case"
+      frequency: "Each assignment and change"
+      temporal_coverage: "Initial assignment through cohort reconciliation"
+      site_scope: "Joint authority and in-scope cooperating providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated mandate, scope notices and linked agency case ledger"
+    - protocol_id: cp_session
+      process_id: "consultation"
+      flow_role: "Actual consultation and review resources and internal consultation handoff"
+      record_type: "Session minutes and supporting vendor ledger and docket transfer register"
+      raw_fields: "session ID and mode, actual occurrence and duration, data and connection records, notice dispatch and weight band, occupied area, participants commissioned by providers, minutes and transcript, other users, docket key, record type, final version ID, sending and receiving processes, counts confirmed by each side"
+      collection_method: "Link actual notice and review channels to assigned case tasks. Distinguish public consultation, Tribal consultation, remote substitution and cancelled in-person meeting. Include only evidenced actual provider resources. Use disjoint venue and access quantities with all beneficiaries retained. Match the single final consultation record per docket and reconcile the counts sent and received."
+      unit: "m²·h, participant-minute, GB or dispatched item, plus item for internal transfers"
+      frequency: "Each consultation task or session and each internal handoff"
+      temporal_coverage: "From scoping through linked review and response"
+      site_scope: "Agency and contracted facilitation, venue and data serving the docket"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Minutes, connection and hosting records, transcript receipt, venue/notice log and final handoff acknowledged by both processes"
+    - protocol_id: cp_access
+      process_id: "consultation"
+      flow_role: "Agency and commissioned travel"
+      record_type: "Recorded trip or transport invoice"
+      raw_fields: "case, event, origin and destination, mode, actual route, distance, passengers, vehicle use, other purposes and provider boundary"
+      collection_method: "Reconcile actual direct or pooled round trips from records. Match purchase to the passenger basis and use vehicle distance or actual operation for agency-owned travel. Retain all users of combined trips, and exclude independently organised travel."
+      unit: "passenger-km, vehicle-km or measured fuel unit"
+      frequency: "Each actual leg"
+      temporal_coverage: "Preparatory and joint review activities before first issue"
+      site_scope: "Agency, provider and eligible sponsored travel"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Travel records, provider agreement and physical pooling evidence"
+    - protocol_id: cp_analysis
+      process_id: "technical_review"
+      flow_role: "Incremental analysis and witnessed study exchanges and internal integrated assessment handoff"
+      record_type: "Work package, processor and procurement records and docket transfer register"
+      raw_fields: "docket and work order, review version, job run ID, job resource, attributable visit or material, equipment already included, purpose and other users, docket key, record type, final version ID, sending and receiving processes, counts confirmed by each side"
+      collection_method: "Separate new or changed study activity from background records and baseline operating programmes. Reconcile partner-run and contractor workloads with actual datasets and supported study materials and waste. Audit shared usage to prevent duplicate resources. Match the single final integrated assessment record per docket and reconcile the counts sent and received."
+      unit: "vCPU·h, passenger-km, kg or actual supplier unit, plus item for internal transfers"
+      frequency: "Each work package, new run, trip or material movement and each internal handoff"
+      temporal_coverage: "From assignment through joint agreement and issue"
+      site_scope: "Competent agencies and separately evidenced commissioned work"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Job logs, scoped provider data and actual physical measurements and final handoff acknowledged by both processes"
+    - protocol_id: cp_issue
+      process_id: "joint_issuance"
+      flow_role: "Joint decision record and first release"
+      record_type: "Signed decision and authority issue register"
+      raw_fields: "docket, share of decision authority, signatures and dates, linked review version, joint alternative ID, first issue date and channel, actual issue-stage data transfer, publication crosswalk"
+      collection_method: "Confirm first documented authoritative issue of the jointly signed decision for one system alternative. Match independent public record or notice for corroboration without repeating the issued output."
+      unit: "item or GB"
+      frequency: "Each decision and any copy/status change"
+      temporal_coverage: "Linked completion of review to first official issue"
+      site_scope: "Co-leads and actual first release channel"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed ROD, official issuance date and citation or independent docket notice"
+    - protocol_id: cp_media
+      process_id: "joint_issuance"
+      flow_role: "Physical issue materials and waste"
+      record_type: "Material issue and disposal reconciliation"
+      raw_fields: "report or notice ID, paper size or sheet dimensions, actual sheet counts and grammage by stock or directly weighed mass, print mode and pages per side where needed, toner, opening and closing stock, recipients, discarded sheets and treatment"
+      collection_method: "Weigh the paper directly or sum physical sheet count × area per sheet (m²) × grammage (g/m²) for each stock and divide by 1,000 to obtain kg. If only document page counts are available, use print job records for single- or double-sided printing, pages per side and number of copies, and account for blank sheets, reprints and spoiled sheets to reconstruct physical sheet counts. If the physical count cannot be verified, weigh the paper or record a data gap. Reconcile stock, actual use, document transfer and disposal. Record discarded sheets separately from issued and unused sheets and remove material or treatment already covered in a supplier profile."
+      unit: "kg"
+      frequency: "Each batch, issue or account period"
+      temporal_coverage: "Preparation and first issue"
+      site_scope: "Authority and contracted print/distribution inventory"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Purchase or print job records, direct weighing or sheet count, dimensions and grammage evidence, waste records"
+    - protocol_id: cp_office
+      process_id: "shared_support"
+      flow_role: "Common administrative operating resources"
+      record_type: "Meters, digital provider and occupancy ledgers"
+      raw_fields: "meter, site and provider, scope, unit, actual activity window, total use, eligible and other users, idle and omitted loads"
+      collection_method: "Use documented resource-specific drivers over the matching period and unit. Keep all consuming uses in shared scope. Separate dam and reservoir operation and other unrelated loads from actual administrative work."
+      unit: "kWh, m³ or applicable raw physical unit"
+      frequency: "Each metered or provider period"
+      temporal_coverage: "Case-attributable window by physical resource"
+      site_scope: "Agency offices and matching venues or hosting scopes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Metered utility and service responses, occupied-space evidence and reconciled shares"
+    - protocol_id: cp_assets
+      process_id: "shared_support"
+      flow_role: "Administrative and review assets"
+      record_type: "Capital lifetime inventory and disposal ledger"
+      raw_fields: "asset ID, type and unit, service life, case use, all life uses, basis, maintenance, replacements, disposal and existing profile stages, device- or cohort-level retirement and discard count, continued use, reuse or transfer, receiver and treatment scope, native treatment unit, scale ticket and tare, separately treated accessories or components, and scenario mass specification"
+      collection_method: "Match actual relevant lifecycle activity and classify matched legacy boundaries. Reconcile case, other uses and unassigned capacity within one life. Represent included disposal and use energy once. Match the asset or cohort to receiving evidence and distinguish discard from transfer or reuse. Verify the receiver’s unit. For mass-native treatment obtain net received kg. Deduct tare when deriving net kg from gross weight. Adjust for separately treated accessories or components only if their mass was included in the received weight. In a documented prospective scenario, use a mass specification of matching configuration and handover scope and identify the estimate. Apply the existing life driver once and check acquisition or capital coverage. Track unsupported routes, units or quantities as unresolved."
+      unit: "item, m² or applicable asset physical unit, or net received kg for matching mass-native treatment"
+      frequency: "Each recorded use and replacement period"
+      temporal_coverage: "Asset life reconciled to docket-period activity"
+      site_scope: "Authority and disjoint supplier estate, ICT and equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset records, matched lifecycle profile, life and resource ledger and retirement record, matching receiver ticket and native unit, net and tare weights or matched device mass specification for the documented scenario"
+  calculation_rules:
+    - id: distinct_joint_rod
+      applies_to: "initial_joint_rod"
+      rule: "N counts distinct eligible dockets with verified joint signature, linked review completion and first official issue. Later publication and duplicate formats count zero additional units."
+      inputs:
+        - cp_docket
+        - cp_issue
+      output: "Eligible first issues N"
+      source_ids:
+        - joint-rod-2020
+        - federal-register-2020
+    - id: observed_mode_share
+      applies_to: "direct and shared consultation"
+      rule: "Use observed modality per session. Match case support resources to the actual session and disjoint supplier boundary. If several dockets use the same resource, multiply the metered quantity by the compatible case-use share of the full pool."
+      inputs:
+        - cp_session
+        - cp_access
+      output: "Consultation exchanges by docket and mode"
+      source_ids:
+        - bpa-final-eis-vol1-2020
+        - eu-pef-2021
+    - id: actual_study_resources
+      applies_to: "commissioned and modelled study support"
+      rule: "Allocate only measured incremental job or study resource use, with version tagging and all users in the relevant pool. Exclude duplicate model, operator and contractor accounts."
+      inputs:
+        - cp_analysis
+        - cp_office
+      output: "Incremental attributable study exchanges"
+      source_ids:
+        - joint-rod-2020
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: material_and_assets
+      applies_to: "issue material and enduring equipment"
+      rule: "Reconcile owned material receipts and beginning stocks with end stocks, issued material and documented discarded material. Allocate lasting equipment by supported case use over all compatible lifetime use. Trace manufacture, maintenance and treatment without double counting."
+      inputs:
+        - cp_media
+        - cp_assets
+      output: "Reconciled materials and capital exchanges"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: cohort_inventory
+      applies_to: "non-reference exchanges"
+      rule: "Reconcile the direct and allocated quantities for each matched physical exchange at case and resource pool level. Divide its closed-cohort attributable total once by positive N."
+      inputs:
+        - cp_docket
+        - cp_issue
+        - observed_mode_share
+        - actual_study_resources
+        - material_and_assets
+      output: "Each exchange quantity per reference flow"
+      source_ids:
+        - joint-rod-2020
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: signed_issue
+      applies_to: "eligibility"
+      requirement: "Match decision and linked review editions to a dated jointly signed first issuance for the same coordinated system alternative. Note any independent later publishing or implementation."
+      evidence: "Signed ROD and authoritative docket identifier and issue register."
+    - id: real_modalities
+      applies_to: "consultation"
+      requirement: "Reconstruct held events and notice channels. Keep scheduled, cancelled, substituted, in-person and actual remote services distinct. Record provenance for actual specialist, contractor and agency support."
+      evidence: "Event minutes, booking and cancellation records, supplier activity and transmission records."
+    - id: scoped_data
+      applies_to: "studies and system operations"
+      requirement: "Distinguish actual analytical inputs from simulated outcomes and baseline monitoring. Identify commissioned provider, incremental task and actual resource basis."
+      evidence: "Study statement of work or job log, time and boundary match and measurement record."
+    - id: all_users
+      applies_to: "case and lifetime pools"
+      requirement: "Require coverage of the co-lead, specialist, vendor and common estate, full denominator user set and cross-period reconciliation. Disclose unmatched or materially ambiguous quantities."
+      evidence: "Docket links, cost and activity registers, metered pools and asset use records."
+validation_rules:
+  - rule_id: validate_first_issue
+    applies_to: "reference flow"
+    rule: "Require one ROD for the same eligible docket and system, signatures of participating decision authorities and recorded first issuance. Do not substitute a Final EIS, press notice or later publication as the completed output."
+    source_ids:
+      - joint-rod-2020
+      - federal-register-2020
+  - rule_id: validate_identifiable_scope
+    applies_to: "study and consultation"
+    rule: "Confirm actual attendance or supported remote modality, incremental field and computing activity and unique provider coverage. Refuse routine generation, water flow, unrelated restoration or estimated study inputs derived from system operation metrics. Preserve observed zero separately from unresolved."
+    source_ids:
+      - joint-rod-2020
+      - bpa-final-eis-vol1-2020
+      - eu-pef-2021
+  - rule_id: validate_internal_transfers
+    applies_to: "internal consultation and integrated assessment records"
+    rule: "Require one final record of each type per eligible docket. Pair one output with one input by docket key, record type and final version ID. Stop on a missing, duplicate or mismatched transfer. For N eligible dockets, each type has N outputs and N inputs. Divide each side by N once to obtain one item per reference flow and cancel the pair at the internal boundary. Meetings, notices, computing jobs and drafts add no items. Retain actual resource use without adding an external product or a second upstream burden."
+    source_ids:
+      - joint-rod-2020
+      - bpa-final-eis-vol1-2020
+      - eu-pef-2021
+  - rule_id: validate_denominators
+    applies_to: "allocation and data usability"
+    rule: "Check compatible resource coverage, cohort status, full shared users, reconciled assets and nonzero reference count. Resolve flow identities before validated dataset use. Document material exclusions, temporal comparison boundaries and remaining uncertainty."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use the inventory per first joint issue as an administrative input in a study of an integrated multipurpose reservoir decision process with matched public-review and agency boundaries."
+  allowed_use: "A comparable administrative decision process with matching public-review and system-integration scope, disclosed cohort and harmonized stage coverage."
+  excluded_use: "Current legal status determination, energy and water supply, dam work, ecosystem-restoration effects, post-decision monitoring or general CPC subclass average."
+  required_metadata: "Section 3 qualifiers plus docket lineage, cross-agency and supplier coverage, studied periods and physical drivers."
+  required_quality_disclosure: "Actual first issue and consultation evidence, source coverage, assumed and measured drivers, unmatched assets and incomplete work."
+  update_trigger: "Change in eligible decision, participating authority and regulatory context, review route or resource and asset accounting boundaries."
+data_sources:
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "UNSD CPC 3.0 explanatory notes p. 493. Public administration of integrated multipurpose facilities."
+  - id: "joint-rod-2020"
+    type: "standard"
+    reference: "https://www.energy.gov/sites/default/files/2020/10/f79/rod-eis-0529-columbia-river-rystem-operations-2020-09.pdf"
+    used_for: "September 2020 signed Columbia River System Operations Record of Decision, DOE/EIS-0529. PDF pp. 9–11, 60–63 and 79. Establishes historical integrated adoption, participating agencies, public review and first issue."
+  - id: "federal-register-2020"
+    type: "official_guidance"
+    reference: "https://www.energy.gov/sites/default/files/2020/10/f79/rod-fed-reg-eis-0529-columbia-river-rystem-operations-2020-10-08.pdf"
+    used_for: "October 8, 2020 Federal Register, 85 FR 63834 and following pages. Public corroboration of the September 28 decision and its joint scope."
+  - id: "bpa-final-eis-vol1-2020"
+    type: "official_guidance"
+    reference: "https://www.bpa.gov/-/media/Aep/efw/nepa/active/columbia-river-systems-operations-project-eis/crso-final-eis-chpt-1-2.pdf"
+    used_for: "July 2020 Final Environmental Impact Statement, volume containing chapters 1 and 2. PDF pp. 71–72, §§1.5.2.1–1.5.2.2. Actual public scoping formats, draft review participation, and substitution of phone meetings."
+  - id: "eu-pef-2021"
+    type: "method_factor"
+    reference: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Commission Recommendation (EU) 2021/2279 Annex I §§4.4.3–4.5. Causal allocation, transport and relevant assets."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ITU-T L.1410, edition 11/2024. §§7.2.3.5 and 7.3.3.9. Method context for digital services, network boundaries and equipment, without case factors."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b2ade40a27445e5e4bb602c81831fd05d71c223c4dbee3501c0f2d28d2e84dc9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6379"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6379
+          line: 57
+          column: 1
+        end:
+          offset: 10083
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First recorded official direction or assignment to prepare the linked joint system alternatives decision, traceable to the later decision docket. |\n| starting_condition_role | Links authority scope formation and notice preparation before other stages to one docket. Work from a previous study enters only as an attributable commissioned service or as reused information. |\n| product_classification_scope | Joint public administration of linked purposes in an integrated multipurpose reservoir system, within CPC 91137. |\n| recursive_input_rule | Match each interagency record once at the internal boundary. Model contracted activity through a disjoint matching supplier inventory or its component exchanges. Reuse past studies as decision information and count only actual incremental retrieval, analysis or commissioning for the defined docket. |\n| upstream_dataset_requirement | Link actual consulted venue, travel, digital service, office utilities, document material, and field or office equipment and waste to the relevant geography, technology, time and covered stages. |\n| disclosure | Identify docket and first issue evidence, participating authorities and contractors, consultation modes, reused studies, incremental study work, accounting periods, shared drivers and remaining gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| integrated_docket | covered authority action | Include formal joint scoping, coordinated development and comparison of integrated alternatives, the public review and responses, necessary interagency resolution, joint decision preparation and first issue. Require the same selected system alternative across co-lead decisions even when statutory roles differ. Independent issue of a single-sector permit or study is outside this product. | unsd-cpc-3-2025, joint-rod-2020, federal-register-2020 |\n| actual_participation | public, Tribal and expert consultation | Record actual producer-side notices, sessions, accessibility and technical support, transcripts, summary and response work. Distinguish consultation with Tribal governments from the public-comment channel and retain cross-references rather than duplicating work. Include travel or material specifically commissioned or provided by the agencies. Independently organised public participation and travel is outside the authority supply inventory. Replacements for cancelled sessions use the actual route, with evidenced residual resources accounted separately. | joint-rod-2020, bpa-final-eis-vol1-2020, eu-pef-2021 |\n| assessment_increment | evidence and commissioned studies | Include attributable analyst and expert activity, measured model execution and incremental commissioned study inputs before issue. Add actual field resources only with a task record and authority or supplier coverage. Existing basin records and modelled operating results enter as information. Keep unrelated laboratory research, routine monitoring and operation out. | joint-rod-2020, federal-register-2020, eu-pef-2021 |\n| issuance_gate | issue, keeping records and implementation | End the service at the first official joint issuance. Include document assembly, signatures and the first delivery channel. A separate later Federal Register publication of the same issued decision is corroborating evidence and adds neither an output nor later activity to the case boundary. Exclude implementation of mitigation, routine system dispatch and operations, construction, physical restoration, post-decision monitoring and distinct amendments. | joint-rod-2020, federal-register-2020 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 275
+              line: 8
+              column: 1
+            end:
+              offset: 352
+              line: 8
+              column: 78
+          text: "# Joint first-issued decision for an integrated multipurpose reservoir system"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6379
+              line: 57
+              column: 1
+            end:
+              offset: 6400
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_43121"
+      family: "allocation"
+      span:
+        start:
+          offset: 43121
+          line: 624
+          column: 1
+        end:
+          offset: 45899
+          line: 634
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| subdivide_joint | authority, workshop, vendor and cooperating body | Subdivide direct and separately metered work to the actual docket and stage before sharing. Deduplicate the underlying invoice, employee trip, model job, transcript or signature across co-lead records. A contractor or coordinating agency charge does not add a second physical inventory for the same task. | joint-rod-2020, eu-pef-2021 |\n| joint_pool_share | venues, transport, processing and shared estate | For each resource pool allocate Q × x / X, where x is compatible use for this docket and X is the positive total for all matching beneficiaries in the same measured units and period. If X is zero or remains unverified, retain the measured pool and report the allocation gap. Use venue area and occupancy time, actual participant or vehicle use, machine time or matching end-use measurements as relevant. Retain unrelated, abandoned and still-open users. Reconcile idle, unassigned and shared work with all assigned shares. No division by stakeholder count, number of agencies or project cost as a default proxy. | eu-pef-2021, itu-l1410-2024 |\n| contracted_study_share | shared baseline review and incremental commissioned evidence | Tag studies and compute jobs to their documented tasks. Attribute commissioning, changes or new runs and surveys only for work actually needed by the linked docket. Split multi-docket work by measured tasks or independently supportable workload drivers. Reused observations and simulated system energy and water quantities do not enter the physical inventory. | joint-rod-2020, eu-pef-2021 |\n| assets_over_life | computers, meeting systems, office and venue infrastructure | Attribute relevant manufacture, maintenance, replacement and end-of-life exchanges using compatible shares of complete asset-life use. Include other roles, dockets and unassigned capacity in the same lifetime ledger. Reconcile operating electricity and disposal to avoid a second entry where a capital or supplier profile already contains them. | eu-pef-2021, itu-l1410-2024 |\n| cohort_bridge | first issue cohort and incomplete work | Reconcile start-of-period open dockets plus newly started cases against jointly issued, closed without issue and end-of-period open dockets. Link work spanning periods to its own case. For non-output work, retain its own ledger and include an attributable share in a closed service cohort only when it belongs to that cohort and is absent from other accounts. Output eligibility never filters a shared resource denominator. If the eligible output count is zero, report quantities and withhold a unit result. | joint-rod-2020, eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 275
+              line: 8
+              column: 1
+            end:
+              offset: 352
+              line: 8
+              column: 78
+          text: "# Joint first-issued decision for an integrated multipurpose reservoir system"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 43121
+              line: 624
+              column: 1
+            end:
+              offset: 43161
+              line: 624
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_58224"
+      family: "validation"
+      span:
+        start:
+          offset: 58224
+          line: 668
+          column: 1
+        end:
+          offset: 60058
+          line: 677
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_first_issue | reference flow | Require one ROD for the same eligible docket and system, signatures of participating decision authorities and recorded first issuance. Do not substitute a Final EIS, press notice or later publication as the completed output. | joint-rod-2020, federal-register-2020 |\n| validate_identifiable_scope | study and consultation | Confirm actual attendance or supported remote modality, incremental field and computing activity and unique provider coverage. Refuse routine generation, water flow, unrelated restoration or estimated study inputs derived from system operation metrics. Preserve observed zero separately from unresolved. | joint-rod-2020, bpa-final-eis-vol1-2020, eu-pef-2021 |\n| validate_internal_transfers | internal consultation and integrated assessment records | Require one final record of each type per eligible docket. Pair one output with one input by docket key, record type and final version ID. Stop on a missing, duplicate or mismatched transfer. For N eligible dockets, each type has N outputs and N inputs. Divide each side by N once to obtain one item per reference flow and cancel the pair at the internal boundary. Meetings, notices, computing jobs and drafts add no items. Retain actual resource use without adding an external product or a second upstream burden. | joint-rod-2020, bpa-final-eis-vol1-2020, eu-pef-2021 |\n| validate_denominators | allocation and data usability | Check compatible resource coverage, cohort status, full shared users, reconciled assets and nonzero reference count. Resolve flow identities before validated dataset use. Document material exclusions, temporal comparison boundaries and remaining uncertainty. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 275
+              line: 8
+              column: 1
+            end:
+              offset: 352
+              line: 8
+              column: 78
+          text: "# Joint first-issued decision for an integrated multipurpose reservoir system"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 58224
+              line: 668
+              column: 1
+            end:
+              offset: 58246
+              line: 668
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "integrated_docket"
+      identity_kind: "explicit"
+      unit_id: "normative_6379"
+      source_span:
+        start:
+          offset: 7859
+          line: 72
+          column: 1
+        end:
+          offset: 8356
+          line: 72
+          column: 498
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "actual_participation"
+      identity_kind: "explicit"
+      unit_id: "normative_6379"
+      source_span:
+        start:
+          offset: 8357
+          line: 73
+          column: 1
+        end:
+          offset: 9037
+          line: 73
+          column: 681
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "assessment_increment"
+      identity_kind: "explicit"
+      unit_id: "normative_6379"
+      source_span:
+        start:
+          offset: 9038
+          line: 74
+          column: 1
+        end:
+          offset: 9521
+          line: 74
+          column: 484
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "issuance_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6379"
+      source_span:
+        start:
+          offset: 9522
+          line: 75
+          column: 1
+        end:
+          offset: 10081
+          line: 75
+          column: 560
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_joint"
+      identity_kind: "explicit"
+      unit_id: "normative_43121"
+      source_span:
+        start:
+          offset: 43234
+          line: 628
+          column: 1
+        end:
+          offset: 43641
+          line: 628
+          column: 408
+    - pointer: "/allocation_rules/1"
+      rule_id: "joint_pool_share"
+      identity_kind: "explicit"
+      unit_id: "normative_43121"
+      source_span:
+        start:
+          offset: 43642
+          line: 629
+          column: 1
+        end:
+          offset: 44356
+          line: 629
+          column: 715
+    - pointer: "/allocation_rules/2"
+      rule_id: "contracted_study_share"
+      identity_kind: "explicit"
+      unit_id: "normative_43121"
+      source_span:
+        start:
+          offset: 44357
+          line: 630
+          column: 1
+        end:
+          offset: 44838
+          line: 630
+          column: 482
+    - pointer: "/allocation_rules/3"
+      rule_id: "assets_over_life"
+      identity_kind: "explicit"
+      unit_id: "normative_43121"
+      source_span:
+        start:
+          offset: 44839
+          line: 631
+          column: 1
+        end:
+          offset: 45298
+          line: 631
+          column: 460
+    - pointer: "/allocation_rules/4"
+      rule_id: "cohort_bridge"
+      identity_kind: "explicit"
+      unit_id: "normative_43121"
+      source_span:
+        start:
+          offset: 45299
+          line: 632
+          column: 1
+        end:
+          offset: 45897
+          line: 632
+          column: 599
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_first_issue"
+      identity_kind: "explicit"
+      unit_id: "normative_58224"
+      source_span:
+        start:
+          offset: 58319
+          line: 672
+          column: 1
+        end:
+          offset: 58627
+          line: 672
+          column: 309
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_identifiable_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_58224"
+      source_span:
+        start:
+          offset: 58628
+          line: 673
+          column: 1
+        end:
+          offset: 59045
+          line: 673
+          column: 418
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_internal_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_58224"
+      source_span:
+        start:
+          offset: 59046
+          line: 674
+          column: 1
+        end:
+          offset: 59707
+          line: 674
+          column: 662
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_denominators"
+      identity_kind: "explicit"
+      unit_id: "normative_58224"
+      source_span:
+        start:
+          offset: 59708
+          line: 675
+          column: 1
+        end:
+          offset: 60056
+          line: 675
+          column: 349
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6379"
+      source_span:
+        start:
+          offset: 6379
+          line: 57
+          column: 1
+        end:
+          offset: 6400
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6379"
+      source_span:
+        start:
+          offset: 6428
+          line: 61
+          column: 1
+        end:
+          offset: 7786
+          line: 68
+          column: 217
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_43121"
+      source_span:
+        start:
+          offset: 43121
+          line: 624
+          column: 1
+        end:
+          offset: 43161
+          line: 624
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_58224"
+      source_span:
+        start:
+          offset: 58224
+          line: 668
+          column: 1
+        end:
+          offset: 58246
+          line: 668
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b2ade40a27445e5e4bb602c81831fd05d71c223c4dbee3501c0f2d28d2e84dc9"
+  generated_content_sha256: "sha256:78fffad171ff14e2b38d37a9cca00c3946ae75835abc4081f092ca7de2fc65b4"

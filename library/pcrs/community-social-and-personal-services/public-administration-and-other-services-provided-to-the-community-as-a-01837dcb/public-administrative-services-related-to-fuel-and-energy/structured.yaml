@@ -1,10 +1,1228 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91132"
-  title: "Public administrative services related to fuel and energy"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.public-administrative-services-related-to-fuel-and-energy"
+  classification_refs: "CPC 3.0 91132, narrower"
+  covered_products: "First express Ofgem grant of a Great Britain gas shipper licence under Gas Act 1986 section 7A(2), completed by documented official first provision of the granted instrument to the applicant."
+  excluded_products: "Gas supplier and transporter licences, exemptions, refusals and unresolved applications as outputs, transfers, amendments, renewals, enforcement, gas supply or transportation operations, engineering and physical infrastructure."
+  representative_product: "One first Ofgem gas shipper licence granted and officially provided to its applicant."
+  production_route: "Authority case receipt and completeness assessment, applicable licence assessment, authorised positive decision and official first supply of the instrument."
+  market_state: "Express statutory authority grant, first supplied in an evidenced delivery channel."
+functional_unit:
+  what: "First express Great Britain gas shipper licence granted and officially provided by Ofgem under section 7A(2)."
+  how_much: "1 item"
+  how_well: "Licence and approved terms are identified, the holder and licence lineage are verified, and authority evidence documents first official provision of the complete authorised instrument."
+  how_long_or_cycle: "From Ofgem's first case-linked receipt or equivalent logged initiation for the licence application through first official provision of the express grant and instrument."
+  reference_flow_link: "first_delivered_shipper_licence"
+system_boundary:
+  rules:
+    - rule_id: intake_gate
+      applies_to: "first new-licence case and duly-made review"
+      rule: "Include case receipt, identity and type routing, completeness check, requests and decisions on acceptance and applicable authority work facilitating pre-grant notice and handling representations. Exclude applicant business planning, applicant-financed submissions and publication outside the authority supplier boundary. Keep incomplete and combined intake visible with the actual docket split."
+      source_ids:
+        - gas-act-section-7a
+        - gas-act-section-7b
+        - ofgem-licence-guide-2026
+    - rule_id: assessment_gate
+      applies_to: "eligibility, further review and commissioned services"
+      rule: "Model only authority work actually performed. Evidence screening, licence-specific assessment and active review of responses before decision, including additional review or specialist input only if the record supports it. Do not infer an assessment tier, duration, financial review or inspection from the fact of grant. Physical gas assets and operational assurance belong outside this administrative process."
+      source_ids:
+        - ofgem-licence-guide-2026
+        - ofgem-ep-grant-2025
+        - unsd-cpc-3-2025
+    - rule_id: grant_handoff
+      applies_to: "express authorisation and first provision"
+      rule: "Include approval, authorised version assembly and first usable provided instrument. Match a dated case-linked delivery or notified official availability record to the authorised licence. Retain failed attempts in the actual work ledger until a qualifying first provision occurs. Keep a website grant notice, public-register publication and any separate notice to affected licence holders distinct from the applicant’s first provision. Subsequent publication, ongoing supervision, enforcement and replacement licences are outside the first-delivery gate."
+      source_ids:
+        - gas-act-section-7b
+        - ofgem-licence-guide-2026
+        - ofgem-ep-grant-2025
+        - ofgem-grant-web-2025
+    - rule_id: support_scope
+      applies_to: "physical and digital administrative activity"
+      rule: "Include relevant authority and commissioned staff facilities, case systems, actual digital delivery, relevant capital and waste and any documented print or official journey. Record physical exchanges regardless of whether a contractor or landlord supplies them. Separate operating and capital coverage and actual overlaps before pooling."
+      source_ids:
+        - ofgem-licence-guide-2026
+        - eu-pef-2021
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "First documented receipt or authority initiation of a case for an identifiable applicant/entity and eligible new shipper licence lineage."
+  starting_condition_role: "Links intake work, incomplete submissions and relevant resubmissions to the docket before formal acceptance or final approval without giving them reference output credit."
+  product_classification_scope: "Public fuel administration for an Ofgem gas shipper licence under Gas Act 1986 section 7A(2)."
+  recursive_input_rule: "Match internal assessment and grant records at the appropriate gate. Model an outsourced authority task through either a matching supplier profile or its documented constituent exchanges, with one attributed inventory."
+  upstream_dataset_requirement: "Match physical electricity, office utilities, relevant equipment and premises, service delivery data, actual travel and waste treatment profiles to the recorded case channel, period, authority and supplier scopes."
+  disclosure: "Identify statutory basis, actual licence and lineage, initial provision record, route and stage coverage, authority or commissioned activity, case-period bridges and allocation or data gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First officially provided Ofgem gas shipper licence"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "issuing authority and Great Britain jurisdiction"
+    - "gas shipper licence type and section 7A(2) rule version"
+    - "case key and legal lineage with first-grant eligibility"
+    - "recorded intake and applicable assessment stages"
+    - "dated authorisation and first provision evidence with channel"
+    - "study cohort and observed authority or supplier scopes"
+reference_flows:
+  []
+measurement_rules:
+  - id: delivered_licence_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Completed first grant delivery count"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one verified qualifying licence per competent authority, holder lineage and licence identifier. Link the approval and initial provision evidence using cp_grant. Do not count an application, duly-made letter, public notice, portal copy, duplicated delivery, amended licence or failed dispatch as another output. A merely authorised or published licence without recorded first provision remains outside the measured eligible output count."
+  - id: classify_actual_route
+    applies_to: "assessment and delivery"
+    required_property_ref:
+      name: "Actual stage and exchange unit"
+      uuid: ""
+    required_unit: "documented stage and row unit"
+    rule: "Preserve actual dates, assessment tier and checks from the governing case records. Measure workload and physical resource quantities separately. Regulator target processing times, statutory notice windows, fees, licence terms and gas market volumes give no administrative flow amounts."
+  - id: period_normalization
+    applies_to: "case and supplier resources"
+    required_property_ref:
+      name: "Attributed exchange and confirmed output count"
+      uuid: ""
+    required_unit: "physical row unit per item"
+    rule: "Link all relevant stages to their actual case across periods and normalize the cohort's distinct exchanges once by its positive evidenced first-delivery count."
+process_map:
+  - id: case_intake
+    name: "Licensing case receipt and completeness"
+    inclusion: "required"
+    inclusion_condition: "Case-linked authority intake of a potentially eligible application"
+    role: "Identify new shipper application scope, support actual pre-grant notices and record completeness disposition"
+    quantitative_reference: "One forwarded internal intake record where supported"
+  - id: shipper_assessment
+    name: "Case-specific shipper licence assessment"
+    inclusion: "required"
+    inclusion_condition: "Documented assessment work, including additional stages only where actually used"
+    role: "Assess the applicable licence criteria and record first-grant recommendation and its verified case stages"
+    quantitative_reference: "One reviewed decision dossier for a case continuing to grant"
+  - id: grant_provision
+    name: "Express grant and first official provision"
+    inclusion: "required"
+    inclusion_condition: "Documented positive express grant and first provision of authorised instrument"
+    role: "Match authorised outcome, issue version and evidence of first recipient availability"
+    quantitative_reference: "One documented first provided gas shipper licence"
+  - id: shared_support
+    name: "Licensing physical, platform and capital support"
+    inclusion: "required"
+    inclusion_condition: "Traceable competent authority or commissioned support"
+    role: "Assign actual physical and digital supply and relevant capital by the matching beneficiary and time basis"
+    quantitative_reference: "Attributable resources per qualifying first supplied licence"
+process_inventory:
+  - id: case_intake
+    label: "Licensing case receipt and completeness"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: case_screen_record
+          role: "Linked gas shipper licensing intake record"
+          name: "Linked gas shipper licensing intake record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Link the recorded completeness and type decision to the continuing application. Retain stopped work in its own status records, with no separate market exchange for the internal dossier."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_intake per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - gas-act-section-7b
+                - ofgem-licence-guide-2026
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: shipper_assessment
+    label: "Case-specific shipper licence assessment"
+    inputs:
+      product:
+        - row_id: assessment_case_input
+          role: "Linked gas shipper licensing intake record"
+          name: "Linked gas shipper licensing intake record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Match the same forwarded intake record and prior case work even if more information is required. Do not create separate intake outputs for such requests."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_intake per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - gas-act-section-7b
+                - ofgem-licence-guide-2026
+            ranges: []
+        - row_id: commissioned_analyst_report
+          role: "Commissioned gas shipper licence case assessment report"
+          name: "Commissioned gas shipper licence case assessment report"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Conditional separate commissioned review. Use a matching supplier inventory by actual task, or record its underlying labour-linked physical activities separately. The internal assessment record excludes a duplicate external resource charge."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_assess per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assess
+              source_ids:
+                - ofgem-licence-guide-2026
+                - eu-pef-2021
+            ranges: []
+        - row_id: assessor_business_rail
+          role: "Passenger transport by intercity rail"
+          name: "Passenger transport by intercity rail"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "Include only actual authority or commissioned case trips using this mode. Match outbound and return legs, occupancy of other beneficiary uses where relevant, and ticket or provider boundaries. Ordinary commuting is outside this exchange."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_assess per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assess
+              source_ids:
+                - ofgem-accounts-2025-26
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_assessment_record
+          role: "Reviewed gas shipper licence decision dossier"
+          name: "Reviewed gas shipper licence decision dossier"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Link the actual final assessment to the authorised decision using the case key. The review record conveys information and no additional market inventory."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_assess per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assess
+              source_ids:
+                - ofgem-licence-guide-2026
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: grant_provision
+    label: "Express grant and first official provision"
+    inputs:
+      product:
+        - row_id: assessment_record_input
+          role: "Reviewed gas shipper licence decision dossier"
+          name: "Reviewed gas shipper licence decision dossier"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Match the reviewed assessment record and approved terms for the same legal lineage once. A valid technical recommendation or approval awaiting delivery is not an eligible first-provided licence."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_assess per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assess
+              source_ids:
+                - ofgem-licence-guide-2026
+            ranges: []
+        - row_id: delivery_data_network
+          role: "Fixed data network transmission service"
+          name: "Fixed data network transmission service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Record attributable transfer for verified first provision of the decision and granted licence. Trace failed sends and repeats to their actual case burden. Remove any repeat of case-platform network supply included by the same supplier."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_digital per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - ofgem-licence-guide-2026
+                - itu-l1410-2024
+            ranges: []
+        - row_id: first_grant_paper
+          role: "Uncoated office printing paper"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Use only for actual in-boundary print work or evidenced physical provision. Match direct mass or the actual paper format and grammage. Paper in a delivered instrument is not producer waste. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - ofgem-licence-guide-2026
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For first Ofgem grant printing only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: licence_print_toner
+          role: "Black printer toner"
+          name: "Black printer toner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use observed toner on a case or print-pool basis only where this material is actually used. Remove toner covered by a printing service profile."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: first_delivered_shipper_licence
+          role: "First officially provided Ofgem gas shipper licence"
+          name: "First officially provided Ofgem gas shipper licence"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Use one completed express grant whose original instrument was first provided to the applicant. Link the recorded approval, lineage and provision record. Website notices and separate register copies do not add to this output."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_grant
+              source_ids:
+                - gas-act-section-7a
+                - gas-act-section-7b
+                - ofgem-licence-guide-2026
+            ranges: []
+      waste:
+        - row_id: grant_print_paper_waste
+          role: "Discarded uncoated office printing paper"
+          name: "Discarded uncoated office printing paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Treat only measured paper waste from the document production pool as waste. Reconcile physical issue and document delivery separately and match the treatment destination."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For discarded grant-office prints only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      elementary:
+        []
+  - id: shared_support
+    label: "Licensing physical, platform and capital support"
+    inputs:
+      product:
+        - row_id: office_grid_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use direct meters or an eligible occupied workplace pool with verified relevant activities. Separate facility electricity from purchased digital or landlord coverage already recorded."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_workplace per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workplace
+              source_ids:
+                - ofgem-accounts-2025-26
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Use for occupied Ofgem workplace circuits excluding separately supplied hosting. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: office_district_heat
+          role: "Delivered district heat"
+          name: "Delivered district heat"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use this carrier only if actually supplied to in-scope premises and not embedded in their matching facility service. Use actual delivered energy and a compatible heat-use basis."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_workplace per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workplace
+              source_ids:
+                - ofgem-accounts-2025-26
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "MJ/MJ"
+                basis: "Divide assigned residual purchased delivered heat at the Ofgem delivery meter by positive residual metered supply after subtracting direct assignments at the same meter and over the same delivery period. Check closure among other served spaces and direct assignments, the case cohort and any unassigned residual. Keep separately supplied heat, boiler fuel and electricity in their respective pools."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: office_mains_water
+          role: "Potable mains water"
+          name: "Potable mains water"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Meter or physically attribute matched occupied office water only. Reconcile direct discharge, losses and any use already embodied in a supplier service."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_workplace per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workplace
+              source_ids:
+                - ofgem-accounts-2025-26
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.0045"
+                upper: "0.012"
+                unit: "m³/visit"
+                basis: "For observed uses of a conventional plumbed washroom in the occupied Ofgem office, assume one 4–9 L flush plus one 0.5–3 L handwash. Multiply by attributed fixture-use counts. Measure actual flush and basin draw and account for clean-up, drinking and other loads separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: case_hosted_compute
+          role: "Hosted virtual compute service"
+          name: "Hosted virtual compute service"
+          flow_type: "product"
+          property_unit: "Compute use / vCPU·h"
+          description: "Use source logs for case intake, substantive review and document processing work actually served before first provision. Partition local and vendor resources and avoid duplicate counts of the hosted computing infrastructure."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_digital per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - ofgem-licence-guide-2026
+                - itu-l1410-2024
+            ranges: []
+        - row_id: case_retained_storage
+          role: "Hosted case-record storage service"
+          name: "Hosted case-record storage service"
+          flow_type: "product"
+          property_unit: "Data storage exposure / GB·h"
+          description: "Use actual provider storage size and bounded retention occupancy through first provision. Remove the same physical service from bundled compute, communication or separate archive modelling. Post-delivery archive is outside the gate."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_digital per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - ofgem-licence-guide-2026
+                - itu-l1410-2024
+            ranges: []
+        - row_id: licensing_workstation
+          role: "Office laptop computer"
+          name: "Office laptop computer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Allocate relevant manufacture and maintenance to case workload over measured or justified total lifetime equipment use. Separate charging and disposal only if absent from the matched asset profile."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: licensing_office_area
+          role: "Constructed administrative office floor area"
+          name: "Constructed administrative office floor area"
+          flow_type: "product"
+          property_unit: "Area / m²"
+          description: "Allocate relevant premises capital by documented occupancy and facility life. Gas system facilities cannot substitute for an administration site inventory."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ofgem-accounts-2025-26
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: office_sanitary_wastewater
+          role: "Sanitary wastewater sent to municipal treatment"
+          name: "Untreated municipal wastewater influent"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "41eb8873-6852-40fe-8b5d-b792fe4d4754"
+          property_unit: "Volume / m³"
+          description: "Use matched measured office wastewater or a reconciled site water balance with consumption and treatment pathways documented. Report only the retained office share. Use the listed exchange for untreated municipal wastewater at the receiving plant inlet, where that volume and the office discharge can be reconciled. Verify the receiving route, attribute the inlet quantity to the office and count conveyance and treatment once."
+          amount:
+            expression: "Attributable recorded or calculated quantity from cp_workplace per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workplace
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "For Ofgem office wastewater routed to the matched receiving works, divide measured sewer flow by positive total liquid input plus documented net storage depletion. Match site, time, physical allocation scope and volumetric conditions. Include all contributing mains and other liquid inputs, and reconcile other outlets, losses and metering uncertainty. At a treatment inlet use only the reconciled site-attributable volume. If the balance cannot close, use individual discharge records."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: licensing_retired_laptop
+          role: "Discarded office laptop computer"
+          name: "Discarded office laptop computer"
+          flow_type: "waste"
+          property_unit: "Count / item"
+          description: "Reconcile retirement records for Ofgem office laptops with receiving records for the same asset ID or traceable cohort of matching devices. Distinguish discarded equipment from units still in use, transferred for continued use or accepted for reuse. Use this count-based exchange only where the verified receiving treatment measures matching devices and treatment scope per item. For mass-native treatment, use a matching kg waste exchange. Use the net received kg on the receiver’s scale ticket for the same device or cohort. If the ticket records gross mass, subtract packaging and container tare. Account separately for removed accessories or components sent to a different treatment, deducting their mass from this exchange only if it was included in the received weight. A documented prospective scenario may estimate net kg using a mass specification for the matching configuration and handover scope. Label the result as estimated. Apply the existing lifetime-use driver once to the matching treatment burden. Model the treatment separately only when the acquisition or asset profile excludes it. Record the exchange as unresolved if the receiving route, unit or quantity lacks evidence."
+          amount:
+            expression: "Use verified discarded items for matched per-device treatment. Apply the existing lifetime driver and report per reference flow. For mass-native treatment, link the corresponding kg waste exchange using net received mass of the same device or cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ofgem-accounts-2025-26
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Use only when the receiver measures matching Ofgem office laptops and treatment scope per item. Divide attributable item-equivalents by the positive discarded item count accepted by the receiver for the same asset ID or cohort. Use the existing lifetime-use driver and reconcile other uses and the residual. Exclude equipment still in use, transferred for continued use or accepted for reuse from the discarded count. Reconcile mass-native treatment on net received kg for the matched device or cohort."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      elementary:
+        []
+allocation_rules:
+  - rule_id: licence_scope_split
+    applies_to: "shared or combined applications"
+    rule: "Separate distinct licence types, legally distinct grants and separately metered work by actual record before allocating. Attribute common intake or cross-supplier support to the shipper licence only on an evidenced physical workload basis, keeping all actual users. Fees, licence pages and corporate ownership confer no default weights. Where the gas shipper portion cannot be isolated, declare the limitation and do not assert an equivalent eligible inventory."
+    source_ids:
+      - gas-act-section-7a
+      - ofgem-licence-guide-2026
+      - eu-pef-2021
+  - rule_id: shared_physical_pool
+    applies_to: "office, case platforms, contracted assessment or dispatch"
+    rule: "Allocate a resource total Q using Q × x / X for compatible actual case driver x and a positive total X covering all users of the same resource, period and unit. Subdivide before allocation. Include compatible use by other licence types and by refused, withdrawn, incomplete and other zero-output cases. Keep unassigned resource, idle capacity and any unsupported share visible. Reconcile the whole pool before taking the eligible share."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: capital_and_disposal
+    applies_to: "relevant equipment and premises"
+    rule: "Attribute actual manufacture, maintenance, replacement and end-of-life profiles over a single matching asset life. Record case or cohort use and the same compatible user measure across the full life, including shared or unassigned capacity. Operating resources and disposal may be booked separately only when omitted from the corresponding supplier or capital profile."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: closed_cohort
+    applies_to: "different dates and non-output cases"
+    rule: "Maintain linked opening, newly received, completed first deliveries, closed without delivery and closing open dossiers. Do not redirect direct case burden to an unrelated first delivery or to a later licence. Retain non-delivering work in a separate reconciliation and include it in a declared closed-cohort service burden only if the work belongs to that population and is not counted elsewhere. Close or carry forward work using dated evidence for the same lineage. If no eligible delivery exists, report quantities with no defined per-licence result."
+    source_ids:
+      - ofgem-licence-guide-2026
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake
+      process_id: "case_intake"
+      flow_role: "Docket identity and intake decisions"
+      record_type: "Licensing authority workflow register"
+      raw_fields: "case key, licence type, holder key, lineage, receipt, status, requested updates, formal acceptance, pre-grant notice support and close dates"
+      collection_method: "Tie the first case-linked work and corrections to the same authorised docket. Cross-link combined applications and unfinished or withdrawn work without counting application events as deliveries."
+      unit: "item by docket"
+      frequency: "Every received or updated case"
+      temporal_coverage: "First linked receipt through cohort reconciliation"
+      site_scope: "Competent authority and scoped intake supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Versioned case register and channel logs"
+    - protocol_id: cp_assess
+      process_id: "shipper_assessment"
+      flow_role: "Actual case assessment stages"
+      record_type: "Work logs, supplier evidence and travel records"
+      raw_fields: "case, actual tier if known, activity key, staff time, commissioned task, recorded platform use, trip mode and physical unit, other uses"
+      collection_method: "Identify actual screening, dedicated assessment, response and approval preparation. Split or reconcile common work across all participating cases and supplier tasks. A documented positive outcome alone does not supply workload."
+      unit: "case record, participant or staff time, passenger-km or provider unit"
+      frequency: "Each actual task or event"
+      temporal_coverage: "Acceptance and substantive work through approved decision"
+      site_scope: "Authority assessors and actual in-scope suppliers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated activity logs, provider coverage, itineraries and authorised assessment record"
+    - protocol_id: cp_grant
+      process_id: "grant_provision"
+      flow_role: "Authorisation and first complete provision"
+      record_type: "Approved licence and authorised delivery log"
+      raw_fields: "case key, holder lineage, shipper licence number, issue version, approval date, first provision date, recipient channel and evidence, failed or duplicate events, publication date if observed"
+      collection_method: "Cross-match the original approved instrument to the first documented successful dispatch or notified official availability. Trace failed attempts and later duplicate or public notices separately, with no additional count."
+      unit: "item"
+      frequency: "Each approval, delivery attempt or status change"
+      temporal_coverage: "Approval preparation through first complete provision"
+      site_scope: "Authority approver and actual provision channel"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Authorised licence and recipient-level authority delivery or availability record"
+    - protocol_id: cp_digital
+      process_id: "shared_support"
+      flow_role: "Docket computing, storage and first provision data"
+      record_type: "Platform and provider usage records"
+      raw_fields: "system, case, job time, processor, storage size and time, actual data transfer, lawful delivery channel, scope and shared users"
+      collection_method: "Meter or document platform and provider use through first provision and allocate across all end uses. Partition issue data, general platform use and embedded transit. Do not use platform account or attachment counts as material quantities."
+      unit: "vCPU·h, GB·h or GB"
+      frequency: "Each task, transfer or metered period"
+      temporal_coverage: "First linked intake through first official provision"
+      site_scope: "Authority platform and evidenced data providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Recorded system usage, provider system boundary and partition ledger"
+    - protocol_id: cp_media
+      process_id: "grant_provision"
+      flow_role: "Conditional paper delivery and waste"
+      record_type: "Physical media ledger and print supplier data"
+      raw_fields: "issue ID, used printing paper format and mass, toner, beginning and closing stock, delivered material, actual waste and treatment"
+      collection_method: "Trace actual use and retained or transferred material separately from disposal. Reconcile purchases and stock. For a supplier profile remove material, transport or waste that are already included."
+      unit: "kg"
+      frequency: "Each actual print or media period"
+      temporal_coverage: "Authorised document preparation and provision only"
+      site_scope: "Authority office or qualifying supplier scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Material invoices, print or weighing records and waste treatment evidence"
+    - protocol_id: cp_workplace
+      process_id: "shared_support"
+      flow_role: "Shared office and leased estate operation"
+      record_type: "Direct metering and occupancy records"
+      raw_fields: "provider, meter, site, period, carriers, consumption, water and sewer, activities served, compatible user driver, unused allocation and landlord coverage"
+      collection_method: "Subdivide metered end uses where available. Reconcile the whole compatible activity pool before taking the eligible share. Exclude overlapping digital, venue or estate consumption."
+      unit: "kWh, MJ, m³ or observed carrier unit"
+      frequency: "Each physical meter or bill period"
+      temporal_coverage: "Actual resource period matched to study case stage"
+      site_scope: "Occupied authority and provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Utility and landlord statement, occupancy and compatible allocation evidence"
+    - protocol_id: cp_assets
+      process_id: "shared_support"
+      flow_role: "Relevant administrative assets"
+      record_type: "Capital and lifetime-use register"
+      raw_fields: "asset ID and unit, start and end of life, case use and total compatible users, maintenance and replacement, measured provider scope and treatment route, device- or cohort-level retirement and discard count, continued use, reuse or transfer, receiver and treatment scope, native treatment unit, scale ticket and tare, separately treated accessories or components, and scenario mass specification"
+      collection_method: "Use only relevant administrative assets. Reconcile full-life shares of case use and other actual users. Separate operating loads and retirement from the asset profile only when not covered. Match the asset or cohort to receiving evidence and distinguish discard from transfer or reuse. Verify the receiver’s unit. For mass-native treatment obtain net received kg. Deduct tare when deriving net kg from gross weight. Adjust for separately treated accessories or components only if their mass was included in the received weight. In a documented prospective scenario, use a mass specification of matching configuration and handover scope and identify the estimate. Apply the existing life driver once and check acquisition or capital coverage. Track unsupported routes, units or quantities as unresolved."
+      unit: "item, m² or recorded asset unit, or net received kg for matching mass-native treatment"
+      frequency: "Use period and retirement"
+      temporal_coverage: "Full asset life linked to selected case cohorts"
+      site_scope: "Authority and non-overlapping vendor or landlord assets"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Device and estate registry, asset treatment and lifetime ledger, matching receiver ticket and native unit, net and tare weights or matched device mass specification for the documented scenario"
+  calculation_rules:
+    - id: unique_first_delivery
+      applies_to: "first_delivered_shipper_licence"
+      rule: "Count one qualifying licence where the identified original grant and first official provision of that granted version are evidenced. A repeat message or later public notice adds zero."
+      inputs:
+        - cp_intake
+        - cp_grant
+      output: "Positive eligible count N for the normalized result"
+      source_ids:
+        - gas-act-section-7a
+        - gas-act-section-7b
+        - ofgem-licence-guide-2026
+    - id: attributed_resource
+      applies_to: "shared operating and supplier exchanges"
+      rule: "Subdivide directly measured uses first. Allocate the remaining physical load by Q × x / X on a matching unit and time scope where X is evidenced and positive. Preserve other and unresolved shares."
+      inputs:
+        - cp_assess
+        - cp_grant
+        - cp_workplace
+        - cp_digital
+      output: "Attributed operating quantities by case"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: material_and_life
+      applies_to: "material exchanges, equipment and waste"
+      rule: "Reconcile starting stock and receipts with ending stock, issued materials and separately documented loss or disposal. Treat paper provided to the holder as transferred material. Allocate only relevant capital stages over supported lifetime use and remove overlap with operating or disposal profiles."
+      inputs:
+        - cp_media
+        - cp_assets
+      output: "Reconciled materials, allocations and transfers"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: per_delivered_licence
+      applies_to: "non-reference inventory"
+      rule: "Sum disjoint direct and allocated physical exchanges for the linked study cohort and reconcile all case states. Divide each included exchange once by positive N."
+      inputs:
+        - cp_intake
+        - cp_grant
+        - attributed_resource
+        - material_and_life
+      output: "One quantity per reference flow for each exchange"
+      source_ids:
+        - ofgem-licence-guide-2026
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: separate_publication
+      applies_to: "eligible grant and chronology"
+      requirement: "Verify the legal lineage, instrument and first effective provision separately from a website publication. Document evidence for actual delivery channel and timing without publishing private application contents."
+      evidence: "Authorised instrument and authority issue log, or equivalent case-linked evidence of actual provision."
+    - id: actual_case_assessment
+      applies_to: "preparation and active review"
+      requirement: "Use applicable procedure and trace actual completeness, recorded scrutiny, team work, supplier support and electronic or other handling. Preserve unavailable stage records as missing."
+      evidence: "Relevant rule edition, dated case status log, scoped work orders and processing logs."
+    - id: compatible_resources
+      applies_to: "physical, digital and capital pools"
+      requirement: "Match resource coverage, measurement period and compatible actual users. Reconcile carrier and data bases, supplier overlaps, idle shares and capital life. Preserve documented absence separately from missing values."
+      evidence: "Utility, physical activity, system and asset records with scope and primary measurement basis."
+validation_rules:
+  - rule_id: validate_lineage
+    applies_to: "reference output"
+    rule: "Confirm one delivered original section 7A(2) shipper licence. A public grant notice is evidence of grant, and by itself does not qualify as a first applicant delivery. Retain grant and delivery dates as separate fields."
+    source_ids:
+      - gas-act-section-7a
+      - gas-act-section-7b
+      - ofgem-ep-grant-2025
+      - ofgem-grant-web-2025
+      - ofgem-licence-guide-2026
+  - rule_id: validate_route
+    applies_to: "case stages and physical activity"
+    rule: "Align cases to the historical procedure and correct licence family. Require traceable case-end evidence and qualifying actual process activities. Reject applicant supply, physical gas/network operation and post-grant administration from the service scope."
+    source_ids:
+      - unsd-cpc-3-2025
+      - ofgem-licence-guide-2026
+      - gas-act-section-7a
+  - rule_id: validate_pool
+    applies_to: "inventory and comparison"
+    rule: "Require compatible scope, complete beneficiary set, reproducible cohort attribution and nonzero documented divisors. Resolve flow identities for validated dataset use. Report all material coverage gaps separately from confirmed absence."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Attributable administrative inventory for one first officially delivered Great Britain gas shipper licence."
+  allowed_use: "Matching regulatory administrative supply or comparison with aligned licensing authority, screening route and delivery conditions."
+  excluded_use: "Brand or operator assurance, eligibility predictions, physical gas supply, carriage or infrastructure footprint, or general CPC 91132 average."
+  required_metadata: "Reference qualifiers, actual case scope and date, resources and boundaries, supplier coverage, study cohort and allocation basis."
+  required_quality_disclosure: "Grant versus provision evidence, actual stage coverage, uncertainties, shared use, incomplete case workload and scope exclusions."
+  update_trigger: "Material change to licence type, law, delivery channel, authority processing or resource and asset scope."
+data_sources:
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "UNSD CPC 3.0 explanatory notes p. 492, government administration of fuel and natural gas."
+  - id: "gas-act-section-7a"
+    type: "standard"
+    reference: "https://www.legislation.gov.uk/ukpga/1986/44/section/7A/data.xml"
+    used_for: "Gas Act 1986 section 7A(1)–(2). Separate legal bases for gas suppliers and gas shippers."
+  - id: "gas-act-section-7b"
+    type: "standard"
+    reference: "https://www.legislation.gov.uk/ukpga/1986/44/section/7B/data.xml"
+    used_for: "Gas Act 1986 §§7B(1)–(3) and 7B(9)(c). Application requirements, written instrument, and separate post-grant provision to affected licence holders."
+  - id: "ofgem-ep-grant-2025"
+    type: "official_guidance"
+    reference: "https://www.ofgem.gov.uk/sites/default/files/2025-09/EP-Commodities-AG-Notice-of-grant-of-a-gas-shipper-licence.pdf"
+    used_for: "Signed Ofgem section 7B(9)(c) notice, PDF p. 1. Records the 12 September 2025 express grant to EP Commodities AG under 7A(2)."
+  - id: "ofgem-grant-web-2025"
+    type: "official_guidance"
+    reference: "https://www.ofgem.gov.uk/publications/ep-commodities-ag-notice-grant-gas-shipper-licence"
+    used_for: "Ofgem public announcement page dated 16 September 2025. Public release of the grant notice, distinct from applicant provision."
+  - id: "ofgem-licence-guide-2026"
+    type: "official_guidance"
+    reference: "https://www.ofgem.gov.uk/sites/default/files/2025-06/Guidance_on_how_to_apply_for_a_gas_or_electricity_licence.pdf"
+    used_for: "Apply for a gas or electricity licence version 2.2, 27 February 2026. PDF pp. 15–19, 26–27 and 68–69. Completeness, assessment and separate issuance and publication steps."
+  - id: "ofgem-accounts-2025-26"
+    type: "official_guidance"
+    reference: "https://www.ofgem.gov.uk/sites/default/files/2026-07/Ofgem-annual-report-and-accounts-2025-to-2026.pdf"
+    used_for: "Ofgem Annual Report and Accounts 2025 to 2026, PDF pp. 37–40. Agency estate, travel and activity coverage, without case-level factors."
+  - id: "eu-pef-2021"
+    type: "method_factor"
+    reference: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Commission Recommendation (EU) 2021/2279 Annex I §§4.4.3–4.5. Resource-specific allocation, relevant capital stages and transport accounting principles."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ITU-T L.1410, edition 11/2024, §§7.2.3.5 and 7.3.3.9. ICT equipment, network and service coverage."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f7c7da10e253c7eccdb2d504dfe809634776e5c0285318a035f2754aac6695a3"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6083"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6083
+          line: 59
+          column: 1
+        end:
+          offset: 9690
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First documented receipt or authority initiation of a case for an identifiable applicant/entity and eligible new shipper licence lineage. |\n| starting_condition_role | Links intake work, incomplete submissions and relevant resubmissions to the docket before formal acceptance or final approval without giving them reference output credit. |\n| product_classification_scope | Public fuel administration for an Ofgem gas shipper licence under Gas Act 1986 section 7A(2). |\n| recursive_input_rule | Match internal assessment and grant records at the appropriate gate. Model an outsourced authority task through either a matching supplier profile or its documented constituent exchanges, with one attributed inventory. |\n| upstream_dataset_requirement | Match physical electricity, office utilities, relevant equipment and premises, service delivery data, actual travel and waste treatment profiles to the recorded case channel, period, authority and supplier scopes. |\n| disclosure | Identify statutory basis, actual licence and lineage, initial provision record, route and stage coverage, authority or commissioned activity, case-period bridges and allocation or data gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| intake_gate | first new-licence case and duly-made review | Include case receipt, identity and type routing, completeness check, requests and decisions on acceptance and applicable authority work facilitating pre-grant notice and handling representations. Exclude applicant business planning, applicant-financed submissions and publication outside the authority supplier boundary. Keep incomplete and combined intake visible with the actual docket split. | gas-act-section-7a, gas-act-section-7b, ofgem-licence-guide-2026 |\n| assessment_gate | eligibility, further review and commissioned services | Model only authority work actually performed. Evidence screening, licence-specific assessment and active review of responses before decision, including additional review or specialist input only if the record supports it. Do not infer an assessment tier, duration, financial review or inspection from the fact of grant. Physical gas assets and operational assurance belong outside this administrative process. | ofgem-licence-guide-2026, ofgem-ep-grant-2025, unsd-cpc-3-2025 |\n| grant_handoff | express authorisation and first provision | Include approval, authorised version assembly and first usable provided instrument. Match a dated case-linked delivery or notified official availability record to the authorised licence. Retain failed attempts in the actual work ledger until a qualifying first provision occurs. Keep a website grant notice, public-register publication and any separate notice to affected licence holders distinct from the applicant’s first provision. Subsequent publication, ongoing supervision, enforcement and replacement licences are outside the first-delivery gate. | gas-act-section-7b, ofgem-licence-guide-2026, ofgem-ep-grant-2025, ofgem-grant-web-2025 |\n| support_scope | physical and digital administrative activity | Include relevant authority and commissioned staff facilities, case systems, actual digital delivery, relevant capital and waste and any documented print or official journey. Record physical exchanges regardless of whether a contractor or landlord supplies them. Separate operating and capital coverage and actual overlaps before pooling. | ofgem-licence-guide-2026, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 257
+              line: 8
+              column: 1
+            end:
+              offset: 323
+              line: 8
+              column: 67
+          text: "# First grant and provision of a Great Britain gas shipper licence"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6083
+              line: 59
+              column: 1
+            end:
+              offset: 6104
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34708"
+      family: "allocation"
+      span:
+        start:
+          offset: 34708
+          line: 490
+          column: 1
+        end:
+          offset: 37071
+          line: 499
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| licence_scope_split | shared or combined applications | Separate distinct licence types, legally distinct grants and separately metered work by actual record before allocating. Attribute common intake or cross-supplier support to the shipper licence only on an evidenced physical workload basis, keeping all actual users. Fees, licence pages and corporate ownership confer no default weights. Where the gas shipper portion cannot be isolated, declare the limitation and do not assert an equivalent eligible inventory. | gas-act-section-7a, ofgem-licence-guide-2026, eu-pef-2021 |\n| shared_physical_pool | office, case platforms, contracted assessment or dispatch | Allocate a resource total Q using Q × x / X for compatible actual case driver x and a positive total X covering all users of the same resource, period and unit. Subdivide before allocation. Include compatible use by other licence types and by refused, withdrawn, incomplete and other zero-output cases. Keep unassigned resource, idle capacity and any unsupported share visible. Reconcile the whole pool before taking the eligible share. | eu-pef-2021, itu-l1410-2024 |\n| capital_and_disposal | relevant equipment and premises | Attribute actual manufacture, maintenance, replacement and end-of-life profiles over a single matching asset life. Record case or cohort use and the same compatible user measure across the full life, including shared or unassigned capacity. Operating resources and disposal may be booked separately only when omitted from the corresponding supplier or capital profile. | eu-pef-2021, itu-l1410-2024 |\n| closed_cohort | different dates and non-output cases | Maintain linked opening, newly received, completed first deliveries, closed without delivery and closing open dossiers. Do not redirect direct case burden to an unrelated first delivery or to a later licence. Retain non-delivering work in a separate reconciliation and include it in a declared closed-cohort service burden only if the work belongs to that population and is not counted elsewhere. Close or carry forward work using dated evidence for the same lineage. If no eligible delivery exists, report quantities with no defined per-licence result. | ofgem-licence-guide-2026, eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 257
+              line: 8
+              column: 1
+            end:
+              offset: 323
+              line: 8
+              column: 67
+          text: "# First grant and provision of a Great Britain gas shipper licence"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34708
+              line: 490
+              column: 1
+            end:
+              offset: 34748
+              line: 490
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_46557"
+      family: "validation"
+      span:
+        start:
+          offset: 46557
+          line: 530
+          column: 1
+        end:
+          offset: 47716
+          line: 538
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_lineage | reference output | Confirm one delivered original section 7A(2) shipper licence. A public grant notice is evidence of grant, and by itself does not qualify as a first applicant delivery. Retain grant and delivery dates as separate fields. | gas-act-section-7a, gas-act-section-7b, ofgem-ep-grant-2025, ofgem-grant-web-2025, ofgem-licence-guide-2026 |\n| validate_route | case stages and physical activity | Align cases to the historical procedure and correct licence family. Require traceable case-end evidence and qualifying actual process activities. Reject applicant supply, physical gas/network operation and post-grant administration from the service scope. | unsd-cpc-3-2025, ofgem-licence-guide-2026, gas-act-section-7a |\n| validate_pool | inventory and comparison | Require compatible scope, complete beneficiary set, reproducible cohort attribution and nonzero documented divisors. Resolve flow identities for validated dataset use. Report all material coverage gaps separately from confirmed absence. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 257
+              line: 8
+              column: 1
+            end:
+              offset: 323
+              line: 8
+              column: 67
+          text: "# First grant and provision of a Great Britain gas shipper licence"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 46557
+              line: 530
+              column: 1
+            end:
+              offset: 46579
+              line: 530
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "intake_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6083"
+      source_span:
+        start:
+          offset: 7441
+          line: 74
+          column: 1
+        end:
+          offset: 7966
+          line: 74
+          column: 526
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "assessment_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6083"
+      source_span:
+        start:
+          offset: 7967
+          line: 75
+          column: 1
+        end:
+          offset: 8519
+          line: 75
+          column: 553
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "grant_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_6083"
+      source_span:
+        start:
+          offset: 8520
+          line: 76
+          column: 1
+        end:
+          offset: 9227
+          line: 76
+          column: 708
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "support_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_6083"
+      source_span:
+        start:
+          offset: 9228
+          line: 77
+          column: 1
+        end:
+          offset: 9688
+          line: 77
+          column: 461
+    - pointer: "/allocation_rules/0"
+      rule_id: "licence_scope_split"
+      identity_kind: "explicit"
+      unit_id: "normative_34708"
+      source_span:
+        start:
+          offset: 34821
+          line: 494
+          column: 1
+        end:
+          offset: 35402
+          line: 494
+          column: 582
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_physical_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_34708"
+      source_span:
+        start:
+          offset: 35403
+          line: 495
+          column: 1
+        end:
+          offset: 35956
+          line: 495
+          column: 554
+    - pointer: "/allocation_rules/2"
+      rule_id: "capital_and_disposal"
+      identity_kind: "explicit"
+      unit_id: "normative_34708"
+      source_span:
+        start:
+          offset: 35957
+          line: 496
+          column: 1
+        end:
+          offset: 36416
+          line: 496
+          column: 460
+    - pointer: "/allocation_rules/3"
+      rule_id: "closed_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_34708"
+      source_span:
+        start:
+          offset: 36417
+          line: 497
+          column: 1
+        end:
+          offset: 37069
+          line: 497
+          column: 653
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_lineage"
+      identity_kind: "explicit"
+      unit_id: "normative_46557"
+      source_span:
+        start:
+          offset: 46652
+          line: 534
+          column: 1
+        end:
+          offset: 47023
+          line: 534
+          column: 372
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_route"
+      identity_kind: "explicit"
+      unit_id: "normative_46557"
+      source_span:
+        start:
+          offset: 47024
+          line: 535
+          column: 1
+        end:
+          offset: 47400
+          line: 535
+          column: 377
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_46557"
+      source_span:
+        start:
+          offset: 47401
+          line: 536
+          column: 1
+        end:
+          offset: 47714
+          line: 536
+          column: 314
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6083"
+      source_span:
+        start:
+          offset: 6083
+          line: 59
+          column: 1
+        end:
+          offset: 6104
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6083"
+      source_span:
+        start:
+          offset: 6132
+          line: 63
+          column: 1
+        end:
+          offset: 7368
+          line: 70
+          column: 208
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34708"
+      source_span:
+        start:
+          offset: 34708
+          line: 490
+          column: 1
+        end:
+          offset: 34748
+          line: 490
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_46557"
+      source_span:
+        start:
+          offset: 46557
+          line: 530
+          column: 1
+        end:
+          offset: 46579
+          line: 530
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f7c7da10e253c7eccdb2d504dfe809634776e5c0285318a035f2754aac6695a3"
+  generated_content_sha256: "sha256:40c5ef596008fa62dc8328d72d0cd3df26bef6d5f6870c3576b69bbd67769ac3"

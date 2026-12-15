@@ -315,9 +315,11 @@ test("offline reader rejects malformed UTF-8 in sidecar and hash-valid manifest 
 test("offline reader preserves valid legacy null language titles without reading bodies", t => {
   const fixture = tinyLibrary(t);
   const id = "pcr.community-social-and-personal-services.education-services.primary-education-services";
-  // Packaging retains this compatibility record; public reads keep its terminal redirect.
-  const original = readPcrDistributionSnapshot({ root, pcrId: id }).pcr;
-  assert.throws(() => getPcrById({ root, pcrId: id }), { code: "PCR_LEGACY_ID_REDIRECT" });
+  const source = createOfflineDistributionFixture(t);
+  // Retained scaffold bytes exercise null titles independently of canonical upgrades.
+  const original = readPcrDistributionSnapshot({ root: source.root, pcrId: id }).pcr;
+  assert.equal(original.record_kind, "legacy_scaffold_reference");
+  assert.equal(getPcrById({ root: source.root, pcrId: id }).readiness.usable_for_guidance, false);
   assert.equal(original.title["zh-CN"], null);
   const DatabaseSync = sqliteDatabase(); const writer = new DatabaseSync(fixture.filename);
   const value = JSON.stringify(original);

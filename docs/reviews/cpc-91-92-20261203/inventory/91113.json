@@ -1,0 +1,782 @@
+{
+  "code": "91113",
+  "files": {
+    "manifest.yaml": "f5c7e3ebd2dc2c50aff07375b3081162b7608025085cf90da79691cf73334071",
+    "pcr.en-US.md": "b363e6c97be1de4b5c18f270d5923a4d0d2e9984546b821c23d6004413a248c5",
+    "pcr.zh-CN.md": "e71813f29412e68baae5090a15ad561ef4b8904209e56a96c3eb707ccafcf3bd",
+    "structured.yaml": "b86ea1c4f2cef4a75010d2596d0ec70537ed05bf7ba49cce6fcfa9168bdc2cec"
+  },
+  "exchanges": [
+    {
+      "process": "field",
+      "row": "gasoline_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_tour",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "For controlled vehicles accounted through fuel inputs plus separate exhaust, derive fossil tailpipe carbon dioxide from assigned gasoline and the documented fuel-specific factor. Screen the biogenic share and other actual species separately. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Reproduces IPCC Energy Vol. 2 Table 3.2.1 motor gasoline CO₂ published lower and upper factors (67500, 73000) kg/TJ net calorific input. Site fuel use and eligible service count are still required.",
+        "ranges": [
+          {
+            "role": "uncertainty_range",
+            "lower": "67500",
+            "upper": "73000",
+            "unit": "kg/TJ",
+            "basis": "Per TJ of net calorific fuel input for the matching fossil road fuel category (motor gasoline, IPCC Table 3.2.1). Convert the attributed litres to TJ with the matched blend-specific net calorific value per litre, or both density and net calorific value per kg. The published factor assumes full carbon oxidation. Account separately for any biogenic share.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "field",
+      "row": "diesel_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_tour",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "Apply the same direct exhaust accounting to assigned diesel using its own factor and blend. Retain factor units and applicable jurisdiction or vehicle scope. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Reproduces IPCC Energy Vol. 2 Table 3.2.1 gas/diesel oil CO₂ published lower and upper factors (72600, 74800) kg/TJ net calorific input. Site fuel use and eligible service count are still required.",
+        "ranges": [
+          {
+            "role": "uncertainty_range",
+            "lower": "72600",
+            "upper": "74800",
+            "unit": "kg/TJ",
+            "basis": "Per TJ of net calorific fuel input for the matching fossil road fuel category (gas/diesel oil, IPCC Table 3.2.1). Convert the attributed litres to TJ with the matched blend-specific net calorific value per litre, or both density and net calorific value per kg. The published factor assumes full carbon oxidation. Account separately for any biogenic share.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "prepare",
+      "row": "frame_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_endpoint",
+      "baseline_name": "Grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity",
+      "verify_with": "meter and activity logs",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Engineering calculation of energy for one hour at 20–160 W for workstation and display, with the actual device or mode measured under the linked protocol. It does not imply service activity duration or a facility total.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": ".02",
+            "upper": ".16",
+            "unit": "kWh/h",
+            "basis": "Per active device-hour for one frame-preparation workstation with one display. The screen assumes 20–160 W for workstation and display. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "collect",
+      "row": "collection_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_endpoint",
+      "baseline_name": "Grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity",
+      "verify_with": "meter and activity logs",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Engineering calculation of energy for one hour at 10–80 W at the plug with any display and docking outside the screen tracked separately, with the actual device or mode measured under the linked protocol. It does not imply service activity duration or a facility total.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": ".01",
+            "upper": ".08",
+            "unit": "kWh/h",
+            "basis": "Per active device-hour for one notebook endpoint for active interview or helpdesk use. The screen assumes 10–80 W at the plug with any display and docking outside the screen tracked separately. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "collect",
+      "row": "telephone_connection",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Time / min",
+      "collection": "cp_access",
+      "baseline_name": "Telephone voice connection service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Telephone voice connection service",
+      "verify_with": "telecom and gateway record"
+    },
+    {
+      "process": "collect",
+      "row": "survey_data_connection",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data amount / GB",
+      "collection": "cp_access",
+      "baseline_name": "Internet data transmission service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Internet data transmission service",
+      "verify_with": "telecom and gateway record"
+    },
+    {
+      "process": "collect",
+      "row": "invitation_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_mail",
+      "baseline_name": "Uncoated printing paper",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "When sample invitations are mailed, track actual invitation paper issued, including spoiled printing, using weight or verified sheet grammage and sheet area. Add envelope and toner as separate exchanges if used. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade."
+    },
+    {
+      "process": "collect",
+      "row": "invitation_post",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item",
+      "collection": "cp_mail",
+      "baseline_name": "Addressed letter delivery service",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Addressed letter delivery service",
+      "verify_with": "materials issue and postal receipts"
+    },
+    {
+      "process": "field",
+      "row": "vehicle_gasoline",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / L",
+      "collection": "cp_tour",
+      "baseline_name": "Motor gasoline",
+      "searched": true,
+      "status": "bound",
+      "identity": "1611d42e-3a3f-46ff-b994-466fa33ca65d@01.01.000",
+      "conditions": "For fuel-combusting vehicles with directly modelled petrol use, measure the fuel attributable to allocated tour legs. Identify the actual grade and blend. Use the specified point-of-use product only for verified unleaded motor gasoline and retain the actual grade and blend in the fuel ledger. Match supply and delivery to the point of use, including each transport stage once. Account for tailpipe emissions separately and exclude duplicate combustion from the upstream supply inventory.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Provisional 4.5–13 L per 100 km / 100, conditioned on a matching vehicle class and observed vehicle-km. No transfer to the service without route attribution and actual energy or fuel records.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.045",
+            "upper": "0.13",
+            "unit": "L/vehicle-km",
+            "basis": "Per actual vehicle-km for the gasoline light-duty car only, using provisional 4.5–13 L per 100 km as a broad operating scenario. Reconcile dedicated use, deadhead and shared legs before attributing the measured amount to eligible releases. Use metered charging or fuel logs for actual topography, payload, temperature, idle use and vehicle characteristics.",
+            "basis_kind": "transport_service",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "field",
+      "row": "vehicle_diesel",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / L",
+      "collection": "cp_tour",
+      "baseline_name": "Road diesel",
+      "searched": true,
+      "status": "open",
+      "screen": "diesel",
+      "reason": "Verify fuel product grade, point of delivery, fossil or bio shares and temperature-linked density or heating value. A direct emission identity cannot represent supplied fuel.",
+      "scope": "Road diesel",
+      "verify_with": "trip, fleet and carrier records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Provisional 4–11 L per 100 km / 100, conditioned on a matching vehicle class and observed vehicle-km. No transfer to the service without route attribution and actual energy or fuel records.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.04",
+            "upper": "0.11",
+            "unit": "L/vehicle-km",
+            "basis": "Per actual vehicle-km for the diesel light-duty car only, using provisional 4–11 L per 100 km as a broad operating scenario. Reconcile dedicated use, deadhead and shared legs before attributing the measured amount to eligible releases. Use metered charging or fuel logs for actual topography, payload, temperature, idle use and vehicle characteristics.",
+            "basis_kind": "transport_service",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "field",
+      "row": "vehicle_charging",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_tour",
+      "baseline_name": "Grid electricity for vehicle charging",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for vehicle charging",
+      "verify_with": "trip, fleet and carrier records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Provisional 12–38 charger-side kWh per 100 km / 100, conditioned on a matching vehicle class and observed vehicle-km. No transfer to the service without route attribution and actual energy or fuel records.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.12",
+            "upper": "0.38",
+            "unit": "kWh/vehicle-km",
+            "basis": "Per actual vehicle-km for the battery-electric light-duty car only, using provisional 12–38 charger-side kWh per 100 km as a broad operating scenario. Reconcile dedicated use, deadhead and shared legs before attributing the measured amount to eligible releases. Use metered charging or fuel logs for actual topography, payload, temperature, idle use and vehicle characteristics.",
+            "basis_kind": "transport_service",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "field",
+      "row": "bus_travel",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Transport service / passenger-km",
+      "collection": "cp_tour",
+      "baseline_name": "Scheduled bus passenger transport",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Scheduled bus passenger transport",
+      "verify_with": "trip, fleet and carrier records"
+    },
+    {
+      "process": "process",
+      "row": "analyst_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_endpoint",
+      "baseline_name": "Grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity",
+      "verify_with": "meter and activity logs",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Engineering calculation of energy for one hour at 25–250 W for workstation and display, excluding separately hosted jobs, with the actual device or mode measured under the linked protocol. It does not imply service activity duration or a facility total.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": ".025",
+            "upper": ".25",
+            "unit": "kWh/h",
+            "basis": "Per active device-hour for one analysis workstation with one display running validation or processing. The screen assumes 25–250 W for workstation and display, excluding separately hosted jobs. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "process",
+      "row": "compute_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_compute",
+      "baseline_name": "Grid electricity at the data centre",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity at the data centre",
+      "verify_with": "job, meter and provider records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Illustrative auxiliary/IT ratio of 0.10–1.20 added to one kWh denominator. Actual power, hosting regime and population boundary determine the site amount.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "1.1",
+            "upper": "2.2",
+            "unit": "kWh/kWh",
+            "basis": "Provisional facility/IT power-use effectiveness screen for individually measured, grid-only, unbundled survey hosting. Assume 0.10–1.20 kWh of metered auxiliary cooling and other load per independent kWh of IT; omit this screen when hosted services are already bundled. Reconcile actual facility and IT readings at the same boundary and never multiply measured site total by this ratio.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "process",
+      "row": "compute_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_compute",
+      "baseline_name": "Potable cooling make-up water",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Potable cooling make-up water",
+      "verify_with": "job, meter and provider records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "No verified host cooling equipment mix or potable makeup attribution per release is available. Read the dedicated makeup meter over linked hosted jobs, segregate non-potable and air-cooled configurations and remove bundled supplier overlaps."
+      }
+    },
+    {
+      "process": "process",
+      "row": "managed_compute",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Time / vCPU-h",
+      "collection": "cp_compute",
+      "baseline_name": "Managed virtual CPU computing service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Managed virtual CPU computing service",
+      "verify_with": "job, meter and provider records"
+    },
+    {
+      "process": "process",
+      "row": "managed_storage",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Storage capacity-time / GB-h",
+      "collection": "cp_compute",
+      "baseline_name": "Managed data storage service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Managed data storage service",
+      "verify_with": "job, meter and provider records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The release gate does not determine capacity-hours. Integrate actually occupied GB by time until the gate per tenancy, separate replicas and backups, and trace the supplier envelope before normalizing."
+      }
+    },
+    {
+      "process": "process",
+      "row": "cooling_blowdown",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_compute",
+      "baseline_name": "Cooling-tower blowdown wastewater",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Cooling-tower blowdown wastewater",
+      "verify_with": "job, meter and provider records",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Steady solute and volume balance B/M≈1/C, 980/7=140 kg/m³ and 1010/2=505 kg/m³. No unsupported equality between wastewater mass and water volume.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "140",
+            "upper": "505",
+            "unit": "kg/m³",
+            "basis": "Per m³ of matched tower makeup in the evaporative route, provisionally at steady state with 2–7 concentration cycles and insignificant drift. Apply B/M ≈ 1/C then screen using blowdown density of approximately 980–1010 kg/m³. Measure actual blowdown density or mass and use actual makeup and conductivity data for the allocated discharge.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "publish",
+      "row": "staging_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_endpoint",
+      "baseline_name": "Grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity",
+      "verify_with": "meter and activity logs",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Engineering calculation of energy for one hour at 15–140 W across the assumed notebook and office workstation modes, with the actual device or mode measured under the linked protocol. It does not imply service activity duration or a facility total.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": ".015",
+            "upper": ".14",
+            "unit": "kWh/h",
+            "basis": "Per active device-hour for one release operator station with display. The screen assumes 15–140 W across the assumed notebook and office workstation modes. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "publish",
+      "row": "publication_data_connection",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data amount / GB",
+      "collection": "cp_access",
+      "baseline_name": "Internet data transmission service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Internet data transmission service",
+      "verify_with": "telecom and gateway record",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Publications vary in actual traffic, retries and file/accessibility variants. Use staging and first-access network counters keyed to the qualifying release, excluding later public downloads and bytes already in hosting."
+      }
+    },
+    {
+      "process": "publish",
+      "row": "official_release",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item",
+      "collection": "cp_release",
+      "baseline_name": "First official monthly household labour-force statistics release",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "First official monthly household labour-force statistics release",
+      "verify_with": "release register",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "fixed_count",
+        "basis": "The external output is already fixed at 1 item per official release under cp_release. Link released versions and accompanying tables to one cleared release identifier; a strictly increasing interval would add unsupported output counts."
+      }
+    },
+    {
+      "process": "support",
+      "row": "shared_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_facility",
+      "baseline_name": "Grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity",
+      "verify_with": "utility and treatment records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Computes a same-site causal subdivision ratio from measured residual kWh with a positive divisor. No class intensity or unmetered bound assumed.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Attributed residual kWh for office lighting and ventilation allocated using occupied area-time for the release cohort divided by independently metered parent kWh less all directly assigned kWh on the same meter, boundary and intervals. The divisor must be positive. Preserve unassigned uses and check that every allocation and remainder closes within meter uncertainty before adding separately metered loads.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "ec-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "support",
+      "row": "office_heat",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / MJ",
+      "collection": "cp_facility",
+      "baseline_name": "Purchased district heating",
+      "searched": true,
+      "status": "open",
+      "screen": "heat",
+      "reason": "Industrial natural-gas heat at plant cannot identify a local heat service without the heat source, network losses, meter boundary and energy basis.",
+      "scope": "Purchased district heating",
+      "verify_with": "utility and treatment records",
+      "screened_identity": "260672cc-62f0-48c3-b09e-22e71519be74@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Aggregate office heat does not identify the surveyed programme. Roll up delivered MJ over thermal zones and logged staff attribution windows and check fuel and heat interfaces for overlap."
+      }
+    },
+    {
+      "process": "support",
+      "row": "tap_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_facility",
+      "baseline_name": "Potable tap water",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable tap water",
+      "verify_with": "utility and treatment records",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Assumed 4–9 L flush plus 0.5–3 L handwash, divided by 1000 to express m³ per visit. Match installed fixtures and observed visits; no absolute cap on water per service.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.0045",
+            "upper": "0.012",
+            "unit": "m³/visit",
+            "basis": "Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the survey programme offices. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "support",
+      "row": "laptop_share",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item",
+      "collection": "cp_assets",
+      "baseline_name": "Laptop computer",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Laptop computer",
+      "verify_with": "asset register and life estimate",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000"
+    },
+    {
+      "process": "support",
+      "row": "server_share",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item",
+      "collection": "cp_assets",
+      "baseline_name": "Rack server",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Rack server",
+      "verify_with": "asset register and life estimate"
+    },
+    {
+      "process": "support",
+      "row": "office_building_share",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Floor area / m2",
+      "collection": "cp_assets",
+      "baseline_name": "Office building",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Office building",
+      "verify_with": "asset register and life estimate"
+    },
+    {
+      "process": "support",
+      "row": "field_vehicle_share",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item",
+      "collection": "cp_assets",
+      "baseline_name": "Passenger car",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Passenger car",
+      "verify_with": "asset register and life estimate"
+    },
+    {
+      "process": "support",
+      "row": "office_wastewater",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_facility",
+      "baseline_name": "Office sanitary wastewater",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Office sanitary wastewater",
+      "verify_with": "utility and treatment records",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Sanitary water intake alone cannot establish discharge mass. Verify served facilities and sanitary discharge, then weigh it or measure both volume and stream-specific density and link the municipal process."
+      }
+    },
+    {
+      "process": "support",
+      "row": "disposed_office_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_facility",
+      "baseline_name": "Waste office paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Waste office paper",
+      "verify_with": "utility and treatment records",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Area × provisional grammage for dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts), rounded outward. Conditional on confirmed sheet format and separated actual outputs.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00436",
+            "upper": "0.00624",
+            "unit": "kg/sheet",
+            "basis": "Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "support",
+      "row": "retired_laptop",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_assets",
+      "baseline_name": "Discarded laptop computer",
+      "searched": true,
+      "status": "open",
+      "screen": "e-waste",
+      "reason": "The WEEE candidate is mixed manufacturing scrap. Check the actual retired equipment class, handover mass or unit count and collector or treatment boundary.",
+      "scope": "Discarded laptop computer",
+      "verify_with": "asset register and life estimate",
+      "screened_identity": "26d0c8c6-6f1e-4fe2-8d42-32d356a3c689@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "No release-level retirement mass representative across hardware cohorts. Identify serial and endpoint, record net treatment or reuse mass and maintain one treatment burden in the asset profile."
+      }
+    }
+  ]
+}

@@ -1,10 +1,771 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "44720"
-  title: "Military weapons, other than revolvers, pistols and swords and the like"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.metal-products-machinery-and-equipment.special-purpose-machinery.military-weapons-other-than-revolvers-pistols-and-swords-and-the-like"
+  classification_refs: "CPC 3.0 44720, narrower, limited to preclassified complete goods under the documented release conditions below"
+  covered_products: "New non-energetic military weapons in a single documented product grade, producer-owned until release and supplied under a closed lot account"
+  excluded_products: "CPC 44730, mixed or disputed classifications, incomplete articles, used goods, separate accessories, service contracts and resale stock"
+  representative_product: "Net contents of one accepted lot of complete new goods with a single product declaration and a signed release"
+  production_route: "Existing finished stock, administrative acceptance and mass reconciliation, dispatch accounting at the producer gate"
+  market_state: "Accepted physical goods ready for transfer, excluding external packaging from declared mass"
+functional_unit:
+  what: "Supply accepted complete goods at the producer gate under the declared contract"
+  how_much: "1 kg net from the released lot, an accounting share of intact goods"
+  how_well: "Contract acceptance, stock release and independent net weight records agree for the declared grade"
+  how_long_or_cycle: "One closed acceptance cycle including repeated reviews, ending before outward transport"
+  reference_flow_link: "released_goods"
+system_boundary:
+  rules:
+    - rule_id: lot_boundary
+      applies_to: "lot_account"
+      rule: "Require complete paired title, acceptance and disposition records. Hold open lots across reporting periods until no pending stock remains. Include all attributable site burdens throughout that interval."
+      source_ids: []
+    - rule_id: gate_boundary
+      applies_to: "release"
+      rule: "Cover the electricity-only site route with optional corrugated cartons and internal wooden pallets. Inventory any additional exchange individually before extending scope. Unaccounted discharges, other materials or processing invalidate this route."
+      source_ids: []
+    - rule_id: pool_boundary
+      applies_to: "pallet_share"
+      rule: "Include only dedicated on-site rotations with a closed life record. Link acquisition burden once through the material share. Record any cleaning or return burden separately. Exclude the route if those burdens are missing from the ledger."
+      source_ids:
+        - eu-pef
+boundary_abstraction:
+  declared_starting_condition: "All producer-owned finished goods enter the lot account once at the same site before contractual release. They undergo no physical transformation in this foreground."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Require a prior independent CPC 3.0 44720 determination for this same closed procurement lot. Cover a single grade of new, complete, non-energetic goods owned by the producer until physical release. Exclude 44730, mixed or disputed lots, separate accessories, services and resale. Missing or conflicting records block use."
+  recursive_input_rule: "Close the input at the prior finished-stock gate. Never feed released output back into the starting stock dataset. A repeated review is an event inside the lot."
+  upstream_dataset_requirement: "For an extended study link the exact earlier production inventory for all incoming mass, with matching period, state and cut. Check electricity, packaging supply, transport and waste treatment links for gaps and overlap."
+  disclosure: "Report this partial inventory separately. Earlier production, capital goods, external logistics, off-site treatment and subsequent life stages lie outside this gate."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted new military weapon at producer release"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "External classification decision and version"
+    - "producer title"
+    - "anonymised lot and grade"
+    - "site and dates"
+    - "upstream cut"
+    - "final disposition"
+    - "accepted net mass"
+    - "tare exclusions"
+    - "meter scope and allocation"
+    - "packaging records and waste destinations"
+reference_flows:
+  []
+measurement_rules:
+  - id: net_release
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "A is the sum of distinct final accepted net weights from calibrated weighing records. Deduct matched external tare exactly once from gross readings. Verify against separate net release records. Require A > 0."
+  - id: matched_period
+    applies_to: "lot_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use the difference of valid cumulative meter readings for each interval with its recorded multiplier. Resolve resets and overlaps before summing."
+  - id: pool_mass
+    applies_to: "pallet_share"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Track physical movements separately from the attributed kg of pallet production. Exclude pallets and cartons from A."
+process_map:
+  - id: lot_account
+    name: "Finished stock and lot disposition"
+    inclusion: "required"
+    inclusion_condition: "Every lot"
+    role: "Account for net stock and losses"
+    quantitative_reference: "1 kg reference flow"
+  - id: release
+    name: "Site resources and final release"
+    inclusion: "required"
+    inclusion_condition: "Every lot"
+    role: "Attribute site resources and declare the sole reference output"
+    quantitative_reference: "1 kg reference flow"
+process_inventory:
+  - id: lot_account
+    label: "Finished stock and lot disposition"
+    inputs:
+      product:
+        - row_id: incoming_goods
+          role: "Stock entering acceptance"
+          name: "New military weapon awaiting lot acceptance"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reconcile first entries against the preceding finished stock ledger. Exclude duplicate scans."
+          amount:
+            expression: "I / A"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stock
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: rejected_goods
+          role: "Final write-offs"
+          name: "Rejected complete military article transferred as waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only final documented waste transfers with no sale or recovery credit. A temporary hold is internal stock."
+          amount:
+            expression: "R / A"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stock
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+  - id: release
+    label: "Site resources and final release"
+    inputs:
+      product:
+        - row_id: lot_power
+          role: "Electricity for the acceptance interval"
+          name: "Purchased low-voltage grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable site electricity across both accounting stages, including repeated reviews. Charge it here once."
+          amount:
+            expression: "E / A"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ilcd-allocation
+            ranges: []
+        - row_id: carton_input
+          role: "Cartons issued"
+          name: "Corrugated cardboard shipping carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where used, reconcile actual carton consumption to dispatched tare and weighed spoilage."
+          amount:
+            expression: "C / A"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_carton
+              source_ids: []
+            ranges: []
+        - row_id: pallet_share
+          role: "Internal pallet consumption"
+          name: "Reusable solid wood pallet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where used, allocate the production mass of each pallet to its actual uses. Preserve a separate physical stock ledger."
+          amount:
+            expression: "P / A"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pool
+              source_ids:
+                - eu-pef
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: released_goods
+          role: "Reference output"
+          name: "Accepted new military weapon at producer release"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only net released goods carry the reference output. Retain accompanying carton mass as a separate packaging disclosure."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_release
+              source_ids: []
+            ranges: []
+      waste:
+        - row_id: carton_waste
+          role: "Discarded cartons"
+          name: "Packaging waste, cardboard"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "72270223-04b1-4986-a546-94e5a0821317"
+          property_unit: "Mass / kg"
+          description: "For packaging waste generated on site use weighed transfers. Import no default scrap rate or assumed treatment."
+          amount:
+            expression: "W / A"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_carton
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: sole_output
+    applies_to: "all inventory rows"
+    rule: "The two ledgers describe one foreground system. Carry the accepted balance internally to release without another purchase or sale. Charge the lot's full effort, including failed reviews and losses, to the sole accepted output. A saleable secondary output or a return to another lot requires separate review."
+    source_ids: []
+  - rule_id: energy_split
+    applies_to: "lot_power"
+    rule: "First subdivide by meter and interval. For a shared residual require evidence of comparable loads and a causal time basis across all users. Document why subdivision cannot go further. Stop if a material residual has no defensible driver."
+    source_ids:
+      - ilcd-allocation
+  - rule_id: packaging_share
+    applies_to: "pallet_share"
+    rule: "A use counts once, including the first use. Never charge the full pallet anew on each rotation. Keep waste transfers gross and grant no avoided-product credits."
+    source_ids:
+      - eu-pef
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_stock
+      process_id: "lot_account"
+      flow_role: "Entries and write-offs"
+      record_type: "Stock ledger and transfer slips"
+      raw_fields: "Lot key, title, grade, entry weight, final disposition, date, receiver"
+      collection_method: "Match calibrated net weights to unique entries and final waste receipts"
+      unit: "kg"
+      frequency: "Each movement"
+      temporal_coverage: "First entry through closure"
+      site_scope: "Producer and receiving boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Signed reconciliation and receiver slips"
+    - protocol_id: cp_release
+      process_id: "release"
+      flow_role: "Accepted mass"
+      record_type: "Acceptance register"
+      raw_fields: "Decision reference, lot key, release key, date, net weight, gross reading, tare"
+      collection_method: "Cross-check signed acceptance against calibrated net weighing and independent tare reconciliation"
+      unit: "kg"
+      frequency: "Each final release"
+      temporal_coverage: "Full lot"
+      site_scope: "Same gate"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Scale certificates and title transfer record"
+    - protocol_id: cp_power
+      process_id: "release"
+      flow_role: "Purchased power"
+      record_type: "Meter log"
+      raw_fields: "Meter ID, voltage, timestamps, readings, multiplier, dedicated loads, shared load hours by user"
+      collection_method: "Reconcile interval readings and disjoint submeters to the parent meter and invoice"
+      unit: "kWh"
+      frequency: "Each interval"
+      temporal_coverage: "Entire acceptance cycle and coincident users"
+      site_scope: "Both ledgers at the same site"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Meter map, bill and load study"
+    - protocol_id: cp_carton
+      process_id: "release"
+      flow_role: "Packaging and losses"
+      record_type: "Issue ledger and scales"
+      raw_fields: "Opening, receipts, closing including internal returns still on hand, unused returns outside this stock account, shipped tare, waste weight and destination"
+      collection_method: "Reconcile dedicated stock and weighed outbound streams on the same moisture basis"
+      unit: "kg"
+      frequency: "Each movement"
+      temporal_coverage: "Full lot"
+      site_scope: "Packing area"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Stocktake, tare tickets and waste receipts"
+    - protocol_id: cp_pool
+      process_id: "release"
+      flow_role: "Reusable pallets"
+      record_type: "Asset register"
+      raw_fields: "Asset key, original mass, dates, lot uses, lifetime uses, retirement"
+      collection_method: "Trace dedicated rotations from first use to retirement, reconcile count and destination"
+      unit: "kg, count"
+      frequency: "Each use"
+      temporal_coverage: "Entire life of each linked asset"
+      site_scope: "Internal pool"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Weighing, issue, return and retirement records"
+  calculation_rules:
+    - id: lot_balance
+      applies_to: "incoming_goods, rejected_goods, released_goods"
+      rule: "Start and end with zero pending mass. Reconcile I = A + R within documented weighing uncertainty. I is unique stock entering, R is final waste. Report I / A and R / A separately with A / A = 1."
+      inputs:
+        - cp_stock
+        - cp_release
+      output: "kg per reference flow"
+      source_ids: []
+    - id: site_energy
+      applies_to: "lot_power"
+      rule: "For each interval subtract all disjoint dedicated readings from the parent to obtain S. Add the lot's direct reading to S × h / H where h and H are lot and total comparable load hours. If S = 0 the shared term is zero. For S > 0 require H > 0 and 0 ≤ h ≤ H. Sum over intervals to E and report E / A."
+      inputs:
+        - cp_power
+        - cp_release
+      output: "kWh per reference flow"
+      source_ids:
+        - ilcd-allocation
+    - id: carton_balance
+      applies_to: "carton_input, carton_waste"
+      rule: "C = opening + receipts − unused returns leaving this account − closing. Count internal returns still on hand only in closing stock. Reconcile C = shipped carton tare + W. Report C / A and W / A. Record outbound tare separately without a second input."
+      inputs:
+        - cp_carton
+        - cp_release
+      output: "kg per reference flow"
+      source_ids: []
+    - id: pallet_use
+      applies_to: "pallet_share"
+      rule: "P = sum of m × n / N over pallets. Use each pallet's measured initial mass m, completed lot uses n and verified lifetime uses N including first use. Require 0 < n ≤ N. Report P / A."
+      inputs:
+        - cp_pool
+        - cp_release
+      output: "kg per reference flow"
+      source_ids:
+        - eu-pef
+  data_quality_requirements:
+    - id: closure
+      applies_to: "all inventory rows"
+      requirement: "Preserve raw totals and uncertainty. Investigate differences against documented instrument precision. Never force closure by changing A."
+      evidence: "Reconciliation signed by ledger owners"
+    - id: coverage
+      applies_to: "release"
+      requirement: "Document each absent optional flow. Missing data are unknown. A pallet still in service lacks a final lifetime count and blocks a final pallet result."
+      evidence: "Absence evidence or complete ledgers"
+    - id: representativeness
+      applies_to: "lot_account"
+      requirement: "Disclose grade, geography, period, repeated checks and rejected share. Do not pool unlike grades or estimate yield from the buyer's order quantity."
+      evidence: "Redacted lot and contract crosswalk"
+validation_rules:
+  - rule_id: eligibility
+    applies_to: "lot_account"
+    rule: "Reject missing, inconsistent or proxy classification, third-party services and mismatched title, grade or release records."
+    source_ids: []
+  - rule_id: physical_closure
+    applies_to: "released_goods"
+    rule: "Reject duplicate releases, nonpositive A, unresolved stock, missing terminal receipts or unexplained mass differences. Keep all packaging outside A."
+    source_ids: []
+  - rule_id: meter_closure
+    applies_to: "lot_power"
+    rule: "Require nonnegative residuals and complete interval coverage. Recombine all users to the parent reading. A time share cannot change physical product yield."
+    source_ids:
+      - ilcd-allocation
+  - rule_id: packaging_closure
+    applies_to: "release"
+    rule: "Verify carton closure, and reconcile opening pallet count plus additions to retirements plus closing count. Across all lots, allocations for a retired pallet must sum to its initial mass."
+    source_ids:
+      - eu-pef
+  - rule_id: completeness
+    applies_to: "all inventory rows"
+    rule: "Reject an omitted applicable exchange, unsupported zero, repeated normalization or duplicated upstream burden. Withhold a final dataset until unresolved identities and supplier links are checked."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Attributional gate-to-gate lot release inventory"
+  downstream_use: "secondary_dataset"
+  allowed_use: "Add the measured release stage to a matching earlier production inventory once"
+  excluded_use: "Full life-cycle claims, comparisons of function, category-wide averages, classification decisions or substitution for production data"
+  required_metadata: "Required qualifiers, linked boundaries, period, lot net mass, dispositions and coverage"
+  required_quality_disclosure: "Data gaps, allocation sensitivity, scale uncertainty, unresolved links and asset histories"
+  update_trigger: "Change in scope decision, ownership, site, grade, disposition route, metering or packaging system"
+data_sources:
+  - id: "ilcd-allocation"
+    type: "handbook"
+    reference: "https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf"
+    used_for: "European Commission JRC, ILCD Handbook, Detailed guidance, first edition 2010, printed pp. 256 and 263. Subdivision and justification of physical drivers. Comparable load hours require site evidence."
+  - id: "eu-pef"
+    type: "official_guidance"
+    reference: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "European Commission Recommendation (EU) 2021/2279, corrected Annex I, p. 79, sections 4.4.9.1–2. First use and production mass per use only. This partial account cannot establish PEF conformity."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:18468bc76f8f42e94c663f7def56169e90c25ccbc63d132bdc9918680d1682c5"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4245"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4245
+          line: 57
+          column: 1
+        end:
+          offset: 6431
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | All producer-owned finished goods enter the lot account once at the same site before contractual release. They undergo no physical transformation in this foreground. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Require a prior independent CPC 3.0 44720 determination for this same closed procurement lot. Cover a single grade of new, complete, non-energetic goods owned by the producer until physical release. Exclude 44730, mixed or disputed lots, separate accessories, services and resale. Missing or conflicting records block use. |\n| recursive_input_rule | Close the input at the prior finished-stock gate. Never feed released output back into the starting stock dataset. A repeated review is an event inside the lot. |\n| upstream_dataset_requirement | For an extended study link the exact earlier production inventory for all incoming mass, with matching period, state and cut. Check electricity, packaging supply, transport and waste treatment links for gaps and overlap. |\n| disclosure | Report this partial inventory separately. Earlier production, capital goods, external logistics, off-site treatment and subsequent life stages lie outside this gate. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| lot_boundary | lot_account | Require complete paired title, acceptance and disposition records. Hold open lots across reporting periods until no pending stock remains. Include all attributable site burdens throughout that interval. | |\n| gate_boundary | release | Cover the electricity-only site route with optional corrugated cartons and internal wooden pallets. Inventory any additional exchange individually before extending scope. Unaccounted discharges, other materials or processing invalidate this route. | |\n| pool_boundary | pallet_share | Include only dedicated on-site rotations with a closed life record. Link acquisition burden once through the material share. Record any cleaning or return burden separately. Exclude the route if those burdens are missing from the ledger. | eu-pef |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 282
+              line: 8
+              column: 69
+          text: "# Environmental inventory for lot acceptance of new military weapons"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4245
+              line: 57
+              column: 1
+            end:
+              offset: 4266
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_11310"
+      family: "allocation"
+      span:
+        start:
+          offset: 11310
+          line: 207
+          column: 1
+        end:
+          offset: 12267
+          line: 215
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| sole_output | all inventory rows | The two ledgers describe one foreground system. Carry the accepted balance internally to release without another purchase or sale. Charge the lot's full effort, including failed reviews and losses, to the sole accepted output. A saleable secondary output or a return to another lot requires separate review. | |\n| energy_split | lot_power | First subdivide by meter and interval. For a shared residual require evidence of comparable loads and a causal time basis across all users. Document why subdivision cannot go further. Stop if a material residual has no defensible driver. | ilcd-allocation |\n| packaging_share | pallet_share | A use counts once, including the first use. Never charge the full pallet anew on each rotation. Keep waste transfers gross and grant no avoided-product credits. | eu-pef |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 282
+              line: 8
+              column: 69
+          text: "# Environmental inventory for lot acceptance of new military weapons"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 11310
+              line: 207
+              column: 1
+            end:
+              offset: 11350
+              line: 207
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16797"
+      family: "validation"
+      span:
+        start:
+          offset: 16797
+          line: 244
+          column: 1
+        end:
+          offset: 17916
+          line: 254
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| eligibility | lot_account | Reject missing, inconsistent or proxy classification, third-party services and mismatched title, grade or release records. | |\n| physical_closure | released_goods | Reject duplicate releases, nonpositive A, unresolved stock, missing terminal receipts or unexplained mass differences. Keep all packaging outside A. | |\n| meter_closure | lot_power | Require nonnegative residuals and complete interval coverage. Recombine all users to the parent reading. A time share cannot change physical product yield. | ilcd-allocation |\n| packaging_closure | release | Verify carton closure, and reconcile opening pallet count plus additions to retirements plus closing count. Across all lots, allocations for a retired pallet must sum to its initial mass. | eu-pef |\n| completeness | all inventory rows | Reject an omitted applicable exchange, unsupported zero, repeated normalization or duplicated upstream burden. Withhold a final dataset until unresolved identities and supplier links are checked. | |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 282
+              line: 8
+              column: 69
+          text: "# Environmental inventory for lot acceptance of new military weapons"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16797
+              line: 244
+              column: 1
+            end:
+              offset: 16819
+              line: 244
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "lot_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_4245"
+      source_span:
+        start:
+          offset: 5630
+          line: 72
+          column: 1
+        end:
+          offset: 5867
+          line: 72
+          column: 238
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "gate_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_4245"
+      source_span:
+        start:
+          offset: 5868
+          line: 73
+          column: 1
+        end:
+          offset: 6147
+          line: 73
+          column: 280
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "pool_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_4245"
+      source_span:
+        start:
+          offset: 6148
+          line: 74
+          column: 1
+        end:
+          offset: 6429
+          line: 74
+          column: 282
+    - pointer: "/allocation_rules/0"
+      rule_id: "sole_output"
+      identity_kind: "explicit"
+      unit_id: "normative_11310"
+      source_span:
+        start:
+          offset: 11423
+          line: 211
+          column: 1
+        end:
+          offset: 11771
+          line: 211
+          column: 349
+    - pointer: "/allocation_rules/1"
+      rule_id: "energy_split"
+      identity_kind: "explicit"
+      unit_id: "normative_11310"
+      source_span:
+        start:
+          offset: 11772
+          line: 212
+          column: 1
+        end:
+          offset: 12058
+          line: 212
+          column: 287
+    - pointer: "/allocation_rules/2"
+      rule_id: "packaging_share"
+      identity_kind: "explicit"
+      unit_id: "normative_11310"
+      source_span:
+        start:
+          offset: 12059
+          line: 213
+          column: 1
+        end:
+          offset: 12265
+          line: 213
+          column: 207
+    - pointer: "/validation_rules/0"
+      rule_id: "eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_16797"
+      source_span:
+        start:
+          offset: 16892
+          line: 248
+          column: 1
+        end:
+          offset: 17048
+          line: 248
+          column: 157
+    - pointer: "/validation_rules/1"
+      rule_id: "physical_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_16797"
+      source_span:
+        start:
+          offset: 17049
+          line: 249
+          column: 1
+        end:
+          offset: 17239
+          line: 249
+          column: 191
+    - pointer: "/validation_rules/2"
+      rule_id: "meter_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_16797"
+      source_span:
+        start:
+          offset: 17240
+          line: 250
+          column: 1
+        end:
+          offset: 17445
+          line: 250
+          column: 206
+    - pointer: "/validation_rules/3"
+      rule_id: "packaging_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_16797"
+      source_span:
+        start:
+          offset: 17446
+          line: 251
+          column: 1
+        end:
+          offset: 17676
+          line: 251
+          column: 231
+    - pointer: "/validation_rules/4"
+      rule_id: "completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_16797"
+      source_span:
+        start:
+          offset: 17677
+          line: 252
+          column: 1
+        end:
+          offset: 17914
+          line: 252
+          column: 238
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4245"
+      source_span:
+        start:
+          offset: 4245
+          line: 57
+          column: 1
+        end:
+          offset: 4266
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4245"
+      source_span:
+        start:
+          offset: 4294
+          line: 61
+          column: 1
+        end:
+          offset: 5557
+          line: 68
+          column: 183
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_11310"
+      source_span:
+        start:
+          offset: 11310
+          line: 207
+          column: 1
+        end:
+          offset: 11350
+          line: 207
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16797"
+      source_span:
+        start:
+          offset: 16797
+          line: 244
+          column: 1
+        end:
+          offset: 16819
+          line: 244
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:18468bc76f8f42e94c663f7def56169e90c25ccbc63d132bdc9918680d1682c5"
+  generated_content_sha256: "sha256:c77108c9299b80ff0024424350bbfc1e3fd9e585bf7eee3ccbdaab11ce3b987b"

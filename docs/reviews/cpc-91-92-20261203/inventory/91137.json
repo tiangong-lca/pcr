@@ -1,0 +1,592 @@
+{
+  "code": "91137",
+  "files": {
+    "manifest.yaml": "6911ed1c344114abd39ca35ca7e7d3de513d17809a3a596107d508a5b0d3d0c3",
+    "pcr.en-US.md": "b2ade40a27445e5e4bb602c81831fd05d71c223c4dbee3501c0f2d28d2e84dc9",
+    "pcr.zh-CN.md": "75b96559c4862fe57a683e47d908e79262f915a5e626b5326835961fa503ea8b",
+    "structured.yaml": "f6b6ca87e5ebf80364a0145009262cc5b8d2e2039ecd53dcd273d4601b0a4dfe"
+  },
+  "exchanges": [
+    {
+      "process": "docket_scope",
+      "row": "scoped_docket",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_docket",
+      "baseline_name": "Linked joint system alternatives docket",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Linked joint system alternatives docket",
+      "verify_with": "Authority case register"
+    },
+    {
+      "process": "consultation",
+      "row": "scoped_docket_consultation",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_docket",
+      "baseline_name": "Linked joint system alternatives docket",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Linked joint system alternatives docket",
+      "verify_with": "Authority case register"
+    },
+    {
+      "process": "consultation",
+      "row": "hosted_meeting_venue",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Occupied floor-area time / m²·h",
+      "collection": "cp_session",
+      "baseline_name": "Conference room provision service",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Conference room provision service",
+      "verify_with": "Session minutes and supporting vendor ledger and docket transfer register"
+    },
+    {
+      "process": "consultation",
+      "row": "hosted_telephone_audio",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Participant connection time / participant-minute",
+      "collection": "cp_session",
+      "baseline_name": "Teleconference voice connection service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Teleconference voice connection service",
+      "verify_with": "Session minutes and supporting vendor ledger and docket transfer register"
+    },
+    {
+      "process": "consultation",
+      "row": "case_webinar_data",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data volume / GB",
+      "collection": "cp_session",
+      "baseline_name": "Data transmission through fixed broadband access",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Data transmission through fixed broadband access",
+      "verify_with": "Session minutes and supporting vendor ledger and docket transfer register"
+    },
+    {
+      "process": "consultation",
+      "row": "session_passenger_car",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger distance / passenger-km",
+      "collection": "cp_access",
+      "baseline_name": "Passenger transport by petrol passenger car",
+      "searched": true,
+      "status": "open",
+      "screen": "passenger car",
+      "reason": "The public passenger-car hit uses goods mass-distance for a forest collection route. Verify passenger-km and bus, car or other mode coverage separately.",
+      "scope": "Passenger transport by petrol passenger car",
+      "verify_with": "Recorded trip or transport invoice",
+      "screened_identity": "44ab0ffe-8818-4086-9406-d61d3c2e28e5@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Observed occupancy times matching leg distance gives passenger-km, with capacity and actual riders checked. Empty and noncomparable legs require separate accounting.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "1",
+            "upper": "4",
+            "unit": "passenger-km/vehicle-km",
+            "basis": "For occupied procured consultation-trip segments, use this check only when one to four documented relevant passengers ride a conventional car for the complete measured segment. Multiply the measured vehicle distance by each actual passenger’s occupancy and apply the shared-leg attribution once. Keep empty repositioning separate and document passenger grouping and driver treatment.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "consultation",
+      "row": "session_intercity_rail",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger distance / passenger-km",
+      "collection": "cp_access",
+      "baseline_name": "Passenger transport by intercity rail",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Passenger transport by intercity rail",
+      "verify_with": "Recorded trip or transport invoice"
+    },
+    {
+      "process": "consultation",
+      "row": "notice_postal_delivery",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Dispatch count / item",
+      "collection": "cp_session",
+      "baseline_name": "Domestic letter-post delivery service",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Domestic letter-post delivery service",
+      "verify_with": "Session minutes and supporting vendor ledger and docket transfer register"
+    },
+    {
+      "process": "consultation",
+      "row": "consultation_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_session",
+      "baseline_name": "Resolved consultation input record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Pair one final record per eligible docket and type with its counterpart by final version ID. Retain local identity pending verification. Cancel the matched internal transfer without dropping actual resource use.",
+      "scope": "Resolved consultation input record",
+      "verify_with": "Session minutes and supporting vendor ledger and docket transfer register"
+    },
+    {
+      "process": "technical_review",
+      "row": "study_hosted_compute",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Compute use / vCPU·h",
+      "collection": "cp_analysis",
+      "baseline_name": "Hosted virtual compute service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted virtual compute service",
+      "verify_with": "Work package, processor and procurement records and docket transfer register",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Checks a tagged job subdivision against the independently reported total of the same billing metric. It does not equate actual vCPU-hours to reserved physical capacity.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "vCPU·h/(vCPU·h)",
+            "basis": "For documented in-scope reservoir decision analysis and reruns, divide attributable provider-reported vCPU·h by the positive total vCPU·h reported for the same account, metric and complete billing interval. Independently trace job identifiers, reruns and other billed workloads. A provisioned reservation, cluster core-hour or differently normalized provider metric requires a separate ledger. Count a bundled hosting profile once.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "technical_review",
+      "row": "new_study_passenger_car",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger distance / passenger-km",
+      "collection": "cp_analysis",
+      "baseline_name": "Passenger transport by petrol passenger car",
+      "searched": true,
+      "status": "open",
+      "screen": "passenger car",
+      "reason": "The public passenger-car hit uses goods mass-distance for a forest collection route. Verify passenger-km and bus, car or other mode coverage separately.",
+      "scope": "Passenger transport by petrol passenger car",
+      "verify_with": "Work package, processor and procurement records and docket transfer register",
+      "screened_identity": "44ab0ffe-8818-4086-9406-d61d3c2e28e5@01.01.000"
+    },
+    {
+      "process": "technical_review",
+      "row": "study_sampling_bottle",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_analysis",
+      "baseline_name": "High-density polyethylene sampling bottle",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "High-density polyethylene sampling bottle",
+      "verify_with": "Work package, processor and procurement records and docket transfer register"
+    },
+    {
+      "process": "technical_review",
+      "row": "coordinated_study_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_analysis",
+      "baseline_name": "Reviewed integrated alternatives assessment record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Pair one final record per eligible docket and type with its counterpart by final version ID. Retain local identity pending verification. Cancel the matched internal transfer without dropping actual resource use.",
+      "scope": "Reviewed integrated alternatives assessment record",
+      "verify_with": "Work package, processor and procurement records and docket transfer register"
+    },
+    {
+      "process": "technical_review",
+      "row": "discarded_sampling_bottle",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_analysis",
+      "baseline_name": "Discarded high-density polyethylene sampling bottle",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Discarded high-density polyethylene sampling bottle",
+      "verify_with": "Work package, processor and procurement records and docket transfer register",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The original bottle stock is partitioned by observed fate only for the matched dry bottle mass. Residual liquids and accessories cannot inflate or define a bottle ratio.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "For dry empty HDPE sampling bottles with no added material and unchanged container scope, compare discarded net bottle mass with positive issued net bottle mass for the same direct field task. Reconcile unused, reused, retained and missing stock. Remove any separately treated sample contents, caps outside the original stock scope and transport tare.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "joint_issuance",
+      "row": "consultation_record_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_session",
+      "baseline_name": "Resolved consultation input record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Pair one final record per eligible docket and type with its counterpart by final version ID. Retain local identity pending verification. Cancel the matched internal transfer without dropping actual resource use.",
+      "scope": "Resolved consultation input record",
+      "verify_with": "Session minutes and supporting vendor ledger and docket transfer register"
+    },
+    {
+      "process": "joint_issuance",
+      "row": "agreed_study_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_analysis",
+      "baseline_name": "Reviewed integrated alternatives assessment record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Pair one final record per eligible docket and type with its counterpart by final version ID. Retain local identity pending verification. Cancel the matched internal transfer without dropping actual resource use.",
+      "scope": "Reviewed integrated alternatives assessment record",
+      "verify_with": "Work package, processor and procurement records and docket transfer register"
+    },
+    {
+      "process": "joint_issuance",
+      "row": "rod_report_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Uncoated office printing paper",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Include attributable paper actually used for authorised issue. Use direct weighing or calculate mass from the physical sheet counts by size and grammage under cp_media. Record issued and discarded sheets separately. Only actually discarded sheets enter the producer waste amount. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Area times provisional grammage for first joint-decision issue prints gives 4.3659–6.237 g per sheet, rounded outward. Matched stock and physical sheet counts or waste-specific weights are required.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00436",
+            "upper": "0.00624",
+            "unit": "kg/sheet",
+            "basis": "For first joint-decision issue prints only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "joint_issuance",
+      "row": "rod_print_toner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Black printer toner",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Black printer toner",
+      "verify_with": "Material issue and disposal reconciliation"
+    },
+    {
+      "process": "joint_issuance",
+      "row": "first_issue_data_transfer",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data volume / GB",
+      "collection": "cp_issue",
+      "baseline_name": "Data transmission through fixed broadband access",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Data transmission through fixed broadband access",
+      "verify_with": "Signed decision and authority issue register"
+    },
+    {
+      "process": "joint_issuance",
+      "row": "initial_joint_rod",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_issue",
+      "baseline_name": "First jointly issued federal multipurpose reservoir system Record of Decision",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "First jointly issued federal multipurpose reservoir system Record of Decision",
+      "verify_with": "Signed decision and authority issue register"
+    },
+    {
+      "process": "joint_issuance",
+      "row": "rod_discarded_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Discarded uncoated office printing paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Discarded uncoated office printing paper",
+      "verify_with": "Material issue and disposal reconciliation",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Area times provisional grammage for discarded joint-decision print stock gives 4.3659–6.237 g per sheet, rounded outward. Matched stock and physical sheet counts or waste-specific weights are required.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00436",
+            "upper": "0.00624",
+            "unit": "kg/sheet",
+            "basis": "For discarded joint-decision print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "shared_support",
+      "row": "office_grid_power",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_office",
+      "baseline_name": "Grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity",
+      "verify_with": "Meters, digital provider and occupancy ledgers",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Measured residual subdivision for agency office and meeting circuits attributable to the joint decision. Requires same-meter and time matches. All unattributed uses remain visible. Foreground meters and the eligible output count establish the service intensity.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Use for agency office and meeting circuits attributable to the joint decision. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "shared_support",
+      "row": "estate_mains_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m³",
+      "collection": "cp_office",
+      "baseline_name": "Potable mains water",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable mains water",
+      "verify_with": "Meters, digital provider and occupancy ledgers",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Engineering screen converts explicitly assumed 4–9 L flush plus 0.5–3 L handwash to m³ per visit. Site fixture data and attributable counts control service totals.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.0045",
+            "upper": "0.012",
+            "unit": "m³/visit",
+            "basis": "For observed uses of a conventional plumbed washroom in administrative estate premises outside the managed reservoir, assume one 4–9 L flush plus one 0.5–3 L handwash. Multiply by attributed fixture-use counts. Measure actual flush and basin draw and account for clean-up, drinking and other loads separately.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "shared_support",
+      "row": "analysis_workstation",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Office workstation computer",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Office workstation computer",
+      "verify_with": "Capital lifetime inventory and disposal ledger"
+    },
+    {
+      "process": "shared_support",
+      "row": "joint_office_area",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m²",
+      "collection": "cp_assets",
+      "baseline_name": "Constructed administrative office floor area",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Constructed administrative office floor area",
+      "verify_with": "Capital lifetime inventory and disposal ledger"
+    },
+    {
+      "process": "shared_support",
+      "row": "estate_sanitary_wastewater",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m³",
+      "collection": "cp_office",
+      "baseline_name": "Sanitary wastewater sent to municipal treatment",
+      "searched": true,
+      "status": "bound",
+      "identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "conditions": "Match office water discharge and treatment to the same administrative site and period. Use actual wastewater quantity or a documented balance that reconciles losses and separately treated streams. Use the listed exchange for untreated municipal wastewater at the receiving plant inlet, where that volume and the office discharge can be reconciled. Verify the receiving route, attribute the inlet quantity to the office and count conveyance and treatment once.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "A single outlet is limited by the reconciled volume available to all outlets on one boundary. Storage release, other source inputs and losses are explicitly accounted for.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m³/m³",
+            "basis": "For the administrative estate outside the reservoir system, divide measured sewer flow by positive total liquid input plus documented net storage depletion. Match site, time, physical allocation scope and volumetric conditions. Include all contributing mains and other liquid inputs, and reconcile other outlets, losses and metering uncertainty. At a treatment inlet use only the reconciled site-attributable volume. If the balance cannot close, use individual discharge records.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "shared_support",
+      "row": "retired_analysis_workstation",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Discarded office workstation computer",
+      "searched": true,
+      "status": "open",
+      "screen": "e-waste",
+      "reason": "The WEEE candidate is mixed manufacturing scrap. Check the actual retired equipment class, handover mass or unit count and collector or treatment boundary.",
+      "scope": "Discarded office workstation computer",
+      "verify_with": "Capital lifetime inventory and disposal ledger",
+      "screened_identity": "26d0c8c6-6f1e-4fe2-8d42-32d356a3c689@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The item/item reconciliation applies only to verified per-device receiving treatment. The observed denominator is the independently recorded accepted discard count for the same tagged devices or cohort, and the existing lifetime-use driver apportions treatment once. For kg treatment use evidenced net received mass and reconcile the matched receiver and acquisition/asset coverage.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/item",
+            "basis": "Use only when the receiver measures matching agency analysis workstations and treatment scope per item. Divide attributable item-equivalents by the positive discarded item count accepted by the receiver for the same asset ID or cohort. Use the existing lifetime-use driver and reconcile other uses and the residual. Exclude equipment still in use, transferred for continued use or accepted for reuse from the discarded count. Reconcile mass-native treatment on net received kg for the matched device or cohort.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

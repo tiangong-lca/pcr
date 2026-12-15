@@ -23,6 +23,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
 
+import { readPcrIdAliases } from "../../packages/pcr-core/src/pcr-id-aliases.ts";
 import { renderYaml } from "../../packages/pcr-core/src/yaml-lite.ts";
 import {
   DEFAULT_REPORT_PATH,
@@ -599,7 +600,11 @@ test("rejects symlink and non-regular managed paths without mutation", () => {
         rmSync(structuredPath);
         symlinkSync(outsidePath, structuredPath);
       },
-      expected: /symbolic link.*structured\.yaml/u,
+      // A populated registry inspects catalog paths before the projection reader.
+      // With no aliases, the reader itself must reject the linked projection.
+      expected: readPcrIdAliases({ root: repoRoot }).length > 0
+        ? /symbolic link.*structured\.yaml/u
+        : /not usable for guidance.*structured_projection_unreadable/u,
     },
     {
       name: "structured directory",

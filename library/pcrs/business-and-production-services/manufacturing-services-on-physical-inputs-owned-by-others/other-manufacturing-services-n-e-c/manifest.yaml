@@ -1,37 +1,74 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-manufacturing-services-n-e-c
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-manufacturing-services-n-e-c"
 title:
-  en-US: "Other manufacturing services n.e.c."
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Toll manufacture of complete manual rain umbrellas"
+  zh-CN: "手动直杆雨伞整伞来料加工服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88909"
     title: "Other manufacturing services n.e.c."
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  methodology_review: "pending"
+  classification_scope: "One paid integrated service from customer-owned finished cloth and new frames through first acceptance and physical return of working manual straight-shaft rain umbrellas. Excludes separate canopy orders."
+  unresolved_quantity_ranges:
+    - "grid_power (MJ, cp_energy) — Reconcile eligible interval readings against unique accepted handbacks."
+    - "handback (kg, cp_accept) — Weigh unpacked accepted umbrellas for the same configuration and count."
+    - "offcuts (kg, cp_residues) — Check cutting loss weights, finish and qualified transfer receipts per lot."
+    - "thread_ends (kg, cp_residues) — Measure thread waste separately from fabric losses and match transfer records to the lot."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Require a native item-based contract service for a complete accepted umbrella. A mass-based goods class is incompatible."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "cloth"
+        reason: "Match the supplied finished woven polyester and finish. Mesh or undifferentiated synthetic cloth does not establish equivalence."
+      - row_id: "frame"
+        reason: "Require the preassembled manual straight-shaft frame including its specified fittings and excluding handle and tips."
+      - row_id: "thread"
+        reason: "Confirm the issued polyester sewing thread and mass basis. Generic filament and cotton thread are unsuitable."
+      - row_id: "tips"
+        reason: "Confirm the plastic sew-on rib tip separately from the frame."
+      - row_id: "handle"
+        reason: "Match the actual screw-on plastic grip and mass support."
+      - row_id: "carton"
+        reason: "Confirm the supplied carton grade and fibre mix before selecting a packaging flow."
+      - row_id: "umbrella_service"
+        reason: "Require an accepted complete umbrella service counted by item, with customer title."
+      - row_id: "handback"
+        reason: "The stock return needs a compatible complete manual umbrella identity. A broad mixed goods class does not describe its configuration."
+      - row_id: "thread_ends"
+        reason: "Confirm segregated waste polyester sewing thread at the documented handoff."
+updated_at_utc: "2026-12-14T17:03:48.954Z"

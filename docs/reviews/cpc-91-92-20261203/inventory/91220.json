@@ -1,0 +1,596 @@
+{
+  "code": "91220",
+  "files": {
+    "manifest.yaml": "dfc552ae79dd544b45f872d2b57ce13e058dd675fb5393083e4d3b44acf2f266",
+    "pcr.en-US.md": "703916764ef9935f2b9bf3483094fea9c769633df3efde3746fc3c080a581876",
+    "pcr.zh-CN.md": "5a718e1959c7eada94528dc5652719d6b6a70714c7cf9406148704bd69188223",
+    "structured.yaml": "073ae75cd8505eb8bc60de829a96371d9b3fc6fbc70f1192946d6aacdf47cf82"
+  },
+  "exchanges": [
+    {
+      "process": "grant_survey",
+      "row": "survey_rig_fossil_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_survey",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "This exchange records fossil CO₂ to air from actual in-scope survey rig combustion. Use measured emissions or actual consumed fuel and a documented compatible factor. For every other applicable combustion emission, check whether it is already covered by the selected full process, requires a separate elementary exchange, or is inapplicable with documented evidence. Check at least CH₄ and N₂O and assess other relevant combustion emissions against the study scope. Keep upstream fuel supply separate from direct combustion, and use a complete supplier process once when its coverage is documented. Never use missing emissions evidence as a zero. Use the selected Tiangong flow when the inventory supports classifying the release as emissions to air, unspecified. Where the case records substantiate a more specific air compartment, select and document the corresponding verified Tiangong flow for the produced dataset. The selected elementary flow covers directly emitted fossil CO₂ in kg to unspecified air (ILCD category 1.3.4). Keep any biogenic contribution and verified more specific compartments separate.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "IPCC 2006 Volume 2 Chapter 3 Table 3.3.1, p. 3.36, Industry Diesel default 74,100 kg CO₂/TJ. Underlying examples are European off-road sources; use locally applicable evidence first. JICA source proves the soil investigation, not the engine type, liters, or default-factor applicability.",
+        "ranges": [
+          {
+            "role": "uncertainty_range",
+            "lower": "72600",
+            "upper": "74800",
+            "unit": "kg CO₂/TJ",
+            "basis": "Use Table 3.3.1 Industry Diesel only for a confirmed off-road mobile survey rig burning petroleum diesel under a compatible fallback method. Multiply consumed L by observed density kg/L and net calorific MJ/kg, then by the applicable kg/TJ divided by 1,000,000. Subdivide blends by carbon source. Prefer compatible local measurements or factors. Check CH₄, N₂O, any urea-derived CO₂ and other relevant emissions separately.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "grant_intake",
+      "row": "validated_project_case",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_intake",
+      "baseline_name": "Validated project grant intake dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Validated project grant intake dossier",
+      "verify_with": "Official request and mandate ledger"
+    },
+    {
+      "process": "grant_survey",
+      "row": "survey_sample_bottle",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_survey",
+      "baseline_name": "High-density polyethylene water sample bottle",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "High-density polyethylene water sample bottle",
+      "verify_with": "Commission, survey field log and supplier deliveries",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain the survey sampling and issue/return ledger, actual bottle material and container/aliquot multiplicity including replicates, preserved samples and reusable vessels. The six dated Table 1-2.1 results are one observed survey campaign and do not establish how many HDPE bottles or how many samples per date."
+      }
+    },
+    {
+      "process": "grant_survey",
+      "row": "survey_lab_analysis",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / sample",
+      "collection": "cp_survey",
+      "baseline_name": "Contracted raw-water laboratory analysis service",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Contracted raw-water laboratory analysis service",
+      "verify_with": "Commission, survey field log and supplier deliveries",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain case-linked lab accession and delivery records identifying accepted raw water samples, actual analyte suite, repeats and any rejected samples, then reconcile contracted service coverage. A table of results on six dates establishes neither outsourced laboratory coverage nor the quantity of laboratory service per agreement."
+      }
+    },
+    {
+      "process": "grant_survey",
+      "row": "survey_rig_diesel",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / L",
+      "collection": "cp_survey",
+      "baseline_name": "Diesel delivered to a survey geotechnical rig",
+      "searched": true,
+      "status": "open",
+      "screen": "diesel",
+      "reason": "Verify fuel product grade, point of delivery, fossil or bio shares and temperature-linked density or heating value. A direct emission identity cannot represent supplied fuel.",
+      "scope": "Diesel delivered to a survey geotechnical rig",
+      "verify_with": "Commission, survey field log and supplier deliveries",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "IPCC Volume 2 Chapter 1 Table 1.2 gives 43.0 MJ/kg default with 41.4–43.3 MJ/kg bounds, numerically equivalent to TJ/Gg. No assumption on tank volume, rig deployment, duty or fuel intensity.",
+        "ranges": [
+          {
+            "role": "uncertainty_range",
+            "lower": "41.4",
+            "upper": "43.3",
+            "unit": "MJ/kg",
+            "basis": "Compare the recorded or supplier-certified net calorific value per kg of petroleum gas/diesel oil using IPCC Table 1.2 as a fallback. Convert consumed litres with supplier batch density at the matched reference temperature. Confirm fuel type and keep blended and other fuels in separate conversion records. Derive the litre quantity from the rig fuel ledger.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "grant_survey",
+      "row": "used_survey_dossier",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_survey",
+      "baseline_name": "Commissioned grant preparatory survey dossier used for appraisal",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Commissioned grant preparatory survey dossier used for appraisal",
+      "verify_with": "Commission, survey field log and supplier deliveries"
+    },
+    {
+      "process": "grant_appraisal",
+      "row": "received_project_case",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_intake",
+      "baseline_name": "Validated project grant intake dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Validated project grant intake dossier",
+      "verify_with": "Official request and mandate ledger"
+    },
+    {
+      "process": "grant_appraisal",
+      "row": "survey_dossier_received",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_survey",
+      "baseline_name": "Commissioned grant preparatory survey dossier used for appraisal",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Commissioned grant preparatory survey dossier used for appraisal",
+      "verify_with": "Commission, survey field log and supplier deliveries"
+    },
+    {
+      "process": "grant_appraisal",
+      "row": "approved_execution_file",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_appraisal",
+      "baseline_name": "Approved water-infrastructure grant execution dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Approved water-infrastructure grant execution dossier",
+      "verify_with": "Assessment, approval and clearance register",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "At most one matching final handoff exists per tracked case at the cutoff. Zero is a verified pre-handoff state, never an output unit for completed modeling or missing evidence. The final-copy count does not quantify total handled files or unsuccessful/reworked workload.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/case",
+            "basis": "One matching final approved dossier per handoff to execution. Reconcile the sender and recipient records by version. Track updated or unsuccessful appraisal work separately. Test per candidate case lineage at the handoff cutoff. Count zero only where the ledger confirms no completed final handoff by that cutoff. The range applies to the linked case state before normalization.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "jica-project-grant-cycle"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "grant_execution",
+      "row": "received_execution_file",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_appraisal",
+      "baseline_name": "Approved water-infrastructure grant execution dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Approved water-infrastructure grant execution dossier",
+      "verify_with": "Assessment, approval and clearance register",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "At most one matching final handoff exists per tracked case at the cutoff. Zero is a verified pre-handoff state, never an output unit for completed modeling or missing evidence. The final-copy count does not quantify total handled files or unsuccessful/reworked workload.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/case",
+            "basis": "One matching final approved dossier per handoff to execution. Reconcile the sender and recipient records by version. Track updated or unsuccessful appraisal work separately. Test per candidate case lineage at the handoff cutoff. Count zero only where the ledger confirms no completed final handoff by that cutoff. The range applies to the linked case state before normalization.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "jica-project-grant-cycle"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "grant_execution",
+      "row": "initial_executed_grant_agreement",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_exec",
+      "baseline_name": "First-executed JICA bilateral water-infrastructure project Grant Agreement",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "First-executed JICA bilateral water-infrastructure project Grant Agreement",
+      "verify_with": "Authority agreement execution register and matched evidence",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Reference product count is exactly one documented distinct first completed event per reference flow. Verify issuing evidence, unique original lineage and the positive cohort denominator. An upper/lower range is inapplicable because the output is fixed by definition and the validator requires distinct bounds."
+      }
+    },
+    {
+      "process": "grant_support",
+      "row": "international_survey_air",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Transport work / passenger-km",
+      "collection": "cp_travel",
+      "baseline_name": "Scheduled commercial passenger air transport for a grant survey",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Scheduled commercial passenger air transport for a grant survey",
+      "verify_with": "Trip itinerary, mode and attendance logs and supplier confirmations"
+    },
+    {
+      "process": "grant_support",
+      "row": "local_survey_car",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Transport work / passenger-km",
+      "collection": "cp_travel",
+      "baseline_name": "Contracted local petrol passenger car transport for survey and appraisal",
+      "searched": true,
+      "status": "open",
+      "screen": "passenger car",
+      "reason": "The public passenger-car hit uses goods mass-distance for a forest collection route. Verify passenger-km and bus, car or other mode coverage separately.",
+      "scope": "Contracted local petrol passenger car transport for survey and appraisal",
+      "verify_with": "Trip itinerary, mode and attendance logs and supplier confirmations",
+      "screened_identity": "44ab0ffe-8818-4086-9406-d61d3c2e28e5@01.01.000"
+    },
+    {
+      "process": "grant_support",
+      "row": "survey_hotel",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of nights / room-night",
+      "collection": "cp_travel",
+      "baseline_name": "Hotel accommodation for attributable grant appraisal travel",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Hotel accommodation for attributable grant appraisal travel",
+      "verify_with": "Trip itinerary, mode and attendance logs and supplier confirmations"
+    },
+    {
+      "process": "grant_support",
+      "row": "agreement_written_translation",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of words / word",
+      "collection": "cp_media",
+      "baseline_name": "Contracted written translation for grant assessment and agreement",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Contracted written translation for grant assessment and agreement",
+      "verify_with": "Document versions and work, print, stock and recycler registers"
+    },
+    {
+      "process": "grant_support",
+      "row": "grant_office_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / sheet",
+      "collection": "cp_media",
+      "baseline_name": "Uncoated A4 office paper used for grant casework",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Uncoated A4 office paper used for grant casework",
+      "verify_with": "Document versions and work, print, stock and recycler registers",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "grant_support",
+      "row": "grant_black_toner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Black dry office printer toner consumed for grant paperwork",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Black dry office printer toner consumed for grant paperwork",
+      "verify_with": "Document versions and work, print, stock and recycler registers",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "grant_support",
+      "row": "grant_office_grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_site",
+      "baseline_name": "Metered grid electricity supplied to grant case offices",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Metered grid electricity supplied to grant case offices",
+      "verify_with": "Utility meter and facility booking/attendance records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Allocation integrity only for electricity kWh from each separate grant case office meter. The admissible ratio follows from a verified matched residual and a matched complete causal driver across users. The residual and case share cannot be inferred from throughput or an annual aggregate.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide the allocated shared electricity kWh from each separate grant case office meter by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "jica-organization-environment",
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "grant_support",
+      "row": "grant_meeting_room",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area-time / m²·h",
+      "collection": "cp_site",
+      "baseline_name": "Externally supplied meeting-room occupancy for grant casework",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Externally supplied meeting-room occupancy for grant casework",
+      "verify_with": "Utility meter and facility booking/attendance records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain authorized review/signing venue bookings by separately supplied room, actual usable area, occupied hours and allocation drivers for any parallel meetings. Separate building embedded service and administrative office loads. A ceremony date does not establish floor area or actual booking time."
+      }
+    },
+    {
+      "process": "grant_support",
+      "row": "grant_case_hosting",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Compute time / vCPU·h",
+      "collection": "cp_ict",
+      "baseline_name": "Virtual server compute for grant case systems",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Virtual server compute for grant case systems",
+      "verify_with": "Observed platform/host telemetry and service account statements"
+    },
+    {
+      "process": "grant_support",
+      "row": "grant_case_storage",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Storage-time / GB·h",
+      "collection": "cp_ict",
+      "baseline_name": "Digital storage service for agreement and appraisal records",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Digital storage service for agreement and appraisal records",
+      "verify_with": "Observed platform/host telemetry and service account statements",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Allocation integrity only for case storage capacity-time through initial execution on the same delivered storage service and accounting basis, separating replica and reserve coverage. The admissible ratio follows from a verified matched residual and a matched complete causal driver across users. The residual and case share cannot be inferred from throughput or an annual aggregate.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "GB·h/GB·h",
+            "basis": "Divide the allocated shared case storage capacity-time through initial execution on the same delivered storage service and accounting basis, separating replica and reserve coverage by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "grant_support",
+      "row": "grant_case_laptop",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Laptop computer used by grant caseworkers",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Laptop computer used by grant caseworkers",
+      "verify_with": "Asset, actual use and end-of-life register",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Bound applies to one verified asset-stage quantity. Different devices and nonoverlapping stages can contribute beyond one unit per service. Use physical lifetime, not annual or cohort-only use.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/item",
+            "basis": "Attributed items per verified grant casework laptop for this separate stage. Use actual cohort device-use hours divided by positive, compatible full-life all-user device-use hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021",
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "grant_support",
+      "row": "grant_survey_gnss",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "GNSS survey receiver used in commissioned topographic work",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "GNSS survey receiver used in commissioned topographic work",
+      "verify_with": "Asset, actual use and end-of-life register"
+    },
+    {
+      "process": "grant_support",
+      "row": "grant_paper_recycling",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Separately collected office paper waste for recycling",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Separately collected office paper waste for recycling",
+      "verify_with": "Document versions and work, print, stock and recycler registers",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Checks the measured dry paper substrate mass sent to this exchange’s treatment route against the positive independently reconciled dry mass of matching issued paper in the same stream, lot and period. Zero is route-specific and requires reconciled disposition evidence. Record alternate routes separately. Use gross treatment mass as the actual exchange where appropriate and skip the comparison if the dry substrates cannot be reconciled.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Divide the measured mass in kg of administrative grant working paper discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "jica-organization-environment",
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "grant_support",
+      "row": "grant_laptop_waste",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_assets",
+      "baseline_name": "Waste laptop computer delivered for documented treatment",
+      "searched": true,
+      "status": "open",
+      "screen": "e-waste",
+      "reason": "The WEEE candidate is mixed manufacturing scrap. Check the actual retired equipment class, handover mass or unit count and collector or treatment boundary.",
+      "scope": "Waste laptop computer delivered for documented treatment",
+      "verify_with": "Asset, actual use and end-of-life register",
+      "screened_identity": "26d0c8c6-6f1e-4fe2-8d42-32d356a3c689@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Sum 0.2 + 0.8 and 0.6 + 2.9 kg. Deliberately broad engineering sanity screen for one retired ordinary portable in the stated configuration, not an observation, material limit, or waste amount per outcome. Reuse, no route or separate battery are assessed independently.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "1",
+            "upper": "3.5",
+            "unit": "kg/item",
+            "basis": "Per complete grant administration laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    }
+  ]
+}

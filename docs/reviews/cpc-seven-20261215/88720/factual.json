@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "kind": "pcr-factual-review",
+  "pcr_path": "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/weapon-and-ammunition-manufacturing-services",
+  "workspace": "current",
+  "files": {
+    "manifest.yaml": "3f6dd84ecda19b2d0406bdd407f3102255e754aa64d8dd1aac1c61334accd34b",
+    "pcr.en-US.md": "855b45ebfcdc84b1c31498c52e23431164f38f57617ebbb9d1bd8fa4271ad878",
+    "pcr.zh-CN.md": "0dcf6cb3894c9dcb9413fbeafaaaf32846cc0ea132930893c8612eba3932e43c",
+    "structured.yaml": "2e8bb32ca65b66722c0f1375fcd64572b4cf94886d392dee25e07ad897550b86"
+  },
+  "author_id": "codex-pr66-revision-controller",
+  "reviewer_id": "/root/verification",
+  "conclusion": "pass",
+  "dimensions": [
+    {
+      "id": "F01",
+      "conclusion": "pass",
+      "finding": "基准是单场址在预定期间内的全部合格服务。每期至多确认一组，不能把多笔委托换成多个参考流。",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md#L35-L48",
+          "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/reference-unit",
+          "locator": "JRC ILCD 2010 §7.4.2.6 I，印刷页 200–201，PDF 220–221",
+          "observation": "原文允许按研究目的选用整段场址活动的参考量。此处采用一整个封闭账期，由 PCR 自定完整性条件。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L45-L46",
+          "source_ref": "tiangong:flowproperty:01846770-4cfe-4a25-8ad9-919d8d378345@03.00.004",
+          "locator": "flowPropertiesInformation.quantitativeReference.referenceToReferenceUnitGroup",
+          "observation": "独立直读计数属性，引用单位组 5beb6eed-33a9-47b8-9ede-1dfe8f679159 第 03.00.003 版。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L130-L141",
+          "source_ref": "tiangong:unitgroup:5beb6eed-33a9-47b8-9ede-1dfe8f679159@03.00.003",
+          "locator": "quantitativeReference.referenceToReferenceUnit 及 units.unit[0]",
+          "observation": "基准槽 0 为 Item(s)，因子 1。两项合格服务合并关闭仍只确认 1 item。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L201",
+          "source_ref": "pcr.zh-CN.md",
+          "locator": "第 38、190、201、217 行",
+          "observation": "反例为已结清两笔而范围内另有一笔未结。整期应暂缓，不能去掉未结记录后输出一组。"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "conclusion": "pass",
+      "finding": "保管和环境账户分开对账，内部划转、退回与损失须互斥，电、水、排放各用本量纲。",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md#L74-L76",
+          "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051",
+          "locator": "ILCD §7.4.2.4 I，印刷页 196–197，PDF 216–217，原始 PDF",
+          "observation": "逐类收集相关输入输出，覆盖消耗品、资源、废物和排放。四张环境卡没有穷尽其余交换，cp_register 逐项补入。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L195-L203",
+          "source_ref": "pcr.zh-CN.md",
+          "locator": "第 75、191–195、203、210、218 行",
+          "observation": "试算同一体积口径 2 + 10 − 3 − 0 − 8 − 1 = 0 m³。移交 8 m³ 再计一次会产生 −8 m³ 残差。保管移交也不能当成第二笔销售。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L209-L211",
+          "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/quality",
+          "locator": "ILCD §7.4.2.11 II，印刷页 211，PDF 231",
+          "observation": "完整性、比例和异常复查适用于各条实际记录。保密导致的缺数不能调为零或凭费用配平。"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "conclusion": "pass",
+      "finding": "专属读数先归属，只有剩下的互斥共用池可按物理驱动量分配。归属量已对应一组。",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md#L181-L182",
+          "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/subdivision",
+          "locator": "ILCD §7.9.2 I–II.b，印刷页 256，PDF 276",
+          "observation": "先拆分可独立追踪的部分。重复工作产生的实际消耗保留，归还及假设回收不产生额外抵扣。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L202",
+          "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/physical-causality",
+          "locator": "ILCD §7.9.3 III.a，印刷页 266，PDF 286",
+          "observation": "驱动量须能说明特定交换。用费用占比替代计量依据或拿份额充当产率均不成立。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L202-L203",
+          "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/scaling",
+          "locator": "ILCD §7.4.2.9 I–II，印刷页 204，PDF 224，并对照中文第 202、218 行",
+          "observation": "示例用电专属 20 kWh，另有 60 kWh 共用且本组驱动占 1/4，得 35 kWh，其他方 45 kWh，合计 80 kWh。再除以委托数会破坏总量。"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "conclusion": "pass",
+      "finding": "按 narrower 处理整期完整服务，限定同一客户连续持有相应权益、首次验收交还和服务费单独结清。范围不扩到一般交易。",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md#L15-L17",
+          "source_ref": "materials:5e8f76bb0c1b8b37e389c970e26558cbf6b12fa4e3f5c5ca99466b2b95d67102/division-88",
+          "locator": "unsd-cpc3，UNSD 2025-06-30 解释说明 PDF 473，第 88 大类首段",
+          "observation": "原文覆盖他人拥有投入的部分或全部外包，服务方不持有产出所有权，收费按服务计。PCR 进一步排除了局部合同。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L67-L76",
+          "source_ref": "materials:5e8f76bb0c1b8b37e389c970e26558cbf6b12fa4e3f5c5ca99466b2b95d67102/cpc-88720",
+          "locator": "unsd-cpc3，同版 PDF 480，88720 条交叉引用",
+          "observation": "该条指回第 88 大类。单独一笔费用或已付清的货物销售不能证明符合适用条件。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L217-L228",
+          "source_ref": "structured.yaml",
+          "locator": "第 18–43、343–366 行，实际 guidance 的 system_boundary、boundary_abstraction 与 validation_rules",
+          "observation": "返回的规则保留同一客户、全新完整服务、首次交还及单独结费，并排除混合和后续服务。只允许同一组合对应的受限核算。"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "conclusion": "pass",
+      "finding": "两项引文分别支持分类原意和清单方法。账期、公式及现场核验要求均属本方法限定，没有用示例充实际订单或数量。",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md#L237",
+          "source_ref": "materials:5e8f76bb0c1b8b37e389c970e26558cbf6b12fa4e3f5c5ca99466b2b95d67102/division-88",
+          "locator": "UNSD CPC 3.0，2025-06-30 解释说明 PDF 473，登记获取 2026-11-29",
+          "observation": "对照该版本和 480 页交叉引用，分类说明只支持服务关系，未给场址消费量或典型强度。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L238",
+          "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/confidentiality",
+          "locator": "JRC ILCD 2010 §7.4.2.10 I–II，印刷页 204–205，PDF 224–225，登记获取 2026-11-20",
+          "observation": "可在保密下接受审查或按条件聚合披露。正文第 17、211、219 行要求授权访问底稿，审查不可行时停止应用，公开摘要不能补足证据。"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "conclusion": "pass",
+      "finding": "两项已绑定交换的地区、交付边界、排放区室与属性限制可执行。另三项缺少适用的原生流，继续留待匹配。",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md#L111-L122",
+          "source_ref": "tiangong:flow:3a8411b6-e476-4f98-9d77-0d492661a07f@01.01.002",
+          "locator": "flowInformation.dataSetInformation.name.mixAndLocationTypes、geography.locationOfSupply 及 flowProperties 0/1",
+          "observation": "直接读取为香港水处理厂生产组合，自来水基准属性为体积，质量为另一属性。另一区域或不同供水身份另列，输配缺口另补，不能当作取水量。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L164-L175",
+          "source_ref": "tiangong:flow:08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+          "locator": "flowInformation.dataSetInformation.name.baseName、elementaryFlowCategorization 1.3.4 及 flowProperties 0",
+          "observation": "中英文为化石源二氧化碳和 carbon dioxide (fossil)，质量基准，限当期直接排入未细分空气。购电间接排放不能并入。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L167",
+          "source_ref": "tiangong:flowproperty:93a60a56-a3c8-11da-a746-0800200b9a66@03.00.003",
+          "locator": "quantitativeReference.referenceToReferenceUnitGroup",
+          "observation": "质量属性关联 93a60a57-a4c8-11da-a746-0800200c9a66，排放量记录物质质量。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L167",
+          "source_ref": "tiangong:unitgroup:93a60a57-a4c8-11da-a746-0800200c9a66@03.00.003",
+          "locator": "units.unit 第 0 项",
+          "observation": "基准 kg，因子 1。表征影响量不适用。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L96-L107",
+          "source_ref": "manifest.yaml",
+          "locator": "review_metadata.reference_flow_identity、unresolved.inventory_flow_uuids 和 unresolved_quantity_ranges",
+          "observation": "grid_power、accepted_portfolio、sanitary_out 均没有 flow_ref。输入电量用 kWh，未经处理的生活污水依移交体积，计数属性无法代替服务流身份。四个环境量均须取证。"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "conclusion": "pass",
+      "finding": "中英文并读及实际 guidance 复查确认，整期阻断、四张环境卡的适用条件和逐条核验没有在投影中丢失。",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md#L67-L88",
+          "source_ref": "pcr.zh-CN.md",
+          "locator": "第 67、74–76、88、201、217–219 行",
+          "observation": "服务产出必填。其余四项必须实际存在且身份匹配，有据未发生、实测零和缺数分别处理。未结委托阻断整期，两版一致。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L96-L219",
+          "source_ref": "structured.yaml",
+          "locator": "第 101–213、226–358、367–375 行，guidance 的 production_guidance.calculation_rules[0]",
+          "observation": "五张卡的行号标识、六个采集协议及两个来源均能回指，中文和英文 UUID、协议标识出现次数相符。输出的 qualify 规则明令不得删去未结委托。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L225-L231",
+          "source_ref": "manifest.yaml",
+          "locator": "status、content_maturity、classification_refs、review_metadata.methodology_review",
+          "observation": "四文件实际字节与作者提交、严格机检摘要相符。状态为 candidate，方法审查仍 pending，清单使用限于同一期间和已核对组合。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md#L67",
+          "source_ref": "structured.yaml",
+          "locator": "第 40 行，tiangong-pcr guidance --topic overview 返回 /items/2/value/product_classification_scope",
+          "observation": "在 4a9b36a2 作者工作树实际读取概要，完整服务、同一客户持续持有权益、首次验收交还与单独结费均可见。该字段还明确要求服务输出，四项环境交换按身份条件启用并逐项增补。"
+        }
+      ]
+    }
+  ]
+}

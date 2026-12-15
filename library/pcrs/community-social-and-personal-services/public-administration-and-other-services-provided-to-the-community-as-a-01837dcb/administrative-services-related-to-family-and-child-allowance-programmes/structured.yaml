@@ -1,10 +1,1280 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91340"
-  title: "Administrative services related to family and child allowance programmes"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.administrative-services-related-to-family-and-child-allowance-programmes"
+  classification_refs: "CPC 3.0 91340, narrower"
+  covered_products: "CRA administration through first actual issue of one newly approved CCB family case."
+  excluded_products: "Subsequent instalments and cases of ongoing CCB, related but separate programmes, actual birth registration, tax filing, child care and monetary transfer value."
+  representative_product: "Verified first issued CCB payment administration with the linked family entitlement case."
+  production_route: "Authorised partner data, actual My Account submission or delivered paper application, followed by initial approval, payment preparation and actual issue under the recorded channel."
+  market_state: "New approved family entitlement with reconciled first actual federal disbursement issue."
+functional_unit:
+  what: "CRA's first actually issued CCB family payment administration."
+  how_much: "1 item"
+  how_well: "Match a newly approved CCB family case with dated initial authorisation and an authoritative valid first issue event under the recorded channel."
+  how_long_or_cycle: "From actual CCB intake through the first valid release by the accountable authority or payment issuer."
+  reference_flow_link: "first_issued_ccb"
+system_boundary:
+  rules:
+    - rule_id: partner_and_applicant_paths
+      applies_to: "provincial or territorial interface, online and paper intake"
+      rule: "Observe authorised partner submission and validation at the CCB interface, or actual online entry or provider logging and conversion of paper receipt. Model only attributable transmission and actual partner or CRA work. Join duplicate submissions and route switching before normalization."
+      source_ids:
+        - oag-ccb-report-4
+        - cra-ccb-audit-response
+    - rule_id: approval_and_release_authority
+      applies_to: "CRA checks and first authorisation"
+      rule: "Include initial eligibility checks, clarifications, determination, actual review and calculation needed before release. Treat later risk-based validation and any recovery or ongoing monitoring as outside the initial output scope. Verification that a previously attributed event was in fact void is an outcome reconciliation, with subsequent risk operations remaining outside the numerator."
+      source_ids:
+        - oag-ccb-report-4
+        - cra-ccb-payment
+    - rule_id: real_issuer_route
+      applies_to: "actual CRA and PSPC release or evidenced alternative"
+      rule: "Link the initial award to the actual instruction and authoritative event. Include case-attributable PSPC handling of received instructions, print and actual dispatch work under the paper route where evidenced, or verified electronically executed release work. Include a manual issuance exception only where the provider confirms its actual route and covered work. Stop at valid issuer release or actual cheque handoff to postal dispatch. Later delivery or bank use is outside the foreground and any paired supplier coverage must be disclosed."
+      source_ids:
+        - oag-ccb-report-4
+        - cra-ccb-payment
+    - rule_id: scope_item_and_carryover
+      applies_to: "first payment and unsuccessful issue records"
+      rule: "Use the verified recipient and corresponding approved CCB entitlement record to link mixed instalments, catch-up payments and issue attempts to the original case. When a shared-custody filing updates one recipient’s existing entitlement and opens a newly approved case for the other recipient, record the update as maintenance and retain the other case through its verified first issue. Preserve actual preparation, corrections and release attempts for the same case through the effective gate. Maintain separate non-output and carryover ledgers and distinguish subsequent eligibility changes from issuance errors."
+      source_ids:
+        - oag-ccb-report-4
+        - cra-ccb-service-standards
+        - canada-income-tax-act-eligible-individual
+        - canada-income-tax-act-shared-custody-payment
+boundary_abstraction:
+  declared_starting_condition: "CRA receives the authorised CCB partner submission or the case's actual online or paper application."
+  starting_condition_role: "Attribute partner transmission only when dedicated to CCB and separable. Exclude the original vital-registration service and applicant activity before receipt."
+  product_classification_scope: "Public administration of a new family child allowance case ending at first confirmed issue."
+  recursive_input_rule: "Use verified actual route and subordinate or commissioned service scope. Internal dossier and agency-to-agency transfer rows serve linkage and never create separate market products."
+  upstream_dataset_requirement: "Match supplier location, technology, coverage of issuance and mail handoff and study period. Prevent duplication where print, mail or payment services already cover material and energy exchanges."
+  disclosure: "Report case acceptance proof, rule version, actual pathways and exceptions, date distinctions, provider roles, unresolved cohort and physical inventory quality, using privacy-safe data."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First issued Canada Child Benefit payment administration for a newly approved family case"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "CCB programme and applicable rule period"
+    - "de-identified link to the verified eligible recipient and that recipient’s newly approved CCB entitlement record"
+    - "actual intake pathway and changes"
+    - "initial eligibility authorisation and first-issue statuses"
+    - "actual issuer and payment channel including batch relationship"
+    - "study cohort and provider inventory boundary"
+reference_flows:
+  []
+measurement_rules:
+  - id: first_issue_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "New approved family cases with a valid first payment issuance"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one first valid release for each distinct pair of verified eligible recipient and newly approved CCB entitlement record. Group children, repeat filings and instalment or catch-up components under the same entitlement. In shared custody, count the verified first valid release for each independently approved recipient case. Record custody, death or household changes to an existing entitlement as maintenance and reconcile repeat or invalid issue attempts to the original case."
+  - id: preparation_vs_release
+    applies_to: "CRA batch and issuer confirmation"
+    required_property_ref:
+      name: "Dated authoritative events"
+      uuid: ""
+    required_unit: "item"
+    rule: "Distinguish positive determination, approved instructions, a confirmed nonvoid electronic release or a valid cheque with actual handoff for dispatch. A posted schedule, print record or PSPC data acceptance alone leaves issuance unverified. Reconcile rejected instructions and replacements to the earliest valid event."
+  - id: workload_and_physical_units
+    applies_to: "supplier and programme foreground"
+    required_property_ref:
+      name: "Compatible actual workload and inventory exchange"
+      uuid: ""
+    required_unit: "item, kg, kWh, GB or m2 by row"
+    rule: "Capture actual completed and non-output work by channel and provider. Record elapsed queue days separately from actual staff activity and any measured physical equipment, logistics or ICT units. No benefit amount or application service percentage may be a physical driver."
+process_map:
+  - id: ccb_application
+    name: "CCB partner or applicant receipt"
+    inclusion: "required"
+    inclusion_condition: "Receipt logged against a new candidate family case and actual route"
+    role: "Link the actual authorised submission, verify intake and keep amendments"
+    quantitative_reference: "One linked CCB application case for actual work"
+  - id: ccb_initial_approval
+    name: "Initial CCB eligibility and payment determination"
+    inclusion: "required"
+    inclusion_condition: "Case activity to establish initial approved eligibility and authorised benefit terms"
+    role: "Assess eligibility, process actual clarification and authorise an initial payment record"
+    quantitative_reference: "One linked approved CCB initial payment record"
+  - id: ccb_issuer_handoff
+    name: "First-payment batch preparation and validation"
+    inclusion: "required"
+    inclusion_condition: "Documented release preparation and actual handoff to the accountable issuer, including internal manual route where verified"
+    role: "Build and verify the linked first payment instruction and reconcile mixed batches"
+    quantitative_reference: "One initial CCB issue instruction aligned to the accountable issuer"
+  - id: ccb_issue
+    name: "Actual CCB first release"
+    inclusion: "required"
+    inclusion_condition: "Valid electronic release or officially dispatched valid cheque against approved case"
+    role: "Verify release in the issuer records and handle any reissue before the first valid release against the same case"
+    quantitative_reference: "One first-issue administrative service per verified recipient and new approved entitlement pair"
+  - id: ccb_provider_support
+    name: "Agency and issuer accommodation, ICT and capital support"
+    inclusion: "conditional"
+    inclusion_condition: "Resources used within the actual matching physical and service boundary"
+    role: "Measure and allocate shared physical processes across complete user and batch populations"
+    quantitative_reference: "Attributable flows per linked eligible first CCB issue"
+process_inventory:
+  - id: ccb_application
+    label: "CCB partner or applicant receipt"
+    inputs:
+      product:
+        - row_id: ccb_partner_transfer
+          role: "Authorised CCB partner data transfer"
+          name: "Authorised CCB partner data transfer"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Use only measured CCB-specific payload or compatible shared transport telemetry. Exclude stand-alone birth registration."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_application per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_application
+              source_ids:
+                - oag-ccb-report-4
+                - cra-ccb-audit-response
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: ccb_application_record
+          role: "Linked initial CCB family application"
+          name: "Linked initial CCB family application"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Join actual partner, online or paper submissions and their corrections to the same case."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_application per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_application
+              source_ids:
+                - oag-ccb-report-4
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: ccb_initial_approval
+    label: "Initial CCB eligibility and payment determination"
+    inputs:
+      product:
+        - row_id: linked_application_input
+          role: "Linked initial CCB family application"
+          name: "Linked initial CCB family application"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Trace the real programme entry and its de-identified state."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_application per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_application
+              source_ids:
+                - oag-ccb-report-4
+            ranges: []
+        - row_id: ccb_preissue_office_paper
+          role: "Office paper for actual CCB processing and notice"
+          name: "Office paper for actual CCB processing and notice"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure actual sheets consumed. Paper application does not imply paper notice. Scanning received paper does not entail consumption of new paper."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_cra_notice per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cra_notice
+              source_ids:
+                - oag-ccb-report-4
+                - cra-ccb-payment
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00422"
+                upper: "0.00604"
+                unit: "kg/sheet"
+                basis: "Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: ccb_initial_authorisation
+          role: "Approved initial CCB payment record"
+          name: "Approved initial CCB payment record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Record initial determination and payment authorisation separately from later risk validation."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_approval per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_approval
+              source_ids:
+                - oag-ccb-report-4
+                - cra-ccb-payment
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: ccb_issuer_handoff
+    label: "First-payment batch preparation and validation"
+    inputs:
+      product:
+        - row_id: ccb_approval_input
+          role: "Approved initial CCB payment record"
+          name: "Approved initial CCB payment record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Match the approved case to actual batch or authorised manual handling."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_approval per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_approval
+              source_ids:
+                - oag-ccb-report-4
+                - cra-ccb-payment
+            ranges: []
+        - row_id: ccb_authority_network
+          role: "Data transmission for actual payment instruction"
+          name: "Data transmission for actual payment instruction"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Reconcile sender and receiver. Count measured network volumes once at the same physical boundary and exclude volumes already assigned under another supplier profile."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_batch per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_batch
+              source_ids:
+                - oag-ccb-report-4
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: ccb_issuer_instruction
+          role: "Verified CCB payment instruction to issuer"
+          name: "Verified CCB payment instruction to issuer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Track both accepted and rejected handoffs. Acceptance of the instruction does not prove release. Count one linked initial instruction lineage handed off to the issuer per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_batch per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_batch
+              source_ids:
+                - oag-ccb-report-4
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: ccb_issue
+    label: "Actual CCB first release"
+    inputs:
+      product:
+        - row_id: ccb_issue_instruction_input
+          role: "Verified CCB payment instruction to issuer"
+          name: "Verified CCB payment instruction to issuer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Verify the original approval and issuer relationship even in mixed batches."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_batch per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_batch
+              source_ids:
+                - oag-ccb-report-4
+            ranges: []
+        - row_id: ccb_paper_cheque_stock
+          role: "Blank government cheque form"
+          name: "Blank government cheque form"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Log forms consumed or rejected. Exclude material already in the actual print-service profile."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_issue_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_issue_media
+              source_ids:
+                - oag-ccb-report-4
+                - eu-pef-2021
+            ranges: []
+        - row_id: ccb_issue_envelope
+          role: "Envelope for CCB cheque dispatch"
+          name: "Envelope for CCB cheque dispatch"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Count consumed envelopes and document actual material specification where observed."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_issue_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_issue_media
+              source_ids:
+                - oag-ccb-report-4
+                - eu-pef-2021
+            ranges: []
+        - row_id: ccb_print_service
+          role: "Government instrument printing service"
+          name: "Government instrument printing service"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "When a compatible supplier inventory replaces internal print exchanges, use actual printed articles. Avoid overlap with electricity, stock and equipment."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_issue_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_issue_media
+              source_ids:
+                - oag-ccb-report-4
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Divide the attributable accepted printed articles by the positive total of accepted articles measured at the same supplier handoff for the same print lot and article definition. Preserve other work and duplicates or rejects separately. Use this check only when this supplier profile replaces the corresponding internal print stages."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: ccb_postal_handoff
+          role: "Mail acceptance and dispatch preparation service"
+          name: "Mail acceptance and dispatch preparation service"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Use the verified handoff count and a service profile ending at dispatch. An inseparable last-mile profile is unresolved."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_issue_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_issue_media
+              source_ids:
+                - oag-ccb-report-4
+                - eu-pef-2021
+            ranges: []
+        - row_id: ccb_electronic_execution
+          role: "Electronic government payment execution service"
+          name: "Electronic government payment execution service"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Record actual electronic processing events including attempts where observed. Exclude transfers of money and later household banking."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_release per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_release
+              source_ids:
+                - oag-ccb-report-4
+                - cra-ccb-payment
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: first_issued_ccb
+          role: "First issued Canada Child Benefit payment administration for a newly approved family case"
+          name: "First issued Canada Child Benefit payment administration for a newly approved family case"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Count a single verified first valid issue for the case. Require issuing authority and actual channel evidence."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_release
+              source_ids:
+                - oag-ccb-report-4
+                - cra-ccb-payment
+            ranges: []
+      waste:
+        - row_id: ccb_rejected_print_waste
+          role: "Segregated waste office paper"
+          name: "Segregated waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use actual measured reject mass and evidenced disposal pathway. Do not assume treatment."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_issue_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_issue_media
+              source_ids:
+                - oag-ccb-report-4
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00422"
+                upper: "0.00604"
+                unit: "kg/sheet"
+                basis: "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      elementary:
+        []
+  - id: ccb_provider_support
+    label: "Agency and issuer accommodation, ICT and capital support"
+    inputs:
+      product:
+        - row_id: ccb_facility_electricity
+          role: "Administrative and printing facility grid electricity"
+          name: "Administrative and printing facility grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use actual office or print meter coverage. Reconcile it with the hosting and bundled printing profiles."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_operations per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_operations
+              source_ids:
+                - oag-ccb-report-4
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide residual electricity (kWh) allocated to covered CCB casework and non-overlapping printing work by the positive residual kWh of the office or print meter serving the documented work and all compatible users. First subtract every directly assigned draw from that same parent meter and period. Use observed area-hours or machine activity to allocate shared meter loads, including printing work without a dedicated meter. Preserve other compatible shares and unassigned electricity, and reconcile the residual within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: ccb_host_grid_electricity
+          role: "Data centre grid electricity for benefit processing"
+          name: "Data centre grid electricity for benefit processing"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use separately evidenced electricity and complete compatible computing workloads, including cases with no eligible output."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_host per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_host
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Hosting electricity assigned to the included CCB cohort using complete compatible workloads kWh divided by the positive residual kWh of the verified common host electricity meter serving the actual benefit workloads. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
+        - row_id: ccb_computer_capital
+          role: "Administrative notebook computer"
+          name: "Administrative notebook computer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Allocate actual capital production within scope by all-use lifetime service-hours."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges: []
+        - row_id: ccb_office_capital
+          role: "Administrative office building"
+          name: "Administrative office building"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Allocate actual floor area using comparable supported occupancy area-hours over its useful life."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: ccb_print_capital
+          role: "Institutional cheque printer"
+          name: "Institutional cheque printer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Use supported whole-life run hours or comparable print units. A bundled print profile that includes the printer receives no additional asset."
+          amount:
+            expression: "Actual attributed quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - oag-ccb-report-4
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: case_before_batch_sharing
+    applies_to: "actual intake, approval and corrections"
+    rule: "Assign dedicated exchanges by case key first. Record partner data transfer, online intake and paper handling separately from payment channel. Include actual repeat efforts in the linked case. Keep identifiable unsuccessful or open application workloads in their own accounts rather than shifting them into the eligible numerator."
+    source_ids:
+      - oag-ccb-report-4
+      - cra-ccb-service-standards
+      - eu-pef-2021
+  - rule_id: all_issuer_batch_uses
+    applies_to: "CRA to issuer batches and physical dispatch"
+    rule: "Allocate shared production against complete compatible physical activity at the same provider and time window. Use comparable print units or measured machine time for print batches. Include recurring payments, other represented benefits, rejects and actual replacement, incomplete or invalid uses. Neither funds, incompatible item counts nor calendar days allocate resources."
+    source_ids:
+      - oag-ccb-report-4
+      - eu-pef-2021
+  - rule_id: shared_accommodation_and_ict
+    applies_to: "provider operations and facilities"
+    rule: "Use direct actual workload or occupied area-hours for matching office space, measured compute or transmitted usage for hosts and actual print activity for production. Reconcile all users, across programmes and unresolved work as applicable, and reconcile electricity and bundled supplier boundaries."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: capex_multi_provider
+    applies_to: "shared office, processing and print capital"
+    rule: "Use total measured or evidenced full-life comparable utilisation as basis, across users. Distinguish CRA, PSPC and external assets. Assign each profile once and report useful life, repair treatment and gaps."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_application
+      process_id: "ccb_application"
+      flow_role: "intake"
+      record_type: "Channel and partner log"
+      raw_fields: "De-identified recipient key and linked CCB entitlement record, new case or existing entitlement update status, authority, actual receipt and validation timestamp, channel, active activity and scoped traffic"
+      collection_method: "Link all authorised entries and repeats to the verified recipient’s case. Reconcile shared-custody submissions separately for each recipient. Separate registration from the dedicated partner transfer and log actual active handling by route."
+      unit: "item, min or GB by record"
+      frequency: "Per received case and route event"
+      temporal_coverage: "Receipt and any duplicate entry reconciliation"
+      site_scope: "CRA and attributable partner interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated consented submission and case lineage"
+    - protocol_id: cp_approval
+      process_id: "ccb_initial_approval"
+      flow_role: "linked initial decision"
+      record_type: "Dated initial case determination"
+      raw_fields: "Recipient and entitlement link, initial approval or existing entitlement update status, actual pre-issue review and processing, activity minutes, separate later validation flag"
+      collection_method: "Reconcile the positive authorisation and distinguish active pre-issue validation from activities after issue. Use stated deadlines only as context."
+      unit: "item or min by record"
+      frequency: "Each recorded determination and actual clarification"
+      temporal_coverage: "First eligibility review to release preparation"
+      site_scope: "Actual CRA programme teams"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Approval record, elapsed dates separately from measured actual work"
+    - protocol_id: cp_batch
+      process_id: "ccb_issuer_handoff"
+      flow_role: "batch preparation and handoff"
+      record_type: "CRA and issuer instructions, batch activity"
+      raw_fields: "Case and batch keys, first-issue flag, actual data transmission, sender and receiver flags, handling time"
+      collection_method: "Match preparation and instruction at sender and issuer. Record accepted and invalid records. For telemetry, take decimal gigabytes by dividing the measured bytes by 1000000000 and avoid duplicate inclusion of the same transfer."
+      unit: "item or GB by row"
+      frequency: "Each actual handoff or evidenced manual preparation"
+      temporal_coverage: "First award instruction and dependent preparation or correction until issue"
+      site_scope: "Participating CRA, PSPC or actual accountable issuer"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Reconciled issuer and CRA status and dates"
+    - protocol_id: cp_release
+      process_id: "ccb_issue"
+      flow_role: "issued unit, electronic processing"
+      record_type: "Issuing ledger, transaction status and applicable handoff"
+      raw_fields: "Recipient and approved entitlement pair and correlated batch, payment channel, actual valid release, first and reversal flags, supplier activity count"
+      collection_method: "Check actual released electronic payment under the competent authority or valid physical cheque with actual dispatch handoff. Reconcile invalid or superseded attempts and retain workload telemetry. Do not disclose person-level identifiers, bank records or amounts in the study."
+      unit: "item"
+      frequency: "Each initial release and correction status"
+      temporal_coverage: "From instruction validation to verified effective first issue"
+      site_scope: "Competent payment issuer and agency ledger"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original authorisation and authoritative release or actual dispatch record"
+    - protocol_id: cp_cra_notice
+      process_id: "ccb_initial_approval"
+      flow_role: "paper used for actual first-issue work"
+      record_type: "Stock and observed notice or processing activity"
+      raw_fields: "Sheet count, actual grammage and area or measured mass, linked job or volume, profile boundary"
+      collection_method: "Log actual printing and processing materials, excluding page duplication, applicant originals and communications that follow first issue."
+      unit: "kg"
+      frequency: "Each job or matched actual stock interval"
+      temporal_coverage: "Before and through initial issue only"
+      site_scope: "Actual CRA or notice supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stock-use reconciliation and supplier coverage"
+    - protocol_id: cp_issue_media
+      process_id: "ccb_issue"
+      flow_role: "paper route products and rejects"
+      record_type: "Printing, packing and dispatch logs and waste tally"
+      raw_fields: "Print and reject records, form and envelope count, weight of rejects, actual dispatch event, supplier profile coverage"
+      collection_method: "Capture observed items or measured reject mass. Separate preparation, actual handoff and subsequent transportation. Track all actual batches and distinguish product stock already counted by a print provider from additional inventory."
+      unit: "item or kg by row"
+      frequency: "Every actual issuer batch with route meter period"
+      temporal_coverage: "Initial printing through actual valid dispatch handover"
+      site_scope: "PSPC or observed issuer print and dispatch chain"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Physical records and shared all-use stock reconciliation"
+    - protocol_id: cp_operations
+      process_id: "ccb_provider_support"
+      flow_role: "facility operations"
+      record_type: "Actual facility meter and utilisation logs"
+      raw_fields: "Metered kWh, zone, interval and actual all-use occupied area-hours or machine activity"
+      collection_method: "Directly meter zones where available. Use compatible actual facility or machine activity to apportion remaining electricity. Capture all relevant tasks and do not include supplier activity twice."
+      unit: "kWh"
+      frequency: "Comparable meter and actual utilisation windows"
+      temporal_coverage: "Actual work periods with linked cohort coverage"
+      site_scope: "Separate CRA, PSPC and other physical zones"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter scope and all-use checks including rejected work"
+    - protocol_id: cp_host
+      process_id: "ccb_provider_support"
+      flow_role: "digital operations"
+      record_type: "Host electricity and compute usage"
+      raw_fields: "Measured electricity by site, task and total compute driver by actual platform and window"
+      collection_method: "Attribute platform electricity by scoped compatible use with all benefit, non-output and recurring loads that used the same service. Report separation from external supplier profiles."
+      unit: "kWh"
+      frequency: "Matched provider utilisation and site meter periods"
+      temporal_coverage: "Dedicated and shared digital work through first release"
+      site_scope: "Verified hosts and network separately scoped"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Measured host scope, compute driver and all cases sharing the service"
+    - protocol_id: cp_assets
+      process_id: "ccb_provider_support"
+      flow_role: "relevant capital"
+      record_type: "Provider asset and full-life usage ledger"
+      raw_fields: "Verified asset quantity, physical scope, usable life, activity of case or batch and all compatible lifetime use"
+      collection_method: "Measure compatible occupancy, print throughput or device usage on the same unit for the studied task and all lifetime users. Identify assets already covered in supplier services."
+      unit: "item or m2 by row"
+      frequency: "Asset inventory cycle with actual use evidence"
+      temporal_coverage: "Full service life with actual study activity shares"
+      site_scope: "CRA, PSPC and other relevant supplied assets"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Physical inventory, demonstrated life and supplier overlap check"
+  calculation_rules:
+    - id: count_approved_first_issues
+      applies_to: "verified eligible recipient and approved CCB entitlement with a linked first release"
+      rule: "For each distinct pair of eligible recipient and newly approved entitlement record, find the earliest authoritative valid first issue and count the pair in N if that issue falls in the close-out window. Apply the test separately to each independently approved shared-custody recipient. Classify changes to an existing recipient’s entitlement as maintenance. Preserve the official instruction, actual electronic release or cheque handoff, operator dates and channel. If an event is confirmed void, recompute the count in the corresponding window and count the earliest verified valid release once."
+      inputs:
+        - cp_application
+        - cp_approval
+        - "cp_batch and cp_release"
+      output: "first issued family cases, item"
+      source_ids:
+        - oag-ccb-report-4
+        - cra-ccb-payment
+        - canada-income-tax-act-eligible-individual
+        - canada-income-tax-act-shared-custody-payment
+    - id: provider_batch_share
+      applies_to: "measured heterogeneous batch or provider pool"
+      rule: "F_case = F_pool × D_case / D_all. First split physically distinguishable electronic and physical operations and separately scoped office or production activities. Require compatible D_all greater than zero with no-output, recurring and outside-scope work included when they use the same pool. Document leftover and uncertain amounts for the pool; do not allocate by benefit payments or route percentages."
+      inputs:
+        - cp_batch
+        - cp_issue_media
+        - "cp_operations and cp_host in compatible intervals"
+      output: "allocated actual exchange in its own physical unit"
+      source_ids:
+        - oag-ccb-report-4
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: derive_print_mass
+      applies_to: "actual programme paper stock and discards"
+      rule: "Use actual mass or actual sheet count × measured area per sheet in m2 × supported grammage in g/m2 divided by 1000. Keep materials and weighed rejects distinct, and reconcile supplier profile coverage before summing."
+      inputs:
+        - "cp_cra_notice and cp_issue_media"
+      output: "scoped paper equivalent mass, kg"
+      source_ids:
+        - oag-ccb-report-4
+        - eu-pef-2021
+    - id: asset_service_share
+      applies_to: "capital for administration and issuer"
+      rule: "C_case = C_asset × U_case / U_life. Both usage quantities must have the same physical basis, and U_life includes all actual or evidence-backed uses and is greater than zero. Keep actual company or authority asset ownership and print-service inventory coverage distinct."
+      inputs:
+        - "cp_assets and matching asset inventory"
+      output: "allocated asset amount on its own unit"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: closed_cohort_normalization
+      applies_to: "closed eligible case cohort"
+      rule: "Sum directly linked and allocated physical amounts from all matched providers over the qualifying cohort and divide once by positive N. For N = 0 report actual absolute workload and no unit result. Close or carry forward non-issued cases and prior-period activity explicitly. Reconcile supplies, work excluded from the eligible numerator and unassigned balances."
+      inputs:
+        - "matched cp_application"
+        - "cp_release and attributed provider inventory"
+      output: "actual physical quantity per eligible first issue"
+      source_ids:
+        - oag-ccb-report-4
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: trace_first_family_issue
+      applies_to: "eligibility, issuer and release"
+      requirement: "Reconcile the de-identified recipient and initial entitlement record with the approval and authoritative issue or dispatch evidence. For shared custody, verify each recipient’s case history and distinguish a newly approved entitlement from a change to one already in payment. Confirm the dates and actual channel against the issuer records."
+      evidence: "Privacy-safe authoritative records for recipient and entitlement linkage, dates and states"
+    - id: provider_work_and_disjoint_scope
+      applies_to: "CRA, PSPC and supplier work or material lines"
+      requirement: "Use actual workload, media, energy and inventory boundary evidence. Retain elapsed time separately and distinguish pre-release processing from post-release risk work. Disclose inseparable or unknown exchange scope and validate allocation totals."
+      evidence: "Batch and provider reconciliation, facility evidence and documented overlap assessment"
+    - id: applicability_of_period_evidence
+      applies_to: "audit and service indicator applicability"
+      requirement: "Keep distinct approval, release, processing and receipt clocks for the actual historical or present period. Only infer actual workload from measured activity. An application timing percentage or historical aggregate cannot define the unit denominator."
+      evidence: "Versioned rules and actual process logs"
+validation_rules:
+  - rule_id: eligible_first_release_only
+    applies_to: "reference product"
+    rule: "Reject an output without a verifiable eligible recipient and newly approved CCB entitlement pair, dated approval and issuer evidence of the first valid release. In shared custody, reconcile each recipient’s entitlement separately. Reject child-only or household-only keys and counts based on existing-entitlement updates, programme aggregates, later instalments, duplicates, failed issues or notices without effective release."
+    source_ids:
+      - canada-income-tax-act-eligible-individual
+      - canada-income-tax-act-shared-custody-payment
+      - oag-ccb-report-4
+      - cra-ccb-payment
+  - rule_id: physical_cf_reconciliation
+    applies_to: "all-use physical inventory and supplier boundary"
+    rule: "Reject per-item results without a positive N, a compatible all-use denominator or distinct provider records. Reject overlapping inventory and supplier stages, and reject dollars or elapsed days used as physical exchange quantities."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: scope_and_privacy
+    applies_to: "programme, period and case evidence"
+    rule: "Reject an initial-administration inventory that includes post-issue risk validation, lacks de-identified cohort or actual route evidence, or publishes personal case details. Use aggregate application service statistics only as programme context."
+    source_ids:
+      - oag-ccb-report-4
+      - cra-ccb-service-standards
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use the per-entitlement inventory as a public administrative input in a broader study of the Canada Child Benefit, or compare verified CRA first-issue cohorts with equivalent eligibility, application and issuer coverage."
+  allowed_use: "Specific Canadian CRA first-family-case approval and issue, with observed partner and issuer stages."
+  excluded_use: "Other family benefits, overall application throughput, subsequent awards and cycles, transfers in dollars, childcare and private receipt estimates."
+  required_metadata: "Programme and date scope, auditable de-identified recipient and entitlement linkage, actual routes, first issue proof, provider and batching scope, asset and resource coverage."
+  required_quality_disclosure: "Data sourcing and aggregation, stage and branch uncertainty, reconciled output and no-output cases, actual physical scope and unresolved assets or loads."
+  update_trigger: "Changes in eligibility routing, issuers and proof of release, physical capacity or data, or changes to partner and postal service boundaries."
+data_sources:
+  - id: "oag-ccb-report-4"
+    type: "official_guidance"
+    reference: "https://open.canada.ca/data/dataset/3425acd7-dc78-4e42-a7ef-c8e6f669e7ed/resource/c74f6f4c-abc0-409b-a5cb-7d6badae173c/download/parl_oag_202102_04_e.pdf"
+    used_for: "Report 4, physical PDF pp. 9–10, 12–16 and 18, §§4.17–4.19, 4.28, 4.30, 4.34–4.36 and Exhibit 4.2, §§4.43–4.47 and 4.55–4.57. Observed application routes, custody changes and verification, first payments, post-issue risk checks and CRA to PSPC workflow."
+  - id: "canada-income-tax-act-eligible-individual"
+    type: "official_guidance"
+    reference: "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-122.6.html"
+    used_for: "Income Tax Act §122.6 definitions of eligible individual and shared-custody parent. Verify which study-period provisions apply."
+  - id: "canada-income-tax-act-shared-custody-payment"
+    type: "official_guidance"
+    reference: "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-122.61.html"
+    used_for: "Income Tax Act §122.61(1.1), calculation of CCB for an eligible individual in shared custody. Link each approval and actual first release to the corresponding recipient’s entitlement."
+  - id: "cra-ccb-payment"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html"
+    used_for: "Public first payment, direct deposit and progress instructions. Use study-period official evidence for route and availability."
+  - id: "cra-ccb-service-standards"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/service-standards-cra/service-standards-2025-26.html"
+    used_for: "FY2025–26 benefits digital and paper standards, time to issue notice and payment where applicable. Counts application outcomes, including outcomes without payment."
+  - id: "cra-ccb-audit-response"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/revenue-agency/corporate/about-canada-revenue-agency-cra/transparency-proactive-disclosure-canada-revenue-agency/disclosure-briefing-binders-parliamentary-appearances/standing-committee-public-accounts-2021-05-04.html"
+    used_for: "Historical parliamentary briefing, Canada Child Benefit, application partnerships and agency response to audit."
+  - id: "oag-ccb-summary"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/auditor-general/our-work/audit-reports/parl-oag-202102-04-e.html"
+    used_for: "2021 independent audit overview, actual administration and policy significance of the first payment."
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "UNSD CPC 3.0 explanatory notes p. 498, family and child allowance programmes."
+  - id: "eu-pef-2021"
+    type: "method_factor"
+    reference: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Annex I §§4.4.3, 4.4.4 and 4.5, logistics, capital coverage and physical allocation."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ITU-T L.1410 §§7.1.5, 7.2.3.5 and 7.3.3.9, scoped ICT service, meter and user support."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:2ad418a798b038081b5bfe7f0b55897b7f47a9b0fd58b7e2615337ae97ed616a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7115"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7115
+          line: 63
+          column: 1
+        end:
+          offset: 10779
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | CRA receives the authorised CCB partner submission or the case's actual online or paper application. |\n| starting_condition_role | Attribute partner transmission only when dedicated to CCB and separable. Exclude the original vital-registration service and applicant activity before receipt. |\n| product_classification_scope | Public administration of a new family child allowance case ending at first confirmed issue. |\n| recursive_input_rule | Use verified actual route and subordinate or commissioned service scope. Internal dossier and agency-to-agency transfer rows serve linkage and never create separate market products. |\n| upstream_dataset_requirement | Match supplier location, technology, coverage of issuance and mail handoff and study period. Prevent duplication where print, mail or payment services already cover material and energy exchanges. |\n| disclosure | Report case acceptance proof, rule version, actual pathways and exceptions, date distinctions, provider roles, unresolved cohort and physical inventory quality, using privacy-safe data. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| partner_and_applicant_paths | provincial or territorial interface, online and paper intake | Observe authorised partner submission and validation at the CCB interface, or actual online entry or provider logging and conversion of paper receipt. Model only attributable transmission and actual partner or CRA work. Join duplicate submissions and route switching before normalization. | oag-ccb-report-4, cra-ccb-audit-response |\n| approval_and_release_authority | CRA checks and first authorisation | Include initial eligibility checks, clarifications, determination, actual review and calculation needed before release. Treat later risk-based validation and any recovery or ongoing monitoring as outside the initial output scope. Verification that a previously attributed event was in fact void is an outcome reconciliation, with subsequent risk operations remaining outside the numerator. | oag-ccb-report-4, cra-ccb-payment |\n| real_issuer_route | actual CRA and PSPC release or evidenced alternative | Link the initial award to the actual instruction and authoritative event. Include case-attributable PSPC handling of received instructions, print and actual dispatch work under the paper route where evidenced, or verified electronically executed release work. Include a manual issuance exception only where the provider confirms its actual route and covered work. Stop at valid issuer release or actual cheque handoff to postal dispatch. Later delivery or bank use is outside the foreground and any paired supplier coverage must be disclosed. | oag-ccb-report-4, cra-ccb-payment |\n| scope_item_and_carryover | first payment and unsuccessful issue records | Use the verified recipient and corresponding approved CCB entitlement record to link mixed instalments, catch-up payments and issue attempts to the original case. When a shared-custody filing updates one recipient’s existing entitlement and opens a newly approved case for the other recipient, record the update as maintenance and retain the other case through its verified first issue. Preserve actual preparation, corrections and release attempts for the same case through the effective gate. Maintain separate non-output and carryover ledgers and distinguish subsequent eligibility changes from issuance errors. | oag-ccb-report-4, cra-ccb-service-standards, canada-income-tax-act-eligible-individual, canada-income-tax-act-shared-custody-payment |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 272
+              line: 8
+              column: 1
+            end:
+              offset: 332
+              line: 8
+              column: 61
+          text: "# CRA administration of a first Canada Child Benefit payment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7115
+              line: 63
+              column: 1
+            end:
+              offset: 7136
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32231"
+      family: "allocation"
+      span:
+        start:
+          offset: 32231
+          line: 503
+          column: 1
+        end:
+          offset: 34004
+          line: 512
+          column: 1
+      markdown: "## 7. Allocation and Co-product Treatment\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| case_before_batch_sharing | actual intake, approval and corrections | Assign dedicated exchanges by case key first. Record partner data transfer, online intake and paper handling separately from payment channel. Include actual repeat efforts in the linked case. Keep identifiable unsuccessful or open application workloads in their own accounts rather than shifting them into the eligible numerator. | oag-ccb-report-4, cra-ccb-service-standards, eu-pef-2021 |\n| all_issuer_batch_uses | CRA to issuer batches and physical dispatch | Allocate shared production against complete compatible physical activity at the same provider and time window. Use comparable print units or measured machine time for print batches. Include recurring payments, other represented benefits, rejects and actual replacement, incomplete or invalid uses. Neither funds, incompatible item counts nor calendar days allocate resources. | oag-ccb-report-4, eu-pef-2021 |\n| shared_accommodation_and_ict | provider operations and facilities | Use direct actual workload or occupied area-hours for matching office space, measured compute or transmitted usage for hosts and actual print activity for production. Reconcile all users, across programmes and unresolved work as applicable, and reconcile electricity and bundled supplier boundaries. | eu-pef-2021, itu-l1410-2024 |\n| capex_multi_provider | shared office, processing and print capital | Use total measured or evidenced full-life comparable utilisation as basis, across users. Distinguish CRA, PSPC and external assets. Assign each profile once and report useful life, repair treatment and gaps. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 272
+              line: 8
+              column: 1
+            end:
+              offset: 332
+              line: 8
+              column: 61
+          text: "# CRA administration of a first Canada Child Benefit payment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32231
+              line: 503
+              column: 1
+            end:
+              offset: 32272
+              line: 503
+              column: 42
+          text: "## 7. Allocation and Co-product Treatment"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_45079"
+      family: "validation"
+      span:
+        start:
+          offset: 45079
+          line: 546
+          column: 1
+        end:
+          offset: 46481
+          line: 554
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| eligible_first_release_only | reference product | Reject an output without a verifiable eligible recipient and newly approved CCB entitlement pair, dated approval and issuer evidence of the first valid release. In shared custody, reconcile each recipient’s entitlement separately. Reject child-only or household-only keys and counts based on existing-entitlement updates, programme aggregates, later instalments, duplicates, failed issues or notices without effective release. | canada-income-tax-act-eligible-individual, canada-income-tax-act-shared-custody-payment, oag-ccb-report-4, cra-ccb-payment |\n| physical_cf_reconciliation | all-use physical inventory and supplier boundary | Reject per-item results without a positive N, a compatible all-use denominator or distinct provider records. Reject overlapping inventory and supplier stages, and reject dollars or elapsed days used as physical exchange quantities. | eu-pef-2021, itu-l1410-2024 |\n| scope_and_privacy | programme, period and case evidence | Reject an initial-administration inventory that includes post-issue risk validation, lacks de-identified cohort or actual route evidence, or publishes personal case details. Use aggregate application service statistics only as programme context. | oag-ccb-report-4, cra-ccb-service-standards |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 272
+              line: 8
+              column: 1
+            end:
+              offset: 332
+              line: 8
+              column: 61
+          text: "# CRA administration of a first Canada Child Benefit payment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 45079
+              line: 546
+              column: 1
+            end:
+              offset: 45101
+              line: 546
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "partner_and_applicant_paths"
+      identity_kind: "explicit"
+      unit_id: "normative_7115"
+      source_span:
+        start:
+          offset: 8363
+          line: 78
+          column: 1
+        end:
+          offset: 8791
+          line: 78
+          column: 429
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "approval_and_release_authority"
+      identity_kind: "explicit"
+      unit_id: "normative_7115"
+      source_span:
+        start:
+          offset: 8792
+          line: 79
+          column: 1
+        end:
+          offset: 9291
+          line: 79
+          column: 500
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "real_issuer_route"
+      identity_kind: "explicit"
+      unit_id: "normative_7115"
+      source_span:
+        start:
+          offset: 9292
+          line: 80
+          column: 1
+        end:
+          offset: 9949
+          line: 80
+          column: 658
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "scope_item_and_carryover"
+      identity_kind: "explicit"
+      unit_id: "normative_7115"
+      source_span:
+        start:
+          offset: 9950
+          line: 81
+          column: 1
+        end:
+          offset: 10777
+          line: 81
+          column: 828
+    - pointer: "/allocation_rules/0"
+      rule_id: "case_before_batch_sharing"
+      identity_kind: "explicit"
+      unit_id: "normative_32231"
+      source_span:
+        start:
+          offset: 32345
+          line: 507
+          column: 1
+        end:
+          offset: 32807
+          line: 507
+          column: 463
+    - pointer: "/allocation_rules/1"
+      rule_id: "all_issuer_batch_uses"
+      identity_kind: "explicit"
+      unit_id: "normative_32231"
+      source_span:
+        start:
+          offset: 32808
+          line: 508
+          column: 1
+        end:
+          offset: 33289
+          line: 508
+          column: 482
+    - pointer: "/allocation_rules/2"
+      rule_id: "shared_accommodation_and_ict"
+      identity_kind: "explicit"
+      unit_id: "normative_32231"
+      source_span:
+        start:
+          offset: 33290
+          line: 509
+          column: 1
+        end:
+          offset: 33691
+          line: 509
+          column: 402
+    - pointer: "/allocation_rules/3"
+      rule_id: "capex_multi_provider"
+      identity_kind: "explicit"
+      unit_id: "normative_32231"
+      source_span:
+        start:
+          offset: 33692
+          line: 510
+          column: 1
+        end:
+          offset: 34002
+          line: 510
+          column: 311
+    - pointer: "/validation_rules/0"
+      rule_id: "eligible_first_release_only"
+      identity_kind: "explicit"
+      unit_id: "normative_45079"
+      source_span:
+        start:
+          offset: 45174
+          line: 550
+          column: 1
+        end:
+          offset: 45779
+          line: 550
+          column: 606
+    - pointer: "/validation_rules/1"
+      rule_id: "physical_cf_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_45079"
+      source_span:
+        start:
+          offset: 45780
+          line: 551
+          column: 1
+        end:
+          offset: 46125
+          line: 551
+          column: 346
+    - pointer: "/validation_rules/2"
+      rule_id: "scope_and_privacy"
+      identity_kind: "explicit"
+      unit_id: "normative_45079"
+      source_span:
+        start:
+          offset: 46126
+          line: 552
+          column: 1
+        end:
+          offset: 46479
+          line: 552
+          column: 354
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7115"
+      source_span:
+        start:
+          offset: 7115
+          line: 63
+          column: 1
+        end:
+          offset: 7136
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7115"
+      source_span:
+        start:
+          offset: 7164
+          line: 67
+          column: 1
+        end:
+          offset: 8290
+          line: 74
+          column: 203
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32231"
+      source_span:
+        start:
+          offset: 32231
+          line: 503
+          column: 1
+        end:
+          offset: 32272
+          line: 503
+          column: 42
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_45079"
+      source_span:
+        start:
+          offset: 45079
+          line: 546
+          column: 1
+        end:
+          offset: 45101
+          line: 546
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:2ad418a798b038081b5bfe7f0b55897b7f47a9b0fd58b7e2615337ae97ed616a"
+  generated_content_sha256: "sha256:e57a8c37daf6e09cc3a309b3d0cce35574476da0e545962d70859d0323237e6d"

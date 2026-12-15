@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "kind": "pcr-factual-review",
+  "pcr_path": "library/pcrs/metal-products-machinery-and-equipment/special-purpose-machinery/revolvers-pistols-other-firearms-and-similar-devices-other-arms",
+  "workspace": "current",
+  "files": {
+    "manifest.yaml": "bfbc798fcf7534ff9d458aadfd74d557d0f29b22a1f220f446beedfda85e9bb2",
+    "pcr.en-US.md": "fc3586a0531d3a2ca5eed3f37d80b08dafa5706cbc7372950aebbf249ccc3bda",
+    "pcr.zh-CN.md": "431e83680688852bfc7e618ac2f95270089bbac1b347aa3d1ce33ccc3aadc6f7",
+    "structured.yaml": "60d999ef8c1b1d5d812892cb79c8f8420a0cb5a24ce5b9bfb8ee459a44b9e595"
+  },
+  "author_id": "codex-pr66-revision-controller",
+  "reviewer_id": "/root/review_88720",
+  "conclusion": "pass",
+  "dimensions": [
+    {
+      "id": "F01",
+      "conclusion": "pass",
+      "finding": "The reference kg comes from first release of the complete eligible population at one plant in one period. Direct net weights carry no further tare deduction. A later sale, returned stock and repeat entries cannot increase D.",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:12–14,32–55,239–249,266,276,281,295–296",
+          "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/reference-unit",
+          "locator": "ILCD §7.4.2.6 I, printed pp. 200–201, PDF 220–221",
+          "observation": "One reference unit is supported. The choice of net kg and the first-release gate belong to the PCR. Positive D and a unique reference row are required. A count and the mass of shipments cannot substitute for D."
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:276–281",
+          "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/scaling",
+          "locator": "ILCD §7.4.2.9 I–II, printed p. 204, PDF 224",
+          "observation": "Each matched flow total is divided once by aggregate released net mass. A check with 10 and 30 kg carrying 20 and 30 kWh gives 50/40 kWh per kg. Converting to MJ yields 4.5 MJ per kg. Unweighted averaging would give 5.4."
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "conclusion": "pass",
+      "finding": "The inventory captures saleable output before dispatch and keeps unsold packaging in scope. Opening and closing movements reconcile finished stock, station materials, stored waste and water independently.",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:12,72–75,239,266,270,276,280",
+          "source_ref": "materials:20d960f37244e8c99c67df3792740a21e4b3dfe375dcfc0e4ca872a4f7b938f4/production-variables",
+          "locator": "Eurostat Prodcom, Available variables and the PCR stock check",
+          "observation": "If 10 kg of board is applied before release, 4 kg ships and 6 kg remains with unsold released stock, the revised protocol still captures 10 kg. The board evidence request includes unsold lots. Opening stock dispatches and returns cannot add to D."
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:55,112,131,148,203,218,269,279–280,288,297",
+          "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/quality",
+          "locator": "JRC ILCD §7.4.2.11 I and II.a–b, II.e, printed p. 211, PDF 231",
+          "observation": "The checks distinguish waste generated from handoffs. For an isolated waste store, transfer 4 kg plus closing 3 kg less opening 2 kg gives 5 kg generated. External wastewater volume, contained water and direct vapour have distinct roles. Stocks, retention and release terms cannot overlap."
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "conclusion": "pass",
+      "finding": "The revised period and lot paths are mutually exclusive. The register captures current family activity including unfinished work before a period deduction. Residual allocation explicitly rejects negative pools and avoids division for zero.",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:73,257,267,277,288,297",
+          "source_ref": "structured.yaml",
+          "locator": "cp_register temporal coverage, period_match and check_register",
+          "observation": "In a test with opening carry 20 kWh, current released work 80 and current unfinished work 30, the period calculation gives 20 + 110 − 30 = 100. The already matched lot route gives 20 + 80 = 100. Double subtraction yielding 70 is barred. The closing 30 carries forward once."
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:97,256–258,268,297",
+          "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/subdivision",
+          "locator": "ILCD §7.9.2 I–II.b, printed p. 256, PDF 276",
+          "observation": "A 100 kWh total with dedicated readings of 60 and 50 produces a negative residual and fails even if redistribution could force a total of 100. Readings of 60 and 40 leave zero and require no division."
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:256–258,297",
+          "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/physical-causality",
+          "locator": "ILCD §7.9.3 III.a, printed p. 266, PDF 286",
+          "observation": "A positive residual requires causal drivers spanning all users, a positive sum and unit total shares. A 60 kWh residual with equal users gives 30 each. Physical quantities remain separate from attribution and waste recovery does not create an automatic credit."
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "conclusion": "pass",
+      "finding": "This narrower relation requires independent preclassification, one family, own production, documented state, one plant and one period. Mixed populations and service-only activities are excluded. The separately scoped 44720 method and historical shared proxy provide no eligibility shortcut.",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:12–26,65,72,287,295,307",
+          "source_ref": "materials:7f86a40ac7fd4fcf96746c3f73b7f8f41b8b92d9b47a3f5dc278e4b4c420e65f/cpc-44730",
+          "locator": "UNSD CPC 3.0, October 2026 pre-edited version, printed p. 507, PDF 508",
+          "observation": "The official administrative entry distinguishes the adjacent subclasses. It does not certify any actual consignment. The method requires prior records and coherent release, ownership and mass evidence."
+        },
+        {
+          "pcr_pointer": "manifest.yaml#classification_refs",
+          "source_ref": "docs/reviews/pcr149-original-ids-20261127/44720-44730.json",
+          "locator": "Historical hold rationale compared with the present release population and period register",
+          "observation": "The prior hold concerned an undifferentiated two-code proxy. The current single-family account and its period-specific stock bridge are distinct. No code assignment is inferred from an environmental record."
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "conclusion": "pass",
+      "finding": "Four source references have bounded uses. The reporting gate, period arithmetic and validation tests are PCR-specific choices. The manifest records site evidence needs without claiming representative quantity ranges.",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:12,72,276,317",
+          "source_ref": "materials:20d960f37244e8c99c67df3792740a21e4b3dfe375dcfc0e4ca872a4f7b938f4/production-variables",
+          "locator": "Eurostat Prodcom, Available variables, retained 12 December 2026 HTML lines 4831–4836",
+          "observation": "Actual output may remain in stock. Invoicing can occur in a different period. Subcontracting is separately reported. The source establishes these distinctions without furnishing the PCR balance formula."
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:54,268,278,298,319",
+          "source_ref": "materials:1f5a8cf5d36c35929a5e63c36821db6b25c82b6974510821f93e5fffd1b1ebc0/kwh-to-mj",
+          "locator": "NIST SP 811, Appendix B.9, Energy, kilowatt hour to megajoule",
+          "observation": "The exact multiplier is 3.6. Conversion applies once to attributed electricity, without a fuel or efficiency adjustment."
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:75,289,297,318",
+          "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/confidentiality",
+          "locator": "JRC ILCD §7.4.2.10, printed pp. 204–205, PDF 224–225",
+          "observation": "The source allows aggregate publication and protected reviewer access to underlying records. The completeness guard blocks inaccessible required inventories."
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "conclusion": "pass",
+      "finding": "The nine cards distinguish energy, supplied water, transferred effluent, vapour, two packaging materials, two segregated packaging wastes and the sole net mass output. Binding a record cannot establish actual site use or a waste destination.",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:54–55,95–159,268–269,278–279",
+          "source_ref": "tiangong:flow:d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36",
+          "locator": "Tap water, 01.01.001, reference slot 0 Mass, secondary slot 1 Volume",
+          "observation": "The purchased tap water card uses kg and excludes recirculation. The separate wastewater exchange remains in cubic metres. A water balance uses measured density and water fraction. Unexplained residuals cannot establish vapour emissions. Point-of-use electricity remains a separate energy exchange."
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:167–229,270,280",
+          "source_ref": "tiangong:flow:8bde297e-98df-463f-bcb4-0db52bf6e0b5",
+          "locator": "Board supply qualifiers and cp_pack records for the conditional packing account",
+          "observation": "The board card specifies multilayer purchased stock, recycled content, C, E or F and at least 80 percent fibre. A finished carton needs its own record. The PE-LD film is segregated from other polymers. Weighed packaging waste is distinct from tare accompanying accepted output."
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:41–47,75,87,237–250,298",
+          "source_ref": "structured.yaml",
+          "locator": "reference_flow_definition and the finished_mix product row in process release",
+          "observation": "The referenced identity is used for a plant production mix by mass. The PCR separately requires classification, first-release and weighing records, additional actual exchanges, and matching supplier boundaries."
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "conclusion": "pass",
+      "finding": "The revised English and Chinese text agree on first release, the treatment of unsold packaging, the two exclusive carryover paths and all three residual cases. The projection preserves the same restrictions.",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:12–75,87–250,256–298,304–319",
+          "source_ref": "pcr.zh-CN.md",
+          "locator": "Sections 1–11 and revised lines 65, 256, 267, 270, 277 and 297",
+          "observation": "Both texts include the whole family’s current activity on a period basis, leave matched lot amounts intact and include unsold packaging. Negative residuals are rejected even if shares could sum back to the meter. Unit, source, protocol and flow identifiers correspond."
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:65,256,267,270,277,297",
+          "source_ref": "structured.yaml",
+          "locator": "boundary_abstraction, split_first, cp_register, cp_pack, period_match and check_register",
+          "observation": "Two fresh in-memory projections reproduced the reviewed bytes. All 33 source references resolve to four sources. The five protocols cover nine cards with consistent process assignment and all six calculations reference valid inputs."
+        }
+      ]
+    }
+  ]
+}

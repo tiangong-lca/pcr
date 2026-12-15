@@ -1,10 +1,1372 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91280"
-  title: "Administrative services related to the detention or rehabilitation of criminals"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.administrative-services-related-to-the-detention-or-rehabilitation-of-criminals"
+  classification_refs: "CPC 3.0 91280 Administrative services related to the detention or rehabilitation of criminals (narrower scope)"
+  covered_products: "One CSC original initial Correctional Plan first approved and filed available to authorized institutional users for an eligible federal penitentiary admission"
+  excluded_products: "Judicial sentencing and decisions, clinical or educational services, custody operations, delivery or supervision of programs, plan updates, transfer/reception without a qualifying new initial plan, parole/release and ongoing follow-up"
+  representative_product: "First approved initial Correctional Plan filed for authorized use after Canadian federal penitentiary admission"
+  production_route: "Linked penitentiary admission and information assembly, planning consultation and attributable review, initial approval and first authorized institutional filing"
+  market_state: "Completed and initially available corrections administrative outcome"
+functional_unit:
+  what: "Prepare, approve and make a first institutional corrections plan available to authorized users for the qualifying admission"
+  how_much: "One distinct original approved and first operationally filed initial plan per qualifying federal penitentiary admission"
+  how_well: "Confirm governing edition and actual case evidence for eligible reception, consultation, mandated initial planning and completed quality control, operative approval and posted or recorded authorized use status"
+  how_long_or_cycle: "Documented reception opening the qualifying intake through first operative approval and initial authorized filing and availability for institutional use"
+  reference_flow_link: "initial_correctional_plan_available"
+system_boundary:
+  rules:
+    - rule_id: reception_initial_scope
+      applies_to: "Qualifying reception and case input evidence"
+      rule: "Include initial federal reception records only as they open the linked planning case, administration of actual requests for necessary authorized records and validation of the in-scope evidence bundle. Keep judicial or sentencing work, detention decisions and conditions, actual operation of custody and clinical or schooling process outputs outside. Limit field collection to anonymized workflow evidence and physical quantities."
+      source_ids:
+        - unsd-cpc3-2025
+        - canada-ccra-section-15-1
+        - csc-case-management-evaluation
+        - csc-directive-705-6
+    - rule_id: planning_consultation
+      applies_to: "Actual initial CSC planning and contribution"
+      rule: "Include actual case planning contact with the person whose plan is being developed and authorized team, administrative evidence coordination and assessment, substantive case drafting and preapproval revisions. Include externally supplied administrative interpretation only if authorized and delivered in scope. For clinical, educational or separately controlled substantive assessments or other services, account for actual administrative collection, receipt and use of their outputs only. Do not build or disclose individual assessment content, diagnosis or supervision details."
+      source_ids:
+        - canada-ccra-section-15-1
+        - csc-directive-705-6
+        - csc-directive-705-5
+        - csc-case-management-evaluation
+    - rule_id: approval_and_handoff
+      applies_to: "First applicable clearance and usable record filing"
+      rule: "Include the original plan approval and quality review evidenced under the applicable case edition, correction of required deficiencies before first approval and first administrative filing so authorized users can act from the operative plan. Where separate, verify the matching effective plan version and first official availability. Do not require unrelated signed approvals or proof of a program, referral outcome or release. File a copy for the purposes of evidence only when it is part of completing initial administrative delivery."
+      source_ids:
+        - canada-ccra-section-15-1
+        - csc-directive-705-6
+        - csc-directive-705-5
+        - csc-case-management-evaluation
+    - rule_id: exclude_and_allocate_support
+      applies_to: "Institutional space, equipment and provider roles"
+      rule: "Include only actually attributable planning and filing tasks and documented corresponding space, staff activity, provider and asset life. Keep surrounding detention, security, facility-wide noncase space, program operation and tracking, healthcare, education and maintenance of the plan after first availability outside. Resolve shared resources by the complete physical user and workload pools, disjoint stages and complete service life."
+      source_ids:
+        - unsd-cpc3-2025
+        - canada-ccra-section-15-1
+        - csc-case-management-evaluation
+        - csc-sustainable-development-report
+        - eu-pef-2021
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "First recorded federal penitentiary reception of the qualifying admission for which an initial CSC plan is to be prepared."
+  starting_condition_role: "Defines the intake case and starts counting plan-related administrative work. Only in-boundary receipt or processing of already existing records counts, even when source records predate reception."
+  product_classification_scope: "CPC 3.0 91280 expressly includes public corrections administration related to detention or rehabilitation. This service ends before supervision or program delivery. Court and sentencing decisions, treatment and education are distinct."
+  recursive_input_rule: "Carry matched original intake evidence and preapproval plan dossier once. Existing clinical, educational, legal or disciplinary records contribute only directly observed administrative receipt, consultation or evidence use in the plan case. A contracted activity is attributed once as assessed provider scope or mutually disjoint operations."
+  upstream_dataset_requirement: "Use regional physical facility, support meetings, office materials, communications, equipment and verified supplier service, maintenance and treatment. Take shares within actual authorized planning activity and distinguish correctional institution totals, other authorities and providers."
+  disclosure: "Report route and applicable instruments, masked case outcome and tracked stage timestamps, provider and geographic coverage, recorded staff and support activity for resource attribution, unmeasured exchanges and uncertainty. Do not collect personal data, underlying assessments or security controls in the public inventory."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First approved initial Correctional Plan filed for authorized use after Canadian federal penitentiary admission"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Canadian federal CSC authority and penitentiary site"
+    - "applicable time and instruments"
+    - "deidentified unique admission lineage and initial-plan eligibility"
+    - "confirmed input evidence and consultations"
+    - "applicable quality review and approval"
+    - "original operative plan version"
+    - "first authorized institutional availability and dated evidence"
+    - "actual regional facility and supplier scope"
+    - "completion cohort with declared allocation boundaries"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_initial_plan
+    applies_to: "Verified original admission and first authorized plan status"
+    required_property_ref:
+      name: "Distinct initial plans approved and first made available"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one plan for its distinct qualifying admission when the approval and operational filing records are both verified and matched to that inaugural operative version. If events are separate use the later timestamp. Transfers, readmission review of an existing plan, duplicate copies, meetings, distribution events and subsequent changes produce no additional initial outputs."
+  - id: measure_planning_workload
+    applies_to: "Assembly, consultation, corroboration, review and attributable ICT load"
+    required_property_ref:
+      name: "Matching measured active tasks, physical resource and scoped support"
+      uuid: ""
+    required_unit: "recorded source unit"
+    rule: "Separate actual active shared or direct workload and materials from calendar elapsed time and standard deadlines. Record observed casework by admission token, work package, stage and organization; include part-completed or omitted outputs in resource reconciliation without adding a plan. Do not infer resource use from the reported rate or number of admissions."
+  - id: measure_physical_basis
+    applies_to: "Media, meeting, office services and equipment"
+    required_property_ref:
+      name: "Actual physical quantity for each exchange with matched scope"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Use compatible area-time, energy or water volume, carrier quantity/mass, measured digital and service activity and independently recorded proof of treatment. Separate case-related administrative space from joint detention operations and separate supplier coverages. Record used material, stocks and waste routes without personal details."
+process_map:
+  - id: record_intake
+    name: "Initial plan case reception and authorized evidence assembly"
+    inclusion: "required"
+    inclusion_condition: "Qualifying federal reception linked to an initial plan case"
+    role: "Open one distinct masked record and verify authorized evidence and prerequisites"
+    quantitative_reference: "One linked initial intake planning dossier"
+  - id: plan_consult
+    name: "Initial correctional planning, consultation and evidence assessment"
+    inclusion: "required"
+    inclusion_condition: "Actual case planning linked to the qualifying intake"
+    role: "Record actual consultation, evidence use, case drafting and corrections before approval"
+    quantitative_reference: "One preparation dossier for review of the initial plan"
+  - id: approve_plan
+    name: "Initial plan approval and quality review"
+    inclusion: "required"
+    inclusion_condition: "Initial dossier and applicable approving authority with evidence"
+    role: "Verify authorized quality review and first approval for an identified active plan version"
+    quantitative_reference: "One first approved initial plan dossier"
+  - id: file_plan
+    name: "First authorized institutional availability of the approved plan"
+    inclusion: "required"
+    inclusion_condition: "Approved operative initial plan and first authorized opening evidence"
+    role: "Record authorized institutional filing and first availability up to documented completion"
+    quantitative_reference: "One verified approved and first available initial Correctional Plan"
+  - id: plan_support
+    name: "Case-attributable office, supplier and asset support"
+    inclusion: "required"
+    inclusion_condition: "Measured resources serving the approved initial planning gate"
+    role: "Reconcile linked planning, office and digital resources, regional providers, devices and treatment across actual user populations"
+    quantitative_reference: "One set of attributable physical exchanges per qualifying plan"
+process_inventory:
+  - id: record_intake
+    label: "Initial plan case reception and authorized evidence assembly"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: initial_intake_planning_dossier
+          role: "Linked initial intake planning dossier"
+          name: "Linked initial intake planning dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Transfer a distinct initial planning dossier identified by the masked qualifying admission. Attach only the verified administrative evidence state needed for review."
+          amount:
+            expression: "Attributable quantity from cp_intake per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - canada-ccra-section-15-1
+                - csc-directive-705-6
+                - csc-case-management-evaluation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: plan_consult
+    label: "Initial correctional planning, consultation and evidence assessment"
+    inputs:
+      product:
+        - row_id: received_intake_planning_dossier
+          role: "Linked initial intake planning dossier"
+          name: "Linked initial intake planning dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Match the same admission dossier on first receipt for central case planning. Routine record retrievals and copied evidence do not produce additional dossier handoffs."
+          amount:
+            expression: "Attributable quantity from cp_intake per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - canada-ccra-section-15-1
+                - csc-directive-705-6
+                - csc-case-management-evaluation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: case_preapproval_plan_dossier
+          role: "Prepared initial Correctional Plan review dossier"
+          name: "Prepared initial Correctional Plan review dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Transfer one case-linked plan review package after documented preparation and consultation. Keep early drafts linked to the same initial version lineage. Count one linked initial reviewed plan package per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output."
+          amount:
+            expression: "Attributable quantity from cp_consult per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_consult
+              source_ids:
+                - canada-ccra-section-15-1
+                - csc-directive-705-6
+                - csc-directive-705-5
+                - csc-case-management-evaluation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: approve_plan
+    label: "Initial plan approval and quality review"
+    inputs:
+      product:
+        - row_id: received_preapproval_plan_dossier
+          role: "Prepared initial Correctional Plan review dossier"
+          name: "Prepared initial Correctional Plan review dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Match the same prepared dossier at entry to authorized quality review. Separate rechecking the same stage from a distinct output."
+          amount:
+            expression: "Attributable quantity from cp_consult per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_consult
+              source_ids:
+                - canada-ccra-section-15-1
+                - csc-directive-705-6
+                - csc-directive-705-5
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: approved_first_plan_dossier
+          role: "First approved initial Correctional Plan dossier"
+          name: "First approved initial Correctional Plan dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Transfer the operative initial version with its dated approver-role evidence for first authorized filing. An internal approval alone does not establish availability."
+          amount:
+            expression: "Attributable quantity from cp_approve per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_approve
+              source_ids:
+                - csc-directive-705-6
+                - csc-directive-705-5
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: file_plan
+    label: "First authorized institutional availability of the approved plan"
+    inputs:
+      product:
+        - row_id: received_approved_first_plan_dossier
+          role: "First approved initial Correctional Plan dossier"
+          name: "First approved initial Correctional Plan dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Receive the first approved operative version and reconcile it against official filing and authorized availability records. Keep subsequent revision lineage separate."
+          amount:
+            expression: "Attributable quantity from cp_approve per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_approve
+              source_ids:
+                - csc-directive-705-6
+                - csc-directive-705-5
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: initial_correctional_plan_available
+          role: "First approved initial Correctional Plan filed for authorized use after Canadian federal penitentiary admission"
+          name: "First approved initial Correctional Plan filed for authorized use after Canadian federal penitentiary admission"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "One first authorized and operationally filed initial plan is delivered for the distinct qualifying admission. Verify the approval and first availability on the same operative version."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_file
+              source_ids:
+                - canada-ccra-section-15-1
+                - csc-directive-705-6
+                - csc-directive-705-5
+                - csc-case-management-evaluation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: plan_support
+    label: "Case-attributable office, supplier and asset support"
+    inputs:
+      product:
+        - row_id: commissioned_intake_interpretation
+          role: "Authority-commissioned spoken interpretation for initial plan consultation"
+          name: "Authority-commissioned spoken interpretation for initial plan consultation"
+          flow_type: "product"
+          property_unit: "Duration / min"
+          description: "Include actually delivered interpreter time attributable to consultation for the initial plan. Separate service, mode, and physical travel if applicable. Preserve no dialogue or identity details."
+          amount:
+            expression: "Attributable quantity from cp_meeting per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_meeting
+              source_ids:
+                - canada-ccra-section-15-1
+                - csc-directive-705-6
+                - eu-pef-2021
+            ranges: []
+        - row_id: plan_external_room_occupation
+          role: "Externally supplied meeting-room service for actual initial plan consultation"
+          name: "Externally supplied meeting-room service for actual initial plan consultation"
+          flow_type: "product"
+          property_unit: "Area-time / m²·h"
+          description: "Only use when this service is externally purchased and linked to case consultation or its authorized review. Record room area and actual occupation with embedded energy, capital or treatment kept separate from own-site inventory."
+          amount:
+            expression: "Attributable quantity from cp_meeting per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_meeting
+              source_ids:
+                - csc-directive-705-6
+                - csc-sustainable-development-report
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m²·h/m²·h"
+                basis: "Actual contracted area-hours attributed to eligible initial-plan consultation or review divided by positive area-hours of the same shared room hire after removing excluded bookings and directly assigned portions. Use a compatible floor-area convention and mutually exclusive room intervals or disjoint spatial shares where concurrent users occupy the room."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: initial_plan_office_grid_electricity
+          role: "Grid electricity delivered to office space serving initial plan casework"
+          name: "Grid electricity delivered to office space serving initial plan casework"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Allocate actual measured electricity for recorded office activity under the correct regional electricity scope. Exclude detainee accommodation and prison operations, and separately reconcile directly metered meeting or purchased hosting resources."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - csc-sustainable-development-report
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Office electricity attributed to initial plan work by eligible operated area-hours or measured use kWh divided by the positive residual kWh of the separately defined casework office meter, excluding residential detention and unrelated services. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: initial_plan_office_water
+          role: "Metered municipal drinking water supplied to casework office space"
+          name: "Metered municipal drinking water supplied to casework office space"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Allocate verified supply volume actually serving offices. Require the site's observed all-user basis and water type, separate from detention space or shared provider consumption."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - csc-sustainable-development-report
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "Potable office water attributed to initial plan work m³ divided by the positive residual m³ of the separately verified potable office-supply meter, excluding detention space. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: plan_a4_working_paper
+          role: "Uncoated A4 office paper used for initial plan case records"
+          name: "Uncoated A4 office paper used for initial plan case records"
+          flow_type: "product"
+          property_unit: "Number of items / sheet"
+          description: "Measure actual stock released and consumed for paper-based drafts and authorized first records. Keep retained evidence sheet records distinct from discarded sheets. No paper assumed for electronic handling."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - csc-directive-705-6
+                - csc-sustainable-development-report
+                - eu-pef-2021
+            ranges: []
+        - row_id: plan_black_dry_toner
+          role: "Black dry toner used in office printing for initial plan work"
+          name: "Black dry toner used in office printing for initial plan work"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Verify actual printer route and attributable consumed toner mass after separating cartridge casing and unconsumed stock. Do not assume prints from plan count."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - csc-sustainable-development-report
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "2e-05"
+                upper: "0.0002"
+                unit: "kg/impression"
+                basis: "Per actually printed side of standard monochrome office text near rated cartridge coverage. The provisional calculation divides 60–200 g net dry toner by 1,000–3,000 printed sides. Check net consumable and actual yields for the device and exclude cartridge housing. Observe reprints separately from delivered pages."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: initial_plan_office_voice
+          role: "Supplied fixed-network voice calling for actual initial plan casework"
+          name: "Supplied fixed-network voice calling for actual initial plan casework"
+          flow_type: "product"
+          property_unit: "Duration / min"
+          description: "Collect only count and actual duration of authorized operator or case planning voice contact, tied to the case stage by a masked event identifier. Record no phone number or call content."
+          amount:
+            expression: "Attributable quantity from cp_ict per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ict
+              source_ids:
+                - csc-directive-705-6
+                - itu-l1410-2024
+            ranges: []
+        - row_id: initial_plan_compute
+          role: "Hosted virtual compute for initial plan file and casework activity"
+          name: "Hosted virtual compute for initial plan file and casework activity"
+          flow_type: "product"
+          property_unit: "Compute time / vCPU·h"
+          description: "Measure the hosted workload only if this way of delivery is used. State whether provider power and hardware stages are included, and avoid duplicate local or communications accounting."
+          amount:
+            expression: "Attributable quantity from cp_ict per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ict
+              source_ids:
+                - csc-case-management-evaluation
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "vCPU·h/vCPU·h"
+                basis: "Divide vCPU-hours logged for initial Correctional Plan workloads by positive independently recorded all-user vCPU-hours on that same provider billing pool and interval, using the same execution or reservation definition for both. Exclude separately metered pools and reconcile all other workloads and the unassigned remainder."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
+        - row_id: initial_plan_storage
+          role: "Hosted record storage service for case file through first plan availability"
+          name: "Hosted record storage service for case file through first plan availability"
+          flow_type: "product"
+          property_unit: "Storage-time / GB·h"
+          description: "Measure actual storage size and elapsed storage in the scoped period. Account separately for subsequent plan upkeep, unrelated platform content and any separate transfer service."
+          amount:
+            expression: "Attributable quantity from cp_ict per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ict
+              source_ids:
+                - csc-case-management-evaluation
+                - itu-l1410-2024
+            ranges: []
+        - row_id: initial_plan_video_transfer
+          role: "Supplied data transmission for remote initial plan consultation"
+          name: "Supplied data transmission for remote initial plan consultation"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "When actual remote video consultation is independently supplied and material, record only transmitted data quantity attributable to the case. Split provider live conferencing, hosted recording and local device operation without overlap."
+          amount:
+            expression: "Attributable quantity from cp_ict per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ict
+              source_ids:
+                - csc-directive-705-6
+                - itu-l1410-2024
+            ranges: []
+        - row_id: initial_plan_casework_laptop
+          role: "Office laptop computer used for initial plan casework"
+          name: "Office laptop computer used for initial plan casework"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use actual in-boundary device workload and a complete physical all-user useful-life denominator for attributable manufacture and other disjoint asset stages."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - csc-sustainable-development-report
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: initial_plan_office_printer
+          role: "Office laser printer for actual plan paper records"
+          name: "Office laser printer for actual plan paper records"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate the verified share of an actual printer used from comparable impressions or duty time over the complete asset lifetime. Attribute its operation separately only where outside the supplied scope."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - csc-sustainable-development-report
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: initial_plan_office_fitout
+          role: "Office fit-out serving institutional initial plan work"
+          name: "Office fit-out serving institutional initial plan work"
+          flow_type: "product"
+          property_unit: "Area / m²"
+          description: "Allocate a physical fraction of the actual administrative office fit-out using useful-life area-time. Keep whole institution, real property asset dataset and externally supplied room stages disjoint."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - csc-sustainable-development-report
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: plan_office_paper_recycling
+          role: "Discarded office paper sent to documented recycling from initial plan work"
+          name: "Discarded office paper sent to documented recycling from initial plan work"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Distinguish retained administrative files and discarded paper. Count this recycling exchange only for an evidenced receiving route. Keep other or unknown paper-waste routes and quantities separate."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - csc-sustainable-development-report
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.210 × 0.297 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: initial_plan_retired_laptop
+          role: "Waste laptop computer delivered for documented electronics treatment"
+          name: "Waste laptop computer delivered for documented electronics treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Link each retired laptop or counted homogeneous batch to the verified electronics treatment route. Record net kg of the hardware delivered to the receiving treatment boundary, with packaging tare deducted. Include installed parts as delivered and record separately routed accessories or components separately. Allocate the compatible net mass once using the documented case share of asset use. If a separately declared prospective scenario is used, substantiate net mass for the same device configuration and match the evidenced receiving route. Keep unresolved mass or route explicit."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - csc-sustainable-development-report
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_scope_work
+    applies_to: "Distinct CSC administrative and directed provider tasks"
+    rule: "Directly assign actual case-gate reception, plan preparation, consultation and approval workload to the relevant participant and provider once. Exclude creation of source legal or clinical/educational records and actual program or housing operation. Where an authorized official or contracted service contributes to multiple purposes, count distinct task segments using verified participant hours, measured provider load or delivered service quantities. Keep supplier-reported gross quantities and underlying scopes disjoint."
+    source_ids:
+      - canada-ccra-section-15-1
+      - csc-directive-705-6
+      - csc-case-management-evaluation
+      - eu-pef-2021
+  - rule_id: alloc_joint_physical
+    applies_to: "Whole site and shared workload"
+    rule: "Split dedicated meters or activities before assigning common pools. In each shared facility, service and ICT pool use the measured relevant area-time, device/CPU workload, clocks, metered volume or similarly documented full physical driver. Include all occupants, units and active and idle duty uses in the reconciled denominator; subtract dedicated nonplan work or carry it as a distinct allocation share, without counting these resources as plan burdens. Facility overall bed occupancy, persons admitted and registry case counts do not provide adequate common-resource denominators."
+    source_ids:
+      - csc-case-management-evaluation
+      - csc-sustainable-development-report
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: alloc_no_output
+    applies_to: "Work across plan cohorts, periods and no-output groups"
+    rule: "Measure resources consumed by all applicable outcomes: approved and filed, still pending, initial work superseded before completion, refused or cancelled. No-output work adds no units to the first-availability count, and its matching shared load remains with the relevant administrative service family. With a declared complete first-availability cohort trace earlier linked case and allocated stages. For bounded periods reconcile carry-in and carry-out pending work without double use. Do not discard missing or partly observed quantities or silently label them zero. A zero-output or materially unreconciled period totals physical amounts and gaps without reporting a per-plan result."
+    source_ids:
+      - csc-case-management-evaluation
+      - canada-ccra-section-15-1
+      - eu-pef-2021
+  - rule_id: alloc_lifetime
+    applies_to: "Disjoint full-life equipment, fit-out and ICT stages"
+    rule: "Apply each asset's matching physical driver within the CSC plan boundary and over the complete actual or defensibly justified useful life in the denominator. Include other office, case, service and occupants' workloads, and keep active/idle or replacement assumptions explicit. Preserve disjoint manufacturing, replacement, maintenance and measured operational or end-of-life boundaries. Where bundled provider inventory includes an equipment, hosting or treatment stage, avoid repeating the stage in internal activity."
+    source_ids:
+      - csc-sustainable-development-report
+      - eu-pef-2021
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake
+      process_id: "record_intake"
+      flow_role: "Linked reception and authorized initial-plan dossier"
+      record_type: "Anonymized admission and intake evidence registry"
+      raw_fields: "Random event ID, site region, case lineage and governing edition, associated intake variant, acceptance and source status with timestamps, protected-record handling workload"
+      collection_method: "Use randomly assigned case tokens or aggregate verified case linkage and activity. Do not export personal file material. Identify a genuinely new qualifying initial plan; track incomplete, duplicate or revised-only outcomes. Link requested, valid, unavailable and late evidence states without transferring their content."
+      unit: "item; task-hour"
+      frequency: "Each observed in-scope event or reconciled reporting interval"
+      temporal_coverage: "Verified eligible reception through in-scope planning dossier transfer"
+      site_scope: "CSC federal penitentiary intake and authorized records office"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated receipt and anonymized new-case linkage, evidence received with version status"
+    - protocol_id: cp_consult
+      process_id: "plan_consult"
+      flow_role: "Actual consultation, corroboration and initial planning work"
+      record_type: "Deidentified planning work and consultation log"
+      raw_fields: "Intake ID and source genre, evidence received status, event time and modality, activity type, role hours and eligibility of any outside support, version and correction state"
+      collection_method: "Count actual plan drafting and person/team consultation, not program delivery. Reconcile relevant administrative assessment and receipt of existing evidence to observed tasks. Split information gathering and interpretation or shared room by actual staffing/use. Keep medical or educational decisions and reports as outside outputs."
+      unit: "item; task-hour; min"
+      frequency: "Each observed in-scope event or reconciled reporting interval"
+      temporal_coverage: "Linked intake dossier received through operative draft ready for approval"
+      site_scope: "Authorized CSC case administration positions and documented commissioned support"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated deidentified consultation activity, confirmed evidence use and draft lineage"
+    - protocol_id: cp_approve
+      process_id: "approve_plan"
+      flow_role: "Applicable quality review and original approval"
+      record_type: "Administrative plan review and authorization ledger"
+      raw_fields: "Deidentified case token and matching version, applicable route, authorized role, review type/times, evidence received and correction status, original approval time"
+      collection_method: "Verify distinct completed authorized checks and original approval under the governing version. Measure actual time and handling; do not take a deadline as processing duration or keep deliberation contents. Reconcile corrected drafts before approval and distinguish later plan maintenance."
+      unit: "item; task-hour"
+      frequency: "Each observed in-scope event or reconciled reporting interval"
+      temporal_coverage: "Initial draft review through original operational approval"
+      site_scope: "Applicable approving authority and quality-review contributors"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Version and authorization validation and deidentified stage timestamps"
+    - protocol_id: cp_file
+      process_id: "file_plan"
+      flow_role: "Verified first filed, first operatively available initial plan"
+      record_type: "Official operative-plan approval and filing/availability event metadata"
+      raw_fields: "Case token, initial-approved version identifier and timestamps, first authorized use evidence/status, filing medium and distinct case count"
+      collection_method: "Match authorized approval, first official availability and exact case version. Record the later event when steps differ. Verify institutional access without storing credentials or the underlying plan. Confirm no output increment for draft posting, corrective updates, duplicates, referrals or transfers already tied to an initial case."
+      unit: "item"
+      frequency: "Each observed in-scope event or reconciled reporting interval"
+      temporal_coverage: "First approval through actual initial filed availability"
+      site_scope: "Authorized CSC receiving and recordkeeping function"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Independent linkage of masked approval and first operative filing event with timestamps"
+    - protocol_id: cp_meeting
+      process_id: "plan_support"
+      flow_role: "Authorized initial-plan consultation facility and language assistance"
+      record_type: "Observed attendance, provider time and meeting-room evidence"
+      raw_fields: "Coded task, actual in-person or virtual modality, official participation time, externally supplied interpretation minutes, room area and occupation duration, supplier coverage interval"
+      collection_method: "Measure actual linked planning or approval meeting work and external assistance, with no dialogue or personal identifiers. Take shares for other work, time and users, venue facilities and occupancy. Keep external room-embedded operation distinct from office meters and other purchased services."
+      unit: "task-hour; min; m²·h"
+      frequency: "Each observed in-scope event or reconciled reporting interval"
+      temporal_coverage: "Verified in-gate meeting and work duration"
+      site_scope: "Actual authorized meeting site and recorded provider boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Reconciled room booking with actually observed time or provider acceptance"
+    - protocol_id: cp_site
+      process_id: "plan_support"
+      flow_role: "Administrative sites' electricity and municipal water"
+      record_type: "Site utility and administrative occupancy or job log"
+      raw_fields: "Meter period, kWh and supply type/volume, all measured mixed users/areas, time-of-use and physical workload, building and utilities boundaries including unrelated institution work"
+      collection_method: "Resolve dedicated office or metered room use and shared building pools from matching periods. Report full relevant usage basis and method to distinguish other occupants and detention operations. Measure linked office water only with verified source and attributable usage. Leave material inseparable loads unresolved."
+      unit: "kWh; m³; m²·h"
+      frequency: "Each observed in-scope event or reconciled reporting interval"
+      temporal_coverage: "Matching actual resource reporting and administrative use interval"
+      site_scope: "Relevant CSC office or actual directed supplier premise, by compatible data region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and occupancy reconciliation with observed CSC activity and stage coverage"
+    - protocol_id: cp_media
+      process_id: "plan_support"
+      flow_role: "Actual case document carrier and office waste"
+      record_type: "Issue/return stock log, consumed material or print records and offsite disposition"
+      raw_fields: "Actual route, material and retained version; sheets, gram weight and area or measured mass, toner consumed, duplicate use, retained/waste split, actual recipient and destination"
+      collection_method: "Reconcile all physically issued and consumed media with returned stock, retained records and actual discarded categories. Report treatment only where evidenced, otherwise separate disposal destination or unresolved gap. Distinguish printing and media quantity without recording plan contents."
+      unit: "sheet; kg"
+      frequency: "Each observed in-scope event or reconciled reporting interval"
+      temporal_coverage: "Actual media and collection during preparation and first availability"
+      site_scope: "Authorized office print/media operations and observed waste receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Carrier records plus physical stock and waste-route evidence"
+    - protocol_id: cp_ict
+      process_id: "plan_support"
+      flow_role: "Separate actual case processing, data retention and communications services"
+      record_type: "Masked operational transaction telemetry and carrier/provider scope records"
+      raw_fields: "Stage and workload token, actual compute time, storage size/time, transmission bytes and fixed-line minutes, provider stages and regions, physical all-users and idle/active loads"
+      collection_method: "Use aggregate workload/time and verify route and marginal or shared resources. Reconcile all current users and idle capacity and split case storage and actual communication under disjoint provider or site datasets. Exclude stored personal details and any control architecture from the public evidence and environmental model."
+      unit: "vCPU·h; GB·h; GB; min"
+      frequency: "Each observed in-scope event or reconciled reporting interval"
+      temporal_coverage: "Observed linked ICT use and storage to first authorized access"
+      site_scope: "Actual internal office or region-specific contracted supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Disjoint provider stage declaration and audited activity/pool totals"
+    - protocol_id: cp_assets
+      process_id: "plan_support"
+      flow_role: "Complete-life office equipment and premises purposes"
+      record_type: "Asset register with use and treatment records"
+      raw_fields: "Asset type and owner, manufacture, useful life, case/all use and idle, other operations, replacement and upkeep, disposal treatment and mass with stage limits"
+      collection_method: "Use traced actual device workload or appropriate occupancy/space across all users and full life. Reconcile ownership and membership of purchased ICT or venue stages. Attribute manufacture, in-use stages, replacement, upkeep and treatment once, using observed or justified expected asset life and disposal assumptions. For retired laptops, record device configuration or batch and item count, net kg with the tare measurement, and the corresponding treatment receipt or traceable configuration and receiving-route evidence for a declared scenario."
+      unit: "item; m²; m²·h; use-hour; kg"
+      frequency: "Each observed in-scope event or reconciled reporting interval"
+      temporal_coverage: "Actual gate usage in numerator and documented complete useful life in denominator"
+      site_scope: "Observed office asset holder, equipment supplier and receiving treatment stage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset use with observed or justified useful life work records and treatment provenance"
+  calculation_rules:
+    - id: calc_first_plan_count
+      applies_to: "First approved and filed plan cohort"
+      rule: "N = count of distinct eligible admission IDs with the same initial approved plan version first available to authorized users within the declared cohort. For separate events use the actual later event. A missed deadline does not by itself change eligibility. A subsequent changed version cannot add to N."
+      inputs:
+        - "Anonymized linked intake"
+        - "approval and official first-availability events"
+      output: "Eligible initial plan quantity (item)"
+      source_ids:
+        - canada-ccra-section-15-1
+        - csc-directive-705-6
+        - csc-directive-705-5
+        - csc-case-management-evaluation
+    - id: calc_cohort_bridge
+      applies_to: "Closed-family physical quantity and pending rollover"
+      rule: "Eligible closed service-family quantity in each physical unit = verified linked opening work in progress + observed newly accrued quantities − verified case-linked closing work in progress, after recording visible adjustments and separate exclusions. Link reopened qualifying work and later periods on the same lineage. For completion cohorts trace precompletion direct and allocated work without duplication."
+      inputs:
+        - "Period and actor ledgers"
+        - "admission linkage and outcomes with documented compatible measurement units"
+      output: "Matched physical quantities with no-output, incomplete and completed work identified"
+      source_ids:
+        - csc-case-management-evaluation
+        - eu-pef-2021
+    - id: calc_pool_share
+      applies_to: "Administrative space, host systems and external suppliers"
+      rule: "Attributed exchange quantity = total disjoint physical pool × verified case scope physical activity / full physical activity for all comparable uses. Match source, location, work type and interval. Document base load share and reconcile residual with the full pool."
+      inputs:
+        - "Utility meters"
+        - "measured activities"
+        - "actual room and provider use and denominator data"
+      output: "One attributable physical quantity by exchange and unit"
+      source_ids:
+        - csc-sustainable-development-report
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: calc_compatible_units
+      applies_to: "Material, digital, consultation and equipment quantities"
+      rule: "Reconcile actual net sheets issued with case consumption and returned or retained stocks and observed treatment paths. If conversion is needed, mass kg = sheets × verified sheet area m² × recorded grammage g/m² / 1000, without converting again after allocating kg. Time-weighted storage in GB·h is the sum of actual size in GB times occupied time for each observed period. Area-time uses actual area and duration."
+      inputs:
+        - "Material dimensions and mass"
+        - "asset occupation"
+        - "provider size and elapsed resource holding logs"
+      output: "Documented physical row units with one conversion basis"
+      source_ids:
+        - csc-sustainable-development-report
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: calc_full_lifecycle
+      applies_to: "Confirmed asset stage quantities"
+      rule: "Assigned stage quantity = complete stage quantity × verified in-scope plan activity / total physical use over full asset life. Use the same asset attribution unit across numerator and denominator, and include competing users and periods. Evidence prior use, damage, replacements and track the receiving treatment if allocated separately."
+      inputs:
+        - "Full-life physical activity"
+        - "verified stage pool"
+        - "relevant in-boundary use and scope breakouts"
+      output: "Separate complete-life stage share for asset-related flows"
+      source_ids:
+        - csc-sustainable-development-report
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: calc_per_initial_plan
+      applies_to: "Each nonfixed inventory amount"
+      rule: "Reference quantity per plan = (reconciled direct work resource quantity + independently nonoverlapping allocated resource quantity) / N. Include attributed no-output workload in the relevant closed family but open work only through the documented matching bridge. Positive N and materially complete reconciled physical denominators are required."
+      inputs:
+        - "Matched measurement"
+        - "shared activity and verified first approved available plan count"
+      output: "A distinct physical exchange per qualifying initial plan"
+      source_ids:
+        - csc-case-management-evaluation
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: quality_initial_case
+      applies_to: "Qualifying actual CSC initial output"
+      requirement: "Provide edition-specific evidence tying the unique masked admission to consultation, approval and initial filing and authorized availability. State outstanding timing or version differences. Record a later approved version separately without original output increment."
+      evidence: "Reconciled stage-level official recorded status and timestamp with provider and cohort"
+    - id: quality_consumption
+      applies_to: "Measured all actual route and supplier exchange stages"
+      requirement: "Match observed facility/admin scope, actual case workload and regional technology. Report if each material row is observed, estimated, zero, inapplicable or unresolved separately. Avoid treating departmental waste or energy reports and evaluation timing measures as a file-hour or per-plan intensity source."
+      evidence: "Original consumption or scoped service records with attributable site, timeline and invoked media"
+    - id: quality_pool_and_privacy
+      applies_to: "Complete and disjoint physical bases and evidence protection"
+      requirement: "Confirm full-site/user and full-life denominators, no-output and open cases and supplier-stage presence and nonoverlap. Retain anonymized event identifiers or aggregated evidence in study outputs, with no clinical or security data and no resident personal files."
+      evidence: "Meter/all-user and complete lifecycle records without personal or facility security details"
+validation_rules:
+  - rule_id: validate_initial_output
+    applies_to: "Identity and endpoint evidence"
+    rule: "Verify a distinct CSC federal reception and first approved and filed initial Correctional Plan. Match actual operative version and initial authorized availability. Exclude review-only re-admission, custody transfers without qualifying initial plan, care, decisions after initial planning and judicial orders as outputs."
+    source_ids:
+      - unsd-cpc3-2025
+      - canada-ccra-section-15-1
+      - csc-directive-705-6
+      - csc-directive-705-5
+  - rule_id: validate_planning_and_route
+    applies_to: "Actual case preparation, approval and authorized administrative use"
+    rule: "Verify three paired dossier handoffs, actual consultation and any supplementary evidence use for the same case, role distinctions, linked approval and initial filing under applicable policy versions. Exclude independent assessments and program delivery as standalone foreground activity. Report observed quantities with all material source and unit limits."
+    source_ids:
+      - canada-ccra-section-15-1
+      - csc-directive-705-6
+      - csc-directive-705-5
+      - csc-case-management-evaluation
+  - rule_id: validate_actual_exchanges
+    applies_to: "Measured physical rows, site boundary and provider accounting"
+    rule: "Check atomically stated quantities, material balance and treatment destination, scoped administration-site resource, actual route technology and distinct suppliers. Hold unresolved UUID matches or physical range gaps for study qualification; no unmeasured volume or case identity can be fabricated."
+    source_ids:
+      - csc-sustainable-development-report
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: validate_alloc_and_data
+    applies_to: "Temporal cohort, whole-life use and public evidence"
+    rule: "Verify included incomplete and no-output work and temporal continuity, all-user physical pools and lifecycle activities with compatible units. If physical coverage is incomplete, treat normalized burden as unresolved. Disclose only deidentified or aggregate evidence relevant to the LCA without any residents' data or operational custody detail."
+    source_ids:
+      - csc-case-management-evaluation
+      - csc-sustainable-development-report
+      - eu-pef-2021
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "Upon publication, secondary_dataset for one eligible initial Correctional Plan first approved and filed in the Canadian federal penitentiary system."
+  downstream_use: "Use one approved and filed plan as an administrative input in a downstream correctional-services LCA. Reconcile office and assessment resources already included in the study."
+  allowed_use: "Reuse for comparable post-admission plan cases with a matching CSC role, governing edition, institutional setting, physical operating scope and evidenced first filed availability of the approved plan."
+  excluded_use: "Facility-level detention modelling, recidivism, effectiveness, progress monitoring, healthcare, education or program activity intensity, and later judicial or release functions."
+  required_metadata: "CSC scope, authority case edition and geography, deidentified output gate, evidence/role route coverage, resource acquisition, supplier stage and temporal allocation."
+  required_quality_disclosure: "Material missing or unavailable events, true status of quantity and observed usage, uncertainty of all-user and lifecycle allocation, explicit treatment and record limits."
+  update_trigger: "Changed statute, directives, administrative approval or filing practice, resource/service delivery system or newly verified physical quantities or methodology."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Frozen UNSD CPC 3.0 Explanatory Notes pp. 496–497, 91280 corrections public administration with 91270 and 91290 adjacent."
+  - id: "canada-ccra-section-15-1"
+    type: "official_guidance"
+    reference: "https://laws-lois.justice.gc.ca/eng/acts/C-44.6/section-15.1.html"
+    used_for: "Federal CCRA §15.1(1) and (2), institutional duty to prepare after reception with consultation and the distinct ongoing maintenance. Consolidated version, not assumed to govern all historical admissions."
+  - id: "csc-directive-705-6"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/correctional-service/corporate/acts-regulations-policy/commissioners-directives/705-6.html"
+    used_for: "CSC CD 705-6, effective date specified as 15 April 2019 in reviewed copy. Responsibilities for initial preparation, consultation and quality control, paragraphs 7–8 on initial plan and later update. No security or personal case procedures adopted."
+  - id: "csc-directive-705-5"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/correctional-service/corporate/acts-regulations-policy/commissioners-directives/705-5.html"
+    used_for: "CSC CD 705-5, effective 23 January 2017 in the reviewed copy, responsibilities paragraph 3. Evidence for authorized review and approval incorporating results of supplementary assessment when required, not for clinical unit use."
+  - id: "csc-case-management-evaluation"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/correctional-service/corporate/transparency/evaluation-reports/evaluation-offender-case-management.html"
+    used_for: "CSC Evaluation of Offender Case Management, Evaluation scope, Methodology and Development of Correctional Plan. Reports on-time completion of the initial Correctional Plan in 95% of reported cases. The evaluation gives separate results for supplementary assessments and describes the broader analysis cohort separately. Use case records for first-filing evidence and measured activity quantities."
+  - id: "csc-sustainable-development-report"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/correctional-service/corporate/transparency/reporting/sustainable-development-strategy/2024-2025.html"
+    used_for: "CSC 2024–25 departmental sustainable development report, Goals 12 and 13, actual institutional waste audit evidence and operational real-property resource reporting. Category corroboration only."
+  - id: "eu-pef-2021"
+    type: "standard"
+    reference: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Corrected EU Recommendation 2021/2279 Annex I §§3.2.1, 4.4.4 and 4.5, applicable general service unit, capital and physical allocation method, with no reused quantities."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ITU-T L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9, ICT goods and supplier service allocation, without specific CSC systems or unit assumptions."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:d5b5a642b7bae8a376d90d3d17d72c688ef64475effc1bf306bd4f426a878045"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7547"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7547
+          line: 59
+          column: 1
+        end:
+          offset: 12133
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First recorded federal penitentiary reception of the qualifying admission for which an initial CSC plan is to be prepared. |\n| starting_condition_role | Defines the intake case and starts counting plan-related administrative work. Only in-boundary receipt or processing of already existing records counts, even when source records predate reception. |\n| product_classification_scope | CPC 3.0 91280 expressly includes public corrections administration related to detention or rehabilitation. This service ends before supervision or program delivery. Court and sentencing decisions, treatment and education are distinct. |\n| recursive_input_rule | Carry matched original intake evidence and preapproval plan dossier once. Existing clinical, educational, legal or disciplinary records contribute only directly observed administrative receipt, consultation or evidence use in the plan case. A contracted activity is attributed once as assessed provider scope or mutually disjoint operations. |\n| upstream_dataset_requirement | Use regional physical facility, support meetings, office materials, communications, equipment and verified supplier service, maintenance and treatment. Take shares within actual authorized planning activity and distinguish correctional institution totals, other authorities and providers. |\n| disclosure | Report route and applicable instruments, masked case outcome and tracked stage timestamps, provider and geographic coverage, recorded staff and support activity for resource attribution, unmeasured exchanges and uncertainty. Do not collect personal data, underlying assessments or security controls in the public inventory. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| reception_initial_scope | Qualifying reception and case input evidence | Include initial federal reception records only as they open the linked planning case, administration of actual requests for necessary authorized records and validation of the in-scope evidence bundle. Keep judicial or sentencing work, detention decisions and conditions, actual operation of custody and clinical or schooling process outputs outside. Limit field collection to anonymized workflow evidence and physical quantities. | unsd-cpc3-2025, canada-ccra-section-15-1, csc-case-management-evaluation, csc-directive-705-6 |\n| planning_consultation | Actual initial CSC planning and contribution | Include actual case planning contact with the person whose plan is being developed and authorized team, administrative evidence coordination and assessment, substantive case drafting and preapproval revisions. Include externally supplied administrative interpretation only if authorized and delivered in scope. For clinical, educational or separately controlled substantive assessments or other services, account for actual administrative collection, receipt and use of their outputs only. Do not build or disclose individual assessment content, diagnosis or supervision details. | canada-ccra-section-15-1, csc-directive-705-6, csc-directive-705-5, csc-case-management-evaluation |\n| approval_and_handoff | First applicable clearance and usable record filing | Include the original plan approval and quality review evidenced under the applicable case edition, correction of required deficiencies before first approval and first administrative filing so authorized users can act from the operative plan. Where separate, verify the matching effective plan version and first official availability. Do not require unrelated signed approvals or proof of a program, referral outcome or release. File a copy for the purposes of evidence only when it is part of completing initial administrative delivery. | canada-ccra-section-15-1, csc-directive-705-6, csc-directive-705-5, csc-case-management-evaluation |\n| exclude_and_allocate_support | Institutional space, equipment and provider roles | Include only actually attributable planning and filing tasks and documented corresponding space, staff activity, provider and asset life. Keep surrounding detention, security, facility-wide noncase space, program operation and tracking, healthcare, education and maintenance of the plan after first availability outside. Resolve shared resources by the complete physical user and workload pools, disjoint stages and complete service life. | unsd-cpc3-2025, canada-ccra-section-15-1, csc-case-management-evaluation, csc-sustainable-development-report, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 279
+              line: 8
+              column: 1
+            end:
+              offset: 382
+              line: 8
+              column: 104
+          text: "# First approved and filed initial Correctional Plan after admission to a Canadian federal penitentiary"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7547
+              line: 59
+              column: 1
+            end:
+              offset: 7568
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_38408"
+      family: "allocation"
+      span:
+        start:
+          offset: 38408
+          line: 521
+          column: 1
+        end:
+          offset: 41466
+          line: 530
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_scope_work | Distinct CSC administrative and directed provider tasks | Directly assign actual case-gate reception, plan preparation, consultation and approval workload to the relevant participant and provider once. Exclude creation of source legal or clinical/educational records and actual program or housing operation. Where an authorized official or contracted service contributes to multiple purposes, count distinct task segments using verified participant hours, measured provider load or delivered service quantities. Keep supplier-reported gross quantities and underlying scopes disjoint. | canada-ccra-section-15-1, csc-directive-705-6, csc-case-management-evaluation, eu-pef-2021 |\n| alloc_joint_physical | Whole site and shared workload | Split dedicated meters or activities before assigning common pools. In each shared facility, service and ICT pool use the measured relevant area-time, device/CPU workload, clocks, metered volume or similarly documented full physical driver. Include all occupants, units and active and idle duty uses in the reconciled denominator; subtract dedicated nonplan work or carry it as a distinct allocation share, without counting these resources as plan burdens. Facility overall bed occupancy, persons admitted and registry case counts do not provide adequate common-resource denominators. | csc-case-management-evaluation, csc-sustainable-development-report, eu-pef-2021, itu-l1410-2024 |\n| alloc_no_output | Work across plan cohorts, periods and no-output groups | Measure resources consumed by all applicable outcomes: approved and filed, still pending, initial work superseded before completion, refused or cancelled. No-output work adds no units to the first-availability count, and its matching shared load remains with the relevant administrative service family. With a declared complete first-availability cohort trace earlier linked case and allocated stages. For bounded periods reconcile carry-in and carry-out pending work without double use. Do not discard missing or partly observed quantities or silently label them zero. A zero-output or materially unreconciled period totals physical amounts and gaps without reporting a per-plan result. | csc-case-management-evaluation, canada-ccra-section-15-1, eu-pef-2021 |\n| alloc_lifetime | Disjoint full-life equipment, fit-out and ICT stages | Apply each asset's matching physical driver within the CSC plan boundary and over the complete actual or defensibly justified useful life in the denominator. Include other office, case, service and occupants' workloads, and keep active/idle or replacement assumptions explicit. Preserve disjoint manufacturing, replacement, maintenance and measured operational or end-of-life boundaries. Where bundled provider inventory includes an equipment, hosting or treatment stage, avoid repeating the stage in internal activity. | csc-sustainable-development-report, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 279
+              line: 8
+              column: 1
+            end:
+              offset: 382
+              line: 8
+              column: 104
+          text: "# First approved and filed initial Correctional Plan after admission to a Canadian federal penitentiary"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 38408
+              line: 521
+              column: 1
+            end:
+              offset: 38448
+              line: 521
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_56126"
+      family: "validation"
+      span:
+        start:
+          offset: 56126
+          line: 565
+          column: 1
+        end:
+          offset: 58241
+          line: 574
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_initial_output | Identity and endpoint evidence | Verify a distinct CSC federal reception and first approved and filed initial Correctional Plan. Match actual operative version and initial authorized availability. Exclude review-only re-admission, custody transfers without qualifying initial plan, care, decisions after initial planning and judicial orders as outputs. | unsd-cpc3-2025, canada-ccra-section-15-1, csc-directive-705-6, csc-directive-705-5 |\n| validate_planning_and_route | Actual case preparation, approval and authorized administrative use | Verify three paired dossier handoffs, actual consultation and any supplementary evidence use for the same case, role distinctions, linked approval and initial filing under applicable policy versions. Exclude independent assessments and program delivery as standalone foreground activity. Report observed quantities with all material source and unit limits. | canada-ccra-section-15-1, csc-directive-705-6, csc-directive-705-5, csc-case-management-evaluation |\n| validate_actual_exchanges | Measured physical rows, site boundary and provider accounting | Check atomically stated quantities, material balance and treatment destination, scoped administration-site resource, actual route technology and distinct suppliers. Hold unresolved UUID matches or physical range gaps for study qualification; no unmeasured volume or case identity can be fabricated. | csc-sustainable-development-report, eu-pef-2021, itu-l1410-2024 |\n| validate_alloc_and_data | Temporal cohort, whole-life use and public evidence | Verify included incomplete and no-output work and temporal continuity, all-user physical pools and lifecycle activities with compatible units. If physical coverage is incomplete, treat normalized burden as unresolved. Disclose only deidentified or aggregate evidence relevant to the LCA without any residents' data or operational custody detail. | csc-case-management-evaluation, csc-sustainable-development-report, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 279
+              line: 8
+              column: 1
+            end:
+              offset: 382
+              line: 8
+              column: 104
+          text: "# First approved and filed initial Correctional Plan after admission to a Canadian federal penitentiary"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 56126
+              line: 565
+              column: 1
+            end:
+              offset: 56148
+              line: 565
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "reception_initial_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_7547"
+      source_span:
+        start:
+          offset: 9388
+          line: 74
+          column: 1
+        end:
+          offset: 9990
+          line: 74
+          column: 603
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "planning_consultation"
+      identity_kind: "explicit"
+      unit_id: "normative_7547"
+      source_span:
+        start:
+          offset: 9991
+          line: 75
+          column: 1
+        end:
+          offset: 10746
+          line: 75
+          column: 756
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "approval_and_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_7547"
+      source_span:
+        start:
+          offset: 10747
+          line: 76
+          column: 1
+        end:
+          offset: 11465
+          line: 76
+          column: 719
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "exclude_and_allocate_support"
+      identity_kind: "explicit"
+      unit_id: "normative_7547"
+      source_span:
+        start:
+          offset: 11466
+          line: 77
+          column: 1
+        end:
+          offset: 12131
+          line: 77
+          column: 666
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_scope_work"
+      identity_kind: "explicit"
+      unit_id: "normative_38408"
+      source_span:
+        start:
+          offset: 38521
+          line: 525
+          column: 1
+        end:
+          offset: 39220
+          line: 525
+          column: 700
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_joint_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_38408"
+      source_span:
+        start:
+          offset: 39221
+          line: 526
+          column: 1
+        end:
+          offset: 39963
+          line: 526
+          column: 743
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_no_output"
+      identity_kind: "explicit"
+      unit_id: "normative_38408"
+      source_span:
+        start:
+          offset: 39964
+          line: 527
+          column: 1
+        end:
+          offset: 40802
+          line: 527
+          column: 839
+    - pointer: "/allocation_rules/3"
+      rule_id: "alloc_lifetime"
+      identity_kind: "explicit"
+      unit_id: "normative_38408"
+      source_span:
+        start:
+          offset: 40803
+          line: 528
+          column: 1
+        end:
+          offset: 41464
+          line: 528
+          column: 662
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_initial_output"
+      identity_kind: "explicit"
+      unit_id: "normative_56126"
+      source_span:
+        start:
+          offset: 56221
+          line: 569
+          column: 1
+        end:
+          offset: 56688
+          line: 569
+          column: 468
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_planning_and_route"
+      identity_kind: "explicit"
+      unit_id: "normative_56126"
+      source_span:
+        start:
+          offset: 56689
+          line: 570
+          column: 1
+        end:
+          offset: 57250
+          line: 570
+          column: 562
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_actual_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_56126"
+      source_span:
+        start:
+          offset: 57251
+          line: 571
+          column: 1
+        end:
+          offset: 57711
+          line: 571
+          column: 461
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_alloc_and_data"
+      identity_kind: "explicit"
+      unit_id: "normative_56126"
+      source_span:
+        start:
+          offset: 57712
+          line: 572
+          column: 1
+        end:
+          offset: 58239
+          line: 572
+          column: 528
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7547"
+      source_span:
+        start:
+          offset: 7547
+          line: 59
+          column: 1
+        end:
+          offset: 7568
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7547"
+      source_span:
+        start:
+          offset: 7596
+          line: 63
+          column: 1
+        end:
+          offset: 9315
+          line: 70
+          column: 341
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_38408"
+      source_span:
+        start:
+          offset: 38408
+          line: 521
+          column: 1
+        end:
+          offset: 38448
+          line: 521
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_56126"
+      source_span:
+        start:
+          offset: 56126
+          line: 565
+          column: 1
+        end:
+          offset: 56148
+          line: 565
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:d5b5a642b7bae8a376d90d3d17d72c688ef64475effc1bf306bd4f426a878045"
+  generated_content_sha256: "sha256:56424365af6528228160e7e5156b71766a1a506633b3ba6c7cbfd8a68b2f025a"

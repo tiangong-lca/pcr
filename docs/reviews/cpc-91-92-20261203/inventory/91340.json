@@ -1,0 +1,433 @@
+{
+  "code": "91340",
+  "files": {
+    "manifest.yaml": "453bfbfc3a37a10c00bb534705802acb7bdb3a7a1c06da3603208e68cd7cca72",
+    "pcr.en-US.md": "2ad418a798b038081b5bfe7f0b55897b7f47a9b0fd58b7e2615337ae97ed616a",
+    "pcr.zh-CN.md": "bf5f4f854e30b0001a8f1270862703a574464966b1d1cbe46ae14337310f2522",
+    "structured.yaml": "1f0137af4dd439dd386697da7e19caa67af88fd72aef31ffd27d788657113ed4"
+  },
+  "exchanges": [
+    {
+      "process": "ccb_application",
+      "row": "ccb_partner_transfer",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data volume / GB",
+      "collection": "cp_application",
+      "baseline_name": "Authorised CCB partner data transfer",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Authorised CCB partner data transfer",
+      "verify_with": "Channel and partner log"
+    },
+    {
+      "process": "ccb_application",
+      "row": "ccb_application_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_application",
+      "baseline_name": "Linked initial CCB family application",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Linked initial CCB family application",
+      "verify_with": "Channel and partner log"
+    },
+    {
+      "process": "ccb_initial_approval",
+      "row": "linked_application_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_application",
+      "baseline_name": "Linked initial CCB family application",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Linked initial CCB family application",
+      "verify_with": "Channel and partner log"
+    },
+    {
+      "process": "ccb_initial_approval",
+      "row": "ccb_preissue_office_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_cra_notice",
+      "baseline_name": "Office paper for actual CCB processing and notice",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Office paper for actual CCB processing and notice",
+      "verify_with": "Stock and observed notice or processing activity",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "quantity": {
+        "previous_warning": false,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Sheet area multiplied by the stated provisional plain copy-stock grammage range, rounded outwards. Measured page counts, stock properties and treatment route remain foreground inputs.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00422",
+            "upper": "0.00604",
+            "unit": "kg/sheet",
+            "basis": "Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "ccb_initial_approval",
+      "row": "ccb_initial_authorisation",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_approval",
+      "baseline_name": "Approved initial CCB payment record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Approved initial CCB payment record",
+      "verify_with": "Dated initial case determination"
+    },
+    {
+      "process": "ccb_issuer_handoff",
+      "row": "ccb_approval_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_approval",
+      "baseline_name": "Approved initial CCB payment record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Approved initial CCB payment record",
+      "verify_with": "Dated initial case determination"
+    },
+    {
+      "process": "ccb_issuer_handoff",
+      "row": "ccb_authority_network",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data volume / GB",
+      "collection": "cp_batch",
+      "baseline_name": "Data transmission for actual payment instruction",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Data transmission for actual payment instruction",
+      "verify_with": "CRA and issuer instructions, batch activity"
+    },
+    {
+      "process": "ccb_issuer_handoff",
+      "row": "ccb_issuer_instruction",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_batch",
+      "baseline_name": "Verified CCB payment instruction to issuer",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Verified CCB payment instruction to issuer",
+      "verify_with": "CRA and issuer instructions, batch activity",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "fixed_count",
+        "basis": "Count one linked initial instruction lineage handed off to the issuer per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output."
+      }
+    },
+    {
+      "process": "ccb_issue",
+      "row": "ccb_issue_instruction_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_batch",
+      "baseline_name": "Verified CCB payment instruction to issuer",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Verified CCB payment instruction to issuer",
+      "verify_with": "CRA and issuer instructions, batch activity"
+    },
+    {
+      "process": "ccb_issue",
+      "row": "ccb_paper_cheque_stock",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_issue_media",
+      "baseline_name": "Blank government cheque form",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Blank government cheque form",
+      "verify_with": "Printing, packing and dispatch logs and waste tally"
+    },
+    {
+      "process": "ccb_issue",
+      "row": "ccb_issue_envelope",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_issue_media",
+      "baseline_name": "Envelope for CCB cheque dispatch",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Envelope for CCB cheque dispatch",
+      "verify_with": "Printing, packing and dispatch logs and waste tally"
+    },
+    {
+      "process": "ccb_issue",
+      "row": "ccb_print_service",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_issue_media",
+      "baseline_name": "Government instrument printing service",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Government instrument printing service",
+      "verify_with": "Printing, packing and dispatch logs and waste tally",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Reconciles a positive shipment of delivered printed articles with the count attributable to eligible cases. Internal impressions are not the same unit.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/item",
+            "basis": "Divide the attributable accepted printed articles by the positive total of accepted articles measured at the same supplier handoff for the same print lot and article definition. Preserve other work and duplicates or rejects separately. Use this check only when this supplier profile replaces the corresponding internal print stages.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "ccb_issue",
+      "row": "ccb_postal_handoff",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_issue_media",
+      "baseline_name": "Mail acceptance and dispatch preparation service",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Mail acceptance and dispatch preparation service",
+      "verify_with": "Printing, packing and dispatch logs and waste tally"
+    },
+    {
+      "process": "ccb_issue",
+      "row": "ccb_electronic_execution",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_release",
+      "baseline_name": "Electronic government payment execution service",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Electronic government payment execution service",
+      "verify_with": "Issuing ledger, transaction status and applicable handoff"
+    },
+    {
+      "process": "ccb_issue",
+      "row": "first_issued_ccb",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_release",
+      "baseline_name": "First issued Canada Child Benefit payment administration for a newly approved family case",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "First issued Canada Child Benefit payment administration for a newly approved family case",
+      "verify_with": "Issuing ledger, transaction status and applicable handoff"
+    },
+    {
+      "process": "ccb_issue",
+      "row": "ccb_rejected_print_waste",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_issue_media",
+      "baseline_name": "Segregated waste office paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Segregated waste office paper",
+      "verify_with": "Printing, packing and dispatch logs and waste tally",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Sheet area multiplied by the stated provisional plain copy-stock grammage range, rounded outwards. Measured page counts, stock properties and treatment route remain foreground inputs.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00422",
+            "upper": "0.00604",
+            "unit": "kg/sheet",
+            "basis": "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "ccb_provider_support",
+      "row": "ccb_facility_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_operations",
+      "baseline_name": "Administrative and printing facility grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Administrative and printing facility grid electricity",
+      "verify_with": "Actual facility meter and utilisation logs",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Covered CCB casework and non-overlapping print activity may share a parent meter. Use positive meter residual after every separately assigned draw and split that pool by actual area-hours or machine activity.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide residual electricity (kWh) allocated to covered CCB casework and non-overlapping printing work by the positive residual kWh of the office or print meter serving the documented work and all compatible users. First subtract every directly assigned draw from that same parent meter and period. Use observed area-hours or machine activity to allocate shared meter loads, including printing work without a dedicated meter. Preserve other compatible shares and unassigned electricity, and reconcile the residual within measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "ccb_provider_support",
+      "row": "ccb_host_grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_host",
+      "baseline_name": "Data centre grid electricity for benefit processing",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Data centre grid electricity for benefit processing",
+      "verify_with": "Host electricity and compute usage",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Traced hosting electricity assigned to the included ccb cohort using complete compatible workloads is a subset of the remaining compatible meter pool. Requires a positive residual and disjoint metering, and does not bound consumption per completed output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Hosting electricity assigned to the included CCB cohort using complete compatible workloads kWh divided by the positive residual kWh of the verified common host electricity meter serving the actual benefit workloads. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "ccb_provider_support",
+      "row": "ccb_computer_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Administrative notebook computer",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Administrative notebook computer",
+      "verify_with": "Provider asset and full-life usage ledger",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000"
+    },
+    {
+      "process": "ccb_provider_support",
+      "row": "ccb_office_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m2",
+      "collection": "cp_assets",
+      "baseline_name": "Administrative office building",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Administrative office building",
+      "verify_with": "Provider asset and full-life usage ledger"
+    },
+    {
+      "process": "ccb_provider_support",
+      "row": "ccb_print_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Institutional cheque printer",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Institutional cheque printer",
+      "verify_with": "Provider asset and full-life usage ledger"
+    }
+  ]
+}

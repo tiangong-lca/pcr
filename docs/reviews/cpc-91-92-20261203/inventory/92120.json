@@ -1,0 +1,764 @@
+{
+  "code": "92120",
+  "files": {
+    "manifest.yaml": "1ed56b5055976e5a3feb8b43f8578b1dd609b5a946e4827cc7ae832b675d9689",
+    "pcr.en-US.md": "3707883356e546f23b4948b510d9867b20a6c518e8429a3d53a53b98e85e9820",
+    "pcr.zh-CN.md": "17c618e1e6ea8ac19d9e81b0431e360b7fb616038799ae3f5fc06b8c86c190b6",
+    "structured.yaml": "24f64325d0d118ef65a08c040bb0518d8cd8267587715f15f9a16e48d3990291"
+  },
+  "exchanges": [
+    {
+      "process": "facility",
+      "row": "r32_release",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_hvac",
+      "baseline_name": "Difluoromethane to air",
+      "searched": true,
+      "status": "bound",
+      "identity": "4d9a8790-3ddd-11dd-9ca4-0050c2490048@03.00.004",
+      "conditions": "Direct R-32 loss determined by refrigerant charge and recovery balance where this refrigerant is installed. Distinguish recovered mass from released mass. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.",
+      "quantity": {
+        "previous_warning": false,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Equation 4 preserves kg of the individual R-32 species. Release and recovery are separate fates. Opening charge plus all inflows is the cap, including periods with no service fill.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "For active R-32 equipment, divide kg released by measured kg of the same species available in the same equipment boundary and period: opening installed charge plus all additions and transfers in. Reconcile closing charge and documented transfers out including recovery. Apply only with a positive denominator and test zero release against the records.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "epa-refrigerant-balance-2023"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "facility",
+      "row": "fossil_methane",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_combustion",
+      "baseline_name": "Fossil methane to air",
+      "searched": true,
+      "status": "bound",
+      "identity": "08a91e70-3ddc-11dd-9610-0050c2490048@03.00.004",
+      "conditions": "Direct methane from attributed on-site combustion, supported by fuel and equipment-specific evidence where applicable. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "IPCC Table 2.4 natural gas commercial/institutional row gives the published CH4 interval 1.5–15 kg/TJ NCV. Foreground matched fossil natural-gas combustion records provide a compatible fuel numerator before service normalization.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "1.5",
+            "upper": "15",
+            "unit": "kg/TJ",
+            "basis": "kg CH4 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-combustion-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "facility",
+      "row": "combustion_n2o",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_combustion",
+      "baseline_name": "Nitrous oxide to air",
+      "searched": true,
+      "status": "bound",
+      "identity": "08a91e70-3ddc-11dd-94c3-0050c2490048@03.00.004",
+      "conditions": "Direct nitrous oxide from attributed on-site combustion, supported by fuel and equipment-specific evidence where applicable. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "IPCC Table 2.4 natural gas commercial/institutional row gives the published N2O interval 0.03–0.3 kg/TJ NCV. Foreground matched fossil natural-gas combustion records provide a compatible fuel numerator before service normalization.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0.03",
+            "upper": "0.3",
+            "unit": "kg/TJ",
+            "basis": "kg N2O per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-combustion-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "pupil_transport",
+      "row": "bus_n2o",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_transport",
+      "baseline_name": "Nitrous oxide to air",
+      "searched": true,
+      "status": "bound",
+      "identity": "08a91e70-3ddc-11dd-94c3-0050c2490048@03.00.004",
+      "conditions": "Direct nitrous oxide from operator-run diesel bus combustion when a vehicle- and fuel-matched estimate or measurement is available. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment. The flow cards identify specific possible exchanges. A product example is applicable only when the site's measured carrier, material, formulation or disposal route matches it. Record each additional material, refrigerant, emission, packaging component or treatment route that occurs as its own physical exchange. Document the reason for every material exclusion. A blank record is an evidence gap, distinct from a demonstrated absence. Use site records for quantities.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "IPCC Table 3.2.2 road diesel gives 1.3–12 kg N2O/TJ NCV. Apply only to verified operated-vehicle diesel; no purchased bundle or electric route. Table 3.2.2 derives this reference from a European heavy-duty diesel truck. Use the interval as a fallback screen only when evidence supports comparability of the actual bus technology and duty; prefer the vehicle-specific factor or measurement and use it whenever this comparison fails.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "1.3",
+            "upper": "12",
+            "unit": "kg/TJ",
+            "basis": "kg N2O per TJ of verified road-diesel fuel use on a net calorific basis. Reconcile actual matched fuel with run records and the appropriate supplier energy basis. Table 3.2.2 derives this reference from a European heavy-duty diesel truck. Use the interval as a fallback screen only when evidence supports comparability of the actual bus technology and duty; prefer the vehicle-specific factor or measurement and use it whenever this comparison fails.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-combustion-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "facility",
+      "row": "fossil_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_combustion",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "Direct carbon dioxide from attributed on-site gas combustion with a fuel- and equipment-matched factor or verified measurement when burning gas. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "IPCC Table 2.4 natural gas commercial/institutional row gives the published CO2 interval 54300–58300 kg/TJ NCV. Foreground matched fossil natural-gas combustion records provide a compatible fuel numerator before service normalization.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "54300",
+            "upper": "58300",
+            "unit": "kg/TJ",
+            "basis": "kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-combustion-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "pupil_transport",
+      "row": "bus_fossil_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_transport",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "Direct carbon dioxide from operator-run diesel bus combustion where modelled from actual fuel with a matched factor. Record other direct pollutant identities separately. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "IPCC Table 3.2.1 road diesel gives 72600–74800 kg CO2/TJ NCV. Apply only to verified operated-vehicle diesel; no purchased bundle or electric route. Use only for the pure fossil road diesel component actually combusted in the operated vehicle. Separate renewable components and account for their factors once.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "72600",
+            "upper": "74800",
+            "unit": "kg/TJ",
+            "basis": "kg CO2 per TJ of verified road-diesel fuel use on a net calorific basis. Reconcile actual matched fuel with run records and the appropriate supplier energy basis. Use only for the pure fossil road diesel component actually combusted in the operated vehicle. Separate renewable components and account for their factors once.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-combustion-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "classroom",
+      "row": "drawing_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_class_materials",
+      "baseline_name": "Uncoated drawing paper",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Uncoated drawing paper",
+      "verify_with": "issue and stock record",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "classroom",
+      "row": "wax_crayon",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_class_materials",
+      "baseline_name": "Wax crayon",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Wax crayon",
+      "verify_with": "issue and stock record"
+    },
+    {
+      "process": "classroom",
+      "row": "pva_glue",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_class_materials",
+      "baseline_name": "Polyvinyl acetate adhesive emulsion",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Polyvinyl acetate adhesive emulsion",
+      "verify_with": "issue and stock record"
+    },
+    {
+      "process": "classroom",
+      "row": "classroom_attendance",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_attendance",
+      "baseline_name": "Delivered pre-primary classroom education attendance unit",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Delivered pre-primary classroom education attendance unit",
+      "verify_with": "attendance record"
+    },
+    {
+      "process": "facility",
+      "row": "grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_utility",
+      "baseline_name": "Grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity",
+      "verify_with": "meter and room log",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Provider schedules do not include import, generator production or eligible loads. Reconcile gross grid import with separate generation and export meters and track electricity by served room, meals, hygiene and ready-to-serve time."
+      }
+    },
+    {
+      "process": "facility",
+      "row": "pipeline_gas",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_utility",
+      "baseline_name": "Pipeline natural gas",
+      "searched": true,
+      "status": "bound",
+      "identity": "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66@01.01.002",
+      "conditions": "Metered gas fed to site heating equipment, if installed, at reported reference conditions. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "An operating gas appliance and metered duty are site-specific. Obtain the actual gas volume at declared reference conditions, submeter the appliance if needed and avoid allocating out-of-scope classrooms into pre-primary delivery."
+      }
+    },
+    {
+      "process": "facility",
+      "row": "district_heat",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_utility",
+      "baseline_name": "Purchased district heat",
+      "searched": true,
+      "status": "open",
+      "screen": "heat",
+      "reason": "Industrial natural-gas heat at plant cannot identify a local heat service without the heat source, network losses, meter boundary and energy basis.",
+      "scope": "Purchased district heat",
+      "verify_with": "meter and room log",
+      "screened_identity": "260672cc-62f0-48c3-b09e-22e71519be74@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "No provider energy bill links the curriculum site to a district heat network. If the branch occurs, record delivered thermal energy and its occupied-zone and common-readiness share, with separately documented non-network heat."
+      }
+    },
+    {
+      "process": "facility",
+      "row": "tap_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_utility",
+      "baseline_name": "Municipal potable tap water",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Municipal potable tap water",
+      "verify_with": "meter and room log",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Site recipes, kitchen shifts, soil irrigation and hygiene demand are not measured in programme documentation. Compare programme-serving sanitation readings and observed kitchen/irrigation splits to metered intake before allocation."
+      }
+    },
+    {
+      "process": "facility",
+      "row": "r32_added",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_hvac",
+      "baseline_name": "R-32 refrigerant",
+      "searched": true,
+      "status": "bound",
+      "identity": "7a62f5d4-1037-46ec-b1af-52418a986c4b@01.00.000",
+      "conditions": "Service fill from maintenance records if the equipment nameplate confirms the use of R-32. Use the plant-gate product only for kilograms of separately supplied R-32, as verified against the equipment and service record. Account for unbundled delivery and keep actual atmospheric losses in the separate elementary exchange."
+    },
+    {
+      "process": "facility",
+      "row": "exported_electricity",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_utility",
+      "baseline_name": "Electricity delivered to the grid",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Electricity delivered to the grid",
+      "verify_with": "meter and room log",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Education operations do not establish a generator or an export share. Take actual gross export and matching gross generation readings by interval, with storage and curtailment boundaries checked; count no export when the site has none."
+      }
+    },
+    {
+      "process": "hygiene",
+      "row": "liquid_hand_soap",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_hygiene",
+      "baseline_name": "Liquid hand soap",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Liquid hand soap",
+      "verify_with": "cleaning log and stock record"
+    },
+    {
+      "process": "hygiene",
+      "row": "sodium_hypochlorite",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_hygiene",
+      "baseline_name": "Sodium hypochlorite solution",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Sodium hypochlorite solution",
+      "verify_with": "cleaning log and stock record",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "School records identify neither formulation nor use of the chemical. Retain product and concentration from the working site, measure net chemical issues and dilution logs for eligible cleaning cycles, and document any replacement cleaner as an independent exchange."
+      }
+    },
+    {
+      "process": "hygiene",
+      "row": "pe_bin_liner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_hygiene",
+      "baseline_name": "Polyethylene bin liner",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Polyethylene bin liner",
+      "verify_with": "cleaning log and stock record"
+    },
+    {
+      "process": "hygiene",
+      "row": "sanitary_sewage",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m3",
+      "collection": "cp_residue",
+      "baseline_name": "Sanitary wastewater to municipal sewer",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Sanitary wastewater to municipal sewer",
+      "verify_with": "weight ticket and discharge record",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "A water bill alone cannot determine return to sewer. Use the sanitary discharge meter or a closed volume balance including irrigation, consumptive food/wash uses and storage, and check treatment scope."
+      }
+    },
+    {
+      "process": "hygiene",
+      "row": "paper_recycling",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_residue",
+      "baseline_name": "Source-separated waste paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Source-separated waste paper",
+      "verify_with": "weight ticket and discharge record",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "No pre-primary-only waste paper collection or sampled paper fraction exists. Net-tare segregated dry paper at the classroom/recycler handoff and track paper retained in learner records, packaging and unrelated services separately."
+      }
+    },
+    {
+      "process": "hygiene",
+      "row": "residual_msw",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_residue",
+      "baseline_name": "Residual municipal solid waste",
+      "searched": true,
+      "status": "open",
+      "screen": "mixed waste",
+      "reason": "Check the actual mixed municipal stream, accepted composition, and mass delivered to the technology-specific plant, including the collection boundary.",
+      "scope": "Residual municipal solid waste",
+      "verify_with": "weight ticket and discharge record",
+      "screened_identity": "67370179-9b96-478a-b82c-51b9c10cb126@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The waste stream mixes many room activities, without matched contractor scales or attributable composition. Weigh or audit dated loads by room/user scope and reconcile all separately collected fractions."
+      }
+    },
+    {
+      "process": "meal",
+      "row": "milk",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_meal",
+      "baseline_name": "Pasteurized cow milk",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Pasteurized cow milk",
+      "verify_with": "kitchen stock, service and waste log"
+    },
+    {
+      "process": "meal",
+      "row": "dry_rice",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_meal",
+      "baseline_name": "Dry milled rice",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Dry milled rice",
+      "verify_with": "kitchen stock, service and waste log"
+    },
+    {
+      "process": "meal",
+      "row": "dish_detergent",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_meal",
+      "baseline_name": "Liquid dishwashing detergent",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Liquid dishwashing detergent",
+      "verify_with": "kitchen stock, service and waste log"
+    },
+    {
+      "process": "meal",
+      "row": "paperboard_carton",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_meal",
+      "baseline_name": "Aseptic multilayer beverage carton",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Aseptic multilayer beverage carton",
+      "verify_with": "kitchen stock, service and waste log",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The institutional examples report no purchased beverage-container specification, empty mass or consumption. Confirm actual carton format and net mass, count attributable packs by batch and check whether packaging is included in the supplied beverage profile."
+      }
+    },
+    {
+      "process": "meal",
+      "row": "separate_food_waste",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_meal",
+      "baseline_name": "Separately collected food waste",
+      "searched": true,
+      "status": "bound",
+      "identity": "55feef47-26fa-48d1-bcf5-1eb581143bd7@01.01.002",
+      "conditions": "Weighed kitchen and plate food waste in its collected wet condition where a distinct stream is collected. Use this UUID for separately collected discarded food intended for human consumption at the handoff before treatment. Keep packaging, nonfood components and the receiving treatment distinct.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Meal participation, preparation losses and plate waste vary across sites and cohorts. Weigh the separated eligible meal residues wet by actual route and record meal counts and weighed serving/preparation input for a local factor."
+      }
+    },
+    {
+      "process": "meal",
+      "row": "carton_recycling",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_meal",
+      "baseline_name": "Source-separated beverage carton waste",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Source-separated beverage carton waste",
+      "verify_with": "kitchen stock, service and waste log",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Matched mass conservation against empty beverage cartons issued to the matched meal batches. This screen is conditional on traceable batches and comparable weighing; a disjoint stream can be zero.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Divide the separated outgoing mass by the independently recorded kg of empty beverage cartons issued to the matched meal batches on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "ec-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "capital",
+      "row": "structural_concrete",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_assets",
+      "baseline_name": "Ready-mix structural concrete",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Ready-mix structural concrete",
+      "verify_with": "asset cohort ledger"
+    },
+    {
+      "process": "capital",
+      "row": "clay_brick",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_assets",
+      "baseline_name": "Fired clay masonry brick",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Fired clay masonry brick",
+      "verify_with": "asset cohort ledger"
+    },
+    {
+      "process": "capital",
+      "row": "play_slide",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Stainless-steel playground slide",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Stainless-steel playground slide",
+      "verify_with": "asset cohort ledger"
+    },
+    {
+      "process": "capital",
+      "row": "plywood_shelf",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Plywood classroom shelf",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Plywood classroom shelf",
+      "verify_with": "asset cohort ledger"
+    },
+    {
+      "process": "capital",
+      "row": "air_water_heat_pump",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Air-to-water heat pump",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Air-to-water heat pump",
+      "verify_with": "asset cohort ledger",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "No confirmed installation or equipment shared service profile supports a count range. Look up the unit register and lifetimes only for an actual air-to-water system, then allocate its count across linked delivered space-heating or hot-water duty."
+      }
+    },
+    {
+      "process": "capital",
+      "row": "demolition_brick",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_assets",
+      "baseline_name": "Brick demolition waste",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Brick demolition waste",
+      "verify_with": "asset cohort ledger",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Provider examples do not record brick demolition or treatment. Weigh the brick fraction at actual removal and verify the life-use allocation and waste handoff, excluding adjacent materials and retained bricks."
+      }
+    },
+    {
+      "process": "pupil_transport",
+      "row": "contracted_bus",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Vehicle distance / vehicle-km",
+      "collection": "cp_transport",
+      "baseline_name": "Contracted school bus transport service",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Contracted school bus transport service",
+      "verify_with": "route and fuel log"
+    },
+    {
+      "process": "pupil_transport",
+      "row": "bus_diesel",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / L",
+      "collection": "cp_transport",
+      "baseline_name": "Diesel fuel",
+      "searched": true,
+      "status": "open",
+      "screen": "diesel",
+      "reason": "Verify fuel product grade, point of delivery, fossil or bio shares and temperature-linked density or heating value. A direct emission identity cannot represent supplied fuel.",
+      "scope": "Diesel fuel",
+      "verify_with": "route and fuel log",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The classroom site can purchase journeys, operate fossil buses or have no attributable route. For operated diesel buses reconcile fuel issues, tank stocks and scheduled legs by bus, with non-programme legs removed by measured trip records."
+      }
+    }
+  ]
+}

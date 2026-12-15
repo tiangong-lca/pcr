@@ -1,10 +1,687 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88720"
-  title: "Weapon and ammunition manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.weapon-and-ammunition-manufacturing-services"
+  classification_refs: "CPC 3.0 88720, narrower [unsd-cpc3]"
+  covered_products: "The entire qualifying fee-based service population within a predefined site and period."
+  excluded_products: "Own-account production, sales of goods, partial work, subsequent services and inseparable mixed contracts."
+  representative_product: "One closed portfolio of first-accepted services under continuous customer ownership."
+  production_route: "Complete outsourced service under customer title, verified through custody, accounting and acceptance records."
+  market_state: "First handback accepted and fee settled by the accounting close."
+functional_unit:
+  what: "Provide the contracted manufacturing service while the customer retains ownership."
+  how_much: "One complete, nonempty service portfolio at one site for one declared period."
+  how_well: "Every inclusion has verified scope, title, separate payment and first acceptance. The entire population reconciles to the service ledger."
+  how_long_or_cycle: "One fixed reporting period. Every covered engagement begins and ends within it, including closeout."
+  reference_flow_link: "accepted_portfolio"
+system_boundary:
+  rules:
+    - rule_id: service_gate
+      applies_to: "service_account"
+      rule: "Include attributable site burdens from custody through first accepted handback, including common support, losses and repeat work before acceptance. Exclude external transport before receipt and after return, subsequent activity and unrelated functions. Require complete new manufacture for a separately settled service fee. The same customer must continuously own the principal physical inputs and resulting output through first accepted handback."
+      source_ids:
+        - unsd-cpc3
+        - ilcd-2010
+    - rule_id: custody_gate
+      applies_to: "service_account"
+      rule: "Reconcile custody transfers outside the service exchanges. Neither book the entrusted goods as purchases nor count handback as a second sale. Retain the environmental burdens of losses and waste handling."
+      source_ids:
+        - unsd-cpc3
+        - ilcd-2010
+    - rule_id: complete_register
+      applies_to: "service_account"
+      rule: "Reconcile all external purchases, stock changes, resource withdrawals, waste transfers and direct releases against the full restricted site register. Add each applicable exchange beyond the cards as a separate dataset row under cp_register with direction, type, identity, property, unit and evidence. Withheld or unknown amounts cannot be entered as zero. Require the service output. Apply each of the four environmental cards only to an actual matching exchange. Distinguish documented absence, measured zero and missing data. Record different identities separately under cp_register."
+      source_ids:
+        - ilcd-2010
+boundary_abstraction:
+  declared_starting_condition: "Customer title and provider custody are documented at entry for all eligible work. No qualifying unfinished work crosses either period boundary."
+  starting_condition_role: "Opens the service account. The principal's goods remain in a separate custody account."
+  product_classification_scope: "All qualifying CPC 3.0 88720 engagements in one predefined site and period. Exclude own-account production, goods sales, partial work, subsequent services and inseparable mixed contracts. Require complete new manufacture, continuous ownership of principal inputs and output by the same customer through first accepted handback and separate fee settlement. Require the service output. The four environmental rows are conditional on matching exchanges. Document absence, distinguish measured zero from missing data and add other exchanges individually."
+  recursive_input_rule: "Consolidate internal transfers once. Stop if an overlapping service cannot be separated. Never feed the portfolio into itself."
+  upstream_dataset_requirement: "Link matching external supplies and treatment once in the wider model. The customer's model carries upstream burdens of entrusted goods separately."
+  disclosure: "Keep a reviewable restricted inventory. Disclose only authorized aggregates with their coverage, resolution and limitations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted customer-owned manufacturing service portfolio for one closed period"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Confidential site and period boundary"
+    - "full population definition"
+    - "ownership and payment evidence"
+    - "first acceptance"
+    - "work in progress"
+    - "exchange coverage"
+    - "attribution basis"
+    - "assurance scope and disclosure restrictions"
+reference_flows:
+  []
+measurement_rules:
+  - id: portfolio_count
+    applies_to: "accepted_portfolio"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count the reconciled portfolio once. Invoices, physical quantities, multiple engagements and repeat inspections never multiply the reference."
+  - id: metered_power
+    applies_to: "grid_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use imported electrical energy at the delivery meter. Exclude exported energy from the import reading. Peak power and monetary expense cannot substitute for energy."
+  - id: water_volume
+    applies_to: "tap_water, sanitary_out"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Keep delivered and transferred volumes separate. Use the volume property of a compatible flow and retain the meter basis."
+  - id: air_mass
+    applies_to: "fossil_air"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use released fossil carbon dioxide mass. Carbon mass and characterized climate impacts are incompatible units here."
+process_map:
+  - id: service_account
+    name: "Closed-period service account"
+    inclusion: "required"
+    inclusion_condition: "All eligible portfolios"
+    role: "Aggregate foreground service"
+    quantitative_reference: "1 item"
+process_inventory:
+  - id: service_account
+    label: "Closed-period service account"
+    inputs:
+      product:
+        - row_id: grid_power
+          role: "Imported electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Reconcile separately metered grid imports to the supplier statement. Confirm the supply region, delivery level and native energy support before linkage."
+          amount:
+            expression: "Attributable period total A_i"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grid_power
+              source_ids:
+                - ilcd-2010
+            ranges: []
+        - row_id: tap_water
+          role: "Purchased tap water"
+          name: "Tap water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "3a8411b6-e476-4f98-9d77-0d492661a07f"
+          property_unit: "Volume / m3"
+          description: "Use this identity only for a matching Hong Kong water-treatment plant production mix. Record other supplies separately under cp_register. Preserve the volume basis and verify the applicable density before any mass-based linkage. Account for any distribution gap separately. Never equate the delivered volume with a direct withdrawal."
+          amount:
+            expression: "Attributable period total A_i"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tap_water
+              source_ids:
+                - ilcd-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_portfolio
+          role: "First-accepted service portfolio"
+          name: "Accepted customer-owned manufacturing service portfolio for one closed period"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The single item denotes the entire portfolio. Close the ledger once after checking all engagements. The physical return is recorded separately in custody accounts."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_accepted_portfolio
+              source_ids:
+                - unsd-cpc3
+                - ilcd-2010
+            ranges: []
+      waste:
+        - row_id: sanitary_out
+          role: "Sanitary wastewater transferred for treatment"
+          name: "Untreated sanitary wastewater"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use the verified sewer transfer. Exclude treated effluent and direct releases. Require a compatible local treatment interface."
+          amount:
+            expression: "Attributable period total A_i"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_sanitary_out
+              source_ids:
+                - ilcd-2010
+            ranges: []
+      elementary:
+        - row_id: fossil_air
+          role: "Direct fossil carbon dioxide to air"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Use only current direct releases to unspecified air where no finer outdoor compartment is available. Exclude purchased electricity emissions, biogenic releases and long-term emissions."
+          amount:
+            expression: "Attributable period total A_i"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fossil_air
+              source_ids:
+                - ilcd-2010
+            ranges: []
+allocation_rules:
+  - rule_id: divide_first
+    applies_to: "service_account"
+    rule: "Subdivide the accounts and use dedicated records first. For each remaining shared exchange document why further separation is infeasible. Use a measured driver only if it physically determines that exchange across all recipients. Reject an unsupported split, including any based solely on fees."
+    source_ids:
+      - ilcd-2010
+  - rule_id: single_function
+    applies_to: "service_account"
+    rule: "Retain the environmental burdens of failed attempts attributable to completed service. Keep unrelated losses separate. Exclude cases with unresolved joint products or independently marketed co-products. Assign no credit for return to the owner, exports or presumed recycling."
+    source_ids:
+      - unsd-cpc3
+      - ilcd-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_accepted_portfolio
+      process_id: "service_account"
+      flow_role: "service output"
+      record_type: "restricted ledger"
+      raw_fields: "eligibility, title, fee settlement, first acceptance, return, exceptions, opening and closing work"
+      collection_method: "Authorized reviewer cross-checks each engagement and all exclusions against the complete ledger at source"
+      unit: "item"
+      frequency: "each closeout and period end"
+      temporal_coverage: "entire closed period"
+      site_scope: "one site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "signed coverage and exception statement"
+    - protocol_id: cp_grid_power
+      process_id: "service_account"
+      flow_role: "grid_power"
+      record_type: "import meter"
+      raw_fields: "start, end, multiplier, resets, invoice, shares"
+      collection_method: "Reconcile corrected differences to billed imports and separate on-site supply"
+      unit: "kWh"
+      frequency: "each billing interval"
+      temporal_coverage: "full period"
+      site_scope: "delivery boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter and invoice reconciliation"
+    - protocol_id: cp_tap_water
+      process_id: "service_account"
+      flow_role: "tap_water"
+      record_type: "water meter"
+      raw_fields: "opening, closing, adjustments, shares"
+      collection_method: "Check corrected volume differences against supplier totals"
+      unit: "m3"
+      frequency: "each billing interval"
+      temporal_coverage: "full period"
+      site_scope: "supply boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "verified meter history"
+    - protocol_id: cp_sanitary_out
+      process_id: "service_account"
+      flow_role: "sanitary_out"
+      record_type: "transfer ledger"
+      raw_fields: "transferred volume, receiving service, shares"
+      collection_method: "Check metered outflow against acceptance by the treatment provider"
+      unit: "m3"
+      frequency: "each transfer interval"
+      temporal_coverage: "full period"
+      site_scope: "sewer handoff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "transfer reconciliation"
+    - protocol_id: cp_fossil_air
+      process_id: "service_account"
+      flow_role: "fossil_air"
+      record_type: "verified emissions register"
+      raw_fields: "fossil mass, time basis, air compartment, shares, uncertainty"
+      collection_method: "Check source attribution and sum disjoint direct release records"
+      unit: "kg"
+      frequency: "each reporting interval"
+      temporal_coverage: "full period"
+      site_scope: "direct site releases"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "verified mass statement"
+    - protocol_id: cp_register
+      process_id: "service_account"
+      flow_role: "all exchanges"
+      record_type: "reconciled environmental accounts"
+      raw_fields: "exchange key, unit, opening, receipts, closing, transfers, releases, dedicated amounts, shared pools, recipient drivers, uncertainty"
+      collection_method: "Trace each exchange to disjoint records. Reconcile custody and site balances separately. Verify shares for every card and extra row"
+      unit: "native unit per exchange"
+      frequency: "each movement and period end"
+      temporal_coverage: "complete period"
+      site_scope: "full site and attributable subset"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "signed balance, units and residual checks"
+  calculation_rules:
+    - id: qualify
+      applies_to: "accepted_portfolio"
+      rule: "Require a nonempty reconciled population with no open work at either boundary and no outstanding fees, duplicate acceptances or unresolved eligibility. An open engagement within scope blocks the whole period. Do not drop it to close the portfolio. Withhold the result if any requirement fails."
+      inputs:
+        - cp_accepted_portfolio
+      output: "1 item"
+      source_ids:
+        - unsd-cpc3
+        - ilcd-2010
+    - id: attribute
+      applies_to: "all environmental exchanges"
+      rule: "Use cp_register and the applicable row protocols. For each environmental exchange i including extra rows use A_i = D_i + sum_j(P_ij × d_ij / T_ij). D is the dedicated total. Each disjoint pool P uses the portfolio driver d and the positive total T for all recipients in that pool. With no pools use D alone. A_i already covers one portfolio."
+      inputs:
+        - cp_register
+        - cp_grid_power
+        - cp_tap_water
+        - cp_sanitary_out
+        - cp_fossil_air
+      output: "A_i in the original unit per reference flow"
+      source_ids:
+        - ilcd-2010
+    - id: balance
+      applies_to: "site and custody accounts"
+      rule: "For each conserved quantity on the same basis calculate residual = opening stock + entries − closing stock − returns − other exits − losses. Count each exit once. Reconcile water sources, storage, transfers and consumption independently of fees."
+      inputs:
+        - cp_register
+      output: "signed residual by balance"
+      source_ids:
+        - ilcd-2010
+  data_quality_requirements:
+    - id: coverage
+      applies_to: "full ledger"
+      requirement: "Fix the perimeter before selection. Match all records to it and reconcile excluded activities. Deduplicate overlapping intervals and resolve gaps before use."
+      evidence: "restricted population reconciliation"
+    - id: metrology
+      applies_to: "all amounts"
+      requirement: "Verify calibration, units, representativeness and measurement uncertainty. Set tolerances from instrument uncertainty before balancing. Investigate residuals outside tolerance and report the remainder."
+      evidence: "calibration and uncertainty assessment"
+    - id: confidentiality
+      applies_to: "entire inventory"
+      requirement: "Keep source records, identifying details and technical information out of the public dataset. Allow independent review under confidentiality. Withhold even aggregates when disclosure is unauthorized."
+      evidence: "authorization and independent review statement"
+validation_rules:
+  - rule_id: admissibility
+    applies_to: "accepted_portfolio"
+    rule: "For each engagement verify complete new manufacture, continuous title to principal physical inputs and resulting output by the same customer, first accepted handback and separate fee settlement. Reject partial services and goods sales even when settled. Verify a complete period and exactly one portfolio output. A general clause or fee alone is insufficient."
+    source_ids:
+      - unsd-cpc3
+  - rule_id: conservation
+    applies_to: "service_account"
+    rule: "Specify direction separately and require nonnegative disjoint exchange magnitudes, compatible units, driver shares between zero and one summing to one across recipients, and reconciliation to site totals within justified tolerance. Resolve missing flows, unexplained double counting and balance failures before use."
+    source_ids:
+      - ilcd-2010
+  - rule_id: evidence
+    applies_to: "service_account"
+    rule: "Require independent access to the underlying evidence and a conclusion covering every included exchange. Suppressed results remain restricted. Unverifiable evidence blocks use, even if the totals look plausible. Verify native flow identity, property and unit before database linkage."
+    source_ids:
+      - ilcd-2010
+published_dataset_profile:
+  dataset_role: "Restricted gate-to-gate secondary_dataset for a single reconciled portfolio."
+  downstream_use: "Link once to an individual customer's service account only where that customer covers the entire portfolio, or once to the matching combined account."
+  allowed_use: "Authorized retrospective accounting for the identical scope and period after validation."
+  excluded_use: "Product footprints, per-order estimates, portfolio comparisons, sector averages, background proxies and extrapolation to other periods or sites."
+  required_metadata: "Required qualifiers in section 3, exchange units, boundaries, compatible links, review and access conditions."
+  required_quality_disclosure: "Coverage, excluded activities, attribution drivers, residuals, uncertainty, restrictions and any remaining limitations."
+  update_trigger: "Reassess after any change in eligibility, period, boundary, data, attribution, disclosure permissions or assurance."
+data_sources:
+  - id: "unsd-cpc3"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 473 and 480](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), retrieved 2026-11-29"
+    used_for: "Service classification and ownership. The narrower eligibility rules are defined here."
+  - id: "ilcd-2010"
+    type: "handbook"
+    reference: "[European Commission JRC, ILCD Handbook, General guide for Life Cycle Assessment, Detailed guidance, March 2010, §§7.4.2.4, 7.4.2.6, 7.4.2.9–11, 7.9.2–3](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf), retrieved 2026-11-20"
+    used_for: "Inventory completeness, scaling, confidential review, subdivision and physical attribution. The portfolio unit, conditional rows and formulas are PCR decisions."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:855b45ebfcdc84b1c31498c52e23431164f38f57617ebbb9d1bd8fa4271ad878"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4417"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4417
+          line: 59
+          column: 1
+        end:
+          offset: 7345
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer title and provider custody are documented at entry for all eligible work. No qualifying unfinished work crosses either period boundary. |\n| starting_condition_role | Opens the service account. The principal's goods remain in a separate custody account. |\n| product_classification_scope | All qualifying CPC 3.0 88720 engagements in one predefined site and period. Exclude own-account production, goods sales, partial work, subsequent services and inseparable mixed contracts. Require complete new manufacture, continuous ownership of principal inputs and output by the same customer through first accepted handback and separate fee settlement. Require the service output. The four environmental rows are conditional on matching exchanges. Document absence, distinguish measured zero from missing data and add other exchanges individually. |\n| recursive_input_rule | Consolidate internal transfers once. Stop if an overlapping service cannot be separated. Never feed the portfolio into itself. |\n| upstream_dataset_requirement | Link matching external supplies and treatment once in the wider model. The customer's model carries upstream burdens of entrusted goods separately. |\n| disclosure | Keep a reviewable restricted inventory. Disclose only authorized aggregates with their coverage, resolution and limitations. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| service_gate | service_account | Include attributable site burdens from custody through first accepted handback, including common support, losses and repeat work before acceptance. Exclude external transport before receipt and after return, subsequent activity and unrelated functions. Require complete new manufacture for a separately settled service fee. The same customer must continuously own the principal physical inputs and resulting output through first accepted handback. | unsd-cpc3, ilcd-2010 |\n| custody_gate | service_account | Reconcile custody transfers outside the service exchanges. Neither book the entrusted goods as purchases nor count handback as a second sale. Retain the environmental burdens of losses and waste handling. | unsd-cpc3, ilcd-2010 |\n| complete_register | service_account | Reconcile all external purchases, stock changes, resource withdrawals, waste transfers and direct releases against the full restricted site register. Add each applicable exchange beyond the cards as a separate dataset row under cp_register with direction, type, identity, property, unit and evidence. Withheld or unknown amounts cannot be entered as zero. Require the service output. Apply each of the four environmental cards only to an actual matching exchange. Distinguish documented absence, measured zero and missing data. Record different identities separately under cp_register. | ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 9
+              column: 1
+            end:
+              offset: 350
+              line: 9
+              column: 97
+          text: "# Weapon and ammunition manufacturing services under customer ownership, closed-period inventory"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4417
+              line: 59
+              column: 1
+            end:
+              offset: 4438
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_11635"
+      family: "allocation"
+      span:
+        start:
+          offset: 11635
+          line: 177
+          column: 1
+        end:
+          offset: 12432
+          line: 184
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| divide_first | service_account | Subdivide the accounts and use dedicated records first. For each remaining shared exchange document why further separation is infeasible. Use a measured driver only if it physically determines that exchange across all recipients. Reject an unsupported split, including any based solely on fees. | ilcd-2010 |\n| single_function | service_account | Retain the environmental burdens of failed attempts attributable to completed service. Keep unrelated losses separate. Exclude cases with unresolved joint products or independently marketed co-products. Assign no credit for return to the owner, exports or presumed recycling. | unsd-cpc3, ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 9
+              column: 1
+            end:
+              offset: 350
+              line: 9
+              column: 97
+          text: "# Weapon and ammunition manufacturing services under customer ownership, closed-period inventory"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 11635
+              line: 177
+              column: 1
+            end:
+              offset: 11675
+              line: 177
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17231"
+      family: "validation"
+      span:
+        start:
+          offset: 17231
+          line: 213
+          column: 1
+        end:
+          offset: 18434
+          line: 221
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| admissibility | accepted_portfolio | For each engagement verify complete new manufacture, continuous title to principal physical inputs and resulting output by the same customer, first accepted handback and separate fee settlement. Reject partial services and goods sales even when settled. Verify a complete period and exactly one portfolio output. A general clause or fee alone is insufficient. | unsd-cpc3 |\n| conservation | service_account | Specify direction separately and require nonnegative disjoint exchange magnitudes, compatible units, driver shares between zero and one summing to one across recipients, and reconciliation to site totals within justified tolerance. Resolve missing flows, unexplained double counting and balance failures before use. | ilcd-2010 |\n| evidence | service_account | Require independent access to the underlying evidence and a conclusion covering every included exchange. Suppressed results remain restricted. Unverifiable evidence blocks use, even if the totals look plausible. Verify native flow identity, property and unit before database linkage. | ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 9
+              column: 1
+            end:
+              offset: 350
+              line: 9
+              column: 97
+          text: "# Weapon and ammunition manufacturing services under customer ownership, closed-period inventory"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17231
+              line: 213
+              column: 1
+            end:
+              offset: 17253
+              line: 213
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "service_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_4417"
+      source_span:
+        start:
+          offset: 5931
+          line: 74
+          column: 1
+        end:
+          offset: 6438
+          line: 74
+          column: 508
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "custody_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_4417"
+      source_span:
+        start:
+          offset: 6439
+          line: 75
+          column: 1
+        end:
+          offset: 6703
+          line: 75
+          column: 265
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "complete_register"
+      identity_kind: "explicit"
+      unit_id: "normative_4417"
+      source_span:
+        start:
+          offset: 6704
+          line: 76
+          column: 1
+        end:
+          offset: 7343
+          line: 76
+          column: 640
+    - pointer: "/allocation_rules/0"
+      rule_id: "divide_first"
+      identity_kind: "explicit"
+      unit_id: "normative_11635"
+      source_span:
+        start:
+          offset: 11748
+          line: 181
+          column: 1
+        end:
+          offset: 12091
+          line: 181
+          column: 344
+    - pointer: "/allocation_rules/1"
+      rule_id: "single_function"
+      identity_kind: "explicit"
+      unit_id: "normative_11635"
+      source_span:
+        start:
+          offset: 12092
+          line: 182
+          column: 1
+        end:
+          offset: 12430
+          line: 182
+          column: 339
+    - pointer: "/validation_rules/0"
+      rule_id: "admissibility"
+      identity_kind: "explicit"
+      unit_id: "normative_17231"
+      source_span:
+        start:
+          offset: 17326
+          line: 217
+          column: 1
+        end:
+          offset: 17738
+          line: 217
+          column: 413
+    - pointer: "/validation_rules/1"
+      rule_id: "conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_17231"
+      source_span:
+        start:
+          offset: 17739
+          line: 218
+          column: 1
+        end:
+          offset: 18103
+          line: 218
+          column: 365
+    - pointer: "/validation_rules/2"
+      rule_id: "evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_17231"
+      source_span:
+        start:
+          offset: 18104
+          line: 219
+          column: 1
+        end:
+          offset: 18432
+          line: 219
+          column: 329
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4417"
+      source_span:
+        start:
+          offset: 4417
+          line: 59
+          column: 1
+        end:
+          offset: 4438
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4417"
+      source_span:
+        start:
+          offset: 4466
+          line: 63
+          column: 1
+        end:
+          offset: 5858
+          line: 70
+          column: 142
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_11635"
+      source_span:
+        start:
+          offset: 11635
+          line: 177
+          column: 1
+        end:
+          offset: 11675
+          line: 177
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17231"
+      source_span:
+        start:
+          offset: 17231
+          line: 213
+          column: 1
+        end:
+          offset: 17253
+          line: 213
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:855b45ebfcdc84b1c31498c52e23431164f38f57617ebbb9d1bd8fa4271ad878"
+  generated_content_sha256: "sha256:776f7fac961c15d33dc8243c91aa73f3b64a749236ba8c259e88416f32788e72"

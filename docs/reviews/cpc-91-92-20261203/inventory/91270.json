@@ -1,0 +1,406 @@
+{
+  "code": "91270",
+  "files": {
+    "manifest.yaml": "79bd0caf2b48abc37c339e3bce03b0210549c11eff2db9060c8a12964a9c2260",
+    "pcr.en-US.md": "acc0787554c5e1e1d8dfa330bd2c8845e59d8ff6abe1b9f0d6e50d398228854c",
+    "pcr.zh-CN.md": "c3aa0323da9a503f5da49af3a88ed64ad62665a449b3df6ce758be2c5ad77635",
+    "structured.yaml": "254e2b53581681b76dcd3b0a6581df464c1c73131a66d6c8e0a48dfb0cc6c206"
+  },
+  "exchanges": [
+    {
+      "process": "dispute_intake",
+      "row": "eligible_dispute_dossier",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_case",
+      "baseline_name": "Contested CRT case dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Contested CRT case dossier",
+      "verify_with": "Managed docket, ordered activities and transferred dossier"
+    },
+    {
+      "process": "merits_hearing",
+      "row": "hearing_dossier_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_case",
+      "baseline_name": "Contested CRT case dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Contested CRT case dossier",
+      "verify_with": "Managed docket, ordered activities and transferred dossier"
+    },
+    {
+      "process": "merits_hearing",
+      "row": "commissioned_spoken_interpretation",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Time / h",
+      "collection": "cp_language",
+      "baseline_name": "Spoken-language interpreting service",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Spoken-language interpreting service",
+      "verify_with": "Order, provider job and time record"
+    },
+    {
+      "process": "merits_hearing",
+      "row": "commissioned_written_translation",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_language",
+      "baseline_name": "Written legal document translation service",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Written legal document translation service",
+      "verify_with": "Order, provider job and time record",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain the actual accepted tribunal invoices and task register under cp_language, grouped by accepted job and source words and language pair. The number of documents and word volumes may vary without a fixed upper bound. Separate oral interpretation and party-provided translations."
+      }
+    },
+    {
+      "process": "merits_hearing",
+      "row": "contracted_hearing_room",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Time / h",
+      "collection": "cp_facility",
+      "baseline_name": "Hearing room hire service",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Hearing room hire service",
+      "verify_with": "Meters, roster and booking/service records"
+    },
+    {
+      "process": "merits_hearing",
+      "row": "authorised_decision_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_hearing",
+      "baseline_name": "Initial CRT merits decision record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Initial CRT merits decision record",
+      "verify_with": "Hearing event log and reasoned decision"
+    },
+    {
+      "process": "provision",
+      "row": "provision_decision_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_hearing",
+      "baseline_name": "Initial CRT merits decision record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Initial CRT merits decision record",
+      "verify_with": "Hearing event log and reasoned decision"
+    },
+    {
+      "process": "provision",
+      "row": "decision_copy_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_physical_provision",
+      "baseline_name": "Uncoated office copy paper",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Measure paper actually used by CRT to prepare first decision or notice copies for parties. Include record-linked spoiled material within the service boundary. Apply only where a measured or documented print route is used. Use the specified at-plant supply flow for verified uncoated copy stock measured in kg. Account for delivery beyond the plant once when needed. Record other grades separately.",
+      "quantity": {
+        "previous_warning": false,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Sheet area multiplied by the stated provisional plain copy-stock grammage range, rounded outwards. Measured page counts, stock properties and treatment route remain foreground inputs.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00422",
+            "upper": "0.00604",
+            "unit": "kg/sheet",
+            "basis": "Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "provision",
+      "row": "first_notice_post",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_physical_provision",
+      "baseline_name": "Letter postal delivery service",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Letter postal delivery service",
+      "verify_with": "Stock use, print job and dispatch record"
+    },
+    {
+      "process": "provision",
+      "row": "first_provided_merits_decision",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_provision",
+      "baseline_name": "First officially provided British Columbia CRT small-claims merits final decision",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "First officially provided British Columbia CRT small-claims merits final decision",
+      "verify_with": "Authenticated decision and communication log"
+    },
+    {
+      "process": "tribunal_support",
+      "row": "office_grid_use",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_facility",
+      "baseline_name": "Tribunal office grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Tribunal office grid electricity",
+      "verify_with": "Meters, roster and booking/service records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Traced electricity allocated to the eligible merits cases and first provision is a subset of the remaining compatible meter pool. Requires a positive residual and disjoint metering, and does not bound consumption per completed output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Electricity allocated to the eligible merits cases and first provision kWh divided by the positive residual kWh of the common tribunal office or operated hearing-room meter. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "tribunal_support",
+      "row": "offices_tap_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_facility",
+      "baseline_name": "Potable tap water",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable tap water",
+      "verify_with": "Meters, roster and booking/service records",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Traced site water allocated to verified tribunal office and hearing work is a subset of the remaining compatible meter pool. Requires a positive residual and disjoint metering, and does not bound consumption per completed output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m3/m3",
+            "basis": "Site water allocated to verified tribunal office and hearing work m3 divided by the positive residual m3 of the tribunal office supply meter serving the actual casework. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "tribunal_support",
+      "row": "digital_host_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_ict",
+      "baseline_name": "Data centre grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Data centre grid electricity",
+      "verify_with": "Provider meter and stage activity records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Traced verified host electricity attributed to dossier, hearing and official provision workloads is a subset of the remaining compatible meter pool. Requires a positive residual and disjoint metering, and does not bound consumption per completed output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Verified host electricity attributed to dossier, hearing and official provision workloads kWh divided by the positive residual kWh of the independently metered host pool matching the same case platform. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "tribunal_support",
+      "row": "case_transmission_network",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data volume / GB",
+      "collection": "cp_ict",
+      "baseline_name": "Packet data transmission service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Packet data transmission service",
+      "verify_with": "Provider meter and stage activity records"
+    },
+    {
+      "process": "tribunal_support",
+      "row": "tribunal_notebook_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Notebook computer",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Notebook computer",
+      "verify_with": "Asset and service use register",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The covered driver for one verified casework notebook is a subset of compatible total life use. Zero is valid with observed non-use. A total cohort asset-equivalent count can exceed one.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "h/h",
+            "basis": "Divide documented eligible case service-hours for one verified casework notebook by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "tribunal_support",
+      "row": "tribunal_premises_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m2",
+      "collection": "cp_assets",
+      "baseline_name": "Office building",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Office building",
+      "verify_with": "Asset and service use register"
+    },
+    {
+      "process": "tribunal_support",
+      "row": "case_host_server_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Rack-mounted compute server",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Rack-mounted compute server",
+      "verify_with": "Asset and service use register"
+    },
+    {
+      "process": "tribunal_support",
+      "row": "case_waste_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_waste",
+      "baseline_name": "Segregated waste office paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Segregated waste office paper",
+      "verify_with": "Actual discard and transfer records",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Sheet area multiplied by the stated provisional plain copy-stock grammage range, rounded outwards. Measured page counts, stock properties and treatment route remain foreground inputs.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00422",
+            "upper": "0.00604",
+            "unit": "kg/sheet",
+            "basis": "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    }
+  ]
+}

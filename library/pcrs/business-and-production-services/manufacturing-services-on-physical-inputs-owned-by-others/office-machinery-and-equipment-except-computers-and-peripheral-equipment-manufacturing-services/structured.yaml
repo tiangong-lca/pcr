@@ -1,10 +1,1029 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88767"
-  title: "Office machinery and equipment (except computers and peripheral equipment) manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.office-machinery-and-equipment-except-computers-and-peripheral-equipment-manufacturing-services"
+  classification_refs: "Narrower service under the manifest's CPC 3.0 subclass. The physical calculator belongs to the office machinery activity described in ISIC Rev. 4 class 2817."
+  covered_products: "Fee-paid final assembly, functional checks and first accepted handback of new customer-owned pocket calculators in the specified configuration."
+  excluded_products: "Provider-owned goods sales, build-to-print sales, repair, refurbishment, board fabrication, test-only or packing-only contracts, other office machines and computing equipment."
+  representative_product: "Assembly service for a battery-powered pocket LCD calculator with its own arithmetic circuit, keys and display."
+  production_route: "Receive owner stock, reconcile issues, fit the electronics and keypad into the case, install the cell, close, test, correct defects and release against the order."
+  market_state: "Completed conversion at the factory gate before distribution or use. The owner retains the finished article."
+functional_unit:
+  what: "Paid final assembly of a customer-owned pocket electronic calculator."
+  how_much: "One service for one distinct complete calculator first accepted and physically returned."
+  how_well: "The customer or authorized inspector confirms the specified configuration and records passing key input, arithmetic result, display and power checks against the order's acceptance plan."
+  how_long_or_cycle: "One closed lot from first receipt through the last handback and disposition of remaining stock, including all test and rework cycles."
+  reference_flow_link: "assembly_service"
+system_boundary:
+  rules:
+    - rule_id: order_title
+      applies_to: "Order eligibility"
+      rule: "Match signed terms to receipts, stock issues, work in progress, accepted output, dispatch and paid processing invoice on the same order and lot. Follow title through every stage. Require traceable allocation of a bulk payment to the order. Exclude a transfer of finished goods ownership by the assembler. Customer tooling, a design, a supplied accessory or a price difference alone cannot establish eligibility."
+      source_ids:
+        - un-cpc3
+        - processing-1981
+        - safe-2022
+        - fujian-trade
+    - rule_id: factory_gate
+      applies_to: "Production"
+      rule: "Include receipt, handling, setup, final assembly, checks, attributable idle time, failed attempts, rework, any actual packing and handback. Exclude upstream fabrication, external carriage, subsequent use, post-acceptance repair and off-site treatment. Record internal waste handling up to actual transfer. Use only applicable cards. Record every additional part, utility, package, residual and direct resource withdrawal individually. Track usable returns by part and lot. Separate direct releases by substance and compartment. Attribute off-site treatment emissions to treatment. Prove absence from the bill, shop records and waste survey. Keep missing measurements open."
+      source_ids:
+        - casio-line
+        - sharp-design
+        - ilcd-2010
+    - rule_id: configuration
+      applies_to: "Physical inputs"
+      rule: "Select one documented architecture per lot. Require both board and display on the separate route or one processor-bearing display on the integrated route. Never charge a constituent already inside a received assembly. Check the cell against the model revision. Require dry final assembly with an LCD, integral keypad, two plastic case halves and an installed button cell. An order including wet cleaning falls outside this scope."
+      source_ids:
+        - sharp-design
+        - sharp-cells
+        - casio-line
+boundary_abstraction:
+  declared_starting_condition: "Receipt at the assembly site of identified customer-owned prepared calculator parts under a conversion order."
+  starting_condition_role: "Opens custody and activity accounting. Record prior component production separately."
+  product_classification_scope: "Only dry final assembly of customer-owned pocket calculators for a fee through first accepted factory handback. Require an LCD, integral keypad, two plastic case halves and an installed button cell. Exclude wet cleaning. Record every additional exchange separately and substantiate absence."
+  recursive_input_rule: "Keep same-lot transfers, rework and retests inside the process. Do not purchase the same assembly service from itself. Separate any outsourced stage with its own gate and remove overlaps."
+  upstream_dataset_requirement: "Preserve linkable quantities for actual component supply, purchased consumables, power and packaging. In a product study connect each supply once and avoid overlapping finished-calculator production."
+  disclosure: "Declare the two parties, title provisions, lot dates and boundary, included operations, meter coverage, handback evidence, unresolved flows and separate transport and treatment links."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Final assembly service for one accepted customer-owned pocket electronic calculator"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "customer and assembler"
+    - "site and production dates"
+    - "order and lot identifiers"
+    - "model and bill revision"
+    - "circuit and display architecture"
+    - "cell type and count"
+    - "ownership of principal parts"
+    - "work in progress and output"
+    - "fee settlement reference"
+    - "test plan and authorized acceptance"
+    - "custody transfer and recipient"
+    - "unique accepted count and stock closure"
+    - "energy supply and allocation basis"
+reference_flows:
+  []
+measurement_rules:
+  - id: service_count
+    applies_to: "Reference service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "N counts distinct accepted handbacks in the eligible lot. Require a positive integer. Count each completed unit once even if retested, split across documents or later returned for repair."
+  - id: custody_mass
+    applies_to: "Parts, finished articles and waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Measure net mass with a calibrated scale and recorded tare. Convert grams to kilograms once by dividing by 1000. Weigh count-based cells by lot as well. Include installed cells in net finished mass and exclude shipping packaging."
+  - id: power_units
+    applies_to: "Electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Keep meter readings in kWh. Multiply the attributed kWh by 3.6 once for MJ. The native property label on the electricity flow is an energy-unit convention here. Do not apply a fuel heating value or a generation efficiency."
+process_map:
+  - id: calculator_order
+    name: "Pocket calculator final assembly and handback"
+    inclusion: "required"
+    inclusion_condition: "Every eligible closed lot"
+    role: "One factory process with linked custody records"
+    quantitative_reference: "1 item of accepted assembly service"
+process_inventory:
+  - id: calculator_order
+    label: "Pocket calculator final assembly and handback"
+    inputs:
+      product:
+        - row_id: board_in
+          role: "Prepared arithmetic board"
+          name: "Populated printed circuit board assembly (PCBA)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "19e4057c-9e0d-5f65-a453-3b31d6396865"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Separate route only. For this at-plant production mix require evidence of solder paste printing, component placement, reflow soldering and testing for the received boards. Match the lot, exclude bare boards and displays fitted later, and record other or unverified routes separately without this identity."
+          amount:
+            expression: "Net mass of boards received / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_parts
+              source_ids:
+                - casio-line
+                - ilcd-2010
+            ranges: []
+        - row_id: lcd_in
+          role: "Separate liquid crystal display"
+          name: "LCD display module"
+          flow_type: "product"
+          flow_ref:
+            uuid: "264605c6-41b8-4baa-82b0-e27e815063a0"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Separate route only. Require a distinct display module on the receipt and bill. Its presence cannot be inferred from a board process."
+          amount:
+            expression: "Net mass of separate modules received / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_parts
+              source_ids:
+                - sharp-design
+                - ilcd-2010
+            ranges: []
+        - row_id: core_in
+          role: "Integrated arithmetic and display unit"
+          name: "Calculator LCD module with integrated arithmetic chip"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Integrated route only. Trace the single assembled module, including its mounted chip, by part revision."
+          amount:
+            expression: "Net mass of integrated modules received / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_parts
+              source_ids:
+                - sharp-design
+                - ilcd-2010
+            ranges: []
+        - row_id: keypad_in
+          role: "Key input"
+          name: "Calculator keypad assembly"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Identify the prepared key assembly and record whether its contact film is integral. Account for any separate film independently."
+          amount:
+            expression: "Net mass of keypads received / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_parts
+              source_ids:
+                - sharp-design
+                - ilcd-2010
+            ranges: []
+        - row_id: front_in
+          role: "Upper case"
+          name: "Plastic housing"
+          flow_type: "product"
+          flow_ref:
+            uuid: "8751d2f6-df48-47d3-ac51-d34f96fbec96"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record the upper shell with key openings by part number and resin. The generic housing identity supplies no process estimate."
+          amount:
+            expression: "Net mass of upper shells received / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_parts
+              source_ids:
+                - sharp-design
+                - ilcd-2010
+            ranges: []
+        - row_id: back_in
+          role: "Lower case"
+          name: "Plastic housing"
+          flow_type: "product"
+          flow_ref:
+            uuid: "8751d2f6-df48-47d3-ac51-d34f96fbec96"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Trace the lower shell separately even if the same resin is used. Distinguish fitted contacts from loose ones."
+          amount:
+            expression: "Net mass of lower shells received / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_parts
+              source_ids:
+                - sharp-design
+                - ilcd-2010
+            ranges: []
+        - row_id: cell_in
+          role: "LR44 button cell"
+          name: "Alkaline zinc-manganese dioxide battery"
+          flow_type: "product"
+          flow_ref:
+            uuid: "b8cd9a54-b808-450f-8aa6-3ea2a037c416"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Use only for verified LR44 alkaline cells. Record the actual number per calculator and all replacements. For a different cell use its own verified exchange."
+          amount:
+            expression: "Count of LR44 cells received / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_parts
+              source_ids:
+                - sharp-cells
+                - ilcd-2010
+            ranges: []
+        - row_id: screw_in
+          role: "Case fastening"
+          name: "Steel calculator case screw"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include separately supplied steel screws only where specified. Split different sizes by stock code and weigh by batch."
+          amount:
+            expression: "Net mass of steel case screws received / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_parts
+              source_ids:
+                - ilcd-2010
+            ranges: []
+        - row_id: grid_power
+          role: "Delivered grid power"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Use this flow only for grid-average AC delivered below 1 kV to a user in China (CN). Verify the supply and period before linking. Record other regions and supplies separately."
+          amount:
+            expression: "3.6 times attributed kWh / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - ilcd-2010
+            ranges: []
+        - row_id: box_in
+          role: "Shipping box received"
+          name: "Corrugated fibreboard shipping box"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Where used, record actual incoming boxes including those subsequently reused. Keep incoming pack codes apart from newly bought stock."
+          amount:
+            expression: "Net mass of boxes received / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - ilcd-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: assembly_service
+          role: "Reference service"
+          name: "Final assembly service for one accepted customer-owned pocket electronic calculator"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Link the fee and owner stock to first authorized acceptance and physical handback. Count neither repeated tests nor the returned article again."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_release
+              source_ids:
+                - un-cpc3
+                - ilcd-2010
+            ranges: []
+        - row_id: calculator_out
+          role: "Customer property handed back"
+          name: "Accepted customer-owned pocket LCD calculator"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Custody entry only. Record the unpackaged complete article with installed cell. It carries no second service demand or sale."
+          amount:
+            expression: "Net mass of accepted calculators handed back / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_release
+              source_ids:
+                - un-cpc3
+                - ilcd-2010
+            ranges: []
+        - row_id: board_return
+          role: "Usable board returned"
+          name: "Populated printed circuit board assembly (PCBA)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "19e4057c-9e0d-5f65-a453-3b31d6396865"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "On the separate route record only unused, serviceable boards actually returned from a lot verified for the same at-plant production mix of solder paste printing, component placement, reflow soldering and testing. Exclude returns from consumed supply. Record other or unverified routes separately without this identity."
+          amount:
+            expression: "Net mass of usable boards returned / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exits
+              source_ids:
+                - ilcd-2010
+            ranges: []
+        - row_id: reject_return
+          role: "Nonconforming unit returned"
+          name: "Rejected pocket calculator returned for customer evaluation"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include only an authorized non-waste return with a recorded component state and no acceptance. Trace later disposition. A return for internal rework stays inside the lot."
+          amount:
+            expression: "Net mass of nonconforming units handed back / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exits
+              source_ids:
+                - ilcd-2010
+            ranges: []
+        - row_id: box_out
+          role: "Shipping box dispatched"
+          name: "Corrugated fibreboard shipping box"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Count the tare dispatched once including directly reused boxes. Keep a separate record of reuse cycles."
+          amount:
+            expression: "Net mass of boxes dispatched / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - ilcd-2010
+            ranges: []
+      waste:
+        - row_id: cell_waste
+          role: "Separated cell sent to recycling"
+          name: "Waste LR44 alkaline button cell"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include only separately discarded LR44 cells accepted for recycling. Exclude installed cells and verify the receiver and chemistry. Require a mass-based waste flow for the transfer, distinct from any recovered product."
+          amount:
+            expression: "Net mass of separated LR44 waste dispatched for recycling / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exits
+              source_ids:
+                - sharp-cells
+                - ilcd-2010
+            ranges: []
+        - row_id: calculator_waste
+          role: "Discarded calculator"
+          name: "Waste pocket LCD calculator without battery"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for confirmed waste transfers after cell removal. Keep removed cells separate. Report an intact discarded unit with its cell as a different exchange."
+          amount:
+            expression: "Net mass of battery-free waste calculators transferred / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exits
+              source_ids:
+                - ilcd-2010
+            ranges: []
+        - row_id: box_waste
+          role: "Discarded fibreboard"
+          name: "Waste corrugated fibreboard"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Weigh discarded box board at transfer. Exclude boxes dispatched with products or retained for reuse."
+          amount:
+            expression: "Net mass of waste box board transferred / N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - ilcd-2010
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: sole_service
+    applies_to: "Ownership and outputs"
+    rule: "Assign assembly burdens to the accepted service. The returned calculator, unused parts and returnable packaging document custody. They earn no co-product credit. Subdivide any independently sold output or hold the lot for a separate multifunctionality assessment."
+    source_ids:
+      - un-cpc3
+      - ilcd-2010
+  - rule_id: pool_power
+    applies_to: "Shared resources"
+    rule: "Separate dedicated consumption first. Allocate only the remaining common load using a documented physical driver for all users in the same interval. Use runtime alone only with evidence of comparable loads. A fee, product price or physical yield cannot substitute for that driver."
+    source_ids:
+      - ilcd-2010
+  - rule_id: retained_losses
+    applies_to: "Failed work"
+    rule: "Retain the attributable burdens of scrap, failed tests, replacements and repeat work. Keep physical movements gross. In a linked study charge usable stock returned unchanged only when consumed, and charge packaging production across documented uses only once. Apply no automatic avoided-production credit."
+    source_ids:
+      - ilcd-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_parts
+      process_id: "calculator_order"
+      flow_role: "Receipts and custody"
+      record_type: "Owner ledger and bill"
+      raw_fields: "order, owner, part revision, quantity, tare, mass, issues, installed count, stock, rework"
+      collection_method: "Match lot scans to signed delivery and issue slips, weigh each net part batch, retain cell counts and mass"
+      unit: "kg, item"
+      frequency: "Each event and stocktake"
+      temporal_coverage: "Opening through closure across shifts"
+      site_scope: "Receiving and line stores"
+      aggregation_rule: "Gross receipts of each part / accepted items of the same configuration"
+      quality_evidence: "Signed custody terms, approved bill, scale calibration and count checks"
+    - protocol_id: cp_energy
+      process_id: "calculator_order"
+      flow_role: "Electricity"
+      record_type: "Meters and station log"
+      raw_fields: "meter tree, readings, interval, order, run state, power, hours, shared users"
+      collection_method: "Read calibrated meters and align clocks with setup, test, idle and rework logs. Validate load profiles against submeter readings"
+      unit: "kWh, kW, h"
+      frequency: "Each interval and changeover"
+      temporal_coverage: "Full lot and overlapping loads"
+      site_scope: "Workshop and attributed support loads"
+      aggregation_rule: "Dedicated and attributed residual energy in MJ / accepted items of the same configuration"
+      quality_evidence: "Meter hierarchy, calibration, time logs and reconciled site totals"
+    - protocol_id: cp_pack
+      process_id: "calculator_order"
+      flow_role: "Shipping materials"
+      record_type: "Packing ledger"
+      raw_fields: "box ID, tare, receipts, dispatch, reuse, scrap, stock"
+      collection_method: "Count and weigh empty packaging by type and link movements to lot and receiver"
+      unit: "kg, item"
+      frequency: "Each crossing and stocktake"
+      temporal_coverage: "Receipt through final disposition"
+      site_scope: "Receiving and dispatch"
+      aggregation_rule: "Total kg by direction and fate / accepted items of the same configuration"
+      quality_evidence: "Weigh tickets, reuse log and transfer receipts"
+    - protocol_id: cp_release
+      process_id: "calculator_order"
+      flow_role: "Accepted service and article"
+      record_type: "Order, test and release records"
+      raw_fields: "parties, title, order, lot, revision, unit ID, test results, release, recipient, date, tare, fee and settlement"
+      collection_method: "Match unique serials or controlled lot positions to signed acceptance and actual custody transfer. Check paid invoice and weigh net accepted articles. Count unique accepted physical handbacks of the same configuration as N after reversals. Require N > 0. Report assembly_service as N/N = 1 item and calculator_out as accepted net kg/N."
+      unit: "item, kg, invoiced currency"
+      frequency: "Each release and settlement"
+      temporal_coverage: "Entire order through reconciliation"
+      site_scope: "Factory gate"
+      aggregation_rule: "Service count N or net accepted mass (kg) / accepted items of the same configuration"
+      quality_evidence: "Signed agreement, test sheet, payment reference, dispatch and recipient acknowledgment"
+    - protocol_id: cp_exits
+      process_id: "calculator_order"
+      flow_role: "Returns and waste"
+      record_type: "Disposition records"
+      raw_fields: "part, state, unit ID, owner, count, net mass, authorization, receiver and fate"
+      collection_method: "Weigh segregated exits and trace components remaining inside units. Match returns and waste to distinct signed transfers"
+      unit: "kg, item"
+      frequency: "Each exit and stocktake"
+      temporal_coverage: "Through clearance of quarantine"
+      site_scope: "Stores and waste gate"
+      aggregation_rule: "Quantity of each distinct exit by state / accepted items of the same configuration"
+      quality_evidence: "Return note, nonconformance report, scale record and receiver confirmation"
+  calculation_rules:
+    - id: accepted_count
+      applies_to: "Service"
+      rule: "In all aggregation rules, accepted items are accepted handbacks. N = count of unique units in the intersection of authorized passes and physical handbacks for the eligible lot. Resolve reversals and partial shipments before closing. Hold lots with zero or unknown N."
+      inputs:
+        - cp_release
+        - cp_exits
+      output: "Positive accepted service count"
+      source_ids:
+        - un-cpc3
+    - id: stock_balance
+      applies_to: "Each component and net article balance"
+      rule: "Opening stock + receipts = contents of accepted units physically handed back + usable returns + other documented exits + transferred waste + measured losses + closing stock. Include work in progress, quarantine and accepted units awaiting handback in stock. At a reporting cut carry these forward without adding to N. Match each closing entry to the next opening once. Reconcile part counts against actual fitment and the whole lot in kg. Use component contents or whole devices at a given level, never both. Balance packaging separately."
+      inputs:
+        - cp_parts
+        - cp_release
+        - cp_exits
+        - cp_pack
+      output: "Residual by part and total net kg with measurement uncertainty"
+      source_ids:
+        - ilcd-2010
+    - id: energy_share
+      applies_to: "Each common meter interval"
+      rule: "R = parent kWh less all separately metered disjoint child loads. For zero R assign zero shared kWh without division. For positive R add to lot i's dedicated kWh the share R × d_i / sum(d_j), where d_j is the nonnegative physical driver for each user j of that residual. Use verified load-weighted time for comparable operations or a validated driver for each distinct pool. Reconcile shares to R. Hold negative residuals, missing users or a positive R without a positive driver total."
+      inputs:
+        - cp_energy
+      output: "Attributed lot kWh"
+      source_ids:
+        - ilcd-2010
+    - id: per_service
+      applies_to: "All inventory rows"
+      rule: "Divide each reconciled lot numerator by N once, after unit conversion. Retain gross gate exchanges separately from net use. For each material calculate consumption from opening usable stock plus receipts less unchanged usable returns and closing usable stock, correcting for documented transfers between lots. Use the full lot from first receipt, with no unfinished opening or closing units. Roll interim stock and its burdens forward together. Record unused stock before reuse elsewhere and do not charge its production again. Retain burdens of documented losses and failed work. Resolve all pending work before final reporting."
+      inputs:
+        - cp_parts
+        - cp_pack
+        - cp_energy
+        - cp_release
+        - cp_exits
+      output: "Exchanges per 1 item of service"
+      source_ids:
+        - ilcd-2010
+  data_quality_requirements:
+    - id: chain
+      applies_to: "Eligibility"
+      requirement: "Reconcile title, lot, inspection, payment and recipient records across both parties. A processor's general capability cannot qualify an order."
+      evidence: "Matched primary records and discrepancy log"
+    - id: coverage
+      applies_to: "Inventory"
+      requirement: "Reconcile the entire lot across accounting periods. Keep actual stock and related burdens together. Record calibration uncertainty, sampling coverage and missing intervals."
+      evidence: "Dated balances and instrument records"
+    - id: specificity
+      applies_to: "Exchange selection"
+      requirement: "Check state, configuration, unit and technological and geographic representativeness before linking a provider. Generic identities carry no recipe or intensity. No historical output rate supplies a default range."
+      evidence: "Bill, specifications, delivery and provider metadata"
+validation_rules:
+  - rule_id: check_title
+    applies_to: "Eligibility"
+    rule: "Reject provider-owned production, bought-in goods resale, component-only work and repair. Hold any lot with missing evidence of continued customer ownership, fee settlement, conformity or physical handback."
+    source_ids:
+      - un-cpc3
+      - un-isic2817
+      - safe-2022
+  - rule_id: check_count
+    applies_to: "Denominator"
+    rule: "Rebuild N independently. A retest followed by one accepted handback counts once. An accepted unit awaiting shipment, a rejected return and a discarded calculator each add zero. Verify the same N on every row."
+    source_ids:
+      - un-cpc3
+      - ilcd-2010
+  - rule_id: check_closure
+    applies_to: "Physical account"
+    rule: "Check exclusive architectures, actual cell fitment, packaging tare, opening and closing quantities and disjoint dispositions. Investigate differences beyond documented measurement uncertainty. Never force a residual into waste or assume missing data equal zero."
+    source_ids:
+      - sharp-design
+      - sharp-cells
+      - ilcd-2010
+  - rule_id: check_burden
+    applies_to: "Allocation and linkage"
+    rule: "Reconcile dedicated loads plus shares to each parent and verify one energy conversion. Block duplicate assembly, component supply, packaging or waste treatment. Report unverified bindings and incomplete checks. Leave affected results incomplete until material gaps are resolved."
+    source_ids:
+      - ilcd-2010
+published_dataset_profile:
+  dataset_role: "Site-specific foreground unit process, eligible for use as a secondary_dataset after verification."
+  downstream_use: "Link once to the owner's calculator model, with owner stock, other supplies, transport and treatment accounted for at their respective gates."
+  allowed_use: "Attributional assessment of comparable, evidenced contract assembly lots with the same configuration and gate."
+  excluded_use: "Whole-calculator footprint on its own, industry average, other products, fee-based impact estimates or ownership certification."
+  required_metadata: "All reference qualifiers, gross and net material accounts, lot coverage, measurement dates, accepted count, exclusions and linked providers."
+  required_quality_disclosure: "Uncertainty, missing data, checks performed and skipped, unresolved identities, stock carryover, shared drivers, rework and receiver evidence."
+  update_trigger: "Change in ownership terms, configuration, site, metering, process, acceptance, packaging reuse or disposition route."
+data_sources:
+  - id: "un-cpc3"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0, October 2026 pre-edited white cover, pp. 514, 803–804, 816](https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf)"
+    used_for: "Goods distinction, division 88 title and fee test and office machinery service scope"
+  - id: "un-isic2817"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4 class 2817, explanatory note](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2817)"
+    used_for: "Explicit inclusion of electronic calculators and exclusion of computers and peripherals"
+  - id: "nanhua-1980"
+    type: "literature"
+    reference: "[People’s Daily, 19 February 1980, p. 2, report on Nanhua Machinery Factory, archived text, article 532000](https://cn.govopendata.com/renminribao/1980/02/19/2/)"
+    used_for: "Named operator and reported contracts across several products including pocket calculators"
+  - id: "fujian-trade"
+    type: "literature"
+    reference: "[Fujian provincial trade gazetteer, Export trade, section 4, VI (1) and following paragraph](https://data.fjdsfzw.org.cn/upload/Annals/2011/%E5%AF%B9%E5%A4%96%E7%BB%8F%E8%B4%B8%E5%BF%97/epub/ops/30.htm)"
+    used_for: "Calculator processing history and a contrasting garment purchase arrangement"
+  - id: "processing-1981"
+    type: "literature"
+    reference: "[Zhi Hai, People’s Daily, 7 November 1981, p. 3, archived trade glossary](https://www.rmrb.zhouenlai.info/%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%EF%BC%881946-2003%EF%BC%89/1981/11/1981-11-07.htm)"
+    used_for: "Period description of client supply, return and processing fee"
+  - id: "safe-2022"
+    type: "official_guidance"
+    reference: "[SAFE Tianjin, Trade credit survey Q&A (III), 19 December 2022](https://www.safe.gov.cn/tianjin/2022/1219/2074.html)"
+    used_for: "Ownership and fee distinction in Chinese trade statistics"
+  - id: "sharp-design"
+    type: "literature"
+    reference: "[Sharp, Liquid crystal display calculator construction, GB1568821A, 1980, Figs. 1–3, 11, 13 and power supply description](https://patents.google.com/patent/GB1568821A/en)"
+    used_for: "Example of handheld construction including integrated circuit on display glass, keypad and housing"
+  - id: "casio-line"
+    type: "literature"
+    reference: "[Casio, Yamagata automated scientific calculator line announcement, 31 August 2020](https://world.casio.com/news/2020/0831_ycnewline_en/)"
+    used_for: "Separates board mounting, main-unit assembly and packing. No consignment claim"
+  - id: "sharp-cells"
+    type: "handbook"
+    reference: "[Sharp, Calculator consumables, February 2024, LR44 list and variant note](https://jp.sharp/support/e_calc/supply.html)"
+    used_for: "Alkaline button cell example and need to check variants"
+  - id: "ilcd-2010"
+    type: "handbook"
+    reference: "[European Commission JRC, ILCD Handbook, General guide for LCA, Detailed guidance, March 2010, ch. 7, especially §§7.9.2–7.9.3](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf)"
+    used_for: "Collection, balance checks, subdivision and physical causality. Lot controls and the meter calculation are specific to this PCR"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f37675324d2591590ef26d1b579b31c829e580cdbed702769e8c5554a6466110"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5771"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5771
+          line: 57
+          column: 1
+        end:
+          offset: 8940
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt at the assembly site of identified customer-owned prepared calculator parts under a conversion order. |\n| starting_condition_role | Opens custody and activity accounting. Record prior component production separately. |\n| product_classification_scope | Only dry final assembly of customer-owned pocket calculators for a fee through first accepted factory handback. Require an LCD, integral keypad, two plastic case halves and an installed button cell. Exclude wet cleaning. Record every additional exchange separately and substantiate absence. |\n| recursive_input_rule | Keep same-lot transfers, rework and retests inside the process. Do not purchase the same assembly service from itself. Separate any outsourced stage with its own gate and remove overlaps. |\n| upstream_dataset_requirement | Preserve linkable quantities for actual component supply, purchased consumables, power and packaging. In a product study connect each supply once and avoid overlapping finished-calculator production. |\n| disclosure | Declare the two parties, title provisions, lot dates and boundary, included operations, meter coverage, handback evidence, unresolved flows and separate transport and treatment links. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `order_title` | Order eligibility | Match signed terms to receipts, stock issues, work in progress, accepted output, dispatch and paid processing invoice on the same order and lot. Follow title through every stage. Require traceable allocation of a bulk payment to the order. Exclude a transfer of finished goods ownership by the assembler. Customer tooling, a design, a supplied accessory or a price difference alone cannot establish eligibility. | `un-cpc3`, `processing-1981`, `safe-2022`, `fujian-trade` |\n| `factory_gate` | Production | Include receipt, handling, setup, final assembly, checks, attributable idle time, failed attempts, rework, any actual packing and handback. Exclude upstream fabrication, external carriage, subsequent use, post-acceptance repair and off-site treatment. Record internal waste handling up to actual transfer. Use only applicable cards. Record every additional part, utility, package, residual and direct resource withdrawal individually. Track usable returns by part and lot. Separate direct releases by substance and compartment. Attribute off-site treatment emissions to treatment. Prove absence from the bill, shop records and waste survey. Keep missing measurements open. | `casio-line`, `sharp-design`, `ilcd-2010` |\n| `configuration` | Physical inputs | Select one documented architecture per lot. Require both board and display on the separate route or one processor-bearing display on the integrated route. Never charge a constituent already inside a received assembly. Check the cell against the model revision. Require dry final assembly with an LCD, integral keypad, two plastic case halves and an installed button cell. An order including wet cleaning falls outside this scope. | `sharp-design`, `sharp-cells`, `casio-line` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 266
+              line: 8
+              column: 1
+            end:
+              offset: 333
+              line: 8
+              column: 68
+          text: "# Contract assembly of customer-owned pocket electronic calculators"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5771
+              line: 57
+              column: 1
+            end:
+              offset: 5792
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22019"
+      family: "allocation"
+      span:
+        start:
+          offset: 22019
+          line: 380
+          column: 1
+        end:
+          offset: 23158
+          line: 388
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sole_service` | Ownership and outputs | Assign assembly burdens to the accepted service. The returned calculator, unused parts and returnable packaging document custody. They earn no co-product credit. Subdivide any independently sold output or hold the lot for a separate multifunctionality assessment. | `un-cpc3`, `ilcd-2010` |\n| `pool_power` | Shared resources | Separate dedicated consumption first. Allocate only the remaining common load using a documented physical driver for all users in the same interval. Use runtime alone only with evidence of comparable loads. A fee, product price or physical yield cannot substitute for that driver. | `ilcd-2010` |\n| `retained_losses` | Failed work | Retain the attributable burdens of scrap, failed tests, replacements and repeat work. Keep physical movements gross. In a linked study charge usable stock returned unchanged only when consumed, and charge packaging production across documented uses only once. Apply no automatic avoided-production credit. | `ilcd-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 266
+              line: 8
+              column: 1
+            end:
+              offset: 333
+              line: 8
+              column: 68
+          text: "# Contract assembly of customer-owned pocket electronic calculators"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22019
+              line: 380
+              column: 1
+            end:
+              offset: 22059
+              line: 380
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29918"
+      family: "validation"
+      span:
+        start:
+          offset: 29918
+          line: 417
+          column: 1
+        end:
+          offset: 31250
+          line: 426
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `check_title` | Eligibility | Reject provider-owned production, bought-in goods resale, component-only work and repair. Hold any lot with missing evidence of continued customer ownership, fee settlement, conformity or physical handback. | `un-cpc3`, `un-isic2817`, `safe-2022` |\n| `check_count` | Denominator | Rebuild N independently. A retest followed by one accepted handback counts once. An accepted unit awaiting shipment, a rejected return and a discarded calculator each add zero. Verify the same N on every row. | `un-cpc3`, `ilcd-2010` |\n| `check_closure` | Physical account | Check exclusive architectures, actual cell fitment, packaging tare, opening and closing quantities and disjoint dispositions. Investigate differences beyond documented measurement uncertainty. Never force a residual into waste or assume missing data equal zero. | `sharp-design`, `sharp-cells`, `ilcd-2010` |\n| `check_burden` | Allocation and linkage | Reconcile dedicated loads plus shares to each parent and verify one energy conversion. Block duplicate assembly, component supply, packaging or waste treatment. Report unverified bindings and incomplete checks. Leave affected results incomplete until material gaps are resolved. | `ilcd-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 266
+              line: 8
+              column: 1
+            end:
+              offset: 333
+              line: 8
+              column: 68
+          text: "# Contract assembly of customer-owned pocket electronic calculators"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29918
+              line: 417
+              column: 1
+            end:
+              offset: 29940
+              line: 417
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "order_title"
+      identity_kind: "explicit"
+      unit_id: "normative_5771"
+      source_span:
+        start:
+          offset: 7160
+          line: 72
+          column: 1
+        end:
+          offset: 7671
+          line: 72
+          column: 512
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "factory_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_5771"
+      source_span:
+        start:
+          offset: 7672
+          line: 73
+          column: 1
+        end:
+          offset: 8422
+          line: 73
+          column: 751
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "configuration"
+      identity_kind: "explicit"
+      unit_id: "normative_5771"
+      source_span:
+        start:
+          offset: 8423
+          line: 74
+          column: 1
+        end:
+          offset: 8938
+          line: 74
+          column: 516
+    - pointer: "/allocation_rules/0"
+      rule_id: "sole_service"
+      identity_kind: "explicit"
+      unit_id: "normative_22019"
+      source_span:
+        start:
+          offset: 22132
+          line: 384
+          column: 1
+        end:
+          offset: 22465
+          line: 384
+          column: 334
+    - pointer: "/allocation_rules/1"
+      rule_id: "pool_power"
+      identity_kind: "explicit"
+      unit_id: "normative_22019"
+      source_span:
+        start:
+          offset: 22466
+          line: 385
+          column: 1
+        end:
+          offset: 22798
+          line: 385
+          column: 333
+    - pointer: "/allocation_rules/2"
+      rule_id: "retained_losses"
+      identity_kind: "explicit"
+      unit_id: "normative_22019"
+      source_span:
+        start:
+          offset: 22799
+          line: 386
+          column: 1
+        end:
+          offset: 23156
+          line: 386
+          column: 358
+    - pointer: "/validation_rules/0"
+      rule_id: "check_title"
+      identity_kind: "explicit"
+      unit_id: "normative_29918"
+      source_span:
+        start:
+          offset: 30013
+          line: 421
+          column: 1
+        end:
+          offset: 30293
+          line: 421
+          column: 281
+    - pointer: "/validation_rules/1"
+      rule_id: "check_count"
+      identity_kind: "explicit"
+      unit_id: "normative_29918"
+      source_span:
+        start:
+          offset: 30294
+          line: 422
+          column: 1
+        end:
+          offset: 30561
+          line: 422
+          column: 268
+    - pointer: "/validation_rules/2"
+      rule_id: "check_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_29918"
+      source_span:
+        start:
+          offset: 30562
+          line: 423
+          column: 1
+        end:
+          offset: 30909
+          line: 423
+          column: 348
+    - pointer: "/validation_rules/3"
+      rule_id: "check_burden"
+      identity_kind: "explicit"
+      unit_id: "normative_29918"
+      source_span:
+        start:
+          offset: 30910
+          line: 424
+          column: 1
+        end:
+          offset: 31248
+          line: 424
+          column: 339
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5771"
+      source_span:
+        start:
+          offset: 5771
+          line: 57
+          column: 1
+        end:
+          offset: 5792
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5771"
+      source_span:
+        start:
+          offset: 5820
+          line: 61
+          column: 1
+        end:
+          offset: 7087
+          line: 68
+          column: 201
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22019"
+      source_span:
+        start:
+          offset: 22019
+          line: 380
+          column: 1
+        end:
+          offset: 22059
+          line: 380
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29918"
+      source_span:
+        start:
+          offset: 29918
+          line: 417
+          column: 1
+        end:
+          offset: 29940
+          line: 417
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f37675324d2591590ef26d1b579b31c829e580cdbed702769e8c5554a6466110"
+  generated_content_sha256: "sha256:cb0889b1c7ba0029b9de448840b2f197319b95f5aba51b0119157962a1c1a782"

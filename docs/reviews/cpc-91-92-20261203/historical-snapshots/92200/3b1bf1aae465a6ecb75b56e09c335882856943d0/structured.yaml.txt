@@ -1,0 +1,1708 @@
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.education-services.primary-education-services"
+  classification_refs: "CPC 3.0 92200, narrower formal school-day route"
+  covered_products: "Regular, institution-based, in-person ISCED level 1 grade education for pupils"
+  excluded_products: "Other education levels, separable before- or after-school services, individual tutoring, home or remote schooling, standalone specialist provision, adult and re-entry programmes"
+  representative_product: "Attendance-adjusted delivered primary pupil-grade-year"
+  production_route: "Annual grade programming and teaching, curriculum assessment, and campus, district and supplier operations needed to deliver the programme"
+  market_state: "Delivered grade instruction during the academic service cycle, including publicly provided education"
+functional_unit:
+  what: "Regular, in-person instruction and assessment for one declared primary grade in one curriculum system"
+  how_much: "The equivalent verified in-person instructional delivery received by one pupil across a complete planned grade year"
+  how_well: "Document taught reading, writing and mathematics with the grade's planned teaching and assessment framework. Disclose the assessed progression and programme characteristics. Normalization measures delivery and does not use pass rates or attainment as scaling factors."
+  how_long_or_cycle: "One locally approved full instructional calendar for the declared grade and year as the reference duration. Collect the inventory from the start of that annual campus cycle through the day before its next start, including seasonal closures and breaks assigned to the service."
+  reference_flow_link: "delivered_grade_year"
+system_boundary:
+  rules:
+    - rule_id: teaching_cycle
+      applies_to: "direct teaching and administration"
+      rule: "Track curriculum planning and copying, classrooms, learning materials, workbooks and assessment, grade-specific library, ICT and physical education use, and attributable educator and district support activities. Include an educational trip when it delivers the stated curriculum and the provider arranges it. Record preparation and administrative resource burdens, including teacher work on shortened release days. Such hours do not become pupil delivery time."
+      source_ids:
+        - flynn-curriculum
+        - flynn-schedule
+        - sfusd-assessment
+    - rule_id: site_service
+      applies_to: "buildings and facilities"
+      rule: "Include classroom heat, ventilation, lighting, ICT charging, sanitation, drinking water and attributable shared halls, gym, library and outdoor areas. Collect school-year coverage of background operation, custodial time and empty periods. Include relevant buildings and durable equipment over their life cycle, and account for their repairs, replacement, and exit routes with declared coverage."
+      source_ids:
+        - mitchell-lca-2024
+        - schwartz-primary-energy-2021
+        - epa-school-health
+        - ec-pef-2021
+    - rule_id: meal_service
+      applies_to: "school-supported meals and sanitation"
+      rule: "Include preparation, delivery, cold storage, kitchen utility and wash-up shares and waste for school-provided meals serving the eligible grade. Report the treatment of site residues from meals carried in by pupils. Household acquisition and production of those meals are outside the product boundary. Allocate meal service separately from class activity, leaving meal-only time out of the reference duration."
+      source_ids:
+        - sfusd-meals
+        - flynn-schedule
+        - ec-pef-2021
+    - rule_id: trip_service
+      applies_to: "provider-managed transportation"
+      rule: "Include the school's arranged buses and curriculum trip transportation, related loading and empty movements, and actual vehicle technology and support. Split out transport dedicated to after-school or other programmes. Exclude independent household travel and employee commuting."
+      source_ids:
+        - sfusd-transport
+        - flynn-aftercare
+        - ec-pef-2021
+    - rule_id: separate_campus_use
+      applies_to: "overlapping school uses"
+      rule: "Separate pre-primary and secondary grades, after-school care and third-party community use even on the same campus. Assign causally shared baseline operations and custodial support to all beneficiary uses before normalizing the primary grade. Split co-located programmes by curricular offering and verified actual timetable."
+      source_ids:
+        - un-cpc3-2025
+        - flynn-schedule
+        - flynn-aftercare
+        - ec-pef-2021
+    - rule_id: treatment_boundary
+      applies_to: "consumer products and facility discharges"
+      rule: "Trace school and supplier freight, sewered wastewater, recyclables, organics, residual disposal and end-of-use electronics to the actual receiving routes. Use operating licenses, tickets and downstream inventory coverage where available. Identify primary on-site emissions separately from downstream treatment loads."
+      source_ids:
+        - mitchell-lca-2024
+        - epa-school-health
+        - sfusd-meals
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "A designated campus and its supporting district organization prepare a specific regular primary grade with an approved curriculum, staffing and timetable, issued instructional resources and available infrastructure."
+  starting_condition_role: "Collect the physical activities needed to prepare, deliver and support that grade's annual classroom programme, together with upstream supplied materials, equipment and services and downstream treatment of its waste."
+  product_classification_scope: "The regular campus-based ISCED level 1 instructional and assessment programme, with causally attributable school-day support."
+  recursive_input_rule: "A provider delivering an identifiable part of the eligible curriculum is either modelled from its verified service profile or disaggregated to the physical exchanges once. Only the consolidating provider counts attendance in the final grade output."
+  upstream_dataset_requirement: "Use material, electricity, fuel, water, food, ICT and treatment profiles matching the actual supply, unit and responsibility boundary. Verify supplier coverage of freight, facilities, operations, supplies and treatment before adding separate data."
+  disclosure: "State grade and timetable, teaching programme, onsite and hosted services, rights and limits on attendance records, planned versus delivered instruction, site period, shared assets and public-space use, and meal, transport and household exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered primary pupil-grade-year equivalent"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Campus and local primary grade"
+    - "adopted curriculum for literacy and mathematics and other subject scope"
+    - "official instructional calendar and grade minutes"
+    - "verified actual attendance and coverage"
+    - "scheduled and delivered assessment approach"
+    - "grade enrolment and class organization"
+    - "climate with year and facility zones"
+    - "included support from the campus and district including meal and transport scope"
+    - "shared grades and excluded programmes"
+    - "asset service-life assumptions."
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_calendar
+    applies_to: "grade-year reference duration"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "min"
+    rule: "Sum the union of approved scheduled grade instructional intervals in a complete academic year. A time slot covering multiple subjects or co-taught classes contributes minutes only once per pupil. Account for regular and shortened days and official makeup lessons only where they replace displaced planned time in the reference calendar. Include assigned instruction and formal curriculum assessments. Exclude unstructured recess, meal-only intervals, passing and custodial time, other grades, staff workdays and instructional closures as scheduled in the normative annual calendar. Unplanned missed delivery reduces actual pupil time and must not retrospectively shorten the reference duration."
+  - id: delivered_pupil_minutes
+    applies_to: "eligible pupil instruction"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "pupil-min"
+    rule: "Count eligible actual pupil presence within verified delivered lesson or assessment intervals. Adjust for absences, arrival and departure deviations, transfers and cancellations. A full-day attendance flag can represent a full instructional schedule only if reconciled to delivery, partial-day exceptions and actual timetable. Remove overlap across concurrent roster, classroom and support records."
+  - id: annual_ratio
+    applies_to: "inventory and reference exchange"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Quantity per reference flow"
+    rule: "First assign every physical quantity to the grade, including its share of appropriate annual site, supplier and asset operations. Divide by the verified delivered grade-year equivalents for the same school cycle. Use observed physical units and explicit conversions for all numerator streams."
+process_map:
+  - id: grade_delivery
+    name: "Grade teaching and assessment"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Teach scheduled subjects and determine delivered grade-year equivalents."
+    quantitative_reference: "1 Item(s)"
+  - id: campus_service
+    name: "Campus thermal, electric and water service"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Operate classrooms and shared spaces; track measured utility and on-site emission pathways."
+    quantitative_reference: "Per reference flow"
+  - id: school_meals
+    name: "School food service and meal cleanup"
+    inclusion: "conditional"
+    inclusion_condition: "The school provides food, storage or serving during the programme day."
+    role: "Account for received and prepared meals, associated packaging and wastes."
+    quantitative_reference: "Per reference flow"
+  - id: custodial
+    name: "Custodial operations and separated waste routes"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Record cleaning supplies and reconcile material, water and waste pathways."
+    quantitative_reference: "Per reference flow"
+  - id: asset_service
+    name: "School fabric, teaching devices and furniture"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Attribute relevant infrastructure and equipment manufacture, refurbishment and end-of-use."
+    quantitative_reference: "Per reference flow"
+  - id: school_travel
+    name: "School-arranged pupil journeys"
+    inclusion: "conditional"
+    inclusion_condition: "The provider arranges pupil routes or curricular field trips."
+    role: "Account for either complete purchased routes or operated vehicle service and direct releases."
+    quantitative_reference: "Per reference flow"
+process_inventory:
+  - id: grade_delivery
+    label: "Grade teaching and assessment"
+    inputs:
+      product:
+        - row_id: literacy_workbook
+          role: "Printed paper literacy workbook"
+          name: "Printed paper literacy workbook"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Consumable grade workbook stock issued for the declared curriculum; distinguish unused, returned and reusable stock."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_teaching_stock
+              source_ids:
+                - flynn-curriculum
+            ranges: []
+        - row_id: assessment_paper
+          role: "Uncoated office copy paper"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Grade-assigned copy stock for worksheets and formal assessments, corrected for net paper stock and unused sheets."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_teaching_stock
+              source_ids:
+                - sfusd-assessment
+            ranges: []
+        - row_id: laser_toner
+          role: "Black laser printer toner"
+          name: "Black laser printer toner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measured net toner consumption from asset-specific supply and cartridge contents where black laser printing occurs."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_teaching_stock
+              source_ids:
+                - sfusd-assessment
+            ranges: []
+        - row_id: graphite_pencil
+          role: "Wood-cased graphite pencil"
+          name: "Wood-cased graphite pencil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Net consumed solid writing supplies of the stated product in the mapped grade, measured from issue, return and stock."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_teaching_stock
+              source_ids:
+                - flynn-curriculum
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_grade_year
+          role: "Delivered primary pupil-grade-year equivalent"
+          name: "Delivered primary pupil-grade-year equivalent"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One normalized delivery unit represents one planned grade duration of eligible verified pupil instruction distributed over the counted cohort."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grade_calendar
+              source_ids:
+                - un-cpc3-2025
+                - flynn-schedule
+                - sfusd-assessment
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: campus_service
+    label: "Campus thermal, electric and water service"
+    inputs:
+      product:
+        - row_id: campus_grid_power
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Import electricity serving attributable teaching, general operations and building systems, separating charging, tenant, and common area meters where available."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_campus_meters
+              source_ids:
+                - schwartz-primary-energy-2021
+                - mitchell-lca-2024
+            ranges: []
+        - row_id: heating_gas
+          role: "Pipeline natural gas"
+          name: "Pipeline natural gas"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Metered gas at stated standard conditions for school boilers or other applicable stationary equipment; separate any kitchen feeds."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_campus_meters
+              source_ids:
+                - schwartz-primary-energy-2021
+            ranges: []
+        - row_id: network_hotwater
+          role: "District heating, delivered heat"
+          name: "District heating, delivered heat"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Metered delivered network heat where used, matched to the supplying district energy profile."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_campus_meters
+              source_ids:
+                - schwartz-primary-energy-2021
+            ranges: []
+        - row_id: municipal_water
+          role: "Municipal drinking water"
+          name: "Municipal drinking water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Meter intake attributed to teaching and shared services, tracking each school meter only once. Separate irrigation, food preparation and other water uses using measured splits."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_campus_meters
+              source_ids:
+                - epa-school-health
+            ranges: []
+        - row_id: hfc134a_supply
+          role: "R-134a refrigerant"
+          name: "R-134a refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Charged R-134a during servicing where confirmed by equipment register and tickets. Identify initial charge and recoveries separately."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hvac
+              source_ids:
+                - mitchell-lca-2024
+                - epa-school-health
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: export_power
+          role: "Electricity delivered to the grid"
+          name: "Electricity delivered to the grid"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Report separately metered renewable generation delivered to the grid. Preserve gross import and self-use as distinct amounts."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_campus_meters
+              source_ids:
+                - mitchell-lca-2024
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: stationary_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify direct stationary fuel combustion carbon dioxide from checked use or verified measurement."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stationary_release
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: stationary_ch4
+          role: "Fossil methane to air"
+          name: "Fossil methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculate or measure the elementary methane exchange for the actual stationary fuel and equipment."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stationary_release
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: stationary_n2o
+          role: "Nitrous oxide to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify nitrous oxide based on the installed equipment and operation-specific fuel or emissions evidence."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stationary_release
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hfc134a_air
+          role: "1,1,1,2-Tetrafluoroethane to air"
+          name: "1,1,1,2-Tetrafluoroethane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Direct loss of identified R-134a unrecovered from installed systems, calculated separately from background production."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hvac
+              source_ids:
+                - epa-school-health
+                - ec-pef-2021
+            ranges: []
+  - id: school_meals
+    label: "School food service and meal cleanup"
+    inputs:
+      product:
+        - row_id: school_meal_plate
+          role: "Prepared school lunch portion"
+          name: "Prepared school lunch portion"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Track a defined purchased prepared lunch, with meal specification, dispatch, deliveries and leftovers, for the contracted-meal route."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food_service
+              source_ids:
+                - sfusd-meals
+            ranges: []
+        - row_id: dried_wheat_pasta
+          role: "Dry wheat pasta"
+          name: "Dry wheat pasta"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When cooked on site, record the batch-issued uncooked mass of this single ingredient. Exclude inputs already covered in a purchased lunch profile."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food_service
+              source_ids:
+                - sfusd-meals
+            ranges: []
+        - row_id: school_milk
+          role: "Pasteurized cow milk"
+          name: "Pasteurized cow milk"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Track net milk distributed and unused opened units for the eligible school food service where this milk type is served separately."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food_service
+              source_ids:
+                - sfusd-meals
+            ranges: []
+        - row_id: dishwasher_powder
+          role: "Automatic dishwasher detergent powder"
+          name: "Automatic dishwasher detergent powder"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One specified dishwasher powder used in onsite serving and kitchen cleanup, independently of its packaging."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food_service
+              source_ids:
+                - epa-school-health
+            ranges: []
+        - row_id: molded_pulp_tray
+          role: "Molded paper-pulp meal tray"
+          name: "Molded paper-pulp meal tray"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mass of disposable trays of the named material where used. Verify if any supplier meal includes its tray."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food_service
+              source_ids:
+                - sfusd-meals
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: kitchen_organic_waste
+          role: "Source-separated food waste"
+          name: "Source-separated food waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "As-collected wet mass from preparation, serving and plate residues when separately collected for confirmed treatment."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food_service
+              source_ids:
+                - sfusd-meals
+            ranges: []
+      elementary:
+        []
+  - id: custodial
+    label: "Custodial operations and separated waste routes"
+    inputs:
+      product:
+        - row_id: floor_cleaner
+          role: "Neutral liquid floor cleaner"
+          name: "Neutral liquid floor cleaner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Formulated product actually dispensed for scheduled floor care and incident cleaning, excluding dilution water."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_custodial
+              source_ids:
+                - epa-school-health
+            ranges: []
+        - row_id: hand_soap
+          role: "Liquid hand soap"
+          name: "Liquid hand soap"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Stock-adjusted mass refilled in sanitary facilities attributable to the primary programme."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_custodial
+              source_ids:
+                - epa-school-health
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: campus_sewage
+          role: "Sanitary wastewater to sewer"
+          name: "Sanitary wastewater to sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Sanitary and common-area wastewater reaching the public sewer, after documented subtraction of non-sewer water use."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - epa-school-health
+            ranges: []
+        - row_id: office_wastepaper
+          role: "Sorted school waste paper"
+          name: "Sorted school waste paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Paper collected separately from classrooms, library and administration, with documented receipt by its recovery route."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - sfusd-meals
+            ranges: []
+        - row_id: school_residual_waste
+          role: "Residual municipal solid waste"
+          name: "Residual municipal solid waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "The transferred residual waste stream after separate collection, weighed as delivered to its reported destination."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - sfusd-meals
+            ranges: []
+      elementary:
+        []
+  - id: asset_service
+    label: "School fabric, teaching devices and furniture"
+    inputs:
+      product:
+        - row_id: concrete_slab
+          role: "Ready-mixed structural concrete"
+          name: "Ready-mixed structural concrete"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "A component-route building quantity, where structural concrete is confirmed. Use installed volume with the actual strength class and the verified replacement history."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - mitchell-lca-2024
+            ranges: []
+        - row_id: rolled_structural_steel
+          role: "Hot-rolled structural steel section"
+          name: "Hot-rolled structural steel section"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Installed quantity of identified steel sections for construction or refurbishment when not already included in a whole-building profile."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - mitchell-lca-2024
+            ranges: []
+        - row_id: school_glazing
+          role: "Double-glazed insulating glass unit"
+          name: "Double-glazed insulating glass unit"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Documented assembly area by installed specification for a building model that accounts for glazing separately."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - mitchell-lca-2024
+            ranges: []
+        - row_id: student_laptop
+          role: "Portable laptop computer"
+          name: "Portable laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Attributed life-cycle fraction of school-operated laptops used for teaching or assessment, tracked by device asset and scheduled use."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - flynn-curriculum
+            ranges: []
+        - row_id: school_desk
+          role: "Plywood-top school desk"
+          name: "Plywood-top school desk"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Furniture register count and actual construction for the specified desk design where used. Trace changes of grade ownership."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - mitchell-lca-2024
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_laptop
+          role: "Discarded laptop computer"
+          name: "Discarded laptop computer"
+          flow_type: "waste"
+          property_unit: "Number of items / Item(s)"
+          description: "Retired laptops handed to the confirmed e-waste route. Record redeployed devices as transferred service capacity rather than discarded devices."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - flynn-curriculum
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: school_travel
+    label: "School-arranged pupil journeys"
+    inputs:
+      product:
+        - row_id: contract_school_bus
+          role: "Contracted pupil school bus service"
+          name: "Contracted pupil school bus service"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Verified service volume for purchased routes, with actual mode and powertrain and declared inclusion of empty legs, charging or fuel, maintenance and upstream burdens."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_school_routes
+              source_ids:
+                - sfusd-transport
+            ranges: []
+        - row_id: bus_charging_power
+          role: "Grid electricity at bus charging point"
+          name: "Grid electricity at bus charging point"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Metered input for an operated electric fleet where the bus activity physically uses grid energy. Include charging losses once and exclude from the campus meter total if already allocated here."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_school_routes
+              source_ids:
+                - sfusd-transport
+                - ec-pef-2021
+            ranges: []
+        - row_id: bus_diesel
+          role: "Automotive diesel fuel"
+          name: "Automotive diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Verified diesel physically consumed by a school-operated combustion bus for the route. Exclude fuel already included in purchased bus service."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_school_routes
+              source_ids:
+                - sfusd-transport
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: bus_tailpipe_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record fossil carbon dioxide from school-operated diesel buses using matched vehicle fuel consumption and either direct evidence or a documented factor."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_school_routes
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: bus_tailpipe_n2o
+          role: "Nitrous oxide to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record direct nitrous oxide from the operated diesel bus when measured or derived from a verified emission factor matched to the vehicle and fuel. Each listed material, utility, emission and waste stream is conditional on the documented physical route. Build the site inventory from verified identities, covering each additional ingredient, packaging component, fuel, refrigerant, combustion species and destination separately. For example, an alternative fleet drive or boiler fuel needs a corresponding exchange and emission profile, rather than quantities entered under an example fuel. Where classroom devices are loaned home, include the attributable device life-cycle share, identify any documented charged electricity modeled at school and disclose independent domestic electricity excluded from the scope. No illustrative product identifies a default amount."
+          amount:
+            expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_school_routes
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+allocation_rules:
+  - rule_id: direct_grade_assign
+    applies_to: "classrooms, teaching materials, district support"
+    rule: "Use dedicated metering, room responsibility, grade-labelled material issues and verified use by grade to split services before allocation. For genuinely shared curriculum development or assessment printing, trace copied sheets, device minutes or documented grade-specific support time with equivalent physical workload. Do not allocate common inputs using test results, fees or grade promotion rates."
+    source_ids:
+      - flynn-curriculum
+      - sfusd-assessment
+      - ec-pef-2021
+  - rule_id: conditioned_space
+    applies_to: "time-varying campus uses"
+    rule: "For variable loads, use grade and other use schedules combined with zone submetering or a model reconciled to the meter. For residual heating or cooling consider zone served area, operating hours and temperature conditions; for ventilation consider outdoor-air rates and time; for lighting use verified fixture demand and on-time. Treat closure, summer storage, server operation and seasonal retention as separate base-load pools. Assign base-load shares to reserved zones and capacity or to programmes that cause the load, including unrelated campus services in the reconciliation."
+    source_ids:
+      - flynn-schedule
+      - flynn-aftercare
+      - schwartz-primary-energy-2021
+      - epa-school-health
+      - ec-pef-2021
+  - rule_id: actual_service_drivers
+    applies_to: "cafeteria, water, cleaning and pupil travel"
+    rule: "Use weighted batch quantities or comparable meals actually served across all programmes for the shared kitchen; use verified fixture events, cleaned floor area and frequency for shared sanitation and custodial inputs. Segment shared trips by stops and assign attributable empty travel to the linked service; use measured segment-level fuel or charge where available and attributable passenger-distance among the beneficiaries for a shared loaded segment. Treat all service-mode shifts as new measured portions."
+    source_ids:
+      - sfusd-meals
+      - epa-school-health
+      - sfusd-transport
+      - ec-pef-2021
+  - rule_id: asset_lifetime_matrix
+    applies_to: "building, furniture and equipment cohorts"
+    rule: "Assign each cohort once using grade and other beneficiary shares across every interval of its usable life. Assign building provision by reserved room capacity expressed with consistent area-time and assign mobile assets by verified or projected capacity-use measures, such as grade-specific device-days including registered loan periods. Capture idle reservation for continuity as an assigned asset driver, even when pupils are absent. Retain transfers and re-use in the lifetime matrix with the receiving beneficiaries. Split each separately inventoried replacement or refurbishment into its own cohort with distinct lifecycle coverage."
+    source_ids:
+      - mitchell-lca-2024
+      - schwartz-primary-energy-2021
+      - ec-pef-2021
+  - rule_id: exports_and_recovery
+    applies_to: "export generation and recovery"
+    rule: "Retain physical export quantities and do not offset gross school imports. Subdivide onsite generation by self-used and exported supply or apportion shared generation infrastructure by verified lifetime delivered-electricity shares. Count transfers and residues by actual route, including durability effects where reuse extends asset lifetime. Do not count a disposal process or grant a recovery credit a second time."
+    source_ids:
+      - mitchell-lca-2024
+      - sfusd-meals
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_grade_calendar
+      process_id: "grade_delivery"
+      flow_role: "full-grade calendar and eligible delivery"
+      record_type: "instructional calendar and attendance record"
+      raw_fields: "approved days and instructional minutes by grade, breaks, delivered blocks, pupil pseudonym, grade, enrolment interval, present/not-present and partial-day exception, programme, transfers and cancellations, assessment schedule"
+      collection_method: "Reconstruct taught time from approved instructional schedule, actual school events, signed attendance data and short-day or cancellation records. Resolve uncertain cells at school; supply only anonymized grade aggregates to the data package."
+      unit: "scheduled grade min, delivered pupil-min, Item(s)"
+      frequency: "daily and on calendar change; validate by term"
+      temporal_coverage: "one complete declared grade year"
+      site_scope: "relevant teaching rooms, approved curricular activities and consolidating providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "approved timetable, delivered-day log, attendance exception and duplicate checks"
+    - protocol_id: cp_teaching_stock
+      process_id: "grade_delivery"
+      flow_role: "grade consumables, tests and distributed support"
+      record_type: "procurement and issue ledger"
+      raw_fields: "material identity, delivered quantities, beginning/ending stock, transfers, grade allocations, reusable status, print information and actual mass, ICT service coverage where applicable"
+      collection_method: "Trace directed stock issue and reconcile shared stock and copy records. Measure physical contents of representative packs or use verified specifications. Record district facility and hosted service claims with their physical usage and scope."
+      unit: "kg by material, sheets or use-minutes as driver"
+      frequency: "each issue, reconcile at terms and year-end"
+      temporal_coverage: "same academic cycle, including teacher planning periods"
+      site_scope: "grade rooms, library or assessment stores and relevant district operations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "records of issue and return, metered printing, material labels and coverage of purchased services"
+    - protocol_id: cp_campus_meters
+      process_id: "campus_service"
+      flow_role: "measured utility and space use"
+      record_type: "meter, bill and usage diary"
+      raw_fields: "meter ID and unit, period reads, multiplier, thermal zones, detailed loads, reserve and actual room bookings, climate and control settings, school and nonschool days, water end uses"
+      collection_method: "Reconcile billing and building-meter intervals to a single ledger, then work downward to submeters, end-use checks and room attribution. Mark bills spanning school terms and breaks. Identify separately metered occupiers, exported generation and kitchen loads."
+      unit: "kWh, m3, zone-area hours, fixture events"
+      frequency: "interval measurements where available and one billing reconciliation per month"
+      temporal_coverage: "continuous annual cycle with term and break periods separated"
+      site_scope: "grade zones and all common areas and services upstream of each main meter"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter topology and calibration, bills, sampled zone load, weather and control assumptions"
+    - protocol_id: cp_hvac
+      process_id: "campus_service"
+      flow_role: "refrigerant charge and losses"
+      record_type: "HVAC service record"
+      raw_fields: "tag, refrigerant composition, opening and closing in-unit mass, additions, recovery, transfer, disposal and served zones"
+      collection_method: "Pair maintenance tickets with asset registry and service dates, then construct a separate charge balance for each confirmed refrigerant and connected equipment group."
+      unit: "kg by chemical or registered formulation"
+      frequency: "installation, recharge, repair, retirement and year-end"
+      temporal_coverage: "annual cycle and equipment changes applied to the correct period"
+      site_scope: "school equipment with served zones and central plant"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "nameplate, fill and recovery weights, contractor declaration and recharge balance"
+    - protocol_id: cp_stationary_release
+      process_id: "campus_service"
+      flow_role: "on-site stationary emissions"
+      record_type: "fuel and discharge evidence"
+      raw_fields: "equipment, operating interval, fuel specification, consumed quantity, heating value and conversion basis when needed, species, method/factor or measurements"
+      collection_method: "Cross-check fuel from school or kitchen supply, identify the actual appliance, and apply traceable technology-specific assessment or measurements. Track direct and supplier-emitted flows at different points."
+      unit: "kg by species; source fuel unit"
+      frequency: "fuel billing cycle or equipment change"
+      temporal_coverage: "annual cycle"
+      site_scope: "stationary plant, distinct from mobile sources and purchased energy producers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter records and factor geographic, temporal and technology match"
+    - protocol_id: cp_food_service
+      process_id: "school_meals"
+      flow_role: "ingredients, packed meals, service and discards"
+      record_type: "kitchen procurement, point-of-service count and waste ticket"
+      raw_fields: "supply route, recipe or contracted meal type, ingredient and packaging masses, prepared, served and unused portions, meal programme and grade, cleanup products, measured discards"
+      collection_method: "Reconcile prepared, received, served, donated, unserved and discarded quantities. Trace lunch-period grades and distinguish before-school, after-school or community operations. Subdivide a supplier meal from separately added materials and site utilities."
+      unit: "kg by ingredient or waste, number of comparable portions"
+      frequency: "each service day and supply route change"
+      temporal_coverage: "whole reporting cycle"
+      site_scope: "campus kitchen and canteen, linked commissary and supplied route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "tariff or contract scope, food specifications, items served reconciled to inventories and waste tickets"
+    - protocol_id: cp_custodial
+      process_id: "custodial"
+      flow_role: "cleaning supply and associated workload"
+      record_type: "issue record and janitorial schedule"
+      raw_fields: "agent, formulation, consumed mass, zone, area, event and timing, staffing for the event, package inventory"
+      collection_method: "Match purchase and refill records to actual cleaning rounds and serviced area. Trace contracted cleanup only once, including whether it provides supplies or uses the campus stock."
+      unit: "kg by material, m2-events"
+      frequency: "scheduled operation, exceptional cleaning and annual reconciliation"
+      temporal_coverage: "term and non-term periods billed to the campus"
+      site_scope: "assigned grade and shared operations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "walkthroughs, work orders, product formulation and stock records"
+    - protocol_id: cp_waste
+      process_id: "custodial"
+      flow_role: "discharge and waste management"
+      record_type: "hauler and water balance"
+      raw_fields: "stream, measured discharge or weighed material, stage, grade or shared origin, destination and treatment, transport, water inflows and non-sewer losses"
+      collection_method: "Reconcile hauling tickets, receiving contracts and bins. For sewer, compare measured discharge or a water balance to intake with separately identified irrigation, evaporation and water leaving as product or waste."
+      unit: "m3 by wastewater route, kg by waste stream"
+      frequency: "each pick-up or billing interval"
+      temporal_coverage: "annual cycle"
+      site_scope: "attributable rooms, cafeteria and discharge network"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "collection and receiving manifests, balances, segregation quality and underlying route coverage"
+    - protocol_id: cp_assets
+      process_id: "asset_service"
+      flow_role: "durable capacity and end-of-use"
+      record_type: "campus and device lifetime ledger"
+      raw_fields: "asset ID and material bill, commissioning, real or modeled end date, interval boundaries, grade and other uses, reserved area or device capacity, refurbishment, transfers and final treatment"
+      collection_method: "Reconcile drawings or procurement, device bookings and loan records, service evidence and compatible manufacturer or engineering datasets. Attach the prospective remainder of each operating asset life and update it against measured history. Record each contributor and period once."
+      unit: "asset units, m2 of assemblies, kg or m3 of components, area-hours or device-days"
+      frequency: "acquisition, room reassignment, transfer, update and retirement"
+      temporal_coverage: "complete life forecast and observed history including reporting year"
+      site_scope: "service campus, owned/leased devices and verified joint district assets"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original bill of materials, evidence of durability and retirement route, full asset attribution matrix"
+    - protocol_id: cp_school_routes
+      process_id: "school_travel"
+      flow_role: "operator-arranged transport route and propulsion"
+      record_type: "run manifest, carrier invoice and vehicle meter log"
+      raw_fields: "route segment, distance, grade and beneficiary counts, stops and empty segments, vehicle powertrain, charge or fuel, shifts between contracted and school fleet, direct emission basis"
+      collection_method: "Use operator route logs and boarding records or comparable ride reports. Allocate mixed segments to riders and retain return or positioning mileage in the causal service pool. Reconcile purchased scope and exclude double-counted on-site charging."
+      unit: "vehicle-km, passenger-km, L, kWh and kg by emission"
+      frequency: "each trip, monthly reconciliation and change of provider"
+      temporal_coverage: "school cycle and actual trips"
+      site_scope: "regular and curricular school transportation including carrier or depot where assigned"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "carrier specification, route and rider reconciliation, measured depot power or fuel and direct emissions basis"
+  calculation_rules:
+    - id: grade_output
+      applies_to: "one native grade in a complete year"
+      rule: "R is the approved full-year instructional minute total for the grade, after removing overlapping subject periods. For each pupil, P is the sum of actual eligible presence intersected with taught blocks while registered in the grade after removing duplication. D = sum(P) / R. Clip P to verified delivered instructional blocks; split transfers and mixed-grade times without counting the same pupil during overlapping intervals. Preserve fractional D."
+      inputs:
+        - "approved instructional calendar"
+        - "actual block data"
+        - "anonymized attendance and cohort modifications"
+      output: "equivalent delivered pupil-grade-years D"
+      source_ids:
+        - flynn-schedule
+        - sfusd-assessment
+        - ec-pef-2021
+    - id: activity_partition
+      applies_to: "a shared annual operating pool"
+      rule: "Remove identifiable dedicated quantities from the measured pool. Multiply each remaining homogeneous variable or baseline pool by verified beneficiary driver divided by the sum of the same driver for all actual or reserving beneficiaries. Grade shares plus other services and any documented correction must reconcile to the original total with no double-counted subtraction."
+      inputs:
+        - "measured total"
+        - "dedicated assignments"
+        - grades
+        - "external use"
+        - "distinct driver records"
+      output: "physical annual grade quantity by exchange"
+      source_ids:
+        - schwartz-primary-energy-2021
+        - ec-pef-2021
+    - id: asset_allocation_fraction
+      applies_to: "a cohort's full-life exchange vector"
+      rule: "Let W be one consistent physical driver matrix by interval and beneficiary for one asset or cohort, and V its full-life inventory vector covering its chosen materials and explicitly included phases. Grade-year share = sum of W attributable to the grade during the inventory year / sum of W over the entire asset life. Multiply V by the share. Reconcile all cells, including observed and future periods, other beneficiaries, reserved idle usage, reassignment and re-use, so that shares from zero to one sum to one and the allocated vectors sum back to V. Reject an unverified, non-finite or nonpositive total driver. Attribute routine maintenance to annual operations or to V exactly once. Forecast use or lifetime changes require arithmetic reconciliation of the whole matrix."
+      inputs:
+        - "asset cohort inventory"
+        - "life and interval schedule"
+        - "reserved physical capacity and use"
+        - "replacements and documented transfer"
+      output: "yearly attributable asset manufacture, maintenance, replacement and treatment quantities with cited phase boundaries"
+      source_ids:
+        - mitchell-lca-2024
+        - ec-pef-2021
+    - id: sanitary_water_balance
+      applies_to: "wastewater to sewer"
+      rule: "Prefer discharge measurement. When estimating, subtract documented non-sewer water uses and losses from attributable supply and add measured other inflow if it reaches the modeled sewer. Verify the destination of supplied water and non-sewer flows. Investigate negative values or unsupported assumptions before using the estimate."
+      inputs:
+        - "incoming water"
+        - "irrigated and evaporated water"
+        - "non-sewer outflows"
+        - "other verified inflows"
+      output: "attributable wastewater volume by actual destination"
+      source_ids:
+        - epa-school-health
+        - ec-pef-2021
+    - id: release_balance
+      applies_to: "refrigerant and combustion species"
+      rule: "Refrigerant loss is initial system charge plus added mass minus closing system charge and documented recovery or other non-emitting transfers. Treat each substance separately and resolve negative or incomplete balance. For combustion use attributable measured releases or fuel quantities multiplied by measurement-compatible factors by species, including the fuel property conversion where required."
+      inputs:
+        - "equipment charges"
+        - recovery
+        - "matched releases"
+        - "fuel physical units"
+        - "measured or sourced species factors"
+      output: "direct elementary mass by species"
+      source_ids:
+        - epa-school-health
+        - sfusd-transport
+        - ec-pef-2021
+    - id: normalise_grade_exchange
+      applies_to: "attributed physical inventory"
+      rule: "Divide the grade's total compatible annual quantity for each physical exchange by the same grade's verified D. A whole-school mix is declared only for compatible academic cycles and named grade-year variants by adding attributed physical quantities once and dividing by the sum of the corresponding D values. Report the grade contributions, their planned durations and uncertainty."
+      inputs:
+        - "grade-attributed quantity"
+        - "approved variants and verified D"
+      output: "exchange per reference flow with numerators still in their physical units"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: calendar_completeness
+      applies_to: "education denominator"
+      requirement: "Resolve missing instructional calendars, shortened days, substitutions, the scope of counted assessments and missing partial attendance before using an annual aggregate. Preserve grade definition and report planned and delivered minutes including closure impact."
+      evidence: "calendar version, interval validation and school approval"
+    - id: resource_reconciliation
+      applies_to: "source years and observed operation"
+      requirement: "Separate measured and modeled portions and disclose substitutes. Report a complete site cycle, metered end uses, observed grades, climate and idle or other-use assumptions."
+      evidence: "site, meter and schedule records, closing reconciliation with uncertainty by exchange"
+    - id: infrastructure_coverage
+      applies_to: "asset profiles and supplier chains"
+      requirement: "Check embodied scope for structure, fit-out, mechanical equipment, devices and downstream treatment individually. Report replacement conditions and sensitivity to meaningful lifetime, capacity or occupancy scenarios without importing the example values."
+      evidence: "whole-asset lifetime checks, site quantities and verified supplier boundaries"
+    - id: destination_integrity
+      applies_to: "externally handled exchange pathways"
+      requirement: "Require geographic treatment and route identity for streams, including electronics and catering waste. Preserve measured versus estimated quantity and ensure that process boundaries count transported or transferred exchanges once."
+      evidence: "recorded actual destinations, transfer/reception receipts and reconciled supply chain"
+validation_rules:
+  - rule_id: verify_grade_route
+    applies_to: "declared product and included programmes"
+    rule: "Require an actual institution-based ISCED 1 grade offering with systematic initial reading, writing and mathematics teaching, an instructional calendar, and appropriate grade assessment evidence. A blended scope with pre-primary, secondary, after-school or other programmes is incomplete when assignment and time separation cannot be supported."
+    source_ids:
+      - un-cpc3-2025
+      - flynn-curriculum
+      - flynn-aftercare
+      - sfusd-assessment
+  - rule_id: reject_invalid_delivery
+    applies_to: "instructional duration and denominator"
+    rule: "Require finite positive R and D and plausible, deduplicated actual attendance aligned to delivered blocks. Reject a denominator derived only from enrollment headcounts, ordinary school-day length, school capacity, staffing, expenditure or examinations passed. Reject negative durations, unresolved overlaps and totals with insufficient evidence of actual coverage. Track recovered or excluded records and verify that transfers and simultaneous subject periods do not produce extra pupil minutes."
+    source_ids:
+      - flynn-schedule
+      - sfusd-assessment
+      - ec-pef-2021
+  - rule_id: verify_allocator
+    applies_to: "grade partition and asset shares"
+    rule: "Reject mixed unit or overlapping or negative driver components, nonpositive or non-finite totals, allocated shares outside zero to one, unresolved omitted users, double-counted contributions and area-based estimates that cannot explain the observed loads. Reject undocumented or unreconciled lifespan and replacement coverage. Treat a documented operational zero separately from missing data."
+    source_ids:
+      - ec-pef-2021
+      - mitchell-lca-2024
+      - schwartz-primary-energy-2021
+  - rule_id: verify_physical_route
+    applies_to: "inventory and disclosures"
+    rule: "Require physical flow identity, a consistent unit and boundary, supplier coverage and a verified treating route or explicit coverage gap. Prevent duplicate counting between main meter and charging, contracted and operated school rides, purchased lunches and their ingredients, or outgoing recovered items and facility treatment."
+    source_ids:
+      - sfusd-meals
+      - sfusd-transport
+      - epa-school-health
+      - ec-pef-2021
+  - rule_id: verify_comparable_mix
+    applies_to: "aggregation and interpretation"
+    rule: "Disclose the grade and curriculum mix, academic calendar, climate, building mix and included supports. Treat radically different full-year durations, service levels or transportation and meal scope as separately declared variants. Environmental results per delivered grade-year alone do not measure learning or educational quality."
+    source_ids:
+      - flynn-schedule
+      - sfusd-assessment
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "School-year delivery inventory for one specified primary grade or explicitly stratified grade mix"
+  allowed_use: "Model a compatible full-year school education service including disclosed site, administration, facilities, meal and transport shares"
+  excluded_use: "Generic pupil places; preschool, secondary and after-school services; district comparison without scope harmonization; school performance or attainment ratings"
+  required_metadata: "Jurisdiction and local ISCED grade interpretation, planned instruction and actual delivery, school-year dates, delivered equivalents and coverage, curricular and assessment design, scope and service mix, allocation basis and asset life"
+  required_quality_disclosure: "Missing delivery or meter records, modeled resource and asset assumptions, transport and supplier extent, grade-level mix and exclusions, uncertainty and sensitivity"
+  update_trigger: "Changed system classification, programme, approved school year, instructional schedule, grade or boundary mix, asset stock, attendance recording, energy supply, meal provider or transport arrangements"
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 499–500 and 511"
+    used_for: "ISCED 1 subclass, adjacent education levels and distinct day-care services"
+  - id: "flynn-curriculum"
+    type: "official_guidance"
+    reference: "[Leonard R. Flynn Elementary School, Curriculum and Enrichment](https://www.sfusd.edu/school/leonard-r-flynn-elementary-school/about-our-school/curriculum-and-enrichment), literacy and math, digital literacy and physical education"
+    used_for: "Actual school and grade curriculum delivery"
+  - id: "flynn-schedule"
+    type: "official_guidance"
+    reference: "[Leonard R. Flynn Elementary School, Flynn Schedules](https://www.sfusd.edu/school/leonard-r-flynn-elementary-school/about-our-school/flynn-schedules), daily schedule, early release and recess and lunch"
+    used_for: "Operations and timetable boundaries, with calendar qualifications"
+  - id: "flynn-aftercare"
+    type: "official_guidance"
+    reference: "[Leonard R. Flynn Elementary School, After School Programs](https://www.sfusd.edu/school/leonard-r-flynn-elementary-school/about-our-school/after-school-programs), on-site Mission Graduates Extended Day Program"
+    used_for: "Separate grade teaching and co-located after-school programme"
+  - id: "sfusd-assessment"
+    type: "official_guidance"
+    reference: "[Longfellow Elementary School, Assessments](https://www.sfusd.edu/school/longfellow-elementary-school/learning/assessments), District Assessments"
+    used_for: "Grade-linked assessment in reading, writing and mathematics"
+  - id: "mitchell-lca-2024"
+    type: "literature"
+    reference: "[IMEG, Operational and Embodied Carbon Report for Mitchell Elementary School](https://a2schoolsbond.org/wp-content/uploads/2021/07/20240726_AAPS-Mitchell_Operational-and-Embodied-Carbon-Report_100CD.pdf), printed pp. 1–2 and 14–15"
+    used_for: "Primary school site, material and facility lifecycle relevance; modeled project scope and coverage limits"
+  - id: "schwartz-primary-energy-2021"
+    type: "literature"
+    reference: "[Schwartz et al., Energy and Buildings 249, 111249](https://doi.org/10.1016/j.enbuild.2021.111249), abstract and measured comparison"
+    used_for: "Important operational heating, occupancy and building types, without using energy benchmarks as site quantities"
+  - id: "sfusd-meals"
+    type: "official_guidance"
+    reference: "[SFUSD Student Nutrition Services FAQ](https://www.sfusd.edu/services/health-wellness/nutrition-school-meals/frequently-asked-questions-sns), menus and meal-waste sorting"
+    used_for: "Actual food service, daily menu variation and site waste pathways"
+  - id: "sfusd-transport"
+    type: "official_guidance"
+    reference: "[SFUSD General Education Transportation Services](https://www.sfusd.edu/transportation/general-education-transportation-services), school bus enrolment and ridership"
+    used_for: "Actual operated route support and vehicle/ridership record structure"
+  - id: "epa-school-health"
+    type: "official_guidance"
+    reference: "[U.S. EPA Model Program for the State School Environmental Health Guidelines](https://www.epa.gov/schools/appendix-model-program-state-school-environmental-health-guidelines), Appendix A, cleaning, facilities and energy/water efficiency"
+    used_for: "School operation, water and utility collection and cleaning pathways"
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), PEF Method sections 3.2.1, 4.4.4 and 4.5"
+    used_for: "Function/reference formulation, relevance of capital and causal subdivision/allocation. The grade-year normalization and asset capacity matrix are this PCR's choices."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:aec35e476ceab9c19c4fdd74914d93d08d103dca1d349d047a47debc495fd693"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6493"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6493
+          line: 57
+          column: 1
+        end:
+          offset: 11060
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A designated campus and its supporting district organization prepare a specific regular primary grade with an approved curriculum, staffing and timetable, issued instructional resources and available infrastructure. |\n| starting_condition_role | Collect the physical activities needed to prepare, deliver and support that grade's annual classroom programme, together with upstream supplied materials, equipment and services and downstream treatment of its waste. |\n| product_classification_scope | The regular campus-based ISCED level 1 instructional and assessment programme, with causally attributable school-day support. |\n| recursive_input_rule | A provider delivering an identifiable part of the eligible curriculum is either modelled from its verified service profile or disaggregated to the physical exchanges once. Only the consolidating provider counts attendance in the final grade output. |\n| upstream_dataset_requirement | Use material, electricity, fuel, water, food, ICT and treatment profiles matching the actual supply, unit and responsibility boundary. Verify supplier coverage of freight, facilities, operations, supplies and treatment before adding separate data. |\n| disclosure | State grade and timetable, teaching programme, onsite and hosted services, rights and limits on attendance records, planned versus delivered instruction, site period, shared assets and public-space use, and meal, transport and household exclusions. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `teaching_cycle` | direct teaching and administration | Track curriculum planning and copying, classrooms, learning materials, workbooks and assessment, grade-specific library, ICT and physical education use, and attributable educator and district support activities. Include an educational trip when it delivers the stated curriculum and the provider arranges it. Record preparation and administrative resource burdens, including teacher work on shortened release days. Such hours do not become pupil delivery time. | `flynn-curriculum`, `flynn-schedule`, `sfusd-assessment` |\n| `site_service` | buildings and facilities | Include classroom heat, ventilation, lighting, ICT charging, sanitation, drinking water and attributable shared halls, gym, library and outdoor areas. Collect school-year coverage of background operation, custodial time and empty periods. Include relevant buildings and durable equipment over their life cycle, and account for their repairs, replacement, and exit routes with declared coverage. | `mitchell-lca-2024`, `schwartz-primary-energy-2021`, `epa-school-health`, `ec-pef-2021` |\n| `meal_service` | school-supported meals and sanitation | Include preparation, delivery, cold storage, kitchen utility and wash-up shares and waste for school-provided meals serving the eligible grade. Report the treatment of site residues from meals carried in by pupils. Household acquisition and production of those meals are outside the product boundary. Allocate meal service separately from class activity, leaving meal-only time out of the reference duration. | `sfusd-meals`, `flynn-schedule`, `ec-pef-2021` |\n| `trip_service` | provider-managed transportation | Include the school's arranged buses and curriculum trip transportation, related loading and empty movements, and actual vehicle technology and support. Split out transport dedicated to after-school or other programmes. Exclude independent household travel and employee commuting. | `sfusd-transport`, `flynn-aftercare`, `ec-pef-2021` |\n| `separate_campus_use` | overlapping school uses | Separate pre-primary and secondary grades, after-school care and third-party community use even on the same campus. Assign causally shared baseline operations and custodial support to all beneficiary uses before normalizing the primary grade. Split co-located programmes by curricular offering and verified actual timetable. | `un-cpc3-2025`, `flynn-schedule`, `flynn-aftercare`, `ec-pef-2021` |\n| `treatment_boundary` | consumer products and facility discharges | Trace school and supplier freight, sewered wastewater, recyclables, organics, residual disposal and end-of-use electronics to the actual receiving routes. Use operating licenses, tickets and downstream inventory coverage where available. Identify primary on-site emissions separately from downstream treatment loads. | `mitchell-lca-2024`, `epa-school-health`, `sfusd-meals`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 164
+              line: 8
+              column: 1
+            end:
+              offset: 192
+              line: 8
+              column: 29
+          text: "# Primary education services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6493
+              line: 57
+              column: 1
+            end:
+              offset: 6514
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39873"
+      family: "allocation"
+      span:
+        start:
+          offset: 39873
+          line: 711
+          column: 1
+        end:
+          offset: 43236
+          line: 721
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_grade_assign` | classrooms, teaching materials, district support | Use dedicated metering, room responsibility, grade-labelled material issues and verified use by grade to split services before allocation. For genuinely shared curriculum development or assessment printing, trace copied sheets, device minutes or documented grade-specific support time with equivalent physical workload. Do not allocate common inputs using test results, fees or grade promotion rates. | `flynn-curriculum`, `sfusd-assessment`, `ec-pef-2021` |\n| `conditioned_space` | time-varying campus uses | For variable loads, use grade and other use schedules combined with zone submetering or a model reconciled to the meter. For residual heating or cooling consider zone served area, operating hours and temperature conditions; for ventilation consider outdoor-air rates and time; for lighting use verified fixture demand and on-time. Treat closure, summer storage, server operation and seasonal retention as separate base-load pools. Assign base-load shares to reserved zones and capacity or to programmes that cause the load, including unrelated campus services in the reconciliation. | `flynn-schedule`, `flynn-aftercare`, `schwartz-primary-energy-2021`, `epa-school-health`, `ec-pef-2021` |\n| `actual_service_drivers` | cafeteria, water, cleaning and pupil travel | Use weighted batch quantities or comparable meals actually served across all programmes for the shared kitchen; use verified fixture events, cleaned floor area and frequency for shared sanitation and custodial inputs. Segment shared trips by stops and assign attributable empty travel to the linked service; use measured segment-level fuel or charge where available and attributable passenger-distance among the beneficiaries for a shared loaded segment. Treat all service-mode shifts as new measured portions. | `sfusd-meals`, `epa-school-health`, `sfusd-transport`, `ec-pef-2021` |\n| `asset_lifetime_matrix` | building, furniture and equipment cohorts | Assign each cohort once using grade and other beneficiary shares across every interval of its usable life. Assign building provision by reserved room capacity expressed with consistent area-time and assign mobile assets by verified or projected capacity-use measures, such as grade-specific device-days including registered loan periods. Capture idle reservation for continuity as an assigned asset driver, even when pupils are absent. Retain transfers and re-use in the lifetime matrix with the receiving beneficiaries. Split each separately inventoried replacement or refurbishment into its own cohort with distinct lifecycle coverage. | `mitchell-lca-2024`, `schwartz-primary-energy-2021`, `ec-pef-2021` |\n| `exports_and_recovery` | export generation and recovery | Retain physical export quantities and do not offset gross school imports. Subdivide onsite generation by self-used and exported supply or apportion shared generation infrastructure by verified lifetime delivered-electricity shares. Count transfers and residues by actual route, including durability effects where reuse extends asset lifetime. Do not count a disposal process or grant a recovery credit a second time. | `mitchell-lca-2024`, `sfusd-meals`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 164
+              line: 8
+              column: 1
+            end:
+              offset: 192
+              line: 8
+              column: 29
+          text: "# Primary education services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39873
+              line: 711
+              column: 1
+            end:
+              offset: 39913
+              line: 711
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_58098"
+      family: "validation"
+      span:
+        start:
+          offset: 58098
+          line: 758
+          column: 1
+        end:
+          offset: 60737
+          line: 768
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_grade_route` | declared product and included programmes | Require an actual institution-based ISCED 1 grade offering with systematic initial reading, writing and mathematics teaching, an instructional calendar, and appropriate grade assessment evidence. A blended scope with pre-primary, secondary, after-school or other programmes is incomplete when assignment and time separation cannot be supported. | `un-cpc3-2025`, `flynn-curriculum`, `flynn-aftercare`, `sfusd-assessment` |\n| `reject_invalid_delivery` | instructional duration and denominator | Require finite positive R and D and plausible, deduplicated actual attendance aligned to delivered blocks. Reject a denominator derived only from enrollment headcounts, ordinary school-day length, school capacity, staffing, expenditure or examinations passed. Reject negative durations, unresolved overlaps and totals with insufficient evidence of actual coverage. Track recovered or excluded records and verify that transfers and simultaneous subject periods do not produce extra pupil minutes. | `flynn-schedule`, `sfusd-assessment`, `ec-pef-2021` |\n| `verify_allocator` | grade partition and asset shares | Reject mixed unit or overlapping or negative driver components, nonpositive or non-finite totals, allocated shares outside zero to one, unresolved omitted users, double-counted contributions and area-based estimates that cannot explain the observed loads. Reject undocumented or unreconciled lifespan and replacement coverage. Treat a documented operational zero separately from missing data. | `ec-pef-2021`, `mitchell-lca-2024`, `schwartz-primary-energy-2021` |\n| `verify_physical_route` | inventory and disclosures | Require physical flow identity, a consistent unit and boundary, supplier coverage and a verified treating route or explicit coverage gap. Prevent duplicate counting between main meter and charging, contracted and operated school rides, purchased lunches and their ingredients, or outgoing recovered items and facility treatment. | `sfusd-meals`, `sfusd-transport`, `epa-school-health`, `ec-pef-2021` |\n| `verify_comparable_mix` | aggregation and interpretation | Disclose the grade and curriculum mix, academic calendar, climate, building mix and included supports. Treat radically different full-year durations, service levels or transportation and meal scope as separately declared variants. Environmental results per delivered grade-year alone do not measure learning or educational quality. | `flynn-schedule`, `sfusd-assessment`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 164
+              line: 8
+              column: 1
+            end:
+              offset: 192
+              line: 8
+              column: 29
+          text: "# Primary education services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 58098
+              line: 758
+              column: 1
+            end:
+              offset: 58120
+              line: 758
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "teaching_cycle"
+      identity_kind: "explicit"
+      unit_id: "normative_6493"
+      source_span:
+        start:
+          offset: 8129
+          line: 72
+          column: 1
+        end:
+          offset: 8708
+          line: 72
+          column: 580
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "site_service"
+      identity_kind: "explicit"
+      unit_id: "normative_6493"
+      source_span:
+        start:
+          offset: 8709
+          line: 73
+          column: 1
+        end:
+          offset: 9241
+          line: 73
+          column: 533
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "meal_service"
+      identity_kind: "explicit"
+      unit_id: "normative_6493"
+      source_span:
+        start:
+          offset: 9242
+          line: 74
+          column: 1
+        end:
+          offset: 9760
+          line: 74
+          column: 519
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "trip_service"
+      identity_kind: "explicit"
+      unit_id: "normative_6493"
+      source_span:
+        start:
+          offset: 9761
+          line: 75
+          column: 1
+        end:
+          offset: 10149
+          line: 75
+          column: 389
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "separate_campus_use"
+      identity_kind: "explicit"
+      unit_id: "normative_6493"
+      source_span:
+        start:
+          offset: 10150
+          line: 76
+          column: 1
+        end:
+          offset: 10597
+          line: 76
+          column: 448
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "treatment_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6493"
+      source_span:
+        start:
+          offset: 10598
+          line: 77
+          column: 1
+        end:
+          offset: 11058
+          line: 77
+          column: 461
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_grade_assign"
+      identity_kind: "explicit"
+      unit_id: "normative_39873"
+      source_span:
+        start:
+          offset: 39986
+          line: 715
+          column: 1
+        end:
+          offset: 40521
+          line: 715
+          column: 536
+    - pointer: "/allocation_rules/1"
+      rule_id: "conditioned_space"
+      identity_kind: "explicit"
+      unit_id: "normative_39873"
+      source_span:
+        start:
+          offset: 40522
+          line: 716
+          column: 1
+        end:
+          offset: 41263
+          line: 716
+          column: 742
+    - pointer: "/allocation_rules/2"
+      rule_id: "actual_service_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_39873"
+      source_span:
+        start:
+          offset: 41264
+          line: 717
+          column: 1
+        end:
+          offset: 41922
+          line: 717
+          column: 659
+    - pointer: "/allocation_rules/3"
+      rule_id: "asset_lifetime_matrix"
+      identity_kind: "explicit"
+      unit_id: "normative_39873"
+      source_span:
+        start:
+          offset: 41923
+          line: 718
+          column: 1
+        end:
+          offset: 42703
+          line: 718
+          column: 781
+    - pointer: "/allocation_rules/4"
+      rule_id: "exports_and_recovery"
+      identity_kind: "explicit"
+      unit_id: "normative_39873"
+      source_span:
+        start:
+          offset: 42704
+          line: 719
+          column: 1
+        end:
+          offset: 43234
+          line: 719
+          column: 531
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_grade_route"
+      identity_kind: "explicit"
+      unit_id: "normative_58098"
+      source_span:
+        start:
+          offset: 58193
+          line: 762
+          column: 1
+        end:
+          offset: 58683
+          line: 762
+          column: 491
+    - pointer: "/validation_rules/1"
+      rule_id: "reject_invalid_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_58098"
+      source_span:
+        start:
+          offset: 58684
+          line: 763
+          column: 1
+        end:
+          offset: 59306
+          line: 763
+          column: 623
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_allocator"
+      identity_kind: "explicit"
+      unit_id: "normative_58098"
+      source_span:
+        start:
+          offset: 59307
+          line: 764
+          column: 1
+        end:
+          offset: 59828
+          line: 764
+          column: 522
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_physical_route"
+      identity_kind: "explicit"
+      unit_id: "normative_58098"
+      source_span:
+        start:
+          offset: 59829
+          line: 765
+          column: 1
+        end:
+          offset: 60286
+          line: 765
+          column: 458
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_comparable_mix"
+      identity_kind: "explicit"
+      unit_id: "normative_58098"
+      source_span:
+        start:
+          offset: 60287
+          line: 766
+          column: 1
+        end:
+          offset: 60735
+          line: 766
+          column: 449
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6493"
+      source_span:
+        start:
+          offset: 6493
+          line: 57
+          column: 1
+        end:
+          offset: 6514
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6493"
+      source_span:
+        start:
+          offset: 6542
+          line: 61
+          column: 1
+        end:
+          offset: 8056
+          line: 68
+          column: 266
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39873"
+      source_span:
+        start:
+          offset: 39873
+          line: 711
+          column: 1
+        end:
+          offset: 39913
+          line: 711
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_58098"
+      source_span:
+        start:
+          offset: 58098
+          line: 758
+          column: 1
+        end:
+          offset: 58120
+          line: 758
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:aec35e476ceab9c19c4fdd74914d93d08d103dca1d349d047a47debc495fd693"
+  generated_content_sha256: "sha256:43317e239c5571b04a6137fa8442ab07ad0311ffc6ef4ad1c812b10e0f54ca42"

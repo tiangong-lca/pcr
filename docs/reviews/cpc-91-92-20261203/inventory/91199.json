@@ -1,0 +1,528 @@
+{
+  "code": "91199",
+  "files": {
+    "manifest.yaml": "be18de7eda7f3b2c2e08e899c665168e6d6fbc1724caffad60287f2cf3460886",
+    "pcr.en-US.md": "805317b2c3774de7a9a9dd14307a1c76226744eafd503a945074d9a7d451a40a",
+    "pcr.zh-CN.md": "3ebbddfec98c0311d6c22114088ebdbd331ff495c686256f37f43e4ac604926c",
+    "structured.yaml": "8133ee6c3029ebf5a95875ff3238a077e2e2c866034c20d9add4bb21aff15899"
+  },
+  "exchanges": [
+    {
+      "process": "scope_lot",
+      "row": "authorized_common_specification",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_scope",
+      "baseline_name": "Authorized lot specification dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Authorized lot specification dossier",
+      "verify_with": "Authority sourcing mandate, buyer/specification and publication version register"
+    },
+    {
+      "process": "run_competition",
+      "row": "received_common_specification",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_scope",
+      "baseline_name": "Authorized lot specification dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Authorized lot specification dossier",
+      "verify_with": "Authority sourcing mandate, buyer/specification and publication version register"
+    },
+    {
+      "process": "run_competition",
+      "row": "a4_evaluation_sample",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / sheet",
+      "collection": "cp_samples",
+      "baseline_name": "Uncoated A4 photocopier paper supplied as a lot evaluation sample",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Uncoated A4 photocopier paper supplied as a lot evaluation sample",
+      "verify_with": "Actual sample acceptance, test, use, return and treatment record",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain the individual tender request, its sample quantity and independent receipt/issue counts for the examined sample lot. Compare delivered samples to its verified award conditions and account for replacements. A framework listing may authorize purchase without prescribing any delivered sample size."
+      }
+    },
+    {
+      "process": "run_competition",
+      "row": "validated_lot_evaluation",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_review",
+      "baseline_name": "Validated lot bid evaluation dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Validated lot bid evaluation dossier",
+      "verify_with": "Versioned tender, clarification, bid receipt and evaluation ledger"
+    },
+    {
+      "process": "run_competition",
+      "row": "returned_a4_evaluation_sample",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / sheet",
+      "collection": "cp_samples",
+      "baseline_name": "Unused uncoated A4 evaluation sample paper returned to its supplier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Unused uncoated A4 evaluation sample paper returned to its supplier",
+      "verify_with": "Actual sample acceptance, test, use, return and treatment record",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Accepted same-lot stock is the physically compatible denominator. Full return and no documented return are valid endpoints when reconciled.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "sheet/sheet",
+            "basis": "Returned unused A4 sheets divided by the independently counted positive accepted sample lot for that tender. Reconcile test consumption, retained sheets and disposal in the same lot. Exclude routine office paper and resupplied replacement lots.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "ccs-office-solutions-award",
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "run_competition",
+      "row": "discarded_evaluation_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_samples",
+      "baseline_name": "Uncoated paper from evaluation sample tests sent for evidenced paper recycling",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Uncoated paper from evaluation sample tests sent for evidenced paper recycling",
+      "verify_with": "Actual sample acceptance, test, use, return and treatment record",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Checks the measured dry paper substrate mass sent to this exchange’s treatment route against the positive independently reconciled dry mass of matching issued paper in the same stream, lot and period. Zero is route-specific and requires reconciled disposition evidence. Record alternate routes separately. Use gross treatment mass as the actual exchange where appropriate and skip the comparison if the dry substrates cannot be reconciled.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Divide the measured mass in kg of the separately ledgered A4 evaluation sample lot discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "ccs-office-solutions-award",
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "approve_award",
+      "row": "received_lot_evaluation",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_review",
+      "baseline_name": "Validated lot bid evaluation dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Validated lot bid evaluation dossier",
+      "verify_with": "Versioned tender, clarification, bid receipt and evaluation ledger"
+    },
+    {
+      "process": "approve_award",
+      "row": "authorized_lot_award",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_award",
+      "baseline_name": "Authorized original framework lot award dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Authorized original framework lot award dossier",
+      "verify_with": "Dated award decision and appointing instruments"
+    },
+    {
+      "process": "activate_lot",
+      "row": "received_lot_award",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_award",
+      "baseline_name": "Authorized original framework lot award dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Authorized original framework lot award dossier",
+      "verify_with": "Dated award decision and appointing instruments"
+    },
+    {
+      "process": "activate_lot",
+      "row": "first_available_framework_lot",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_activation",
+      "baseline_name": "First-activated central government common-supply purchasing framework lot",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "First-activated central government common-supply purchasing framework lot",
+      "verify_with": "Authority activation and authorized buyer availability evidence"
+    },
+    {
+      "process": "support_lot",
+      "row": "tender_ordinary_compute",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Compute time / vCPU·h",
+      "collection": "cp_platform",
+      "baseline_name": "Hosted virtual compute for central framework tender casework",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted virtual compute for central framework tender casework",
+      "verify_with": "Procurement service event logs, provider telemetry and scope declarations"
+    },
+    {
+      "process": "support_lot",
+      "row": "auction_compute",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Compute time / vCPU·h",
+      "collection": "cp_platform",
+      "baseline_name": "Hosted virtual compute for the observed central lot eAuction",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted virtual compute for the observed central lot eAuction",
+      "verify_with": "Procurement service event logs, provider telemetry and scope declarations"
+    },
+    {
+      "process": "support_lot",
+      "row": "bid_document_storage",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Storage-time / GB·h",
+      "collection": "cp_platform",
+      "baseline_name": "Hosted digital storage for tender evaluation and activation records",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted digital storage for tender evaluation and activation records",
+      "verify_with": "Procurement service event logs, provider telemetry and scope declarations"
+    },
+    {
+      "process": "support_lot",
+      "row": "central_bid_data_transfer",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data volume / GB",
+      "collection": "cp_platform",
+      "baseline_name": "Contracted data transmission for central tender submissions",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Contracted data transmission for central tender submissions",
+      "verify_with": "Procurement service event logs, provider telemetry and scope declarations"
+    },
+    {
+      "process": "support_lot",
+      "row": "lot_office_grid_power",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_site",
+      "baseline_name": "Grid electricity delivered at the central framework casework office",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity delivered at the central framework casework office",
+      "verify_with": "Meter, booked/actual meeting times and asset or lease coverage",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Allocation integrity only for central purchasing casework office kWh excluding supplier testing, rooms and ICT. The admissible ratio follows from a verified matched residual and a matched complete causal driver across users. The residual and case share cannot be inferred from throughput or an annual aggregate.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide the allocated shared central purchasing casework office kWh excluding supplier testing, rooms and ICT by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "support_lot",
+      "row": "lot_office_tap_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m³",
+      "collection": "cp_site",
+      "baseline_name": "Metered mains water supplied to the central framework office",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Metered mains water supplied to the central framework office",
+      "verify_with": "Meter, booked/actual meeting times and asset or lease coverage",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Allocation integrity only for mains water volume from the framework office meter after excluding externally supplied venue water. The admissible ratio follows from a verified matched residual and a matched complete causal driver across users. The residual and case share cannot be inferred from throughput or an annual aggregate.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m³/m³",
+            "basis": "Divide the allocated shared mains water volume from the framework office meter after excluding externally supplied venue water by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "support_lot",
+      "row": "lot_meeting_room",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area-time / m²·h",
+      "collection": "cp_site",
+      "baseline_name": "Externally provided meeting-room service for central award moderation",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Externally provided meeting-room service for central award moderation",
+      "verify_with": "Meter, booked/actual meeting times and asset or lease coverage",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain actual third-party venue invoices or booking occupancy, used area and billed use interval, and resolve delegate and resource coverage. Multiply disjoint documented m² and h and subdivide shared occupancy. No mandatory meeting area or duration attached to the activation is in the framework award evidence."
+      }
+    },
+    {
+      "process": "support_lot",
+      "row": "official_rail_travel",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Transport work / passenger-km",
+      "collection": "cp_travel",
+      "baseline_name": "Rail passenger service for documented central framework work",
+      "searched": true,
+      "status": "open",
+      "screen": "rail",
+      "reason": "Freight transport has a mass-distance reference. Verify passenger-km, passenger mode, route mix and service inclusions.",
+      "scope": "Rail passenger service for documented central framework work",
+      "verify_with": "Observed trip and transport/return event records",
+      "screened_identity": "8accca29-beb0-466e-af46-363909d1d344@01.01.002"
+    },
+    {
+      "process": "support_lot",
+      "row": "sample_road_courier",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Transport work / tonne-km",
+      "collection": "cp_travel",
+      "baseline_name": "Road courier service for central lot evaluation samples",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Road courier service for central lot evaluation samples",
+      "verify_with": "Observed trip and transport/return event records"
+    },
+    {
+      "process": "support_lot",
+      "row": "tender_a4_office_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / sheet",
+      "collection": "cp_media",
+      "baseline_name": "Uncoated A4 office paper for procurement case documents",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Uncoated A4 office paper for procurement case documents",
+      "verify_with": "Document issue and stock, print, retained/waste and disposal records",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "support_lot",
+      "row": "tender_black_toner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Black dry printer toner used for central procurement casework",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Black dry printer toner used for central procurement casework",
+      "verify_with": "Document issue and stock, print, retained/waste and disposal records"
+    },
+    {
+      "process": "support_lot",
+      "row": "buyer_case_laptop",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Laptop computer used by central procurement staff",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Laptop computer used by central procurement staff",
+      "verify_with": "Asset, occupancy, workload and retirement records",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000"
+    },
+    {
+      "process": "support_lot",
+      "row": "case_fitout_area",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m²",
+      "collection": "cp_assets",
+      "baseline_name": "Office fit-out for authority framework work",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Office fit-out for authority framework work",
+      "verify_with": "Asset, occupancy, workload and retirement records"
+    },
+    {
+      "process": "support_lot",
+      "row": "central_paper_recycling",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Discarded central tender working paper sent for recycling",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Discarded central tender working paper sent for recycling",
+      "verify_with": "Document issue and stock, print, retained/waste and disposal records",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Checks the measured dry paper substrate mass sent to this exchange’s treatment route against the positive independently reconciled dry mass of matching issued paper in the same stream, lot and period. Zero is route-specific and requires reconciled disposition evidence. Record alternate routes separately. Use gross treatment mass as the actual exchange where appropriate and skip the comparison if the dry substrates cannot be reconciled.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Divide the measured mass in kg of routine tender working paper outside the sample trial stream discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "ccs-office-solutions-award",
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "support_lot",
+      "row": "case_laptop_e_waste",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_assets",
+      "baseline_name": "Waste laptop computer delivered to evidenced electrical equipment treatment",
+      "searched": true,
+      "status": "open",
+      "screen": "e-waste",
+      "reason": "The WEEE candidate is mixed manufacturing scrap. Check the actual retired equipment class, handover mass or unit count and collector or treatment boundary.",
+      "scope": "Waste laptop computer delivered to evidenced electrical equipment treatment",
+      "verify_with": "Asset, occupancy, workload and retirement records",
+      "screened_identity": "26d0c8c6-6f1e-4fe2-8d42-32d356a3c689@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Sum 0.2 + 0.8 and 0.6 + 2.9 kg. Deliberately broad engineering sanity screen for one retired ordinary portable in the stated configuration, not an observation, material limit, or waste amount per outcome. Reuse, no route or separate battery are assessed independently.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "1",
+            "upper": "3.5",
+            "unit": "kg/item",
+            "basis": "Per complete buyer office laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    }
+  ]
+}

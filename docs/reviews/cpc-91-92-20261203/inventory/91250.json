@@ -1,0 +1,402 @@
+{
+  "code": "91250",
+  "files": {
+    "manifest.yaml": "87bbdc0f2bad7267627a8f404266ffbf0b960475a20c91eb645a13a197c17b46",
+    "pcr.en-US.md": "206e6f2ec4bd23ba535b8160eef482e24189e7c04dd22cec730af6782171ca9a",
+    "pcr.zh-CN.md": "49a02b32a4a6039570847cd99a8a79a3c617259361a6f3ee635531d7a8c9bd37",
+    "structured.yaml": "0a98e4ef5364941648c27c11b8fcd279802a7d77eddd5cc13eada6eeee04accd"
+  },
+  "exchanges": [
+    {
+      "process": "linked_preparation",
+      "row": "linked_event_prep_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_preparation",
+      "baseline_name": "National exercise preparation record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "National exercise preparation record",
+      "verify_with": "Organizer planning and activity record"
+    },
+    {
+      "process": "national_core",
+      "row": "core_prep_record_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_preparation",
+      "baseline_name": "National exercise preparation record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "National exercise preparation record",
+      "verify_with": "Organizer planning and activity record"
+    },
+    {
+      "process": "national_core",
+      "row": "hired_exercise_room",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Time / h",
+      "collection": "cp_venue",
+      "baseline_name": "Exercise room hire service",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Exercise room hire service",
+      "verify_with": "Booking, meter and occupancy records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "An eligible observed occupancy is a subset of the matching supplied booking. Use records of actual extensions when the initial reservation does not cover actual time.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "h/h",
+            "basis": "Actual room-hours within eligible national-core sessions divided by positive independently evidenced hours supplied under the same booking for the same room. Reconcile amendments, unused time and other users; check each room before summing any quantities.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "national_core",
+      "row": "exercise_passenger_flight",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger distance / passenger-km",
+      "collection": "cp_travel",
+      "baseline_name": "Domestic passenger air transport",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Domestic passenger air transport",
+      "verify_with": "Booking and evidence of trip occurrence"
+    },
+    {
+      "process": "national_core",
+      "row": "completed_nema_core_exercise",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_core",
+      "baseline_name": "Completed NEMA Tier 4 natural-hazard civil defence core exercise",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Completed NEMA Tier 4 natural-hazard civil defence core exercise",
+      "verify_with": "Event delivery record and provider activity ledger",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "fixed_count",
+        "basis": "Exactly one item per verified distinct coordinated national core exercise completed. Multiple regions, days and linked preparation or closure activities remain connected to that output."
+      }
+    },
+    {
+      "process": "exercise_closure",
+      "row": "commissioned_initial_evaluation",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_close",
+      "baseline_name": "Initial civil defence evaluation service",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Initial civil defence evaluation service",
+      "verify_with": "Actual evaluation, debrief or official closeout record",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain the distinct accepted first-cycle evaluation procurement and acceptance records joined to the event under cp_close. Count actually accepted services and keep staff, travel, and ICT stages disjoint. Public core completion gives neither existence nor number of evaluation contracts."
+      }
+    },
+    {
+      "process": "exercise_closure",
+      "row": "first_closure_event_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_close",
+      "baseline_name": "National exercise first closure record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "National exercise first closure record",
+      "verify_with": "Actual evaluation, debrief or official closeout record"
+    },
+    {
+      "process": "service_support",
+      "row": "exercise_office_copy_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Uncoated office copy paper",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Count actual paper consumed by exercise planning, delivery or first closure. Weigh or calculate from the observed sheet count, area and grammage. Distinguish paper retained, used and discarded. Use the specified at-plant supply flow for verified uncoated copy stock measured in kg. Account for delivery beyond the plant once when needed. Record other grades separately.",
+      "quantity": {
+        "previous_warning": false,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Sheet area multiplied by the stated provisional plain copy-stock grammage range, rounded outwards. Measured page counts, stock properties and treatment route remain foreground inputs.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00436",
+            "upper": "0.00624",
+            "unit": "kg/sheet",
+            "basis": "Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.210 × 0.297 m by 70–100 g/m².",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "service_support",
+      "row": "provider_office_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_venue",
+      "baseline_name": "Provider office grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Provider office grid electricity",
+      "verify_with": "Booking, meter and occupancy records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Traced exercise-attributed office and venue electricity is a subset of the remaining compatible meter pool. Requires a positive residual and disjoint metering, and does not bound consumption per completed output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Exercise-attributed office and venue electricity kWh divided by the positive residual kWh of the shared occupied offices and venues with assigned exercise activity. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "service_support",
+      "row": "exercise_venue_tap_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_venue",
+      "baseline_name": "Potable tap water",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable tap water",
+      "verify_with": "Booking, meter and occupancy records",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Traced exercise-attributed distinct venue water is a subset of the remaining compatible meter pool. Requires a positive residual and disjoint metering, and does not bound consumption per completed output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m3/m3",
+            "basis": "Exercise-attributed distinct venue water m3 divided by the positive residual m3 of the venue potable water meter during the eligible event use window. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "service_support",
+      "row": "exercise_host_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_ict",
+      "baseline_name": "Data centre grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Data centre grid electricity",
+      "verify_with": "Aggregate provider meter or session resource accounting",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Traced electricity allocated to observed linked exercise workload is a subset of the remaining compatible meter pool. Requires a positive residual and disjoint metering, and does not bound consumption per completed output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Electricity allocated to observed linked exercise workload kWh divided by the positive residual kWh of the independently metered shared platform zone serving the identified exercise. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "service_support",
+      "row": "exercise_data_transmission",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data volume / GB",
+      "collection": "cp_ict",
+      "baseline_name": "Packet data transmission service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Packet data transmission service",
+      "verify_with": "Aggregate provider meter or session resource accounting"
+    },
+    {
+      "process": "service_support",
+      "row": "exercise_notebook_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Notebook computer",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Notebook computer",
+      "verify_with": "Capital and actual utilization register",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The covered driver for one identified exercise notebook is a subset of compatible total life use. Zero is valid with observed non-use. A total cohort asset-equivalent count can exceed one.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "h/h",
+            "basis": "Divide device-hours actually linked to eligible exercise stages for one identified exercise notebook by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "service_support",
+      "row": "exercise_office_building",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m2",
+      "collection": "cp_assets",
+      "baseline_name": "Administrative office building",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Administrative office building",
+      "verify_with": "Capital and actual utilization register"
+    },
+    {
+      "process": "service_support",
+      "row": "exercise_host_server",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Rack-mounted compute server",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Rack-mounted compute server",
+      "verify_with": "Capital and actual utilization register"
+    },
+    {
+      "process": "service_support",
+      "row": "exercise_office_waste_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Segregated waste office paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Segregated waste office paper",
+      "verify_with": "Paper stock log, job data and waste weights",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Sheet area multiplied by the stated provisional plain copy-stock grammage range, rounded outwards. Measured page counts, stock properties and treatment route remain foreground inputs.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00436",
+            "upper": "0.00624",
+            "unit": "kg/sheet",
+            "basis": "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.210 × 0.297 m by 70–100 g/m².",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    }
+  ]
+}

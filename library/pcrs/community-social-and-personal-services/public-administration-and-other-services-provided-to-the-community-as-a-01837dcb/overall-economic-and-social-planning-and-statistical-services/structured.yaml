@@ -1,10 +1,1582 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91113"
-  title: "Overall economic and social planning and statistical services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.overall-economic-and-social-planning-and-statistical-services"
+  classification_refs: "CPC 3.0 91113, narrower correspondence for official monthly household labour-force statistics"
+  covered_products: "Core electronic official statistics from a recurring household labour-force sample, including first public release of validated employment, unemployment and participation estimates"
+  excluded_products: "Commissioned market research or opinion polling, labour inspection or employment-program administration, fiscal administration, censuses, registers supplied independently, standalone supplements, printed dissemination and multi-year analytical publications"
+  representative_product: "One approved package first published on the official digital publication channel for one declared statistical reference period in a monthly program"
+  production_route: "Prepare the sample wave, collect and securely transfer survey contacts, code and edit, impute, weight, estimate and check, then stage and publish the approved aggregate package"
+  market_state: "Non-market statistical service made publicly accessible by the releasing authority"
+functional_unit:
+  what: "Produce and first publish the core official household labour-force statistics for the declared jurisdiction and population"
+  how_much: "One complete monthly release package, counting the release key once"
+  how_well: "The authority’s declared quality, confidentiality and publication criteria are met, with required employment, unemployment and participation outputs available at the declared geographic resolution"
+  how_long_or_cycle: "Actual assigned preparation, fieldwork, processing and release window through first public availability. Declare the separate statistical reference week or period."
+  reference_flow_link: "official_release"
+system_boundary:
+  rules:
+    - rule_id: b_statistical_gate
+      applies_to: "release scope"
+      rule: "Include attributable frame work, contact attempts, interviews, coding, editing, imputation, survey weighting, any release-specific seasonal adjustment, estimation, quality and disclosure controls, and first digital publication. Include retries and pre-gate storage, network availability checks and deployment. Exclude post-gate audience use, routine long-term archives, separately commissioned standalone products and subsequent revision issues."
+      source_ids:
+        - statcan-lfs-method
+        - statcan-lfs-nov-2025
+    - rule_id: b_coverage
+      applies_to: "collection and production"
+      rule: "Include provider and remote working activity attributable to the release. Track resource use of respondent devices or survey-induced respondent travel when present and material, as a separate attributable demand with timing and scope evidence. Exclude ordinary residential use, commuting unrelated to fieldwork, labour hours as inventory exchanges, and public uptake after the gate."
+      source_ids:
+        - statcan-lfs-method
+        - ec-pef-2021
+    - rule_id: b_modes
+      applies_to: "contact attempts and materials"
+      rule: "Retain all release-attributable attempts, including inconclusive calls, cancelled or unsuccessful field stops with actual travel, repeated contacts and spent invitation stock. Record which mode actually drove resources. Nonresponse adjustment and sample weights concern statistics and do not erase work performed."
+      source_ids:
+        - statcan-lfs-method
+    - rule_id: b_actual
+      applies_to: "physical completeness"
+      rule: "Screen fuel, grid electricity, district heat, cooling water, sanitation water, consumables, device and facility infrastructure, direct exhaust and refrigerant losses, and actual waste treatment. Add each omitted but present exchange as its own row by actual material or species and destination. Separate fossil from biogenic emissions. Supplier process coverage and direct emissions must reconcile without overlap. Document evidence for absence, justified cut-off or unresolved material coverage."
+      source_ids:
+        - ec-pef-2021
+        - eu-dc-2024
+boundary_abstraction:
+  declared_starting_condition: "Assigned statistical wave with existing survey frame and instrument, repeating or newly designed for the release. Include the release’s attributable design, refresh and maintenance."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Government household labour-force statistical release service. Technical suppliers can perform distinct components under the releasing authority’s declared boundary."
+  recursive_input_rule: "Treat existing frame, method and prior-estimate production once. Include the current release’s processing, retrieval and updates, then link applicable upstream contributions only where needed and supported. Never pull the entire earlier monthly release into each later month."
+  upstream_dataset_requirement: "Link region-specific electricity and water supply, carrier and hosted inventories, actual fuel, durable asset production, treatment and other incurred inputs with matched units and provider coverage."
+  disclosure: "Declare field route and geography, work locations and intervals, first-public gate, statistical eligibility, coverage of provider and respondent resources, upstream gaps and exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First official monthly household labour-force statistics release"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "authority and statistical program"
+    - "reference month and week or period"
+    - "target universe and exclusions"
+    - "released geographic resolution"
+    - "sampling and rotation design"
+    - "contact attempts and usable response counts by mode"
+    - "weighting and adjustment methods"
+    - "quality and disclosure criteria and clearance"
+    - "unique first-release identifier plus timestamp and artifact set"
+    - "operating sites and collection window"
+    - "hosting and provider coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: release_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count the first official public release satisfying cp_release once for each eligible release key. The statistic’s reference period differs from the foreground work dates."
+  - id: same_support
+    applies_to: "all applicable inventory rows"
+    required_property_ref:
+      name: "Preserve exchange property"
+      uuid: ""
+    required_unit: "As declared per row"
+    rule: "Use total assigned physical activity per reference flow. Standard electricity is collected in kWh. Retain numerator units and convert only to a compatible linked inventory with documented unit factors. A fully delineated release count of one requires no additional scaling."
+  - id: no_response_denominator
+    applies_to: "all applicable inventory rows"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Contact attempts, completed households, sample weights, indicator counts, published files and recipient views are useful descriptors but do not replace the eligible package count."
+process_map:
+  - id: prepare
+    name: "Update the sample frame and prepare the collection wave"
+    inclusion: "required"
+    inclusion_condition: "Actual frame selection, instrument updates, testing and interviewer preparation for the release"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: collect
+    name: "Run telephone and online collection and coordinate field follow-up"
+    inclusion: "required"
+    inclusion_condition: "Declare modes and assign invitation, follow-up and interview work to the release"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: field
+    name: "Travel for survey field visits"
+    inclusion: "conditional"
+    inclusion_condition: "Survey-induced travel or contracted fieldwork occurred, including unsuccessful visits"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: process
+    name: "Process, weight and clear the statistical release"
+    inclusion: "required"
+    inclusion_condition: "Edit and impute responses, produce weights and estimates, review quality and confidentiality"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: publish
+    name: "Stage and first publish the official digital release"
+    inclusion: "required"
+    inclusion_condition: "Stage, verify public access on first publication and close the release ledger"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Provide office and equipment support"
+    inclusion: "required"
+    inclusion_condition: "Identify releasing organisation assets and unassigned shared facility services used by the release"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: prepare
+    label: "Update the sample frame and prepare the collection wave"
+    inputs:
+      product:
+        - row_id: frame_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter or attribute workstation and equipment use for frame refresh, sample draw, instrument testing and rehearsal. Keep production endpoints and hosted jobs separately identified."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_endpoint."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_endpoint
+              source_ids:
+                - statcan-lfs-method
+            ranges:
+              - role: default_estimate
+                lower: ".02"
+                upper: ".16"
+                unit: "kWh/h"
+                basis: "Per active device-hour for one frame-preparation workstation with one display. The screen assumes 20–160 W for workstation and display. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: collect
+    label: "Run telephone and online collection and coordinate field follow-up"
+    inputs:
+      product:
+        - row_id: collection_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter interview and survey-help workstations, home interviewer equipment and field laptop charging where attributable. Separate measured incremental respondent equipment electricity when material to the declared online route. Exclude ordinary household baseload."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_endpoint."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_endpoint
+              source_ids:
+                - statcan-lfs-method
+            ranges:
+              - role: default_estimate
+                lower: ".01"
+                upper: ".08"
+                unit: "kWh/h"
+                basis: "Per active device-hour for one notebook endpoint for active interview or helpdesk use. The screen assumes 10–80 W at the plug with any display and docking outside the screen tracked separately. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: telephone_connection
+          role: "Telephone voice connection service"
+          name: "Telephone voice connection service"
+          flow_type: "product"
+          property_unit: "Time / min"
+          description: "Include survey calls to sampled households and call-related attempts when the network served them. Use the carrier boundary and elapsed connected time to link the network inventory. Record time used by intermediary systems where it drives the supplier inventory."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_access."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_access
+              source_ids:
+                - statcan-lfs-method
+            ranges: []
+        - row_id: survey_data_connection
+          role: "Internet data transmission service"
+          name: "Internet data transmission service"
+          flow_type: "product"
+          property_unit: "Data amount / GB"
+          description: "Include attributable transfer through the electronic questionnaire and encrypted submission up to provider receipt. Match the provider region and transmission boundary. Distinguish transmitted volume from server storage and already included telecom operations."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_access."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_access
+              source_ids:
+                - statcan-lfs-method
+            ranges: []
+        - row_id: invitation_paper
+          role: "Uncoated printing paper"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "When sample invitations are mailed, track actual invitation paper issued, including spoiled printing, using weight or verified sheet grammage and sheet area. Add envelope and toner as separate exchanges if used. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mail."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mail
+              source_ids:
+                - statcan-lfs-method
+            ranges: []
+        - row_id: invitation_post
+          role: "Addressed letter delivery service"
+          name: "Addressed letter delivery service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Where used, count letters actually handed to the postal provider, including repeat invitations. Link to the documented letter class and geography while checking whether materials or returned mail are already covered."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mail."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mail
+              source_ids:
+                - statcan-lfs-method
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: field
+    label: "Travel for survey field visits"
+    inputs:
+      product:
+        - row_id: vehicle_gasoline
+          role: "Motor gasoline"
+          name: "Petrol"
+          flow_type: "product"
+          flow_ref:
+            uuid: "1611d42e-3a3f-46ff-b994-466fa33ca65d"
+          property_unit: "Volume / L"
+          description: "For fuel-combusting vehicles with directly modelled petrol use, measure the fuel attributable to allocated tour legs. Identify the actual grade and blend. Use the specified point-of-use product only for verified unleaded motor gasoline and retain the actual grade and blend in the fuel ledger. Match supply and delivery to the point of use, including each transport stage once. Account for tailpipe emissions separately and exclude duplicate combustion from the upstream supply inventory."
+          amount:
+            expression: "Use fuel-card and vehicle fuel logs to identify litres of the actual gasoline blend consumed. Reconcile fills to consumption over the tour interval and apply the documented route-leg attribution in cp_tour. Divide attributable litres by eligible releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_tour
+              source_ids: []
+            ranges:
+              - role: default_estimate
+                lower: "0.045"
+                upper: "0.13"
+                unit: "L/vehicle-km"
+                basis: "Per actual vehicle-km for the gasoline light-duty car only, using provisional 4.5–13 L per 100 km as a broad operating scenario. Reconcile dedicated use, deadhead and shared legs before attributing the measured amount to eligible releases. Use metered charging or fuel logs for actual topography, payload, temperature, idle use and vehicle characteristics."
+                basis_kind: "transport_service"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: vehicle_diesel
+          role: "Road diesel"
+          name: "Road diesel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "For fuel-combusting vehicles with directly modelled diesel use, measure the fuel attributable to allocated tour legs. Identify the actual grade and blend."
+          amount:
+            expression: "Use fuel-card and vehicle fuel logs to identify litres of the actual diesel blend consumed. Reconcile fills to consumption over the tour interval and apply the documented route-leg attribution in cp_tour. Divide attributable litres by eligible releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_tour
+              source_ids: []
+            ranges:
+              - role: default_estimate
+                lower: "0.04"
+                upper: "0.11"
+                unit: "L/vehicle-km"
+                basis: "Per actual vehicle-km for the diesel light-duty car only, using provisional 4–11 L per 100 km as a broad operating scenario. Reconcile dedicated use, deadhead and shared legs before attributing the measured amount to eligible releases. Use metered charging or fuel logs for actual topography, payload, temperature, idle use and vehicle characteristics."
+                basis_kind: "transport_service"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: vehicle_charging
+          role: "Grid electricity for vehicle charging"
+          name: "Grid electricity for vehicle charging"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "For opportunity or depot charging accounted for directly, meter grid-side electricity including charging losses. Reconcile charged versus used energy over the tour ledger interval with opening and closing charge."
+          amount:
+            expression: "Use charger-side meter readings or metered session statements in cp_tour. Reconcile charging sessions to the identified vehicles, allocate shared tour legs and divide attributed grid-side kWh by eligible releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_tour
+              source_ids: []
+            ranges:
+              - role: default_estimate
+                lower: "0.12"
+                upper: "0.38"
+                unit: "kWh/vehicle-km"
+                basis: "Per actual vehicle-km for the battery-electric light-duty car only, using provisional 12–38 charger-side kWh per 100 km as a broad operating scenario. Reconcile dedicated use, deadhead and shared legs before attributing the measured amount to eligible releases. Use metered charging or fuel logs for actual topography, payload, temperature, idle use and vehicle characteristics."
+                basis_kind: "transport_service"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: bus_travel
+          role: "Scheduled bus passenger transport"
+          name: "Scheduled bus passenger transport"
+          flow_type: "product"
+          property_unit: "Transport service / passenger-km"
+          description: "When a survey trip actually uses scheduled bus service, record distance by passenger and link the matching passenger transport inventory. Add each other purchased transport mode separately when used."
+          amount:
+            expression: "Join each traveller’s actual boarding and alighting stops to the route distance in cp_tour. Sum distances of attributable passenger legs once per traveller and divide by eligible releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_tour
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: gasoline_co2
+          role: "Carbon dioxide, fossil"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "For controlled vehicles accounted through fuel inputs plus separate exhaust, derive fossil tailpipe carbon dioxide from assigned gasoline and the documented fuel-specific factor. Screen the biogenic share and other actual species separately. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_tour."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tour
+              source_ids:
+                - epa-ghg-hub-2024
+            ranges:
+              - role: uncertainty_range
+                lower: "67500"
+                upper: "73000"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching fossil road fuel category (motor gasoline, IPCC Table 3.2.1). Convert the attributed litres to TJ with the matched blend-specific net calorific value per litre, or both density and net calorific value per kg. The published factor assumes full carbon oxidation. Account separately for any biogenic share."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
+        - row_id: diesel_co2
+          role: "Carbon dioxide, fossil"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Apply the same direct exhaust accounting to assigned diesel using its own factor and blend. Retain factor units and applicable jurisdiction or vehicle scope. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_tour."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tour
+              source_ids:
+                - epa-ghg-hub-2024
+            ranges:
+              - role: uncertainty_range
+                lower: "72600"
+                upper: "74800"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching fossil road fuel category (gas/diesel oil, IPCC Table 3.2.1). Convert the attributed litres to TJ with the matched blend-specific net calorific value per litre, or both density and net calorific value per kg. The published factor assumes full carbon oxidation. Account separately for any biogenic share."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
+  - id: process
+    label: "Process, weight and clear the statistical release"
+    inputs:
+      product:
+        - row_id: analyst_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute analyst endpoint and quality-review workstation electricity, including failed runs handled on endpoints. Jobs run on shared servers are tracked under the hosting boundary."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_endpoint."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_endpoint
+              source_ids:
+                - statcan-lfs-method
+            ranges:
+              - role: default_estimate
+                lower: ".025"
+                upper: ".25"
+                unit: "kWh/h"
+                basis: "Per active device-hour for one analysis workstation with one display running validation or processing. The screen assumes 25–250 W for workstation and display, excluding separately hosted jobs. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: compute_electricity
+          role: "Grid electricity at the data centre"
+          name: "Grid electricity at the data centre"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "For disaggregated hosting, meter the facility grid feed, separate IT from residual electricity and allocate the residual with matched IT-energy data. The same facility electricity must not be multiplied by PUE or added again through a bundled supplier inventory."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_compute."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - eu-dc-2024
+            ranges:
+              - role: default_estimate
+                lower: "1.1"
+                upper: "2.2"
+                unit: "kWh/kWh"
+                basis: "Provisional facility/IT power-use effectiveness screen for individually measured, grid-only, unbundled survey hosting. Assume 0.10–1.20 kWh of metered auxiliary cooling and other load per independent kWh of IT; omit this screen when hosted services are already bundled. Reconcile actual facility and IT readings at the same boundary and never multiply measured site total by this ratio."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: compute_water
+          role: "Potable cooling make-up water"
+          name: "Potable cooling make-up water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "For disaggregated hosting, separately verify water supplied at potable quality to the cooling circuit, where present. Use supplier cooling records or matched metering boundaries. Document actual source and separate nonpotable input if used."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_compute."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - eu-dc-2024
+            ranges: []
+        - row_id: managed_compute
+          role: "Managed virtual CPU computing service"
+          name: "Managed virtual CPU computing service"
+          flow_type: "product"
+          property_unit: "Time / vCPU-h"
+          description: "For a bundled supplier result, use provider-confirmed compute activity and a matching physical inventory; separate distinct purchased storage where uncovered. Apply this only to jobs that use the bundle, which may include survey capture and staging workloads as well as estimation."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_compute."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - eu-dc-2024
+            ranges: []
+        - row_id: managed_storage
+          role: "Managed data storage service"
+          name: "Managed data storage service"
+          flow_type: "product"
+          property_unit: "Storage capacity-time / GB-h"
+          description: "When billed and modelled separately from compute, integrate occupied capacity through the release gate, including actual pre-release replication and staging. Declared storage hours are not electricity."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_compute."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - eu-dc-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: cooling_blowdown
+          role: "Cooling-tower blowdown wastewater"
+          name: "Cooling-tower blowdown wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When water-cooled hosting produces this discharge, record its attributable mass in kg. Use a measured mass or convert measured volume with a documented density applicable to the same stream and conditions. Track discharge destination and treatment separately from evaporated water."
+          amount:
+            expression: "Attributable discharge mass in kg per reference flow, based on cp_compute records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - eu-dc-2024
+            ranges:
+              - role: default_estimate
+                lower: "140"
+                upper: "505"
+                unit: "kg/m³"
+                basis: "Per m³ of matched tower makeup in the evaporative route, provisionally at steady state with 2–7 concentration cycles and insignificant drift. Apply B/M ≈ 1/C then screen using blowdown density of approximately 980–1010 kg/m³. Measure actual blowdown density or mass and use actual makeup and conductivity data for the allocated discharge."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      elementary:
+        []
+  - id: publish
+    label: "Stage and first publish the official digital release"
+    inputs:
+      product:
+        - row_id: staging_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include dedicated operator workstations for scheduling, staging, accessibility checks, release and public-access verification. Allocate any release web-hosting and content delivery up to the gate once, under the documented hosting and network boundary."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_endpoint."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_endpoint
+              source_ids:
+                - statcan-lfs-nov-2025
+            ranges:
+              - role: default_estimate
+                lower: ".015"
+                upper: ".14"
+                unit: "kWh/h"
+                basis: "Per active device-hour for one release operator station with display. The screen assumes 15–140 W across the assumed notebook and office workstation modes. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: publication_data_connection
+          role: "Internet data transmission service"
+          name: "Internet data transmission service"
+          flow_type: "product"
+          property_unit: "Data amount / GB"
+          description: "Use traffic attributable to staging and first public-access verification when network delivery is outside the hosting package. Exclude subsequent views and downloads."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_access."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_access
+              source_ids:
+                - statcan-lfs-nov-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: official_release
+          role: "First official monthly household labour-force statistics release"
+          name: "First official monthly household labour-force statistics release"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "One cleared public release package for the stated program, population, geography and reference period. Count its accompanying tables, commentary, alternate formats and translations within the same item."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              collection_protocol_id: cp_release
+              source_ids:
+                - statcan-lfs-method
+                - statcan-lfs-nov-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Provide office and equipment support"
+    inputs:
+      product:
+        - row_id: shared_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Allocate only the shared office electricity remaining after direct end-use meters and provider-covered loads have been deducted. Use an occupied area-time ledger for common lighting or ventilation where it explains demand."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_facility."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - ec-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Attributed residual kWh for office lighting and ventilation allocated using occupied area-time for the release cohort divided by independently metered parent kWh less all directly assigned kWh on the same meter, boundary and intervals. The divisor must be positive. Preserve unassigned uses and check that every allocation and remainder closes within meter uncertainty before adding separately metered loads."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - ec-pef-2021
+        - row_id: office_heat
+          role: "Purchased district heating"
+          name: "Purchased district heating"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Where purchased, allocate metered delivery from the relevant thermal zone over the release work interval. Record the actual supply and routing. Separate fuel for onsite heating if used."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_facility."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: tap_water
+          role: "Potable tap water"
+          name: "Potable tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Allocate actual office sanitation water using documented staff presence when an end-use meter cannot separate the project. Distinguish office water from data-centre cooling water."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_facility."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - ec-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.0045"
+                upper: "0.012"
+                unit: "m³/visit"
+                basis: "Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the survey programme offices. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: laptop_share
+          role: "Laptop computer"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Assign production and attributable end-of-life share of field, call or office laptops by evidenced lifetime duty hours or reserved hours where reservation drives replacement. Include failed calls and follow-ups in project duty time."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: server_share
+          role: "Rack server"
+          name: "Rack server"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Assign hardware production and end-of-life share only where equipment is disaggregated from hosting. Use consumed or reserved shares of a documented lifetime capacity driver, including idle time when reserved to the program."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: office_building_share
+          role: "Office building"
+          name: "Office building"
+          flow_type: "product"
+          property_unit: "Floor area / m2"
+          description: "Where building production and end of life are material, attribute supported floor-area stock by zone-level occupied area-time over its remaining and realised lifetime use. Match the area definition of the underlying inventory and use the full service life of the asset rather than its lease term."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: field_vehicle_share
+          role: "Passenger car"
+          name: "Passenger car"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "For a separately modelled field car, allocate its production and end-of-life share over observed or justified lifetime distance. Exclude this row for car travel already represented by a complete transport process."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: office_wastewater
+          role: "Office sanitary wastewater"
+          name: "Office sanitary wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When modelled as a separate treatment stream, record the attributable sanitary discharge in kg and use the actual treatment route. Use a measured mass or convert measured volume with a documented density applicable to the same stream and conditions."
+          amount:
+            expression: "Attributable discharge mass in kg per reference flow, based on cp_facility records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: disposed_office_paper
+          role: "Waste office paper"
+          name: "Waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include separately collected paper from survey office work routed to the actual handler. The treatment model uses the mass transferred. Do not infer waste from all paper purchased."
+          amount:
+            expression: "Use net mass from the scale or the handler’s weighed transfer docket in cp_facility. For a shared collection batch, attribute mass using the documented waste-pool driver before dividing by eligible releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_facility
+              source_ids: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: retired_laptop
+          role: "Discarded laptop computer"
+          name: "Discarded laptop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record physical disposition mass and route if the laptops reach treatment within the chosen representation. Use this as a treatment link or asset end-of-life evidence, with one treatment burden per asset."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_assets."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_one_product
+    applies_to: "Output and add-on statistics"
+    rule: "Directly assign core release work and add-on work where task/job records or meters permit subdivision. The release’s tables, indicators, language versions and formats share one release key. An independently specified supplement with its own deliverable remains a separate service. Keep its work in the denominator of any shared resource pool and retain the residual share outside this release."
+    source_ids:
+      - statcan-lfs-method
+      - ec-pef-2021
+  - rule_id: a_shared_contacts
+    applies_to: "Co-collected core and supplements"
+    rule: "Use attributable interview minutes including documented follow-up and mode-specific handling to split shared operator/device runtime across the core and distinct supplements. Use actual job energy for separable estimation. Assign opening contact overhead to the services served by that contact using supported interview-workload shares. Preserve unresolved common overhead in the reconciliation and disclose its allocation basis. Do not allocate by survey person weights, response rates, publication views or revenue."
+    source_ids:
+      - statcan-lfs-method
+      - ec-pef-2021
+  - rule_id: a_tours
+    applies_to: "Shared field tours"
+    rule: "Trace solely attributable legs first, including empty return or failed stops. Partition truly shared legs by logged leg distance apportioned among documented survey purposes using the activity that caused the leg. If multi-stop route attribution is ambiguous, record a reproducible routing allocation and test reasonable alternatives. Reconcile the allocated distances and energy to the full tour, including the portion outside this release."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: a_hosts
+    applies_to: "Hosting and supplier coverage"
+    rule: "Tag workloads to preparation, collection, estimation or staging, then prefer matched workload energy or measured dedicated resources. For a disaggregated hosting facility, allocate residual facility electricity using workload shares of measured IT electricity within the same pool and interval. Apply a cooling-water share only if the driver reflects the same cooling circuit and water type. Do not turn total facility energy into grid electricity where fuels or other supplies are included. For bundled work, reconcile supplier coverage of upstream inputs, direct operations, hardware and retirement before adding uncovered exchanges."
+    source_ids:
+      - eu-dc-2024
+      - ec-pef-2021
+  - rule_id: a_residual
+    applies_to: "Shared rooms and durable assets"
+    rule: "For an undivided pool use a causal numerator and full eligible driver denominator. Attribute shared site utilities separately from project-metered use. For each durable asset, divide release driver use by lifetime driver use over all releases, supplements and other purposes, including independently justified idle or reserved capacity treatment. Retain remaining lifetime shares for those other services, future use or a justified overhead pool. Reconcile realised and remaining shares to the complete asset and disclose retirement, replacement, forecast and sensitivity assumptions. Count the equipment and treatment share once per asset."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: a_no_credit
+    applies_to: "Data and end-of-life disposition"
+    rule: "Results may inform policy but carry no avoided policy impacts. Show tangible wastes as treatment flows and identify recipients. Use no speculative credits for reuse of labour data or the resale or recovery of equipment. Any programme-specific treatment convention must be explicitly identified and applied consistently."
+    source_ids:
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_release
+      process_id: "publish"
+      flow_role: "release-gate and output count"
+      record_type: "release register"
+      raw_fields: "program, population and geography, reference period, revision flag, QA and disclosure clearance, artifact identifiers, first-public timestamp"
+      collection_method: "Match signed clearance to the first successful public dissemination and collapse representations of the same month into one key."
+      unit: "item"
+      frequency: "One closure per release"
+      temporal_coverage: "first-clearance to first-public event"
+      site_scope: "statistical release register and public endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "public artifact with clearance and unique key"
+    - protocol_id: cp_endpoint
+      process_id: "prepare"
+      flow_role: "workstation and interviewer electricity"
+      record_type: "meter and activity logs"
+      raw_fields: "timestamp, site, meter and supply, devices, active or standby mode, calibrated readings, stage label, staff or device use window"
+      collection_method: "Submeter or pair observed mode power and device use duration. Split operations by stage, including home interview endpoints where used. Include only attributable standby. Keep device and room loads separate."
+      unit: "kWh"
+      frequency: "Activity or meter interval"
+      temporal_coverage: "release work intervals, including preparatory work before reference week"
+      site_scope: "all attributable endpoint sites including field and remote staff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration and interval reconciliation to invoice or submeter"
+    - protocol_id: cp_access
+      process_id: "collect"
+      flow_role: "voice call and data transfer"
+      record_type: "telecom and gateway record"
+      raw_fields: "provider, date, mode, call duration or bytes, purpose, release and supplement tags, offered boundaries and region"
+      collection_method: "Use billed or metered call minutes and tagged transfer totals. Preserve data-volume convention and distinguish calls, network transfer, storage and compute. Account for provider-covered work only once."
+      unit: "min, GB"
+      frequency: "Per call or transfer record"
+      temporal_coverage: "first contact through first-release verification"
+      site_scope: "provider region and recorded endpoints"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "provider service metrics, completeness and boundary"
+    - protocol_id: cp_mail
+      process_id: "collect"
+      flow_role: "addressed invitation inputs"
+      record_type: "materials issue and postal receipts"
+      raw_fields: "issued paper mass or sheet area and grammage, spoiled sheets, letters lodged and returned, dates, class, destination, provider coverage"
+      collection_method: "Reconcile weighed mass or sheet calculation and actual lodged mail. Tie repeat invitations and bundling omissions to postal evidence."
+      unit: "kg, item"
+      frequency: "Per batch or dispatch"
+      temporal_coverage: "release-linked invitation and follow-up windows"
+      site_scope: "each print and postal provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "issue slip, weighing record and receipt reconciliation"
+    - protocol_id: cp_tour
+      process_id: "field"
+      flow_role: "route, energy and direct exhaust"
+      record_type: "trip, fleet and carrier records"
+      raw_fields: "tour and leg identifiers, all purposes including nonresponse and return, origin/destination zone, distance, vehicle technology, fuel or charging quantities, exhaust factor with units and source, purchased passenger distance"
+      collection_method: "Reconcile vehicle fuel and charging records to tours and allocate mixed-purpose legs by logged distance. Use matching scoped factors for separately modelled exhaust. For purchased travel obtain passenger distance and coverage instead of duplicating vehicle inputs."
+      unit: "L, kWh, passenger-km, kg"
+      frequency: "Per tour and reconciliation period"
+      temporal_coverage: "survey-specific preparation, attempts, revisits and return before gate"
+      site_scope: "all survey and shared tour areas"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "odometer or itinerary, energy reconciliation, factor provenance"
+    - protocol_id: cp_compute
+      process_id: "process"
+      flow_role: "dedicated and bundled ICT"
+      record_type: "job, meter and provider records"
+      raw_fields: "job and release identifiers, queue and reruns, site and interval, IT and facility meter readings, water quality/submeter, blowdown mass or volume with documented applicable density and discharge destination, purchased units, active and idle capacity, provider boundaries"
+      collection_method: "Assign observable workload energy by job and stage. Match residual electricity and cooling-water drivers to the same site and intervals. Reconcile bundled compute and storage to supplier inventories and screen embedded energy, equipment and direct releases."
+      unit: "kWh, m3, kg, vCPU-h, GB-h"
+      frequency: "Per interval, job or bill"
+      temporal_coverage: "sample system setup through release verification"
+      site_scope: "local or provider data centre, and staging services"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "job-to-meter crosswalk, facility boundaries and provider coverage"
+    - protocol_id: cp_facility
+      process_id: "support"
+      flow_role: "shared room services and waste"
+      record_type: "utility and treatment records"
+      raw_fields: "building and thermal zone, time, utility counters, directly charged loads, occupancy, person-hours or occupied area-time, waste mass, sanitary discharge mass or volume with documented applicable density, handler"
+      collection_method: "Deduct individually metered consumption before distributing residuals. Match occupied area-time to space conditioning and presence to office sanitation. Identify actual treatment from manifests."
+      unit: "kWh, MJ, m3, kg"
+      frequency: "Meter interval and waste collection"
+      temporal_coverage: "actual release work within matching bill periods"
+      site_scope: "sites and premises serving the release"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "zone meter records, occupancy and treatment receipts"
+    - protocol_id: cp_assets
+      process_id: "support"
+      flow_role: "owned asset and treatment share"
+      record_type: "asset register and life estimate"
+      raw_fields: "asset and model, manufacture and end-of-life datasets, start and expected retirement, lifetime driver and version, measured uses by service, unused capacity and refresh forecast"
+      collection_method: "Group only functionally equivalent assets with the same basis. Reconcile realised plus forecast capacity over all projects and explicitly handle unassigned capacity. Use supplier or retirement evidence. Reconcile direct treatment once."
+      unit: "item, h, km, m2, kg"
+      frequency: "Asset register update and release closure"
+      temporal_coverage: "complete lifetime and release-specific usage intersection"
+      site_scope: "owned or disaggregated endpoints, host and transport assets"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "purchase, utilization, lifetime scenario and disposition evidence"
+  calculation_rules:
+    - id: c_one_release
+      applies_to: "all inventory rows"
+      rule: "Divide directly attributed activity plus reconciled shared-pool activity over the completed release ledger by the positive count of eligible first releases in the same scope. For a single release ledger the count is exactly one. When aggregating multiple comparable releases, sum eligible counts and all corresponding assigned inputs before division."
+      inputs:
+        - cp_release
+        - cp_endpoint
+        - cp_access
+        - cp_mail
+        - cp_tour
+        - cp_compute
+        - cp_facility
+        - cp_assets
+      output: "release-normalized quantity"
+      source_ids:
+        - statcan-lfs-nov-2025
+        - ec-pef-2021
+    - id: c_driver
+      applies_to: "shared operating pools"
+      rule: "Deduct direct assignments from the measured pool first. Multiply the nonnegative remainder by the release’s matching driver divided by the same pool’s positive driver total. Totals must include all programme and outside uses. Reconcile every assignment to the measured parent pool."
+      inputs:
+        - cp_endpoint
+        - cp_access
+        - cp_tour
+        - cp_compute
+        - cp_facility
+      output: "assigned physical quantity"
+      source_ids:
+        - ec-pef-2021
+    - id: c_host
+      applies_to: "disaggregated data centre"
+      rule: "Attribute grid electricity as metered workload IT grid electricity plus its supported share of residual facility grid electricity. For a compatible all-electric pool the facility meter already includes IT load. Apply a measured PUE only to matching IT energy if the equivalent facility total otherwise has not been counted. Apply a WUE only to its matching IT energy and water definition. Total input WUE cannot yield a potable cooling-only amount without additional disaggregation."
+      inputs:
+        - cp_compute
+      output: "grid electricity and cooling-water input"
+      source_ids:
+        - eu-dc-2024
+    - id: c_exhaust
+      applies_to: "gasoline_co2, diesel_co2"
+      rule: "Multiply assigned fuel amount by a traceable source factor matching fuel blend, elementary species, fossil fraction, engine or geographical scope and inventory units. Use required density or energy conversions with documented bases and account for exhaust once. Enforce the source factor’s conditions rather than a generic tailpipe estimate."
+      inputs:
+        - cp_tour
+      output: "direct exhaust mass"
+      source_ids:
+        - epa-ghg-hub-2024
+    - id: c_wastewater_mass
+      applies_to: "cooling_blowdown, office_wastewater"
+      rule: "Determine the mass of each discharge separately from measured kg or multiply metered volume in m³ by documented stream-specific density in kg/m³. Match stream, conditions, site and period. Use matched data and drivers to attribute the mass to the release before normalization under c_one_release. If a verified treatment inventory requires volume and a compatible mass linkage cannot be established, use a separately declared alternative volume exchange or dataset with a matching treatment interface. Apply the same attribution and release normalization to the alternative and use it once in place of the kg row for that discharge. If neither representation is supported, report the evidence gap."
+      inputs:
+        - cp_compute
+        - cp_facility
+      output: "attributable wastewater mass in kg for the canonical rows"
+      source_ids: []
+    - id: c_lifetime
+      applies_to: "laptop_share, server_share, office_building_share, field_vehicle_share"
+      rule: "Multiply the scoped quantity of equivalent asset stock by the share of the positive complete lifetime physical driver attributed to the release. Split observed and forecast driver values. Represent unused capacity consistently with the chosen use or reservation denominator, then close all allocation shares to the asset total without expensing it again in the current period."
+      inputs:
+        - cp_assets
+      output: "assigned asset-stock share"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: q_work
+      applies_to: "Sampling and scope"
+      requirement: "Preserve stage and mode identifiers and exposure period along with aggregate sample, attempt, completion and QA counters. Record calendar overlaps and distinguish response and imputation counters from inventory allocation keys."
+      evidence: "Wave manifest and aggregate operations log"
+    - id: q_measure
+      applies_to: "Quantities and gaps"
+      requirement: "Retain meter and supplier geography, dates, units, share drivers, any sampling estimates and their uncertainties. Test material estimates for mode mix, field routes, hosting utilization and asset life. Never substitute study-period totals or financial spend for physical data without a matched, documented inventory model."
+      evidence: "Calibration, activity ledger, supplier boundary and sensitivity record"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "Reference and authority"
+    rule: "Reject a missing or duplicated core release key, a nonpublic or draft output, independent supplement-only output, a missing target universe or geography, or a package lacking the declared labour-force outputs or authority clearance. Do not use the sample size or number of published series as output."
+    source_ids:
+      - un-cpc3-2025
+      - statcan-lfs-method
+      - statcan-lfs-nov-2025
+  - rule_id: v_timing
+    applies_to: "Temporal boundary and efforts"
+    rule: "Reject unmatched activity windows, omitted material follow-up or preparation and unexplained missing routes. A signed-off delayed release can only close on actual public availability. An abandoned wave counts zero items. Preserve its spent effort and carry it forward only when later completion of the same wave is documented. Keep other abandoned effort separately reported without dilution into unrelated releases."
+    source_ids:
+      - statcan-lfs-method
+      - statcan-lfs-nov-2025
+  - rule_id: v_pool
+    applies_to: "Resources and mass, energy or count relationships"
+    rule: "Reject nonfinite values, negative physical use, nonpositive or mismatched denominators, allocations above the measured pool, a lifetime ledger that exceeds the complete asset, or unrelated assets grouped without equivalence. Test that release and outside shares reconcile, and that facility, provider and output representations do not duplicate physical flows. Reject volume entered in either kg wastewater row and overlapping mass and volume representations of one discharge."
+    source_ids:
+      - ec-pef-2021
+      - eu-dc-2024
+  - rule_id: v_gaps
+    applies_to: "Verification and confidentiality"
+    rule: "Record an evidenced absence for zero, identify material missing evidence as unavailable, and withhold a complete inventory claim where primary quantities or upstream coverage remain unresolved. Publish only aggregated activity evidence or redacted references. Keep respondent identities, confidential addresses and microdata out of the LCA dataset."
+    source_ids:
+      - statcan-lfs-method
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for the specified statistical service"
+  downstream_use: "A compliant release can represent production of official statistics in a study inventory if boundary and functional comparability match."
+  allowed_use: "Declared mixed-mode survey release service for comparable scope, mode mix, scale, accessibility and publication gate."
+  excluded_use: "Do not represent workforce employment itself, later policy or publication use, an unrelated national census or a vendor polling contract."
+  required_metadata: "Report all reference qualifiers, normalized release key count, sites and utilities, provider boundary, modelled omissions and real evidence identifiers."
+  required_quality_disclosure: "Disclose coverage and comparability restrictions, basis for actual or estimated resource records, material sensitivity and confidential-data handling."
+  update_trigger: "Material changes in sample design, collection mode, travel footprint, processing and hosting, publication practice or allocation evidence require reassessment."
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, §§91113, 91138 and 83940](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Classification boundary and neighbouring services"
+  - id: "statcan-lfs-method"
+    type: "official_guidance"
+    reference: "[Statistics Canada, Labour Force Survey (3701), Data sources and methodology and Data accuracy](https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&SDDS=3701&wbdisable=true)"
+    used_for: "Official remit, monthly panel and collection modes, estimation, quality and confidentiality"
+  - id: "statcan-lfs-nov-2025"
+    type: "official_guidance"
+    reference: "[Statistics Canada, The Daily, Labour Force Survey, November 2025, release of 5 December 2025, p. 1 and Note to readers](https://www150.statcan.gc.ca/n1/daily-quotidien/251205/dq251205a-eng.pdf)"
+    used_for: "Observed first-public gate and role of coverage qualifiers"
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I §§4.4.4 and 4.5, corrected 23 May 2022](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230)"
+    used_for: "General physical allocation hierarchy and screening of capital goods and end-of-life relevance"
+  - id: "eu-dc-2024"
+    type: "official_guidance"
+    reference: "[Commission Delegated Regulation (EU) 2024/1364, Annex II 1(d), (e), (h), (i) and Annex III (a), (b)](https://publications.europa.eu/resource/cellar/fe730afc-13e7-11ef-a251-01aa75ed71a1.0006.01/DOC_1)"
+    used_for: "Facility and IT energy boundaries, water definitions and facility efficiency metrics. Technical methods only."
+  - id: "epa-ghg-hub-2024"
+    type: "method_factor"
+    reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
+    used_for: "Table 2 illustrates direct mobile CO₂ per fuel unit, and Tables 3–5 distinguish other combustion gases. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
+  - id: "ipcc-energy-2006"
+    type: "method_factor"
+    reference: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Tables 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)"
+    used_for: "Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b363e6c97be1de4b5c18f270d5923a4d0d2e9984546b821c23d6004413a248c5"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5745"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5745
+          line: 59
+          column: 1
+        end:
+          offset: 9040
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Assigned statistical wave with existing survey frame and instrument, repeating or newly designed for the release. Include the release’s attributable design, refresh and maintenance. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Government household labour-force statistical release service. Technical suppliers can perform distinct components under the releasing authority’s declared boundary. |\n| recursive_input_rule | Treat existing frame, method and prior-estimate production once. Include the current release’s processing, retrieval and updates, then link applicable upstream contributions only where needed and supported. Never pull the entire earlier monthly release into each later month. |\n| upstream_dataset_requirement | Link region-specific electricity and water supply, carrier and hosted inventories, actual fuel, durable asset production, treatment and other incurred inputs with matched units and provider coverage. |\n| disclosure | Declare field route and geography, work locations and intervals, first-public gate, statistical eligibility, coverage of provider and respondent resources, upstream gaps and exclusions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_statistical_gate | release scope | Include attributable frame work, contact attempts, interviews, coding, editing, imputation, survey weighting, any release-specific seasonal adjustment, estimation, quality and disclosure controls, and first digital publication. Include retries and pre-gate storage, network availability checks and deployment. Exclude post-gate audience use, routine long-term archives, separately commissioned standalone products and subsequent revision issues. | statcan-lfs-method, statcan-lfs-nov-2025 |\n| b_coverage | collection and production | Include provider and remote working activity attributable to the release. Track resource use of respondent devices or survey-induced respondent travel when present and material, as a separate attributable demand with timing and scope evidence. Exclude ordinary residential use, commuting unrelated to fieldwork, labour hours as inventory exchanges, and public uptake after the gate. | statcan-lfs-method, ec-pef-2021 |\n| b_modes | contact attempts and materials | Retain all release-attributable attempts, including inconclusive calls, cancelled or unsuccessful field stops with actual travel, repeated contacts and spent invitation stock. Record which mode actually drove resources. Nonresponse adjustment and sample weights concern statistics and do not erase work performed. | statcan-lfs-method |\n| b_actual | physical completeness | Screen fuel, grid electricity, district heat, cooling water, sanitation water, consumables, device and facility infrastructure, direct exhaust and refrigerant losses, and actual waste treatment. Add each omitted but present exchange as its own row by actual material or species and destination. Separate fossil from biogenic emissions. Supplier process coverage and direct emissions must reconcile without overlap. Document evidence for absence, justified cut-off or unresolved material coverage. | ec-pef-2021, eu-dc-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 261
+              line: 8
+              column: 1
+            end:
+              offset: 321
+              line: 8
+              column: 61
+          text: "# Official monthly household labour-force statistics release"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5745
+              line: 59
+              column: 1
+            end:
+              offset: 5766
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_43856"
+      family: "allocation"
+      span:
+        start:
+          offset: 43856
+          line: 740
+          column: 1
+        end:
+          offset: 47353
+          line: 751
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_one_product | Output and add-on statistics | Directly assign core release work and add-on work where task/job records or meters permit subdivision. The release’s tables, indicators, language versions and formats share one release key. An independently specified supplement with its own deliverable remains a separate service. Keep its work in the denominator of any shared resource pool and retain the residual share outside this release. | statcan-lfs-method, ec-pef-2021 |\n| a_shared_contacts | Co-collected core and supplements | Use attributable interview minutes including documented follow-up and mode-specific handling to split shared operator/device runtime across the core and distinct supplements. Use actual job energy for separable estimation. Assign opening contact overhead to the services served by that contact using supported interview-workload shares. Preserve unresolved common overhead in the reconciliation and disclose its allocation basis. Do not allocate by survey person weights, response rates, publication views or revenue. | statcan-lfs-method, ec-pef-2021 |\n| a_tours | Shared field tours | Trace solely attributable legs first, including empty return or failed stops. Partition truly shared legs by logged leg distance apportioned among documented survey purposes using the activity that caused the leg. If multi-stop route attribution is ambiguous, record a reproducible routing allocation and test reasonable alternatives. Reconcile the allocated distances and energy to the full tour, including the portion outside this release. | ec-pef-2021 |\n| a_hosts | Hosting and supplier coverage | Tag workloads to preparation, collection, estimation or staging, then prefer matched workload energy or measured dedicated resources. For a disaggregated hosting facility, allocate residual facility electricity using workload shares of measured IT electricity within the same pool and interval. Apply a cooling-water share only if the driver reflects the same cooling circuit and water type. Do not turn total facility energy into grid electricity where fuels or other supplies are included. For bundled work, reconcile supplier coverage of upstream inputs, direct operations, hardware and retirement before adding uncovered exchanges. | eu-dc-2024, ec-pef-2021 |\n| a_residual | Shared rooms and durable assets | For an undivided pool use a causal numerator and full eligible driver denominator. Attribute shared site utilities separately from project-metered use. For each durable asset, divide release driver use by lifetime driver use over all releases, supplements and other purposes, including independently justified idle or reserved capacity treatment. Retain remaining lifetime shares for those other services, future use or a justified overhead pool. Reconcile realised and remaining shares to the complete asset and disclose retirement, replacement, forecast and sensitivity assumptions. Count the equipment and treatment share once per asset. | ec-pef-2021 |\n| a_no_credit | Data and end-of-life disposition | Results may inform policy but carry no avoided policy impacts. Show tangible wastes as treatment flows and identify recipients. Use no speculative credits for reuse of labour data or the resale or recovery of equipment. Any programme-specific treatment convention must be explicitly identified and applied consistently. | ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 261
+              line: 8
+              column: 1
+            end:
+              offset: 321
+              line: 8
+              column: 61
+          text: "# Official monthly household labour-force statistics release"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 43856
+              line: 740
+              column: 1
+            end:
+              offset: 43896
+              line: 740
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_57706"
+      family: "validation"
+      span:
+        start:
+          offset: 57706
+          line: 784
+          column: 1
+        end:
+          offset: 59706
+          line: 793
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | Reference and authority | Reject a missing or duplicated core release key, a nonpublic or draft output, independent supplement-only output, a missing target universe or geography, or a package lacking the declared labour-force outputs or authority clearance. Do not use the sample size or number of published series as output. | un-cpc3-2025, statcan-lfs-method, statcan-lfs-nov-2025 |\n| v_timing | Temporal boundary and efforts | Reject unmatched activity windows, omitted material follow-up or preparation and unexplained missing routes. A signed-off delayed release can only close on actual public availability. An abandoned wave counts zero items. Preserve its spent effort and carry it forward only when later completion of the same wave is documented. Keep other abandoned effort separately reported without dilution into unrelated releases. | statcan-lfs-method, statcan-lfs-nov-2025 |\n| v_pool | Resources and mass, energy or count relationships | Reject nonfinite values, negative physical use, nonpositive or mismatched denominators, allocations above the measured pool, a lifetime ledger that exceeds the complete asset, or unrelated assets grouped without equivalence. Test that release and outside shares reconcile, and that facility, provider and output representations do not duplicate physical flows. Reject volume entered in either kg wastewater row and overlapping mass and volume representations of one discharge. | ec-pef-2021, eu-dc-2024 |\n| v_gaps | Verification and confidentiality | Record an evidenced absence for zero, identify material missing evidence as unavailable, and withhold a complete inventory claim where primary quantities or upstream coverage remain unresolved. Publish only aggregated activity evidence or redacted references. Keep respondent identities, confidential addresses and microdata out of the LCA dataset. | statcan-lfs-method, ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 261
+              line: 8
+              column: 1
+            end:
+              offset: 321
+              line: 8
+              column: 61
+          text: "# Official monthly household labour-force statistics release"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 57706
+              line: 784
+              column: 1
+            end:
+              offset: 57728
+              line: 784
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_statistical_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_5745"
+      source_span:
+        start:
+          offset: 7103
+          line: 74
+          column: 1
+        end:
+          offset: 7632
+          line: 74
+          column: 530
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_5745"
+      source_span:
+        start:
+          offset: 7633
+          line: 75
+          column: 1
+        end:
+          offset: 8094
+          line: 75
+          column: 462
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_modes"
+      identity_kind: "explicit"
+      unit_id: "normative_5745"
+      source_span:
+        start:
+          offset: 8095
+          line: 76
+          column: 1
+        end:
+          offset: 8476
+          line: 76
+          column: 382
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_actual"
+      identity_kind: "explicit"
+      unit_id: "normative_5745"
+      source_span:
+        start:
+          offset: 8477
+          line: 77
+          column: 1
+        end:
+          offset: 9038
+          line: 77
+          column: 562
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_one_product"
+      identity_kind: "explicit"
+      unit_id: "normative_43856"
+      source_span:
+        start:
+          offset: 43969
+          line: 744
+          column: 1
+        end:
+          offset: 44447
+          line: 744
+          column: 479
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared_contacts"
+      identity_kind: "explicit"
+      unit_id: "normative_43856"
+      source_span:
+        start:
+          offset: 44448
+          line: 745
+          column: 1
+        end:
+          offset: 45059
+          line: 745
+          column: 612
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_tours"
+      identity_kind: "explicit"
+      unit_id: "normative_43856"
+      source_span:
+        start:
+          offset: 45060
+          line: 746
+          column: 1
+        end:
+          offset: 45550
+          line: 746
+          column: 491
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_hosts"
+      identity_kind: "explicit"
+      unit_id: "normative_43856"
+      source_span:
+        start:
+          offset: 45551
+          line: 747
+          column: 1
+        end:
+          offset: 46258
+          line: 747
+          column: 708
+    - pointer: "/allocation_rules/4"
+      rule_id: "a_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_43856"
+      source_span:
+        start:
+          offset: 46259
+          line: 748
+          column: 1
+        end:
+          offset: 46964
+          line: 748
+          column: 706
+    - pointer: "/allocation_rules/5"
+      rule_id: "a_no_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_43856"
+      source_span:
+        start:
+          offset: 46965
+          line: 749
+          column: 1
+        end:
+          offset: 47351
+          line: 749
+          column: 387
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_57706"
+      source_span:
+        start:
+          offset: 57801
+          line: 788
+          column: 1
+        end:
+          offset: 58198
+          line: 788
+          column: 398
+    - pointer: "/validation_rules/1"
+      rule_id: "v_timing"
+      identity_kind: "explicit"
+      unit_id: "normative_57706"
+      source_span:
+        start:
+          offset: 58199
+          line: 789
+          column: 1
+        end:
+          offset: 58705
+          line: 789
+          column: 507
+    - pointer: "/validation_rules/2"
+      rule_id: "v_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_57706"
+      source_span:
+        start:
+          offset: 58706
+          line: 790
+          column: 1
+        end:
+          offset: 59273
+          line: 790
+          column: 568
+    - pointer: "/validation_rules/3"
+      rule_id: "v_gaps"
+      identity_kind: "explicit"
+      unit_id: "normative_57706"
+      source_span:
+        start:
+          offset: 59274
+          line: 791
+          column: 1
+        end:
+          offset: 59704
+          line: 791
+          column: 431
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5745"
+      source_span:
+        start:
+          offset: 5745
+          line: 59
+          column: 1
+        end:
+          offset: 5766
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5745"
+      source_span:
+        start:
+          offset: 5794
+          line: 63
+          column: 1
+        end:
+          offset: 7030
+          line: 70
+          column: 203
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_43856"
+      source_span:
+        start:
+          offset: 43856
+          line: 740
+          column: 1
+        end:
+          offset: 43896
+          line: 740
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_57706"
+      source_span:
+        start:
+          offset: 57706
+          line: 784
+          column: 1
+        end:
+          offset: 57728
+          line: 784
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b363e6c97be1de4b5c18f270d5923a4d0d2e9984546b821c23d6004413a248c5"
+  generated_content_sha256: "sha256:19e658eb740b95ce5b89df985a455ba290179a8d179736aa6a306a3ee91ae753"

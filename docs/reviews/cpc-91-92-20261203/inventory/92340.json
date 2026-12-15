@@ -1,0 +1,363 @@
+{
+  "code": "92340",
+  "files": {
+    "manifest.yaml": "84bed6e2119444a292991c953e0b83f5e8d3ad132bb31c9aa521497777310a5f",
+    "pcr.en-US.md": "13730f6eded0444faec52694dda414649f3a30dbd421bdb4e5100dd38f56b68b",
+    "pcr.zh-CN.md": "c426147307a30262e1a016fcb2ce3a13e0c16ba59e13b565480dab282b1c2c5e",
+    "structured.yaml": "20c71e255b514b2f8147af294ea4ee51f719394cd448f530e0f0344f68d2e139"
+  },
+  "exchanges": [
+    {
+      "process": "school_learning",
+      "row": "school_module_copy_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_school",
+      "baseline_name": "Uncoated copy paper for delivered school subjects",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Count the actual prepared and used paper for the declared subjects. Separate other programmes, training checklists and PAP print where tracked independently. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
+    },
+    {
+      "process": "school_learning",
+      "row": "delivered_mechatronics_pathway",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "collect_school",
+      "baseline_name": "Complete delivered Poiares Automotive Mechatronics vocational pathway",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Complete delivered Poiares Automotive Mechatronics vocational pathway",
+      "verify_with": "Authorized cohort timetable, learner event, attendance and school records"
+    },
+    {
+      "process": "school_workshop",
+      "row": "school_workshop_grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_school_shop",
+      "baseline_name": "Grid electricity for metered school automotive workshop end uses",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for metered school automotive workshop end uses",
+      "verify_with": "Workshop event, asset log, end-use meters and stock issue",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The workshop subtotal can be tested independently of the common space after logging running, setup and standby subloads.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide metered electricity attributed to cars and workshop equipment by same-period total grid electricity on the serving workshop circuits including distinct end uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "school_workshop",
+      "row": "school_training_engine_oil",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_school_shop",
+      "baseline_name": "Engine lubricating oil issued for school workshop training",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Engine lubricating oil issued for school workshop training",
+      "verify_with": "Workshop event, asset log, end-use meters and stock issue"
+    },
+    {
+      "process": "school_workshop",
+      "row": "school_training_engine_filter",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_school_shop",
+      "baseline_name": "Automotive engine oil filter issued for school workshop training",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Automotive engine oil filter issued for school workshop training",
+      "verify_with": "Workshop event, asset log, end-use meters and stock issue"
+    },
+    {
+      "process": "host_fct",
+      "row": "host_fct_grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_fct",
+      "baseline_name": "Grid electricity for attributable end use at the FCT host",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for attributable end use at the FCT host",
+      "verify_with": "School-host protocol, work plan, task and tutor logs, invoices and work orders, scoped meters and trip record",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Only the compatible joint bay residual supports the check. Presence of an FCT tour does not establish electricity use.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide attributed FCT bay electricity by same shift and carrier at the parent bay or workshop meter after removing independently metered standalone commercial loads. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "host_fct",
+      "row": "host_training_engine_oil",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_fct",
+      "baseline_name": "Engine lubricating oil issued by an FCT host for verified training work",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Engine lubricating oil issued by an FCT host for verified training work",
+      "verify_with": "School-host protocol, work plan, task and tutor logs, invoices and work orders, scoped meters and trip record"
+    },
+    {
+      "process": "pap_assessment",
+      "row": "pap_project_engine_gasket",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_pap",
+      "baseline_name": "Replacement engine gasket for an evidenced PAP project",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Replacement engine gasket for an evidenced PAP project",
+      "verify_with": "Project and parts ledger, recorded supervisors and jury, ownership and disposition evidence"
+    },
+    {
+      "process": "pap_assessment",
+      "row": "pap_defence_report_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_pap",
+      "baseline_name": "Uncoated paper for the PAP project report and defence",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Measure actual report and assessment print by paper class and consignment where used. Count shared print once and separate photos or electronic submission where no paper exchange occurs. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
+    },
+    {
+      "process": "material_residues",
+      "row": "used_training_engine_oil",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_waste",
+      "baseline_name": "Separated spent engine lubricating oil from recorded training work",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Separated spent engine lubricating oil from recorded training work",
+      "verify_with": "Job stock-out or waste custody, scale, receiver and transfer manifests",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Matched mass conservation against matched training engines’ measured opening oil charge plus additions before drain. This screen is conditional on traceable batches and comparable weighing; a disjoint stream can be zero.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Divide the separated outgoing mass by the independently recorded kg of matched training engines’ measured opening oil charge plus additions before drain on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "apa-used-oils"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "material_residues",
+      "row": "spent_oil_filter",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_waste",
+      "baseline_name": "Discarded oil-contaminated automotive engine oil filter",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Discarded oil-contaminated automotive engine oil filter",
+      "verify_with": "Job stock-out or waste custody, scale, receiver and transfer manifests",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Matched mass conservation against same removed filters before draining, weighed as assemblies and excluding other debris. This screen is conditional on traceable batches and comparable weighing; a disjoint stream can be zero.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Divide the separated outgoing mass by the independently recorded kg of same removed filters before draining, weighed as assemblies and excluding other debris on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "apa-used-oils"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "facilities_and_assets",
+      "row": "school_shared_room_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_site",
+      "baseline_name": "Grid electricity for shared school classrooms",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for shared school classrooms",
+      "verify_with": "Physical meter tree and bills, intervals, rooms, allocations and end use logs",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Test common room share only after independently metered workshop use and other direct flows have been removed.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide shared teaching room grid electricity after programme attribution by same-period main grid import less the distinct metered workshop and other separately inventoried grid uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "facilities_and_assets",
+      "row": "school_workshop_tap_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "collect_site",
+      "baseline_name": "Potable tap water used by the school workshop",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable tap water used by the school workshop",
+      "verify_with": "Physical meter tree and bills, intervals, rooms, allocations and end use logs",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "An automotive tooling example does not prove use or metered wash/sanitation volumes. Check dedicated workshop taps, actual uses and downstream treatment, with process fluids excluded and the parent Portuguese school meter closed."
+      }
+    },
+    {
+      "process": "facilities_and_assets",
+      "row": "workshop_air_compressor",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "Stationary electric workshop air compressor used in training",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Stationary electric workshop air compressor used in training",
+      "verify_with": "Asset and material register, procurement, operating and end-of-life data",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The workshop evidence notes tooling but not commissioned compressor count, duty or service lifetime for this cohort. Require the actual installation/ownership register and recorded training fixture load/use to allocate one supported capital count across users and time."
+      }
+    },
+    {
+      "process": "facilities_and_assets",
+      "row": "workshop_socket_wrench",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "Hand-operated socket wrench used for automotive instruction",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Hand-operated socket wrench used for automotive instruction",
+      "verify_with": "Asset and material register, procurement, operating and end-of-life data"
+    },
+    {
+      "process": "facilities_and_assets",
+      "row": "dedicated_training_vehicle",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "Passenger vehicle assigned as a dedicated teaching asset",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Passenger vehicle assigned as a dedicated teaching asset",
+      "verify_with": "Asset and material register, procurement, operating and end-of-life data"
+    }
+  ]
+}

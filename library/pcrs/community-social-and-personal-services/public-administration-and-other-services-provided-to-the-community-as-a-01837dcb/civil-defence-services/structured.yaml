@@ -1,10 +1,1135 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91250"
-  title: "Civil defence services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.civil-defence-services"
+  classification_refs: "CPC 3.0 91250, narrower"
+  covered_products: "One national Tier 4 civil defence core exercise led by New Zealand NEMA in a natural-hazard scenario with verified delivery, linked actual preparation and attributable initial closure."
+  excluded_products: "Exercise plans without core delivery, attendance events as products, independent courses or regional exercises, real emergency response and recovery, police and fire protection, simulated resource transfers, post-exercise improvement delivery."
+  representative_product: "The coordinated national Tier 4 core delivery of Exercise Tahu-nui-a-Rangi on 5–6 November 2025."
+  production_route: "Event-specific preparation and organiser coordination, observed delivery of the coordinated national core, event-specific evaluation and initial closure where actually performed."
+  market_state: "One verified core event delivered, with linked ancillary work and closure evidence or an explicitly disclosed closure coverage gap."
+functional_unit:
+  what: "One completed coordinated national Tier 4 natural-hazard civil defence exercise core delivery."
+  how_much: "1 item"
+  how_well: "Identify the national organiser, tier, named event, broad hazard class and dated actual core completion evidence. Resolve the participant and supplier accounting boundary and link attributable phases, closure evidence and known gaps."
+  how_long_or_cycle: "Start at the earliest documented dedicated preparation supporting the same core event and end at the initial event-specific closure boundary. Where closure evidence is unavailable, report measured coverage to an explicitly dated cut-off while retaining the verified core completion."
+  reference_flow_link: "completed_nema_core_exercise"
+system_boundary:
+  rules:
+    - rule_id: attributable_preparation
+      applies_to: "initial design and preliminary coordination"
+      rule: "Include organiser and commissioned work specifically linked to the identified core event, such as administration, site and participant arrangements, necessary preparation sessions or completed earlier phases shown to support delivery. Keep actual schedules and shared activities separate. Exclude independent courses, standing plans and efforts unrelated to the event."
+      source_ids:
+        - nema-annual-2024-25
+        - nema-exercise-guideline
+    - rule_id: actual_core_delivery
+      applies_to: "coordinated national core delivery"
+      rule: "Include actual in-scope facilitation, participation and physical services across relevant delivery days and modalities where provider roles and use can be shown. Record scope-relevant real monitoring or observation. Participant activity enters only when delivered as part of the assigned provider boundary, including delegated administrative support and actual participating venue, travel or digital work where attributable. Simulated actions do not contribute their simulated physical quantities."
+      source_ids:
+        - nema-annual-2024-25
+        - otago-cdem-2026
+        - rangitikei-annual-2025-26
+        - unsd-cpc-3-2025
+    - rule_id: first_closure
+      applies_to: "observed evaluation and administrative closure"
+      rule: "Include observed event-specific debrief, evidence consolidation, evaluation and initial closure record work where performed and attributable. Document the cut-off and pending activity when incomplete. A recommended change, a public report on the event or subsequent remediation programme does not establish an exercise evaluation or its implementation. Remediation, follow-up training and new preparedness planning remain outside."
+      source_ids:
+        - nema-exercise-guideline
+        - otago-cdem-2026
+    - rule_id: actual_supply_boundary
+      applies_to: "venues, equipment and participants"
+      rule: "Collect actual material and energy exchanges of in-scope providers. Assign measured travel, rented rooms, connectivity, equipment, office or venue operation and waste according to observed use. Exclude routine hosting or emergency response capacity except for traced exercise use, personnel commuting, unrelated participant activities and hypothetical incident inventory."
+      source_ids:
+        - unsd-cpc-3-2025
+        - eu-pef-2021
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "First documented, directly attributable provider preparation for the specific national core exercise."
+  starting_condition_role: "Links event-specific design, coordination and actual supporting phases to the core event. Generic standing planning, calendar listings and independent readiness training cannot initiate the measured inventory."
+  product_classification_scope: "Public civil defence preparedness exercise under the New Zealand NEMA national Tier 4 programme and around a simulated natural hazard."
+  recursive_input_rule: "Link actual exercise phase records through an event key. Use one compatible purchased profile or its evidenced component flows for a supplied meeting, travel, platform or other task."
+  upstream_dataset_requirement: "Match period, service scope, energy and site or provider geography, actual modes, equipment coverage and disposal. Only data for actual exercise work enters the measured supply boundary."
+  disclosure: "Report core completion evidence, connected observed stages, coverage dates, unknowns, providers and attribution for regional or other participant contributions. Use aggregated physical activity and avoid operational detail."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed NEMA Tier 4 natural-hazard civil defence core exercise"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "national organiser and tier"
+    - "non-sensitive event identity and broad natural-hazard class"
+    - "recorded core dates and actual completion basis"
+    - "earlier phases linked to core delivery"
+    - "exercise-specific closure or missing coverage with study cut-off"
+    - "reporting period and authority and participant and supplier coverage"
+    - "actual exercise delivery media or their unknown status"
+reference_flows:
+  []
+measurement_rules:
+  - id: national_core_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Completed distinct coordinated core events"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one original national event where dated records verify actual core delivery and completion. Do not count a calendar day, site, stage, participating organisation, rehearsal or debrief as another event. Rescheduled or interrupted activities stay linked to the original exercise, with no output if core delivery never completes."
+  - id: phases_and_coverage
+    applies_to: "ancillary stages and core records"
+    required_property_ref:
+      name: "Attributable event activity and physical exchange"
+      uuid: ""
+    required_unit: "recorded date or interval and stated physical unit"
+    rule: "Identify actual preparation, linked preliminary activity, core delivery, and event-specific closure independently. Include only observed or supported activity within their boundaries. A programme plan, nominal duration, earlier exercise participant total or hypothetical simulated quantities cannot determine physical use."
+  - id: event_normalization
+    applies_to: "inventory per completed output"
+    required_property_ref:
+      name: "Attributed physical exchange per completed event"
+      uuid: ""
+    required_unit: "physical row unit per item"
+    rule: "Divide the distinct in-scope exchanges of a comparable completed-event cohort by its positive evidenced number of distinct core events. Document any unfinished closure coverage and retain cancelled or unmatched work separately."
+process_map:
+  - id: linked_preparation
+    name: "Core exercise preparation and co-ordination"
+    inclusion: "required"
+    inclusion_condition: "Work evidenced and linked to the identified core exercise"
+    role: "Arrange and record actual preparation and eligible supporting phases"
+    quantitative_reference: "One linked preparation record supporting the core event"
+  - id: national_core
+    name: "Coordinated national exercise core delivery"
+    inclusion: "required"
+    inclusion_condition: "Actual dated, completed national Tier 4 core exercise delivery"
+    role: "Confirm the national delivery and aggregate resource-linked activities across relevant sessions"
+    quantitative_reference: "One completed NEMA Tier 4 natural-hazard civil defence core exercise"
+  - id: exercise_closure
+    name: "Exercise-specific evaluation and initial closure"
+    inclusion: "conditional"
+    inclusion_condition: "Actual, linked first-cycle evaluation or closeout activity, with incomplete coverage disclosed"
+    role: "Reconcile recorded debrief and closure resources to the same completed national core event"
+    quantitative_reference: "One linked closure record where observed, with no new reference output"
+  - id: service_support
+    name: "Physical and digital support of actual exercise"
+    inclusion: "required"
+    inclusion_condition: "Actual, attributable authority or appointed provider use"
+    role: "Assign ordinary and shared venue, utility, administrative material, system and capital resources"
+    quantitative_reference: "Attributable physical exchanges per completed national core exercise"
+process_inventory:
+  - id: linked_preparation
+    label: "Core exercise preparation and co-ordination"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: linked_event_prep_record
+          role: "National exercise preparation record"
+          name: "National exercise preparation record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Match the record of actual preparation to the identified core event. Preserve incomplete or unlinked attempts separately."
+          amount:
+            expression: "Attributable quantity calculated from cp_preparation per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_preparation
+              source_ids:
+                - nema-annual-2024-25
+                - nema-exercise-guideline
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: national_core
+    label: "Coordinated national exercise core delivery"
+    inputs:
+      product:
+        - row_id: core_prep_record_input
+          role: "National exercise preparation record"
+          name: "National exercise preparation record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Use the same internal preparation record identifying the core event. This link does not add a separate service impact."
+          amount:
+            expression: "Attributable quantity calculated from cp_preparation per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_preparation
+              source_ids:
+                - nema-annual-2024-25
+                - nema-exercise-guideline
+            ranges: []
+        - row_id: hired_exercise_room
+          role: "Exercise room hire service"
+          name: "Exercise room hire service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include a purchased room only when actually supplied to the exercise provider. Use the matched booking or use-hours and identify included electricity and capital. Do not count venue-owned components separately if covered by the profile."
+          amount:
+            expression: "Attributable quantity calculated from cp_venue per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - nema-exercise-guideline
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "h/h"
+                basis: "Actual room-hours within eligible national-core sessions divided by positive independently evidenced hours supplied under the same booking for the same room. Reconcile amendments, unused time and other users; check each room before summing any quantities."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: exercise_passenger_flight
+          role: "Domestic passenger air transport"
+          name: "Domestic passenger air transport"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "Record only real domestic air travel by in-scope provider participants on evidence of actual travel and served sessions. Use passenger distance from actual routes and remove commuting, cancelled trips and hypothetical deployments."
+          amount:
+            expression: "Attributable quantity calculated from cp_travel per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_nema_core_exercise
+          role: "Completed NEMA Tier 4 natural-hazard civil defence core exercise"
+          name: "Completed NEMA Tier 4 natural-hazard civil defence core exercise"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Record one verified completed core event for the identified national exercise. Link all actual delivery sessions without duplicating the reference product. Exactly one item per verified distinct coordinated national core exercise completed. Multiple regions, days and linked preparation or closure activities remain connected to that output."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_core
+              source_ids:
+                - nema-annual-2024-25
+                - otago-cdem-2026
+                - rangitikei-annual-2025-26
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: exercise_closure
+    label: "Exercise-specific evaluation and initial closure"
+    inputs:
+      product:
+        - row_id: commissioned_initial_evaluation
+          role: "Initial civil defence evaluation service"
+          name: "Initial civil defence evaluation service"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Apply only to a distinct accepted commissioned first-cycle evaluation for this exercise. Count the observed service and verify its boundaries for staff work, travel or ICT, or collect its distinct supported physical components. Routine assurance is outside."
+          amount:
+            expression: "Attributable quantity calculated from cp_close per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_close
+              source_ids:
+                - nema-exercise-guideline
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: first_closure_event_record
+          role: "National exercise first closure record"
+          name: "National exercise first closure record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Link only documented initial closure to the same completed exercise. It is a supporting record and creates no extra core product. A publication noting the exercise took place is not a closeout record."
+          amount:
+            expression: "Attributable quantity calculated from cp_close per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_close
+              source_ids:
+                - nema-exercise-guideline
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: service_support
+    label: "Physical and digital support of actual exercise"
+    inputs:
+      product:
+        - row_id: exercise_office_copy_paper
+          role: "Uncoated office copy paper"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Count actual paper consumed by exercise planning, delivery or first closure. Weigh or calculate from the observed sheet count, area and grammage. Distinguish paper retained, used and discarded. Use the specified at-plant supply flow for verified uncoated copy stock measured in kg. Account for delivery beyond the plant once when needed. Record other grades separately."
+          amount:
+            expression: "Attributable quantity calculated from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.210 × 0.297 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: provider_office_electricity
+          role: "Provider office grid electricity"
+          name: "Provider office grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use measured provider office electricity or share of the matched occupancy or submeter pool, including exercised venue operation if not separately supplied. Avoid repeating electricity embedded in room hire or contracted services."
+          amount:
+            expression: "Attributable quantity calculated from cp_venue per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Exercise-attributed office and venue electricity kWh divided by the positive residual kWh of the shared occupied offices and venues with assigned exercise activity. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: exercise_venue_tap_water
+          role: "Potable tap water"
+          name: "Potable tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Model actual attributable office or venue water demand only where it is evidenced and outside other supplier coverage. Scenario references to water provide no physical water volume."
+          amount:
+            expression: "Attributable quantity calculated from cp_venue per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "Exercise-attributed distinct venue water m3 divided by the positive residual m3 of the venue potable water meter during the eligible event use window. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: exercise_host_electricity
+          role: "Data centre grid electricity"
+          name: "Data centre grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use physically measured hosting electricity or an attributed provider share for actual platform activity. Exclude overlaps with whole hosted profiles or room supply and report aggregate resource use only."
+          amount:
+            expression: "Attributable quantity calculated from cp_ict per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ict
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Electricity allocated to observed linked exercise workload kWh divided by the positive residual kWh of the independently metered shared platform zone serving the identified exercise. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
+        - row_id: exercise_data_transmission
+          role: "Packet data transmission service"
+          name: "Packet data transmission service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Measure actual attributed data volume used in an evidenced remote, hybrid or administrative transfer, with compatible operator profile. Report only aggregated use, without endpoints, link architecture or exercise scripts."
+          amount:
+            expression: "Attributable quantity calculated from cp_ict per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ict
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges: []
+        - row_id: exercise_notebook_capital
+          role: "Notebook computer"
+          name: "Notebook computer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Attribute compatible endpoint asset use over the device's entire evidenced lifetime use denominator, keeping equipment and operating electricity distinct. Include devices actually used for the public exercise only within verified coverage."
+          amount:
+            expression: "Attributable quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "h/h"
+                basis: "Divide device-hours actually linked to eligible exercise stages for one identified exercise notebook by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
+        - row_id: exercise_office_building
+          role: "Administrative office building"
+          name: "Administrative office building"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Attribute the actual occupied administrative building capital profile using case floor-area-hours and the building's compatible usable lifetime floor-area-hours. Venue or building capacity represented only in simulation is outside."
+          amount:
+            expression: "Attributable quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: exercise_host_server
+          role: "Rack-mounted compute server"
+          name: "Rack-mounted compute server"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Use an actual, separable data centre asset profile allocated by the observed event share of compatible total service-hours over its life. Do not repeat capital already in a complete supplier service profile."
+          amount:
+            expression: "Attributable quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: exercise_office_waste_paper
+          role: "Segregated waste office paper"
+          name: "Segregated waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use measured relevant segregated office-paper waste and documented resulting treatment. Where actual records do not identify a paper stream or its treatment, retain the unknown quantity or coverage status."
+          amount:
+            expression: "Attributable quantity calculated from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.210 × 0.297 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: trace_actual_roles
+    applies_to: "provider and participant roles"
+    rule: "Assign actual resource uses to the organiser, commissioned supplier, delegated host or other in-scope participation role once. Trace dedicated work to the event first. Retain separate actor and supplier scopes so that duplicate agency reporting or a bundled venue or ICT inventory does not add the same resource twice."
+    source_ids:
+      - nema-exercise-guideline
+      - eu-pef-2021
+  - rule_id: common_resource_users
+    applies_to: "facility, transport, communications and administrative support"
+    rule: "Allocate residual shared physical support by a causal driver with matching time, unit, service and participating users. Include every benefiting use, such as other programme events, general agency work and failed, rescheduled or undelivered exercises, in the relevant pool denominator. Keep failed or unassigned work in the status ledger. Include earlier retries only when demonstrably part of the same event lineage, and carry confirmed open work forward once."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: asset_lifetime_boundary
+    applies_to: "facility and equipment capital"
+    rule: "Use comparable attributable area-hours over all usable lifetime area-hours for an administrative building. Use attributable service-hours over all compatible lifetime service-hours for endpoints or servers. Include capital, replacement and retirement once on the appropriate scope. Keep any unresolved asset-use basis explicit and test sensitivity to documented alternative service-life assumptions."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_preparation
+      process_id: "linked_preparation"
+      flow_role: "Event-specific preparation"
+      record_type: "Organizer planning and activity record"
+      raw_fields: "Non-sensitive event identifier, core event link, actual dates, organiser or contractor role, stage status, earmarked time, exclusions and consumed item references"
+      collection_method: "Match documented completed preparation and prior supporting stages to the same national event. Separate look-alike standalone training and unresolved events, co-ordinate usage boundaries and record only aggregate timing or item use."
+      unit: "item, h and dates"
+      frequency: "Per actual preparation activity"
+      temporal_coverage: "First attributable resource use through core delivery handoff"
+      site_scope: "NEMA and authorized exercise providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Planning and actual activity register and evidence of link"
+    - protocol_id: cp_core
+      process_id: "national_core"
+      flow_role: "Actual completed core"
+      record_type: "Event delivery record and provider activity ledger"
+      raw_fields: "Event key, national tier, broad hazard, recorded actual core dates and completion status, observed modality and authorized provider scope, non-sensitive activity totals"
+      collection_method: "Reconcile the national event register with actual completion evidence. Link each constituent day and participating activity to one national event. Trace only attributable real use. Separate earlier relevant phases, estimates based on plans and hypothetical quantities from actual delivery."
+      unit: "item, h and event dates"
+      frequency: "Each core event and logged actual session"
+      temporal_coverage: "Actual national core days"
+      site_scope: "National organiser and documented participating provider scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated national or official participant completion records and aggregate event boundary"
+    - protocol_id: cp_close
+      process_id: "exercise_closure"
+      flow_role: "Initial closure and commissioned assessment"
+      record_type: "Actual evaluation, debrief or official closeout record"
+      raw_fields: "Event key, activity or accepted commissioned job, organiser linkage, actual scope and duration where known, initial closure or declared study cut-off, evidence and pending balance"
+      collection_method: "Review actual records created to evaluate or close the event. Distinguish confidential contents from quantities, known actual closure from public recognition of the exercise, and any subsequent improvement implementation. Report unresolved cover rather than treating intended debriefs as performed."
+      unit: "item, h and dates"
+      frequency: "Per recorded closure activity"
+      temporal_coverage: "From end of core delivery to initial closure cut-off"
+      site_scope: "NEMA or delegated and commissioned providers only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "De-identified debrief or evaluation activity record and separately dated closeout status"
+    - protocol_id: cp_venue
+      process_id: "service_support"
+      flow_role: "Real venue hire and measured utilities"
+      record_type: "Booking, meter and occupancy records"
+      raw_fields: "Site and window, room booking and actual use, kWh and m3, compatible room hours or use area-hours, other beneficiaries and included service elements"
+      collection_method: "Use approved and actual records of use. Match directly metered or shareable heating/electricity/water exchanges to compatible area or use indicators. Identify room-hire coverage and avoid overlap when utilities or capital are provided by a supplier."
+      unit: "h, kWh, m3 and compatible usage units"
+      frequency: "Each usage and metering interval"
+      temporal_coverage: "Relevant windows of each eligible activity"
+      site_scope: "NEMA, delegated host and actual supplier space"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter/booking, usage scope and reconcilable pool totals"
+    - protocol_id: cp_travel
+      process_id: "national_core"
+      flow_role: "Exercise-specific business travel"
+      record_type: "Booking and evidence of trip occurrence"
+      raw_fields: "Aggregated travel mode and passenger distance, trip actually taken, provider roles and stage purpose, included connecting legs and overlap"
+      collection_method: "Use traveled passenger-kilometres attributed to actual work and reconcile shared purpose and freight bundled by supplier. Preserve distinct passenger modes only where verified. Suppress routes or schedules where sensitive."
+      unit: "passenger-km"
+      frequency: "Per actual attributed journey"
+      temporal_coverage: "Only preparation, core or closure travel with evidence"
+      site_scope: "In-scope organiser or delegated provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Journey record and aggregate transportation evidence"
+    - protocol_id: cp_ict
+      process_id: "service_support"
+      flow_role: "Measured hosting and transmission"
+      record_type: "Aggregate provider meter or session resource accounting"
+      raw_fields: "Aggregate non-sensitive recorded workload, service/timing, actual modality, data transferred in bytes or GB, matched kWh and measure of all users, embedded equipment and transmission"
+      collection_method: "Collect aggregate actual resource measures. Where relevant, convert bytes to decimal GB by dividing by 10^9. Identify compatible provider metrics and reconcile platform, network and device boundaries without collecting credentials, endpoints or response arrangements."
+      unit: "kWh, GB and actual compatible activity unit"
+      frequency: "Each case window or provider metering interval"
+      temporal_coverage: "All bounded actual preparation, core and initial closure"
+      site_scope: "Actual system or provider aggregate scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or service ledger, aggregation method and scope certification"
+    - protocol_id: cp_assets
+      process_id: "service_support"
+      flow_role: "Event-attributed buildings and equipment"
+      record_type: "Capital and actual utilization register"
+      raw_fields: "Asset class and original area or items, service life, use and total use, retirement and replacement, operating and capital coverage"
+      collection_method: "Identify actual event-linked administrative or hosted assets from records. Match case area-hours or service-hours to all comparable lifetime use. Test any plausible service-life scenario separately and reconcile scope already borne by landlord or hosting provider."
+      unit: "item, m2, h and m2 h"
+      frequency: "Asset and actual consumption windows"
+      temporal_coverage: "Complete service lifetimes relevant to event work"
+      site_scope: "Authority and relevant purchased support"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset registry, all-use and agreement coverage"
+    - protocol_id: cp_media
+      process_id: "service_support"
+      flow_role: "Administrative paper and waste"
+      record_type: "Paper stock log, job data and waste weights"
+      raw_fields: "Scope, count, size and actual grammage or mass, stock/delivered/discarded status, collection and treatment"
+      collection_method: "Verify actual print and disposal work. When weighing is unavailable, compute count × area in m2 × grammage in g/m2 ÷ 1000, then reconcile consumption separately from discarded mass and destination."
+      unit: "kg"
+      frequency: "Per observed use and collection batch"
+      temporal_coverage: "Actual work through initial closeout"
+      site_scope: "Authority or identified commissioned sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stock records, job logs, actual waste weight and destination"
+  calculation_rules:
+    - id: completed_event_count
+      applies_to: "recorded completed national core"
+      rule: "N is the count of uniquely identified, actually completed in-scope national core events. Link all sessions, sites and time windows of the same coordinated exercise to one event key."
+      inputs:
+        - "cp_core actual dated delivery and completion with national event identifier and scope"
+      output: "eligible completed event count N"
+      source_ids:
+        - nema-annual-2024-25
+        - otago-cdem-2026
+    - id: linked_phases_one_total
+      applies_to: "stage aggregation"
+      rule: "For each physical flow i sum eligible distinct direct use in preparation, core delivery and evidenced closure. Reconcile participant and provider boundaries and carry confirmed earlier or open uses once. Keep future planned activities and simulated quantities outside the sum."
+      inputs:
+        - cp_preparation
+        - cp_core
+        - "cp_close directly measured stage and physical records"
+      output: "direct Q_i by event"
+      source_ids:
+        - nema-exercise-guideline
+        - eu-pef-2021
+    - id: allocate_observed_use
+      applies_to: "ordinary physical pool k"
+      rule: "A_event,k = Q_k × d_event,k / D_all,k. Split out direct uses and their drivers before allocating the residual. Use a positive, documented D over all compatible uses from the same pool. Unresolved measures or driver bases remain visible in absolute balances."
+      inputs:
+        - cp_venue
+        - "cp_ict and cp_travel pool exchanges"
+        - "event-attributed and total use"
+      output: "attributable physical exchange"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: lifetime_share
+      applies_to: "actual in-scope assets"
+      rule: "C_event = C_asset × U_event / U_life on a matching physical inventory unit and compatible use basis with U_life greater than zero. Remove capital overlaps already included in upstream profiles."
+      inputs:
+        - "cp_assets physical asset amount"
+        - "event use and all lifetime use"
+      output: "attributed area or items by event"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: normalized_inventory
+      applies_to: "completed event cohort"
+      rule: "Sum direct and allocated distinct exchanges attributed to the same verified completed event cohort, and divide each row once by N where positive. With N = 0 report the absolute workload and no per-event result. Keep cancellation, undelivered and pending closure balances and flags visible."
+      inputs:
+        - "eligible completed core N"
+        - "direct and allocated inventory by stage"
+        - "open and excluded ledger"
+      output: "physical flow per delivered event"
+      source_ids:
+        - nema-exercise-guideline
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: verified_core_only
+      applies_to: "event identity and output count"
+      requirement: "Corroborate actual tier, organiser, natural-hazard category and core delivery completion. Distinguish scheduled structure from actual delivery and from verification of the exercise's effectiveness."
+      evidence: "National and participant completion records or authoritative equivalents"
+    - id: actual_stage_resources
+      applies_to: "actual event activities and suppliers"
+      requirement: "Report the verified provider scope, stage, physical mode and resource coverage. Treat missing activity, no physical use, simulated use and excluded work as different states. Only document non-sensitive and aggregated use."
+      evidence: "Stage time or facility record, booked actual travel, provider quantities, and closure and waste evidence"
+    - id: coverage_status
+      applies_to: "event stage and shared facilities"
+      requirement: "Cross-check the full beneficiary driver, archived ending boundary, status of any unfinished closure and cumulative resources. Disclose unsupported timing, overlaps, data holes and plausible uncertainty bounds for measured inputs."
+      evidence: "Resource reconciliation, declared closure cut-off, supplier coverage matrix and documented sensitivity"
+validation_rules:
+  - rule_id: one_national_event
+    applies_to: "reference count"
+    rule: "Require a completed Tier 4 national core exercise for the defined organizer and natural-hazard scope. Reject separate counts for days, hosts, courses, supporting phases, attendance or debriefs."
+    source_ids:
+      - nema-annual-2024-25
+      - otago-cdem-2026
+      - unsd-cpc-3-2025
+  - rule_id: quantified_real_use
+    applies_to: "physical inventory"
+    rule: "Require measured or adequately evidenced exercise resource use. Reject simulated physical quantities, resources for real emergency response, and estimates inferred solely from an earlier exercise or unverified headcounts."
+    source_ids:
+      - nema-exercise-guideline
+      - rangitikei-annual-2025-26
+      - eu-pef-2021
+  - rule_id: reconcile_coverage
+    applies_to: "case chronology and shared burdens"
+    rule: "Reject normalization if documented phases or physical units mismatch, relevant pool users are omitted, allocations overlap or the eligible count is nonpositive. Disclose gaps in closure or resource evidence."
+    source_ids:
+      - nema-exercise-guideline
+      - eu-pef-2021
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "Upon publication, secondary_dataset for one completed New Zealand national Tier 4 civil defence core exercise with disclosed supporting phases."
+  downstream_use: "Use one completed exercise as a civil defence preparedness input in a downstream programme LCA. Check overlap with preparation and debrief already modelled elsewhere."
+  allowed_use: "Reuse only for NEMA-led natural-hazard exercises with comparable tier, core delivery and documented coverage of attributable preparation, closure and participating providers."
+  excluded_use: "Real emergency response, preparedness training courses, routine service metrics, simulated physical operations, post-event remediation and plant or infrastructure resilience claims."
+  required_metadata: "National event, tier, broad hazard class, core dates, supporting actual phases and closure status, supplier and participation coverage, evidence and allocation."
+  required_quality_disclosure: "Missing use data, relevant actual modalities, excluded states, shared and independent activities and capital and closure assumptions."
+  update_trigger: "Changes in programme tier, core completion criteria, ongoing and closure boundaries or material resource and operating arrangements."
+data_sources:
+  - id: "nema-annual-2024-25"
+    type: "official_guidance"
+    reference: "https://www.dpmc.govt.nz/sites/default/files/2025-11/dpmc-annual-report-2025-v2.pdf"
+    used_for: "NEMA 2024/25 annual report in the DPMC volume, physical pp. 36 and 39 (NEMA pp. 34 and 37). Dates the identified exercise's commencement and describes the linked five-day structure with November conclusion. No measured participant inventory or complete closure is established."
+  - id: "otago-cdem-2026"
+    type: "official_guidance"
+    reference: "https://www.orc.govt.nz/media/aaedbogy/20260305-agenda-cdem-joint-committee.pdf"
+    used_for: "Otago CDEM Joint Committee 5 March 2026 report item, PDF p. 63. Retrospectively confirms the 5–6 November 2025 Tier 4 core was held. No support for the particular closure mode or physical quantities."
+  - id: "rangitikei-annual-2025-26"
+    type: "official_guidance"
+    reference: "https://www.rangitikei.govt.nz/files/meetings/council-meetings/2026-10-29/RDC-Annual-Report-2025_26-FINAL.pdf"
+    used_for: "Rangitīkei District Council annual report, physical p. 57 (printed p. 53), exercise performance row. Corroborates actual local participation in the named coordinated exercise and distinguishes it from separate emergency activation reporting."
+  - id: "nema-exercise-guideline"
+    type: "official_guidance"
+    reference: "https://www.civildefence.govt.nz/assets/Uploads/documents/publications/guidelines/directors-guidelines/10/19-exercises/DGL-10-19-CDEM-exercises.pdf"
+    used_for: "March 2019 CDEM Exercises Director’s Guideline DGL 10/19, section introductions on physical pp. 25 and 60, and evaluation and first closure scope on pp. 65–69. Supports generic planning, conduct, debrief and reporting stages. Case-specific timing and resources require actual records."
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "CPC 3.0 explanatory notes PDF p. 496, confirms emergency preparedness exercises involving civilian institutions under subclass 91250 and separates police and fire protection."
+  - id: "eu-pef-2021"
+    type: "method_factor"
+    reference: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Recommendation (EU) 2021/2279 Annex I §§4.4.3–4.5. General physical transport, capital and shared resource allocation basis."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ITU-T Recommendation L.1410 November 2024 §§7.1.5, 7.2.3.5 and 7.3.3.9. ICT use, matching service boundaries and lifetime attribution. No event-specific communications or energy is determined."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:206e6f2ec4bd23ba535b8160eef482e24189e7c04dd22cec730af6782171ca9a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6833"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6833
+          line: 59
+          column: 1
+        end:
+          offset: 10372
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First documented, directly attributable provider preparation for the specific national core exercise. |\n| starting_condition_role | Links event-specific design, coordination and actual supporting phases to the core event. Generic standing planning, calendar listings and independent readiness training cannot initiate the measured inventory. |\n| product_classification_scope | Public civil defence preparedness exercise under the New Zealand NEMA national Tier 4 programme and around a simulated natural hazard. |\n| recursive_input_rule | Link actual exercise phase records through an event key. Use one compatible purchased profile or its evidenced component flows for a supplied meeting, travel, platform or other task. |\n| upstream_dataset_requirement | Match period, service scope, energy and site or provider geography, actual modes, equipment coverage and disposal. Only data for actual exercise work enters the measured supply boundary. |\n| disclosure | Report core completion evidence, connected observed stages, coverage dates, unknowns, providers and attribution for regional or other participant contributions. Use aggregated physical activity and avoid operational detail. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| attributable_preparation | initial design and preliminary coordination | Include organiser and commissioned work specifically linked to the identified core event, such as administration, site and participant arrangements, necessary preparation sessions or completed earlier phases shown to support delivery. Keep actual schedules and shared activities separate. Exclude independent courses, standing plans and efforts unrelated to the event. | nema-annual-2024-25, nema-exercise-guideline |\n| actual_core_delivery | coordinated national core delivery | Include actual in-scope facilitation, participation and physical services across relevant delivery days and modalities where provider roles and use can be shown. Record scope-relevant real monitoring or observation. Participant activity enters only when delivered as part of the assigned provider boundary, including delegated administrative support and actual participating venue, travel or digital work where attributable. Simulated actions do not contribute their simulated physical quantities. | nema-annual-2024-25, otago-cdem-2026, rangitikei-annual-2025-26, unsd-cpc-3-2025 |\n| first_closure | observed evaluation and administrative closure | Include observed event-specific debrief, evidence consolidation, evaluation and initial closure record work where performed and attributable. Document the cut-off and pending activity when incomplete. A recommended change, a public report on the event or subsequent remediation programme does not establish an exercise evaluation or its implementation. Remediation, follow-up training and new preparedness planning remain outside. | nema-exercise-guideline, otago-cdem-2026 |\n| actual_supply_boundary | venues, equipment and participants | Collect actual material and energy exchanges of in-scope providers. Assign measured travel, rented rooms, connectivity, equipment, office or venue operation and waste according to observed use. Exclude routine hosting or emergency response capacity except for traced exercise use, personnel commuting, unrelated participant activities and hypothetical incident inventory. | unsd-cpc-3-2025, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 276
+              line: 8
+              column: 55
+          text: "# New Zealand national civil defence exercise delivery"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6833
+              line: 59
+              column: 1
+            end:
+              offset: 6854
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29870"
+      family: "allocation"
+      span:
+        start:
+          offset: 29870
+          line: 429
+          column: 1
+        end:
+          offset: 31478
+          line: 437
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| trace_actual_roles | provider and participant roles | Assign actual resource uses to the organiser, commissioned supplier, delegated host or other in-scope participation role once. Trace dedicated work to the event first. Retain separate actor and supplier scopes so that duplicate agency reporting or a bundled venue or ICT inventory does not add the same resource twice. | nema-exercise-guideline, eu-pef-2021 |\n| common_resource_users | facility, transport, communications and administrative support | Allocate residual shared physical support by a causal driver with matching time, unit, service and participating users. Include every benefiting use, such as other programme events, general agency work and failed, rescheduled or undelivered exercises, in the relevant pool denominator. Keep failed or unassigned work in the status ledger. Include earlier retries only when demonstrably part of the same event lineage, and carry confirmed open work forward once. | eu-pef-2021, itu-l1410-2024 |\n| asset_lifetime_boundary | facility and equipment capital | Use comparable attributable area-hours over all usable lifetime area-hours for an administrative building. Use attributable service-hours over all compatible lifetime service-hours for endpoints or servers. Include capital, replacement and retirement once on the appropriate scope. Keep any unresolved asset-use basis explicit and test sensitivity to documented alternative service-life assumptions. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 276
+              line: 8
+              column: 55
+          text: "# New Zealand national civil defence exercise delivery"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29870
+              line: 429
+              column: 1
+            end:
+              offset: 29910
+              line: 429
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_41602"
+      family: "validation"
+      span:
+        start:
+          offset: 41602
+          line: 470
+          column: 1
+        end:
+          offset: 42651
+          line: 478
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| one_national_event | reference count | Require a completed Tier 4 national core exercise for the defined organizer and natural-hazard scope. Reject separate counts for days, hosts, courses, supporting phases, attendance or debriefs. | nema-annual-2024-25, otago-cdem-2026, unsd-cpc-3-2025 |\n| quantified_real_use | physical inventory | Require measured or adequately evidenced exercise resource use. Reject simulated physical quantities, resources for real emergency response, and estimates inferred solely from an earlier exercise or unverified headcounts. | nema-exercise-guideline, rangitikei-annual-2025-26, eu-pef-2021 |\n| reconcile_coverage | case chronology and shared burdens | Reject normalization if documented phases or physical units mismatch, relevant pool users are omitted, allocations overlap or the eligible count is nonpositive. Disclose gaps in closure or resource evidence. | nema-exercise-guideline, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 276
+              line: 8
+              column: 55
+          text: "# New Zealand national civil defence exercise delivery"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 41602
+              line: 470
+              column: 1
+            end:
+              offset: 41624
+              line: 470
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "attributable_preparation"
+      identity_kind: "explicit"
+      unit_id: "normative_6833"
+      source_span:
+        start:
+          offset: 8205
+          line: 74
+          column: 1
+        end:
+          offset: 8697
+          line: 74
+          column: 493
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "actual_core_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_6833"
+      source_span:
+        start:
+          offset: 8698
+          line: 75
+          column: 1
+        end:
+          offset: 9342
+          line: 75
+          column: 645
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "first_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_6833"
+      source_span:
+        start:
+          offset: 9343
+          line: 76
+          column: 1
+        end:
+          offset: 9885
+          line: 76
+          column: 543
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "actual_supply_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6833"
+      source_span:
+        start:
+          offset: 9886
+          line: 77
+          column: 1
+        end:
+          offset: 10370
+          line: 77
+          column: 485
+    - pointer: "/allocation_rules/0"
+      rule_id: "trace_actual_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_29870"
+      source_span:
+        start:
+          offset: 29983
+          line: 433
+          column: 1
+        end:
+          offset: 30398
+          line: 433
+          column: 416
+    - pointer: "/allocation_rules/1"
+      rule_id: "common_resource_users"
+      identity_kind: "explicit"
+      unit_id: "normative_29870"
+      source_span:
+        start:
+          offset: 30399
+          line: 434
+          column: 1
+        end:
+          offset: 30983
+          line: 434
+          column: 585
+    - pointer: "/allocation_rules/2"
+      rule_id: "asset_lifetime_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_29870"
+      source_span:
+        start:
+          offset: 30984
+          line: 435
+          column: 1
+        end:
+          offset: 31476
+          line: 435
+          column: 493
+    - pointer: "/validation_rules/0"
+      rule_id: "one_national_event"
+      identity_kind: "explicit"
+      unit_id: "normative_41602"
+      source_span:
+        start:
+          offset: 41697
+          line: 474
+          column: 1
+        end:
+          offset: 41989
+          line: 474
+          column: 293
+    - pointer: "/validation_rules/1"
+      rule_id: "quantified_real_use"
+      identity_kind: "explicit"
+      unit_id: "normative_41602"
+      source_span:
+        start:
+          offset: 41990
+          line: 475
+          column: 1
+        end:
+          offset: 42324
+          line: 475
+          column: 335
+    - pointer: "/validation_rules/2"
+      rule_id: "reconcile_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_41602"
+      source_span:
+        start:
+          offset: 42325
+          line: 476
+          column: 1
+        end:
+          offset: 42649
+          line: 476
+          column: 325
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6833"
+      source_span:
+        start:
+          offset: 6833
+          line: 59
+          column: 1
+        end:
+          offset: 6854
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6833"
+      source_span:
+        start:
+          offset: 6882
+          line: 63
+          column: 1
+        end:
+          offset: 8132
+          line: 70
+          column: 241
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29870"
+      source_span:
+        start:
+          offset: 29870
+          line: 429
+          column: 1
+        end:
+          offset: 29910
+          line: 429
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_41602"
+      source_span:
+        start:
+          offset: 41602
+          line: 470
+          column: 1
+        end:
+          offset: 41624
+          line: 470
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:206e6f2ec4bd23ba535b8160eef482e24189e7c04dd22cec730af6782171ca9a"
+  generated_content_sha256: "sha256:0c4d08e99ec00485107e4b45e07c605e2ccf77073a413db34248d2fe93234fa9"

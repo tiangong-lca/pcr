@@ -1,10 +1,1488 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91114"
-  title: "Government services to research and development"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.government-services-to-research-and-development"
+  classification_refs: "CPC 3.0 91114, narrower correspondence for public research project grant decisions after peer-panel review"
+  covered_products: "Government funding office assessment of eligible full competitive research project grant proposals through external peer panel to initial decision notification"
+  excluded_products: "Applicant drafting, research execution, proposal return without merit review, internal-only or ad hoc-only routing, standalone fellowships, contracts, block funding, reconsideration, award disbursement and post-award monitoring"
+  representative_product: "First authorized communicated award or substantive decline after completed panel review of one full research project proposal"
+  production_route: "Intake and screen, recruit reviewers and check conflicts, assess and discuss proposals, document panel summary, authorize determination, and transmit outcome"
+  market_state: "Non-market public administration delivered to the applicant and issuing programme"
+functional_unit:
+  what: "Assess and determine grant eligibility for funding through a public research funder’s competitive external panel route"
+  how_much: "One unique, completed and notified assessment and decision for an eligible full proposal"
+  how_well: "Valid authority and declared eligibility, review and conflict rules were met. The required rationale and review record are complete and the first decision was sent via the authorized channel."
+  how_long_or_cycle: "From receipt of the full submission through first authorized notification, including work attributable to recommissioned reviews, rerouted panels and actual pre-decision checks."
+  reference_flow_link: "first_decision"
+system_boundary:
+  rules:
+    - rule_id: b_receipt_gate
+      applies_to: "Case window"
+      rule: "Include compliance screening, reviewer selection and conflict handling, external reading and report writing, panel deliberation and summary, programme approval or decline, required pre-award administrative and risk checks, notice transmission and necessary handling or retention up to initial notification. Capture reruns, substitute reviews and failed transmission within that window."
+      source_ids:
+        - nsf-pappg-2024
+    - rule_id: b_funder_service
+      applies_to: "Scope and participants"
+      rule: "Include funder staff, actual service providers and convened experts, even if experts are unpaid or perform work at their home institutions. Include only decision-induced travel, accommodation, venue use, ICT and administrative materials. Applicant proposal drafting and unrelated institutional activity are outside the service. Add only case-required applicant attendance or clarification activity performed for the funder’s decision."
+      source_ids:
+        - nsf-pappg-2024
+        - nsf-peer-panel
+    - rule_id: b_output_gate
+      applies_to: "Decision state"
+      rule: "A substantive programme decline or an adverse pre-award decision is a countable result after the declared panel process if authorized and notified. A recommendation, a return without merit review, a withdrawal, a postponement and an uncommunicated disposition are distinct status records. Exclude appeal, later administration and actual grant-funded project operations. Keep the award amount as optional metadata."
+      source_ids:
+        - nsf-pappg-2024
+        - nsf-merit-digest-2024
+    - rule_id: b_open_excluded
+      applies_to: "Screened, interrupted and renewed submissions"
+      rule: "Keep preliminary screens, incomplete submissions and returns without merit review as separate intake records with zero eligible decision items. Retain withdrawal and cancelled-panel work under the actual case, including preparation, travel already taken, failed reviews or abandoned review sessions. Close withdrawn or definitively cancelled cases in a separate zero-output ledger. Keep suspended cases open, with their accrued work attached to the same key for possible later completion. Do not divide any of these separate or open amounts by the eligible decisions of another case cohort or period. A resubmission receives a new decision key only if the authority records a new formal full submission, conducts a qualifying new panel review and issues a first authorized notification under the new key. Corrections to the same case and resending its notice do not count again. Link genuinely reused review material once and retain its original effort under the original case."
+      source_ids:
+        - nsf-pappg-2024
+    - rule_id: b_actual
+      applies_to: "Physical completeness"
+      rule: "Screen each physical exchange for on-premises and remote operations, including regional utilities, travel, lodging, outsourced room services, printing, network, platform capacity, hardware, cooling, direct combustion, refrigerants and wastes. Add each material missing row by its exact type and route. Inventory direct emissions only for foreground activities outside included background services. If the model omits a material or supplier stage, record the gap and avoid claiming full coverage."
+      source_ids:
+        - itu-l1410-2024
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "A full proposal received by the public funder for a competitive research project grant under an identified solicitation. Existing portal, templates and resources can have allocated burdens."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Public research funding administration for proposal assessment and initial decision. Explicitly separate administration from laboratory, engineering or other actual R&D."
+  recursive_input_rule: "For a fresh formal application after substantial revision, link only attributable reused work and present work. Prior decision or appeal burdens remain with the original case. Document and assign any review asset or service share once."
+  upstream_dataset_requirement: "Link equivalent market inventories for regional power, venue services, transport, accommodation, digital services, materials, asset production and actual treatment. Resolve supplier coverage before adding overlapping operations."
+  disclosure: "Declare review mode, certified procedural milestones, notification gate, scope of agency and external work, facilities, travel, hosting, record cutoff and gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First authorized research project grant decision after peer-panel review"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "public funder and grant programme"
+    - "rules version and instrument"
+    - "full proposal and initial decision key"
+    - "proposal receipt and decision communication dates"
+    - "designated review criteria and conflict controls"
+    - "panel mode and supplementary review route"
+    - "review workload and panel docket"
+    - "authorized outcome and notification method"
+    - "whether pre-award checks took place"
+    - "site and travel coverage"
+    - "provider and ledger boundaries"
+reference_flows:
+  []
+measurement_rules:
+  - id: decision_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "A completed case requires one distinct full proposal key, a completed external panel record and an authorized first award or decline communicated through the official channel. Count notices, portal copies and delivery retries under that key once."
+  - id: physical_normalization
+    applies_to: "applicable inventory"
+    required_property_ref:
+      name: "Exchange property"
+      uuid: ""
+    required_unit: "Per exchange"
+    rule: "Keep metered energy, actual passenger distance, service activity and materials in their own units. Reconcile allocated physical amounts to the eligible notified decision count. Currency, grant value and honoraria are unsuitable denominators."
+  - id: route_comparability
+    applies_to: "multiple cases"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Report separate outcome and panel mode strata or disclose the observed stratum counts and resource coverage of an actual mix. Apply the same gate and route in numerator and denominator. A general decision count cannot be an award-only denominator."
+process_map:
+  - id: intake
+    name: "Receive full proposals and verify rule compliance"
+    inclusion: "required"
+    inclusion_condition: "Supplied application and electronic intake or necessary document handling"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: assessment
+    name: "Commission and complete proposal-level expert review"
+    inclusion: "required"
+    inclusion_condition: "Record reviewer assignment, conflicts, preparatory reads, individual comments and replacement effort"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: panel
+    name: "Convene peer deliberation and prepare docket-level summaries"
+    inclusion: "required"
+    inclusion_condition: "Panel activity required, with mode-specific endpoints and venue support as used"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: mobility
+    name: "Move and accommodate participants for panel work"
+    inclusion: "conditional"
+    inclusion_condition: "Include actual panel, site or mandated clarification trips and accommodation where attributable"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: determine
+    name: "Issue the first authorized decision notice"
+    inclusion: "required"
+    inclusion_condition: "Complete route-specific approval, pre-award due diligence where required and actual secure delivery"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: stock
+    name: "Account for supporting facilities and durable assets"
+    inclusion: "required"
+    inclusion_condition: "Screen facilities, end-user equipment and hosting assets for material use and reconciled evidence"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: intake
+    label: "Receive full proposals and verify rule compliance"
+    inputs:
+      product:
+        - row_id: intake_grid
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record agency intake workstation electricity used for electronic receipt, completeness and research-scheme eligibility screening. Use case-linked work intervals to assign separately metered endpoints."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - nsf-pappg-2024
+            ranges:
+              - role: default_estimate
+                lower: ".012"
+                upper: ".09"
+                unit: "kWh/h"
+                basis: "Per active device-hour for one agency intake notebook with its internal display. The screen assumes 12–90 W at the plug during receipt and completeness review. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: portal_hosting
+          role: "Managed application-portal computing service"
+          name: "Managed application-portal computing service"
+          flow_type: "product"
+          property_unit: "Time / vCPU-h"
+          description: "Use the provider-confirmed portal compute resource linked to secure intake and case routing. Treat digital storage or networking separately only when the supplier confirms distinct coverage."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_platform."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_platform
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: portal_storage
+          role: "Managed data storage service"
+          name: "Managed data storage service"
+          flow_type: "product"
+          property_unit: "Capacity-time / GB-h"
+          description: "Measure attributable storage capacity-time of the case file through first notice, including required pre-notice duplication when uncovered by a bundled portal. Preserve bytes-versus-capacity, time and provider boundaries."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_platform."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_platform
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: assessment
+    label: "Commission and complete proposal-level expert review"
+    inputs:
+      product:
+        - row_id: reviewer_grid
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Track expert endpoint use during proposal reading and report preparation, at the agency, institution or residence. Use metered or defensible mode-power and duration evidence while excluding the general household baseline."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - nsf-peer-panel
+                - itu-l1410-2024
+            ranges:
+              - role: default_estimate
+                lower: ".012"
+                upper: ".11"
+                unit: "kWh/h"
+                basis: "Per active device-hour for one reviewer notebook with up to one separate display. The screen assumes 12–110 W combined depending on the screen in use. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: reviewer_data
+          role: "Internet data transmission service"
+          name: "Internet data transmission service"
+          flow_type: "product"
+          property_unit: "Data amount / GB"
+          description: "Record project-file transfer and review submission traffic metered or reported by the access/network provider where outside the platform bundle. Work time is a separate allocation driver."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_platform."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_platform
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: review_print_paper
+          role: "Uncoated office printing paper"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Use documented mass of materials printed for expert packs, including actual rejected prints. Verify paper grade and exclude generic print quantities when papers stayed digital. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_material."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - nsf-peer-panel
+            ranges: []
+        - row_id: toner
+          role: "Black laser printer toner"
+          name: "Black laser printer toner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If used in printing review materials, attribute actual black toner consumed from cartridge mass records or verified yield matched to the print job. Record other consumables independently."
+          amount:
+            expression: "Use measured toner consumption from cartridge records. Where estimating from yield, multiply the verified consumed toner mass per printed side for the actual cartridge and comparable coverage by the attributed printed sides including reruns. Divide attributed mass by eligible decisions."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges:
+              - role: default_estimate
+                lower: "2e-05"
+                upper: "0.0002"
+                unit: "kg/printed side"
+                basis: "Provisional monochrome laser screen for ordinary text near the cartridge’s rated coverage, from an assumed net 60–200 g of consumed dry toner over 1,000–3,000 printed sides. Establish actual yield and consumption for the purchased device and case jobs, and include reprints. Eco mode, graphics and unverified coverage need separate calibration."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: secure_paper_waste
+          role: "Waste office paper"
+          name: "Waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh confidential paper transferred for secure destruction within the gate and match treatment evidence. Avoid accounting for confidential papers retained for post-notice management twice."
+          amount:
+            expression: "Use the net weighed office-paper mass on a secure destruction transfer record in cp_material. If collected in a shared batch, attribute the evidenced share within the gate and divide by eligible decisions."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      elementary:
+        []
+  - id: panel
+    label: "Convene peer deliberation and prepare docket-level summaries"
+    inputs:
+      product:
+        - row_id: panel_grid
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record panel-room equipment or attributable remote endpoint loads, standby if reserved, and actual test/reconnection electricity. Keep shared lighting, HVAC and hosted video separately accounted."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - nsf-peer-panel
+                - itu-l1410-2024
+            ranges:
+              - role: default_estimate
+                lower: ".02"
+                upper: ".13"
+                unit: "kWh/h"
+                basis: "Per active device-hour for one remote participant notebook with camera and audio enabled. The screen assumes 20–130 W at the endpoint, with meeting-room equipment measured separately. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: managed_video
+          role: "Hosted videoconferencing service"
+          name: "Hosted videoconferencing service"
+          flow_type: "product"
+          property_unit: "Time / participant-h"
+          description: "Record the matched service units for a virtual or hybrid panel from actual endpoints and session intervals. Keep reusable endpoint hardware and any network not included in the supplier contract separate."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_panel."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_panel
+              source_ids:
+                - nsf-peer-panel
+                - itu-l1410-2024
+            ranges: []
+        - row_id: panel_network
+          role: "Internet data transmission service"
+          name: "Internet data transmission service"
+          flow_type: "product"
+          property_unit: "Data amount / GB"
+          description: "Collect actual remote meeting uplink and downlink and use network boundary evidence. Split truly separate stages and avoid overlap with videoconferencing or local portal provider inventory."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_platform."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_platform
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: venue_room
+          role: "Conference room occupancy service"
+          name: "Conference room occupancy service"
+          flow_type: "product"
+          property_unit: "Area-time / m2-h"
+          description: "Record area and reservation window for an externally provided room. Specify HVAC, room energy, water and cleaning included in the provider inventory. Do not add covered venue operations a second time."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_panel."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_panel
+              source_ids:
+                - nsf-peer-panel
+            ranges: []
+        - row_id: panel_water
+          role: "Potable tap water"
+          name: "Potable tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Where venue water is tracked separately, allocate potable panel-related sanitation or drinking supply using targeted meter data or occupancy over a reconciled premises pool."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_panel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_panel
+              source_ids:
+                - ec-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.0045"
+                upper: "0.012"
+                unit: "m³/visit"
+                basis: "Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the panel venue only when that water is separately in scope. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: panel_coffee
+          role: "Prepared brewed coffee"
+          name: "Prepared brewed coffee"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "If the panel buys this beverage alone, meter quantity actually delivered, including attributable spoilage, and match supplier preparation coverage. Other refreshments, packaging or catering items need separate actual exchange rows."
+          amount:
+            expression: "Use delivered litres on the supplier docket or the measured delivered volume, including the portion delivered and subsequently spoiled. For a shared panel use the evidenced meeting share before dividing by eligible decisions."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges:
+              - role: default_estimate
+                lower: "0.12"
+                upper: "0.3"
+                unit: "L/cup"
+                basis: "Provisional delivered volume per nominal 120–300 mL cup of brewed coffee at an in-person panel. Use actual measured serving volume, and separately record additional delivered but unserved brew to obtain total supplied litres. Apply only if coffee is supplied within the declared panel inventory."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: mobility
+    label: "Move and accommodate participants for panel work"
+    inputs:
+      product:
+        - row_id: flight
+          role: "Commercial passenger air transport"
+          name: "Commercial passenger air transport"
+          flow_type: "product"
+          property_unit: "Transport service / passenger-km"
+          description: "Use actual flown segments and passenger counts with aircraft category and travel class if the background model distinguishes them. Include attributable diversions or positioning legs only where part of the modelled trip."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mobility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mobility
+              source_ids:
+                - ec-pef-2021
+                - nsf-peer-panel
+            ranges: []
+        - row_id: rail
+          role: "Passenger railway transport"
+          name: "Passenger railway transport"
+          flow_type: "product"
+          property_unit: "Transport service / passenger-km"
+          description: "Use recorded routes and passengers and link a compatible passenger rail inventory for actual trips."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mobility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mobility
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: road_transit
+          role: "Scheduled bus passenger transport"
+          name: "Scheduled bus passenger transport"
+          flow_type: "product"
+          property_unit: "Transport service / passenger-km"
+          description: "Use actual stop-to-stop routes and passengers, including venue access if attributable. Add separately identified taxi or other modes when used."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mobility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mobility
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: car_trip
+          role: "Passenger car transport"
+          name: "Passenger car transport"
+          flow_type: "product"
+          property_unit: "Transport service / passenger-km"
+          description: "When fuel and vehicle production are already included in a matched passenger transport inventory, record actual route, occupancy and fuel type. Additional legs in a shared route require attribution across purposes."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mobility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mobility
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hotel_room
+          role: "Hotel room accommodation service"
+          name: "Hotel room accommodation service"
+          flow_type: "product"
+          property_unit: "Room-night / room-night"
+          description: "Record actual attributable room-nights by location and booking/occupancy record and match hotel type and covered room functions. Use room-nights rather than reimbursement totals."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mobility."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mobility
+              source_ids:
+                - nsf-peer-panel
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: determine
+    label: "Issue the first authorized decision notice"
+    inputs:
+      product:
+        - row_id: determination_grid
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record workstations used for panel-summary reconciliation, program determination, authorization, required financial risk checking and official notification. Retain evidence for both recommendation and actual decision stages."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - nsf-pappg-2024
+            ranges:
+              - role: default_estimate
+                lower: ".015"
+                upper: ".13"
+                unit: "kWh/h"
+                basis: "Per active device-hour for one adjudication operator station with one display. The screen assumes 15–130 W for the station during checking and release. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: notification_transfer
+          role: "Internet data transmission service"
+          name: "Internet data transmission service"
+          flow_type: "product"
+          property_unit: "Data amount / GB"
+          description: "Include attributable secure notice generation and completed transfer through the notification gate when the connectivity is distinct from the portal provider’s coverage. Retain actual retry traffic without increasing case count."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_platform."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_platform
+              source_ids:
+                - nsf-pappg-2024
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: first_decision
+          role: "First authorized research project grant decision after peer-panel review"
+          name: "First authorized research project grant decision after peer-panel review"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "One traceable first notice after a panel-reviewed full proposal meets the declared authority and decision criteria. Count each proposal and decision key once, irrespective of the number of peer reports or added recipients."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              collection_protocol_id: cp_decision
+              source_ids:
+                - nsf-pappg-2024
+                - nsf-merit-digest-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: stock
+    label: "Account for supporting facilities and durable assets"
+    inputs:
+      product:
+        - row_id: office_grid
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Allocate shared office or owned panel-room electricity after removing direct endpoint meters and externally bundled venue operations. Use the actual occupied/remnant zone and period."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_facility."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - ec-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Attributed residual kWh for common grant-processing workplace energy apportioned by evidenced occupancy or use divided by independently metered parent kWh less all directly assigned kWh on the same meter, boundary and intervals. The divisor must be positive. Preserve unassigned uses and check that every allocation and remainder closes within meter uncertainty before adding separately metered loads."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - ec-pef-2021
+        - row_id: district_heat
+          role: "Purchased district heating"
+          name: "Purchased district heating"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Where purchased, allocate actual compatible thermal meter load by matched conditioned-area time or a demonstrated physical driver. Distinguish an electrically heated room from a purchased heat supply."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_facility."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: laptop_share
+          role: "Laptop computer"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Assign the review share of selected owned or expert endpoint production and end-of-life using logged and reconciled lifetime active hours or reserved hours when dedicated capacity drives replacement. Record the device replacement profile."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_asset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: server_share
+          role: "Rack server"
+          name: "Rack server"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Include material hardware embodied share only for unbundled or self-operated hosting. Use the compatible measured or reserved capacity use over the documented complete service life, separating direct server energy."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_asset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: building_share
+          role: "Office building"
+          name: "Office building"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Include material embodied office/owned panel facility stock supported by floor area, zone occupancy and building service-life records. Do not repeat an already comprehensive external room service."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_asset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_terminal
+          role: "Discarded laptop computer"
+          name: "Discarded laptop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If represented separately, record documented physical retirement mass, destination and treatment share for the applicable laptop asset. Reconcile this with the same asset’s lifetime allocation and supplier treatment boundaries."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_asset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_docket
+    applies_to: "Shared panel and unclosed proposals"
+    rule: "Trace proposal-specific reviewer work, panel slots, supplement tasks and decision checks. Assign panel discussion by documented agenda time and active reviewer duty when these factors explain resource consumption. Spread necessary common orientation, breaks and room reservation across every benefiting agenda item using matched work minutes or a justified service-use key. Include out-of-scope and incomplete cases in applicable shared-pool driver totals and retain their distinct shares."
+    source_ids:
+      - nsf-peer-panel
+      - ec-pef-2021
+  - rule_id: a_review
+    applies_to: "External work and conflicts"
+    rule: "Assign expert reading, comments and portal activity to the actual commissioned case. A replacement review contributes actual work. Where an expert was recused, record the real presence, no participation in discussion, and device or reservation status. Retain attempted preparatory work with its case where incurred. Do not treat headcount times scheduled hours as measured compute or electricity."
+    source_ids:
+      - nsf-pappg-2024
+      - itu-l1410-2024
+  - rule_id: a_mobility
+    applies_to: "Trip, venue and accommodation"
+    rule: "Assign dedicated legs directly to the panel they serve. For a multi-purpose trip or a single visit spanning several panels, distinguish incremental and shared legs using the actual travel purpose, participant duty time and panel activity. First allocate to the visits that caused the itinerary and then to cases using the panel service driver. Record non-panel shares and reconcile traveller distance, room-nights and any real catering to complete records. Compare plausible drivers if shared travel attribution materially changes the result."
+    source_ids:
+      - nsf-peer-panel
+      - ec-pef-2021
+  - rule_id: a_compute
+    applies_to: "Shared networks, premises and platforms"
+    rule: "Isolate the dedicated work first, including separately metered energy. Choose a driver matching the remaining pool. Active endpoint hours can explain local devices, metered job energy or evidenced resource usage can explain portal operation, and matched transmission or access time can explain selected network components. Use occupied area-time only for compatible premises loads. Record site and interval boundaries and check provider inventories for already included venue utilities, hardware, network or hosting components."
+    source_ids:
+      - itu-l1410-2024
+      - ec-pef-2021
+  - rule_id: a_stock
+    applies_to: "Durable asset lifetime"
+    rule: "Reconcile each material laptop, server or premises stock unit across workstreams. Use the eligible case’s driver and the full useful lifetime driver for the equivalent asset. Include observed uses and justified future uses, non-grant duties and an explicit treatment of reserved or idle capacity. Assign the same manufacturing, maintenance and treatment inventories only once. Close actual, forecast and residual asset shares to the complete stock unit with sensitivity to use and replacement."
+    source_ids:
+      - itu-l1410-2024
+      - ec-pef-2021
+  - rule_id: a_results
+    applies_to: "One outcome and other services"
+    rule: "Reviews, minutes and notice copies are constituent outputs of one decision service. Separately account other funding programmes, appeals and large infrastructure reviews. Never allocate shared burdens by award value, reviewer compensation or likelihood of success. Do not apply avoided-research credits for a decline or benefits credits for an award."
+    source_ids:
+      - nsf-pappg-2024
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_decision
+      process_id: "determine"
+      flow_role: "Decision case register"
+      record_type: "case-system event log"
+      raw_fields: "case key, scheme, preliminary intake and eligible full receipt status, parent proposal key when resubmitted, panel summary and conflict checklist, outcome branch, authorization, date, officially delivered notice, status history"
+      collection_method: "Match full submission to signed authorization and electronic dispatch or in-scope delivery. Collapse copies and retries by case key. Keep incomplete and excluded cases in the separate register."
+      unit: "item"
+      frequency: "Each decision"
+      temporal_coverage: "full receipt through first official notice"
+      site_scope: "funder records and applicant-side acknowledgment only if required"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "traceable event chain and redacted clearance"
+    - protocol_id: cp_power
+      process_id: "intake"
+      flow_role: "Intake, expert and decision endpoint energy"
+      record_type: "meter and duty records"
+      raw_fields: "site, device model and supply, measurement interval, specific active mode, standby or idle, case/stage tag, driver used, external venue/hosting coverage"
+      collection_method: "Use plug or circuit meter readings for traced activities, or logged device mode hours and measured representative power when meter isolation is absent. Reconcile direct intervals before matching the shared meter."
+      unit: "kWh"
+      frequency: "Case activity or sampling interval"
+      temporal_coverage: "active case preparation through notification, including redone work"
+      site_scope: "agency, reviewers and panel endpoint locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration, meter scope and tagged session logs"
+    - protocol_id: cp_platform
+      process_id: "intake"
+      flow_role: "Digital application, file storage and transmission"
+      record_type: "provider usage reports and system events"
+      raw_fields: "provider coverage, data centre and network region, case job tags, compute and storage unit, traffic segment, resource time, redundant or failed operations, platform share"
+      collection_method: "Bind compute and storage events and measured network traffic to case stages and the same provider interval. Retain copies and retries and reconcile the shared provider pool. If only a provider-wide total is available, use a justified physical activity driver matched to it."
+      unit: "vCPU-h, GB-h, GB"
+      frequency: "Per case stage and bill or meter period"
+      temporal_coverage: "actual handling to notification"
+      site_scope: "funder or partner locations and service providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "usage and region record with reliable boundary declaration"
+    - protocol_id: cp_material
+      process_id: "assessment"
+      flow_role: "Review materials and disposal"
+      record_type: "stock, procurement and waste records"
+      raw_fields: "printing unit, rendered copies, replacement and spoilage, toner issue and return, materials used, coffee delivered, waste mass and treatment contractor"
+      collection_method: "Use actual weights and purchased amounts assigned to the event. Confirm materials left unused and actual regional waste treatment. Derive weights from declared paper format and grammage only with evidence."
+      unit: "kg, L"
+      frequency: "Per job, delivery and waste collection"
+      temporal_coverage: "case preparation or meeting through first notice"
+      site_scope: "reviewer print sites, panel venue and treatment provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "stock balance, print job or measured waste receipts"
+    - protocol_id: cp_panel
+      process_id: "panel"
+      flow_role: "Panel agenda and venue service"
+      record_type: "docket, attendance and venue records"
+      raw_fields: "focused agenda minutes by case, common and standby intervals, attendance and recusal, online session timestamps, reserved room size, venue bundled components, tap water submeter or share"
+      collection_method: "Reconcilable duty/event log traces actual discussion, cancellations and support. Use platform and facility evidence to map to provider units. For a shared reservation, sum the compatible driver for every benefited use in the same pool, including out-of-scope, incomplete and zero-output cases. Use that positive total as the resource denominator. Case eligibility applies only to the decision count."
+      unit: "participant-h, m2-h, m3"
+      frequency: "Each panel and use window"
+      temporal_coverage: "testing and panel preparation through actual deliberation and summary"
+      site_scope: "all physical rooms and remote sessions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "reconciled agenda and attendance plus provider scope"
+    - protocol_id: cp_mobility
+      process_id: "mobility"
+      flow_role: "Travel legs and lodging"
+      record_type: "itinerary, receipt and staff records"
+      raw_fields: "panel and trip identifiers, segments, mode, class, occupancy, routed distance, purpose, hotel city and booked/occupied nights, cancellations and evidence of travel actually taken"
+      collection_method: "Collect actual itineraries and compare with receipts and attendance. Match routes or supplier transport data and separate non-panel purposes. Record city and room-nights and match background lodging boundary. Separate inactivity from travel physically taken."
+      unit: "passenger-km, room-night"
+      frequency: "Per participant and itinerary"
+      temporal_coverage: "all attributable panel and required clarification legs including return"
+      site_scope: "all facilities and mobility routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "bookings, completed itinerary and share reconciliation"
+    - protocol_id: cp_facility
+      process_id: "stock"
+      flow_role: "Shared premises resources"
+      record_type: "utility and occupancy records"
+      raw_fields: "meter and zone, date, utility numerator, loads removed or already covered, occupied area-time or actual supported alternative, room reservation, other users and uses"
+      collection_method: "Subdivide individually tracked loads and then share residual premises resources using proven drivers from the matching utility and interval. Preserve thermal and electric pools separately."
+      unit: "kWh, MJ, m3"
+      frequency: "Meter period and actual occupation"
+      temporal_coverage: "case, reservations and matched billing"
+      site_scope: "agency and external premises with disaggregated resources"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "zone and meter mapping, load ledger and invoice"
+    - protocol_id: cp_asset
+      process_id: "stock"
+      flow_role: "Device and premises stock shares"
+      record_type: "register, use logs and treatment records"
+      raw_fields: "asset identifier and class, floor area if applicable, manufacture and treatment coverage, study-use amount, other historic and expected lifetime use, idle or reserved treatment, repair/retirement records, financed stock scope"
+      collection_method: "Reconcile each stock class to a complete useful life and actual or prospectively justified case share. Check active versus reserved denominators and avoid adding a hardware or end-of-life share already included in a service package."
+      unit: "item, m2, kg, h"
+      frequency: "Asset and case ledger update"
+      temporal_coverage: "actual and expected full useful life"
+      site_scope: "owned assets or proven disaggregated supplier sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset records, utilization and documented residual balance"
+  calculation_rules:
+    - id: closed_cases
+      applies_to: "all inventory rows"
+      rule: "Use the positive count of closed eligible and notified case keys. Divide sum of their directly attributed and reconciled shared activities by the count. A single case uses one. Case work spanning reporting periods remains attached to the underlying case key so that its effort and output close together."
+      inputs:
+        - cp_decision
+        - cp_power
+        - cp_platform
+        - cp_material
+        - cp_panel
+        - cp_mobility
+        - cp_facility
+        - cp_asset
+      output: "physical exchange per decision"
+      source_ids:
+        - nsf-pappg-2024
+        - ec-pef-2021
+    - id: docket_share
+      applies_to: "shared paneled work or assets"
+      rule: "Subtract direct case assignments from the same pool. Allocate each residual resource by multiplying its remaining nonnegative quantity by the case driver divided by the full positive compatible driver over all uses. For venue or trip pools, reconcile panel share first and case share second. Residual and included assignments must sum to the parent pool."
+      inputs:
+        - cp_panel
+        - cp_mobility
+        - cp_power
+        - cp_facility
+      output: "case-assigned resource quantity"
+      source_ids:
+        - ec-pef-2021
+    - id: transport_activity
+      applies_to: "commercial passenger travel"
+      rule: "Sum documented passenger distance by mode, occupancy scope and journey segment. Attribute a shared vehicle or trip once using its compatible provider unit. Do not divide a provider passenger-distance record again by occupancy. Separate accommodation by actual room-night and basis."
+      inputs:
+        - cp_mobility
+      output: "case passenger-km and room-nights"
+      source_ids:
+        - ec-pef-2021
+    - id: lifetime_stock
+      applies_to: "laptop_share, server_share, building_share"
+      rule: "Multiply tagged stock amount by the case lifetime driver share. Complement it with other observed uses, supported future use and an explicit residual. A lifetime denominator remains positive and consistent with each asset’s active or reserved basis. Updating a forecast never charges the original stock a second time."
+      inputs:
+        - cp_asset
+      output: "assigned stock-equivalent exchange"
+      source_ids:
+        - itu-l1410-2024
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: q_case
+      applies_to: "Case identity and timing"
+      requirement: "Retain redacted formal status and case-stage codes, physical consumption windows and shared effort assignment. Record reopened, abandoned and resubmitted keys and disposal of their attributable ledger shares."
+      evidence: "Decision audit and panel register"
+    - id: q_physical
+      applies_to: "Physical evidence"
+      requirement: "Use actual operating sources with technology, geography, scope, date and declared numerator units. Test material assumptions on route, attendance, provider scope, allocation and asset life. Financial totals or reviewer headcounts are supporting descriptors only."
+      evidence: "Meter calibration, provider boundaries, uncertainty record"
+validation_rules:
+  - rule_id: v_complete_case
+    applies_to: "Output recognition"
+    rule: "Reject a decision count without unique full-proposal identity, recorded qualifying panel review, authorized disposition and observed first-notice transmission. A draft or pending recommendation, compliance return, withdrawal and appeal decision fail the qualifying gate. Preserve their physical efforts in attributable ledgers or a separate scope."
+    source_ids:
+      - nsf-pappg-2024
+  - rule_id: v_scope_and_mode
+    applies_to: "Coverage and mix"
+    rule: "Require evidence of actual travel, rooms and connectivity per mode and declare their included providers and stage coverage. For hybrid or partly rescheduled panels, tag each participant session and agenda interval as on-site or remote. Report venue occupation and attributable itinerary or accommodation separately from remote endpoint, platform and network use. Assign shared reservations once using the physical drivers of the matched resource pool. Virtual session attendance alone is insufficient for a claim of zero travel. Reject funded-only normalizations that pool all cases without consistent and disclosed attribution."
+    source_ids:
+      - nsf-peer-panel
+      - nsf-merit-digest-2024
+      - ec-pef-2021
+  - rule_id: v_bounded_shares
+    applies_to: "Calculation control"
+    rule: "Reject negative or nonfinite quantities, zero used denominators, unsupported pooling, and cumulative asset or shared resource allocation beyond the measured or evidenced parent total. Check that actual versus forecast use, direct and shared services, and packaged provider overlap are reconciled."
+    source_ids:
+      - itu-l1410-2024
+      - ec-pef-2021
+  - rule_id: v_evidence_and_secrecy
+    applies_to: "Data gaps and confidentiality"
+    rule: "Require evidence for absence when reporting zero. Leave a material supplier or primary-data gap visibly unresolved and withhold an inventory completeness claim. Release only aggregate or redacted audit data. Keep unpublished proposals, confidential comments and personally identifiable applicant or reviewer information out of the inventory."
+    source_ids:
+      - nsf-pappg-2024
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for this administrative decision service"
+  downstream_use: "Represent the environmental inventory of producing an official research grant decision where process coverage and review mode match."
+  allowed_use: "Compare or use a disclosed matched outcome and panel mode to represent funder administrative work. For any combined use, retain observed outcome and route mix."
+  excluded_use: "Do not proxy the funded research, staff payment, amount awarded, industrial project outcomes or subsequent monitoring."
+  required_metadata: "Declare reference qualifiers, decision ledger, facility and reviewer coverage, platform boundaries, commissioned scope and upstream datasets."
+  required_quality_disclosure: "Disclose transaction mode, phase and outcome split, approval-record scope, direct and shared resource completeness, estimates and exclusions."
+  update_trigger: "Update on changes to delegated authority, panel route, filing systems, facilities, travel practice, decision scope, allocation or supplier boundary."
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, §91114 and Division 81](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Government research funding administration and distinction from research performance"
+  - id: "nsf-pappg-2024"
+    type: "official_guidance"
+    reference: "[NSF Proposal & Award Policies & Procedures Guide 24-1, Chapters III and IV](https://nsf-gov-resources.nsf.gov/files/nsf24_1.pdf?VersionId=m8jaLa_6ShoF6gQzkyYeMXFMImHgl5jl)"
+    used_for: "Receipt and eligibility, reviewer and panel route, recommendation, decision authority and first notification"
+  - id: "nsf-merit-digest-2024"
+    type: "official_guidance"
+    reference: "[NSF Merit Review Process FY 2023 Merit Review Digest, 2024, About This Report, I and III.A Table 4](https://nsf-gov-resources.nsf.gov/files/FY-2023-MeritReviewDigest.pdf)"
+    used_for: "Actual competitive decisions and peer review methods, including reported panel-based routes"
+  - id: "nsf-peer-panel"
+    type: "official_guidance"
+    reference: "[NSF Volunteer as an NSF Reviewer, What does a reviewer do?](https://www.nsf.gov/funding/merit-review/volunteer)"
+    used_for: "Distinction between panel and ad hoc review, and distinct in-person and virtual routes"
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "[ITU-T L.1410, November 2024, §§7.1.5, 7.2.3.5.2 and 7.3.3.9](https://www.itu.int/rec/T-REC-L.1410-202411-I/en)"
+    used_for: "ICT equipment lifetime, provider boundaries and physical service allocation"
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I §§4.4.3, 4.4.4 and 4.5, corrected 23 May 2022](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230)"
+    used_for: "General transport, infrastructure significance and physical allocation principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f3ae3987a8cfb207527c01502afdcb8388312e73bea0512f32ad2705f28e79c7"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5699"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5699
+          line: 59
+          column: 1
+        end:
+          offset: 10109
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A full proposal received by the public funder for a competitive research project grant under an identified solicitation. Existing portal, templates and resources can have allocated burdens. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Public research funding administration for proposal assessment and initial decision. Explicitly separate administration from laboratory, engineering or other actual R&D. |\n| recursive_input_rule | For a fresh formal application after substantial revision, link only attributable reused work and present work. Prior decision or appeal burdens remain with the original case. Document and assign any review asset or service share once. |\n| upstream_dataset_requirement | Link equivalent market inventories for regional power, venue services, transport, accommodation, digital services, materials, asset production and actual treatment. Resolve supplier coverage before adding overlapping operations. |\n| disclosure | Declare review mode, certified procedural milestones, notification gate, scope of agency and external work, facilities, travel, hosting, record cutoff and gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_receipt_gate | Case window | Include compliance screening, reviewer selection and conflict handling, external reading and report writing, panel deliberation and summary, programme approval or decline, required pre-award administrative and risk checks, notice transmission and necessary handling or retention up to initial notification. Capture reruns, substitute reviews and failed transmission within that window. | nsf-pappg-2024 |\n| b_funder_service | Scope and participants | Include funder staff, actual service providers and convened experts, even if experts are unpaid or perform work at their home institutions. Include only decision-induced travel, accommodation, venue use, ICT and administrative materials. Applicant proposal drafting and unrelated institutional activity are outside the service. Add only case-required applicant attendance or clarification activity performed for the funder’s decision. | nsf-pappg-2024, nsf-peer-panel |\n| b_output_gate | Decision state | A substantive programme decline or an adverse pre-award decision is a countable result after the declared panel process if authorized and notified. A recommendation, a return without merit review, a withdrawal, a postponement and an uncommunicated disposition are distinct status records. Exclude appeal, later administration and actual grant-funded project operations. Keep the award amount as optional metadata. | nsf-pappg-2024, nsf-merit-digest-2024 |\n| b_open_excluded | Screened, interrupted and renewed submissions | Keep preliminary screens, incomplete submissions and returns without merit review as separate intake records with zero eligible decision items. Retain withdrawal and cancelled-panel work under the actual case, including preparation, travel already taken, failed reviews or abandoned review sessions. Close withdrawn or definitively cancelled cases in a separate zero-output ledger. Keep suspended cases open, with their accrued work attached to the same key for possible later completion. Do not divide any of these separate or open amounts by the eligible decisions of another case cohort or period. A resubmission receives a new decision key only if the authority records a new formal full submission, conducts a qualifying new panel review and issues a first authorized notification under the new key. Corrections to the same case and resending its notice do not count again. Link genuinely reused review material once and retain its original effort under the original case. | nsf-pappg-2024 |\n| b_actual | Physical completeness | Screen each physical exchange for on-premises and remote operations, including regional utilities, travel, lodging, outsourced room services, printing, network, platform capacity, hardware, cooling, direct combustion, refrigerants and wastes. Add each material missing row by its exact type and route. Inventory direct emissions only for foreground activities outside included background services. If the model omits a material or supplier stage, record the gap and avoid claiming full coverage. | itu-l1410-2024, ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 8
+              column: 1
+            end:
+              offset: 313
+              line: 8
+              column: 67
+          text: "# Public research grant peer-panel assessment and funding decision"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5699
+              line: 59
+              column: 1
+            end:
+              offset: 5720
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37777"
+      family: "allocation"
+      span:
+        start:
+          offset: 37777
+          line: 645
+          column: 1
+        end:
+          offset: 41170
+          line: 656
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_docket | Shared panel and unclosed proposals | Trace proposal-specific reviewer work, panel slots, supplement tasks and decision checks. Assign panel discussion by documented agenda time and active reviewer duty when these factors explain resource consumption. Spread necessary common orientation, breaks and room reservation across every benefiting agenda item using matched work minutes or a justified service-use key. Include out-of-scope and incomplete cases in applicable shared-pool driver totals and retain their distinct shares. | nsf-peer-panel, ec-pef-2021 |\n| a_review | External work and conflicts | Assign expert reading, comments and portal activity to the actual commissioned case. A replacement review contributes actual work. Where an expert was recused, record the real presence, no participation in discussion, and device or reservation status. Retain attempted preparatory work with its case where incurred. Do not treat headcount times scheduled hours as measured compute or electricity. | nsf-pappg-2024, itu-l1410-2024 |\n| a_mobility | Trip, venue and accommodation | Assign dedicated legs directly to the panel they serve. For a multi-purpose trip or a single visit spanning several panels, distinguish incremental and shared legs using the actual travel purpose, participant duty time and panel activity. First allocate to the visits that caused the itinerary and then to cases using the panel service driver. Record non-panel shares and reconcile traveller distance, room-nights and any real catering to complete records. Compare plausible drivers if shared travel attribution materially changes the result. | nsf-peer-panel, ec-pef-2021 |\n| a_compute | Shared networks, premises and platforms | Isolate the dedicated work first, including separately metered energy. Choose a driver matching the remaining pool. Active endpoint hours can explain local devices, metered job energy or evidenced resource usage can explain portal operation, and matched transmission or access time can explain selected network components. Use occupied area-time only for compatible premises loads. Record site and interval boundaries and check provider inventories for already included venue utilities, hardware, network or hosting components. | itu-l1410-2024, ec-pef-2021 |\n| a_stock | Durable asset lifetime | Reconcile each material laptop, server or premises stock unit across workstreams. Use the eligible case’s driver and the full useful lifetime driver for the equivalent asset. Include observed uses and justified future uses, non-grant duties and an explicit treatment of reserved or idle capacity. Assign the same manufacturing, maintenance and treatment inventories only once. Close actual, forecast and residual asset shares to the complete stock unit with sensitivity to use and replacement. | itu-l1410-2024, ec-pef-2021 |\n| a_results | One outcome and other services | Reviews, minutes and notice copies are constituent outputs of one decision service. Separately account other funding programmes, appeals and large infrastructure reviews. Never allocate shared burdens by award value, reviewer compensation or likelihood of success. Do not apply avoided-research credits for a decline or benefits credits for an award. | nsf-pappg-2024, ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 8
+              column: 1
+            end:
+              offset: 313
+              line: 8
+              column: 67
+          text: "# Public research grant peer-panel assessment and funding decision"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37777
+              line: 645
+              column: 1
+            end:
+              offset: 37817
+              line: 645
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_50344"
+      family: "validation"
+      span:
+        start:
+          offset: 50344
+          line: 687
+          column: 1
+        end:
+          offset: 52380
+          line: 696
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_complete_case | Output recognition | Reject a decision count without unique full-proposal identity, recorded qualifying panel review, authorized disposition and observed first-notice transmission. A draft or pending recommendation, compliance return, withdrawal and appeal decision fail the qualifying gate. Preserve their physical efforts in attributable ledgers or a separate scope. | nsf-pappg-2024 |\n| v_scope_and_mode | Coverage and mix | Require evidence of actual travel, rooms and connectivity per mode and declare their included providers and stage coverage. For hybrid or partly rescheduled panels, tag each participant session and agenda interval as on-site or remote. Report venue occupation and attributable itinerary or accommodation separately from remote endpoint, platform and network use. Assign shared reservations once using the physical drivers of the matched resource pool. Virtual session attendance alone is insufficient for a claim of zero travel. Reject funded-only normalizations that pool all cases without consistent and disclosed attribution. | nsf-peer-panel, nsf-merit-digest-2024, ec-pef-2021 |\n| v_bounded_shares | Calculation control | Reject negative or nonfinite quantities, zero used denominators, unsupported pooling, and cumulative asset or shared resource allocation beyond the measured or evidenced parent total. Check that actual versus forecast use, direct and shared services, and packaged provider overlap are reconciled. | itu-l1410-2024, ec-pef-2021 |\n| v_evidence_and_secrecy | Data gaps and confidentiality | Require evidence for absence when reporting zero. Leave a material supplier or primary-data gap visibly unresolved and withhold an inventory completeness claim. Release only aggregate or redacted audit data. Keep unpublished proposals, confidential comments and personally identifiable applicant or reviewer information out of the inventory. | nsf-pappg-2024, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 8
+              column: 1
+            end:
+              offset: 313
+              line: 8
+              column: 67
+          text: "# Public research grant peer-panel assessment and funding decision"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 50344
+              line: 687
+              column: 1
+            end:
+              offset: 50366
+              line: 687
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_receipt_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_5699"
+      source_span:
+        start:
+          offset: 7033
+          line: 74
+          column: 1
+        end:
+          offset: 7470
+          line: 74
+          column: 438
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_funder_service"
+      identity_kind: "explicit"
+      unit_id: "normative_5699"
+      source_span:
+        start:
+          offset: 7471
+          line: 75
+          column: 1
+        end:
+          offset: 7986
+          line: 75
+          column: 516
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_output_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_5699"
+      source_span:
+        start:
+          offset: 7987
+          line: 76
+          column: 1
+        end:
+          offset: 8477
+          line: 76
+          column: 491
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_open_excluded"
+      identity_kind: "explicit"
+      unit_id: "normative_5699"
+      source_span:
+        start:
+          offset: 8478
+          line: 77
+          column: 1
+        end:
+          offset: 9542
+          line: 77
+          column: 1065
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_actual"
+      identity_kind: "explicit"
+      unit_id: "normative_5699"
+      source_span:
+        start:
+          offset: 9543
+          line: 78
+          column: 1
+        end:
+          offset: 10107
+          line: 78
+          column: 565
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_docket"
+      identity_kind: "explicit"
+      unit_id: "normative_37777"
+      source_span:
+        start:
+          offset: 37890
+          line: 649
+          column: 1
+        end:
+          offset: 38462
+          line: 649
+          column: 573
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_review"
+      identity_kind: "explicit"
+      unit_id: "normative_37777"
+      source_span:
+        start:
+          offset: 38463
+          line: 650
+          column: 1
+        end:
+          offset: 38937
+          line: 650
+          column: 475
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_mobility"
+      identity_kind: "explicit"
+      unit_id: "normative_37777"
+      source_span:
+        start:
+          offset: 38938
+          line: 651
+          column: 1
+        end:
+          offset: 39559
+          line: 651
+          column: 622
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_compute"
+      identity_kind: "explicit"
+      unit_id: "normative_37777"
+      source_span:
+        start:
+          offset: 39560
+          line: 652
+          column: 1
+        end:
+          offset: 40175
+          line: 652
+          column: 616
+    - pointer: "/allocation_rules/4"
+      rule_id: "a_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_37777"
+      source_span:
+        start:
+          offset: 40176
+          line: 653
+          column: 1
+        end:
+          offset: 40738
+          line: 653
+          column: 563
+    - pointer: "/allocation_rules/5"
+      rule_id: "a_results"
+      identity_kind: "explicit"
+      unit_id: "normative_37777"
+      source_span:
+        start:
+          offset: 40739
+          line: 654
+          column: 1
+        end:
+          offset: 41168
+          line: 654
+          column: 430
+    - pointer: "/validation_rules/0"
+      rule_id: "v_complete_case"
+      identity_kind: "explicit"
+      unit_id: "normative_50344"
+      source_span:
+        start:
+          offset: 50439
+          line: 691
+          column: 1
+        end:
+          offset: 50846
+          line: 691
+          column: 408
+    - pointer: "/validation_rules/1"
+      rule_id: "v_scope_and_mode"
+      identity_kind: "explicit"
+      unit_id: "normative_50344"
+      source_span:
+        start:
+          offset: 50847
+          line: 692
+          column: 1
+        end:
+          offset: 51570
+          line: 692
+          column: 724
+    - pointer: "/validation_rules/2"
+      rule_id: "v_bounded_shares"
+      identity_kind: "explicit"
+      unit_id: "normative_50344"
+      source_span:
+        start:
+          offset: 51571
+          line: 693
+          column: 1
+        end:
+          offset: 51942
+          line: 693
+          column: 372
+    - pointer: "/validation_rules/3"
+      rule_id: "v_evidence_and_secrecy"
+      identity_kind: "explicit"
+      unit_id: "normative_50344"
+      source_span:
+        start:
+          offset: 51943
+          line: 694
+          column: 1
+        end:
+          offset: 52378
+          line: 694
+          column: 436
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5699"
+      source_span:
+        start:
+          offset: 5699
+          line: 59
+          column: 1
+        end:
+          offset: 5720
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5699"
+      source_span:
+        start:
+          offset: 5748
+          line: 63
+          column: 1
+        end:
+          offset: 6960
+          line: 70
+          column: 178
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37777"
+      source_span:
+        start:
+          offset: 37777
+          line: 645
+          column: 1
+        end:
+          offset: 37817
+          line: 645
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_50344"
+      source_span:
+        start:
+          offset: 50344
+          line: 687
+          column: 1
+        end:
+          offset: 50366
+          line: 687
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f3ae3987a8cfb207527c01502afdcb8388312e73bea0512f32ad2705f28e79c7"
+  generated_content_sha256: "sha256:c8b37e07683a4c25204326dc3838bb0baddae49ec75b070096225df00cb48c07"

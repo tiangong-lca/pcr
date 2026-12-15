@@ -1,37 +1,58 @@
 schema_version: 1
-id: pcr.metal-products-machinery-and-equipment.special-purpose-machinery.revolvers-pistols-other-firearms-and-similar-devices-other-arms
+id: "pcr.metal-products-machinery-and-equipment.special-purpose-machinery.revolvers-pistols-other-firearms-and-similar-devices-other-arms"
 title:
-  en-US: "Revolvers, pistols, other firearms and similar devices; other arms"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Factory-gate environmental inventory for finished firearms and other arms"
+  zh-CN: "枪械及其他武器成品出厂环境清单"
+version: "0.1.0"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "metal-products-machinery-and-equipment"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "44730"
     title: "Revolvers, pistols, other firearms and similar devices; other arms"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  semantic_boundary_decision: "A single externally classified family of new own-account finished goods at one plant, with first-release net mass and a reconciled period inventory. The production mix requires a stock bridge, work-in-progress carryover and separation from invoiced sales and outside processing. The shared two-class proxy cannot supply this denominator or the specific at-plant product flow."
+  evidence_limitations:
+    - "Classification, delivery state and first-release weights require matching producer records for every lot."
+    - "The flow identities do not establish actual use, provider technology, disposal routes or rates."
+  unresolved_quantity_ranges:
+    - "site_power (MJ, cp_power) — Reconcile metered demand, shared loads and carryover per released kg."
+    - "tap_supply (kg, cp_water) — Match incoming volumes and density records to period releases."
+    - "liquid_transfer (m3, cp_water) — Check effluent volume at handoff against receiver records and the site water balance."
+    - "air_water (kg, cp_water) — Reconcile vapour mass with measured streams, storage and other water losses."
+    - "board_in (kg, cp_pack) — Reconcile board receipts, returns and stocks with tare applied to released lots including unsold stock and on-site losses."
+    - "film_in (kg, cp_pack) — Measure film consumption, remaining stock and packing losses against released mass."
+    - "board_waste (kg, cp_pack) — Combine transfer weights and waste stock changes for the same period."
+    - "film_waste (kg, cp_pack) — Verify segregated film transfers and stock changes against the film ledger."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+updated_at_utc: "2026-12-14T17:01:14.835Z"

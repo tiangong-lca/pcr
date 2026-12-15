@@ -1,0 +1,220 @@
+{
+  "code": "92530",
+  "files": {
+    "manifest.yaml": "c48a7651efd721bad8e20712dd5d2e70e09119c6eac326cc0517166a0c85d26a",
+    "pcr.en-US.md": "06bb5228de5a0cb50d38da0f0e8f6fb3279d335c7d3b87b3fc49aa8074fd4b36",
+    "pcr.zh-CN.md": "8b32f80fd1931755b8a78f97750413a8c1eb7aacfd562b5442683c3bb6d68c5c",
+    "structured.yaml": "ee7ff5aa5368c227b5bce72c1cad7ee15d14c5be9675daa36db6b35f049f9c52"
+  },
+  "exchanges": [
+    {
+      "process": "msc_delivery",
+      "row": "delivered_digital_education_msc",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "msc_path_trace",
+      "baseline_name": "Delivered MSc Digital Education pathway",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Delivered MSc Digital Education pathway",
+      "verify_with": "Approved pathway and module descriptions, attendance and assessment delivery records"
+    },
+    {
+      "process": "educator_content",
+      "row": "educator_endpoint_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "educator_use_observations",
+      "baseline_name": "Electricity supplied to an educator endpoint",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity supplied to an educator endpoint",
+      "verify_with": "Staff activity event keys, calendar or platform record, power measurement, room account and asset tag",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Portable video and preparation device band. Meter desktop setups separately, including additional screens where applicable.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0.008",
+            "upper": "0.15",
+            "unit": "kWh/device-hour",
+            "basis": "one measured active wall-powered hour of a standalone educator laptop without a separate screen during observed recording, video instruction or supervision, using a provisional 8–150 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "educator_content",
+      "row": "institution_teaching_space_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "educator_use_observations",
+      "baseline_name": "Grid electricity for an institutional teaching workspace",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for an institutional teaching workspace",
+      "verify_with": "Staff activity event keys, calendar or platform record, power measurement, room account and asset tag",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The denominator is the reconciled institutional room residual after removing endpoints.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "the programme share of a matched teaching-room circuit after separately reported educator devices are removed divided by the independently metered room-circuit load net of its nonoverlapping device submeter loads for the same operating intervals. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "learner_endpoint",
+      "row": "learner_study_device_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "learner_endpoint_observations",
+      "baseline_name": "Electricity supplied to a learner study device",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity supplied to a learner study device",
+      "verify_with": "De-identified activity log, actual energy observation, device usage strata, available meter or measured demand",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Broad laptop mains draw screen covers asynchronous use and video participation. Separate desktop, household charging and inactive states.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0.005",
+            "upper": "0.12",
+            "unit": "kWh/device-hour",
+            "basis": "one measured active wall-powered hour of a standalone portable laptop or Chromebook-class endpoint during actual online or offline programme study, using a provisional 5–120 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "platform_operations",
+      "row": "education_hosting_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "platform_scope_readings",
+      "baseline_name": "Electricity supplied to educational hosting",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity supplied to educational hosting",
+      "verify_with": "Actual host/operated data centre or network record and programme telemetry with declared privacy-preserving scope",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Checks hosting before attribution. Remote and external loads require separately checked scope and denominator.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "electricity attributable to Digital Education workload in a recorded provider host pool divided by positive independently metered electricity in the same provider host pool after deducting independently supplied operations. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "platform_operations",
+      "row": "education_network_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "platform_scope_readings",
+      "baseline_name": "Electricity supplied to an access network serving the programme",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity supplied to an access network serving the programme",
+      "verify_with": "Actual host/operated data centre or network record and programme telemetry with declared privacy-preserving scope",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Access-network segments, physical traffic driver and service provider electricity coverage are unresolved. Generic kWh/GB would mix home access with network equipment and hosted transfer. Join actual transfer timing to site/segment-specific provider kWh and traffic or airtime in each independently measured segment; confirm router, transmission and hosting boundaries, include documented idle and sum separately adopted segments."
+      }
+    },
+    {
+      "process": "approved_project_travel",
+      "row": "required_dissertation_rail_transport",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger transport / pkm",
+      "collection": "verified_journey_legs",
+      "baseline_name": "Rail passenger transport for a necessary dissertation activity",
+      "searched": true,
+      "status": "open",
+      "screen": "rail",
+      "reason": "Freight transport has a mass-distance reference. Verify passenger-km, passenger mode, route mix and service inclusions.",
+      "scope": "Rail passenger transport for a necessary dissertation activity",
+      "verify_with": "Actual travel observation and approved course or dissertation activity",
+      "screened_identity": "8accca29-beb0-466e-af46-363909d1d344@01.01.002"
+    },
+    {
+      "process": "digital_capital",
+      "row": "laptop_for_digital_education",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "digital_asset_lives",
+      "baseline_name": "Laptop used for the programme",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Laptop used for the programme",
+      "verify_with": "Asset inventory and retirement records, actual device use and contractual coverage",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000"
+    }
+  ]
+}

@@ -1,10 +1,893 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "92590"
-  title: "Other tertiary education services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.education-services.other-tertiary-education-services"
+  classification_refs: "Restricted subset of other tertiary education services. For use under CPC 3.0 require a competent statistical authority's written determination of 92590 for the specific external teaching supply, including its distinction from the level-specific subclasses. Otherwise withhold the classified result."
+  covered_products: "A separately commissioned common block of credit-bearing classroom teaching serving both ISCED 7 and 8 degree pathways."
+  excluded_products: "Programme provision, individual enrolments, single-level delivery, short cycles, non-degree training, research supervision, standalone tests, student exchanges, administration, remote teaching, laboratory and field activities."
+  representative_product: "A jointly attended classroom seminar delivered by a university centre for students pursuing degrees at their home institutions."
+  production_route: "Prepare common material, set up the room, teach and give formative feedback, close the register, clear the room and reconcile site use."
+  market_state: "Completed classroom delivery accepted by the commissioning party, before separate examinations and degree decisions."
+functional_unit:
+  what: "In-person instruction of one combined master's and doctoral class under one teaching obligation."
+  how_much: "One elapsed hour of verified joint instruction for the class."
+  how_well: "Verify the common outcomes, eligible instructor, approved degree links, teaching log, attendance from both pathways and acceptance against the agreed syllabus. Keep class size, group mix, language and delivery format visible."
+  how_long_or_cycle: "One closed run from attributable preparation through site close-out and acceptance. Normalize over its verified joint teaching hours."
+  reference_flow_link: "shared_instruction"
+system_boundary:
+  rules:
+    - rule_id: decision
+      applies_to: "Classification"
+      rule: "Require the competent statistical authority’s written determination of CPC 3.0 92590 for this exact independent teaching supply. Verify issuer, date, version, description and reasons distinguishing it from 92520, 92530 and 92540. Also check short cycles, other training and support. Apply same-level specificity and essential character where relevant. Unknown level, mixed attendance and code order cannot justify the residual. Refer conflicts for review."
+      source_ids:
+        - cpc3
+        - other
+    - rule_id: supply
+      applies_to: "Educational function"
+      rule: "Match the commission and acceptance to an independent non-awarding provider, common syllabus, approved credit pathways at both levels and eligible registrations. Require evidence of teaching. A test, an exchange arrangement or room hire alone fails. Before delivery, home universities must confirm both credit pathways for the same in-person class, covering master’s and doctoral programmes (ISCED 7 and 8). Exclude two independently delivered courses."
+      source_ids:
+        - centre
+        - study
+        - masters
+        - doctoral
+        - stats
+    - rule_id: operations
+      applies_to: "Provider"
+      rule: "Include attributable planning, room preparation, lighting, ventilation, heating, teaching equipment, printing, sanitation, in-class feedback, attendance administration, cleanup and transfer of wastes. Retain actual standby, interruptions, cancellations and repeat work within the run. Record each additional exchange separately under cp_extra with identity, property, native unit, amount, direction and evidence. Document absence and keep missing measurements open."
+      source_ids:
+        - campus
+        - green
+        - ilcd
+    - rule_id: route
+      applies_to: "Site profile"
+      rule: "Use a grid-supplied, district-heated teaching site with municipal water and sewer. Exclude on-site generation, boilers and direct discharge. Separate independent examinations, fieldwork, other courses, research and degree administration from both time and burdens. Reject inseparable out-of-scope delivery."
+      source_ids:
+        - masters
+        - doctoral
+        - campus
+        - ilcd
+boundary_abstraction:
+  declared_starting_condition: "A confirmed common teaching brief, approved pathways and an existing serviced classroom are available to the provider."
+  starting_condition_role: "Start with run-specific preparation, including attributable use of offices and digital systems. Exclude development of the home degrees."
+  product_classification_scope: "The centre supplies common instruction. Identify the product independently of the home programme, its level and the number of course codes."
+  recursive_input_rule: "Consolidate internal bookings, printing and room services. Disaggregate internal supply before linking external purchases. Never add the same utility through both a room package and a meter."
+  upstream_dataset_requirement: "Link delivered utilities, materials and purchased services once at compatible gates. Link waste and effluent treatment once beyond transfer. Record upstream geography, technology, period and cut-offs separately."
+  disclosure: "Report a provider operations inventory with a site and period. Screen travel, accommodation, capital equipment and building construction separately and disclose their exclusion and likely effect before use in a wider model."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Shared in-person classroom instruction for master's and doctoral programmes"
+    uuid: ""
+  flow_property_ref:
+    uuid: "8f403f24-ce42-5081-a667-f8af0b830254"
+  unit_group_ref:
+    uuid: "6a7100d5-6bfe-5fc4-90ca-ff048fe9cf4e"
+  reference_unit: "h"
+  required_qualifiers:
+    - "Provider and commission"
+    - "degree approvals and levels"
+    - "coding decision and scope"
+    - "run and event keys"
+    - site
+    - "dates and time zone"
+    - room
+    - "class size and mix"
+    - "teaching format and language"
+    - outcomes
+    - "instructor eligibility"
+    - "actual common minutes and interruptions"
+    - acceptance
+    - "utility systems"
+    - allocation
+    - "excluded stages and waste routes"
+reference_flows:
+  []
+measurement_rules:
+  - id: clock
+    applies_to: "Joint delivery"
+    required_property_ref:
+      name: "Time / Duration (h)"
+      uuid: ""
+    required_unit: "h"
+    rule: "Count 60 elapsed minutes per hour. Use actual start and end times on one time axis. A scheduled period, a student-hour, a teacher-hour and an academic credit cannot substitute for class time."
+  - id: power_basis
+    applies_to: "Grid supply"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Read gross delivered active electrical energy at the point of supply. Separate exports and generation."
+  - id: heat_basis
+    applies_to: "District heat"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Read delivered thermal energy. Multiply thermal kWh by 3.6 once to obtain MJ. Do not convert again for plant efficiency."
+  - id: water_basis
+    applies_to: "Tap water and sanitary discharge"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Measure tap water at delivery and sanitary discharge at handoff separately. Prefer a discharge meter. Only if unavailable, derive discharge from measured balance components with independent closure evidence."
+  - id: mass_basis
+    applies_to: "Paper"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Weigh net of tare on calibrated scales at comparable moisture. Verify any count conversion against the actual batch."
+process_map:
+  - id: joint_teaching
+    name: "Joint classroom teaching"
+    inclusion: "required"
+    inclusion_condition: "Each eligible closed run"
+    role: "Provider operations"
+    quantitative_reference: "1 h"
+process_inventory:
+  - id: joint_teaching
+    label: "Joint classroom teaching"
+    inputs:
+      product:
+        - row_id: grid_power
+          role: "Purchased electricity"
+          name: "Grid electricity delivered at the teaching site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include the run share of room, office and equipment electricity. Separate dedicated readings from central building loads."
+          amount:
+            expression: "Attributed grid import in kWh / H"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - campus
+                - ilcd
+            ranges: []
+        - row_id: purchased_heat
+          role: "Delivered heat"
+          name: "District heat delivered to the building"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Read the building heat meter and isolate the share of heated rooms and preparation areas. Keep electricity for local pumps in the electrical account only."
+          amount:
+            expression: "Attributed district heat in MJ / H"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_heat
+              source_ids:
+                - campus
+                - green
+                - nist
+                - ilcd
+            ranges: []
+        - row_id: tap_water
+          role: "Water supply"
+          name: "Municipal tap water at the teaching site"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Allocate measured tap water for sanitation and cleaning to the run. Distinguish other building uses."
+          amount:
+            expression: "Attributed tap water in m3 / H"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - campus
+                - ilcd
+            ranges: []
+        - row_id: handout_paper
+          role: "Paper for handouts"
+          name: "Uncoated printing paper for classroom handouts"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Measure uncoated printing paper used on site for this run, including spoiled copies. Exclude paper already represented in a purchased printing service."
+          amount:
+            expression: "Net paper issued in kg / H"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - campus
+                - ilcd
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: shared_instruction
+          role: "Common classroom service"
+          name: "Shared in-person classroom instruction for master's and doctoral programmes"
+          flow_type: "product"
+          property_unit: "Time / Duration (h) 8f403f24-ce42-5081-a667-f8af0b830254 / h"
+          description: "Use the accepted joint time register. Each elapsed interval supplies one class even if several course codes or instructors appear."
+          amount:
+            expression: "1 h"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_time
+              source_ids:
+                - centre
+                - study
+                - masters
+                - doctoral
+                - ilcd
+            ranges: []
+      waste:
+        - row_id: waste_paper
+          role: "Collected waste paper"
+          name: "waste paper (unspecified)"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "f140a5a2-5318-4d06-956f-a87b9c6fda25"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Weigh paper-only transfers where grade is unspecified. Use separate matching records for specified grades or mixed refuse. Handouts taken away by students are outside this waste transfer."
+          amount:
+            expression: "Attributed unspecified-grade paper transferred in kg / H"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - campus
+                - ilcd
+            ranges: []
+        - row_id: sewer
+          role: "Sewer transfer"
+          name: "Untreated sanitary wastewater to municipal sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Determine sanitary effluent at transfer to the public sewer independently of the supply volume. Exclude stormwater."
+          amount:
+            expression: "Attributed sanitary effluent in m3 / H"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_sewer
+              source_ids:
+                - campus
+                - ilcd
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: common
+    applies_to: "Service"
+    rule: "One common class has one output. Carry the full run burden including failed delivery into successful joint hours. Do not split by course code or grant recycling credits. If home programmes later divide a common supply, require causal evidence, shares summing to one and a common event key. Block duplicate full claims."
+    source_ids:
+      - masters
+      - doctoral
+      - ilcd
+  - rule_id: utilities
+    applies_to: "Site pools"
+    rule: "Subdivide by meter, circuit, zone and time before allocation. Separate base, occupied and standby loads. For comparable equipment use measured power and runtime, for heat use validated zone heat demand including weather and ventilation, for sanitation use measured fixture volumes and use counts. Include corridors, vacant periods and all other beneficiaries in the reconciliation. Reject untested floor area, enrolment, credit or fee shares."
+    source_ids:
+      - campus
+      - ilcd
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_time
+      process_id: "joint_teaching"
+      flow_role: "common class"
+      record_type: "teaching register"
+      raw_fields: "decision, commission, run, event, room, instructor, timestamps, breaks, eligible presence by pathway, approval, acceptance"
+      collection_method: "Match signed delivery to pseudonymous attendance intervals and home approvals, audit overlaps"
+      unit: "min and h"
+      frequency: "each change in attendance or instruction"
+      temporal_coverage: "whole run"
+      site_scope: "one class"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "signed register and acceptance"
+    - protocol_id: cp_power
+      process_id: "joint_teaching"
+      flow_role: "electricity"
+      record_type: "circuit log"
+      raw_fields: "meter, imports, dates, equipment state, load, runtime"
+      collection_method: "Reconcile submeter intervals with gross imports"
+      unit: "kWh"
+      frequency: "each meter interval"
+      temporal_coverage: "full billing periods covering run"
+      site_scope: "connected areas"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration and bills"
+    - protocol_id: cp_heat
+      process_id: "joint_teaching"
+      flow_role: "heat"
+      record_type: "heat account"
+      raw_fields: "meter, thermal unit, dates, zone demand, weather, ventilation"
+      collection_method: "Check delivered heat against zone readings and demand model"
+      unit: "MJ or thermal kWh"
+      frequency: "each reading"
+      temporal_coverage: "all intersecting heat periods"
+      site_scope: "heated areas"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "thermal meter checks and invoices"
+    - protocol_id: cp_water
+      process_id: "joint_teaching"
+      flow_role: "tap water"
+      record_type: "supply log"
+      raw_fields: "readings, locations, fixture volumes, uses, cleaning"
+      collection_method: "Submeter or validate use measurements against supply"
+      unit: "m3"
+      frequency: "each reading and use sample"
+      temporal_coverage: "matched water periods"
+      site_scope: "supplied premises"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter and fixture checks"
+    - protocol_id: cp_paper
+      process_id: "joint_teaching"
+      flow_role: "paper"
+      record_type: "stock record"
+      raw_fields: "lot, opening, receipts, unused returns outside the account, closing including internal returns still on hand, takeaways, archives, spoilage"
+      collection_method: "Weigh stock movements and track disposition"
+      unit: "kg"
+      frequency: "each issue and return"
+      temporal_coverage: "opening to close"
+      site_scope: "print and classroom areas"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "weighed batch and issue sheets"
+    - protocol_id: cp_waste
+      process_id: "joint_teaching"
+      flow_role: "waste paper"
+      record_type: "transfer ticket"
+      raw_fields: "source, grade, tare, mass, storage, destination"
+      collection_method: "Separate paper by grade and source, weigh and trace transfer"
+      unit: "kg"
+      frequency: "each collection"
+      temporal_coverage: "through traced handoff"
+      site_scope: "run collection points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "receipt and tare check"
+    - protocol_id: cp_sewer
+      process_id: "joint_teaching"
+      flow_role: "effluent"
+      record_type: "discharge log"
+      raw_fields: "outflow, other sources, storage change, losses, sewer connection"
+      collection_method: "Prefer direct discharge metering. Only if unavailable, derive discharge from all other measured balance components for the same interval and verify independently against separate evidence such as receiver records. Substitution back into the same equation cannot verify closure."
+      unit: "m3"
+      frequency: "each matched interval"
+      temporal_coverage: "water balance periods"
+      site_scope: "sanitary connection"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "discharge records and closure"
+    - protocol_id: cp_pool
+      process_id: "joint_teaching"
+      flow_role: "shared loads"
+      record_type: "allocation register"
+      raw_fields: "pool, interval, total, dedicated amounts, beneficiaries, drivers, shares"
+      collection_method: "Reconcile disjoint dedicated loads and all shared users per commodity"
+      unit: "respective flow unit and dimensionless share"
+      frequency: "each pool interval"
+      temporal_coverage: "complete shared periods"
+      site_scope: "site and all users"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "measured driver validation and totals"
+    - protocol_id: cp_extra
+      process_id: "joint_teaching"
+      flow_role: "additional exchange"
+      record_type: "separate register"
+      raw_fields: "identity, direction, unit, direct amount, source, fate, basis"
+      collection_method: "Meter or weigh each exchange or verify its own service records"
+      unit: "respective native unit"
+      frequency: "each occurrence"
+      temporal_coverage: "entire run"
+      site_scope: "provider boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "readings, invoices and transfer records"
+  calculation_rules:
+    - id: joint_hours
+      applies_to: "shared_instruction"
+      rule: "Intersect actual common instruction with verified presence of at least one distinct eligible participant from each pathway at the same time. Remove breaks, setup, tests, cancellations and uncovered time. Union duplicate intervals within each event, reconcile conflicting overlaps across events and sum the disjoint minutes. H = joint minutes / 60. Require H positive."
+      inputs:
+        - cp_time
+      output: "Verified joint teaching duration H for the run (hours)"
+      source_ids:
+        - masters
+        - doctoral
+        - ilcd
+    - id: pool_share
+      applies_to: "each shared flow"
+      rule: "For each matched period subtract all dedicated amounts once from the measured pool to obtain residual R. Require R nonnegative. For positive R divide each user's verified physical driver by their sum, which must be positive. Run amount = dedicated run amount + R times run share. For zero R use only dedicated amounts. Sum periods after reconciling all users to the original total."
+      inputs:
+        - cp_pool
+        - cp_power
+        - cp_heat
+        - cp_water
+        - cp_sewer
+        - cp_waste
+        - cp_extra
+      output: "attributed amount in each flow unit"
+      source_ids:
+        - campus
+        - ilcd
+    - id: paper_check
+      applies_to: "paper stock"
+      rule: "Net issue = opening usable stock + receipts − unused returns leaving this stock account − closing usable stock. Include internal returns still on hand only in closing stock. Match net issue to handouts removed, archived copies, discarded paper and documented other dispositions. Trace waste storage and later transfer once."
+      inputs:
+        - cp_paper
+        - cp_waste
+        - cp_extra
+      output: "kg"
+      source_ids:
+        - campus
+        - ilcd
+    - id: water_check
+      applies_to: "site volumes"
+      rule: "Tap water + other incoming water = sanitary discharge + other outflows + measured losses + increase in storage. Reconcile before allocation in one period. Do not equate discharge with purchases."
+      inputs:
+        - cp_water
+        - cp_sewer
+        - cp_pool
+        - cp_extra
+      output: "m3"
+      source_ids:
+        - campus
+        - ilcd
+    - id: intensities
+      applies_to: "every non-reference exchange"
+      rule: "Divide each final attributed run amount by H once in its stated unit after conversion. Retain direction and separate each additional row. Multiplication by H must reproduce the run totals."
+      inputs:
+        - cp_time
+        - cp_power
+        - cp_heat
+        - cp_water
+        - cp_paper
+        - cp_waste
+        - cp_sewer
+        - cp_pool
+        - cp_extra
+      output: "individual quantity per reference flow"
+      source_ids:
+        - ilcd
+        - nist
+  data_quality_requirements:
+    - id: trace
+      applies_to: "teaching"
+      requirement: "Bind the supply decision, syllabus, degree links, dated delivery and signed acceptance to the same run. Distinguish observed absence from missing attendance."
+      evidence: "Redacted register, authority decision and approval trail"
+    - id: match
+      applies_to: "utilities"
+      requirement: "Cover preparation and closure as well as the timetable. Document meter resolution, sampling, weather, technology, data gaps and uncertainty. Test sensitivity to shared-load assumptions."
+      evidence: "Calibration, comparable periods, allocation and alternative estimates"
+    - id: closure
+      applies_to: "inventory"
+      requirement: "Set reconciliation tolerances from instrument and sampling uncertainty in advance. Investigate excess residuals. Require evidence for zero use and every exclusion. No default campus intensities."
+      evidence: "Stock, utility and transfer balances with exception log"
+validation_rules:
+  - rule_id: scope_check
+    applies_to: "Eligibility"
+    rule: "Require a written determination by the competent statistical authority assigning CPC 3.0 92590 to this exact external teaching supply and explaining why 92520, 92530 and 92540 do not apply. School records, course pages or statistics alone cannot qualify. Withhold the classified profile for missing or conflicting evidence of the decision, independent supply, both credit pathways approved in advance by home universities, common delivery or acceptance."
+    source_ids:
+      - other
+      - cpc3
+      - study
+      - stats
+  - rule_id: time_check
+    applies_to: "Denominator"
+    rule: "Reject missing logs, unresolved overlaps, duplicated course or instructor time, nonpositive H or credit-based estimates. Trace each counted minute to joint attendance."
+    source_ids:
+      - masters
+      - doctoral
+      - ilcd
+  - rule_id: balance_check
+    applies_to: "All exchanges"
+    rule: "Require finite nonnegative amounts by direction, complete pools, shares within zero and one summing to one for positive residuals, compatible identities and units, traceable transfers and reconciled balances. Withhold incomplete inventories."
+    source_ids:
+      - campus
+      - ilcd
+      - nist
+published_dataset_profile:
+  dataset_role: "Provider operations per hour of one combined class. Use as a secondary_dataset only for that verified run. Exclude use as a generic background_dataset."
+  downstream_use: "Multiply by the verified hours used once in a teaching model. Add missing life cycle stages explicitly."
+  allowed_use: "Compare provider operations only for equivalent common learning outcomes, level mix, class size, delivery format, sites, periods and boundaries."
+  excluded_use: "Whole degrees, individual attainment, credit conversion, programme rankings, campus averages or assignment of a statistical code."
+  required_metadata: "All reference qualifiers, event reconciliation, decision scope, system boundary, units, data sources and links to external stages."
+  required_quality_disclosure: "Attendance coverage, meter coverage, allocation sensitivity, exclusions, unresolved matches, uncertainty and balance exceptions."
+  update_trigger: "Reassess on changes to the classification decision, provider role, degree recognition, delivery mode, room systems, attendance evidence or metering."
+data_sources:
+  - id: "cpc3"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0, October 2026 pre-edited version, §§52–56, 86 and printed pp. 841–844](https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf), retrieved 2026-12-10"
+    used_for: "Classification rules, education levels, programmes, training and support."
+  - id: "other"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0, 92590, explanatory note](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/92590), retrieved 2026-12-14"
+    used_for: "Degree pathways at levels 6 to 8. No assignment to a particular course."
+  - id: "centre"
+    type: "official_guidance"
+    reference: "[Norwegian Ministry of Trade, Industry and Fisheries, The State Ownership Report 2017, PDF p. 115, UNIS](https://www.regjeringen.no/globalassets/departementene/nfd/dokumenter/state-ownership-reports/eierberetning-engelsk-2017_web.pdf), retrieved 2026-12-14"
+    used_for: "Supplementary university courses that can form part of degree programmes."
+  - id: "study"
+    type: "official_guidance"
+    reference: "[UNIS, Regulations for studies and exams, transcripts and inclusion in university education](https://www.unis.no/student-life/regulations-and-routines/regulations-for-studies-and-exams-at-unis/), retrieved 2026-12-14"
+    used_for: "Provider role and home university confirmation."
+  - id: "masters"
+    type: "literature"
+    reference: "[UNIS, AT-301 Arctic Infrastructures in a Changing Climate, entry requirements and learning activities](https://www.unis.no/courses/at-301-arctic-infrastructures-in-a-changing-climate/), retrieved 2026-12-14"
+    used_for: "Master's enrolment and planned combination with AT-801. No measured hours."
+  - id: "doctoral"
+    type: "literature"
+    reference: "[UNIS, AT-801 Arctic Infrastructures in a Changing Climate, entry requirements and learning activities](https://www.unis.no/courses/at-801-arctic-infrastructures-in-a-changing-climate/), retrieved 2026-12-14"
+    used_for: "Doctoral enrolment, combined teaching and activities requiring separation."
+  - id: "stats"
+    type: "dataset"
+    reference: "[UNIS, Student- and Education Statistics 2021, PDF p. 29, Arctic technology](https://unis.no/wp-content/uploads/2022/11/student-and-education-statistics-2021-web.pdf), retrieved 2026-12-14"
+    used_for: "Historical exam entries in both courses. No proof of concurrent attendance."
+  - id: "campus"
+    type: "literature"
+    reference: "[WU Vienna, Environmental Report 2022, PDF pp. 32, 35–36, 41–42](https://icap.sustainability.illinois.edu/files/projectupdate/7987/22-086_Umwelterklaerung-gesamt-EN_v2.pdf), retrieved 2026-12-14"
+    used_for: "Classrooms, energy, paper, water, wastewater and waste screening at another institution. No transferred quantities."
+  - id: "green"
+    type: "literature"
+    reference: "[UNIS, Green strategy, heating and travel](https://www.unis.no/about/strategy-and-plans/green-strategy/), retrieved 2026-12-14"
+    used_for: "Screen heat and travel independently. No inference about the supply system for a study site."
+  - id: "ilcd"
+    type: "handbook"
+    reference: "[European Commission JRC, ILCD Handbook, General guide for LCA, Detailed guidance, March 2010, §§7.4.2.6, 7.4.2.9, 7.4.2.11, 7.9.2–3](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf), retrieved 2026-11-20"
+    used_for: "Reference unit, scaling, quality, subdivision and physical allocation. Class timing and eligibility rules are specific to this PCR."
+  - id: "nist"
+    type: "official_guidance"
+    reference: "[NIST, SP 811, Appendix B.9, Energy, kilowatt hour to megajoule](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9), retrieved 2026-12-03"
+    used_for: "Energy conversion only."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f51650608c20bbad5b8ba743caa40f46738f1d33f1bb3539b73bbd2aafeebd5a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5349"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5349
+          line: 60
+          column: 1
+        end:
+          offset: 8657
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A confirmed common teaching brief, approved pathways and an existing serviced classroom are available to the provider. |\n| starting_condition_role | Start with run-specific preparation, including attributable use of offices and digital systems. Exclude development of the home degrees. |\n| product_classification_scope | The centre supplies common instruction. Identify the product independently of the home programme, its level and the number of course codes. |\n| recursive_input_rule | Consolidate internal bookings, printing and room services. Disaggregate internal supply before linking external purchases. Never add the same utility through both a room package and a meter. |\n| upstream_dataset_requirement | Link delivered utilities, materials and purchased services once at compatible gates. Link waste and effluent treatment once beyond transfer. Record upstream geography, technology, period and cut-offs separately. |\n| disclosure | Report a provider operations inventory with a site and period. Screen travel, accommodation, capital equipment and building construction separately and disclose their exclusion and likely effect before use in a wider model. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `decision` | Classification | Require the competent statistical authority’s written determination of CPC 3.0 92590 for this exact independent teaching supply. Verify issuer, date, version, description and reasons distinguishing it from 92520, 92530 and 92540. Also check short cycles, other training and support. Apply same-level specificity and essential character where relevant. Unknown level, mixed attendance and code order cannot justify the residual. Refer conflicts for review. | `cpc3`, `other` |\n| `supply` | Educational function | Match the commission and acceptance to an independent non-awarding provider, common syllabus, approved credit pathways at both levels and eligible registrations. Require evidence of teaching. A test, an exchange arrangement or room hire alone fails. Before delivery, home universities must confirm both credit pathways for the same in-person class, covering master’s and doctoral programmes (ISCED 7 and 8). Exclude two independently delivered courses. | `centre`, `study`, `masters`, `doctoral`, `stats` |\n| `operations` | Provider | Include attributable planning, room preparation, lighting, ventilation, heating, teaching equipment, printing, sanitation, in-class feedback, attendance administration, cleanup and transfer of wastes. Retain actual standby, interruptions, cancellations and repeat work within the run. Record each additional exchange separately under cp_extra with identity, property, native unit, amount, direction and evidence. Document absence and keep missing measurements open. | `campus`, `green`, `ilcd` |\n| `route` | Site profile | Use a grid-supplied, district-heated teaching site with municipal water and sewer. Exclude on-site generation, boilers and direct discharge. Separate independent examinations, fieldwork, other courses, research and degree administration from both time and burdens. Reject inseparable out-of-scope delivery. | `masters`, `doctoral`, `campus`, `ilcd` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 210
+              line: 9
+              column: 1
+            end:
+              offset: 304
+              line: 9
+              column: 95
+          text: "# Shared classroom instruction for master's and doctoral programmes by a non-awarding provider"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5349
+              line: 60
+              column: 1
+            end:
+              offset: 5370
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_13718"
+      family: "allocation"
+      span:
+        start:
+          offset: 13718
+          line: 207
+          column: 1
+        end:
+          offset: 14701
+          line: 214
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `common` | Service | One common class has one output. Carry the full run burden including failed delivery into successful joint hours. Do not split by course code or grant recycling credits. If home programmes later divide a common supply, require causal evidence, shares summing to one and a common event key. Block duplicate full claims. | `masters`, `doctoral`, `ilcd` |\n| `utilities` | Site pools | Subdivide by meter, circuit, zone and time before allocation. Separate base, occupied and standby loads. For comparable equipment use measured power and runtime, for heat use validated zone heat demand including weather and ventilation, for sanitation use measured fixture volumes and use counts. Include corridors, vacant periods and all other beneficiaries in the reconciliation. Reject untested floor area, enrolment, credit or fee shares. | `campus`, `ilcd` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 210
+              line: 9
+              column: 1
+            end:
+              offset: 304
+              line: 9
+              column: 95
+          text: "# Shared classroom instruction for master's and doctoral programmes by a non-awarding provider"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 13718
+              line: 207
+              column: 1
+            end:
+              offset: 13758
+              line: 207
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21460"
+      family: "validation"
+      span:
+        start:
+          offset: 21460
+          line: 248
+          column: 1
+        end:
+          offset: 22620
+          line: 256
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_check` | Eligibility | Require a written determination by the competent statistical authority assigning CPC 3.0 92590 to this exact external teaching supply and explaining why 92520, 92530 and 92540 do not apply. School records, course pages or statistics alone cannot qualify. Withhold the classified profile for missing or conflicting evidence of the decision, independent supply, both credit pathways approved in advance by home universities, common delivery or acceptance. | `other`, `cpc3`, `study`, `stats` |\n| `time_check` | Denominator | Reject missing logs, unresolved overlaps, duplicated course or instructor time, nonpositive H or credit-based estimates. Trace each counted minute to joint attendance. | `masters`, `doctoral`, `ilcd` |\n| `balance_check` | All exchanges | Require finite nonnegative amounts by direction, complete pools, shares within zero and one summing to one for positive residuals, compatible identities and units, traceable transfers and reconciled balances. Withhold incomplete inventories. | `campus`, `ilcd`, `nist` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 210
+              line: 9
+              column: 1
+            end:
+              offset: 304
+              line: 9
+              column: 95
+          text: "# Shared classroom instruction for master's and doctoral programmes by a non-awarding provider"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21460
+              line: 248
+              column: 1
+            end:
+              offset: 21482
+              line: 248
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "decision"
+      identity_kind: "explicit"
+      unit_id: "normative_5349"
+      source_span:
+        start:
+          offset: 6703
+          line: 75
+          column: 1
+        end:
+          offset: 7210
+          line: 75
+          column: 508
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "supply"
+      identity_kind: "explicit"
+      unit_id: "normative_5349"
+      source_span:
+        start:
+          offset: 7211
+          line: 76
+          column: 1
+        end:
+          offset: 7753
+          line: 76
+          column: 543
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "operations"
+      identity_kind: "explicit"
+      unit_id: "normative_5349"
+      source_span:
+        start:
+          offset: 7754
+          line: 77
+          column: 1
+        end:
+          offset: 8277
+          line: 77
+          column: 524
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "route"
+      identity_kind: "explicit"
+      unit_id: "normative_5349"
+      source_span:
+        start:
+          offset: 8278
+          line: 78
+          column: 1
+        end:
+          offset: 8655
+          line: 78
+          column: 378
+    - pointer: "/allocation_rules/0"
+      rule_id: "common"
+      identity_kind: "explicit"
+      unit_id: "normative_13718"
+      source_span:
+        start:
+          offset: 13831
+          line: 211
+          column: 1
+        end:
+          offset: 14206
+          line: 211
+          column: 376
+    - pointer: "/allocation_rules/1"
+      rule_id: "utilities"
+      identity_kind: "explicit"
+      unit_id: "normative_13718"
+      source_span:
+        start:
+          offset: 14207
+          line: 212
+          column: 1
+        end:
+          offset: 14699
+          line: 212
+          column: 493
+    - pointer: "/validation_rules/0"
+      rule_id: "scope_check"
+      identity_kind: "explicit"
+      unit_id: "normative_21460"
+      source_span:
+        start:
+          offset: 21555
+          line: 252
+          column: 1
+        end:
+          offset: 22078
+          line: 252
+          column: 524
+    - pointer: "/validation_rules/1"
+      rule_id: "time_check"
+      identity_kind: "explicit"
+      unit_id: "normative_21460"
+      source_span:
+        start:
+          offset: 22079
+          line: 253
+          column: 1
+        end:
+          offset: 22311
+          line: 253
+          column: 233
+    - pointer: "/validation_rules/2"
+      rule_id: "balance_check"
+      identity_kind: "explicit"
+      unit_id: "normative_21460"
+      source_span:
+        start:
+          offset: 22312
+          line: 254
+          column: 1
+        end:
+          offset: 22618
+          line: 254
+          column: 307
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5349"
+      source_span:
+        start:
+          offset: 5349
+          line: 60
+          column: 1
+        end:
+          offset: 5370
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5349"
+      source_span:
+        start:
+          offset: 5398
+          line: 64
+          column: 1
+        end:
+          offset: 6630
+          line: 71
+          column: 241
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_13718"
+      source_span:
+        start:
+          offset: 13718
+          line: 207
+          column: 1
+        end:
+          offset: 13758
+          line: 207
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21460"
+      source_span:
+        start:
+          offset: 21460
+          line: 248
+          column: 1
+        end:
+          offset: 21482
+          line: 248
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f51650608c20bbad5b8ba743caa40f46738f1d33f1bb3539b73bbd2aafeebd5a"
+  generated_content_sha256: "sha256:ea1b2ede4d86d368349163d9c273cc35100c1b98ec699fa796b15b6f5951f82c"

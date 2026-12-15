@@ -1,0 +1,347 @@
+{
+  "code": "92540",
+  "files": {
+    "manifest.yaml": "56eee81ed11d4a9422ce4594c1701c2a18d0f7898c78deee8c79334548d9e6f7",
+    "pcr.en-US.md": "2e8620bc250df21a5aad7227de5242ef9fab87f69eca6a387316b3a54207c507",
+    "pcr.zh-CN.md": "b8d7874e26965983d31b6d0436312c28649bb1fd75a618285cb11e0376bac101",
+    "structured.yaml": "308a4f498ff46f4fea89cf67d550cf870c359b85ea7d69b2e0b6e646301f220d"
+  },
+  "exchanges": [
+    {
+      "process": "doctoral_instruction",
+      "row": "delivered_professional_edd",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "edd_path_and_exam_record",
+      "baseline_name": "Delivered University of Glasgow professional EdD pathway",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Delivered University of Glasgow professional EdD pathway",
+      "verify_with": "Academic edition, de-identified taught, supervision, progress and exam case records"
+    },
+    {
+      "process": "study_venue_and_host",
+      "row": "study_weekend_room_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "observed_taught_and_site_load",
+      "baseline_name": "Electricity supplied to a Glasgow study weekend room",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity supplied to a Glasgow study weekend room",
+      "verify_with": "Site owner meter, event attendance or room use, ambient load and host task records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Room energy must reconcile independently with attributable device and other user allocations.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "observed EdD study-weekend allocation from a shared venue meter divided by the independently recorded net teaching-venue meter pool after separately modelled devices and other known direct allocations are removed for the matching interval. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "study_venue_and_host",
+      "row": "research_host_workspace_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "observed_taught_and_site_load",
+      "baseline_name": "Electricity supplied to a professional research host workspace",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity supplied to a professional research host workspace",
+      "verify_with": "Site owner meter, event attendance or room use, ambient load and host task records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Split unrelated employer activity before calculating shared room allocation. Candidate devices counted separately when separately modelled.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "the project-related share of observed common workspace load for verified EdD research divided by positive separately reconciled research-host zone electricity after normal employer-only task circuits or periods are split out. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "doctoral_ict",
+      "row": "candidate_device_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "edd_ict_site_records",
+      "baseline_name": "Electricity supplied to the doctoral candidate’s device",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity supplied to the doctoral candidate’s device",
+      "verify_with": "Verified task or event logs, endpoint measurement, platform hosting and repository records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Portable-device QA excludes research laboratory and external desktop hardware.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0.005",
+            "upper": "0.125",
+            "unit": "kWh/device-hour",
+            "basis": "one measured active wall-powered hour of one portable candidate laptop without separately powered peripherals during verified writing, approved research or study, using a provisional 5–125 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "doctoral_ict",
+      "row": "panel_device_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "edd_ict_site_records",
+      "baseline_name": "Electricity supplied to an examiner endpoint",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity supplied to an examiner endpoint",
+      "verify_with": "Verified task or event logs, endpoint measurement, platform hosting and repository records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Bounded device-class prior checks low-duty and video-active use. Excludes common conferencing room equipment and separate screen electricity.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0.008",
+            "upper": "0.12",
+            "unit": "kWh/device-hour",
+            "basis": "one measured active wall-powered hour of one portable examiner laptop for video and document review during actual examination or panel preparation, using a provisional 8–120 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "doctoral_ict",
+      "row": "research_supervisor_device_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "edd_ict_site_records",
+      "baseline_name": "Electricity supplied to a research supervisor endpoint",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity supplied to a research supervisor endpoint",
+      "verify_with": "Verified task or event logs, endpoint measurement, platform hosting and repository records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Checks active portable supply without assigning candidate workstation time or imposing a total project ceiling.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0.008",
+            "upper": "0.14",
+            "unit": "kWh/device-hour",
+            "basis": "one measured active wall-powered hour of one portable supervisor laptop with its integral display during active supervision, feedback and file review, using a provisional 8–140 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "doctoral_ict",
+      "row": "doctorate_hosting_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "edd_ict_site_records",
+      "baseline_name": "Electricity supplied to doctoral education hosting",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity supplied to doctoral education hosting",
+      "verify_with": "Verified task or event logs, endpoint measurement, platform hosting and repository records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Do not apply the ratio to the whole tenant estate or repository retention outside the route.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "doctoral teaching or submission electricity attributed within a defined provider site/workload pool divided by independently metered same-scope hosting kWh after removing separately counted providers, networks and out-of-scope retention pools. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "required_participant_transport",
+      "row": "edd_training_viva_rail",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger transport / pkm",
+      "collection": "verified_edd_travel_legs",
+      "baseline_name": "Rail passenger transport for a required EdD activity",
+      "searched": true,
+      "status": "open",
+      "screen": "rail",
+      "reason": "Freight transport has a mass-distance reference. Verify passenger-km, passenger mode, route mix and service inclusions.",
+      "scope": "Rail passenger transport for a required EdD activity",
+      "verify_with": "Observed route log, tickets or travelled itinerary and approved teaching, exam or research role",
+      "screened_identity": "8accca29-beb0-466e-af46-363909d1d344@01.01.002"
+    },
+    {
+      "process": "required_participant_transport",
+      "row": "edd_training_viva_air",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger transport / pkm",
+      "collection": "verified_edd_travel_legs",
+      "baseline_name": "Air passenger transport for a required EdD activity",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Air passenger transport for a required EdD activity",
+      "verify_with": "Observed route log, tickets or travelled itinerary and approved teaching, exam or research role"
+    },
+    {
+      "process": "required_participant_transport",
+      "row": "edd_required_overnight_stay",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Accommodation use / room-night",
+      "collection": "edd_lodging_scope",
+      "baseline_name": "Required hotel accommodation for EdD participation (room-night)",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Required hotel accommodation for EdD participation (room-night)",
+      "verify_with": "Actual accommodation records and attended programme activities"
+    },
+    {
+      "process": "doctoral_physical_materials",
+      "row": "edd_printed_document_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "edd_physical_material_balance",
+      "baseline_name": "Paper used for EdD study and assessment printing",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Trace actual paper grade and issue for taught sessions, research documents and examiner material. Exclude the presumed printing of the digital submission or library deposit. Include physical copies only if measured or verified as actually supplied. Apply the linked identity only to confirmed uncoated copy paper in kg at the paper plant boundary. Document the actual paper grade and include delivery separately when it is outside the supply dataset. Track any other material print substrate separately."
+    },
+    {
+      "process": "doctoral_physical_materials",
+      "row": "edd_discarded_printing_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "edd_physical_material_balance",
+      "baseline_name": "Discarded EdD study paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Discarded EdD study paper",
+      "verify_with": "Actual purchase, requisition, production batch, retained material or waste and facility records",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Verified wet or contaminated waste needs grade and moisture reconciliation before comparison.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "eligible discarded study and assessment print dry paper mass divided by matched dry mass available from traceable issued and opening EdD print stock, after separately issued media are removed. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "shared_doctoral_assets",
+      "row": "research_laptop_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "edd_asset_lifetime",
+      "baseline_name": "Laptop used in professional doctorate study",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Laptop used in professional doctorate study",
+      "verify_with": "Asset registry, maintenance and use, replacement and treatment records",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000"
+    }
+  ]
+}

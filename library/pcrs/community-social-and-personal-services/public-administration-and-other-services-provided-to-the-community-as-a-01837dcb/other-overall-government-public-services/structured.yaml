@@ -1,10 +1,1362 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91119"
-  title: "Other overall government public services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.other-overall-government-public-services"
+  classification_refs: "CPC 3.0 91119 Other overall government public services (narrower scope)"
+  covered_products: "Public operation of an Election Day in-person polling place using paper ballots and precinct-level scanning"
+  excluded_products: "Executive or legislative administration, fiscal administration, overall planning or statistical services, public R&D administration, and all other electoral outputs outside the specified polling-place operation"
+  representative_product: "One commissioned and documented Election Day polling-place session through accepted administrative handover"
+  production_route: "Site-specific staging and transport, staffed venue operation, precinct reconciliation and delivery to the designated receiving point"
+  market_state: "Completed non-market election administration service"
+functional_unit:
+  what: "Operate a staffed, accessible in-person paper-ballot polling place with on-site precinct scanning and a documented closeout"
+  how_much: "One completed authority-designated polling-place session for one Election Day event"
+  how_well: "Open through the assigned voter service hours under the declared access and staffing standard, with the applicable accommodations, closeout reconciliation and accepted first handover documented"
+  how_long_or_cycle: "From first event-specific setup or consignment to accepted handover. Declare opening and closing hours, setup, active service, local closure, cleanup and transfer time, including documented interruption and recovery."
+  reference_flow_link: "polling_session"
+system_boundary:
+  rules:
+    - rule_id: service_cut
+      applies_to: "event"
+      rule: "Include session-specific venue readiness, training share, assembly, testing, packing and delivery as appropriate. Include accessible entry, staffed check-in, ballot issue and scanner operation plus routine in-scope incident and provisional intake. Include local closure, supply and records reconciliation, cleanup, and return transport to the first authorized receiver. Confirm the reference service at the later of venue restoration and the last documented acceptance needed to complete first handover. Stop the custody leg at the first authorized receiver and exclude subsequent movement, central counting, certification and storage. Keep handover acceptance and local operational records separate from electoral result outcomes."
+      source_ids:
+        - eac-emg-2023
+        - duval-precinct-2024
+    - rule_id: separate_use
+      applies_to: "co-located and later operations"
+      rule: "Authorities may share buildings, staff support, equipment and stock among programs. Subdivide absentee, early-voting, canvass, certification, recount and post-handover storage activities when they share the same site or equipment. Exclude voter journeys and private or campaign activity. Include trips made on assigned duty to move staff, equipment or supplies after duty starts, with the modeled travel boundary declared."
+      source_ids:
+        - eac-emg-2023
+        - eu-pef-2021
+    - rule_id: physical_scope
+      applies_to: "facilities, operating support and supplies"
+      rule: "Include attributable setup and operating energy, backup power, common facilities, cleaning and sanitation, paper ballot supply, printing and general supplies, venue floor space, configured equipment and reuse over documented lifetimes. Include transport of supplies and equipment and relevant vendor-operated service shares. Link treatment only for waste actually generated in scope. Ballots and records handed over for legal retention are records in custody. Their printing burden belongs to serving the session, while later disposal and archive operation lie beyond this boundary."
+      source_ids:
+        - eac-emg-2023
+        - duval-precinct-2024
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "The election authority has designated the site, route, event date and scheduled service hours. Begin with first traceable event-specific staging of assigned assets and supplies or the first site-specific preparation, whichever begins earlier. Include pre-delivery preparation and testing tied to the session."
+  starting_condition_role: "Assigns a discrete service scope and opens the event inventory before public opening"
+  product_classification_scope: "The public service of election-administering units within CPC 3.0 subclass 91119. It is neither legislative administration nor government financial, planning/statistical or R&D administration."
+  recursive_input_rule: "Where setup, printing, venue provision, transport or equipment operation is delegated, use one documented supply inventory at the handoff or account for the underlying exchanges. Track each internal transfer and do not count an intermediate contract as an additional completed polling session."
+  upstream_dataset_requirement: "Link supplies, equipment, facilities, maintenance, utilities, freight, business travel and documented waste treatment to matching inventories with declared stage and geographic coverage."
+  disclosure: "Disclose session grouping, reserved and occupied spaces, equipment route, concurrency with other building functions, supplies inventory, attributable logistics and worker duty travel, route disruptions, and upstream supplier and downstream custody boundaries."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed Election Day paper-ballot polling-place session"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "election authority and jurisdiction"
+    - "event date and assigned venue grouping"
+    - "covered precincts and configured service capacity"
+    - "assigned and actual public service hours and interruptions"
+    - "paper ballot configuration and scanner route"
+    - "accessibility provision and staffing scope"
+    - "opening and closing evidence and first accepted handover"
+    - "venue and allocation boundary including occupancy and aggregate throughput"
+reference_flows:
+  []
+measurement_rules:
+  - id: session_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of completed sessions"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one service per authority, designated reporting unit, event and completed service window. Several assigned precincts, check-in desks, scanners, operating shifts or contests served by one commissioned consolidated operation add no units. Co-located operations count separately only if each is independently commissioned and has its own complete service interval and closeout and receiving records. Retain links to the same venue and asset pools for physical allocation."
+  - id: physical_basis
+    applies_to: "all non-reference exchanges"
+    required_property_ref:
+      name: "Exchange-specific physical quantity"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Preserve measured physical units and document conversions. For paper item-to-mass conversions use measured sample mass or documented basis weight and sheet area for the exact stock and format. For freight retain per-leg load and distance. Normalize each attributable exchange per reference flow."
+process_map:
+  - id: stage
+    name: "Stock staging and readiness"
+    inclusion: "required"
+    inclusion_condition: "Sessions with site-specific preparation and election supplies"
+    role: "Arrange session-specific training, carry out readiness checks, assemble kits, prepare paper stocks and document starting balances"
+    quantitative_reference: "Session-specific stock mass, prep hours and storage use"
+  - id: move
+    name: "Delivery and return logistics"
+    inclusion: "required"
+    inclusion_condition: "Supplies, records or equipment move between in-scope points"
+    role: "Deliver equipment and consumables and account for return of supplies and custody records through accepted handover"
+    quantitative_reference: "Allocated transport by documented trip and load"
+  - id: operate
+    name: "Polling-place operation"
+    inclusion: "required"
+    inclusion_condition: "All staffed in-person sessions"
+    role: "Set up accessible stations, operate during voter service, support check-in, issuance, receipt and scanning, and maintain venue services"
+    quantitative_reference: "Energy, water, duty activity and recorded resources attributable to the session"
+  - id: close
+    name: "Site closure and accepted handover"
+    inclusion: "required"
+    inclusion_condition: "All sessions qualifying for reference output"
+    role: "Reconcile stock and aggregate service counts, restore venue and verify accepted handover"
+    quantitative_reference: "One completed polling session, with end-of-session stock and custody reconciliation"
+  - id: assets
+    name: "Lifetime equipment and venue"
+    inclusion: "required"
+    inclusion_condition: "Material reusable assets are used, held ready or stored for the service"
+    role: "Attribute equipment, furnishings, containers and building life-cycle exchanges through documented allocation and disjoint treatment scopes"
+    quantitative_reference: "Physical asset or facility fraction per reference flow"
+process_inventory:
+  - id: stage
+    label: "Stock staging and readiness"
+    inputs:
+      product:
+        - row_id: printed_ballot
+          role: "Printed paper ballot"
+          name: "Printed paper ballot"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For externally printed stock, use the reconciled event-assigned mass, including unusable dedicated reserves. In-house printed ballots are internal transfers. Use the associated paper, toner or ink, and electricity inputs."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_staging
+              source_ids:
+                - eac-emg-2023
+            ranges:
+              - role: default_estimate
+                lower: "0.005"
+                upper: "0.01183"
+                unit: "kg/sheet"
+                basis: "Per counted dry single-sheet US letter-size paper ballot (8.5 × 11 in). This conditional screen assumes paper of 83–196 g/m². The counted number includes delivered unused stock attributable to the declared compliant printing route. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: ballot_stock
+          role: "Uncoated ballot stock paper"
+          name: "Uncoated ballot stock paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For internal printing on this stock, use the mass issued to the print run, including setup scrap. Track the separate electricity and toner or ink inputs."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_staging
+              source_ids:
+                - eac-emg-2023
+            ranges:
+              - role: default_estimate
+                lower: "0.005"
+                upper: "0.01183"
+                unit: "kg/sheet"
+                basis: "Per counted dry US letter-size ballot-stock sheet (8.5 × 11 in) fed to in-house printing. The provisional paper grade span is 83–196 g/m² over the stated area. Include attributable spoilage and track any print offcuts separately. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: printed_forms
+          role: "Printed paper check-in form"
+          name: "Printed paper check-in form"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For purchased forms use the issue and stock balance. Substitute the actual printing inputs when printed internally."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_staging
+              source_ids:
+                - duval-precinct-2024
+            ranges: []
+        - row_id: provisional_envelope
+          role: "Paper provisional-ballot envelope"
+          name: "Paper provisional-ballot envelope"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When used, calculate the mass issued to the event and identify undamaged reusable stock and unusable event reserves separately."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_staging
+              source_ids:
+                - duval-precinct-2024
+            ranges: []
+        - row_id: seal_supply
+          role: "Polypropylene closure seal"
+          name: "Polypropylene closure seal"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "When this seal is used, count consumed units against the issue and return ledger. Split different materials by actual configuration."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_staging
+              source_ids:
+                - eac-emg-2023
+            ranges: []
+        - row_id: print_toner
+          role: "Black printer toner"
+          name: "Black printer toner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where used for internal printing, measure actual toner decrement for the event. Identify the disposable cartridge housing separately or document coverage by the supplier profile."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_staging
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: stage_grid
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Submeter or allocate staging-zone electricity for storage, tests and in-house printing. Exclude energy already in purchased print or on-site operation profiles."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: move
+    label: "Delivery and return logistics"
+    inputs:
+      product:
+        - row_id: road_freight
+          role: "Freight transport by rigid diesel truck"
+          name: "Freight transport by rigid diesel truck"
+          flow_type: "product"
+          property_unit: "Freight transport / tonne-km"
+          description: "If this provider mode applies, use actual loaded route distance and allocated payload tonnes. Use a matching load profile and verify its deadhead coverage before adding any separate leg."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: duty_car
+          role: "Passenger transport by petrol passenger car"
+          name: "Passenger transport by petrol passenger car"
+          flow_type: "product"
+          property_unit: "Passenger transport / passenger-km"
+          description: "For assigned staff duty trips supplied by this mode, use measured route distance and covered travelers. Exclude voter journeys and any trip already included through another mode of accounting."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: operate
+    label: "Polling-place operation"
+    inputs:
+      product:
+        - row_id: venue_grid
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure attributable electricity for devices, lighting and conditioning from setup through cleanup. Subtract dedicated assignments before apportioning common loads."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Attributed residual kWh for site electricity for the polling setup, voting and restoration window divided by independently metered parent kWh less all directly assigned kWh on the same meter, boundary and intervals. The divisor must be positive. Preserve unassigned uses and check that every allocation and remainder closes within meter uncertainty before adding separately metered loads."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: district_heat
+          role: "District heat"
+          name: "District heat"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "If this supply serves the venue, use measured heat or allocate the billed thermal energy by heated area-hours with scope reconciliation."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: venue_gas
+          role: "Natural gas"
+          name: "Natural gas"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "If the venue burns this fuel, use the measured volume or energy and the billing calorific basis. Include constituent-specific combustion emissions separately."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: mains_water
+          role: "Potable mains water"
+          name: "Potable mains water"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Meter or allocate mains water for relevant sanitation and cleanup with documented use-volume or occupancy evidence."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.0045"
+                upper: "0.012"
+                unit: "m³/visit"
+                basis: "Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in an Election Day staffed venue with a plumbed washroom. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: cleaner
+          role: "Aqueous sodium hypochlorite cleaning solution"
+          name: "Aqueous sodium hypochlorite cleaning solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where used, measure dispensed solution mass and concentration. Include dilution water once under the actual water source."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: site_wastewater
+          role: "Sanitary wastewater sent to municipal treatment"
+          name: "Sanitary wastewater sent to municipal treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m³"
+          description: "Use discharge measurement or a documented sanitation balance. Record the actual treatment handoff."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "Actual sewer outflow for polling site sanitation and cleanup divided by verified positive total liquid inflow plus measured net depletion of liquid storage, all on matched site, time and allocation scopes. Include every water source and carrier liquid. Track other exits and uncertainty. With no complete balance, use the actual discharge record and omit the ratio."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      elementary:
+        - row_id: natural_gas_co2
+          role: "Fossil carbon dioxide to air"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "For onsite gas combustion, measure direct fossil carbon dioxide or use the exact allocated fuel quantity and a verified applicable factor. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - epa-ghg-hub-2024
+            ranges:
+              - role: uncertainty_range
+                lower: "54300"
+                upper: "58300"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
+        - row_id: natural_gas_ch4
+          role: "Fossil methane to air"
+          name: "methane (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9610-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "For onsite gas combustion, derive direct methane from exhaust measurement or applicable fuel and equipment evidence. Use this fossil methane exchange for the portion attributable to verified fossil fuel. For blended fuels, verify and separately account for non-fossil methane using the applicable factor and flow. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: uncertainty_range
+                lower: "1.5"
+                upper: "15"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
+        - row_id: natural_gas_n2o
+          role: "Nitrous oxide to air"
+          name: "nitrous oxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "For onsite gas combustion, derive direct nitrous oxide from the same measured or evidenced combustion scope. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: uncertainty_range
+                lower: "0.03"
+                upper: "0.3"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
+  - id: close
+    label: "Site closure and accepted handover"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: polling_session
+          role: "Completed Election Day paper-ballot polling-place session"
+          name: "Completed Election Day paper-ballot polling-place session"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "The required public service window, site closeout, restoration and first accepted handover are documented."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_close
+              source_ids:
+                - eac-emg-2023
+            ranges: []
+      waste:
+        - row_id: ordinary_paper_waste
+          role: "Discarded uncoated office paper"
+          name: "Discarded uncoated office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If disposed in scope, use measured paper mass at treatment handoff. Exclude ballots and official records in custody."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_close
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: corrugated_waste
+          role: "Discarded corrugated cardboard"
+          name: "Discarded corrugated cardboard"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure discarded delivery-box cardboard at the waste handoff. Record intact packaging transferred for reuse separately."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_close
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: assets
+    label: "Lifetime equipment and venue"
+    inputs:
+      product:
+        - row_id: precinct_scanner
+          role: "Precinct optical paper-ballot scanner"
+          name: "Precinct optical paper-ballot scanner"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Use the matched device inventory and documented lifetime deployment or capacity share, including event readiness. Count operating electricity under venue loads."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: pollbook_tablet
+          role: "Electronic pollbook tablet"
+          name: "Electronic pollbook tablet"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Allocate the verified check-in device by lifetime use or reservation. Exclude stages already included by an equipment rental profile."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - duval-precinct-2024
+            ranges: []
+        - row_id: marking_device
+          role: "Accessible paper-ballot marking terminal"
+          name: "Accessible paper-ballot marking terminal"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "If used, allocate verified accessibility terminal readiness across its total life. Include capacity even when actual use is low."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: portable_booth
+          role: "Portable privacy voting booth"
+          name: "Portable privacy voting booth"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Allocate verified booth production and treatment across the deployment and effective availability for all beneficiaries. Keep unrelated furniture separate."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: ballot_box
+          role: "Reusable physical ballot box"
+          name: "Reusable physical ballot box"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "For a separate deployed box, use documented lifetime use and readiness. Exclude an integrated box covered in a complete scanner inventory."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: venue_building
+          role: "Constructed polling venue floor area"
+          name: "Constructed polling venue floor area"
+          flow_type: "product"
+          property_unit: "Area / m²"
+          description: "Use occupied area and time to assign material venue share. Apply the building's complete life and avoid overlap with operating utilities and already inventoried assets."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_scanner
+          role: "Discarded precinct optical paper-ballot scanner"
+          name: "Discarded precinct optical paper-ballot scanner"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where separate retirement treatment is used, apply the verified mass and reconciled lifetime retirement share. Remove treatment covered by the equipment profile."
+          amount:
+            expression: "Attributable quantity from the collection protocol per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: one_session
+    applies_to: "services and records"
+    rule: "The reference product is the completed polling-place session. Multiple races, voters, ballots, scanner counts and closing records are activity or reconciliation quantities. Reserve material dedicated to the session remains in its inventory when unusable elsewhere, even if unopened. Transfer reusable stock only where receiving stock records establish another destination and keep a single charge for its production; local handling and freight remain attributable to their respective use."
+    source_ids:
+      - eac-emg-2023
+      - duval-precinct-2024
+      - eu-pef-2021
+  - rule_id: operate_split
+    applies_to: "utilities, venue and staff support"
+    rule: "Use direct metering or traced records before physical allocation. Assign room and equipment time to polling, other concurrent services and idle support. Prefer metered circuit and conditioned-zone energy, or justified equipment runtime for assigned loads. For residual zone HVAC use measured conditioned area-hours with zone or temperature adjustment if required to represent load. Use measured volume or attributable occupancy and use for sanitation. Allocate shared training by actual staff-hours supporting all covered assignments. Assign reserved support to the beneficiary requiring reservation."
+    source_ids:
+      - eu-pef-2021
+      - duval-precinct-2024
+  - rule_id: freight_split
+    applies_to: "inbound and return transport"
+    rule: "For a dedicated trip assign all loaded and causally connected empty legs. Within each shared leg use measured payload mass, occupied volume or capacity slots according to the documented limiting constraint. Charge shared stops and attributable deadhead across the shipments they serve, with actual return journeys recorded. Do not combine a tonne-kilometre background with the same fleet fuel, vehicle and emissions. Assign passenger duties separately unless already represented in the same recorded vehicle trip."
+    source_ids:
+      - eu-pef-2021
+      - eac-emg-2023
+  - rule_id: asset_split
+    applies_to: "reusable goods and facilities"
+    rule: "For each device, container, booth or facility pool, reconcile asset inventory and a consistent driver to the entire modeled service life. Include setup/test use, genuine availability reserved for the election, operation, cleaning, idle periods and any documented redeployment, using asset-appropriate capacity-hours, assigned deployment time or attributable occupied area-hours. Allocate shared storage by occupied volume-days to the assets it holds and then to their service recipients. Document expected future placements and alternative life scenarios. Track operations separately from asset production, installed equipment maintenance and retirement, and reconcile replacement or retirement once across original and subsequent users."
+    source_ids:
+      - eu-pef-2021
+      - eac-emg-2023
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_staging
+      process_id: "stage"
+      flow_role: "Supplies and readiness"
+      record_type: "stock, printer, training and dispatch records"
+      raw_fields: "event and venue key, stock kind, opening stock, receipts, sheets issued, closure-seal material and item counts issued, used, spoiled and returned, replacement and spoilage categories, format, measured sheet mass or basis weight and area, returns, destination, staging and trainee time, storage occupancy"
+      collection_method: "Reconcile store issue, assigned printed stock and receipt records to closing inventory. Use measured paper mass or documented exact format conversion. Reconcile the count of consumed polypropylene closure seals against the event’s issue and return ledger, separating other seal materials. Trace material disposed, retained or transferred separately and assign training and storage resource shares."
+      unit: "kg, sheets, items for seals, hours and m³-days"
+      frequency: "Per issue, event preparation stage and stock movement"
+      temporal_coverage: "From earliest event-specific staging up to return receipts"
+      site_scope: "Stock facility, printer or direct supplier, venue and relevant training sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Paper and consumable mass reconciliation, dated seal issue and return tallies, and dated records for any transfer to a later use"
+    - protocol_id: cp_transport
+      process_id: "move"
+      flow_role: "Freight and duty transport"
+      record_type: "trip sheets, provider receipts and fleet record"
+      raw_fields: "event, vehicle and fuel or power type, leg route and length, load by assigned site, constraining capacity, empty leg and reason, passenger count and duty, fuel or energy if modeled directly"
+      collection_method: "Reconcile delivery and return route logs to site and receiving rosters. Record empty legs, shared journey allocations and overlaps. Link matching freight dataset when using tonne-kilometre. For direct fleet, measure physical fuel or electricity and account for emissions where generated."
+      unit: "km, t, tonne-km, passenger-km and fuel or energy unit"
+      frequency: "Per leg or dedicated event trip"
+      temporal_coverage: "Preparation, polling support and first handover"
+      site_scope: "Supply point, venue and designated receiver with all in-scope legs"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Route, payload and mode evidence, including deadhead and vehicle coverage disclosures"
+    - protocol_id: cp_venue
+      process_id: "operate"
+      flow_role: "Electricity, utilities and cleaning"
+      record_type: "meters, site and maintenance records"
+      raw_fields: "conditioned areas and zone schedule, circuit and power source, equipment hours, temperature when used as driver, metered electricity and heat, water, cleaning product use, refrigerant type and balance, wastewater service and zone occupancy"
+      collection_method: "Record event-start and end or interval meters. Remove overlapping dedicated uses, apportion common services against applicable physical drivers, and substantiate any emissions and treatment flows. Confirm venue/landlord coverage for every active, setup and cleanup zone."
+      unit: "kWh, m³, kg, m²-hours and documented original units"
+      frequency: "Each deployment, utility interval and maintenance event"
+      temporal_coverage: "Setup, schedule, extensions, closure and cleanup with corresponding shared totals"
+      site_scope: "Active polling rooms, support, shared venues and site preparation and staging spaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter hierarchy and energy reconciliation, occupancy or zone drawings and provider utility scope"
+    - protocol_id: cp_close
+      process_id: "close"
+      flow_role: "Completed polling service, stock and waste"
+      record_type: "independent service and receipt records"
+      raw_fields: "event/venue/reporting unit, opening and closing times, authorized service window, configured hours and service stations, aggregate disposition counts, breakdown of ballots supplied and reconciled, records pending, accepted handover, cleanup waste mass and destination"
+      collection_method: "Use signed closeout and intake acknowledgments to count distinct sessions. Reconcile stock across each disposition, check-in and scanner aggregates where comparable, eligible exceptions, and transfers or waste. Retain only evidence compatible with ballot secrecy."
+      unit: "item, hours, sheets and kg"
+      frequency: "Per onsite closure, handover and waste custody event"
+      temporal_coverage: "From opening through last first-receiver acceptance and restoration"
+      site_scope: "Designated site and authorized first receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Deduplicated event register, recorded resolutions, aggregate stock ledger and waste receipt"
+    - protocol_id: cp_assets
+      process_id: "assets"
+      flow_role: "Equipment and facility life cycle"
+      record_type: "asset, rental, maintenance, building, retirement and weighed waste transfer records"
+      raw_fields: "configuration, service dates and asset count or floor area, installation and replacement, per-period usage or held capacity across all users, floor or storage occupancy, supplier profile stages, annual use history, remaining life, actual end destination, and net discarded-scanner mass and receiving treatment record for separate transfers"
+      collection_method: "Verify deployable units, use history, documented future use and available periods against asset or facility scope. Include reserve and idle stock through the complete allocation ledger. Isolate production, service and disposal stages from already counted utilities, repairs, returns or treatment. When the scanner retirement treatment is separate, match the net discarded-scanner mass in kg to the dated waste transfer and treatment receipt, then apply the reconciled lifetime share."
+      unit: "item, m², kg for separate waste transfers, hours, capacity-hours or area-hours"
+      frequency: "Per dispatch, repair, reassignment and retirement, with regular inventory"
+      temporal_coverage: "Entire modeled life with an isolated study event share"
+      site_scope: "Dedicated and shared election stock, rentals and venue infrastructure"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Physical count balance, useful-life evidence, actual plus estimated shares, dated scanner weighing and treatment transfer records, and nonoverlap of supplier profiles"
+  calculation_rules:
+    - id: count_poll_sessions
+      applies_to: "polling_session"
+      rule: "N is the count of unique, fully delivered authority × reporting unit × election event × controlled schedule keys with documented service coverage, closeout and accepted first handover. Relocations or shift handoffs under one recognized service lineage add no session. Reconcile planned, completed, transferred and canceled sessions. Transfer reusable inventory to its documented recipient with a single upstream production charge. Attribute traced preparation and return journeys from a replaced setup to its documented substitute where required to deliver that operation. Record remaining preparation, decommissioning, treatment and transport of canceled or prepared-but-unopened sites as a separately reconciled residual with zero reference items. Reject zero or unknown N."
+      inputs:
+        - cp_close
+        - cp_staging
+      output: "N in item"
+      source_ids:
+        - eac-emg-2023
+        - duval-precinct-2024
+    - id: material_balance
+      applies_to: "each stock line"
+      rule: "For each ballot format or consumable, reconcile starting stock plus received quantities to mutually exclusive dispositions at the boundary. Distinguish controlled retained records, unused retained stock, verified transfer for reuse, waste sent to treatment, and explained residuals. Record spoiled status separately from final disposition so a spoiled item can enter the balance only once. Apply mass conversions separately by format using measured item mass or area × basis weight in consistent units. Do not record items in official custody as waste."
+      inputs:
+        - cp_staging
+        - cp_close
+      output: "Reconciled attributable mass for each atomic stock or waste flow"
+      source_ids:
+        - eac-emg-2023
+        - duval-precinct-2024
+    - id: allocation_by_driver
+      applies_to: "common flows and asset life phases"
+      rule: "Allocate each common pool Q after subtracting already assigned quantities using the service driver divided by the same-scope sum across all users. For each equipment or facility asset a multiply its modeled lifetime inventory by D_a,session / D_a,life using the same driver and asset scope. Show separately session, other service, other period and assigned idle shares. Their sum must equal the lifetime denominator. Expose any portion without a defensible driver and reject material unexplained shares."
+      inputs:
+        - cp_venue
+        - cp_transport
+        - cp_assets
+        - cp_staging
+      output: "Attributable physical quantities by flow and period"
+      source_ids:
+        - eu-pef-2021
+    - id: freight_quantity
+      applies_to: "road_freight, duty_car"
+      rule: "Sum attributable tonnes × loaded km by compatible vehicle type. Use the documented load or occupied capacity share per leg, then retain its conversion to physical tonnes. Record credited or charged empty km separately. Quantify an attributable empty leg using a matching provider vehicle-km or direct vehicle inventory if it is outside the load-profile coverage, never as a zero-mass freight product or duplicate vehicle burden. Passenger-km uses covered travellers × route km."
+      inputs:
+        - cp_transport
+      output: "Freight tonne-km, separately accounted empty movements and duty passenger-km"
+      source_ids:
+        - eu-pef-2021
+    - id: scale_session
+      applies_to: "all non-reference exchanges"
+      rule: "Sum the directly measured plus allocated quantities attributable to the completed session or comparable disclosed group. Divide by its N per separate exchange. If capacity and technology differ materially, first stratify cohorts. If documents span election cycles, use activity and stock bridges to avoid both omission and repeated assignment. Preserve original units and retain excluded activity totals separately."
+      inputs:
+        - cp_staging
+        - cp_transport
+        - cp_venue
+        - cp_close
+        - cp_assets
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - eu-pef-2021
+        - eac-emg-2023
+  data_quality_requirements:
+    - id: official_sessions
+      applies_to: "reference data"
+      requirement: "Demonstrate matching start, end, site and receiving evidence. Distinguish scheduled and actual hours, setup and cleanup, accessibility requirements, equipment and staffing configuration, aggregate demand and interruptions."
+      evidence: "Venue and independent receiver acknowledgments and event summary"
+    - id: resource_trace
+      applies_to: "inventory"
+      requirement: "Reconcile venue and travel emissions, utility, supplier, stock and treatment boundaries with measured or documented physical evidence. Retain any unit conversion, measured or estimated classification and uncertainty."
+      evidence: "Allocation ledger, meter and transport receipts, material balance, supplier and end-of-life evidence"
+    - id: aggregate_only
+      applies_to: "evidence retained or shared"
+      requirement: "Keep all individual check-in entries, ballot contents and choices under appropriate authority and out of the inventory package. Use only aggregate throughput, counters, asset qualification and stock disposition evidence."
+      evidence: "Aggregated counts and auditable custody references without voter-ballot linkage"
+validation_rules:
+  - rule_id: reject_wrong_service
+    applies_to: "reference flow"
+    rule: "Reject an uncommissioned service, missing closeout acceptance, incomplete assigned service window or unaccounted interruption, or a different technology/route. Reject counting a ballot, voter, contest, day of preparation, shared desk or reassigned venue as a distinct complete session."
+    source_ids:
+      - unsd-cpc3-2025
+      - eac-emg-2023
+      - duval-precinct-2024
+  - rule_id: reject_missing_mass
+    applies_to: "supplies and movements"
+    rule: "Reject unexplained inventory deficits, stock mass conversions using unsupported formats, missing dedicated stock or committed logistics, package and equipment overlap with supplier datasets, disputed treatment scope, or records in lawful custody classified as disposed."
+    source_ids:
+      - eac-emg-2023
+      - eu-pef-2021
+  - rule_id: reject_incomplete_alloc
+    applies_to: "allocation and service group"
+    rule: "Reject positive residual pools with an unsupported or zero causal denominator, unreconciled loaded/empty vehicle legs, unassigned material standby or lifetime shares, modelled quantities lacking evidence, and N ≤ 0. Do not compare groups with incompatible authority service scope, route, scheduled hours, access provision or resource coverage."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: reject_individual_records
+    applies_to: "published evidence"
+    rule: "Reject data packages containing voter-identifying, individual ballot or choice-linked records. Treat turnout, raw ballot supplies and station deployment as operational context, independent of vote content, election integrity determinations or outcomes."
+    source_ids:
+      - eac-emg-2023
+      - duval-precinct-2024
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Public provider-side inventory for a completed Election Day paper-ballot polling-place session"
+  allowed_use: "Join once at the documented administrative transfer boundary in a wider election-service model and compare equivalent accessibility, time, technology and service profiles"
+  excluded_use: "Voter behavior or individual footprint, candidate or result evaluation, authority-wide operations, postal or remote voting, central canvass, certification, later archiving"
+  required_metadata: "Authority, schedule and window, counting key and N, route and site mix, accommodations, turnaround, completion and acknowledgement evidence, physical stock, asset, transport and allocation boundaries"
+  required_quality_disclosure: "Noncoverage and excluded activity, observed and estimated components, asset service-life assumptions, venue and logistics shares, seasonal/event qualifications, throughput and disruption summary"
+  update_trigger: "Change in prescribed polling operation, polling hours or coverage, site or scanner technology, accessibility provision, utility, per-session provisioning, vendor scope, shared freight or capital allocation"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 489–490, subclasses 91111–91119. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Government administration of elections and scope separation from the four preceding subclasses"
+  - id: "eac-emg-2023"
+    type: "official_guidance"
+    reference: "US Election Assistance Commission, Election Management Guidelines, ch. 16, pp. 121–123, Polling Place Supplies and Equipment and Canvass and Post-Election Review of Supplies. https://www.eac.gov/sites/default/files/electionofficials/EMG/EAC_Election_Management_Guidelines_508.pdf"
+    used_for: "Supply and equipment documentation, paper ballot issue and closeout trace, receiving boundary versus central electoral functions"
+  - id: "duval-precinct-2024"
+    type: "official_guidance"
+    reference: "Duval County Supervisor of Elections, Handbook for Precinct Managers, 2024, Appendix A of ESC-0353-24, ch. 1 and Election Day sequence, handbook p. 6, PDF p. 62. https://www.eac.gov/sites/default/files/2025-04/PWT_LMS_Duval_FL_2024.pdf"
+    used_for: "Prescribed local procedures for site setup, staffing, equipment provisioning, closing reconciliation and first handover"
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission, Recommendation (EU) 2021/2279 corrected Annex I, §§3.2.1, 4.4.3–4.4.4 and 4.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Functional unit description, explicit capital relevance and assumptions, priority of subdivision and physical allocation"
+  - id: "epa-ghg-hub-2024"
+    type: "method_factor"
+    reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
+    used_for: "Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
+  - id: "ipcc-energy-2006"
+    type: "method_factor"
+    reference: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Tables 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)"
+    used_for: "Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:7953ca0045de5f2d9606d03ea6fc3bf14eb896ce9278d16208a652060440114e"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5685"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5685
+          line: 54
+          column: 1
+        end:
+          offset: 9341
+          line: 73
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The election authority has designated the site, route, event date and scheduled service hours. Begin with first traceable event-specific staging of assigned assets and supplies or the first site-specific preparation, whichever begins earlier. Include pre-delivery preparation and testing tied to the session. |\n| starting_condition_role | Assigns a discrete service scope and opens the event inventory before public opening |\n| product_classification_scope | The public service of election-administering units within CPC 3.0 subclass 91119. It is neither legislative administration nor government financial, planning/statistical or R&D administration. |\n| recursive_input_rule | Where setup, printing, venue provision, transport or equipment operation is delegated, use one documented supply inventory at the handoff or account for the underlying exchanges. Track each internal transfer and do not count an intermediate contract as an additional completed polling session. |\n| upstream_dataset_requirement | Link supplies, equipment, facilities, maintenance, utilities, freight, business travel and documented waste treatment to matching inventories with declared stage and geographic coverage. |\n| disclosure | Disclose session grouping, reserved and occupied spaces, equipment route, concurrency with other building functions, supplies inventory, attributable logistics and worker duty travel, route disruptions, and upstream supplier and downstream custody boundaries. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| service_cut | event | Include session-specific venue readiness, training share, assembly, testing, packing and delivery as appropriate. Include accessible entry, staffed check-in, ballot issue and scanner operation plus routine in-scope incident and provisional intake. Include local closure, supply and records reconciliation, cleanup, and return transport to the first authorized receiver. Confirm the reference service at the later of venue restoration and the last documented acceptance needed to complete first handover. Stop the custody leg at the first authorized receiver and exclude subsequent movement, central counting, certification and storage. Keep handover acceptance and local operational records separate from electoral result outcomes. | eac-emg-2023, duval-precinct-2024 |\n| separate_use | co-located and later operations | Authorities may share buildings, staff support, equipment and stock among programs. Subdivide absentee, early-voting, canvass, certification, recount and post-handover storage activities when they share the same site or equipment. Exclude voter journeys and private or campaign activity. Include trips made on assigned duty to move staff, equipment or supplies after duty starts, with the modeled travel boundary declared. | eac-emg-2023, eu-pef-2021 |\n| physical_scope | facilities, operating support and supplies | Include attributable setup and operating energy, backup power, common facilities, cleaning and sanitation, paper ballot supply, printing and general supplies, venue floor space, configured equipment and reuse over documented lifetimes. Include transport of supplies and equipment and relevant vendor-operated service shares. Link treatment only for waste actually generated in scope. Ballots and records handed over for legal retention are records in custody. Their printing burden belongs to serving the session, while later disposal and archive operation lie beyond this boundary. | eac-emg-2023, duval-precinct-2024, eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 8
+              column: 1
+            end:
+              offset: 297
+              line: 8
+              column: 58
+          text: "# Election Day polling-place operation with paper ballots"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5685
+              line: 54
+              column: 1
+            end:
+              offset: 5706
+              line: 54
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_38800"
+      family: "allocation"
+      span:
+        start:
+          offset: 38800
+          line: 635
+          column: 1
+        end:
+          offset: 41595
+          line: 644
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| one_session | services and records | The reference product is the completed polling-place session. Multiple races, voters, ballots, scanner counts and closing records are activity or reconciliation quantities. Reserve material dedicated to the session remains in its inventory when unusable elsewhere, even if unopened. Transfer reusable stock only where receiving stock records establish another destination and keep a single charge for its production; local handling and freight remain attributable to their respective use. | eac-emg-2023, duval-precinct-2024, eu-pef-2021 |\n| operate_split | utilities, venue and staff support | Use direct metering or traced records before physical allocation. Assign room and equipment time to polling, other concurrent services and idle support. Prefer metered circuit and conditioned-zone energy, or justified equipment runtime for assigned loads. For residual zone HVAC use measured conditioned area-hours with zone or temperature adjustment if required to represent load. Use measured volume or attributable occupancy and use for sanitation. Allocate shared training by actual staff-hours supporting all covered assignments. Assign reserved support to the beneficiary requiring reservation. | eu-pef-2021, duval-precinct-2024 |\n| freight_split | inbound and return transport | For a dedicated trip assign all loaded and causally connected empty legs. Within each shared leg use measured payload mass, occupied volume or capacity slots according to the documented limiting constraint. Charge shared stops and attributable deadhead across the shipments they serve, with actual return journeys recorded. Do not combine a tonne-kilometre background with the same fleet fuel, vehicle and emissions. Assign passenger duties separately unless already represented in the same recorded vehicle trip. | eu-pef-2021, eac-emg-2023 |\n| asset_split | reusable goods and facilities | For each device, container, booth or facility pool, reconcile asset inventory and a consistent driver to the entire modeled service life. Include setup/test use, genuine availability reserved for the election, operation, cleaning, idle periods and any documented redeployment, using asset-appropriate capacity-hours, assigned deployment time or attributable occupied area-hours. Allocate shared storage by occupied volume-days to the assets it holds and then to their service recipients. Document expected future placements and alternative life scenarios. Track operations separately from asset production, installed equipment maintenance and retirement, and reconcile replacement or retirement once across original and subsequent users. | eu-pef-2021, eac-emg-2023 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 8
+              column: 1
+            end:
+              offset: 297
+              line: 8
+              column: 58
+          text: "# Election Day polling-place operation with paper ballots"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 38800
+              line: 635
+              column: 1
+            end:
+              offset: 38840
+              line: 635
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_52285"
+      family: "validation"
+      span:
+        start:
+          offset: 52285
+          line: 674
+          column: 1
+        end:
+          offset: 53873
+          line: 683
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| reject_wrong_service | reference flow | Reject an uncommissioned service, missing closeout acceptance, incomplete assigned service window or unaccounted interruption, or a different technology/route. Reject counting a ballot, voter, contest, day of preparation, shared desk or reassigned venue as a distinct complete session. | unsd-cpc3-2025, eac-emg-2023, duval-precinct-2024 |\n| reject_missing_mass | supplies and movements | Reject unexplained inventory deficits, stock mass conversions using unsupported formats, missing dedicated stock or committed logistics, package and equipment overlap with supplier datasets, disputed treatment scope, or records in lawful custody classified as disposed. | eac-emg-2023, eu-pef-2021 |\n| reject_incomplete_alloc | allocation and service group | Reject positive residual pools with an unsupported or zero causal denominator, unreconciled loaded/empty vehicle legs, unassigned material standby or lifetime shares, modelled quantities lacking evidence, and N ≤ 0. Do not compare groups with incompatible authority service scope, route, scheduled hours, access provision or resource coverage. | eu-pef-2021 |\n| reject_individual_records | published evidence | Reject data packages containing voter-identifying, individual ballot or choice-linked records. Treat turnout, raw ballot supplies and station deployment as operational context, independent of vote content, election integrity determinations or outcomes. | eac-emg-2023, duval-precinct-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 8
+              column: 1
+            end:
+              offset: 297
+              line: 8
+              column: 58
+          text: "# Election Day polling-place operation with paper ballots"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 52285
+              line: 674
+              column: 1
+            end:
+              offset: 52307
+              line: 674
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "service_cut"
+      identity_kind: "explicit"
+      unit_id: "normative_5685"
+      source_span:
+        start:
+          offset: 7344
+          line: 69
+          column: 1
+        end:
+          offset: 8137
+          line: 69
+          column: 794
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "separate_use"
+      identity_kind: "explicit"
+      unit_id: "normative_5685"
+      source_span:
+        start:
+          offset: 8138
+          line: 70
+          column: 1
+        end:
+          offset: 8641
+          line: 70
+          column: 504
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "physical_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_5685"
+      source_span:
+        start:
+          offset: 8642
+          line: 71
+          column: 1
+        end:
+          offset: 9339
+          line: 71
+          column: 698
+    - pointer: "/allocation_rules/0"
+      rule_id: "one_session"
+      identity_kind: "explicit"
+      unit_id: "normative_38800"
+      source_span:
+        start:
+          offset: 38913
+          line: 639
+          column: 1
+        end:
+          offset: 39491
+          line: 639
+          column: 579
+    - pointer: "/allocation_rules/1"
+      rule_id: "operate_split"
+      identity_kind: "explicit"
+      unit_id: "normative_38800"
+      source_span:
+        start:
+          offset: 39492
+          line: 640
+          column: 1
+        end:
+          offset: 40184
+          line: 640
+          column: 693
+    - pointer: "/allocation_rules/2"
+      rule_id: "freight_split"
+      identity_kind: "explicit"
+      unit_id: "normative_38800"
+      source_span:
+        start:
+          offset: 40185
+          line: 641
+          column: 1
+        end:
+          offset: 40777
+          line: 641
+          column: 593
+    - pointer: "/allocation_rules/3"
+      rule_id: "asset_split"
+      identity_kind: "explicit"
+      unit_id: "normative_38800"
+      source_span:
+        start:
+          offset: 40778
+          line: 642
+          column: 1
+        end:
+          offset: 41593
+          line: 642
+          column: 816
+    - pointer: "/validation_rules/0"
+      rule_id: "reject_wrong_service"
+      identity_kind: "explicit"
+      unit_id: "normative_52285"
+      source_span:
+        start:
+          offset: 52380
+          line: 678
+          column: 1
+        end:
+          offset: 52761
+          line: 678
+          column: 382
+    - pointer: "/validation_rules/1"
+      rule_id: "reject_missing_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_52285"
+      source_span:
+        start:
+          offset: 52762
+          line: 679
+          column: 1
+        end:
+          offset: 53110
+          line: 679
+          column: 349
+    - pointer: "/validation_rules/2"
+      rule_id: "reject_incomplete_alloc"
+      identity_kind: "explicit"
+      unit_id: "normative_52285"
+      source_span:
+        start:
+          offset: 53111
+          line: 680
+          column: 1
+        end:
+          offset: 53529
+          line: 680
+          column: 419
+    - pointer: "/validation_rules/3"
+      rule_id: "reject_individual_records"
+      identity_kind: "explicit"
+      unit_id: "normative_52285"
+      source_span:
+        start:
+          offset: 53530
+          line: 681
+          column: 1
+        end:
+          offset: 53871
+          line: 681
+          column: 342
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5685"
+      source_span:
+        start:
+          offset: 5685
+          line: 54
+          column: 1
+        end:
+          offset: 5706
+          line: 54
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5685"
+      source_span:
+        start:
+          offset: 5734
+          line: 58
+          column: 1
+        end:
+          offset: 7271
+          line: 65
+          column: 277
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_38800"
+      source_span:
+        start:
+          offset: 38800
+          line: 635
+          column: 1
+        end:
+          offset: 38840
+          line: 635
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_52285"
+      source_span:
+        start:
+          offset: 52285
+          line: 674
+          column: 1
+        end:
+          offset: 52307
+          line: 674
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:7953ca0045de5f2d9606d03ea6fc3bf14eb896ce9278d16208a652060440114e"
+  generated_content_sha256: "sha256:fe653f42768191171af9e0dff4ddf40787803ea93b400842f73f205b66eab763"

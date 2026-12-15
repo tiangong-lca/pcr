@@ -1,0 +1,676 @@
+{
+  "code": "92919",
+  "files": {
+    "manifest.yaml": "423361ed6467cc44ca83b91cf190f6e764cd41dc9dff87fdb11acbae0391f599",
+    "pcr.en-US.md": "0bb6c8c8764d6315ea2fa4fcd362890f86dd1536d0f9d66a42af75d8bef1a249",
+    "pcr.zh-CN.md": "917886d1a604b63983d9a1e67340505b8623e2c1ecfc668ddbf5b381423752f1",
+    "structured.yaml": "ff8eb6f658792b96882a8f0310c2068176e5de12860d397c24742f4c4da5e21f"
+  },
+  "exchanges": [
+    {
+      "process": "cbt_approved_site_training",
+      "row": "offroad_tailpipe_fossil_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_tailpipe",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "Report separately only for a verified petrol vehicle stage with valid measured or source-supported matching combustion quantities. Remove overlap where a supplied process already includes this emission. Use the selected flow for emissions to air with an unspecified compartment. Where project evidence identifies a specific air compartment, use a Tiangong flow that matches that compartment. This identity covers directly emitted fossil CO₂ in kg to unspecified air, ILCD category 1.3.4. Use a more specific compatible compartment where established and distinguish any biogenic component. Do not count direct emissions again if already included in the selected service.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Stoichiometric scale sanity check under provisional density/composition assumptions. Approved-Site collects its own fuel and direct fossil carbon, with biogenic fractions and different air compartments handled independently. The exact assumed products are 0.72 × 0.84 × 44/12 = 2.2176 and 0.78 × 0.88 × 44/12 = 2.5168 kg CO₂/L. Those values are widened to a provisional 2.2–2.55 kg CO₂/L screen.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "2.2",
+            "upper": "2.55",
+            "unit": "kg CO2/L",
+            "basis": "one measured litre of unblended fossil motor petrol, with assumed density 0.72–0.78 kg/L and carbon mass fraction 0.84–0.88, assuming complete oxidation. The assumed endpoints give 0.72 × 0.84 × 44/12 = 2.2176 and 0.78 × 0.88 × 44/12 = 2.5168 kg CO₂/L. Expand those calculated endpoints to a provisional screening interval of 2.2–2.55 kg CO₂/L. Use a verified case-specific factor or measurement for the actual blend and operating regime.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "cbt_road_stage",
+      "row": "road_tailpipe_fossil_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_tailpipe",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "Allocate actual eligible road practice fuel emissions from the scoped vehicle record only once. Any material other pollutant or biogenic carbon flow is separately evidenced and identified. Use the selected flow for emissions to air with an unspecified compartment. Where project evidence identifies a specific air compartment, use a Tiangong flow that matches that compartment. This identity covers directly emitted fossil CO₂ in kg to unspecified air, ILCD category 1.3.4. Use a more specific compatible compartment where established and distinguish any biogenic component. Do not count direct emissions again if already included in the selected service.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Stoichiometric scale sanity check under provisional density/composition assumptions. Road-Stage collects its own fuel and direct fossil carbon, with biogenic fractions and different air compartments handled independently. The exact assumed products are 0.72 × 0.84 × 44/12 = 2.2176 and 0.78 × 0.88 × 44/12 = 2.5168 kg CO₂/L. Those values are widened to a provisional 2.2–2.55 kg CO₂/L screen.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "2.2",
+            "upper": "2.55",
+            "unit": "kg CO2/L",
+            "basis": "one measured litre of unblended fossil motor petrol, with assumed density 0.72–0.78 kg/L and carbon mass fraction 0.84–0.88, assuming complete oxidation. The assumed endpoints give 0.72 × 0.84 × 44/12 = 2.2176 and 0.78 × 0.88 × 44/12 = 2.5168 kg CO₂/L. Expand those calculated endpoints to a provisional screening interval of 2.2–2.55 kg CO₂/L. Use a verified case-specific factor or measurement for the actual blend and operating regime.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "cbt_entry_theory",
+      "row": "linked_cbt_opening_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_entry",
+      "baseline_name": "Linked CBT opening course record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Linked CBT opening course record",
+      "verify_with": "Masked enrolment and instructor work log"
+    },
+    {
+      "process": "cbt_approved_site_training",
+      "row": "received_cbt_opening_record",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_entry",
+      "baseline_name": "Linked CBT opening course record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Linked CBT opening course record",
+      "verify_with": "Masked enrolment and instructor work log"
+    },
+    {
+      "process": "cbt_approved_site_training",
+      "row": "offroad_petrol",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / L",
+      "collection": "cp_fleet_energy",
+      "baseline_name": "Unleaded motor petrol consumed in approved-site training",
+      "searched": true,
+      "status": "bound",
+      "identity": "1611d42e-3a3f-46ff-b994-466fa33ca65d@01.01.000",
+      "conditions": "Use observed actual approved-site fuel for instructor and learner vehicles separately recorded by role and grade and summed only where compatible. Use this volume identity for verified unleaded motor petrol received at the point of use. When the linked inventory requests m3, convert recorded litres using 1 L = 0.001 m3. Record the actual fuel blend and supplying process, and include supply and direct combustion coverage once.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Low-speed course screen only where engine size, duty and learner role match. It does not constrain route length or represent DVSA measured workloads.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0.15",
+            "upper": "1.8",
+            "unit": "L/engine-hour",
+            "basis": "one actual engine-on hour on a 50–125 cm³ learner motorcycle during supervised low-speed maneuvers. Provisional 0.15–1.8 L/h covers substantial idling through repeated stop-start; collect actual fuel and separate instructor, larger engines, hot standby and unrelated use.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "cbt_approved_site_training",
+      "row": "offroad_charging_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_fleet_energy",
+      "baseline_name": "Metered charging electricity for approved-site training vehicles",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Metered charging electricity for approved-site training vehicles",
+      "verify_with": "Vehicle-role use, tank balance or charger observation",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Use the charge-side pool rather than seat-hours. If battery-side use splits phases, reconcile actual charger losses and use all vehicles in the denominator.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "off-road vehicle charge electricity attributable within a mixed-use charger interval divided by independently metered AC charge-only electricity for all vehicles on the same charger circuit and interval. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "cbt_approved_site_training",
+      "row": "linked_offroad_completion_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_offroad",
+      "baseline_name": "Linked CBT approved-site training progress record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Linked CBT approved-site training progress record",
+      "verify_with": "Approved site, trainee and equipment time/usage log"
+    },
+    {
+      "process": "cbt_road_stage",
+      "row": "received_offroad_completion_record",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_offroad",
+      "baseline_name": "Linked CBT approved-site training progress record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Linked CBT approved-site training progress record",
+      "verify_with": "Approved site, trainee and equipment time/usage log"
+    },
+    {
+      "process": "cbt_road_stage",
+      "row": "road_petrol",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / L",
+      "collection": "cp_fleet_energy",
+      "baseline_name": "Unleaded motor petrol consumed during supervised road training",
+      "searched": true,
+      "status": "bound",
+      "identity": "1611d42e-3a3f-46ff-b994-466fa33ca65d@01.01.000",
+      "conditions": "Use observed actual road-training fuel, separate from approved-site use and other riding or commute. Reconcile actual blend and quantities. Use this volume identity for verified unleaded motor petrol received at the point of use. When the linked inventory requests m3, convert recorded litres using 1 L = 0.001 m3. Record the actual fuel blend and supplying process, and include supply and direct combustion coverage once.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Road operating screen differs from the low-speed off-road time basis. Use actual measured fuel and distance, and keep instructor machines separate.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "2",
+            "upper": "7",
+            "unit": "L/100 vehicle-km",
+            "basis": "100 actual on-road vehicle-km by a 50–125 cm³ learner motorcycle in normal solo riding or supervised stop–start training, using 0.02–0.07 L/km as a broad initial screening band. Treat lengthy stationary engine operation or other motorcycle classes separately.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "cbt_road_stage",
+      "row": "road_charging_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_fleet_energy",
+      "baseline_name": "Metered charging electricity attributable to supervised road training vehicles",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Metered charging electricity attributable to supervised road training vehicles",
+      "verify_with": "Vehicle-role use, tank balance or charger observation",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Charger sessions and state-of-charge or metered battery duty are needed to separate supervised road, off-road and non-course mileage. Reconcile wall-side charging by vehicle and interval to actual road/off-road traction or state-of-charge changes and charger losses before allocating only attributable kWh."
+      }
+    },
+    {
+      "process": "cbt_road_stage",
+      "row": "attested_full_course_complete",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_road",
+      "baseline_name": "Attested full CBT course completion record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Attested full CBT course completion record",
+      "verify_with": "Matched road training activity and all-element completion ledger"
+    },
+    {
+      "process": "cbt_issue_original",
+      "row": "received_full_course_complete",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_road",
+      "baseline_name": "Attested full CBT course completion record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Attested full CBT course completion record",
+      "verify_with": "Matched road training activity and all-element completion ledger"
+    },
+    {
+      "process": "cbt_issue_original",
+      "row": "unused_dl196_controlled_form_set",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / form-set",
+      "collection": "cp_certificate",
+      "baseline_name": "DVSA controlled DL196 paper form set",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "DVSA controlled DL196 paper form set",
+      "verify_with": "Masked course certification and controlled form inventory ledger",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "cbt_issue_original",
+      "row": "certificate_record_ink",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Black document ink for physical certification",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Black document ink for physical certification",
+      "verify_with": "Issue and stock logs, printing and waste disposition"
+    },
+    {
+      "process": "cbt_issue_original",
+      "row": "first_valid_dl196_for_course",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_certificate",
+      "baseline_name": "Completed Great Britain motorcycle compulsory basic training passage with first original DL196 issued",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Completed Great Britain motorcycle compulsory basic training passage with first original DL196 issued",
+      "verify_with": "Masked course certification and controlled form inventory ledger"
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "physical_classroom_service",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area-time / m²·h",
+      "collection": "cp_venue",
+      "baseline_name": "Commissioned classroom occupancy for CBT",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Commissioned classroom occupancy for CBT",
+      "verify_with": "Physical site occupation and measurement record"
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "approved_training_site_service",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area-time / m²·h",
+      "collection": "cp_venue",
+      "baseline_name": "Commissioned approved outdoor practice area occupancy",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Commissioned approved outdoor practice area occupancy",
+      "verify_with": "Physical site occupation and measurement record"
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "cbt_room_grid_power",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_venue",
+      "baseline_name": "Metered noncharging venue electricity for classroom or practice support",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Metered noncharging venue electricity for classroom or practice support",
+      "verify_with": "Physical site occupation and measurement record",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Targets overlap between venue service, CBT circuit electricity and vehicle charging.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "CBT-attributed classroom or practice-support electricity on a shared venue circuit divided by the same-period independently metered circuit total less all separately measured training chargers and direct non-overlapping loads. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "petrol_training_motorcycle_asset",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Petrol training motorcycle asset",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Petrol training motorcycle asset",
+      "verify_with": "Asset inventory, use, maintenance and retirement records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "This is a use-share check used solely when operating hours are the causal driver; an item-equivalent amount follows after applying it to the matched asset.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "vehicle-hour/vehicle-hour",
+            "basis": "eligible petrol motorcycle operating hours assigned to this course cohort for one observed asset divided by that same asset’s positive documented full-life operating hours across all user roles and other use. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "electric_training_motorcycle_asset",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Battery electric training motorcycle asset",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Battery electric training motorcycle asset",
+      "verify_with": "Asset inventory, use, maintenance and retirement records"
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "separately_changed_training_tyre",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Replacement motorcycle tyre for the verified fleet",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Replacement motorcycle tyre for the verified fleet",
+      "verify_with": "Asset inventory, use, maintenance and retirement records"
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "mineral_engine_lubricant",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_assets",
+      "baseline_name": "Mineral engine lubricating oil for actual training fleet servicing",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Mineral engine lubricating oil for actual training fleet servicing",
+      "verify_with": "Asset inventory, use, maintenance and retirement records"
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "cbt_training_helmet",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_gear",
+      "baseline_name": "Reusable motorcycle training helmet",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Reusable motorcycle training helmet",
+      "verify_with": "Equipment inventory and observed role-specific usage"
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "cbt_training_protective_jacket",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_gear",
+      "baseline_name": "Reusable motorcycle protective training jacket",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Reusable motorcycle protective training jacket",
+      "verify_with": "Equipment inventory and observed role-specific usage",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Check whether a reusable identified jacket is in scope and a compatible physical lifetime basis exists. No estimate of number of garments purchased.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "wear-hour/wear-hour",
+            "basis": "actual eligible course wear hours for a particular service jacket divided by documented positive full-life same-jacket wear hours including other rental and private users. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "cbt_helmet_headset",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_gear",
+      "baseline_name": "Training radio headset asset",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Training radio headset asset",
+      "verify_with": "Equipment inventory and observed role-specific usage"
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "printed_classroom_instruction_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / sheet",
+      "collection": "cp_media",
+      "baseline_name": "Uncoated paper for observed instruction handouts",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Uncoated paper for observed instruction handouts",
+      "verify_with": "Issue and stock logs, printing and waste disposition",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "observed_course_record_hosted_storage",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Storage-time / GB·h",
+      "collection": "cp_ict",
+      "baseline_name": "Hosted course documentation storage up to first issue",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted course documentation storage up to first issue",
+      "verify_with": "Measured storage time and disclosed provider stage"
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "cbt_site_asphalt_surface",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m²",
+      "collection": "cp_venue",
+      "baseline_name": "Asphalt practice surface asset",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Asphalt practice surface asset",
+      "verify_with": "Physical site occupation and measurement record"
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "commissioned_certified_instructor",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Duration / instructor-hour",
+      "collection": "cp_provider",
+      "baseline_name": "Separately commissioned certified CBT instruction service",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Separately commissioned certified CBT instruction service",
+      "verify_with": "Provider scope and delivered instructional activity ledger",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Contracted scope and actual group workload are not published. The two-hour road minimum and 2:1 ceiling address course conformity rather than purchased labour. Join scoped provider invoices to certified instructor and disjoint interval/group logs. Attribute observed instructor-hours once across actual beneficiaries, including attributable failed instructional work."
+      }
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "cbt_document_paper_recycling",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Discarded ordinary training paper sent to evidenced recycling",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Discarded ordinary training paper sent to evidenced recycling",
+      "verify_with": "Issue and stock logs, printing and waste disposition",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Exclude assumed recycling and void controlled DL196 stock when it follows a distinct custody or disposal route.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "documented dry ordinary CBT paper delivered to an identified recycler divided by grade-matched dry mass of ordinary CBT paper physically available for discard in that matched period from opening stock and new issues. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "cbt_shared_support",
+      "row": "cbt_retired_tyre_treatment",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_assets",
+      "baseline_name": "Retired training motorcycle tyre sent to documented treatment",
+      "searched": true,
+      "status": "bound",
+      "identity": "f24cbd06-38a5-47ec-8f7a-748a52bf9a88@01.01.002",
+      "conditions": "Attribute measured waste tyre mass to actual verified treatment only if not already included in the fleet support or maintenance process. The linked waste identity covers end-of-life pneumatic rubber tyres actually collected at the receiving plant before treatment, measured in kg. Verify that condition and the actual treatment provider. Model separately the attributable collection transport only if outside the linked waste treatment inventory.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Use route-specific retired stock mass, never the new-tyre nameplate or cumulative replacement count as a waste denominator.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "matched kilograms of the eligible retired training tyre lot verified at the treatment facility inlet divided by independently weighed retired tyre lot from the corresponding training fleet ready for dispatch in matched condition, after non-tyre parts are removed. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

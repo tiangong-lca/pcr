@@ -1,0 +1,469 @@
+{
+  "code": "92410",
+  "files": {
+    "manifest.yaml": "a5a0d076ae9e4086275df3e92db57d8b4e1da9e2f3e52a2d7a67f0634e90c921",
+    "pcr.en-US.md": "f3042c39560c5d4500bbad5e3207e202329082f6ce4d7b5fe2cde11863e4d77a",
+    "pcr.zh-CN.md": "7c97211f5f290865d7e1a5f5e20e73ae233ad47b8a78ab3f53a3d6e4690cc8e3",
+    "structured.yaml": "4150ec0011e9430573e0b310b75125302710b0659675003399f19510f5b23d74"
+  },
+  "exchanges": [
+    {
+      "process": "course_delivery",
+      "row": "programme_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_teaching_stock",
+      "baseline_name": "Uncoated office copy paper for taught Passerelle lessons",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Attribute actual print, class handouts, preparation and cancelled or repeated session print. Separate assessment copies and learner personal printing. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
+    },
+    {
+      "process": "course_delivery",
+      "row": "delivered_passerelle",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "collect_pathway",
+      "baseline_name": "Complete delivered Zürich KME Passerelle pathway",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Complete delivered Zürich KME Passerelle pathway",
+      "verify_with": "Admitted roster, delivery, study participation and assessment records"
+    },
+    {
+      "process": "course_delivery",
+      "row": "teaching_discarded_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_teaching_stock",
+      "baseline_name": "Discarded white teaching paper from Passerelle lessons",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Discarded white teaching paper from Passerelle lessons",
+      "verify_with": "Print, purchase, stock, issue and disposal ledger",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Bound the component discard by physical stock for Passerelle teaching sessions from the same independently measured period or print batch. Spoils belong to the gross issued stock regardless of printing. Retained papers, transfers and unused returns reconcile as separate fates.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "For Passerelle teaching sessions, divide separately weighed discarded paper kg by independently recorded gross available kg of the same paper grade and stock period or traceable print batch. Gross available paper is attributable opening stock plus newly issued or supplied whole stock, counting each sheet once whether blank, printed or spoiled. Discarded paper and print spoils within the same stock boundary are included in gross available paper. Reconcile unused returns, carried stock and other transfers separately as competing fates. Exclude bound volumes, examination paper, personal study paper and other grades from both totals. Require a positive denominator, tare containers and compare the same moisture state.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "curricular_study",
+      "row": "printed_required_book",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_study",
+      "baseline_name": "Printed paper textbook for compulsory Passerelle study",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Printed paper textbook for compulsory Passerelle study",
+      "verify_with": "Task assignment and submissions, observed usage, access logs, anonymous physical survey, copies and shelf records",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "curricular_study",
+      "row": "personal_print_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_study",
+      "baseline_name": "Uncoated copy paper used for required off-campus study",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Count weighed or recorded paper specific to required study. Identify personal, school and commercial printing to prevent repeated attribution. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
+    },
+    {
+      "process": "curricular_study",
+      "row": "offsite_device_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_study",
+      "baseline_name": "Grid electricity for personal learning-device charging off campus",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for personal learning-device charging off campus",
+      "verify_with": "Task assignment and submissions, observed usage, access logs, anonymous physical survey, copies and shelf records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The BYOD policy specifies device access but no model, plug-level draw or attendance at offsite charging. Acquire coincident net charger measurements and scope-tagged required study records, include attributable charger losses and identify previously attributed campus charging."
+      }
+    },
+    {
+      "process": "curricular_study",
+      "row": "offsite_incremental_lighting",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_study",
+      "baseline_name": "Grid electricity for incremental off-campus study lighting",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for incremental off-campus study lighting",
+      "verify_with": "Task assignment and submissions, observed usage, access logs, anonymous physical survey, copies and shelf records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Study hours do not establish that lighting was incremental rather than shared family/estate baseload. Use a matched with-study and without-study plug or circuit record, actual room schedule and lighting power profile by place."
+      }
+    },
+    {
+      "process": "curricular_study",
+      "row": "discarded_selfstudy_copy_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_study",
+      "baseline_name": "Discarded copy paper from required off-campus study",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Discarded copy paper from required off-campus study",
+      "verify_with": "Task assignment and submissions, observed usage, access logs, anonymous physical survey, copies and shelf records",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Bound the component discard by physical stock for required Passerelle off-campus study tasks from the same independently measured period or print batch. Spoils belong to the gross issued stock regardless of printing. Retained papers, transfers and unused returns reconcile as separate fates.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "For required Passerelle off-campus study tasks, divide separately weighed discarded paper kg by independently recorded gross available kg of the same paper grade and stock period or traceable print batch. Gross available paper is attributable opening stock plus newly issued or supplied whole stock, counting each sheet once whether blank, printed or spoiled. Discarded paper and print spoils within the same stock boundary are included in gross available paper. Reconcile unused returns, carried stock and other transfers separately as competing fates. Exclude unrelated personal and campus printing and other paper grades from both totals. Require a positive denominator, tare containers and compare the same moisture state.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "school_assessment",
+      "row": "exam_script_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_internal_exam",
+      "baseline_name": "Uncoated paper for the KME internal written exam",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Record actual exam and alternative sheets, reserve batches, unused returns and accessible copies. Keep central exam and external or independent repeat sessions separate. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
+    },
+    {
+      "process": "school_assessment",
+      "row": "exam_secure_envelope",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_internal_exam",
+      "baseline_name": "Paper envelope used to secure internal exam scripts",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Paper envelope used to secure internal exam scripts",
+      "verify_with": "Authority recognition, actual sittings, print stock, room use and disposal records"
+    },
+    {
+      "process": "school_assessment",
+      "row": "destroyed_exam_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_internal_exam",
+      "baseline_name": "Confidential paper waste from the internal exam",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Confidential paper waste from the internal exam",
+      "verify_with": "Authority recognition, actual sittings, print stock, room use and disposal records",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Bound the component discard by physical stock for the same linked internal examination campaign or traceable archive batch from the same independently measured period or print batch. Spoils belong to the gross issued stock regardless of printing. Retained papers, transfers and unused returns reconcile as separate fates.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "For the same linked internal examination campaign or traceable archive batch, divide separately weighed discarded paper kg by independently recorded gross available kg of the same paper grade and stock period or traceable print batch. Gross available paper is attributable opening stock plus newly issued or supplied whole stock, counting each sheet once whether blank, printed or spoiled. Discarded paper and print spoils within the same stock boundary are included in gross available paper. Reconcile unused returns, carried stock and other transfers separately as competing fates. Exclude envelopes, paper from separate external examinations and other paper grades from both totals. Require a positive denominator, tare containers and compare the same moisture state.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "bize_site",
+      "row": "bize_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_site",
+      "baseline_name": "Grid electricity for Riesbach learning and shared estate use",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for Riesbach learning and shared estate use",
+      "verify_with": "Utility invoices, interval meters, building zone, heating supplier and site boundary evidence",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "EU PEF §4.5 supports subdivision and physical allocation. Verify the Riesbach electrical service boundary with the actual grid meter register, billing and interval data. The district heat contract establishes a distinct heat route. Subtract only measured and separately assigned loads already inside the electrical parent.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide grid kWh attributed to the programme by the verified parent grid meter readings for the same interval, electrical boundary and covered inside loads, after removing independently measured loads that are inside that parent boundary and separately assigned. If the parent already excludes the district energy centre or neighbouring loads, make no further deduction for them. Require a positive denominator and reconcile the programme, other users and unassigned loads within documented meter uncertainty. Establish the electricity meter boundary from equipment schedules, utility records and interval readings.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "bize_site",
+      "row": "bize_seefeld_heat",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_site",
+      "baseline_name": "Seefeld district heat delivered to Riesbach BiZE",
+      "searched": true,
+      "status": "open",
+      "screen": "heat",
+      "reason": "Industrial natural-gas heat at plant cannot identify a local heat service without the heat source, network losses, meter boundary and energy basis.",
+      "scope": "Seefeld district heat delivered to Riesbach BiZE",
+      "verify_with": "Utility invoices, interval meters, building zone, heating supplier and site boundary evidence",
+      "screened_identity": "260672cc-62f0-48c3-b09e-22e71519be74@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The Seefeld network meter at BiZE school handover confirms a separately allocable heat carrier; external network deliveries do not enter the denominator.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide attributed Passerelle district heat by matched BiZE delivered heat invoice, with separately metered other uses deducted once. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "zuerich-bize-contract"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "bize_site",
+      "row": "bize_sanitary_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "collect_site",
+      "baseline_name": "Potable tap water for Riesbach learning facilities",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable tap water for Riesbach learning facilities",
+      "verify_with": "Utility invoices, interval meters, building zone, heating supplier and site boundary evidence",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Shared-estate evidence confirms BiZE but lacks actual corridor and fixture-linked water volumes. Meter the serving site, separate independently measured café/lab/plant uses and assign verified learner-attributable sanitary demand from room and fixture observations."
+      }
+    },
+    {
+      "process": "bize_site",
+      "row": "bize_cleaning_detergent",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_site",
+      "baseline_name": "Liquid detergent for Riesbach instructional room floor cleaning",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Liquid detergent for Riesbach instructional room floor cleaning",
+      "verify_with": "Utility invoices, interval meters, building zone, heating supplier and site boundary evidence"
+    },
+    {
+      "process": "bize_site",
+      "row": "bize_sanitary_sewer",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m3",
+      "collection": "collect_site",
+      "baseline_name": "Sanitary wastewater from learning facilities to municipal sewer",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Sanitary wastewater from learning facilities to municipal sewer",
+      "verify_with": "Utility invoices, interval meters, building zone, heating supplier and site boundary evidence",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The district-heat and premises records contain no sanitary return-volume fraction. Confirm outfall and operator, meter wastewater or run a matched non-contact loss/storage/end-use water balance that separates café, laboratory and energy plant waters."
+      }
+    },
+    {
+      "process": "learner_travel",
+      "row": "learner_regional_rail",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger transport service / person-km",
+      "collection": "collect_travel",
+      "baseline_name": "Regional rail passenger travel for required KME attendance",
+      "searched": true,
+      "status": "open",
+      "screen": "rail",
+      "reason": "Freight transport has a mass-distance reference. Verify passenger-km, passenger mode, route mix and service inclusions.",
+      "scope": "Regional rail passenger travel for required KME attendance",
+      "verify_with": "Pseudonymous trip sample, actual attendance, carrier or itinerary record",
+      "screened_identity": "8accca29-beb0-466e-af46-363909d1d344@01.01.002"
+    },
+    {
+      "process": "learning_assets",
+      "row": "shared_kme_projector",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "Classroom digital projector used for Passerelle teaching",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Classroom digital projector used for Passerelle teaching",
+      "verify_with": "Estate, equipment and device asset use, repair and disposition",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The provider material does not quantify installed projector count, room overlap or equipment life. Inventory serial/device scope and actual eligible reservation or powered hours, retaining verified non-Passerelle users and period capital terms."
+      }
+    },
+    {
+      "process": "learning_assets",
+      "row": "personal_notebook",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "Learner-owned notebook computer used for required Passerelle study",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Learner-owned notebook computer used for required Passerelle study",
+      "verify_with": "Estate, equipment and device asset use, repair and disposition",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000"
+    },
+    {
+      "process": "learning_assets",
+      "row": "personal_study_tablet",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "Learner-owned tablet computer used for required Passerelle study",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Learner-owned tablet computer used for required Passerelle study",
+      "verify_with": "Estate, equipment and device asset use, repair and disposition"
+    },
+    {
+      "process": "learning_assets",
+      "row": "retired_personal_notebook",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "End-of-life learner notebook computer attributable to Passerelle study",
+      "searched": true,
+      "status": "open",
+      "screen": "e-waste",
+      "reason": "The WEEE candidate is mixed manufacturing scrap. Check the actual retired equipment class, handover mass or unit count and collector or treatment boundary.",
+      "scope": "End-of-life learner notebook computer attributable to Passerelle study",
+      "verify_with": "Estate, equipment and device asset use, repair and disposition",
+      "screened_identity": "26d0c8c6-6f1e-4fe2-8d42-32d356a3c689@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain the learner notebook cohort retirement register with matching receiver and treatment unit, and distinguish discarded units from repair, reuse and transfers. Use verified count-native treatment or receiver net kg from matched scale and tare records (matched specification and received configuration for a supported prospective route). Use the existing Passerelle share of whole-life use, including other study and household users and include treatment only where absent from the acquisition or asset profile. Leave unknown unit quantities or receiving routes unresolved."
+      }
+    }
+  ]
+}

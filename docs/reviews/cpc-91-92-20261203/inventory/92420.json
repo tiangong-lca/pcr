@@ -1,0 +1,357 @@
+{
+  "code": "92420",
+  "files": {
+    "manifest.yaml": "8dfe4b7d5255c4ce15c5697d7da6edcf2ab34357c6e0e412ff0d02b4fa5a9beb",
+    "pcr.en-US.md": "cb3f7a04839e1c47a70db0ea19250f547bc8da2a6e7fdd39ef4308803882f085",
+    "pcr.zh-CN.md": "672e617e51a9e1636b8a7aa378b097485428433ed51b90325663d3847e02bb9c",
+    "structured.yaml": "fc960208c08f5098ea4bb7e75875b686f250a04afc78c4d31acc70459716bd6e"
+  },
+  "exchanges": [
+    {
+      "process": "plc_delivery",
+      "row": "horticulture_classroom_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_path",
+      "baseline_name": "Uncoated copy paper for delivered horticulture classes and assessment",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Use confirmed drawing sheets, instruction and assessment print by actual issue and activity. Attribute shared batches once and distinguish reused stock or electronic submission. Apply the linked identity only to confirmed uncoated copy paper in kg at the paper plant boundary. Document the actual paper grade and include delivery separately when it is outside the supply dataset. Track any other material print substrate separately."
+    },
+    {
+      "process": "plc_delivery",
+      "row": "delivered_horticulture_pathway",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "collect_path",
+      "baseline_name": "Complete delivered Cork Tramore Road Horticulture 1 pathway",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Complete delivered Cork Tramore Road Horticulture 1 pathway",
+      "verify_with": "Authorized course, timetable and cohort-stage record"
+    },
+    {
+      "process": "instructional_batches",
+      "row": "horticulture_propagation_seed",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_batches",
+      "baseline_name": "Horticultural seed issued for an observed propagation batch",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Horticultural seed issued for an observed propagation batch",
+      "verify_with": "Plant batch record, purchases and tasks, issue and returns, harvest and stage counts"
+    },
+    {
+      "process": "instructional_batches",
+      "row": "horticulture_growing_medium",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_batches",
+      "baseline_name": "Growing medium supplied for an observed teaching batch",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Growing medium supplied for an observed teaching batch",
+      "verify_with": "Plant batch record, purchases and tasks, issue and returns, harvest and stage counts"
+    },
+    {
+      "process": "instructional_batches",
+      "row": "horticulture_seedling_liner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_batches",
+      "baseline_name": "Live horticultural seedling liner supplied to an actual training batch",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Live horticultural seedling liner supplied to an actual training batch",
+      "verify_with": "Plant batch record, purchases and tasks, issue and returns, harvest and stage counts"
+    },
+    {
+      "process": "enterprise_practice",
+      "row": "host_practice_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_host",
+      "baseline_name": "Grid electricity attributable to verified nursery work practice",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity attributable to verified nursery work practice",
+      "verify_with": "Placement agreement, supervised task record, evidence of participation and enterprise resource log",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Exclude unrelated nursery sales and independent business machinery.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "verified enterprise practice electricity allocated to learners using specific equipment or zones divided by positive independently metered same-interval load of the matched nursery zone after independent commercial machinery uses are removed. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "batch_fates",
+      "row": "verified_market_bedding_plant",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_fates",
+      "baseline_name": "Bedding plant delivered in a verified sale from a teaching-linked batch",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Bedding plant delivered in a verified sale from a teaching-linked batch",
+      "verify_with": "Dated stock, transfer and sale record plus outgoing or drainage receipt"
+    },
+    {
+      "process": "batch_fates",
+      "row": "discarded_training_crop_biomass",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_fates",
+      "baseline_name": "Separated discarded plant biomass from a verified training batch",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Separated discarded plant biomass from a verified training batch",
+      "verify_with": "Dated stock, transfer and sale record plus outgoing or drainage receipt",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Wet biomass adds growth water and carbon from air, so no defensible fraction of seed or supplied wet biomass bounds waste. Weigh distinct discarded plant lots at treatment transfer and record moisture and soil contamination; separately identify retained, market and on-site recycling fates."
+      }
+    },
+    {
+      "process": "batch_fates",
+      "row": "discarded_growing_media",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_fates",
+      "baseline_name": "Separated spent growing medium discarded from instruction",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Separated spent growing medium discarded from instruction",
+      "verify_with": "Dated stock, transfer and sale record plus outgoing or drainage receipt",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Compare only traceable medium dry solids; plant uptake, water, fertilizer additions and root residues invalidate wet-to-wet ceilings.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "dry mass of discarded matched growing medium after separating newly added roots and contaminants divided by documented beginning plus issued and transferred-in growth-medium dry solids available in the same batch, including separately measured medium additions. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "batch_fates",
+      "row": "glasshouse_drainage_to_treatment",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m3",
+      "collection": "collect_fates",
+      "baseline_name": "Collected glasshouse drainage sent to wastewater treatment",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Collected glasshouse drainage sent to wastewater treatment",
+      "verify_with": "Dated stock, transfer and sale record plus outgoing or drainage receipt",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Open rainfall, crop uptake, retained media moisture and recirculated return can dominate discharge. Mains supply alone is not a complete drainage denominator. Meter fee-bearing treatment outlet volume at matching batch dates; reconcile all inflow and closing stock changes, distinguish internal return, evaporation and independently routed discharge."
+      }
+    },
+    {
+      "process": "glasshouse_services",
+      "row": "glasshouse_mains_irrigation",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "collect_utilities",
+      "baseline_name": "Mains water supplied for glasshouse irrigation",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Mains water supplied for glasshouse irrigation",
+      "verify_with": "Meter and contract records, actual site use logs and water balance",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Screens a physical share from fresh irrigation supply only. Drainage, rainfall and reused water are measured and tracked separately.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m3/m3",
+            "basis": "fresh mains water allocated to the applicable study glasshouse irrigation zone divided by positive independently metered fresh mains inflow to that supply circuit in the same irrigating period, excluding recirculated or internally recovered volume. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "glasshouse_services",
+      "row": "glasshouse_grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_utilities",
+      "baseline_name": "Grid electricity supplied to the shared glasshouse",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity supplied to the shared glasshouse",
+      "verify_with": "Meter and contract records, actual site use logs and water balance",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "A same-feeder residual test prevents overlapping HVAC, auxiliary and separately billed heat stages.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "horticulture teaching grid electricity attributed from a shared glasshouse feeder divided by the same feeder’s independently metered total in the same weather and operation interval less separately modelled heater and unrelated circuits. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "glasshouse_services",
+      "row": "glasshouse_purchased_heat",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_utilities",
+      "baseline_name": "Purchased delivered heat supplied to the glasshouse",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Purchased delivered heat supplied to the glasshouse",
+      "verify_with": "Meter and contract records, actual site use logs and water balance",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Applies to documented purchased thermal energy, with on-site plant operation and electric heating accounted at a disjoint stage.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "study-zone heat attributed from a separately delivered common heating loop divided by the positive independently recorded thermal kWh on that same delivery loop and interval after direct other-zone allocations. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "glasshouse_services",
+      "row": "college_classroom_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_utilities",
+      "baseline_name": "Grid electricity for Tramore Road horticultural classrooms",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for Tramore Road horticultural classrooms",
+      "verify_with": "Meter and contract records, actual site use logs and water balance",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Published course duration supplies neither room circuits nor a causal utility load, and shared plant independently serves trade courses. Join interval classroom submeter or measured state demand to actual schedules, zone and all active/idle users; reconcile parent and glasshouse meters before allocation."
+      }
+    },
+    {
+      "process": "horticulture_assets",
+      "row": "shared_glasshouse_asset",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "Glasshouse structure used by Tramore Road horticultural teaching",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Glasshouse structure used by Tramore Road horticultural teaching",
+      "verify_with": "Asset or lease inventory, physical description, operations and retirement"
+    }
+  ]
+}

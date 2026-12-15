@@ -1,0 +1,558 @@
+{
+  "code": "91210",
+  "files": {
+    "manifest.yaml": "8a200cbb88ddcb7a875a8a9377a5c7efcdcae50cda730bd873bed7a14febb614",
+    "pcr.en-US.md": "c4c6afc1daf3cd4a78a8bf2ffc39cc143dcb7ac6325902b8414f34e9699aaa60",
+    "pcr.zh-CN.md": "cc52d9aa99d5c124fe1ddac025f2ac67afdd09e435c00bc736212be869f44576",
+    "structured.yaml": "646559f2c0ed23222c1a97bf3456376de33e7bc5da2b6c02e21bd78c9665c386"
+  },
+  "exchanges": [
+    {
+      "process": "etd_intake",
+      "row": "urgent_intake_dossier",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_intake",
+      "baseline_name": "Linked emergency travel document intake dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Linked emergency travel document intake dossier",
+      "verify_with": "Issuer intake and referral/handoff logs"
+    },
+    {
+      "process": "etd_eligibility",
+      "row": "urgent_intake_dossier_received",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_intake",
+      "baseline_name": "Linked emergency travel document intake dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Linked emergency travel document intake dossier",
+      "verify_with": "Issuer intake and referral/handoff logs"
+    },
+    {
+      "process": "etd_eligibility",
+      "row": "contracted_document_translation",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Source text count / source word",
+      "collection": "cp_language",
+      "baseline_name": "Mission-commissioned human written translation of supporting evidence",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Mission-commissioned human written translation of supporting evidence",
+      "verify_with": "Task record, provider job or time log, case officer work report"
+    },
+    {
+      "process": "etd_eligibility",
+      "row": "contracted_live_interpretation",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Service time / interpreter-h",
+      "collection": "cp_language",
+      "baseline_name": "Mission-commissioned live spoken interpretation for eligibility clarification",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Mission-commissioned live spoken interpretation for eligibility clarification",
+      "verify_with": "Task record, provider job or time log, case officer work report"
+    },
+    {
+      "process": "etd_eligibility",
+      "row": "validated_issue_decision",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_eligibility",
+      "baseline_name": "Validated limited-use emergency travel document authorization dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Validated limited-use emergency travel document authorization dossier",
+      "verify_with": "De-identified mission decision docket and supporting evidence ledger",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "At most one matching final handoff exists per tracked case at the cutoff. Zero is a verified pre-handoff state, never an output unit for completed modeling or missing evidence. The final-copy count does not quantify total handled files or unsuccessful/reworked workload.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/case",
+            "basis": "One final validated authorization per matched handoff for first issue. Keep eligibility rework and spoiled booklets separate. Test per candidate case lineage at the handoff cutoff. Count zero only where the ledger confirms no completed final handoff by that cutoff. The range applies to the linked case state before normalization.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "ircc-document-types"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "etd_issue",
+      "row": "validated_issue_decision_received",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_eligibility",
+      "baseline_name": "Validated limited-use emergency travel document authorization dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Validated limited-use emergency travel document authorization dossier",
+      "verify_with": "De-identified mission decision docket and supporting evidence ledger"
+    },
+    {
+      "process": "etd_issue",
+      "row": "supplied_document_booklet",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_media",
+      "baseline_name": "Supplier-delivered unissued emergency travel document booklet stock",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Supplier-delivered unissued emergency travel document booklet stock",
+      "verify_with": "Procurement, production/job, dispatch, inventory movement and disposal logs"
+    },
+    {
+      "process": "etd_issue",
+      "row": "working_office_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Uncoated A4 office paper for actual case working prints",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Record A4 working paper only when actually consumed in case preparation. Keep its quantity and treatment separate from supplied travel-document stock and measured other paper formats. Link this mass flow only for actual uncoated copy stock procured for the case. Check the supplier paper grade and use the plant production boundary. Include delivery separately when outside the linked dataset.",
+      "quantity": {
+        "previous_warning": false,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Provisional stock-class estimate from declared formats and assumed ordinary grammage. It does not characterize print volume, document length, or the modelled case.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.004366",
+            "upper": "0.006237",
+            "unit": "kg/sheet",
+            "basis": "Per blank A4 office sheet, assuming ordinary copy stock of 70–100 g/m² and using sheet area times grammage divided by 1,000. Verify actual area and stock grammage or weigh sheets. Count physical sheets regardless of printed sides.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "etd_issue",
+      "row": "working_black_toner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Black laser-printer toner for observed case printing",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Black laser-printer toner for observed case printing",
+      "verify_with": "Procurement, production/job, dispatch, inventory movement and disposal logs"
+    },
+    {
+      "process": "etd_issue",
+      "row": "document_dispatch_envelope",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Paper envelope used in a documented first document dispatch",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Paper envelope used in a documented first document dispatch",
+      "verify_with": "Procurement, production/job, dispatch, inventory movement and disposal logs",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain the exact first-issue dispatch records and weighed empty envelopes or supplier mass with adhesive/window composition. Dispatch varying between pickup and mail, liner requirements, media, and repeat attempts make a generic per-document packaging range unsupported."
+      }
+    },
+    {
+      "process": "etd_issue",
+      "row": "issued_emergency_travel_document",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_issue",
+      "baseline_name": "First-issued Canadian limited-use emergency travel document from a mission abroad",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "First-issued Canadian limited-use emergency travel document from a mission abroad",
+      "verify_with": "Issuer registry and first authorized dispatch or handover log"
+    },
+    {
+      "process": "etd_issue",
+      "row": "spoiled_travel_document_booklet",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Discarded emergency travel document booklet stock sent to documented treatment",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Discarded emergency travel document booklet stock sent to documented treatment",
+      "verify_with": "Procurement, production/job, dispatch, inventory movement and disposal logs",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Reconciles like-form stock mass under controlled issuance. Administrative and working-print waste have separate streams.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Discarded booklet mass divided by positive independently reconciled mass of the same issued stock lot available to the case process. Use matching stock masses before damage or weigh and report added water, labels or attached materials separately. Reconcile opening stock, newly issued stock, accepted documents, retained and returned booklets.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "etd_issue",
+      "row": "case_working_paper_waste",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Discarded uncoated case working paper sent to documented paper treatment",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Discarded uncoated case working paper sent to documented paper treatment",
+      "verify_with": "Procurement, production/job, dispatch, inventory movement and disposal logs",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Checks the measured dry paper substrate mass sent to this exchange’s treatment route against the positive independently reconciled dry mass of matching issued paper in the same stream, lot and period. Zero is route-specific and requires reconciled disposition evidence. Record alternate routes separately. Use gross treatment mass as the actual exchange where appropriate and skip the comparison if the dry substrates cannot be reconciled.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Divide the measured mass in kg of consular case working paper outside booklet stock discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "etd_support",
+      "row": "issuer_road_courier",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Freight transport work / tonne-km",
+      "collection": "cp_transport",
+      "baseline_name": "Road courier transport of a first-issue document on behalf of the mission",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Road courier transport of a first-issue document on behalf of the mission",
+      "verify_with": "Supplier consignment and transport leg record"
+    },
+    {
+      "process": "etd_support",
+      "row": "mission_grid_power",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_site",
+      "baseline_name": "Grid electricity delivered to case-serving mission offices",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity delivered to case-serving mission offices",
+      "verify_with": "Facility meter, occupier and supply-type records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Allocation integrity only for mission grid import kWh reconciled separately from PV self-use and export. The admissible ratio follows from a verified matched residual and a matched complete causal driver across users. The residual and case share cannot be inferred from throughput or an annual aggregate.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide the allocated shared mission grid import kWh reconciled separately from PV self-use and export by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "etd_support",
+      "row": "mission_solar_self_use",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_site",
+      "baseline_name": "On-site solar photovoltaic electricity consumed by case-serving facilities",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "On-site solar photovoltaic electricity consumed by case-serving facilities",
+      "verify_with": "Facility meter, occupier and supply-type records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Electrical balance of compatible AC generation and same-period generated energy. Grid-only or other outside cases leave the PV ratio undefined unless a positive matching denominator exists.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Attributed direct PV self-use divided by positive metered AC PV generation for the same installation and interval, with export, direct allocations and matched loads reconciled. Apply only where there is no net storage drawdown, imported charging or independently supplied electricity in the denominator. Trace stored generation by charge provenance and compatible periods if present.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "etd_support",
+      "row": "mission_potable_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m³",
+      "collection": "cp_site",
+      "baseline_name": "Metered municipal drinking water delivered to an in-scope mission office",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Metered municipal drinking water delivered to an in-scope mission office",
+      "verify_with": "Facility meter, occupier and supply-type records",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Allocation integrity only for mission office potable volume for case-serving premises, excluding separate supplies or documented non-case direct uses. The admissible ratio follows from a verified matched residual and a matched complete causal driver across users. The residual and case share cannot be inferred from throughput or an annual aggregate.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m³/m³",
+            "basis": "Divide the allocated shared mission office potable volume for case-serving premises, excluding separate supplies or documented non-case direct uses by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "etd_support",
+      "row": "authority_fixed_voice_service",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Call duration / min",
+      "collection": "cp_digital",
+      "baseline_name": "Fixed-network voice call service used for mission case handling",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Fixed-network voice call service used for mission case handling",
+      "verify_with": "De-identified workflow and telecommunications/hosting service records"
+    },
+    {
+      "process": "etd_support",
+      "row": "case_platform_vcpu",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Compute service time / vCPU·h",
+      "collection": "cp_digital",
+      "baseline_name": "Hosted virtual CPU time for urgent consular case processing",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted virtual CPU time for urgent consular case processing",
+      "verify_with": "De-identified workflow and telecommunications/hosting service records"
+    },
+    {
+      "process": "etd_support",
+      "row": "case_platform_storage",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Storage capacity-time / GB·h",
+      "collection": "cp_digital",
+      "baseline_name": "Hosted active block storage for a pre-issue consular case record",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted active block storage for a pre-issue consular case record",
+      "verify_with": "De-identified workflow and telecommunications/hosting service records"
+    },
+    {
+      "process": "etd_support",
+      "row": "mission_laptop",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Laptop computer used for mission document case handling",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Laptop computer used for mission document case handling",
+      "verify_with": "Asset/landlord/provider service and retirement records",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Bound applies to one verified asset-stage quantity. Different devices and nonoverlapping stages can contribute beyond one unit per service. Use physical lifetime, not annual or cohort-only use.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/item",
+            "basis": "Attributed items per verified consular laptop for this separate stage. Use actual cohort device-service hours divided by positive, compatible full-life all-user device-service hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021",
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "etd_support",
+      "row": "case_office_printer",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Office laser printer used for observed consular case media work",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Office laser printer used for observed consular case media work",
+      "verify_with": "Asset/landlord/provider service and retirement records"
+    },
+    {
+      "process": "etd_support",
+      "row": "mission_fitout_area",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m²",
+      "collection": "cp_assets",
+      "baseline_name": "Office fit-out area serving the relevant mission consular work",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Office fit-out area serving the relevant mission consular work",
+      "verify_with": "Asset/landlord/provider service and retirement records"
+    },
+    {
+      "process": "etd_support",
+      "row": "retired_mission_laptop",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_assets",
+      "baseline_name": "Discarded casework laptop sent to electronics treatment",
+      "searched": true,
+      "status": "open",
+      "screen": "e-waste",
+      "reason": "The WEEE candidate is mixed manufacturing scrap. Check the actual retired equipment class, handover mass or unit count and collector or treatment boundary.",
+      "scope": "Discarded casework laptop sent to electronics treatment",
+      "verify_with": "Asset/landlord/provider service and retirement records",
+      "screened_identity": "26d0c8c6-6f1e-4fe2-8d42-32d356a3c689@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Sum 0.2 + 0.8 and 0.6 + 2.9 kg. Deliberately broad engineering sanity screen for one retired ordinary portable in the stated configuration, not an observation, material limit, or waste amount per outcome. Reuse, no route or separate battery are assessed independently.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "1",
+            "upper": "3.5",
+            "unit": "kg/item",
+            "basis": "Per complete mission casework office laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    }
+  ]
+}

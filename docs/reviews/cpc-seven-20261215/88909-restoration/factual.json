@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "pcr_path": "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/other-manufacturing-services-n-e-c",
+  "workspace": "current",
+  "files": {
+    "manifest.yaml": "2b3d001b46acb3d10282b502f76954902d9640e090cb77788b0210b55c84f6bf",
+    "pcr.en-US.md": "31203d0987c1257323add980cd18307d16617edf37b71ed2491ab691892e1f73",
+    "pcr.zh-CN.md": "0b91f97060e04695946e13fde5896144c49fa7483009e52393ff537c0d0d748f",
+    "structured.yaml": "50e4f5bbb530a5ad9d884d6583864e89dadeeac7187c564c2f37d0a76dd609aa"
+  },
+  "kind": "pcr-factual-review",
+  "author_id": "codex-88909-restoration-controller",
+  "reviewer_id": "codex-independent-88909-original-id-reviewer-20261215",
+  "conclusion": "pass",
+  "dimensions": [
+    {
+      "id": "F01",
+      "conclusion": "pass",
+      "finding": "原 ID 下的参考量是一件整伞加工服务。只有已验收并实际交还的成品才增加批次分母。称重、付款次数、包装和重复检验均不改变服务数量。",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:L33-L56,L203-L231,L288-L291",
+          "source_ref": "materials:712ded137ba6739851e5670239cf3321a082e6b119653aaf2e06b80dd6f8a276",
+          "locator": "ILCD 详版第一版，第 7.4.2.6、7.4.2.9 节，印刷页 200、203–204",
+          "observation": "服务的采集量要对应同期产出并缩放到参考量。例如三个去重交还记录与一条重复记录只形成三件服务。实物净重总计 1.8 kg 时保管账记录 0.6 kg/件，服务仍为 1 item。零件数、包装质量均不充当分母。"
+        },
+        {
+          "pcr_pointer": "pcr.zh-CN.md:L34-L46,L278,L288",
+          "source_ref": "pcr.en-US.md",
+          "locator": "cp_accept 与 denominator",
+          "observation": "验收与首次实物交还须配对。N 为零、返工未结或去向不明时均不能出具结果。"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "conclusion": "pass",
+      "finding": "净领用、装入合格品的部件、退回的不合格件和废物流有各自的核对口径。余料只能扣除一次，返工损耗留在同批。",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:L96-L161,L237-L256,L279-L292",
+          "source_ref": "materials:712ded137ba6739851e5670239cf3321a082e6b119653aaf2e06b80dd6f8a276",
+          "locator": "第 7.4.2.11 节，印刷页 205，质量核查",
+          "observation": "试算某物料期初 2 kg、收料 10 kg、批外未用退料 1 kg、期末 2 kg，净领用 9 kg。若装入合格品 8 kg、废料 0.7 kg、非废物退回 0.3 kg，差额为零。再扣一次 1 kg 会暴露负差额。混合废料不得另算线头和裁片。"
+        },
+        {
+          "pcr_pointer": "pcr.zh-CN.md:L141,L292",
+          "source_ref": "materials:9068fba645eee1838c0fb8e0263f9bc1263cb0b3863f2c9adcb091149ac18de9/assembly",
+          "locator": "Etin 工序说明，提取行 85–90",
+          "observation": "珠尾与伞骨位置逐一对应。合格整伞用 N 乘以实际核定的主骨数，另记更换和损坏，不能用合格件的安装数充当总领用数。"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "conclusion": "pass",
+      "finding": "交还委托方财产不产生第二个产品份额。工单用电先直接计量，共用余量只在同一电表范围内按物理驱动量分配一次。",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:L64-L69,L269-L270,L280,L290",
+          "source_ref": "materials:712ded137ba6739851e5670239cf3321a082e6b119653aaf2e06b80dd6f8a276",
+          "locator": "第 7.9.2、7.9.3 节，印刷页 255–257",
+          "observation": "指南优先细分并考察物理因果关系。试算同表 80 kWh、两项专用量 26 和 34 kWh，剩余 20 kWh，若相同负荷的驱动量比为 2 比 3，则两份归属为 34 和 46 kWh，回加 80。无余量时不相除，负余量不得分摊。"
+        },
+        {
+          "pcr_pointer": "pcr.zh-CN.md:L56,L175,L290",
+          "source_ref": "materials:1f5a8cf5d36c35929a5e63c36821db6b25c82b6974510821f93e5fffd1b1ebc0/kwh-to-mj",
+          "locator": "NIST SP 811 附录 B.9，Energy，提取行 736–740",
+          "observation": "原表 kWh 转 MJ 的系数为 3.6。若上述第一工单交还 20 件，则 34 × 3.6 / 20 = 6.12 MJ/件，不按低位热值再次换算。"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "conclusion": "pass",
+      "finding": "原目录名称较宽，方法仍限定为客户保有主要投入及产出权属、另付加工费且收回可用整伞的窄范围服务。分体伞面、单独纺织加工及购入成品均不能直接套用。",
+      "evidence": [
+        {
+          "pcr_pointer": "manifest.yaml:L32-L40",
+          "source_ref": "materials:7359ab57147ef7814cf40c859809cd2bbe38aa630138c0016d044a5cb0ca4e7b/division-88",
+          "locator": "UNSD CPC 3.0 2026 年 10 月预编辑版，印刷页 803–804、807、818–819",
+          "observation": "第 88 大类规定受托加工的投入、产出和服务费口径，并按 ISIC Rev.4 活动对应。88215 为制成纺织品服务，88901–07 为具名的其他制造活动，88909 为剩余项。窄化到整伞服务是本方法的选择。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:L22-L27,L73-L76",
+          "source_ref": "materials:29b5cd29b466e0d03a4184af270372ff0dd72616f79d8bf0c44fea414a910030/umbrella",
+          "locator": "UNSD ISIC Rev.4 3290，解释性说明和 CPC 2.1 历史对应",
+          "observation": "说明明确列入制伞活动。历史对应中的 88909 只作交叉佐证，不能据此推定任一委托的实际交付。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:L15,L74",
+          "source_ref": "materials:d6e9c530c2b8a1a38727968c2488aa6e5439776651b9887cb979b2d16fa171c6/textile-articles",
+          "locator": "ISIC Rev.4 1392，提取行 91–94、108–118",
+          "observation": "该类涵盖制成纺织品并有历史 88215 对应。不能据此裁定分体伞面，更不能将分体交还当作整伞。"
+        },
+        {
+          "pcr_pointer": "pcr.zh-CN.md:L15,L74,L306",
+          "source_ref": "materials:102b59b8f3420aa282ea86017b1ccf77a2992f27b89956129e9c1c65a58460a6/hs66",
+          "locator": "WCO HS 2022 第 66 章注 2，与 CPC 3.0 印刷页 452 对读",
+          "observation": "66.03 排除纺织部件和伞面。随货却未安装的伞面须分开看待。货物标题只辅助辨别形态，不能证明服务权属或工费。"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "conclusion": "pass",
+      "finding": "九条来源均能定位原件。历史交易只支持加工与采购模式的区分。制造商示例不提供行业定额，方法不主张未经证实的重量、良率、工费或用电范围。",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:L73,L298,L306,L330",
+          "source_ref": "materials:fc4f83489736f6785f5e7b11650df5c96c5a2bd14cc6992a750cb281953147d3/routes",
+          "locator": "梅花伞业招股意向书，2007 年 9 月 7 日，印刷页 5-1-86，外包方式及表 A、B",
+          "observation": "原件区分提供材料委托加工与直接采购。单凭 OEM 称谓不能识别服务，也不能确认目标订单的权属连续性。"
+        },
+        {
+          "pcr_pointer": "pcr.zh-CN.md:L73,L298,L330",
+          "source_ref": "materials:fc4f83489736f6785f5e7b11650df5c96c5a2bd14cc6992a750cb281953147d3/fees",
+          "locator": "同一招股意向书，印刷页 5-1-87，表 B 续表及定价依据",
+          "observation": "手动伞出现在供料加工费表。定价说明中两种方式对材料成本的处理不同。表内总金额不提供本方法每件物料或工费定额。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:L25,L292,L298,L332",
+          "source_ref": "materials:d76557979ee8dc286dbd3a16eb2ce9383049afce6254b999878371652385410b/manual",
+          "locator": "Classic Umbrellas，2026-12-14 留存网页，提取行 128–131",
+          "observation": "钢骨、手动开启、涤纶伞面配置有产品示例。示例中的骨数只适用于该型号，方法要求用实际批准的骨数。四个需采集的物理量仍未给定范围，固定一件服务由定义确定。"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "conclusion": "pass",
+      "finding": "裁片、缝制、装配、检验及交还顺序与原件相容。两条原生流的技术限定均被保留，其他九项未绑定，不得把广义货物流视为已核实的加工服务。",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:L64-L76,L139-L161",
+          "source_ref": "materials:9068fba645eee1838c0fb8e0263f9bc1263cb0b3863f2c9adcb091149ac18de9/assembly",
+          "locator": "Etin Manufacturing process，提取行 76–94",
+          "observation": "工序包括裁片、缝制、珠尾安装、伞面与伞架连接、伞柄安装、终检和装箱。旋接是伞柄安装选项之一，不能推定所有工厂均采用该做法。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:L169-L182",
+          "source_ref": "tiangong:flow:50657322-939c-4829-a87b-47c093bfa6a7",
+          "locator": "01.01.003，flowInformation.geography、dataSetInformation.name、flowProperties",
+          "observation": "原生记录为中国电网平均交流电用户消费组合，低于 1 kV，参考属性为净热值。方法只在相同供电条件下采用，其他供应单列。"
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:L235-L263",
+          "source_ref": "tiangong:flow:ad17cdd6-4610-557e-a63e-fb2f853a7702",
+          "locator": "01.01.000，dataSetInformation.name、common:generalComment、flowProperties",
+          "observation": "原生描述按 kg 记录工厂交接的单一热塑性合成纤维织物裁剪废料，适用熔融造粒、化学解聚或焚烧热能回收。方法限于核实整理工艺和接收条件的涤纶子集，排除未核实混合废物。"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "conclusion": "pass",
+      "finding": "逐项比对双语 11 个清单行、5 条采集协议、5 条计算规则及准入和排除条件，计数、单位、去重、适用范围与证据缺口一致。恢复目录后没有把分体稿的规则并入整伞稿。",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.zh-CN.md:L13-L324",
+          "source_ref": "pcr.en-US.md",
+          "locator": "两份 Markdown 第 1–11 节，特别是第 73–76、94–263、278–292 和 306–320 行",
+          "observation": "两版均将收料至批次结清的待机、复检、实物交还和废物移交纳入适用时段，均区分实测零、未发生和缺测。147 个反引号标记和九个来源网址顺序相同。"
+        },
+        {
+          "pcr_pointer": "structured.yaml:L4-L5",
+          "source_ref": "classifications/systems/cpc/3.0/normalized/leaf-slugs.json",
+          "locator": "第 16118–16121 行，与 fork 合并提交 893210efca56949920d6b427be8c7efc6bdfd454 下的 manual-rain-umbrella-toll-manufacturing 四文件对照",
+          "observation": "原 ID 与原语义目录相符。以恢复后的 ID 替换先前整伞稿的五处身份字段后，清单与两份 Markdown 逐字节一致。由英文重新生成的投影与当前 structured.yaml 逐字节一致。"
+        }
+      ]
+    }
+  ]
+}

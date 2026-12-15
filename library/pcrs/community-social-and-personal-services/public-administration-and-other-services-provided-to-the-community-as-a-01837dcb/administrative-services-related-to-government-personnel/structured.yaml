@@ -1,10 +1,1401 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91191"
-  title: "Administrative services related to government personnel"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.administrative-services-related-to-government-personnel"
+  classification_refs: "CPC 3.0 91191 Administrative services related to government personnel (narrower scope)"
+  covered_products: "First activated, consented and validated PIMS statutory surplus referral administration record of an eligible indeterminate federal civilian employee"
+  excluded_products: "Creation of surplus or collective workforce decisions, regulatory-only or other priority types as separate services, duplicate or renewed cases, public unemployment benefits, private recruitment, payroll, job matching, appointment and clearance after activation"
+  representative_product: "First active PIMS statutory surplus priority administration record"
+  production_route: "Formal surplus case intake, applicable manager attestation and consent, complete registration, home-organization validation and first PIMS activation"
+  market_state: "First available active administrative PIMS record"
+functional_unit:
+  what: "Prepare and activate the first PIMS administration record of an eligible federal civilian employee's statutory surplus priority"
+  how_much: "One verified first activation for a qualifying distinct statutory surplus entitlement record, not a headcount or appointment"
+  how_well: "Confirm legal priority basis and original expiry state where applicable, formal surplus notice, home authority and original authorized attestation or documented authorized exception, consent and first active record evidence"
+  how_long_or_cycle: "From home-organization commencement of the recorded formal surplus case through first actual activation of the verified registration in PIMS"
+  reference_flow_link: "first_activated_surplus_priority_record"
+system_boundary:
+  rules:
+    - rule_id: formal_surplus_intake
+      applies_to: "Legal status and commencement of case administration"
+      rule: "Include documented receipt of the existing formal declaration, review of qualifying indeterminate civilian employment and home-organization statutory entitlement, and specific written notice about that entitlement where issued in the service. Exclude declaring a position surplus, labour reduction, grievance and regulation of non-government employment. Do not import military, RCMP or other priority categories where concurrent."
+      source_ids:
+        - unsd-cpc3-2025
+        - canada-psea-section-40
+        - canada-pser-section-5
+        - psc-priority-administration-2025
+        - psc-surplus-priority-guide
+    - rule_id: consented_registration
+      applies_to: "Responsible manager and eligible registration route"
+      rule: "Include the applicable pre-registration manager’s attestation or actual documented authorized exception, case consent handling, support where the authority completes the full record, or associated portal submission when the person completes part. Verify consent before activation and the authorized handling facts using status evidence only. No-consent self-referral remains outside PIMS; directly attributable administrative work of an abandoned or cancelled initial registration must still be reconciled with the service family."
+      source_ids:
+        - psc-priority-administration-2025
+        - psc-surplus-priority-guide
+        - psc-priority-portal-manual
+        - psc-general-priority-guide
+        - psc-priority-program-changes-2018
+    - rule_id: validation_and_gate
+      applies_to: "Home-organization and any documented PSC pre-activation role"
+      rule: "Include actual verification, correction and approval by the home organization to first Active status, plus separately recorded PSC consultation or pre-activation exception work if it directly serves that output. The PSC’s proof-of-entitlement requirement for later appointment clearance is outside the activation outcome. The Directive measures its supporting-document transmission deadline from registration and the surplus guide from activation. Keep these source wordings distinct, use the applicable authoritative edition and actual timestamps, and do not treat a deadline or transmission as an output. Include only pre-gate preparation or transmission that actually occurs, retaining any after-gate transfer separately outside this boundary."
+      source_ids:
+        - psc-priority-administration-2025
+        - psc-surplus-priority-guide
+        - psc-priority-portal-manual
+        - psc-general-priority-guide
+    - rule_id: support_division
+      applies_to: "Observed platform, physical and other shared support"
+      rule: "Include actual case and portal processing and attributable administrative support by the home organization and PSC only through first activation. Separate actual first-state confirmation from formal matching, notifications of opportunities, later renewals and appointments. Do not combine shared data centre, office facilities, documentation delivery and original equipment stages when provider coverage overlaps. Keep independent downstream staffing work, legal status and salary/placement outcomes outside."
+      source_ids:
+        - psc-priority-administration-2025
+        - psc-surplus-priority-guide
+        - psc-priority-portal-manual
+        - psc-sustainability-2024-25
+        - eu-pef-2021
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "First home-organization intake of the documented formal surplus declaration for an eligible indeterminate civilian employee leading to the scoped statutory record."
+  starting_condition_role: "Opening of distinct applicable casework. Only subsequent receipt, validation or traceable record administration is counted. Workforce planning and the prior decision establishing surplus and legal status are separately bounded."
+  product_classification_scope: "CPC 3.0 91191 public personnel administration and implementation of civil service regulations. The scoped output is original statutory surplus administration in PIMS after a formal surplus declaration, distinct from public unemployment social security, regulation of external labour markets, employee compensation and personnel service supply."
+  recursive_input_rule: "Carry the same masked entitlement and initial validation dossier forward once using observed work. Actual authority and instructed-service activities can be modeled with distinct stage-specific provider evidence or disjoint foreground exchanges. Do not include creating generic employment, salary or legal records; include directly handled in-boundary administrative use where evidenced."
+  upstream_dataset_requirement: "Use compatible electricity, premises, ICT platform usage and support, document carriers, equipment and real treatment datasets from observed providers and actual source geography. Distinguish role-specific home-organization and PSC responsibilities and quantified disjoint support."
+  disclosure: "Provide only safely aggregated counts or deidentified event identifiers, case stage and physical data fit for environmental accounting. Report applicability of each source edition and case route, and distinguish pre-activation documentation from subsequent mandated forwarding."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First active PIMS statutory surplus priority administration record"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Canadian federal civilian indeterminate employment and original home authority"
+    - "applicable legal entitlement basis and procedure edition"
+    - "anonymous unique statutory surplus case"
+    - "effective declaration and legal entitlement date"
+    - "applicable manager attestation or authorized exception"
+    - "recorded consent and actual registration route"
+    - "home-organization validation and any actual PSC role"
+    - "first active state and verifiable activation date"
+    - "cohort and measured site and supplier stage coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: valid_first_activation
+    applies_to: "Eligibility, registration and activation milestones"
+    required_property_ref:
+      name: "Distinct eligible statutory surplus registration first activated"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one qualifying version transitioning to Active for the first time with matched consent, attestation/authorized exception, active entitlement and verification. Match particular entitlement lineage, not user profile or calendar-year registration count. Do not count a replacement form, renewal, change of responsible manager or dominant status, repeat notice, identification for a vacancy or subsequent appointment."
+  - id: measure_actual_casework
+    applies_to: "Eligibility and activation work, staff and support"
+    required_property_ref:
+      name: "Actual administrative tasks and physical quantities by stage"
+      uuid: ""
+    required_unit: "recorded source unit"
+    rule: "Separate legal start, actual registration, verification and first activation. Retain actual stage handling for home organization, shared platform or PSC support and qualifying notices with observed work times and supplies. Do not equate statutory or procedural waiting days to observed activity or infer it from counts."
+  - id: measure_physical_resources
+    applies_to: "Shared systems, facility operations, materials and asset workload"
+    required_property_ref:
+      name: "Matched direct physical quantity and common physical basis"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Use observed task hour, occupied space-time, provider compute or storage use, metered use, actual carrier units and complete life quantities by stage. Link provider, activity/location and interval without copying personal evidence. A shared quarterly registration total is not a physical denominator."
+process_map:
+  - id: qualify_surplus
+    name: "Formal surplus case intake and eligibility confirmation"
+    inclusion: "required"
+    inclusion_condition: "Eligible existing declaration with a marked statutory surplus case"
+    role: "Link legal effective status and eligible employment to a distinct home-organization record"
+    quantitative_reference: "One verified statutory surplus case intake dossier"
+  - id: prepare_registration
+    name: "Attestation, consent and preparation of the PIMS registration"
+    inclusion: "required"
+    inclusion_condition: "Actual home organization or linked partial portal registration route"
+    role: "Obtain applicable attestation and appropriate linked consent evidence, reconcile submitted version"
+    quantitative_reference: "One case-linked consented statutory surplus registration package"
+  - id: validate_activation
+    name: "Validation, approval and first confirmed activation"
+    inclusion: "required"
+    inclusion_condition: "Actual first active state recorded for the validated and consented eligible record"
+    role: "Verify linked record and actual approval; account for any traceable PSC pre-activation work"
+    quantitative_reference: "One first activated statutory surplus priority administration record"
+  - id: case_support
+    name: "Home-organization and PSC operational and provider support"
+    inclusion: "required"
+    inclusion_condition: "Observed support attributable to this first activation gate"
+    role: "Reconcile physical facilities and digital, materials, asset and transport stages across roles"
+    quantitative_reference: "One set of measured exchanges per first activated record"
+process_inventory:
+  - id: qualify_surplus
+    label: "Formal surplus case intake and eligibility confirmation"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: formal_surplus_intake
+          role: "Verified statutory surplus case intake dossier"
+          name: "Verified statutory surplus case intake dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Transfer a masked case linked to the existing formal declaration, applicable entitlement and home-organization verification. Earlier workforce consideration is an upstream fact, not a service output."
+          amount:
+            expression: "Attributable quantity from cp_eligibility per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_eligibility
+              source_ids:
+                - canada-psea-section-40
+                - psc-priority-administration-2025
+                - psc-surplus-priority-guide
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: prepare_registration
+    label: "Attestation, consent and preparation of the PIMS registration"
+    inputs:
+      product:
+        - row_id: received_surplus_intake
+          role: "Verified statutory surplus case intake dossier"
+          name: "Verified statutory surplus case intake dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Receive the same coded declaration and eligible record in the registration route. Link cases that require correction or have no consent without increasing intake outputs."
+          amount:
+            expression: "Attributable quantity from cp_eligibility per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_eligibility
+              source_ids:
+                - canada-psea-section-40
+                - psc-priority-administration-2025
+                - psc-surplus-priority-guide
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: prepared_surplus_registration
+          role: "Consented initial statutory surplus PIMS registration dossier"
+          name: "Consented initial statutory surplus PIMS registration dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Issue the case-linked registration for validation after observed consent and preceding applicable manager attestation or documented permitted handling. Treat actual revisions as one version family."
+          amount:
+            expression: "Attributable quantity from cp_register per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_register
+              source_ids:
+                - psc-priority-administration-2025
+                - psc-general-priority-guide
+                - psc-priority-portal-manual
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: validate_activation
+    label: "Validation, approval and first confirmed activation"
+    inputs:
+      product:
+        - row_id: received_surplus_registration
+          role: "Consented initial statutory surplus PIMS registration dossier"
+          name: "Consented initial statutory surplus PIMS registration dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Accept the same consented case package with recorded proposed first effective state and validation evidence path. Receipt does not imply active status."
+          amount:
+            expression: "Attributable quantity from cp_register per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_register
+              source_ids:
+                - psc-priority-administration-2025
+                - psc-surplus-priority-guide
+                - psc-priority-portal-manual
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/case"
+                basis: "One consented dossier per matched final handoff to activation validation. Revisions and repeated contacts are case work, with no additional final transfer. Test per candidate case lineage at the handoff cutoff. Count zero only where the ledger confirms no completed final handoff by that cutoff. The range applies to the linked case state before normalization."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - psc-surplus-priority-guide
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: first_activated_surplus_priority_record
+          role: "First active PIMS statutory surplus priority administration record"
+          name: "First active PIMS statutory surplus priority administration record"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Deliver the verified first active record for a distinct eligible statutory surplus entitlement registration. Reference quantity depends on actual first active status, not entitlement or submission date."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_activate
+              source_ids:
+                - canada-psea-section-40
+                - psc-priority-administration-2025
+                - psc-surplus-priority-guide
+                - psc-priority-portal-manual
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: case_support
+    label: "Home-organization and PSC operational and provider support"
+    inputs:
+      product:
+        - row_id: surplus_priority_written_translation
+          role: "Authority-commissioned written translation for surplus registration support"
+          name: "Authority-commissioned written translation for surplus registration support"
+          flow_type: "product"
+          property_unit: "Number of words / word"
+          description: "Use only accepted work on case-specific early documents or explanations within the service, with delivered words and route recorded. Keep confidential document text out."
+          amount:
+            expression: "Attributable quantity from cp_contact per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_contact
+              source_ids:
+                - psc-priority-administration-2025
+                - eu-pef-2021
+            ranges: []
+        - row_id: surplus_priority_interpretation
+          role: "Authority-commissioned interpretation for required registration consultation"
+          name: "Authority-commissioned interpretation for required registration consultation"
+          flow_type: "product"
+          property_unit: "Duration / min"
+          description: "When used, record observed or supplied minutes for direct registration or confirmation support, not placement or later human-resource support."
+          amount:
+            expression: "Attributable quantity from cp_contact per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_contact
+              source_ids:
+                - psc-priority-administration-2025
+                - eu-pef-2021
+            ranges: []
+        - row_id: priority_admin_meeting_room
+          role: "Externally supplied room service for actual priority entitlement casework"
+          name: "Externally supplied room service for actual priority entitlement casework"
+          flow_type: "product"
+          property_unit: "Area-time / m²·h"
+          description: "For an actually procured consultation venue use observed area and time spent by the service. Keep venue-included utilities and equipment separate from offices and providers' online services."
+          amount:
+            expression: "Attributable quantity from cp_contact per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_contact
+              source_ids:
+                - psc-priority-administration-2025
+                - psc-sustainability-2024-25
+                - eu-pef-2021
+            ranges: []
+        - row_id: priority_admin_a4_paper
+          role: "Uncoated A4 office paper for actual surplus registration paperwork"
+          name: "Uncoated A4 office paper for actual surplus registration paperwork"
+          flow_type: "product"
+          property_unit: "Number of items / sheet"
+          description: "Use issued/returned sheets or measured mass for actual letters, consent, attestation or authorized working records before activation. Digital-only routes need no assumed sheets."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - psc-surplus-priority-guide
+                - psc-priority-administration-2025
+                - psc-sustainability-2024-25
+                - eu-pef-2021
+            ranges: []
+        - row_id: priority_admin_black_toner
+          role: "Black dry toner consumed in priority registration office printing"
+          name: "Black dry toner consumed in priority registration office printing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When printing is confirmed, measure toner consumed within the scoped workflow. Reconcile stock and exclude unused mass and cartridge casing from toner quantity."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - psc-sustainability-2024-25
+                - eu-pef-2021
+            ranges: []
+        - row_id: priority_admin_document_envelope
+          role: "Uncoated paper envelope used for evidenced pre-activation document dispatch"
+          name: "Uncoated paper envelope used for evidenced pre-activation document dispatch"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count only actual packaging used in a required authority dispatch before the activation gate. Distinguish the evidence preparation and physical carrier from letter printing and transport."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - psc-surplus-priority-guide
+                - psc-priority-administration-2025
+                - eu-pef-2021
+            ranges: []
+        - row_id: priority_admin_pregate_road_courier
+          role: "Purchased road courier transport for verified pre-activation evidence transfer"
+          name: "Purchased road courier transport for verified pre-activation evidence transfer"
+          flow_type: "product"
+          property_unit: "Transport work / tonne-km"
+          description: "Record actual home-organization or PSC directed paper carrier delivery only if before the activation gate. Use measured route distance and carried mass by shared leg or an equivalent documented delivery workload. Later supporting documents must be kept separate."
+          amount:
+            expression: "Attributable quantity from cp_dispatch per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_dispatch
+              source_ids:
+                - psc-priority-administration-2025
+                - psc-surplus-priority-guide
+                - eu-pef-2021
+            ranges: []
+        - row_id: priority_admin_grid_electricity
+          role: "Grid electricity delivered to an in-scope priority casework office"
+          name: "Grid electricity delivered to an in-scope priority casework office"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure actual site energy and attribute the observed share for priority registration work. Keep local sites and externally supplied facilities or ICT distinct."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - psc-sustainability-2024-25
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide the allocated shared priority-case office grid kWh before PIMS activation by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - psc-sustainability-2024-25
+                  - eu-pef-2021
+        - row_id: priority_admin_tap_water
+          role: "Metered municipal drinking water supplied to the priority administration office"
+          name: "Metered municipal drinking water supplied to the priority administration office"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Use observed attributable volume if PIMS serving staff occupy shared office space and actual water service is material. Describe real location and supplying region, without doubling outside venue service."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - psc-sustainability-2024-25
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "Divide the allocated shared potable water volume for priority office activity before first activation by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: pims_case_compute
+          role: "Hosted virtual compute for pre-activation PIMS and portal case processing"
+          name: "Hosted virtual compute for pre-activation PIMS and portal case processing"
+          flow_type: "product"
+          property_unit: "Compute time / vCPU·h"
+          description: "Use provider telemetry for scoped active and shared case work only if actually hosted, and state real coverage of energy and capital stages. Other platform phases are separate."
+          amount:
+            expression: "Attributable quantity from cp_platform per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_platform
+              source_ids:
+                - psc-priority-portal-manual
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "vCPU·h/vCPU·h"
+                basis: "Divide the allocated shared pre-activation compute on the same verified virtual instance class and billing interval, excluding direct jobs and reconciling idle and unassigned usage by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
+        - row_id: pims_case_record_storage
+          role: "Hosted record storage for pre-activation PIMS case materials"
+          name: "Hosted record storage for pre-activation PIMS case materials"
+          flow_type: "product"
+          property_unit: "Storage-time / GB·h"
+          description: "Attribute actual data-volume by residence time through first activation. Billing period alone or file count does not provide physical usage. Exclude active lifecycle maintenance and vacancy matching storage."
+          amount:
+            expression: "Attributable quantity from cp_platform per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_platform
+              source_ids:
+                - psc-priority-portal-manual
+                - itu-l1410-2024
+            ranges: []
+        - row_id: priority_case_fixed_voice
+          role: "Fixed-network voice service during priority registration administration"
+          name: "Fixed-network voice service during priority registration administration"
+          flow_type: "product"
+          property_unit: "Duration / min"
+          description: "For documented contact concerning employer attestation, consent or record validation collect actual provider minutes in the scoped period. Do not store phone numbers or dialogue."
+          amount:
+            expression: "Attributable quantity from cp_platform per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_platform
+              source_ids:
+                - psc-priority-administration-2025
+                - itu-l1410-2024
+            ranges: []
+        - row_id: priority_case_laptop
+          role: "Office laptop computer used for priority casework"
+          name: "Office laptop computer used for priority casework"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate the asset manufacturing burden and separately evidenced full-life stages from observed utilization and all-user life workload. Do not include a laptop in a service that already includes the same stage."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - psc-sustainability-2024-25
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: priority_case_office_printer
+          role: "Office laser printer used for in-scope priority records"
+          name: "Office laser printer used for in-scope priority records"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use actual print impressions or physical duty time and full life for production/maintenance share. Split consumed power and ink stage scope."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - psc-sustainability-2024-25
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Attributed items per verified priority case printer for this separate stage. Use actual cohort printer impressions or compatible operating hours divided by positive, compatible full-life all-user printer impressions or compatible operating hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+                  - itu-l1410-2024
+        - row_id: priority_admin_fitout
+          role: "Administrative office fit-out used by priority file staff"
+          name: "Administrative office fit-out used by priority file staff"
+          flow_type: "product"
+          property_unit: "Area / m²"
+          description: "If separately material and evidenced, allocate share of actual fit-out over full life area-time use. Exclude duplication with leased offices or procured venue service."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - psc-sustainability-2024-25
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: priority_admin_waste_paper
+          role: "Office paper waste from priority registration sent to evidenced recycling"
+          name: "Office paper waste from priority registration sent to evidenced recycling"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Distinguish retained evidence and discarded paper, include only confirmed recycling in this row and record other or unknown waste routes separately."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - psc-sustainability-2024-25
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the measured mass in kg of priority registration working paper discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - psc-sustainability-2024-25
+                  - eu-pef-2021
+        - row_id: priority_case_laptop_waste
+          role: "Waste office laptop sent to documented electronics treatment"
+          name: "Waste office laptop sent to documented electronics treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Assign measured asset treatment or a traceable relevant life-end scenario when this phase is not covered in the owner/proprietor or device dataset."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - psc-sustainability-2024-25
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges:
+              - role: default_estimate
+                lower: "1"
+                upper: "3.5"
+                unit: "kg/item"
+                basis: "Per complete priority casework office laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_role_boundaries
+    applies_to: "Direct administrative activities and mixed support"
+    rule: "Assign measured home-organization staff and documented PSC tasks by actual actor, case stage, purpose and resources. Attribute only linked portal participation and commissioned support for the authority service. Exclude independent beneficiary work, ordinary HR staffing and post-activation activities and matching. For supplied services either use a scoped provider inventory or distinguish underlying direct exchanges and assets by stage. Avoid duplicating the same verification, transport or host operation reported by two organizations."
+    source_ids:
+      - psc-priority-administration-2025
+      - psc-surplus-priority-guide
+      - psc-priority-portal-manual
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: alloc_shared_pools
+    applies_to: "Common authority, platform and site resource pools"
+    rule: "Subdivide observed direct tasks first. In every shared remainder use demonstrable physical staff-task time, comparable case activity, meter loads or occupied space-time, separate compute workload and storage time by actual process. Include other teams, other entitlement routes, open and cancelled cases, noncase uses and standby or idle shares when applicable. Allocate common physical loads over the whole compatible population; quantify and disclose material residuals instead of assuming zero, a fixed case count ratio or use of fees."
+    source_ids:
+      - psc-priority-administration-2025
+      - psc-priority-portal-manual
+      - psc-sustainability-2024-25
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: alloc_closed_outcomes
+    applies_to: "No-consent and inactive work; completion cohort across years"
+    rule: "For the chosen complete first-activation cohort trace earlier qualifying case and shared work and reconcile previously consumed resources of closed nonoutput work from abandoned, nonconsenting or invalid cases in the same service family. For an observation period instead bridge verified carry-in and carry-out eligible work, including pending corrections and still-inactive files. Do not count an inactive file or a reactivation as an original output, drop its measured work, or charge open-case resources to two periods or another completed file. Report time compatibility and keep materially unresolved quantity or denominator open."
+    source_ids:
+      - psc-pims-data-methodology
+      - psc-pims-2023-24
+      - psc-priority-administration-2025
+      - eu-pef-2021
+  - rule_id: alloc_lifetime_stages
+    applies_to: "Disjoint lifecycle stages of assets and suppliers"
+    rule: "For each actual device, fit-out or provider infrastructure use the case's relevant workload share over all user activity throughout the complete useful life with the same physical unit. Document evidence and nonoverlap for manufacture, replacement/upkeep and end-of-life. Reflect other units, corporate functions, parallel workloads and operational reserve. An annual aggregate or equipment contract expenditure does not supply full-life denominator data."
+    source_ids:
+      - psc-sustainability-2024-25
+      - eu-pef-2021
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_eligibility
+      process_id: "qualify_surplus"
+      flow_role: "Formal surplus and statutory case eligibility"
+      record_type: "Masked case opening and eligibility event ledger"
+      raw_fields: "Anonymous case key; authority and region; applicable rule and edition; legal start and formal declaration reception; indeterminate employment confirmed; case receipt and source record status; staff handling time"
+      collection_method: "Verify declared surplus and case eligibility from dated status summaries, then link the applicable legal scope and masked case lineage. Track withdrawn, nonconsenting, ineligible or pending branches for measured resource completeness. Do not retain declaration text, employee identity or individual dates in the public inventory."
+      unit: "item; task-hour"
+      frequency: "Each observed event or reconciled interval"
+      temporal_coverage: "First home-authority intake through documented eligibility handoff"
+      site_scope: "Actual home-organization HR or responsible authority and area"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Linked declaration confirmation, authority basis and verified anonymized intake data"
+    - protocol_id: cp_register
+      process_id: "prepare_registration"
+      flow_role: "Consented completed first PIMS registration dossier"
+      record_type: "Recorded consent, manager attestation and submission statuses"
+      raw_fields: "Anonymous status key, prior attestation or documented permitted PSC handling, authority and legal type, evidence of informed consent, actual paper/electronic route, registration status and correction events, observed use and work time"
+      collection_method: "Link the actual full home-organization or partial portal route and version. Verify actual attestation/permission and consent timing without retaining personal documents. Record no-consent and cancelled work or rework on the same version lineage. Count participation only within this commissioned public administrative activity and distinguish material supplied by the authority, PSC or support supplier."
+      unit: "item; task-hour"
+      frequency: "Each observed event or reconciled interval"
+      temporal_coverage: "Intake dossier verified through actual submitted case version"
+      site_scope: "Actual home-organization or designated portal and any instructed provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Linked declared applicable route, deidentified consent and validated submissions"
+    - protocol_id: cp_activate
+      process_id: "validate_activation"
+      flow_role: "Documented first active record and case validation"
+      record_type: "PIMS authorization and status event record with masked references"
+      raw_fields: "Masked original statutory case key, eligibility and consent states, submitted and final version, source reference, linked approval and PSC pre-activation event if used, actual Active timestamp and status, other changes and physical activity timing"
+      collection_method: "Use the actual approved first state transition to Active. Role, approval and data scope are verified from institutional summaries and log linkage. Evidence may be a deidentified state record or correlated initial activation confirmation. Later copy/transmission, job opportunity notifications, dominant-entitlement changes or appointments are not counted. Keep separate post-activation confirmation activities where observed."
+      unit: "item; task-hour"
+      frequency: "Each observed event or reconciled interval"
+      temporal_coverage: "Validation through actual first active state"
+      site_scope: "Actual home authority, attributable PSC function or portal operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped eligible active event and case-role status match"
+    - protocol_id: cp_contact
+      process_id: "case_support"
+      flow_role: "Actual administrative language support and meeting resources"
+      record_type: "Task and attendance log, supplier delivery and occupancy records"
+      raw_fields: "Activity ID and stage, participants as roles only, language service mode and delivered words/minutes, actual room area/time and supplier stage scope"
+      collection_method: "Confirm approval and receipt of a distinct administrative translation or interpretation, count physical service workload and actual space by purpose. A provider's facility/service burden where included already is not counted again with office site stages. Do not record correspondence text or individual attributes."
+      unit: "word; min; m²·h"
+      frequency: "Each observed event or reconciled interval"
+      temporal_coverage: "Actual cases through first activation"
+      site_scope: "Home or PSC site and commercial public-contract support if applicable"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Commission acceptance and observed service and room usage"
+    - protocol_id: cp_media
+      process_id: "case_support"
+      flow_role: "Initial paperwork, consumables and disposition"
+      record_type: "Media stock and actual print or packing records, discard and receiving logs"
+      raw_fields: "Type, actual chronology, stock issue/return and net sheets/envelopes, carrier dimension and grammage, consumed toner mass, retained waste split and actual receiving/treatment route"
+      collection_method: "Reconcile material issue, consumption, retained records, returned stock and discard. Quantify packaging independently of freight. Link pro rata observed in-scope work where shared issuance happens. Distinguish recycling with documents, other treatment and unresolved destinations. A digital record does not inherently consume paper."
+      unit: "sheet; item; kg"
+      frequency: "Each observed event or reconciled interval"
+      temporal_coverage: "Actual media work through first activation and verified dispositions"
+      site_scope: "Authority office, supported provider and waste recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stock/issue evidence and distinct return/retention/waste destination logs"
+    - protocol_id: cp_dispatch
+      process_id: "case_support"
+      flow_role: "Documented pre-gate delivery of authority evidence or notices"
+      record_type: "Shipping and actual receipt records indicating causal role"
+      raw_fields: "Case token, event and stage, shipment actual date and first activation date, physical item mass/count, actual mode and distance or provider workload, other shipments and direction scope"
+      collection_method: "Verify that mailing or courier service was actually performed as qualified pre-activation work. Allocate physical shipment fractions in real provider scope. Separate preparations, scanned transmissions and actual courier carriage. Compare proof transmission time to activation and separately record later action outside the gate. If a shipment crosses activation, use only independently supported pre-gate physical stages and keep the rest outside."
+      unit: "kg; tonne-km"
+      frequency: "Each observed event or reconciled interval"
+      temporal_coverage: "Observed delivery work before actual first activation and disjoint later stages"
+      site_scope: "Actual authority sending office and courier service region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Date and actual carrier route evidence reconciled to consumed goods and case gate"
+    - protocol_id: cp_site
+      process_id: "case_support"
+      flow_role: "Administrative office occupancy and metered local resources"
+      record_type: "Workplace meters and physical users' activity/occupancy"
+      raw_fields: "Facility role and locality; meter basis, business electricity and water; actual occupancy/working time; complete onsite and noncase activity; idle/base and external room overlap"
+      collection_method: "Use actual observed case activities to split office metered and shared services within comparable period and site. Capture all occupants and uses, direct measurements and allocated common/background portions. Document any material load not allocable. Keep landlord or external supplier coverage and facility-specific energy markets separate."
+      unit: "kWh; m³; m²·h"
+      frequency: "Each observed event or reconciled interval"
+      temporal_coverage: "Meter interval aligned with observed case stages"
+      site_scope: "Identified home-organization and PSC office or other instructed provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Site meter records, actual case use and physical full-user denominator"
+    - protocol_id: cp_platform
+      process_id: "case_support"
+      flow_role: "Case administration ICT work and communication"
+      record_type: "Masked platform or telecom telemetry and supplier stage declaration"
+      raw_fields: "Stage and anonymous workflow token, role, route, regional energy/provider, observed compute, storage size and residence, calling service minutes and all active/idle workloads, complete systems/provider handoff scope"
+      collection_method: "Use observed work in the home-organization and permitted PSC phases, including matched portal actions supported by logs. Split actual platform, data storage and communication resource share by physical workload and reconcile with all users and covered time, excluding post-gate job matching and staff outcomes. Avoid app configuration and actual user accounts in environmental records."
+      unit: "vCPU·h; GB·h; min"
+      frequency: "Each observed event or reconciled interval"
+      temporal_coverage: "Observed case workload through verified first activation"
+      site_scope: "Actual internal digital service or instructed supplier, by actual region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Anonymous matched functional telemetry and reconciled resource stage/provider scopes"
+    - protocol_id: cp_assets
+      process_id: "case_support"
+      flow_role: "Authority and provider asset-use and treatment shares"
+      record_type: "Whole-life asset and utilization records and e-waste receipts"
+      raw_fields: "Verified asset type, operation, lot or job duty, useful life, observed case workload, complete workloads and inactive/reserve time, maintenance/replacement, actual disposal amount and destination"
+      collection_method: "Use the asset's complete actual or documented expected physical-use basis across all users and stages. Share separately for applicable manufacture, installed fit-out, operation, maintenance and retirement. Verify lessor, room and hosting stage coverage to prevent overlap."
+      unit: "item; m²; use-hour; kg"
+      frequency: "Each observed event or reconciled interval"
+      temporal_coverage: "Full useful life for denominators; actual in-gate use for numerators"
+      site_scope: "Verified asset owner, technology/location and disposal provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset life and with-coverage use ledger, independent verified treatment if included"
+  calculation_rules:
+    - id: first_activation_count
+      applies_to: "Unique qualifying first events"
+      rule: "N = count of distinct scoped statutory surplus case keys with actual first consented, home-validated activation within the declared cohort. Deduplicate routes for the same entitlement, updates, changes of responsible manager and reactivation. A new entitlement in a separate genuine statutory case qualifies only if independently evidenced."
+      inputs:
+        - "Masked declaration"
+        - "route and consent"
+        - attestation
+        - "linked verified activation date and status"
+      output: "Eligible first active registrations, item"
+      source_ids:
+        - canada-psea-section-40
+        - psc-priority-administration-2025
+        - psc-surplus-priority-guide
+        - psc-priority-portal-manual
+    - id: reconcile_work_period
+      applies_to: "Unit-specific open/closed-case bridge"
+      rule: "Closed eligible service-family quantity = matched opening work in progress + observed newly measured quantity − matched closing pending work, with any excluded or shifted work documented separately. Under a completion cohort move actual earlier phase work to the same verified activation once. Reconcile nonconsenting closed work as a nonoutput part of the same physical pool."
+      inputs:
+        - "Matched case registry and period data by physical exchange"
+        - "pending and closed statuses"
+      output: "Reconciled cohort quantity of each resource type"
+      source_ids:
+        - psc-pims-data-methodology
+        - psc-priority-administration-2025
+        - eu-pef-2021
+    - id: share_physical_pool
+      applies_to: "Shared building and technology workloads"
+      rule: "Allocated case quantity = disjoint pool quantity × matched case physical workload / all comparable physical activity using the pool. Use the same workload unit and compatible interval. Record actual noncase and each in-scope share with facility reserve or idle states and reconcile to meter or provider totals."
+      inputs:
+        - "Observed physical workload"
+        - "full actor/site pool"
+        - "mode and compatible actual units"
+      output: "An attributable measured and reconciled quantity"
+      source_ids:
+        - psc-sustainability-2024-25
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: convert_route_and_materials
+      applies_to: "Observed route, digital and media units"
+      rule: "When needed, sheet mass kg = sheet count × observed sheet area m² × grammage in g/m² / 1000. Reconcile retained records, returned stock and actual discard separately. Tonne-km = attributable transported mass in tonnes × actual supported in-boundary distance on each leg. Storage GB·h = sum of observed extents in GB × duration in hours over the actual scope. Do not count both provider delivered service and related raw conversions if the same stage is already included."
+      inputs:
+        - "Actual sheets and specifications"
+        - "cargo and route evidence"
+        - "distinct time/amount telemetry"
+      output: "Observed count, kg, tonne-km or GB·h independently by flow"
+      source_ids:
+        - psc-surplus-priority-guide
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: allocate_life_stage
+      applies_to: "Whole useful life stage quantity"
+      rule: "Assigned stage quantity = exact disjoint asset stage gross quantity × observed attributable in-gate use / complete physical lifetime use for all linked users. Use actual or justified expected lifecycle activity with maintenance, replacement and final treatment scope. Do not replace a total useful life pool with an annual count."
+      inputs:
+        - "Confirmed asset stage and actual work"
+        - "recorded or warranted lifetime observations"
+      output: "One attributable physical exchange quantity from a specific stage"
+      source_ids:
+        - psc-sustainability-2024-25
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: per_verified_activation
+      applies_to: "Every variable row amount"
+      rule: "Quantity per first activation = (reconciled direct service-family resources + nonoverlapping allocated resources) / N. Require positive N, explicit closed/open-work treatment and materially adequate physical evidence. Reference output is fixed at one item."
+      inputs:
+        - "Reconciled physical quantities"
+        - "matched role boundaries and verified first-activation count"
+      output: "Compatible physical quantity per activated registration"
+      source_ids:
+        - psc-pims-data-methodology
+        - psc-priority-administration-2025
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: quality_statutory_status
+      applies_to: "Legal start, declaration and completed PIMS status"
+      requirement: "Match the specific legal basis, role and editions, documents without contents, registration and first actual activation, with unequivocal distinction from the reporting dates and public data counts."
+      evidence: "Linked masked event or status evidence for an eligible original civilian case"
+    - id: quality_disjoint_activity
+      applies_to: "Case workload, active period and case/physical status"
+      requirement: "Document fully attributable actual supply, usage and stage scope. Mark observed zero, estimated, gap or inapplicable separately. Use the mandatory supporting-document submission as a separate recorded operation whose actual time may fall outside the represented activation boundary."
+      evidence: "Original record or regional unit evidence, provider statements, chronology linking event to activity without personal content"
+    - id: quality_inclusive_pools
+      applies_to: "All uses, full service life and incomplete/boundary outcomes"
+      requirement: "Check completeness by matched time, location, shared use and program roles. End of life and maintenance must match disjoint scopes. Reject stand-in numerical defaults from historic registrations, appointment counts or departmental green statistics."
+      evidence: "Disjoint supplier and physical reconciliation, case chronology and lifecycle denominator evidence"
+validation_rules:
+  - rule_id: validate_original_active
+    applies_to: "Statutory priority administration output"
+    rule: "Verify formal surplus status, applicable attestation or authorized exception, consent and submission for the same statutory entitlement. Use the PSC portal manual’s Active Status definition and a timestamped PIMS state record or matched initial activation confirmation to verify that home-organization approval moved the registration to Active for the first time. Reject a pending submission, update to an already active record, later reactivation or appointment as a first activation."
+    source_ids:
+      - unsd-cpc3-2025
+      - canada-psea-section-40
+      - psc-priority-administration-2025
+      - psc-surplus-priority-guide
+      - psc-priority-portal-manual
+  - rule_id: validate_provider_and_case
+    applies_to: "Domestic actors, shared records and service phases"
+    rule: "Verify the two matched internal dossiers and one documented first activation. Subdivide joint home-organization, PSC and external service activities and keep employer actions after activation and other statutes' benefits outside. Confirm official case regime and indicate unresolved case milestones without personal records."
+    source_ids:
+      - canada-psea-section-40
+      - canada-pser-section-5
+      - psc-priority-administration-2025
+      - psc-surplus-priority-guide
+      - psc-general-priority-guide
+  - rule_id: validate_balance_and_gaps
+    applies_to: "Measured carriers and asset/host scope"
+    rule: "Check physical material and timing records, all-user and cross-period pool reconciliation, independent provider scopes and lifecycle allocations. Distinguish retained paper, actual waste and confirmed separate treatment. A missing material flow identity or typical quantity is a candidate gap, not evidence of a default."
+    source_ids:
+      - psc-sustainability-2024-25
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: validate_stats_and_privacy
+    applies_to: "Cohorts, reported volumes and evidence limits"
+    rule: "Verify that observed first activations are linked by protected, non-identifying event keys or safely aggregated evidence. Show pending and closed non-output activity and prevent duplicate resource attribution. Use the FY 2023–24 CFPPSC_PIMS01 surplus employee rows for programme context only: CSV line 52 reports 9 appointments and line 53 reports 15 new entitlements. The first-activation denominator requires verified events. Exclude personal case details from the published inventory."
+    source_ids:
+      - psc-pims-data-methodology
+      - psc-pims-2023-24
+      - psc-annual-report-2025-26
+      - psc-priority-administration-2025
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use the per-activation inventory as one public administration input in a broader life-cycle study, or compare matched Canadian federal statutory surplus priority cohorts with equivalent procedure, geography and provider boundaries."
+  allowed_use: "Compare equivalent original statutory priority administrative activation outputs with matched timing and provider boundaries."
+  excluded_use: "Measure statutory rights, total surplus headcount, job filling, payroll or employment insurance intensity, system matching or general data availability."
+  required_metadata: "Home authority, applicable legal and procedural instruments, anonymized records and gates, actual role and route, geographic and supplier coverage, complete denominator and lifetime scope."
+  required_quality_disclosure: "Observed reference events and timing, starts and updates, material gaps, supplier nonoverlap and open/closed allocation, and physical resource quantity status."
+  update_trigger: "Changes to authority-specific priority regime, official activation evidence, observed route technology/service provider or applicable verified resource data."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Frozen CPC 3.0 Explanatory Notes, PDF p. 494, 91191 public personnel administration and civil service regulatory implementation."
+  - id: "canada-psea-section-40"
+    type: "official_guidance"
+    reference: "https://laws-lois.justice.gc.ca/eng/acts/P-33.01/section-40.html"
+    used_for: "Public Service Employment Act, section 40, statutory priority in the original deputy head's jurisdiction subject to the applicable circumstances and qualifications."
+  - id: "canada-pser-section-5"
+    type: "official_guidance"
+    reference: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2005-334/section-5.html"
+    used_for: "Public Service Employment Regulations, section 5, regulatory surplus priority and its statutory-period distinction from PIMS activation. Consult the case-date edition."
+  - id: "psc-priority-administration-2025"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/public-service-commission/services/information-priority-administration/priority-administration-directive.html"
+    used_for: "PSC Priority Administration Directive effective 1 April 2025, §8.2.1 and supporting notes, home-organization attestation, consent, activation and later PSC support/evidence."
+  - id: "psc-surplus-priority-guide"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/public-service-commission/services/information-priority-administration/public-service-commission-guide-priority-administration/public-service-commission-guide-priority-administration-part-chapter-2-surplus-employees.html"
+    used_for: "PSC Priority Administration Guide Part II, chapter 2, §§2.2–2.3 and 2.9, home statutory scope vs regulatory priority elsewhere, activation and anticipated supporting-document submission."
+  - id: "psc-general-priority-guide"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/public-service-commission/services/information-priority-administration/public-service-commission-guide-priority-administration/public-service-commission-guide-priority-administration-part-general-information-applicable-priority-entitlement-types.html"
+    used_for: "PSC Priority Administration Guide Part I, §§1.4.1–1.4.2, consent, attestation and documented PSC discussion/impact decision when needed before registration and activation."
+  - id: "psc-priority-program-changes-2018"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/public-service-commission/corporate/about-us/letters-heads-human-resources/priority-entitlements-program-changes.html"
+    used_for: "PSC historical notice on the 15 February 2018 program changes. Shows surplus-specific attestation and updated privacy consent independently of the 2025 edition. Historical applicability still requires a case-era record."
+  - id: "psc-priority-portal-manual"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/public-service-commission/services/information-priority-administration/priority-portal/priority-portal-user-manual/priority-portal-user-manual-priority-persons.html"
+    used_for: "PSC Priority Portal User Manual, registration scenarios and Draft, Pending Approval and Active statuses, initial submission and actual activation distinction. No platform configuration studied."
+  - id: "psc-pims-data-methodology"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/content/dam/psc-cfp/documents/data-donnees/ar-ra/2016/pims-sgip/pims-sgip-documentation-eng.pdf"
+    used_for: "PSC PIMS dataset technical documentation pp. 1–2. Page 1 defines the general new-registration count as priority entitlements and identifies CFPPSC_PIMS01 as the new-entitlements and appointments series. Page 2 records cross-fiscal-year activation in the CFPPSC_PIMS02 carry-over note."
+  - id: "psc-pims-2023-24"
+    type: "official_guidance"
+    reference: "https://open.canada.ca/data/dataset/83dcf122-d050-4def-8456-d23b718c6b22/resource/91947b62-867e-43b6-9bdd-a10d3b375b8d/download/medically-released-and-surplus-employees-2023-2024.csv"
+    used_for: "Original PSC CFPPSC_PIMS01 CSV lines 52–53 for FY 2023–24, surplus employees category. The two rows report 9 appointments and 15 new entitlements respectively."
+  - id: "psc-annual-report-2025-26"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/public-service-commission/services/publications/annual-reports/annual-report-2025-2026.html"
+    used_for: "PSC FY2025–26 annual report, Persons with a priority entitlement. Workforce-adjustment surplus persons, new priority registrations and appointments are different published metrics."
+  - id: "psc-sustainability-2024-25"
+    type: "official_guidance"
+    reference: "https://www.canada.ca/en/public-service-commission/services/publications/2024-2025-departmental-sustainable-development-strategy-report.html"
+    used_for: "PSC 2024–25 department sustainability reporting, Goal 12, monitored shared device fleet and energy-efficient device replacement. Organizational figures do not establish site or individual case data."
+  - id: "eu-pef-2021"
+    type: "standard"
+    reference: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Corrected EU Recommendation 2021/2279 Annex I §§3.2.1, 4.4.3–4.4.4 and 4.5, reference units, physical transport/capital and shared activity methods; no numeric assumptions adopted."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ITU-T L.1410 (11/2024) §§7.2.3.5 and 7.3.3.9 matching ICT device and provider phases and allocation; no particular system technology or amount."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4c5e977b9ae3fe1ad3defa77e305c6ea9fe5ee5ace8e16a0a79dca022e8d53eb"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7600"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7600
+          line: 59
+          column: 1
+        end:
+          offset: 12713
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First home-organization intake of the documented formal surplus declaration for an eligible indeterminate civilian employee leading to the scoped statutory record. |\n| starting_condition_role | Opening of distinct applicable casework. Only subsequent receipt, validation or traceable record administration is counted. Workforce planning and the prior decision establishing surplus and legal status are separately bounded. |\n| product_classification_scope | CPC 3.0 91191 public personnel administration and implementation of civil service regulations. The scoped output is original statutory surplus administration in PIMS after a formal surplus declaration, distinct from public unemployment social security, regulation of external labour markets, employee compensation and personnel service supply. |\n| recursive_input_rule | Carry the same masked entitlement and initial validation dossier forward once using observed work. Actual authority and instructed-service activities can be modeled with distinct stage-specific provider evidence or disjoint foreground exchanges. Do not include creating generic employment, salary or legal records; include directly handled in-boundary administrative use where evidenced. |\n| upstream_dataset_requirement | Use compatible electricity, premises, ICT platform usage and support, document carriers, equipment and real treatment datasets from observed providers and actual source geography. Distinguish role-specific home-organization and PSC responsibilities and quantified disjoint support. |\n| disclosure | Provide only safely aggregated counts or deidentified event identifiers, case stage and physical data fit for environmental accounting. Report applicability of each source edition and case route, and distinguish pre-activation documentation from subsequent mandated forwarding. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| formal_surplus_intake | Legal status and commencement of case administration | Include documented receipt of the existing formal declaration, review of qualifying indeterminate civilian employment and home-organization statutory entitlement, and specific written notice about that entitlement where issued in the service. Exclude declaring a position surplus, labour reduction, grievance and regulation of non-government employment. Do not import military, RCMP or other priority categories where concurrent. | unsd-cpc3-2025, canada-psea-section-40, canada-pser-section-5, psc-priority-administration-2025, psc-surplus-priority-guide |\n| consented_registration | Responsible manager and eligible registration route | Include the applicable pre-registration manager’s attestation or actual documented authorized exception, case consent handling, support where the authority completes the full record, or associated portal submission when the person completes part. Verify consent before activation and the authorized handling facts using status evidence only. No-consent self-referral remains outside PIMS; directly attributable administrative work of an abandoned or cancelled initial registration must still be reconciled with the service family. | psc-priority-administration-2025, psc-surplus-priority-guide, psc-priority-portal-manual, psc-general-priority-guide, psc-priority-program-changes-2018 |\n| validation_and_gate | Home-organization and any documented PSC pre-activation role | Include actual verification, correction and approval by the home organization to first Active status, plus separately recorded PSC consultation or pre-activation exception work if it directly serves that output. The PSC’s proof-of-entitlement requirement for later appointment clearance is outside the activation outcome. The Directive measures its supporting-document transmission deadline from registration and the surplus guide from activation. Keep these source wordings distinct, use the applicable authoritative edition and actual timestamps, and do not treat a deadline or transmission as an output. Include only pre-gate preparation or transmission that actually occurs, retaining any after-gate transfer separately outside this boundary. | psc-priority-administration-2025, psc-surplus-priority-guide, psc-priority-portal-manual, psc-general-priority-guide |\n| support_division | Observed platform, physical and other shared support | Include actual case and portal processing and attributable administrative support by the home organization and PSC only through first activation. Separate actual first-state confirmation from formal matching, notifications of opportunities, later renewals and appointments. Do not combine shared data centre, office facilities, documentation delivery and original equipment stages when provider coverage overlaps. Keep independent downstream staffing work, legal status and salary/placement outcomes outside. | psc-priority-administration-2025, psc-surplus-priority-guide, psc-priority-portal-manual, psc-sustainability-2024-25, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 255
+              line: 8
+              column: 1
+            end:
+              offset: 346
+              line: 8
+              column: 92
+          text: "# First activation of a Canadian federal surplus employee’s statutory priority registration"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7600
+              line: 59
+              column: 1
+            end:
+              offset: 7621
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39252"
+      family: "allocation"
+      span:
+        start:
+          offset: 39252
+          line: 520
+          column: 1
+        end:
+          offset: 42259
+          line: 529
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_role_boundaries | Direct administrative activities and mixed support | Assign measured home-organization staff and documented PSC tasks by actual actor, case stage, purpose and resources. Attribute only linked portal participation and commissioned support for the authority service. Exclude independent beneficiary work, ordinary HR staffing and post-activation activities and matching. For supplied services either use a scoped provider inventory or distinguish underlying direct exchanges and assets by stage. Avoid duplicating the same verification, transport or host operation reported by two organizations. | psc-priority-administration-2025, psc-surplus-priority-guide, psc-priority-portal-manual, eu-pef-2021, itu-l1410-2024 |\n| alloc_shared_pools | Common authority, platform and site resource pools | Subdivide observed direct tasks first. In every shared remainder use demonstrable physical staff-task time, comparable case activity, meter loads or occupied space-time, separate compute workload and storage time by actual process. Include other teams, other entitlement routes, open and cancelled cases, noncase uses and standby or idle shares when applicable. Allocate common physical loads over the whole compatible population; quantify and disclose material residuals instead of assuming zero, a fixed case count ratio or use of fees. | psc-priority-administration-2025, psc-priority-portal-manual, psc-sustainability-2024-25, eu-pef-2021, itu-l1410-2024 |\n| alloc_closed_outcomes | No-consent and inactive work; completion cohort across years | For the chosen complete first-activation cohort trace earlier qualifying case and shared work and reconcile previously consumed resources of closed nonoutput work from abandoned, nonconsenting or invalid cases in the same service family. For an observation period instead bridge verified carry-in and carry-out eligible work, including pending corrections and still-inactive files. Do not count an inactive file or a reactivation as an original output, drop its measured work, or charge open-case resources to two periods or another completed file. Report time compatibility and keep materially unresolved quantity or denominator open. | psc-pims-data-methodology, psc-pims-2023-24, psc-priority-administration-2025, eu-pef-2021 |\n| alloc_lifetime_stages | Disjoint lifecycle stages of assets and suppliers | For each actual device, fit-out or provider infrastructure use the case's relevant workload share over all user activity throughout the complete useful life with the same physical unit. Document evidence and nonoverlap for manufacture, replacement/upkeep and end-of-life. Reflect other units, corporate functions, parallel workloads and operational reserve. An annual aggregate or equipment contract expenditure does not supply full-life denominator data. | psc-sustainability-2024-25, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 255
+              line: 8
+              column: 1
+            end:
+              offset: 346
+              line: 8
+              column: 92
+          text: "# First activation of a Canadian federal surplus employee’s statutory priority registration"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39252
+              line: 520
+              column: 1
+            end:
+              offset: 39292
+              line: 520
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_57058"
+      family: "validation"
+      span:
+        start:
+          offset: 57058
+          line: 564
+          column: 1
+        end:
+          offset: 59535
+          line: 573
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_original_active | Statutory priority administration output | Verify formal surplus status, applicable attestation or authorized exception, consent and submission for the same statutory entitlement. Use the PSC portal manual’s Active Status definition and a timestamped PIMS state record or matched initial activation confirmation to verify that home-organization approval moved the registration to Active for the first time. Reject a pending submission, update to an already active record, later reactivation or appointment as a first activation. | unsd-cpc3-2025, canada-psea-section-40, psc-priority-administration-2025, psc-surplus-priority-guide, psc-priority-portal-manual |\n| validate_provider_and_case | Domestic actors, shared records and service phases | Verify the two matched internal dossiers and one documented first activation. Subdivide joint home-organization, PSC and external service activities and keep employer actions after activation and other statutes' benefits outside. Confirm official case regime and indicate unresolved case milestones without personal records. | canada-psea-section-40, canada-pser-section-5, psc-priority-administration-2025, psc-surplus-priority-guide, psc-general-priority-guide |\n| validate_balance_and_gaps | Measured carriers and asset/host scope | Check physical material and timing records, all-user and cross-period pool reconciliation, independent provider scopes and lifecycle allocations. Distinguish retained paper, actual waste and confirmed separate treatment. A missing material flow identity or typical quantity is a candidate gap, not evidence of a default. | psc-sustainability-2024-25, eu-pef-2021, itu-l1410-2024 |\n| validate_stats_and_privacy | Cohorts, reported volumes and evidence limits | Verify that observed first activations are linked by protected, non-identifying event keys or safely aggregated evidence. Show pending and closed non-output activity and prevent duplicate resource attribution. Use the FY 2023–24 CFPPSC_PIMS01 surplus employee rows for programme context only: CSV line 52 reports 9 appointments and line 53 reports 15 new entitlements. The first-activation denominator requires verified events. Exclude personal case details from the published inventory. | psc-pims-data-methodology, psc-pims-2023-24, psc-annual-report-2025-26, psc-priority-administration-2025, eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 255
+              line: 8
+              column: 1
+            end:
+              offset: 346
+              line: 8
+              column: 92
+          text: "# First activation of a Canadian federal surplus employee’s statutory priority registration"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 57058
+              line: 564
+              column: 1
+            end:
+              offset: 57080
+              line: 564
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "formal_surplus_intake"
+      identity_kind: "explicit"
+      unit_id: "normative_7600"
+      source_span:
+        start:
+          offset: 9615
+          line: 74
+          column: 1
+        end:
+          offset: 10253
+          line: 74
+          column: 639
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "consented_registration"
+      identity_kind: "explicit"
+      unit_id: "normative_7600"
+      source_span:
+        start:
+          offset: 10254
+          line: 75
+          column: 1
+        end:
+          offset: 11021
+          line: 75
+          column: 768
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "validation_and_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7600"
+      source_span:
+        start:
+          offset: 11022
+          line: 76
+          column: 1
+        end:
+          offset: 11976
+          line: 76
+          column: 955
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "support_division"
+      identity_kind: "explicit"
+      unit_id: "normative_7600"
+      source_span:
+        start:
+          offset: 11977
+          line: 77
+          column: 1
+        end:
+          offset: 12711
+          line: 77
+          column: 735
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_role_boundaries"
+      identity_kind: "explicit"
+      unit_id: "normative_39252"
+      source_span:
+        start:
+          offset: 39365
+          line: 524
+          column: 1
+        end:
+          offset: 40106
+          line: 524
+          column: 742
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_shared_pools"
+      identity_kind: "explicit"
+      unit_id: "normative_39252"
+      source_span:
+        start:
+          offset: 40107
+          line: 525
+          column: 1
+        end:
+          offset: 40843
+          line: 525
+          column: 737
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_closed_outcomes"
+      identity_kind: "explicit"
+      unit_id: "normative_39252"
+      source_span:
+        start:
+          offset: 40844
+          line: 526
+          column: 1
+        end:
+          offset: 41663
+          line: 526
+          column: 820
+    - pointer: "/allocation_rules/3"
+      rule_id: "alloc_lifetime_stages"
+      identity_kind: "explicit"
+      unit_id: "normative_39252"
+      source_span:
+        start:
+          offset: 41664
+          line: 527
+          column: 1
+        end:
+          offset: 42257
+          line: 527
+          column: 594
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_original_active"
+      identity_kind: "explicit"
+      unit_id: "normative_57058"
+      source_span:
+        start:
+          offset: 57153
+          line: 568
+          column: 1
+        end:
+          offset: 57843
+          line: 568
+          column: 691
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_provider_and_case"
+      identity_kind: "explicit"
+      unit_id: "normative_57058"
+      source_span:
+        start:
+          offset: 57844
+          line: 569
+          column: 1
+        end:
+          offset: 58392
+          line: 569
+          column: 549
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_balance_and_gaps"
+      identity_kind: "explicit"
+      unit_id: "normative_57058"
+      source_span:
+        start:
+          offset: 58393
+          line: 570
+          column: 1
+        end:
+          offset: 58844
+          line: 570
+          column: 452
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_stats_and_privacy"
+      identity_kind: "explicit"
+      unit_id: "normative_57058"
+      source_span:
+        start:
+          offset: 58845
+          line: 571
+          column: 1
+        end:
+          offset: 59533
+          line: 571
+          column: 689
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7600"
+      source_span:
+        start:
+          offset: 7600
+          line: 59
+          column: 1
+        end:
+          offset: 7621
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7600"
+      source_span:
+        start:
+          offset: 7649
+          line: 63
+          column: 1
+        end:
+          offset: 9542
+          line: 70
+          column: 295
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39252"
+      source_span:
+        start:
+          offset: 39252
+          line: 520
+          column: 1
+        end:
+          offset: 39292
+          line: 520
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_57058"
+      source_span:
+        start:
+          offset: 57058
+          line: 564
+          column: 1
+        end:
+          offset: 57080
+          line: 564
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4c5e977b9ae3fe1ad3defa77e305c6ea9fe5ee5ace8e16a0a79dca022e8d53eb"
+  generated_content_sha256: "sha256:c054dc8fb5fe4a19dab7e670125909a4a8c9f9c3c157d6c964c5ec1a2237ccef"

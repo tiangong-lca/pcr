@@ -1,0 +1,737 @@
+{
+  "code": "92330",
+  "files": {
+    "manifest.yaml": "a6e4ed86d4ff90b5702115b08dad0a1804b4bedb76799e32dba3c9c1a7e2b038",
+    "pcr.en-US.md": "1c2eec7a9ae4017de87a746b3a73abec5b115d8e63cc38bdfd54166f131de842",
+    "pcr.zh-CN.md": "d70128c09416b2f0d729fb226b27cedc53908cecc3a4fbbd336db1eb5bcb4f23",
+    "structured.yaml": "1b960e47d97baf8e976e91b299b922c3c0f34768957214468189354dfb61a33f"
+  },
+  "exchanges": [
+    {
+      "process": "campus_resources",
+      "row": "campus_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "collect_site",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "Derive the applicable direct species exchange from actual combustion and compatible data. Keep upstream gas and purchased electricity distinct. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "IPCC Table 2.4 natural gas commercial/institutional row gives the published CO2 interval 54300–58300 kg/TJ NCV. Foreground matched fossil natural-gas combustion records provide a compatible fuel numerator before service normalization.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "54300",
+            "upper": "58300",
+            "unit": "kg/TJ",
+            "basis": "kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-combustion-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "academic_delivery",
+      "row": "training_text",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_teaching",
+      "baseline_name": "Printed paper A-level study workbook",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Printed paper A-level study workbook",
+      "verify_with": "Material issue and support activities",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "academic_delivery",
+      "row": "classroom_copy_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_teaching",
+      "baseline_name": "Uncoated office copy paper for teaching",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Record dated classroom print jobs attributable to the portfolio, separate from examinations and unrelated activities. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
+    },
+    {
+      "process": "academic_delivery",
+      "row": "delivered_alevel_pathway",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "collect_pathway",
+      "baseline_name": "Delivered academic A-level pathway with Chemistry A",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Delivered academic A-level pathway with Chemistry A",
+      "verify_with": "Enrolment, attendance and assessment reconciliation"
+    },
+    {
+      "process": "chemistry_practicals",
+      "row": "lab_demineralized_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "collect_labwater",
+      "baseline_name": "Demineralized laboratory water",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Demineralized laboratory water",
+      "verify_with": "Water bill, observed wash station events, discharge record",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The course documents laboratory work without identifying actual purification or purchase balance. Measure purchased lab-grade stock and net issues by practical, or separately record onsite feed, product and reject water if it was produced onsite."
+      }
+    },
+    {
+      "process": "chemistry_practicals",
+      "row": "lab_hcl_solution",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_reagent",
+      "baseline_name": "Aqueous hydrochloric acid solution",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Aqueous hydrochloric acid solution",
+      "verify_with": "Procurement, stock, event issue and calibration record"
+    },
+    {
+      "process": "chemistry_practicals",
+      "row": "lab_sodium_hydroxide",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_reagent",
+      "baseline_name": "Sodium hydroxide reagent solid",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Sodium hydroxide reagent solid",
+      "verify_with": "Procurement, stock, event issue and calibration record"
+    },
+    {
+      "process": "chemistry_practicals",
+      "row": "lab_ethanol",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_reagent",
+      "baseline_name": "Ethanol analytical reagent",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Ethanol analytical reagent",
+      "verify_with": "Procurement, stock, event issue and calibration record"
+    },
+    {
+      "process": "chemistry_practicals",
+      "row": "lab_copper_sulfate",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_reagent",
+      "baseline_name": "Copper(II) sulfate pentahydrate reagent",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Copper(II) sulfate pentahydrate reagent",
+      "verify_with": "Procurement, stock, event issue and calibration record"
+    },
+    {
+      "process": "chemistry_practicals",
+      "row": "lab_filter_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_reagent",
+      "baseline_name": "Cellulose laboratory filter paper",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Cellulose laboratory filter paper",
+      "verify_with": "Procurement, stock, event issue and calibration record"
+    },
+    {
+      "process": "chemistry_practicals",
+      "row": "lab_nitrile_glove",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_reagent",
+      "baseline_name": "Single-use nitrile laboratory glove",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Single-use nitrile laboratory glove",
+      "verify_with": "Procurement, stock, event issue and calibration record"
+    },
+    {
+      "process": "chemistry_practicals",
+      "row": "lab_bench_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_lab_power",
+      "baseline_name": "Grid electricity for chemistry laboratory bench equipment",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for chemistry laboratory bench equipment",
+      "verify_with": "End-use meter, room log, equipment record and HVAC record",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Use coincident end-use and zone readings reconciled by carrier; the bench subtotal cannot exceed the independent parent meter.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide grid electricity assigned to chemistry benches by grid-fed laboratory zone measurement before partition into benches, extractor and remaining end uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "chemistry_practicals",
+      "row": "lab_exhaust_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_lab_power",
+      "baseline_name": "Grid electricity for laboratory local exhaust ventilation",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for laboratory local exhaust ventilation",
+      "verify_with": "End-use meter, room log, equipment record and HVAC record",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Use only separately logged extractor loads where the system is confirmed. The lab-zone electricity includes the separately logged bench load.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide grid electricity assigned to the extractor by same grid-fed laboratory zone meter before disaggregating local extraction. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "laboratory_residues",
+      "row": "wash_tap_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "collect_labwater",
+      "baseline_name": "Potable tap water for laboratory apparatus washing",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable tap water for laboratory apparatus washing",
+      "verify_with": "Water bill, observed wash station events, discharge record",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The practical specification gives no apparatus-washing cycle or supply volume. Measure actual wash sessions with dedicated submeter or fixture/time observations, excluding demineralized make-up and unrelated sinks."
+      }
+    },
+    {
+      "process": "laboratory_residues",
+      "row": "wash_lab_detergent",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_reagent",
+      "baseline_name": "Liquid laboratory glassware detergent",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Liquid laboratory glassware detergent",
+      "verify_with": "Procurement, stock, event issue and calibration record"
+    },
+    {
+      "process": "laboratory_residues",
+      "row": "waste_copper_solution",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_lab_waste",
+      "baseline_name": "Spent aqueous copper-bearing teaching solution",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Spent aqueous copper-bearing teaching solution",
+      "verify_with": "Stock inventory, actual residue and consignment note",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Practical requirements do not establish accumulated Cu and waste composition or route. Record spent solution mass and measured composition from segregated collection and compare Cu against compatible feed and recovered fractions, not gross solution mass against dry chemical."
+      }
+    },
+    {
+      "process": "laboratory_residues",
+      "row": "waste_ethanol_solution",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_lab_waste",
+      "baseline_name": "Spent ethanol teaching solvent solution",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Spent ethanol teaching solvent solution",
+      "verify_with": "Stock inventory, actual residue and consignment note",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "No actual concentration, evaporation loss or disposition is available. Weigh segregated spent solvent and record measured ethanol content, recoveries and transfers by practical so the ethanol mass balance can be reconciled."
+      }
+    },
+    {
+      "process": "laboratory_residues",
+      "row": "watery_lab_discharge",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m3",
+      "collection": "collect_labwater",
+      "baseline_name": "Laboratory glassware wash effluent to authorized sewer",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Laboratory glassware wash effluent to authorized sewer",
+      "verify_with": "Water bill, observed wash station events, discharge record",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Permitted sewer use, actual washwater amount and retained invalid streams need local evidence. Meter authorized glassware wash discharge or account for startup liquid, collected contract waste and hold-up in a volume balance without the independently managed solvents and metals."
+      }
+    },
+    {
+      "process": "laboratory_residues",
+      "row": "used_lab_glove",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_lab_waste",
+      "baseline_name": "Discarded nitrile chemistry laboratory glove",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Discarded nitrile chemistry laboratory glove",
+      "verify_with": "Stock inventory, actual residue and consignment note",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Practical and procurement sources do not identify actual glove material, consumption or added contaminated mass. Tare separately disposed nitrile gloves and match the PPE issue and exposure records to the relevant practical and authorized waste route."
+      }
+    },
+    {
+      "process": "laboratory_residues",
+      "row": "broken_lab_glass",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_lab_waste",
+      "baseline_name": "Discarded borosilicate laboratory glass",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Discarded borosilicate laboratory glass",
+      "verify_with": "Stock inventory, actual residue and consignment note",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "A borosilicate loss frequency and actual separate collection are unspecified. Track breakage events, classify contamination before mixing, and weigh recovered fragments by practical, using the laboratory stock register to identify the correct glass class."
+      }
+    },
+    {
+      "process": "terminal_assessment",
+      "row": "written_exam_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_exam",
+      "baseline_name": "Uncoated paper for written examination scripts",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Allocate recorded issued printing and script weights by candidate type and sitting; retain attributable copies for approved accommodation. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
+    },
+    {
+      "process": "terminal_assessment",
+      "row": "exam_script_envelope",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_exam",
+      "baseline_name": "Polyethylene exam-script envelope",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Polyethylene exam-script envelope",
+      "verify_with": "Candidate seating, paper dispatch and contracted scope"
+    },
+    {
+      "process": "terminal_assessment",
+      "row": "exam_script_carriage",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Transport service / tkm",
+      "collection": "collect_exam",
+      "baseline_name": "Contracted road carriage of examination scripts",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Contracted road carriage of examination scripts",
+      "verify_with": "Candidate seating, paper dispatch and contracted scope"
+    },
+    {
+      "process": "terminal_assessment",
+      "row": "exam_archive_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_exam",
+      "baseline_name": "Confidential waste paper from examination operations",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Confidential waste paper from examination operations",
+      "verify_with": "Candidate seating, paper dispatch and contracted scope",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Matched mass conservation against paper entering controlled handling for the same examination archive vintage, after reconciliation of retained and transferred sheets. This screen is conditional on traceable batches and comparable weighing; a disjoint stream can be zero.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Divide the separated outgoing mass by the independently recorded kg of paper entering controlled handling for the same examination archive vintage, after reconciliation of retained and transferred sheets on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "campus_resources",
+      "row": "campus_residual_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_site",
+      "baseline_name": "Grid electricity for common academic and study spaces",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for common academic and study spaces",
+      "verify_with": "Billing, meter, site-use and combustion record",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The financial report 13-month group total would mix time and scope; use matching primary meters and exclude PV generation and export from this grid-only QA.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide attributed common grid electricity by gross grid import less independently tracked direct grid uses, including the chemistry lab and any separate site users. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "campus_resources",
+      "row": "site_pipeline_gas",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "collect_site",
+      "baseline_name": "Pipeline natural gas for campus space heating",
+      "searched": true,
+      "status": "bound",
+      "identity": "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66@01.01.002",
+      "conditions": "Use confirmed gas volume or state the compatible billing-to-volume conversion and the actual thermal network boundary. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The Hills financial report gives group gas tCO2e, not an A-level gas meter or equivalent per actual student portfolio. Collect period- and zone-linked pipeline volume or energy readings and convert at declared supplier conditions only when compatible."
+      }
+    },
+    {
+      "process": "campus_resources",
+      "row": "campus_service_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "collect_site",
+      "baseline_name": "Potable tap water for campus common services",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable tap water for campus common services",
+      "verify_with": "Billing, meter, site-use and combustion record",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The financial estate notes do not quantify potable water split. Use the common water supply meter with independently logged laboratory and other excluded sites/end uses, and retain the reconciled residual within the eligible campus."
+      }
+    },
+    {
+      "process": "campus_resources",
+      "row": "site_export_electricity",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_site",
+      "baseline_name": "Electricity exported from campus to the grid",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Electricity exported from campus to the grid",
+      "verify_with": "Billing, meter, site-use and combustion record",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "PV installation does not show export to the grid at the campus or the source and date of any export. Match grid settlement export register with generation, consumption and any storage for the same interval and exclude independent generation networks."
+      }
+    },
+    {
+      "process": "campus_resources",
+      "row": "common_sewer_effluent",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m3",
+      "collection": "collect_site",
+      "baseline_name": "Sanitary wastewater to municipal sewer",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Sanitary wastewater to municipal sewer",
+      "verify_with": "Billing, meter, site-use and combustion record",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Municipal handoff and compatible sanitary volumes are not evidenced by course/estate records. Meter or water-balance sanitary drains once, excluding segregated chemical liquids and ensuring lab waters had the separate authorized classification and route used."
+      }
+    },
+    {
+      "process": "programme_assets",
+      "row": "science_burette",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "Borosilicate laboratory burette",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Borosilicate laboratory burette",
+      "verify_with": "Asset register, bills of quantities, bookings and retirement"
+    },
+    {
+      "process": "programme_assets",
+      "row": "science_data_logger",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "Electronic laboratory data logger",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Electronic laboratory data logger",
+      "verify_with": "Asset register, bills of quantities, bookings and retirement"
+    },
+    {
+      "process": "programme_assets",
+      "row": "science_extraction_unit",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "Ducted laboratory fume cupboard",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Ducted laboratory fume cupboard",
+      "verify_with": "Asset register, bills of quantities, bookings and retirement",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Facilities and guidance show science rooms and conditional extraction, without a verified installed cupboard. Obtain actual cabinet/duct register, duty schedules and service-life evidence before assigning attributable asset count."
+      }
+    },
+    {
+      "process": "programme_assets",
+      "row": "site_heat_pump",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "Air-source heat pump for shared study space",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Air-source heat pump for shared study space",
+      "verify_with": "Asset register, bills of quantities, bookings and retirement"
+    },
+    {
+      "process": "programme_assets",
+      "row": "module_glazing",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m2",
+      "collection": "collect_assets",
+      "baseline_name": "Double-glazed insulating glass unit in the study building",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Double-glazed insulating glass unit in the study building",
+      "verify_with": "Asset register, bills of quantities, bookings and retirement"
+    },
+    {
+      "process": "programme_assets",
+      "row": "study_rooftop_pv_module",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "Rooftop photovoltaic module for the shared study centre",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Rooftop photovoltaic module for the shared study centre",
+      "verify_with": "Asset register, bills of quantities, bookings and retirement",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "A reported roof-mounted PV installation gives neither module count nor sizing and actual course usage. Confirm as-built module schedule, measured inverter/served-space use and cohort lifetime allocation, keeping on-site generation/export separate."
+      }
+    },
+    {
+      "process": "programme_assets",
+      "row": "discarded_logger",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "Discarded electronic laboratory data logger",
+      "searched": true,
+      "status": "open",
+      "screen": "e-waste",
+      "reason": "The WEEE candidate is mixed manufacturing scrap. Check the actual retired equipment class, handover mass or unit count and collector or treatment boundary.",
+      "scope": "Discarded electronic laboratory data logger",
+      "verify_with": "Asset register, bills of quantities, bookings and retirement",
+      "screened_identity": "26d0c8c6-6f1e-4fe2-8d42-32d356a3c689@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain the laboratory data logger cohort retirement register with matching receiver and treatment unit, and distinguish discarded units from repair, reuse and transfers. Use verified count-native treatment or receiver net kg from matched scale and tare records (matched specification and received configuration for a supported prospective route). Use the existing course portfolio lifetime use share and include treatment only where absent from the acquisition or asset profile. Leave unknown unit quantities or receiving routes unresolved."
+      }
+    }
+  ]
+}

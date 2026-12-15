@@ -1,10 +1,880 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88909"
-  title: "Other manufacturing services n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-manufacturing-services-n-e-c"
+  classification_refs: "Narrower service within other manufacturing n.e.c. Classify the integrated order by its complete umbrella output. Assess separately contracted textile work independently."
+  covered_products: "Paid conversion of customer stock into new hand-opened straight-shaft rain umbrellas with a single polyester canopy."
+  excluded_products: "Purchases of finished goods, detached covers, frame-only work, separate printing, repairs, re-covering, folding or automatic umbrellas, garden parasols and toys."
+  representative_product: "One workshop service for a manual umbrella with a steel-rib frame, sewn canopy, plastic rib tips and a screw-on plastic handle."
+  production_route: "Receive cloth and preassembled frames, cut panels, sew and finish the canopy, attach tips, fit the canopy, fasten the handle, inspect and release the assembled article."
+  market_state: "Complete new umbrella first accepted and physically handed back at the workshop gate."
+functional_unit:
+  what: "Manufacture and return of a complete manual rain umbrella from customer-owned cloth and frame."
+  how_much: "One service for one distinct accepted umbrella handed back."
+  how_well: "Confirm the ordered fabric and frame revision, panel fit, seam integrity, canopy tension and secure tips and handle. Record successful manual opening, retention in the open position and closing under the agreed acceptance plan."
+  how_long_or_cycle: "One closed production lot from receipt through first handback, waste transfer and reconciliation of stock and rejects. Include pre-release rework and repeated checks."
+  reference_flow_link: "umbrella_service"
+system_boundary:
+  rules:
+    - rule_id: contract
+      applies_to: "Eligibility"
+      rule: "Match title terms, receipt and issue ledgers, work in progress, acceptance, dispatch and a separately identifiable paid conversion fee on the same order. Exclude provider ownership of the principal inputs or output. Historical accounts of paid work do not qualify a particular lot."
+      source_ids:
+        - cpc3
+        - susino
+    - rule_id: whole_article
+      applies_to: "Service classification"
+      rule: "Require one integrated commission ending in fitted working umbrellas. The manufacturing activity follows the umbrella class. Separate textile fabrication needs its own assessment. Goods headings distinguish complete umbrellas and loose covers but cannot establish a service contract."
+      source_ids:
+        - cpc3
+        - isic3290
+        - isic1392
+        - hs66
+    - rule_id: workshop
+      applies_to: "Foreground"
+      rule: "Include receiving, setup, handling, marking, cutting, stitching, securing tips and canopy, installing the handle, inspection, attributable standby, failed work, recuts, packing if performed and waste handling through transfer. Exclude external transport, upstream production, off-site treatment, use and after-sales work. Add each extra input, packaging material, reject (including non-waste returns), withdrawal and direct release separately with property, quantity, source or destination and evidence. Normalize each once by the lot count. Document absence and keep missing measurements open."
+      source_ids:
+        - etin
+        - classic
+        - ilcd
+    - rule_id: profile
+      applies_to: "Configuration"
+      rule: "Select a plain single-layer canopy, a supplied frame with its own top fastening, sewn-on plastic tips and a threaded handle. Exclude on-site printing, coating and adhesive bonding. Record any extra trim separately. These are scope choices for this PCR."
+      source_ids:
+        - etin
+        - classic
+boundary_abstraction:
+  declared_starting_condition: "Identified finished cloth and new bare frames enter workshop custody for the same order. The frame includes the straight shaft, runner, stretchers, ribs and crown fastening system."
+  starting_condition_role: "Record ownership, receipts and opening stocks separately from workshop purchases. No further cloth finishing or frame fabrication occurs here."
+  product_classification_scope: "The fee covers production and return of a functional whole umbrella. The sewn canopy is an internal intermediate."
+  recursive_input_rule: "Cancel matched internal transfers. Do not buy back the same service, count a sewn canopy in addition to its cloth or duplicate components of a supplied frame."
+  upstream_dataset_requirement: "Preserve the customer's net material requirements, including losses, for one upstream link in the customer's model. Link workshop purchases, energy and treatment once at their actual boundaries. Avoid overlapping whole-umbrella production."
+  disclosure: "State the lot boundary, ownership checks, supplied assemblies, included activities, metering scope, unverified identities, exclusions and links outside the gate."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll manufacturing service for one accepted complete manual rain umbrella"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Principal and workshop"
+    - "order and lot"
+    - "site and dates"
+    - "title terms and fee settlement"
+    - "model revision"
+    - "cloth specification and finish"
+    - "frame construction and rib count"
+    - "tips and handle"
+    - "acceptance criteria and results"
+    - "unique handback count"
+    - "stock reconciliation"
+    - "metering and allocation"
+    - "packaging and waste destinations"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_count
+    applies_to: "Service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count distinct first-accepted handbacks N. Require a positive integer. Rechecks, payment instalments and packing units never increase N."
+  - id: weighed_mass
+    applies_to: "Materials and physical handbacks"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use calibrated scales, subtract tare once and record moisture conditions. Weigh issued and returned stock separately. Weigh the accepted lot without shipping packaging. Do not infer mass from a catalogue or panel count."
+  - id: meter_basis
+    applies_to: "Electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Convert attributable imported kWh to MJ once at 3.6 MJ per kWh. The native energy property label on the specified grid flow does not call for a fuel heating value or efficiency conversion."
+process_map:
+  - id: umbrella_job
+    name: "Manual umbrella manufacture and handback"
+    inclusion: "required"
+    inclusion_condition: "Each qualifying lot"
+    role: "Integrated workshop service"
+    quantitative_reference: "1 item"
+process_inventory:
+  - id: umbrella_job
+    label: "Manual umbrella manufacture and handback"
+    inputs:
+      product:
+        - row_id: cloth
+          role: "Customer cloth"
+          name: "Finished woven polyester umbrella cloth"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Weigh the specified finished roll stock released to cutting. Keep recuts in the net issue and return reusable remnants to stock."
+          amount:
+            expression: "Net cloth issue in kg / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stock
+              source_ids:
+                - classic
+                - etin
+                - ilcd
+            ranges: []
+        - row_id: frame
+          role: "Customer frame"
+          name: "Manual straight-shaft steel-rib umbrella frame"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Weigh preassembled frames net of returns. Reconcile unit counts to completed umbrellas and separate damaged frames."
+          amount:
+            expression: "Net frame issue in kg / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stock
+              source_ids:
+                - classic
+                - ilcd
+            ranges: []
+        - row_id: thread
+          role: "Sewing thread"
+          name: "Polyester sewing thread"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use cone weights before and after sewing, correcting for cores and returned thread. Include seam corrections and hand ties."
+          amount:
+            expression: "Net thread issue in kg / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stock
+              source_ids:
+                - etin
+                - ilcd
+            ranges: []
+        - row_id: tips
+          role: "Rib end fittings"
+          name: "Sew-on plastic umbrella rib tip"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Weigh plastic tips sewn to the canopy. Cross-check installed counts against rib positions and account separately for damaged tips."
+          amount:
+            expression: "Net tip issue in kg / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stock
+              source_ids:
+                - etin
+                - ilcd
+            ranges: []
+        - row_id: handle
+          role: "Grip"
+          name: "Screw-on plastic umbrella handle"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use the net issued mass of screw-on handles. Confirm the shaft arrives without this part."
+          amount:
+            expression: "Net handle issue in kg / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stock
+              source_ids:
+                - etin
+                - ilcd
+            ranges: []
+        - row_id: grid_power
+          role: "Purchased electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Use this identity only for Chinese grid-average AC consumption delivered to the user below 1 kV. Record other electricity supplies separately with the matching region and voltage."
+          amount:
+            expression: "3.6 times attributable kWh / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - ilcd
+                - nist
+            ranges: []
+        - row_id: carton
+          role: "Dispatch carton"
+          name: "Corrugated fibreboard shipping carton"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "If supplied for release, weigh empty cartons used for this lot. Track separators, tape and unused returns separately."
+          amount:
+            expression: "Net carton issue in kg / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stock
+              source_ids:
+                - etin
+                - classic
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: umbrella_service
+          role: "Paid conversion"
+          name: "Toll manufacturing service for one accepted complete manual rain umbrella"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count each accepted complete umbrella physically released once. Only this service is the quantitative reference."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_accept
+              source_ids:
+                - cpc3
+                - susino
+            ranges: []
+        - row_id: handback
+          role: "Physical handback"
+          name: "Complete straight-shaft manual rain umbrella"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Weigh complete accepted articles as a custody check. Do not link this mass to a second product supply, credit or sale."
+          amount:
+            expression: "Unpacked accepted mass in kg / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_accept
+              source_ids:
+                - classic
+                - ilcd
+            ranges: []
+      waste:
+        - row_id: offcuts
+          role: "Segregated polyester cutting waste"
+          name: "Waste synthetic-fiber woven and nonwoven fabric"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "ad17cdd6-4610-557e-a63e-fb2f853a7702"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use this identity only for single-polymer thermoplastic polyester fabric cutting waste collected at plant. Verify the finish and receiver evidence for suitability for mechanical melt pelletizing, chemical depolymerization or incineration with energy recovery. Record incompatible or unverified waste separately without this identity."
+          amount:
+            expression: "Transferred eligible offcut mass in kg / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - etin
+                - ilcd
+            ranges: []
+        - row_id: thread_ends
+          role: "Discarded thread"
+          name: "Waste polyester sewing thread"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Weigh separated thread ends at handoff. Never count them again in fabric offcuts. If discarded together record the actual mixed stream once instead of both separated rows."
+          amount:
+            expression: "Transferred thread waste in kg / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - etin
+                - ilcd
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: sole_output
+    applies_to: "Customer property"
+    rule: "Return of customer property fulfils the service. Assign no co-product share to that return. Carry all in-scope losses and pre-release failures with the accepted output. No automatic recycling credit is allowed. Independently saleable co-products are outside this profile."
+    source_ids:
+      - cpc3
+      - ilcd
+  - rule_id: shared_power
+    applies_to: "Workshop energy"
+    rule: "Subdivide by job and machine first. For a shared residual use a measured physical driver such as metered operating time on equivalent loads, verified against demand. Separate unequal loads and idle states. Include all users of the residual pool. Reject unsupported allocation by fee or turnover."
+    source_ids:
+      - ilcd
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_accept
+      process_id: "umbrella_job"
+      flow_role: "service and handback"
+      record_type: "order and release register"
+      raw_fields: "title, fee, lot, revision, acceptance, unique releases, net handback mass, dispatch"
+      collection_method: "Join acceptance to first physical release, check settlement, count and weigh without packing"
+      unit: "item and kg separately"
+      frequency: "each release and close"
+      temporal_coverage: "full lot"
+      site_scope: "workshop gate"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "signed acceptance and reconciled dispatch"
+    - protocol_id: cp_stock
+      process_id: "umbrella_job"
+      flow_role: "individual inputs"
+      record_type: "stock and issue tickets"
+      raw_fields: "owner, material, lot, opening, receipts, unused returns, closing, tare, counts, rejects"
+      collection_method: "Weigh and count each material separately, reconcile recuts, internal transfers and fitted quantities"
+      unit: "kg with supporting counts"
+      frequency: "each movement"
+      temporal_coverage: "full lot"
+      site_scope: "stores and workstations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibrated scales and signed stocktake"
+    - protocol_id: cp_energy
+      process_id: "umbrella_job"
+      flow_role: "electricity"
+      record_type: "meter log"
+      raw_fields: "import readings, resets, multipliers, dedicated loads, shared pool coverage, drivers, users"
+      collection_method: "Reconcile corrected interval readings and invoices, verify drivers and separate all supplies"
+      unit: "kWh"
+      frequency: "each metering interval"
+      temporal_coverage: "all attributable intervals from receipt through lot closure, including setup, inspection, handback and waste transfer"
+      site_scope: "workshop and shared loads"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter reconciliation and load study"
+    - protocol_id: cp_residues
+      process_id: "umbrella_job"
+      flow_role: "individual wastes"
+      record_type: "transfer register"
+      raw_fields: "lot, stream, net mass, finish, receiver, destination, date"
+      collection_method: "Separate reusable returns, weigh each waste at transfer and check receiver scope"
+      unit: "kg"
+      frequency: "each transfer"
+      temporal_coverage: "through lot closure"
+      site_scope: "waste handoff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "transfer notes and weigh tickets"
+    - protocol_id: cp_balance
+      process_id: "umbrella_job"
+      flow_role: "physical reconciliation"
+      record_type: "lot balance"
+      raw_fields: "material identity, net inputs, accepted contents, packaging, returns, rejects, waste, releases, uncertainty"
+      collection_method: "Trace fitted components, reconcile the net article weight, verify other exchanges by direction and destination"
+      unit: "kg for mass, native unit for other exchanges"
+      frequency: "each sublot and close"
+      temporal_coverage: "complete lot"
+      site_scope: "entire workshop boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "signed balance and reconciliation of exceptions"
+  calculation_rules:
+    - id: denominator
+      applies_to: "umbrella_service"
+      rule: "N counts only distinct complete first-accepted handbacks on the closed lot. Require no open work, undisposed rejects or unconfirmed release. Withhold the result if N is zero."
+      inputs:
+        - cp_accept
+        - cp_balance
+      output: "Positive lot count N of distinct accepted handbacks (items)"
+      source_ids:
+        - cpc3
+        - classic
+    - id: net_issue
+      applies_to: "each input material i"
+      rule: "Q_i = opening usable stock + receipts − unused returns out of the lot − closing usable stock. Count a reusable remnant in only one deduction. Reconcile Q_i to net issues including recuts. Keep disposed losses in Q_i."
+      inputs:
+        - cp_stock
+        - cp_accept
+      output: "Q_i / N in kg per reference flow"
+      source_ids:
+        - ilcd
+    - id: power_share
+      applies_to: "each grid supply"
+      rule: "Within each interval, R = imports − all dedicated amounts included in that meter. Require nonnegative consumption amounts and R. If R is positive add R × job driver / total driver to the dedicated job amount. Only for R > 0 require nonnegative drivers with a positive sum and shares summing to one. For R = 0 use only the dedicated amount without division. Sum attributable kWh across disjoint intervals, multiply by 3.6 once and divide by N."
+      inputs:
+        - cp_energy
+        - cp_accept
+      output: "MJ per reference flow"
+      source_ids:
+        - ilcd
+        - nist
+    - id: custody
+      applies_to: "physical handback and waste"
+      rule: "Divide each independently weighed total by N once. Record additional exchanges individually at their attributed lot totals divided by N. Retain the same denominator for failures and rework."
+      inputs:
+        - cp_accept
+        - cp_residues
+        - cp_balance
+      output: "quantity of each exchange per reference flow"
+      source_ids:
+        - ilcd
+    - id: mass_check
+      applies_to: "net physical inputs"
+      rule: "At lot level sum Q_i for mass inputs and subtract net accepted articles, outgoing packaging, non-waste rejected returns, waste and any mass releases. Use disjoint exits. Reconcile per material and in total. Never deduct unused returns twice. For accepted umbrellas handed back, verify N installed frames, N handles and N times the approved rib count in installed tips. Account separately for rejected parts and replacements during rework."
+      inputs:
+        - cp_stock
+        - cp_accept
+        - cp_residues
+        - cp_balance
+      output: "signed residual in kg and count checks"
+      source_ids:
+        - etin
+        - classic
+        - ilcd
+  data_quality_requirements:
+    - id: cohort
+      applies_to: "Order"
+      requirement: "Use one model, bill revision, site and lot. Separate unrelated jobs. Record actual quantities and any limitations. A public example supplies no default yield, mass or service fee."
+      evidence: "Order and production file"
+    - id: trace
+      applies_to: "Inventory"
+      requirement: "Verify cut logs, stock movements, handbacks and meter periods against the same lot. Explain differences within documented uncertainty. Investigate larger differences before use. Never balance with invented scrap."
+      evidence: "Calibration, stocktake and receiver records"
+    - id: binding
+      applies_to: "Flow identity"
+      requirement: "Verify each applicable native identity, flow type, delivery condition, geography, property and unit before exchange-linked use. Distinguish measured zero, verified absence and unavailable data."
+      evidence: "Flow records and coverage statement"
+validation_rules:
+  - rule_id: eligibility
+    applies_to: "Order"
+    rule: "Reject missing evidence of continuous ownership, a separate fee, a complete working article, first acceptance or handback. Exclude goods purchases and detached or unfitted outputs."
+    source_ids:
+      - cpc3
+      - susino
+      - hs66
+      - isic3290
+      - isic1392
+  - rule_id: lot_integrity
+    applies_to: "Counts and mass"
+    rule: "Reject duplicate releases, mixed lots, unclosed stocks, double deductions, missing exchanges, unexplained imbalances or use of a custody row as another functional product."
+    source_ids:
+      - classic
+      - etin
+      - ilcd
+  - rule_id: attribution
+    applies_to: "Scaling and links"
+    rule: "Reject overlapping loads, unsupported shares, unmatched flow substitutions, repeated energy conversions and a second division by the lot count."
+    source_ids:
+      - ilcd
+      - nist
+published_dataset_profile:
+  dataset_role: "Attributional workshop service per accepted complete manual rain umbrella. Use as a secondary_dataset only for the matching order and customer. Exclude use as a generic background_dataset."
+  downstream_use: "Link once to the matching customer's product system. Account for supplied materials, transport and treatment once at the declared interfaces."
+  allowed_use: "Verified toll work matching the full configuration, title and return conditions."
+  excluded_use: "Stand-alone umbrella footprint, detached canopy contracts, repair, fee-based estimation and extrapolation to unrelated manufacturing services."
+  required_metadata: "All reference qualifiers, material and ownership ledgers, physical balances, meter attribution, flow bindings and supporting records."
+  required_quality_disclosure: "State coverage, uncertainty, exclusions, unresolved identities, allocation limits and any restrictions on evidence access."
+  update_trigger: "Reassess changes in title, fee basis, model, frame or cloth, processing scope, energy source, packing, acceptance or waste destination."
+data_sources:
+  - id: "cpc3"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0, October 2026 pre-edited white cover, printed pp. 452, 803–804, 807, 818–819](https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf), retrieved 2026-12-10"
+    used_for: "Division 88, activity alignment, textile and residual service subclasses, and goods comparison. The narrow service profile is a PCR decision."
+  - id: "isic3290"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4 class 3290, explanatory note and correspondence](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/27/3290), retrieved 2026-12-14"
+    used_for: "Umbrella manufacturing activity. The CPC 2.1 correspondence is historical corroboration only."
+  - id: "isic1392"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4 class 1392, explanatory note and correspondence](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/27/1392), retrieved 2026-12-14"
+    used_for: "Made-up textile activity comparator. No ruling on a particular detached cover."
+  - id: "hs66"
+    type: "official_guidance"
+    reference: "[WCO, HS 2022, Chapter 66, Note 2 and headings 66.01 and 66.03](https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1266_2022e.pdf?la=en), retrieved 2026-12-02"
+    used_for: "Distinction between complete goods and loose covers only."
+  - id: "susino"
+    type: "literature"
+    reference: "[Susino Umbrella Co., IPO prospectus of intent, 7 September 2007, pp. 5-1-86–87, outsourcing arrangements and pricing](https://static.cninfo.com.cn/finalpage/2007-09-07/31444980.PDF), retrieved 2026-12-14"
+    used_for: "Historical material-supplied processing fees for manual umbrellas and direct purchase comparison. Title, configuration and acceptance need lot records."
+  - id: "etin"
+    type: "handbook"
+    reference: "[Etin Hong Kong, Manufacturing process, cutting through packaging](https://www.etin.com.hk/store/index.php/etin-knowledge/manufacturing-process), retrieved 2026-12-14"
+    used_for: "Sewing, tips, attachment to ribs, handle fitting, inspection and packing options."
+  - id: "classic"
+    type: "handbook"
+    reference: "[Classic Umbrellas, How Umbrellas Are Made, production stages, manual model and inspection](https://www.classicumbrellas.com/blogs/news/how-umbrellas-are-made), retrieved 2026-12-14"
+    used_for: "Manual steel-rib polyester example, panel cutting, fitting, inspection and conditional printing. No universal rib count."
+  - id: "ilcd"
+    type: "handbook"
+    reference: "[European Commission JRC, ILCD Handbook, General guide for Life Cycle Assessment, Detailed guidance, March 2010, §§7.4.2.6, 7.4.2.9, 7.4.2.11, 7.9.2–3](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf), retrieved 2026-11-20"
+    used_for: "Reference amount, scaling, quality checks, subdivision and physical attribution. Lot equations are specific to this PCR."
+  - id: "nist"
+    type: "official_guidance"
+    reference: "[NIST, SP 811, Appendix B.9, Energy, kilowatt hour to megajoule](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9), retrieved 2026-12-03"
+    used_for: "Unit conversion only."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:31203d0987c1257323add980cd18307d16617edf37b71ed2491ab691892e1f73"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4694"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4694
+          line: 58
+          column: 1
+        end:
+          offset: 7687
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified finished cloth and new bare frames enter workshop custody for the same order. The frame includes the straight shaft, runner, stretchers, ribs and crown fastening system. |\n| starting_condition_role | Record ownership, receipts and opening stocks separately from workshop purchases. No further cloth finishing or frame fabrication occurs here. |\n| product_classification_scope | The fee covers production and return of a functional whole umbrella. The sewn canopy is an internal intermediate. |\n| recursive_input_rule | Cancel matched internal transfers. Do not buy back the same service, count a sewn canopy in addition to its cloth or duplicate components of a supplied frame. |\n| upstream_dataset_requirement | Preserve the customer's net material requirements, including losses, for one upstream link in the customer's model. Link workshop purchases, energy and treatment once at their actual boundaries. Avoid overlapping whole-umbrella production. |\n| disclosure | State the lot boundary, ownership checks, supplied assemblies, included activities, metering scope, unverified identities, exclusions and links outside the gate. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `contract` | Eligibility | Match title terms, receipt and issue ledgers, work in progress, acceptance, dispatch and a separately identifiable paid conversion fee on the same order. Exclude provider ownership of the principal inputs or output. Historical accounts of paid work do not qualify a particular lot. | `cpc3`, `susino` |\n| `whole_article` | Service classification | Require one integrated commission ending in fitted working umbrellas. The manufacturing activity follows the umbrella class. Separate textile fabrication needs its own assessment. Goods headings distinguish complete umbrellas and loose covers but cannot establish a service contract. | `cpc3`, `isic3290`, `isic1392`, `hs66` |\n| `workshop` | Foreground | Include receiving, setup, handling, marking, cutting, stitching, securing tips and canopy, installing the handle, inspection, attributable standby, failed work, recuts, packing if performed and waste handling through transfer. Exclude external transport, upstream production, off-site treatment, use and after-sales work. Add each extra input, packaging material, reject (including non-waste returns), withdrawal and direct release separately with property, quantity, source or destination and evidence. Normalize each once by the lot count. Document absence and keep missing measurements open. | `etin`, `classic`, `ilcd` |\n| `profile` | Configuration | Select a plain single-layer canopy, a supplied frame with its own top fastening, sewn-on plastic tips and a threaded handle. Exclude on-site printing, coating and adhesive bonding. Record any extra trim separately. These are scope choices for this PCR. | `etin`, `classic` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 53
+          text: "# Toll manufacture of complete manual rain umbrellas"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4694
+              line: 58
+              column: 1
+            end:
+              offset: 4715
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15356"
+      family: "allocation"
+      span:
+        start:
+          offset: 15356
+          line: 265
+          column: 1
+        end:
+          offset: 16143
+          line: 272
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sole_output` | Customer property | Return of customer property fulfils the service. Assign no co-product share to that return. Carry all in-scope losses and pre-release failures with the accepted output. No automatic recycling credit is allowed. Independently saleable co-products are outside this profile. | `cpc3`, `ilcd` |\n| `shared_power` | Workshop energy | Subdivide by job and machine first. For a shared residual use a measured physical driver such as metered operating time on equivalent loads, verified against demand. Separate unequal loads and idle states. Include all users of the residual pool. Reject unsupported allocation by fee or turnover. | `ilcd` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 53
+          text: "# Toll manufacture of complete manual rain umbrellas"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15356
+              line: 265
+              column: 1
+            end:
+              offset: 15396
+              line: 265
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21715"
+      family: "validation"
+      span:
+        start:
+          offset: 21715
+          line: 302
+          column: 1
+        end:
+          offset: 22512
+          line: 310
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `eligibility` | Order | Reject missing evidence of continuous ownership, a separate fee, a complete working article, first acceptance or handback. Exclude goods purchases and detached or unfitted outputs. | `cpc3`, `susino`, `hs66`, `isic3290`, `isic1392` |\n| `lot_integrity` | Counts and mass | Reject duplicate releases, mixed lots, unclosed stocks, double deductions, missing exchanges, unexplained imbalances or use of a custody row as another functional product. | `classic`, `etin`, `ilcd` |\n| `attribution` | Scaling and links | Reject overlapping loads, unsupported shares, unmatched flow substitutions, repeated energy conversions and a second division by the lot count. | `ilcd`, `nist` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 53
+          text: "# Toll manufacture of complete manual rain umbrellas"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21715
+              line: 302
+              column: 1
+            end:
+              offset: 21737
+              line: 302
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "contract"
+      identity_kind: "explicit"
+      unit_id: "normative_4694"
+      source_span:
+        start:
+          offset: 6024
+          line: 73
+          column: 1
+        end:
+          offset: 6355
+          line: 73
+          column: 332
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "whole_article"
+      identity_kind: "explicit"
+      unit_id: "normative_4694"
+      source_span:
+        start:
+          offset: 6356
+          line: 74
+          column: 1
+        end:
+          offset: 6727
+          line: 74
+          column: 372
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "workshop"
+      identity_kind: "explicit"
+      unit_id: "normative_4694"
+      source_span:
+        start:
+          offset: 6728
+          line: 75
+          column: 1
+        end:
+          offset: 7380
+          line: 75
+          column: 653
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "profile"
+      identity_kind: "explicit"
+      unit_id: "normative_4694"
+      source_span:
+        start:
+          offset: 7381
+          line: 76
+          column: 1
+        end:
+          offset: 7685
+          line: 76
+          column: 305
+    - pointer: "/allocation_rules/0"
+      rule_id: "sole_output"
+      identity_kind: "explicit"
+      unit_id: "normative_15356"
+      source_span:
+        start:
+          offset: 15469
+          line: 269
+          column: 1
+        end:
+          offset: 15797
+          line: 269
+          column: 329
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_power"
+      identity_kind: "explicit"
+      unit_id: "normative_15356"
+      source_span:
+        start:
+          offset: 15798
+          line: 270
+          column: 1
+        end:
+          offset: 16141
+          line: 270
+          column: 344
+    - pointer: "/validation_rules/0"
+      rule_id: "eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_21715"
+      source_span:
+        start:
+          offset: 21810
+          line: 306
+          column: 1
+        end:
+          offset: 22069
+          line: 306
+          column: 260
+    - pointer: "/validation_rules/1"
+      rule_id: "lot_integrity"
+      identity_kind: "explicit"
+      unit_id: "normative_21715"
+      source_span:
+        start:
+          offset: 22070
+          line: 307
+          column: 1
+        end:
+          offset: 22309
+          line: 307
+          column: 240
+    - pointer: "/validation_rules/2"
+      rule_id: "attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_21715"
+      source_span:
+        start:
+          offset: 22310
+          line: 308
+          column: 1
+        end:
+          offset: 22510
+          line: 308
+          column: 201
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4694"
+      source_span:
+        start:
+          offset: 4694
+          line: 58
+          column: 1
+        end:
+          offset: 4715
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4694"
+      source_span:
+        start:
+          offset: 4743
+          line: 62
+          column: 1
+        end:
+          offset: 5951
+          line: 69
+          column: 179
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15356"
+      source_span:
+        start:
+          offset: 15356
+          line: 265
+          column: 1
+        end:
+          offset: 15396
+          line: 265
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21715"
+      source_span:
+        start:
+          offset: 21715
+          line: 302
+          column: 1
+        end:
+          offset: 21737
+          line: 302
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:31203d0987c1257323add980cd18307d16617edf37b71ed2491ab691892e1f73"
+  generated_content_sha256: "sha256:3f5199984cc13956bb3eeb3d962522642abc82fe051da5418eeaf55f239e7ae4"

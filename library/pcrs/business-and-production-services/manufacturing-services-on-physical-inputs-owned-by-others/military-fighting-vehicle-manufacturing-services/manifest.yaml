@@ -1,37 +1,64 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.military-fighting-vehicle-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.military-fighting-vehicle-manufacturing-services"
 title:
   en-US: "Military fighting vehicle manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  zh-CN: "军用战斗车辆制造服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88825"
     title: "Military fighting vehicle manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  methodology_review: "pending"
+  classification_scope: "Complete settled lots with one principal retaining title, a distinct paid fee, first acceptance and handback, and independently verifiable environmental accounts across all periods."
+  unresolved_quantity_ranges:
+    - "grid_import (MJ, cp_grid_import) — Check meter scope and period shares before accumulating imported electricity for a settled lot."
+    - "water_in (m3, cp_water_in) — Use measured water deliveries and attributable shares for every covered period."
+    - "sewer_out (m3, cp_sewer_out) — Reconcile effluent handoff and water balances across periods."
+    - "fossil_air (kg, cp_fossil_air) — Require supported fossil release records and matching lot shares across all periods."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Confirm an item-based service flow for a complete customer-owned lot under the specified settlement and acceptance conditions."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "grid_import"
+        reason: "Verify the actual delivery region, voltage and electrical energy property before linking a supply flow."
+      - row_id: "water_in"
+        reason: "Confirm delivered tap water at the user boundary with the correct region and volume basis. A supply plant gate alone is insufficient."
+      - row_id: "settled_lot"
+        reason: "The reference service covers a single complete settled lot. No equivalent item-based native service has been verified."
+      - row_id: "sewer_out"
+        reason: "Require a segregated untreated sanitary transfer for external treatment. Neither a direct discharge nor mixed influent is equivalent."
+updated_at_utc: "2026-12-14T17:02:11.692Z"

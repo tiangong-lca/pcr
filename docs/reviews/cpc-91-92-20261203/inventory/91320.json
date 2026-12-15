@@ -1,0 +1,381 @@
+{
+  "code": "91320",
+  "files": {
+    "manifest.yaml": "fd571eea9d560247ee1921026bcc00d05b6395b0a5839f394d8276a36d4a39c5",
+    "pcr.en-US.md": "c5995d9d6fe10e4066a4fbbf8154b72ad1bbed06b20fb4275802df54f7995788",
+    "pcr.zh-CN.md": "95635fc73450e3222144978130d93fecfb85695767feb947694ab9dc570d43d1",
+    "structured.yaml": "dbed42e1beb376acb71d013a2b83afa732309d656a955361da7ce6e2519ef60e"
+  },
+  "exchanges": [
+    {
+      "process": "enrolment_intake",
+      "row": "linked_oas_intake_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_intake",
+      "baseline_name": "Linked OAS intake record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Linked OAS intake record",
+      "verify_with": "Case register"
+    },
+    {
+      "process": "entitlement_review",
+      "row": "decision_intake_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_intake",
+      "baseline_name": "Linked OAS intake record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Linked OAS intake record",
+      "verify_with": "Case register"
+    },
+    {
+      "process": "entitlement_review",
+      "row": "actual_notice_copy_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_mail",
+      "baseline_name": "Uncoated office copy paper",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Measure paper actually used for in-scope notices and records. Distinguish copy paper from cheque stock and paper already represented in supplier profiles. Use the specified at-plant supply flow for verified uncoated copy stock measured in kg. Account for delivery beyond the plant once when needed. Record other grades separately.",
+      "quantity": {
+        "previous_warning": false,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Sheet area multiplied by the stated provisional plain copy-stock grammage range, rounded outwards. Measured page counts, stock properties and treatment route remain foreground inputs.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00422",
+            "upper": "0.00604",
+            "unit": "kg/sheet",
+            "basis": "Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "entitlement_review",
+      "row": "basic_oas_decision_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_decision",
+      "baseline_name": "Authorised basic OAS entitlement decision record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Authorised basic OAS entitlement decision record",
+      "verify_with": "Determination register"
+    },
+    {
+      "process": "initial_payment",
+      "row": "first_payment_decision_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_decision",
+      "baseline_name": "Authorised basic OAS entitlement decision record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Authorised basic OAS entitlement decision record",
+      "verify_with": "Determination register"
+    },
+    {
+      "process": "initial_payment",
+      "row": "actual_transfer_processing",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_payment",
+      "baseline_name": "Electronic funds transfer processing service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Electronic funds transfer processing service",
+      "verify_with": "Reconciled payment event records"
+    },
+    {
+      "process": "initial_payment",
+      "row": "actual_paper_cheque_form",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_mail",
+      "baseline_name": "Paper cheque form",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Paper cheque form",
+      "verify_with": "Materials, dispatch and waste logs",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "initial_payment",
+      "row": "first_basic_oas_payment",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_payment",
+      "baseline_name": "First successfully executed Service Canada basic OAS pension payment administration",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "First successfully executed Service Canada basic OAS pension payment administration",
+      "verify_with": "Reconciled payment event records"
+    },
+    {
+      "process": "shared_resources",
+      "row": "scoped_letter_envelope",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_mail",
+      "baseline_name": "Paper letter envelope",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Paper letter envelope",
+      "verify_with": "Materials, dispatch and waste logs"
+    },
+    {
+      "process": "shared_resources",
+      "row": "documented_letter_dispatch",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_mail",
+      "baseline_name": "Letter postal delivery service",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Letter postal delivery service",
+      "verify_with": "Materials, dispatch and waste logs"
+    },
+    {
+      "process": "shared_resources",
+      "row": "oas_office_grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_premises",
+      "baseline_name": "Administrative office grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Administrative office grid electricity",
+      "verify_with": "Facility meters and occupancy logs",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Traced electricity assigned to basic oas intake and case service using observed covered office work is a subset of the remaining compatible meter pool. Requires a positive residual and disjoint metering, and does not bound consumption per completed output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Electricity assigned to basic OAS intake and case service using observed covered office work kWh divided by the positive residual kWh of the common office electricity meter serving basic OAS and other users. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "shared_resources",
+      "row": "oas_office_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_premises",
+      "baseline_name": "Potable tap water for office operation",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable tap water for office operation",
+      "verify_with": "Facility meters and occupancy logs",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Traced potable water assigned to eligible basic oas office work is a subset of the remaining compatible meter pool. Requires a positive residual and disjoint metering, and does not bound consumption per completed output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m3/m3",
+            "basis": "Potable water assigned to eligible basic OAS office work m3 divided by the positive residual m3 of the common office potable water meter serving the covered workplace. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "shared_resources",
+      "row": "oas_processing_host_energy",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_digital",
+      "baseline_name": "Data centre grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Data centre grid electricity",
+      "verify_with": "Physical meter or provider usage logs",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Traced host electricity assigned to basic oas intake, casework or first payment on the documented pool is a subset of the remaining compatible meter pool. Requires a positive residual and disjoint metering, and does not bound consumption per completed output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Host electricity assigned to basic OAS intake, casework or first payment on the documented pool kWh divided by the positive residual kWh of the common host electricity meter covering actual OAS and other workloads. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "shared_resources",
+      "row": "oas_measured_network_service",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data volume / GB",
+      "collection": "cp_digital",
+      "baseline_name": "Packet data transmission service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Packet data transmission service",
+      "verify_with": "Physical meter or provider usage logs"
+    },
+    {
+      "process": "shared_resources",
+      "row": "oas_notebook_asset",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Notebook computer",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Notebook computer",
+      "verify_with": "Asset and lifetime use register",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000"
+    },
+    {
+      "process": "shared_resources",
+      "row": "oas_premises_asset",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m2",
+      "collection": "cp_assets",
+      "baseline_name": "Office building",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Office building",
+      "verify_with": "Asset and lifetime use register"
+    },
+    {
+      "process": "shared_resources",
+      "row": "oas_server_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Rack-mounted compute server",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Rack-mounted compute server",
+      "verify_with": "Asset and lifetime use register"
+    },
+    {
+      "process": "shared_resources",
+      "row": "oas_waste_office_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_mail",
+      "baseline_name": "Segregated waste office paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Segregated waste office paper",
+      "verify_with": "Materials, dispatch and waste logs",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Sheet area multiplied by the stated provisional plain copy-stock grammage range, rounded outwards. Measured page counts, stock properties and treatment route remain foreground inputs.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00422",
+            "upper": "0.00604",
+            "unit": "kg/sheet",
+            "basis": "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    }
+  ]
+}

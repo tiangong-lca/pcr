@@ -1,0 +1,342 @@
+{
+  "code": "92911",
+  "files": {
+    "manifest.yaml": "1517f0eb574bb07d02f7b78f031ffa24aa23cc3788170a69a2d42d2c792235cd",
+    "pcr.en-US.md": "f32a2a91d99940581ceb6612d1b49ff5e5dd44dd751ff432e04230c2a70e0544",
+    "pcr.zh-CN.md": "f3212236699697860af4d1f1aadec0851db7126d5866740a8d43f44d3e6ace53",
+    "structured.yaml": "172df0fdec2028e4a213d3fec88ae5a9e4419c98ac866ba485405e515fba9485"
+  },
+  "exchanges": [
+    {
+      "process": "clay_instruction",
+      "row": "delivered_handbuilding_glazing_class",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "collect_class",
+      "baseline_name": "Complete delivered Gardiner Museum Hand Building or Glazing Single Class",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Complete delivered Gardiner Museum Hand Building or Glazing Single Class",
+      "verify_with": "Scheduled class, instructor, actual participation and entitlement record"
+    },
+    {
+      "process": "studio_materials",
+      "row": "earthenware_clay_as_supplied",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_studio_stock",
+      "baseline_name": "Earthenware clay body as supplied to hand-building",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Earthenware clay body as supplied to hand-building",
+      "verify_with": "Batch procurement and inventory, material issue, observations and water segregation records",
+      "quantity": {
+        "previous_warning": false,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Verified policy directly defines eligible class allowance rather than a measured average or upper bound across unrelated sessions.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "2.5",
+            "unit": "kg",
+            "basis": "as-supplied new clay issued to one participant during one Single Class governed by the cited 2.5 kg use allowance. Zero is possible where instruction uses a prior piece or reclaimed clay. Weigh actual issue and separate returns and reclaimed clay.",
+            "basis_kind": "reference_flow",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "gardiner-studio-policies"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "studio_materials",
+      "row": "commercial_brushing_glaze",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_studio_stock",
+      "baseline_name": "Commercial brushing glaze supplied for eligible studio instruction",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Commercial brushing glaze supplied for eligible studio instruction",
+      "verify_with": "Batch procurement and inventory, material issue, observations and water segregation records"
+    },
+    {
+      "process": "studio_materials",
+      "row": "class_studio_process_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "collect_studio_stock",
+      "baseline_name": "Potable tap water for ceramics studio work and cleaning",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable tap water for ceramics studio work and cleaning",
+      "verify_with": "Batch procurement and inventory, material issue, observations and water segregation records",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The branch captures separately measured sink work and matched cleaning only. Reclaimed water or all-building supply does not replace this pool.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m3/m3",
+            "basis": "actual class-attributed potable workshop or cleaning water divided by positive independently metered fresh potable water in the same workshop supply branches and prep-through-cleanup interval. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "included_kiln_cycle",
+      "row": "kiln_grid_electricity_for_included_cycles",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_firing",
+      "baseline_name": "Grid electricity for actual recorded electric kiln firing",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for actual recorded electric kiln firing",
+      "verify_with": "Kiln batch and duty log, site meter, piece and entitlement linkage",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Matches kWh to a complete mixed kiln load. A firing entitlement or one piece alone cannot establish energy per piece.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "part of the independently metered grid electricity allocated to verified pieces from the eligible class for the recorded kiln charge divided by total actual grid electricity of that same full kiln cycle including warm-up, measured soak and covered idle for all pieces and origins. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "piece_and_waste_fates",
+      "row": "incidental_fired_teaching_piece",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_fates",
+      "baseline_name": "Fired earthenware teaching piece handed to the participant",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Fired earthenware teaching piece handed to the participant",
+      "verify_with": "Piece ID register, stocks, dispatch receipt, waste and wastewater treatment manifest"
+    },
+    {
+      "process": "piece_and_waste_fates",
+      "row": "incidental_unfired_teaching_piece",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "collect_fates",
+      "baseline_name": "Unfired earthenware teaching piece handed to the participant",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Unfired earthenware teaching piece handed to the participant",
+      "verify_with": "Piece ID register, stocks, dispatch receipt, waste and wastewater treatment manifest"
+    },
+    {
+      "process": "piece_and_waste_fates",
+      "row": "discarded_unfired_clay_body",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_fates",
+      "baseline_name": "Separated unreclaimed wet earthenware clay discarded after class",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Separated unreclaimed wet earthenware clay discarded after class",
+      "verify_with": "Piece ID register, stocks, dispatch receipt, waste and wastewater treatment manifest",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The studio allowance applies to use, while the matching dry-solids test handles changed moisture and reclaimed clay separately.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "dry solids in verified discarded unfired clay before adding other workshop waste divided by dry solids in the complete matching as-supplied and reclaimed clay stocks available to that class batch, including verified carry-ins. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "piece_and_waste_fates",
+      "row": "discarded_fired_earthenware",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_fates",
+      "baseline_name": "Separated discarded fired earthenware from studio activity",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Separated discarded fired earthenware from studio activity",
+      "verify_with": "Piece ID register, stocks, dispatch receipt, waste and wastewater treatment manifest",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Firing changes clay moisture and structural water, glaze adds solids, and a mixed kiln run can include work from other classes and aborts. Weigh actual fired rejects at the verified custody decision, link piece and kiln ID, separate class and customer jobs, then normalize eligible dry fired waste by completed classes."
+      }
+    },
+    {
+      "process": "piece_and_waste_fates",
+      "row": "segregated_waste_glaze",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "collect_fates",
+      "baseline_name": "Separated liquid brushing glaze waste from studio instruction",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Separated liquid brushing glaze waste from studio instruction",
+      "verify_with": "Piece ID register, stocks, dispatch receipt, waste and wastewater treatment manifest",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Dilution and cleaning water must not produce a false cap on liquid as-discarded waste mass.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "dry solids in documented separately collected glaze waste from the actual session divided by matching documented dry glaze solids available from opening stock, actual issue and additions for that session. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "piece_and_waste_fates",
+      "row": "sewered_studio_washwater",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m3",
+      "collection": "collect_fates",
+      "baseline_name": "Ceramics studio washwater delivered to a verified sewer route",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Ceramics studio washwater delivered to a verified sewer route",
+      "verify_with": "Piece ID register, stocks, dispatch receipt, waste and wastewater treatment manifest",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Clay-trap separation, added wash water and retained or reused volume and actual sewer permission change the recorded liquid fate. Observe pre/post-cleaning supply, visible capture and release. Reconcile volumes by stock and trace the verified sewer discharge distinct from trapped or separate wet waste."
+      }
+    },
+    {
+      "process": "studio_shared_services",
+      "row": "grid_electricity_for_clay_studio",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "collect_site",
+      "baseline_name": "Grid electricity for the Gardiner ceramics studio",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for the Gardiner ceramics studio",
+      "verify_with": "Site utility bills, submeters and served space observation",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Checks shared studio operations without counting mandatory kiln processing twice.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "shared load attributable to the eligible clay studio session excluding separately recorded kiln electricity divided by matched independently metered studio grid pool minus the disjoint meter or supplier kWh for separately modelled included cycles and unrelated facilities. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "studio_asset_life",
+      "row": "verified_studio_kiln",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "collect_assets",
+      "baseline_name": "Ceramics studio kiln assigned over documented actual use",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Ceramics studio kiln assigned over documented actual use",
+      "verify_with": "Actual asset register, components, availability, repair and disposition data"
+    }
+  ]
+}

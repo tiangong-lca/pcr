@@ -1,10 +1,1213 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91270"
-  title: "Public administrative services related to law courts"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.public-administrative-services-related-to-law-courts"
+  classification_refs: "CPC 3.0 91270, narrower"
+  covered_products: "First officially provided merits final decision by a CRT member after an ordinary contested British Columbia statutory small-claims hearing under the post-reform regime."
+  excluded_products: "Default and non-compliance decisions, settlement and consent orders, direct case-manager resolution by consent, purely procedural dispositions, other jurisdiction categories, court review and enforcement, private advice and representation."
+  representative_product: "First statutory small-claims final decision determining the merits and provided to the required parties, with any associated order as part of the same provision."
+  production_route: "Case intake, response and supported case management, hearing preparation and tribunal member determination, issue and first authorised party provision."
+  market_state: "Issued merits final decision with evidence of the original first official party-provision actions."
+functional_unit:
+  what: "First officially provided British Columbia CRT small-claims merits final decision."
+  how_much: "1 item"
+  how_well: "Identify the ordinary contested small-claims case lineage, final first merits decision and reasons, any order giving effect to it, and records of the first statutory provision to all required parties. Record the date and basis of any separately required notice."
+  how_long_or_cycle: "Start at first docket-linked CRT receipt and end once both the last required initial party provision action and any required separate first notice have occurred."
+  reference_flow_link: "first_provided_merits_decision"
+system_boundary:
+  rules:
+    - rule_id: case_intake_scope
+      applies_to: "statutory intake and response"
+      rule: "Include authority receipt, triage, eligibility checks, case-document handling and CRT work linked to issuing notice and processing the response. Exclude independently provided party-side preparation, service work, expert reports and representation. Preserve rejected, withdrawn, incomplete and wrong-route dispositions as separate work ledger entries."
+      source_ids:
+        - bc-crta
+        - crt-rules-jan-2024
+        - crt-annual-2022-23
+    - rule_id: managed_preparation
+      applies_to: "case management and transition to decision"
+      rule: "Include actual case manager work on evidence readiness, procedural directions and any unsuccessful facilitation assigned to the same eventual adjudicated dispute. Exclude independent private negotiation and a completed separate consent or settlement service. Use de-identified records of work, rather than the substance of confidential settlement discussions. Keep any settlement-only, default or still-open work distinct."
+      source_ids:
+        - bc-crta
+        - crt-rules-jan-2024
+        - crt-annual-2022-23
+        - crt-decision-preparation
+    - rule_id: hearing_and_reasons
+      applies_to: "hearing and decision creation"
+      rule: "Include actual accepted written evidence processing, member review and determination, preparation of reasons and any accompanying order. Include actual administrative or peer checks only as documented. Keep written, telephone, video, in-person or mixed hearing activities separate. Use actual accessibility or language support commissioned by the tribunal if evidenced. A final decision alone cannot supply hearing, travel, duration, language or quality-check quantities."
+      source_ids:
+        - bc-crta
+        - crt-rules-jan-2024
+        - crt-final-decisions
+        - crt-decision-149
+    - rule_id: authoritative_provision
+      applies_to: "first final decision supply"
+      rule: "For a non-oral final decision document official notice to all parties. In all cases document the first authorised supply of access or a copy to each required party and any applicable order, including the record of an orally made order where required. Keep actual failed actions in the work ledger until closure. Exclude public postings, later corrected or office copies and validated copies procured for enforcement."
+      source_ids:
+        - bc-crta
+        - crt-rules-jan-2024
+        - crt-final-decisions
+    - rule_id: physical_service_scope
+      applies_to: "provider operations and capital"
+      rule: "Capture actual physical resource exchanges in the scope of the tribunal or commissioned services, whether within agency premises or externally supplied. Time and participation records describe workload and can support resource allocation. No personnel-time to energy conversion without physical evidence matched to the particular pool."
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "First case-linked application receipt by the CRT in its statutory small-claims intake."
+  starting_condition_role: "Links authority intake work and any later correction, response or attributable case-management work to the same recorded dispute."
+  product_classification_scope: "Public civil adjudication related to the British Columbia judicial system for an ordinary small-claims merits hearing and first decision provision."
+  recursive_input_rule: "Link internal docket records across stages without imputing a market footprint. For a commissioned authority input, use a matched supplier service profile or its evidenced physical exchanges after verifying coverage."
+  upstream_dataset_requirement: "Match actual CRT premises, technology, utilities, material, delivery, accessibility or equipment profiles, geography and time. Assign agency or contracted supplies once."
+  disclosure: "Identify governing dates, initial disputed merits route, actual hearing and decision provision modes, case and period link, unknowns, and the coverage of support, infrastructure, non-output work and allocation."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First officially provided British Columbia CRT small-claims merits final decision"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "tribunal and statutory small-claims jurisdiction"
+    - "transition and applicable rule versions"
+    - "de-identified dispute lineage and final merits status"
+    - "actual hearing and support modes with known gaps"
+    - "decision and statutory effective date with basis"
+    - "all required first official notice and provision dates and channels or their unknown status"
+    - "reporting cohort and authority and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: merits_decision_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Completed first merits provision count"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count a single qualifying original final merits decision per eligible dispute lineage. Multiple claims, parties, document formats and party deliveries within that decision do not multiply the output. An unresolved required recipient handoff means the positive count is pending."
+  - id: distinguish_events
+    applies_to: "hearing and decision gates"
+    required_property_ref:
+      name: "Documented route and event status"
+      uuid: ""
+    required_unit: "recorded dates and activity units"
+    rule: "Record hearing modality, mode of giving the decision, issue, notice, effective date, official availability or copy, actual receipt if evidenced, and public publication separately. Applicable rules on deemed receipt are distinct from observed participant receipt and do not establish a delivery activity without the underlying dispatch evidence."
+  - id: matched_denominator
+    applies_to: "inventory and reporting cohort"
+    required_property_ref:
+      name: "Attributed physical exchange per completed product"
+      uuid: ""
+    required_unit: "stated physical unit per item"
+    rule: "Match activities to the case and study cohort then divide distinct exchanges once by the positive number of qualified first provisions. Fiscal-window counts, procedural time limits, monetary awards and fees give no method for calculating physical resources."
+process_map:
+  - id: dispute_intake
+    name: "Statutory small-claims intake and case management"
+    inclusion: "required"
+    inclusion_condition: "Authority case receipt and actual linked intake and case management"
+    role: "Track intake, response, eligible case path and any same-case facilitation"
+    quantitative_reference: "One dossier transferred when the case advances to contested adjudication"
+  - id: merits_hearing
+    name: "Member hearing, assessment and final reasons"
+    inclusion: "required"
+    inclusion_condition: "Documented ordinary contested adjudication by a tribunal member"
+    role: "Assemble the case decision and reasons based on the actual modality and verified checks"
+    quantitative_reference: "One completed initial merits decision record for an eligible dispute"
+  - id: provision
+    name: "First official party provision"
+    inclusion: "required"
+    inclusion_condition: "Original initial merits decision and first official provision records for all required recipients"
+    role: "Provide the authorised decision and associated order if any, with applicable notice"
+    quantitative_reference: "One first officially provided British Columbia CRT small-claims merits final decision"
+  - id: tribunal_support
+    name: "Administrative premises, supplier and digital support"
+    inclusion: "required"
+    inclusion_condition: "Physical support attributable to in-scope tribunal activities"
+    role: "Link utility, provider, network, consumable and relevant capital resource use"
+    quantitative_reference: "Attributable physical exchanges per first provided merits decision"
+process_inventory:
+  - id: dispute_intake
+    label: "Statutory small-claims intake and case management"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: eligible_dispute_dossier
+          role: "Contested CRT case dossier"
+          name: "Contested CRT case dossier"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Transfer one identified dossier to the member proceeding where documented. Keep prior and unforwarded workload in the dispute activity ledger."
+          amount:
+            expression: "Attributable quantity calculated from cp_case per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_case
+              source_ids:
+                - bc-crta
+                - crt-decision-preparation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: merits_hearing
+    label: "Member hearing, assessment and final reasons"
+    inputs:
+      product:
+        - row_id: hearing_dossier_input
+          role: "Contested CRT case dossier"
+          name: "Contested CRT case dossier"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Link the same case dossier transferred from intake without a duplicated inventory. Associate tribunal review records and their mode to this case."
+          amount:
+            expression: "Attributable quantity calculated from cp_case per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_case
+              source_ids:
+                - bc-crta
+                - crt-decision-preparation
+            ranges: []
+        - row_id: commissioned_spoken_interpretation
+          role: "Spoken-language interpreting service"
+          name: "Spoken-language interpreting service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Measure CRT-commissioned oral interpretation where it occurred, by interpreter service-hours and actual hearing mode. Use one provider inventory in matching units or its attributed constituent exchanges. Exclude party-arranged support outside the tribunal boundary."
+          amount:
+            expression: "Attributable quantity calculated from cp_language per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_language
+              source_ids:
+                - crt-rules-jan-2024
+                - eu-pef-2021
+            ranges: []
+        - row_id: commissioned_written_translation
+          role: "Written legal document translation service"
+          name: "Written legal document translation service"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Count accepted tribunal-commissioned translation jobs only where documented. Retain the translatable source-word count and language pair to match supplier service and scope. Keep oral interpretation and party-prepared translation separate."
+          amount:
+            expression: "Attributable quantity calculated from cp_language per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_language
+              source_ids:
+                - crt-rules-jan-2024
+                - eu-pef-2021
+            ranges: []
+        - row_id: contracted_hearing_room
+          role: "Hearing room hire service"
+          name: "Hearing room hire service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Apply where the actual hearing requires a purchased room service. Match attributable booked or measured occupied hours on the provider basis, disclosing any shared users and any included utilities or capital. Exclude duplicate internal floor-area charges."
+          amount:
+            expression: "Attributable quantity calculated from cp_facility per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - bc-crta
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: authorised_decision_record
+          role: "Initial CRT merits decision record"
+          name: "Initial CRT merits decision record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Link the authenticated merits decision and any accompanying order to first official provision. Preserve the actual written or oral decision form."
+          amount:
+            expression: "Attributable quantity calculated from cp_hearing per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hearing
+              source_ids:
+                - bc-crta
+                - crt-final-decisions
+                - crt-decision-149
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: provision
+    label: "First official party provision"
+    inputs:
+      product:
+        - row_id: provision_decision_input
+          role: "Initial CRT merits decision record"
+          name: "Initial CRT merits decision record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Match the authorised decision version and dispute lineage. The internal input is not a second commercial service."
+          amount:
+            expression: "Attributable quantity calculated from cp_hearing per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hearing
+              source_ids:
+                - bc-crta
+                - crt-final-decisions
+            ranges: []
+        - row_id: decision_copy_paper
+          role: "Uncoated office copy paper"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Measure paper actually used by CRT to prepare first decision or notice copies for parties. Include record-linked spoiled material within the service boundary. Apply only where a measured or documented print route is used. Use the specified at-plant supply flow for verified uncoated copy stock measured in kg. Account for delivery beyond the plant once when needed. Record other grades separately."
+          amount:
+            expression: "Attributable quantity calculated from cp_physical_provision per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_physical_provision
+              source_ids:
+                - crt-rules-jan-2024
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00422"
+                upper: "0.00604"
+                unit: "kg/sheet"
+                basis: "Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: first_notice_post
+          role: "Letter postal delivery service"
+          name: "Letter postal delivery service"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Only use this service profile when dispatch occurs by the matching physical letter service. Record the actual service type and cover failed attempts tied to the first provision where evidenced. A decision date, public posting or deemed timing rule cannot confirm a mailing."
+          amount:
+            expression: "Attributable quantity calculated from cp_physical_provision per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_physical_provision
+              source_ids:
+                - crt-rules-jan-2024
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: first_provided_merits_decision
+          role: "First officially provided British Columbia CRT small-claims merits final decision"
+          name: "First officially provided British Columbia CRT small-claims merits final decision"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Record one verified whole-dispute first provision. The dated original decision and any required official notice and provision records for every party define the output evidence."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_provision
+              source_ids:
+                - bc-crta
+                - crt-final-decisions
+                - crt-decision-149
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: tribunal_support
+    label: "Administrative premises, supplier and digital support"
+    inputs:
+      product:
+        - row_id: office_grid_use
+          role: "Tribunal office grid electricity"
+          name: "Tribunal office grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure in-scope offices and tribunal-controlled hearing rooms where applicable. Allocate shared metered electricity by verified activity-linked drivers to avoid duplicate counting of electricity within hired venue or hosted services."
+          amount:
+            expression: "Attributable quantity calculated from cp_facility per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Electricity allocated to the eligible merits cases and first provision kWh divided by the positive residual kWh of the common tribunal office or operated hearing-room meter. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: offices_tap_water
+          role: "Potable tap water"
+          name: "Potable tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use site meter or compatible occupancy-time and actual water supply records for tribunal facilities. Keep any documented disposal or wastewater treatment separate at the corresponding boundary."
+          amount:
+            expression: "Attributable quantity calculated from cp_facility per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "Site water allocated to verified tribunal office and hearing work m3 divided by the positive residual m3 of the tribunal office supply meter serving the actual casework. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: digital_host_electricity
+          role: "Data centre grid electricity"
+          name: "Data centre grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute verified electricity for dossier storage or processing, any actual digital hearing and initial official provision on the case system. Record the operating media and fit compatible workload driver quantities to total use. Exclude electricity already covered in a complete provider profile."
+          amount:
+            expression: "Attributable quantity calculated from cp_ict per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ict
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Verified host electricity attributed to dossier, hearing and official provision workloads kWh divided by the positive residual kWh of the independently metered host pool matching the same case platform. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
+        - row_id: case_transmission_network
+          role: "Packet data transmission service"
+          name: "Packet data transmission service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Match actually observed bytes and network coverage for authoritative digital exchange or case workflow. If a remote oral route is present, identify the hearing network separately from the decision provision. Do not infer transfer volume from file count or public publication and avoid overlapping hosted services."
+          amount:
+            expression: "Attributable quantity calculated from cp_ict per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ict
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges: []
+        - row_id: tribunal_notebook_capital
+          role: "Notebook computer"
+          name: "Notebook computer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Attribute an agency or commissioned endpoint's life-cycle inventory by its case use over all compatible documented lifetime service-hours. Separate the equipment footprint from metered operational power."
+          amount:
+            expression: "Attributable quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "h/h"
+                basis: "Divide documented eligible case service-hours for one verified casework notebook by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
+        - row_id: tribunal_premises_capital
+          role: "Office building"
+          name: "Office building"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Use the actual built area of a matching tribunal office building profile. Attribute its non-operating life-cycle inventory by comparable lifetime floor-area-hours. Exclude the portion already present in contracted premises services."
+          amount:
+            expression: "Attributable quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: case_host_server_capital
+          role: "Rack-mounted compute server"
+          name: "Rack-mounted compute server"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Use an attributable compute server only if the actual hosting route includes its physical capacity and a compatible lifetime driver. Keep replacement and retirement already represented in the profile within that profile."
+          amount:
+            expression: "Attributable quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: case_waste_paper
+          role: "Segregated waste office paper"
+          name: "Segregated waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure the segregated waste office paper from attributable CRT activities and record verified treatment. Distinguish discarded paper, retained records and paper delivered to parties."
+          amount:
+            expression: "Attributable quantity calculated from cp_waste per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00422"
+                upper: "0.00604"
+                unit: "kg/sheet"
+                basis: "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_separation
+    applies_to: "all case-linked and commissioned exchanges"
+    rule: "Trace direct activity records to the dispute lineage and role before allocation. Include only the CRT provider side and commissioned resources at their verified coverage. Model each independent supplier task through one verified service profile or attributed constituent exchanges. Separate extra copies and publication from the initial provision when pools overlap."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: all_users_and_status
+    applies_to: "shared operating pools and reporting cohort"
+    rule: "Use all users and purposes drawing on each well-defined pool as the denominator of a causal physical share, including settlements, default, withdrawn, other jurisdiction, hearing and still-open cases. Use the allocated eligible case exchanges in the selected output numerator. Keep directly identified non-output work separate and report the status totals. A same-case unsuccessful facilitation stage belongs to the qualifying case only when linked structurally. Carry open work to later matched status once and do not overstate per-case completeness if open balances are unassigned. No redistribution of a different case type next to an eligible decision merely because their calendars overlap."
+    source_ids:
+      - crt-annual-2022-23
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: lifetime_capital
+    applies_to: "equipment, premises and digital capital"
+    rule: "Use case service-hours over total supported lifetime service-hours for an endpoint or server, and allocated use floor-area-hours over all comparable lifetime available floor-area-hours for the assigned building asset. Separate temporarily hired room services when already charged by the supplier. Include embodied and end-of-life scope once and document scenarios or missing lifetime and activity data."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_case
+      process_id: "dispute_intake"
+      flow_role: "Intake and case management"
+      record_type: "Managed docket, ordered activities and transferred dossier"
+      raw_fields: "Non-personal case key, jurisdiction, receipt, disposition, correction and response, linked work, any facilitation activity, start/end, transfer"
+      collection_method: "Join actual case events and resolve duplicate or stopped intake. Preserve facilitation work evidence using modality and workload metadata without confidential discussion content. Link any transferred decision-plan dossier to the same dispute."
+      unit: "item, h and dates"
+      frequency: "Each receipt, response and case action"
+      temporal_coverage: "CRT receipt through handoff to member"
+      site_scope: "CRT and in-scope support"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Case register, timeline and handoff record"
+    - protocol_id: cp_hearing
+      process_id: "merits_hearing"
+      flow_role: "Actual assessment, hearing and authorised decision"
+      record_type: "Hearing event log and reasoned decision"
+      raw_fields: "Case key, actual procedure and mode, hearing time or documented written activity, digital and site links, support used, version, disposition, recorded issue date"
+      collection_method: "Inspect hearing and decision records. Track preparations, actual holding or written consideration, reasons and actual checking independently. Identify the initial final decision version and link any order. Retain stage and mode coverage gaps."
+      unit: "item, h and dates"
+      frequency: "Per documented activity and decision version"
+      temporal_coverage: "Hearing preparation through initial final issue"
+      site_scope: "Tribunal member, assigned staff and scoped suppliers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated hearing record, directions, and original authenticated decision"
+    - protocol_id: cp_provision
+      process_id: "provision"
+      flow_role: "Initial authoritative notice and party provision"
+      record_type: "Authenticated decision and communication log"
+      raw_fields: "Case and decision key, status, rule edition, required recipient tokens, issued/notice/provided dates and evidence, hearing and decision mode, applicable order, recorded receipt if held, failed and repeated attempts"
+      collection_method: "Cross-check actual first actions for the same original decision and every required party. Distinguish official notice from authorized provision, delivery evidence from observed receipt, and copies from actual public posting. Use only as needed the case communication record or verified equivalent."
+      unit: "item and event timestamps"
+      frequency: "Each required notice, provision and retry"
+      temporal_coverage: "Initial issue to last required first notice or provision action"
+      site_scope: "CRT official channel and authorised recipient roles"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Decision identification and scoped audit record of each official action"
+    - protocol_id: cp_language
+      process_id: "merits_hearing"
+      flow_role: "Commissioned language support"
+      record_type: "Order, provider job and time record"
+      raw_fields: "Case key, service and commissioning actor, modality and language pair, interpreter hours, accepted translation job and actual source-word count, coverage"
+      collection_method: "Inspect provider engagement and accepted work. Split written translation, oral interpreting and any travel or ICT already in the contracted scope. Exclude expenses for party-arranged private services."
+      unit: "h, item and source words"
+      frequency: "Per job and language service session"
+      temporal_coverage: "Actual support before statutory provision"
+      site_scope: "CRT provider and direct commissioned party"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed supplier/task evidence and allocation basis"
+    - protocol_id: cp_physical_provision
+      process_id: "provision"
+      flow_role: "Physical print and delivery"
+      record_type: "Stock use, print job and dispatch record"
+      raw_fields: "Case and job link, actual media, sheet size and lot grammage or mass, postage count, service and options, timestamps and failed or repeated attempts"
+      collection_method: "Check actual paper usage and valid dispatch records with observed channel and provider boundaries. Weigh where possible or calculate sheets × area in m2 × grammage in g/m2 ÷ 1000. Retain postal count and split other carriers into distinct actual exchanges."
+      unit: "kg and item"
+      frequency: "Each relevant print or mailing action"
+      temporal_coverage: "Decision preparation through first provision"
+      site_scope: "CRT or commissioned print or mail service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Print log, specifications, weighted records and dispatch evidence"
+    - protocol_id: cp_facility
+      process_id: "tribunal_support"
+      flow_role: "Premises resource and purchased room service"
+      record_type: "Meters, roster and booking/service records"
+      raw_fields: "Meter window, kWh, m3, rooms and occupancy and person- or area-hours, service-hour booking, total same pool use, included infrastructure"
+      collection_method: "Measure applicable CRT premises and hired hearing room consumption separately. Use occupancy and area or other defensible physical shares to allocate common electric and water use. Avoid layering a premises scope into the provider service if it is already included."
+      unit: "kWh, m3, h and area-hours"
+      frequency: "Each utility interval and hire booking"
+      temporal_coverage: "Metered and booked windows matched to case work"
+      site_scope: "CRT physical site and commissioned venue"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter report, time window, full booking ledger and provider profile"
+    - protocol_id: cp_ict
+      process_id: "tribunal_support"
+      flow_role: "Docket computing, digital hearing and delivery"
+      record_type: "Provider meter and stage activity records"
+      raw_fields: "Physical system, tenant, location, actual modality, case and event, kWh or matched measured usage, actual transfer bytes and retained GB-hours if applicable, total counterpart units, overlap"
+      collection_method: "Cross-check IT logs and supplier coverage for actual records processing, mode-specific activity and first delivery. Convert bytes to decimal GB by dividing by 10^9, and track actual provider shares with unit- and period-compatible denominators. Separate endpoint operation, network and host capacity and actual storage activity."
+      unit: "kWh, GB, GB h or provider service units"
+      frequency: "Each service event or actual measurement interval"
+      temporal_coverage: "Applicable case activities through first provision"
+      site_scope: "CRT case IT and verified service providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meters, usage logs and supplier coverage, including who shares the pool"
+    - protocol_id: cp_assets
+      process_id: "tribunal_support"
+      flow_role: "Relevant buildings and device capital"
+      record_type: "Asset and service use register"
+      raw_fields: "Asset identifier/class, unit quantity, replacement and maintenance, total compatible lifetime use, attributable hours or area-hours, operating and embodied service coverage"
+      collection_method: "Match actual assets to supported activities. Separate the asset quantity and service life, apply lifetime attribution and reconcile provider capital already in service profiles. Document uncertainty for lifetime and expected use."
+      unit: "item, m2, h and area-hours"
+      frequency: "Asset service activity and replacement intervals"
+      temporal_coverage: "Life-cycle scope over actual activity window"
+      site_scope: "CRT and relevant premises or equipment suppliers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset register and service-life use evidence"
+    - protocol_id: cp_waste
+      process_id: "tribunal_support"
+      flow_role: "Segregated waste office paper"
+      record_type: "Actual discard and transfer records"
+      raw_fields: "Waste grade, origin, measured mass, handover and treatment, tenant or operator coverage"
+      collection_method: "Inspect sorted office-paper collection and transfer records, split attributable documented volume and match the verified receiving treatment. Separate retained copies and later public reproduction."
+      unit: "kg"
+      frequency: "Each collected waste batch"
+      temporal_coverage: "Attributed activities and their documented disposal"
+      site_scope: "CRT or contracted sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Waste docket and independent supplier coverage"
+  calculation_rules:
+    - id: normalized_count
+      applies_to: "completed statutory delivery"
+      rule: "N counts unique eligible ordinary small-claims lineages with merits decision and first supply of official notice where required and access or copy for all entitled recipients. Keep failed attempts and repeat formats as work without adding count."
+      inputs:
+        - "Docket key"
+        - "outcome status"
+        - "dated signed or otherwise authenticated decision"
+        - "governing rules and official recipient-scope timestamps"
+      output: "positive eligible decision count N for unit values"
+      source_ids:
+        - bc-crta
+        - crt-annual-2022-23
+        - crt-decision-149
+    - id: operating_pool
+      applies_to: "shared physical exchange i in resource pool k"
+      rule: "A_i,k = Q_i,k × x_k / X_k, with positive X_k the sum of compatible usage by every beneficiary. Use the same service boundary, time and units for Q, x and X. Subtract directly assigned quantities and driver uses before splitting any residual pool. Preserve unmatched balances if X is unresolved."
+      inputs:
+        - "cp_facility and cp_ict metered or provider data"
+        - "appropriate measured usage drivers all uses"
+      output: "attributed kWh, m3, GB or specific observed row quantity"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: lifetime_fraction
+      applies_to: "relevant allocated physical capital"
+      rule: "C_case = C_total × b / B. Use positive lifetime-use B on the same basis as case use b. Exclude inventory already included in the supplier footprint."
+      inputs:
+        - "cp_assets recorded asset amount"
+        - "use and lifetime use on a consistent basis"
+      output: "asset units attributed to the case"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: normalize_exchange
+      applies_to: "attributed exchanges in measured cohort"
+      rule: "Sum nonoverlapping direct exchanges plus allocated pools and assets for matching qualifying cases and divide by N. Report scope, period, other outcome workloads and unresolved balances separately. With N = 0 retain absolute workload and omit the per-item result."
+      inputs:
+        - "matched case records"
+        - "returned and transferred balances"
+        - normalized_count
+      output: "physical exchange per first provision"
+      source_ids:
+        - eu-pef-2021
+        - crt-annual-2022-23
+  data_quality_requirements:
+    - id: verify_case_lineage
+      applies_to: "threshold, jurisdiction and original delivery"
+      requirement: "Match the ordinary merits route, governing act and rules, original outcome and action/version record. Verify official first notice where required and provision to the full recipient set without releasing party data."
+      evidence: "Tribunal issue and communication records or verified equivalent using de-identified party and docket linkage"
+    - id: measure_actual_supply
+      applies_to: "activities, providers and treatment"
+      requirement: "Record each known actual mode, accessible adaptation and ledger estimate basis. Distinguish tribunal purchasing, venue use, onsite versus supplier load and party-side work. Record source or exception for gaps."
+      evidence: "Case system, works log, equipment inventory, contracted profile or contemporaneous provider and facility data"
+    - id: reconcile_completeness
+      applies_to: "shared cohorts, ICT and capital"
+      requirement: "Reconcile sourcing period, all-user physical denominator, lifetimes and closure status. Show missing amounts, traceable open balances, sensitive assumptions, and overlap review for fully hosted or commissioned activities."
+      evidence: "Meter, usage evidence, lifetimes, cohort crosswalk and data quality review"
+validation_rules:
+  - rule_id: valid_fulfilment
+    applies_to: "issued and initially provided product"
+    rule: "Require an ordinary contested merits case under the post-transition rules, an authoritative initial decision and documented official provision to each required party. Reject an output count without evidence of first official provision. A published decision, multiple orders or multiple recipients add no outputs."
+    source_ids:
+      - bc-crta
+      - bc-transition-2022
+      - crt-rules-jan-2024
+      - crt-final-decisions
+  - rule_id: compatible_physical_measure
+    applies_to: "all inventory and providers"
+    rule: "Require measurements or explicit documentary justification at a matching physical boundary. Reject overlapping room, platform, network or asset exchanges, and reject resource quantities inferred solely from an award amount, handling-day standard or reported count."
+    source_ids:
+      - crt-annual-2022-23
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: coherent_workload
+    applies_to: "allocation and output-normalizing count"
+    rule: "Reject normalized reporting if shared-use beneficiaries are missing, the matched reference denominator is nonpositive, case and non-output work are mixed or carry-forward is counted more than once. Record missing electricity or communications separately from verified absence."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "Upon publication, secondary_dataset for one first officially provided British Columbia CRT small-claims merits final decision."
+  downstream_use: "Use one qualifying decision as an adjudication input in a downstream justice-service environmental inventory. Keep party provision and any administrative resources it includes within that input."
+  allowed_use: "Reuse for ordinary CRT merits cases only when statutory regime, eligible procedure, original decision, first official provision to required parties and tribunal-service resource coverage match."
+  excluded_use: "General legal services, court and enforcement footprints, non-merits decisions, settlements, other jurisdictions, publication programmes or claimed values."
+  required_metadata: "De-identified case, eligible route, regime and applicable procedure, modes, original decision and party provision basis, data geography and periods, shared supplies and documented exclusions."
+  required_quality_disclosure: "Gaps in modalities, delivery and physical data, shared and missing flows, status-specific support and allocations."
+  update_trigger: "Change of jurisdiction, decision or party-provision rule, technical route, resource scope, or allocation evidence."
+data_sources:
+  - id: "bc-crta"
+    type: "standard"
+    reference: "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/12025_01"
+    used_for: "Civil Resolution Tribunal Act, S.B.C. 2012 c. 25, ss. 19–20, 23–29, 38–52, 58.1, 118. Establishes public function, hearing authority, non-merits boundaries, decision, reasons, notice and official provision. Use the applicable dated law."
+  - id: "bc-transition-2022"
+    type: "standard"
+    reference: "https://lims.leg.bc.ca/pdms/ldp/42nd3rd/3rd_read/PDF/gov09-3.pdf"
+    used_for: "Certified third reading of the Attorney General Statutes Amendment Act, 2022, p. 4, ss. 20–21. Sets the retained former workflow test by section 50 effective date before 1 July 2022. Read with the CRT annual implementation report."
+  - id: "crt-rules-jan-2024"
+    type: "standard"
+    reference: "https://civilresolutionbc.ca/wp-content/uploads/CRT-Standard-Rules-in-force-January-29-2024.pdf"
+    used_for: "CRT Standard Rules in force 29 January to 19 February 2024, rules 1.7–1.12, parts 2 and 5, and rules 9.1–9.4. Sets out relevant communication, evidence, interpretation and hearing variants. Match each study stage to its applicable edition."
+  - id: "crt-annual-2022-23"
+    type: "official_guidance"
+    reference: "https://civilresolutionbc.ca/wp-content/uploads/CRT-Annual-Report-2022-2023.pdf"
+    used_for: "CRT annual report PDF pp. 19 and 30–33, especially Outcome 4 at p. 33. The 883 small-claims final decisions are fiscal-window aggregate, not verified post-reform party provisions."
+  - id: "crt-decision-149"
+    type: "official_guidance"
+    reference: "https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do?format=pdf"
+    used_for: "Official CRT 2024 BCCRT 149 original, pp. 1–2, paragraphs 7–8, and p. 9, paragraphs 44–47. Confirms issue, ordinary small-claims jurisdiction, written hearing and merits orders. Party provision and its media remain case-record questions."
+  - id: "crt-final-decisions"
+    type: "official_guidance"
+    reference: "https://civilresolutionbc.ca/help/what-is-a-final-decision/"
+    used_for: "CRT final decision, member reasons and peer checking guidance, distinguishing party provision from separate public publication."
+  - id: "crt-decision-preparation"
+    type: "official_guidance"
+    reference: "https://civilresolutionbc.ca/help/what-is-the-decision-preparation-process/"
+    used_for: "CRT decision preparation guide to evidence and submissions, member review and supported case handoff. Establishes possible process steps independent of the example decision's activity records."
+  - id: "crt-public-role"
+    type: "official_guidance"
+    reference: "https://civilresolutionbc.ca/about-the-crt/"
+    used_for: "CRT's mandate and position as an independent, public tribunal."
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "CPC 3.0 explanatory notes p. 496, public judicial administration and arbitration of civil suits, excludes related private advice and representation."
+  - id: "eu-pef-2021"
+    type: "method_factor"
+    reference: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Recommendation (EU) 2021/2279, Annex I §§4.4.3–4.5. Foreground physical measurement, material capital and physical allocation."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ITU-T L.1410, November 2024, §§7.1.5, 7.2.3.5 and 7.3.3.9, ICT asset and service boundaries and physical usage attribution."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:acc0787554c5e1e1d8dfa330bd2c8845e59d8ff6abe1b9f0d6e50d398228854c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6902"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6902
+          line: 59
+          column: 1
+        end:
+          offset: 10781
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First case-linked application receipt by the CRT in its statutory small-claims intake. |\n| starting_condition_role | Links authority intake work and any later correction, response or attributable case-management work to the same recorded dispute. |\n| product_classification_scope | Public civil adjudication related to the British Columbia judicial system for an ordinary small-claims merits hearing and first decision provision. |\n| recursive_input_rule | Link internal docket records across stages without imputing a market footprint. For a commissioned authority input, use a matched supplier service profile or its evidenced physical exchanges after verifying coverage. |\n| upstream_dataset_requirement | Match actual CRT premises, technology, utilities, material, delivery, accessibility or equipment profiles, geography and time. Assign agency or contracted supplies once. |\n| disclosure | Identify governing dates, initial disputed merits route, actual hearing and decision provision modes, case and period link, unknowns, and the coverage of support, infrastructure, non-output work and allocation. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| case_intake_scope | statutory intake and response | Include authority receipt, triage, eligibility checks, case-document handling and CRT work linked to issuing notice and processing the response. Exclude independently provided party-side preparation, service work, expert reports and representation. Preserve rejected, withdrawn, incomplete and wrong-route dispositions as separate work ledger entries. | bc-crta, crt-rules-jan-2024, crt-annual-2022-23 |\n| managed_preparation | case management and transition to decision | Include actual case manager work on evidence readiness, procedural directions and any unsuccessful facilitation assigned to the same eventual adjudicated dispute. Exclude independent private negotiation and a completed separate consent or settlement service. Use de-identified records of work, rather than the substance of confidential settlement discussions. Keep any settlement-only, default or still-open work distinct. | bc-crta, crt-rules-jan-2024, crt-annual-2022-23, crt-decision-preparation |\n| hearing_and_reasons | hearing and decision creation | Include actual accepted written evidence processing, member review and determination, preparation of reasons and any accompanying order. Include actual administrative or peer checks only as documented. Keep written, telephone, video, in-person or mixed hearing activities separate. Use actual accessibility or language support commissioned by the tribunal if evidenced. A final decision alone cannot supply hearing, travel, duration, language or quality-check quantities. | bc-crta, crt-rules-jan-2024, crt-final-decisions, crt-decision-149 |\n| authoritative_provision | first final decision supply | For a non-oral final decision document official notice to all parties. In all cases document the first authorised supply of access or a copy to each required party and any applicable order, including the record of an orally made order where required. Keep actual failed actions in the work ledger until closure. Exclude public postings, later corrected or office copies and validated copies procured for enforcement. | bc-crta, crt-rules-jan-2024, crt-final-decisions |\n| physical_service_scope | provider operations and capital | Capture actual physical resource exchanges in the scope of the tribunal or commissioned services, whether within agency premises or externally supplied. Time and participation records describe workload and can support resource allocation. No personnel-time to energy conversion without physical evidence matched to the particular pool. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 8
+              column: 1
+            end:
+              offset: 324
+              line: 8
+              column: 73
+          text: "# First provision of a British Columbia CRT small-claims merits decision"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6902
+              line: 59
+              column: 1
+            end:
+              offset: 6923
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31450"
+      family: "allocation"
+      span:
+        start:
+          offset: 31450
+          line: 451
+          column: 1
+        end:
+          offset: 33347
+          line: 459
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_separation | all case-linked and commissioned exchanges | Trace direct activity records to the dispute lineage and role before allocation. Include only the CRT provider side and commissioned resources at their verified coverage. Model each independent supplier task through one verified service profile or attributed constituent exchanges. Separate extra copies and publication from the initial provision when pools overlap. | eu-pef-2021, itu-l1410-2024 |\n| all_users_and_status | shared operating pools and reporting cohort | Use all users and purposes drawing on each well-defined pool as the denominator of a causal physical share, including settlements, default, withdrawn, other jurisdiction, hearing and still-open cases. Use the allocated eligible case exchanges in the selected output numerator. Keep directly identified non-output work separate and report the status totals. A same-case unsuccessful facilitation stage belongs to the qualifying case only when linked structurally. Carry open work to later matched status once and do not overstate per-case completeness if open balances are unassigned. No redistribution of a different case type next to an eligible decision merely because their calendars overlap. | crt-annual-2022-23, eu-pef-2021, itu-l1410-2024 |\n| lifetime_capital | equipment, premises and digital capital | Use case service-hours over total supported lifetime service-hours for an endpoint or server, and allocated use floor-area-hours over all comparable lifetime available floor-area-hours for the assigned building asset. Separate temporarily hired room services when already charged by the supplier. Include embodied and end-of-life scope once and document scenarios or missing lifetime and activity data. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 8
+              column: 1
+            end:
+              offset: 324
+              line: 8
+              column: 73
+          text: "# First provision of a British Columbia CRT small-claims merits decision"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31450
+              line: 451
+              column: 1
+            end:
+              offset: 31490
+              line: 451
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_43958"
+      family: "validation"
+      span:
+        start:
+          offset: 43958
+          line: 492
+          column: 1
+        end:
+          offset: 45253
+          line: 500
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_fulfilment | issued and initially provided product | Require an ordinary contested merits case under the post-transition rules, an authoritative initial decision and documented official provision to each required party. Reject an output count without evidence of first official provision. A published decision, multiple orders or multiple recipients add no outputs. | bc-crta, bc-transition-2022, crt-rules-jan-2024, crt-final-decisions |\n| compatible_physical_measure | all inventory and providers | Require measurements or explicit documentary justification at a matching physical boundary. Reject overlapping room, platform, network or asset exchanges, and reject resource quantities inferred solely from an award amount, handling-day standard or reported count. | crt-annual-2022-23, eu-pef-2021, itu-l1410-2024 |\n| coherent_workload | allocation and output-normalizing count | Reject normalized reporting if shared-use beneficiaries are missing, the matched reference denominator is nonpositive, case and non-output work are mixed or carry-forward is counted more than once. Record missing electricity or communications separately from verified absence. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 8
+              column: 1
+            end:
+              offset: 324
+              line: 8
+              column: 73
+          text: "# First provision of a British Columbia CRT small-claims merits decision"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 43958
+              line: 492
+              column: 1
+            end:
+              offset: 43980
+              line: 492
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "case_intake_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_6902"
+      source_span:
+        start:
+          offset: 8196
+          line: 74
+          column: 1
+        end:
+          offset: 8653
+          line: 74
+          column: 458
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "managed_preparation"
+      identity_kind: "explicit"
+      unit_id: "normative_6902"
+      source_span:
+        start:
+          offset: 8654
+          line: 75
+          column: 1
+        end:
+          offset: 9223
+          line: 75
+          column: 570
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "hearing_and_reasons"
+      identity_kind: "explicit"
+      unit_id: "normative_6902"
+      source_span:
+        start:
+          offset: 9224
+          line: 76
+          column: 1
+        end:
+          offset: 9822
+          line: 76
+          column: 599
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "authoritative_provision"
+      identity_kind: "explicit"
+      unit_id: "normative_6902"
+      source_span:
+        start:
+          offset: 9823
+          line: 77
+          column: 1
+        end:
+          offset: 10350
+          line: 77
+          column: 528
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "physical_service_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_6902"
+      source_span:
+        start:
+          offset: 10351
+          line: 78
+          column: 1
+        end:
+          offset: 10779
+          line: 78
+          column: 429
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_separation"
+      identity_kind: "explicit"
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 31563
+          line: 455
+          column: 1
+        end:
+          offset: 32028
+          line: 455
+          column: 466
+    - pointer: "/allocation_rules/1"
+      rule_id: "all_users_and_status"
+      identity_kind: "explicit"
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 32029
+          line: 456
+          column: 1
+        end:
+          offset: 32847
+          line: 456
+          column: 819
+    - pointer: "/allocation_rules/2"
+      rule_id: "lifetime_capital"
+      identity_kind: "explicit"
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 32848
+          line: 457
+          column: 1
+        end:
+          offset: 33345
+          line: 457
+          column: 498
+    - pointer: "/validation_rules/0"
+      rule_id: "valid_fulfilment"
+      identity_kind: "explicit"
+      unit_id: "normative_43958"
+      source_span:
+        start:
+          offset: 44053
+          line: 496
+          column: 1
+        end:
+          offset: 44499
+          line: 496
+          column: 447
+    - pointer: "/validation_rules/1"
+      rule_id: "compatible_physical_measure"
+      identity_kind: "explicit"
+      unit_id: "normative_43958"
+      source_span:
+        start:
+          offset: 44500
+          line: 497
+          column: 1
+        end:
+          offset: 44878
+          line: 497
+          column: 379
+    - pointer: "/validation_rules/2"
+      rule_id: "coherent_workload"
+      identity_kind: "explicit"
+      unit_id: "normative_43958"
+      source_span:
+        start:
+          offset: 44879
+          line: 498
+          column: 1
+        end:
+          offset: 45251
+          line: 498
+          column: 373
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6902"
+      source_span:
+        start:
+          offset: 6902
+          line: 59
+          column: 1
+        end:
+          offset: 6923
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6902"
+      source_span:
+        start:
+          offset: 6951
+          line: 63
+          column: 1
+        end:
+          offset: 8123
+          line: 70
+          column: 228
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 31450
+          line: 451
+          column: 1
+        end:
+          offset: 31490
+          line: 451
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_43958"
+      source_span:
+        start:
+          offset: 43958
+          line: 492
+          column: 1
+        end:
+          offset: 43980
+          line: 492
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:acc0787554c5e1e1d8dfa330bd2c8845e59d8ff6abe1b9f0d6e50d398228854c"
+  generated_content_sha256: "sha256:d344f5bb202801bf153b11d5f5edd545281cc3fcf90576bcf92d154aedc1a3e7"

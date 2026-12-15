@@ -1,37 +1,69 @@
 schema_version: 1
-id: pcr.community-social-and-personal-services.education-services.other-tertiary-education-services
+id: "pcr.community-social-and-personal-services.education-services.other-tertiary-education-services"
 title:
-  en-US: "Other tertiary education services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Shared classroom instruction for master's and doctoral programmes by a non-awarding provider"
+  zh-CN: "非学位授予机构提供的硕博合班面授服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "community-social-and-personal-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "92590"
     title: "Other tertiary education services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  methodology_review: "pending"
+  classification_scope: "One independently supplied common classroom teaching block for approved master's and doctoral degree pathways. Require a competent statistical authority's written 92590 decision for this precise supply. No automatic assignment from combined delivery."
+  unresolved_quantity_ranges:
+    - "grid_power (kWh, cp_power) — Pair attributable meter intervals with verified common hours of the same run."
+    - "purchased_heat (MJ, cp_heat) — Check measured district heat and allocation to the teaching spaces per verified hour."
+    - "tap_water (m3, cp_water) — Use delivered volume and supported shares for the same teaching periods."
+    - "waste_paper (kg, cp_waste) — Match segregated paper transfers and stock changes to verified hours."
+    - "sewer (m3, cp_sewer) — Use discharge metering or an independently verified measured balance for the matching run."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "The duration property is confirmed. Require a compatible joint classroom service per elapsed class hour."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "grid_power"
+        reason: "Confirm a delivered grid flow for the actual supply region, voltage and period in kWh."
+      - row_id: "purchased_heat"
+        reason: "Match the purchased district heat network and heat delivery point in MJ."
+      - row_id: "tap_water"
+        reason: "Confirm municipal supply at the building in cubic metres, excluding sewer treatment."
+      - row_id: "handout_paper"
+        reason: "Require uncoated printing paper of the documented grade. Mixed paper and packaging classes are insufficient."
+      - row_id: "shared_instruction"
+        reason: "Confirm the non-awarding provider's joint in-person service in elapsed hours. A student enrolment is incompatible."
+      - row_id: "sewer"
+        reason: "Match the untreated sanitary effluent at the public sewer connection in cubic metres."
+updated_at_utc: "2026-12-14T17:05:28.179Z"

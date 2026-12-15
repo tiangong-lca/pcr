@@ -1,10 +1,1016 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "92530"
-  title: "Masters or equivalent education services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.education-services.masters-or-equivalent-education-services"
+  classification_refs: "CPC 3.0 92530, narrower. Scottish SCQF level 11 master’s to ISCED level 7, with actual taught MSc route identified by the University."
+  covered_products: "Complete University of Edinburgh fully online, part-time MSc Digital Education teaching, guidance and dissertation assessment under its approved pathway."
+  excluded_products: "Separate PgCert and PgDip awards, individual modules as independent supply, doctoral provision, campus-route provision, unrelated employer services, academic publication offered separately and credentials alone."
+  representative_product: "One complete taught and assessed Digital Education MSc delivered to one admitted student."
+  production_route: "Actual remote content and classes, feedback and guidance, learner self-directed study, university dissertation supervision and assessment."
+  market_state: "Delivered online master’s-level education"
+functional_unit:
+  what: "The actual remote taught MSc provision, with compulsory courses and applied options, participation and assessment, and the approved independently researched dissertation with guidance and assessment."
+  how_much: "One complete instructed, supervised and assessed pathway to one distinct eligible learner."
+  how_well: "Verify actual assigned and completed taught and dissertation stages, required participation and assessment activity including the submitted applicable dissertation. The degree result and examination mark are separate outcomes. Recognised credit alone cannot substantiate actual instruction. Earlier in-scope MSc module delivery counts once only if actual educational and resource records support it. Report standalone or externally supplied education excluded from the declared MSc delivery path."
+  how_long_or_cycle: "Full actual programme cycle for the declared learner pathway and linked attributable preparation, breaks, paused study, guidance, assessment or late close-out. Applicable part-time intermittent gaps need separate reporting and evidence of continuing resources; published recommended or maximum duration remains contextual."
+  reference_flow_link: "delivered_digital_education_msc"
+system_boundary:
+  rules:
+    - rule_id: verify_digital_education_boundary
+      applies_to: "Taught study, assessment and actual dissertation"
+      rule: "Link coursework, required feedback, supervision and assessment to the official module and dissertation records. Include in-scope data collection, preparation and writing supporting the assessed dissertation. Separate additional company work, research funded or produced for a downstream commissioning service, independent publication, and award or graduation events. Exclude separately supplied PgCert and PgDip provision. Review recognition or exit status against actual educational delivery."
+      source_ids:
+        - edinburgh-msc-programme
+        - edinburgh-online-alumni-2026
+        - edinburgh-digital-msc-dissertation
+    - rule_id: bound_modes_and_periods
+      applies_to: "Synchronous class, recording, independent study and retained assets"
+      rule: "Operate one learning activity ledger using unique event, activity and material identifiers. Separate a live stream, recording and repeated subsequent plays by resource use while counting actual required participation or approved equivalent once. Include verified repeated physical work and actual shared resource standby across the study window, including known pauses, and allocate reusable content when the linked beneficiary and storage life can be evidenced."
+      source_ids:
+        - edinburgh-msc-programme
+        - eu-pef-2021
+    - rule_id: bound_actual_sites
+      applies_to: "Learner, teaching, facilities and network location"
+      rule: "Inventory actual learner and staff endpoint use, at-home or institutional room energy when causally attributable, and contracted provider assets and load without overlap. Include a non-campus journey only if documented as necessary for the assessed path or delivery-support activity. An optional visit, independent travel, graduation event or personal commute provides no basis to assume a required journey."
+      source_ids:
+        - edinburgh-msc-programme
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "An eligible enrolled learner starts the applicable Edinburgh fully online Digital Education MSc track. Include attributable digital resource preparation and remote teaching site operation before learner delivery."
+  starting_condition_role: "Include actual taught participation, asynchronous work or live delivery, linked feedback, approved dissertation supervision, independent assessed research and assessment close-out. Include actual data retention or archival use supporting the scoped pathway to the bounded verified extent."
+  product_classification_scope: "Specific taught MSc pathway with a dissertation under an ISCED level 7 qualification. The home or campus location of the staff or endpoint does not change the programme’s fully online delivery route."
+  recursive_input_rule: "Connect actual upstream electricity, campus room operation, endpoint, contracted hosting, network provider and equipment inventories. When a bought service includes electricity, server capital or data network, review decomposition before adding same resources. Add only actual standalone physical materials or necessary approved project travel where applicable."
+  upstream_dataset_requirement: "Match actual endpoint, educator and platform electricity mixes to supply sites and observation time. Match hardware by actual asset function and life, and any network by service boundary and geography. Track separately provisioned material and waste by actual identity and fate."
+  disclosure: "Report approved editions, actual period and study status, complete cohort definition, study and teaching sites, modes, actual ICT scope and supply geography, resource sharing, and reason for material exclusion, unresolved quantities or absent provider records."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered MSc Digital Education pathway"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "provider and confirmed award edition"
+    - "pathway terms and cohort coverage"
+    - "taught and dissertation assessment modes"
+    - "learner and staff sites"
+    - "hosting and network boundaries"
+    - "actual device and asset scopes"
+    - "optional or separately supplied uses"
+    - "physical journey conditions"
+    - "allocation and coverage gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_delivered_msc
+    applies_to: "Complete taught MSc pathways"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count each learner’s complete applicable delivered MSc only once. Require actual course participation, dissertation supervision and assessed submission for the approved delivery path. Hours, course credits, platform access attempts, awards and publications are independent quantities."
+  - id: measure_remote_electricity
+    applies_to: "Endpoint, facility and scoped platform electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use metered kWh or actual operating-state measurements and exclusive time intervals, converting watts times hours by division by 1000. When using wall charging data avoid summing matching battery draw. Record site and supply geography. Data transfer, licence seats or enrolled counts cannot be converted to energy without suitable provider-specific physical evidence."
+  - id: separate_media_drivers
+    applies_to: "Media encoding, storage and network traffic"
+    required_property_ref:
+      name: "Data volume"
+      uuid: ""
+    required_unit: "GB"
+    rule: "Keep actual transferred data volume distinct from stored volume times retention time and from measured compute activity. Identify decimal or binary units and duplicates or cached copies, and convert to an explicitly declared consistent base before applying validated segment-specific relationships."
+  - id: record_required_journey_distance
+    applies_to: "Verified required non-campus journey for an approved MSc activity"
+    required_property_ref:
+      name: "Passenger transport"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "For each observed leg multiply actual distance in km by the sum of the passengers’ education-purpose shares. Assign a share of 1 for education-only travel, 0 for unrelated travel and a documented fraction only to a passenger with mixed purposes on that leg. Keep vehicle-km and observed occupancy separately where a whole-vehicle dataset is used. Verify actual required activity before assigning travel to the fully online programme."
+process_map:
+  - id: msc_delivery
+    name: "Taught MSc delivery and dissertation assessment"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Trace actual taught courses, academic feedback and supervisor episodes, assessed dissertation or documented approved equivalents; derive the complete delivered output."
+    quantitative_reference: "1 item"
+  - id: educator_content
+    name: "Educator preparation and media production"
+    inclusion: "conditional"
+    inclusion_condition: "Activities, institutional room operations or staff devices support actual online delivery."
+    role: "Trace real remote content authoring and segmentation, reuse, captions, seminars, grading and attributable workplace operations."
+    quantitative_reference: "Per reference flow"
+  - id: learner_endpoint
+    name: "Learner digital participation and study"
+    inclusion: "conditional"
+    inclusion_condition: "Material educator-delivered digital or required independent study results in evidenced learner endpoint use."
+    role: "Observe actual activity and device strata, charging, local session time and physical location for education-attributable energy and use."
+    quantitative_reference: "Per reference flow"
+  - id: platform_operations
+    name: "Hosting, media persistence and network operation"
+    inclusion: "conditional"
+    inclusion_condition: "Actual online course or dissertation uses material platform, media or network service."
+    role: "Account for authoring transfer, virtual classroom, recording, asynchronous access, storage retention, assessment systems and scope of associated hosting/network operation."
+    quantitative_reference: "Per reference flow"
+  - id: approved_project_travel
+    name: "Required passenger transport for approved delivery activity"
+    inclusion: "conditional"
+    inclusion_condition: "Verify an actual journey necessary for approved dissertation or programme delivery activity which is inside the scope of the fully online route."
+    role: "Separate observed mode, distance, beneficiary and actual documented requirement. Full online delivery implies no default attendance trips."
+    quantitative_reference: "Per reference flow"
+  - id: digital_capital
+    name: "Programme share of digital capital stock"
+    inclusion: "conditional"
+    inclusion_condition: "A durable device, building or network asset makes a material relevant contribution under the declared scope."
+    role: "Allocate verified ownership, useful life and actual activity across all programmes, services and uses."
+    quantitative_reference: "Per reference flow"
+process_inventory:
+  - id: msc_delivery
+    label: "Taught MSc delivery and dissertation assessment"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_digital_education_msc
+          role: "Delivered MSc Digital Education pathway"
+          name: "Delivered MSc Digital Education pathway"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The verified full online taught and dissertation-assessed programme service delivered to one distinct eligible learner."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: msc_path_trace
+              source_ids:
+                - edinburgh-msc-programme
+                - edinburgh-online-alumni-2026
+                - edinburgh-digital-msc-dissertation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: educator_content
+    label: "Educator preparation and media production"
+    inputs:
+      product:
+        - row_id: educator_endpoint_electricity
+          role: "Electricity supplied to an educator endpoint"
+          name: "Electricity supplied to an educator endpoint"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use measured wall or charging energy for actual attributed preparation, live teaching, supervision or marking. Reconcile devices already covered by a campus or workplace meter. Match grid and study period."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: educator_use_observations
+              source_ids:
+                - edinburgh-msc-programme
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0.008"
+                upper: "0.15"
+                unit: "kWh/device-hour"
+                basis: "one measured active wall-powered hour of a standalone educator laptop without a separate screen during observed recording, video instruction or supervision, using a provisional 8–150 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: institution_teaching_space_electricity
+          role: "Grid electricity for an institutional teaching workspace"
+          name: "Grid electricity for an institutional teaching workspace"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Assign measured operational room electricity where educators actually prepare, teach and assess. Use site-specific distribution and quantify included, excluded or overlapping endpoint loads. A university site’s availability alone does not establish attributable occupancy."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: educator_use_observations
+              source_ids:
+                - edinburgh-msc-programme
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "the programme share of a matched teaching-room circuit after separately reported educator devices are removed divided by the independently metered room-circuit load net of its nonoverlapping device submeter loads for the same operating intervals. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: learner_endpoint
+    label: "Learner digital participation and study"
+    inputs:
+      product:
+        - row_id: learner_study_device_electricity
+          role: "Electricity supplied to a learner study device"
+          name: "Electricity supplied to a learner study device"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Track actual sessions for content, discussions, coursework and dissertation, including offline relevant work when evidenced. Match measured electricity of the actual laptop or other device, charge boundary, location and work allocation."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: learner_endpoint_observations
+              source_ids:
+                - edinburgh-msc-programme
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0.005"
+                upper: "0.12"
+                unit: "kWh/device-hour"
+                basis: "one measured active wall-powered hour of a standalone portable laptop or Chromebook-class endpoint during actual online or offline programme study, using a provisional 5–120 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: platform_operations
+    label: "Hosting, media persistence and network operation"
+    inputs:
+      product:
+        - row_id: education_hosting_electricity
+          role: "Electricity supplied to educational hosting"
+          name: "Electricity supplied to educational hosting"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use an actual host’s attributable facility electricity for evidenced content encoding, compute, storage, discussion or assessment workload. Separate matched server-only and whole-site metering boundaries. If the provided service already includes an energy inventory, do not add the same load again."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: platform_scope_readings
+              source_ids:
+                - edinburgh-msc-programme
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "electricity attributable to Digital Education workload in a recorded provider host pool divided by positive independently metered electricity in the same provider host pool after deducting independently supplied operations. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: education_network_electricity
+          role: "Electricity supplied to an access network serving the programme"
+          name: "Electricity supplied to an access network serving the programme"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use distinct, verified network segment electricity where required and available. Segment scope, operated hours, carried traffic and equipment utilization must match. Do not add an access network already covered by a service, endpoint or facility metering boundary."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: platform_scope_readings
+              source_ids:
+                - edinburgh-msc-programme
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: approved_project_travel
+    label: "Required passenger transport for approved delivery activity"
+    inputs:
+      product:
+        - row_id: required_dissertation_rail_transport
+          role: "Rail passenger transport for a necessary dissertation activity"
+          name: "Rail passenger transport for a necessary dissertation activity"
+          flow_type: "product"
+          property_unit: "Passenger transport / pkm"
+          description: "Use only documented actual rail legs necessary for approved assessed dissertation work or documented delivery support. Report at actual route and participant geography. Never infer railway use or default trips from online enrolment; add other modes as distinct verified exchanges when evidenced."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: verified_journey_legs
+              source_ids:
+                - edinburgh-msc-programme
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: digital_capital
+    label: "Programme share of digital capital stock"
+    inputs:
+      product:
+        - row_id: laptop_for_digital_education
+          role: "Laptop used for the programme"
+          name: "Laptop used for the programme"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "A verified physical laptop contributes a documented fraction of its full useful-life inventory. Distinguish provider, learner or employer ownership and actual allocation of material course activity, including required dissertation work. Other devices require a separate verified identity."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: digital_asset_lives
+              source_ids:
+                - edinburgh-msc-programme
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: separate_msc_from_external_work
+    applies_to: "Teaching and overlapping employer or research activity"
+    rule: "Directly assign MSc-only module and supervision activities first. Split evidenced work used for assessed dissertation learning and independently produced employer, sponsor or academic publication work by verifiable activity, asset use and responsible organization. If both functions use the same research operation, prefer subdivision of distinct tasks. Allocate the remaining shared operation by causal physical activity using all beneficiaries. A published thesis, award, funding amount or continuing employer access alone is insufficient to determine a separate product or share."
+    source_ids:
+      - edinburgh-msc-programme
+      - eu-pef-2021
+  - rule_id: assign_reusable_education_media
+    applies_to: "Content preparation, recordings and shared virtual class"
+    rule: "Link new content production to documented resource use and beneficiary groups. Allocate reused media over its supported effective life and actual or justified verifiable user activity, incorporating other programmes with access. Distinguish creation, one-time encoding, record copies, retained storage and each stream. Reconcile one original recording to underlying teaching and the single capture event. Attribute multiple views or repeated work only where actual additional service use is recorded."
+    source_ids:
+      - edinburgh-msc-programme
+      - eu-pef-2021
+  - rule_id: reconcile_computing_and_sites
+    applies_to: "Shared platform, endpoints and facility operation"
+    rule: "Subdivide by physical system and site before allocation. Use actual electricity or matched and calibrated compute, storage retention or traffic drivers within shared loads. Allocate material background load or unused capacity with a documented causal pool. Route actual facility energy and staff or learner endpoint energy once, and do not add separately estimated operations already in host or network service. Do not treat titles, log-ins, nominal cloud fees, or one generic kWh-per-GB relationship as evidence."
+    source_ids:
+      - edinburgh-msc-programme
+      - eu-pef-2021
+  - rule_id: share_durable_ict_and_rooms
+    applies_to: "Endpoints, institutional rooms and hosted asset lifecycle"
+    rule: "Review relevance of capital under the study method. For each included asset calculate the share of physical inventory from attributed educational activity divided by all corresponding user activity over the complete useful life. Use a verified matching driver for a device, a room or a server. Include relevant maintenance, replacements and treatment. Reconcile residuals and uncertainty across all users, including employer or household uses. The current intake, loan period or study window is not the lifetime denominator."
+    source_ids:
+      - edinburgh-msc-programme
+      - eu-pef-2021
+  - rule_id: assign_open_cohort_work
+    applies_to: "Cohort breaks, resubmission or incomplete delivery"
+    rule: "Report direct and shared attributable resubmission, cancellations and interruptions once as scoped activity. Include actual residual resource use of a paused or withdrawn learner in a declared shared burden pool when attributable. Where physically separable unrelated or separately supplied partial provision is removed report the excluded numerator basis and its output separately. Do not count incomplete pathways as completed or omit linked resources simply because records span periods."
+    source_ids:
+      - edinburgh-msc-programme
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: msc_path_trace
+      process_id: "msc_delivery"
+      flow_role: "Degree pathway and dissertation delivery"
+      record_type: "Approved pathway and module descriptions, attendance and assessment delivery records"
+      raw_fields: "Pseudonymous learner and event keys, actual schedule, modules and replacements, accepted prior studies, real participation, dissertation guidance, submission date and assessment status, interruption and late activity"
+      collection_method: "Reconcile observed courses, asynchronous or synchronous participation, supervisor confirmations and assessment delivery including dissertation. Apply approved equivalent activity only with direct delivery records. Distinguish receipt of education from accredited credits, award and any outside activity."
+      unit: "item for pathway, actual hours or completion-event logs when applicable"
+      frequency: "Each actual module or research activity and at all term or programme closures"
+      temporal_coverage: "Actual prescribed study window, authorised deferrals, and justified resource tail"
+      site_scope: "Named university and actual educator and learner delivery sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Complete cohort reconciliation with scope, duplicate removals and verified teaching and assessment events"
+    - protocol_id: educator_use_observations
+      process_id: "educator_content"
+      flow_role: "Preparation, online lecture, supervision and assessing resources"
+      record_type: "Staff activity event keys, calendar or platform record, power measurement, room account and asset tag"
+      raw_fields: "Task, content ID, live/recorded mode, supervision/assessment event, site and actual device use, wall energy or watts, occupied time, room/circuit meter coverage, media beneficiaries and version lifespan"
+      collection_method: "Match preparation and educator activities to actual delivery with task records. Match measured site meter or charging draw to time slots, active and idle profiles, exposed room footprint, recorded load and use. Reconcile overlapping endpoints, room data and content reuse."
+      unit: "kWh or calibrated W and h, room activity and content use records in matched units"
+      frequency: "Per resource type, actual event and representative metering interval"
+      temporal_coverage: "Actual taught and dissertation terms plus corresponding preparation and close-out"
+      site_scope: "University room or verified educator workplace or home supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter scope, educator activity-site mapping, shared room and staffing reconciliation"
+    - protocol_id: learner_endpoint_observations
+      process_id: "learner_endpoint"
+      flow_role: "Learner study equipment and electricity"
+      record_type: "De-identified activity log, actual energy observation, device usage strata, available meter or measured demand"
+      raw_fields: "Observed course use, device and supply region, required study task, exclusive awake or idle times, active Watt draw, charger and charge dates, household or employer shared use"
+      collection_method: "Use representative observed study sessions covering live, recorded, asynchronous, offline study and dissertation where applicable. Identify exclusive energy boundaries, actual chargers and participant or equipment categories. Calibrate proxy power by actual typical tasks; never use uncontrolled login times as study durations."
+      unit: "kWh, measured W and h, participant device categories"
+      frequency: "By observed delivery mode and actual device and region stratum"
+      temporal_coverage: "Cohort study periods, with dissertation, breaks and linked paused loads distinguished"
+      site_scope: "Actual study and charge supply locations or employer or institutional sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Sample coverage and uncertainty, wall or battery boundary evidence, device activity validation"
+    - protocol_id: platform_scope_readings
+      process_id: "platform_operations"
+      flow_role: "Hosting, transfer and storage"
+      record_type: "Actual host/operated data centre or network record and programme telemetry with declared privacy-preserving scope"
+      raw_fields: "Service, provider/location and included boundaries, load and time, compute task, actual validated workloads, retained copy and GB of storage or transfer, dwell time, redundancy and cache, known existing lifecycle inventory"
+      collection_method: "Map class, file and assessment IDs to actual virtual classroom, recorded playback, storage and internet segments. Obtain direct resource or supported workload attribution for peak and baseline load. Distinguish actual concurrent server allocation from endpoint participant use. Use storage GB-hour, compute time or transferred GB only where physically validated against the relevant measured or provider load and nonoverlapping pools."
+      unit: "kWh, allocated processor h, transfer GB and retention GB h as distinct drivers only"
+      frequency: "Timed load observation and aggregate by scoped resource, provider, period and actual site"
+      temporal_coverage: "All assigned activities and retained media from preparation through verified disposal or remaining shared use"
+      site_scope: "Provider hosting and network regions, actual programme software boundary, remote links"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Explicit service partition, duplicates test, activity and measured pool reconciliation and missing-provider assessment"
+    - protocol_id: verified_journey_legs
+      process_id: "approved_project_travel"
+      flow_role: "Required scoped travel"
+      record_type: "Actual travel observation and approved course or dissertation activity"
+      raw_fields: "Unique trip and leg IDs, required activity and participant role, dates, origin and destination, distance and mode, observed occupancy, each passenger’s purposes and education-purpose share, and provider or bundled service coverage. For a relevant empty return or positioning leg, record a separate leg ID, its link to the service, dispatch purpose or shared routing, vehicle-km or route-matched fuel, and whether the selected dataset, utilization factor or bundle already includes it."
+      collection_method: "Match actual movement, including any attributable return legs, to the required documented activity. Separate personal detours and deduplicate by passenger and leg. Record the reason for a fractional share for a passenger with mixed purposes. Check the operator or vehicle dataset basis and any service coverage. Use direct fuel or electricity only within a complete matching vehicle model that replaces the passenger service for that leg. Compare dispatch and route logs with the carrier or bundle inventory. Reconcile shared attribution and record material unverified routing or coverage as an unresolved gap."
+      unit: "km, pkm or vehicle-km in appropriate supplier basis"
+      frequency: "Each included substantial trip or representative documented sample"
+      temporal_coverage: "Actual approved activity and dates within the education study boundary"
+      site_scope: "Actual endpoints, route, carrier and country or region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified observed route and educational purpose, duplicate leg removals and uncertainty"
+    - protocol_id: digital_asset_lives
+      process_id: "digital_capital"
+      flow_role: "Capital ownership and allocated service"
+      record_type: "Asset inventory and retirement records, actual device use and contractual coverage"
+      raw_fields: "Actual asset model and site, procurement, replacement and repair, verified availability and use by all users, relevant physical service-life driver, end-of-life route"
+      collection_method: "Match actual asset and owner and function. Collect its relevant full lifecycle before calculating the education share. For hosted or hired service verify any capital share already in the provider inventory. Apply bounded usable life estimates only when evidence and sensitivity match the case."
+      unit: "item, hours, units of matching full-lifetime physical activity"
+      frequency: "Each material asset and periodically verified user time and lifespan"
+      temporal_coverage: "Full useful life including new or previous users, maintenance and treatment"
+      site_scope: "Learner, staff, building or hosting site registered to each asset"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified allocation driver, ownership and nonoverlapping asset inventories and complete-user-share reconciliation"
+  calculation_rules:
+    - id: compute_msc_denominator
+      applies_to: "Complete delivered MSc pathways"
+      rule: "D is the integer count of distinct learners with traced complete approved delivery of the applicable courses, independent dissertation work with provided supervision and completed assessment activity within the declared cohort period. Keep the required prior or supplemental pathway components outside D unless actual in-scope provision is verified. Do not count the same component twice or substitute qualifications, credentials or virtual access counts."
+      inputs:
+        - "Pseudonymous learner record"
+        - "program edition and taught provision"
+        - "required participation"
+        - "dissertation and assessment delivery"
+      output: "Complete delivered count D"
+      source_ids:
+        - edinburgh-msc-programme
+        - edinburgh-online-alumni-2026
+        - edinburgh-digital-msc-dissertation
+    - id: normalize_attributable_education
+      applies_to: "Physical inventory per MSc pathway"
+      rule: "For each atomic material flow sum actual direct resource quantities and contributions from reconciled shared pools and divide by D. Resource driver and supply dates, counts, and power must correspond to the same functional scope or be connected to a verified lifetime assignment. Report live, delayed and separately supplied activity on suitable consistent bases and keep identifiable exclusions apart from the normalized result."
+      inputs:
+        - "Recorded scoped physical amount"
+        - "verified driver and quantity"
+        - "resource pool"
+        - D
+      output: "Physical amount specific to resource and supply region per reference flow"
+      source_ids:
+        - edinburgh-msc-programme
+        - eu-pef-2021
+    - id: calculate_meter_and_workload
+      applies_to: "Endpoint and shared digital operating electricity"
+      rule: "For an observed endpoint use direct energy or sum watts times hours of mutually exclusive operating states and divide by 1000. For a shared host or network pool use measured scoped electricity multiplied by verified attributable workload divided by all comparable workload in the matched pool. Do not add a second facility-overhead factor if the source measurement already covers overhead. Reconcile all assigned and residual load before division by D."
+      inputs:
+        - "Scoped meters"
+        - "state power and use duration"
+        - "attributable and total pool activity"
+        - "existing upstream coverage"
+      output: "Grid- and site-specific kWh per reference flow"
+      source_ids:
+        - edinburgh-msc-programme
+        - eu-pef-2021
+    - id: calculate_actual_required_passenger_transport
+      applies_to: "Evidenced required scoped journeys"
+      rule: "For each distinct observed leg, multiply actual route km by the sum of passenger-specific education-purpose shares. Assign 1 to an education-only passenger, 0 to an unrelated passenger, and an evidenced fraction to a passenger with mixed purposes on that leg. Separate personal detours and deduplicate by passenger and leg. Use education pkm directly with a matching pkm-based passenger service. In a whole-vehicle model, divide education pkm by total actual passenger pkm for the leg only when the denominator is positive and apply the resulting share to the vehicle burden once. A 10 km leg carrying one education-only passenger and one unrelated passenger contributes 10 education pkm and receives one half of the whole-vehicle burden in a direct model. An empty leg contributes zero passenger pkm. Never divide by zero or drop an attributable empty leg from the inventory. When the selected passenger service, utilization factor or bundle already includes the return, do not add it again. Otherwise attribute measured fuel or actual vehicle-km in an appropriate complete vehicle model separately, using the evidenced dispatch and purpose. A 10 km empty return dedicated to the education service adds zero education pkm but the full vehicle burden of that leg when uncovered. For shared positioning, use a documented causal physical split among the services that required it. Record unknown purpose, routing or material coverage as unresolved. Check for overlap by leg and inventory stage. Sum attributable quantities by mode and dataset basis and divide by positive D."
+      inputs:
+        - "Unique observed legs and activity links"
+        - "actual distance"
+        - "mode and occupancy"
+        - "each passenger’s education-purpose share"
+        - "dataset unit and coverage"
+        - "and positive D"
+        - "empty-leg dispatch"
+        - "return and dataset coverage"
+        - "shared routing evidence and uncovered vehicle-km or fuel"
+      output: "pkm by verified mode or compatible vehicle-based quantities, per reference flow"
+      source_ids:
+        - edinburgh-msc-programme
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: audit_actual_completion
+      applies_to: "Actual instruction and dissertation assessment"
+      requirement: "Verify the applicable academic version, completed stages, actual guided research and assessed submission for each counted learner. Evidence of an alumnus cannot certify the counted cohort, the duration of study, or the quantity of any exchange. Minimize personal data and use the data needed to establish aggregate service participation and scope."
+      evidence: "Audit trail of stage, curricular role, actual supplied record and path closure."
+    - id: report_remote_match_quality
+      applies_to: "Representative staff and learner sites and providers"
+      requirement: "Specify which facilities, providers, devices and modes are actually observed. Describe geographic, year, activity and data coverage, sample representativeness, server or network measurement limitations and whether any external employer activity is removed. Test a justified range where estimates or operational contexts vary materially."
+      evidence: "Matched direct observations or source documents, records of activity and purpose, allocations per physical region, gaps and sensitivity."
+    - id: close_scope_and_share
+      applies_to: "Completeness of defined life-cycle service"
+      requirement: "Disclose boundaries for paused or closed cohorts, live and recorded education, separate projects, verifiable necessary journeys, current and earlier media, and ICT acquisitions and retirement. Use a verified distinction between measured zero, immaterial documented exclusion, undefined unobserved and separately reported activity."
+      evidence: "Completeness reconciliations, missing data bounds and uncertainty and comparison documentation."
+validation_rules:
+  - rule_id: validate_named_msc
+    applies_to: "Programme applicability"
+    rule: "Require verified fully online University of Edinburgh MSc Digital Education with the applicable course and dissertation requirements. Reject substitute PgDip, PgCert, independent modules, a doctoral route, campus taught programs or employer development output offered as the same product."
+    source_ids:
+      - un-cpc-3-2025
+      - scotland-isced-levels
+      - edinburgh-msc-programme
+      - edinburgh-digital-msc-dissertation
+  - rule_id: reject_invalid_delivery_counts
+    applies_to: "Reference flow and measurement scope"
+    rule: "Reject zero, negative, nonfinite, fractional or unverified D, missing documented required instruction or dissertation assessment, double counted participation or cross-period duplication of completion. Course completions, actual degree awards and time online cannot determine D."
+    source_ids:
+      - edinburgh-msc-programme
+      - edinburgh-online-alumni-2026
+  - rule_id: validate_no_load_overlap
+    applies_to: "Endpoint, electricity, hosted network and shared capital overlap"
+    rule: "Reject unsupported use of registered learner counts, study hours, data quantity or cloud spend as direct electricity proxies. Require energy boundary reconciliation and physically matched driver and population, non-overlap of own device, host and room scope and valid full-lifetime denominators. Do not claim a complete result when materially missing external, learner or staff loads cannot be credibly bounded."
+    source_ids:
+      - edinburgh-msc-programme
+      - eu-pef-2021
+  - rule_id: validate_travel_and_separate_outputs
+    applies_to: "Separate educational, optional and other outputs or travel"
+    rule: "Do not use trips or events as educational inputs without observed required activity. For included travel require measured routes and verified allocation, and reject a passenger service and other fuel or operation of the same trip counted twice. Require independent transaction or disjoint product evidence before assigning a commercial research, training or publishing output to a separate inventory. Verify the passenger-specific shares on each leg and their application once in education pkm. Verify any whole-vehicle allocation applies only to the vehicle burden. Confirm one dataset basis per leg and reconcile overlap with any bundled travel."
+    source_ids:
+      - edinburgh-msc-programme
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use the published inventory as a secondary input for one complete delivered University of Edinburgh part-time online MSc Digital Education pathway in a downstream education-service LCA."
+  allowed_use: "Reuse for the same taught and assessed MSc where the cohort and delivery period, modality, supervised dissertation, device and hosting locations and required travel boundary are comparable. Document and adjust material differences without repeating included burdens."
+  excluded_use: "Exclude other online or campus programmes, separate short courses or exit awards, consulting, later publication or doctoral research, and generic online learner footprints."
+  required_metadata: "Provider and applicable academic edition, cohort and actual terms, mode mix, study and teaching sites, host and network operator scope, device and content lives, travel and separate service boundary, estimations or exclusions."
+  required_quality_disclosure: "Actual count and stage evidence, boundary reconciliation, measured or bounded foreground resource quantities, allocations and material unknowns."
+  update_trigger: "Reroute the assessment if official MSc provision, dissertation requirements or major modes, physical infrastructure, host region or shared capital change materially."
+data_sources:
+  - id: "un-cpc-3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), PDF pp. 503–504, subclass 92530 and adjacent tertiary subclasses"
+    used_for: "ISCED level 7 master’s-level service boundary and adjacent tertiary provision."
+  - id: "scotland-isced-levels"
+    type: "official_guidance"
+    reference: "[Scottish qualifications and equivalent UNESCO ISCED levels](https://www.gov.scot/publications/scottish-qualifications-unesco-isced-levels/), Table, SCQF 11 Masters Degree and ISCED Level 7"
+    used_for: "Official Scottish master’s award to ISCED level mapping."
+  - id: "edinburgh-msc-programme"
+    type: "official_guidance"
+    reference: "[University of Edinburgh Digital Education (Online Learning) programme](https://study.ed.ac.uk/programmes/postgraduate-taught/106-digital-education-online-learning), About the degree programme, programme structure, fees/duration routes, study methods"
+    used_for: "Actual intended online taught provision, compulsory/optional requirement and dissertation. Confirms modes offered, no measured load or technology assumptions."
+  - id: "edinburgh-online-alumni-2026"
+    type: "official_guidance"
+    reference: "[University of Edinburgh Online learning benefits and alumni](https://study.ed.ac.uk/postgraduate/degree-types/taught/online-learning/benefits), Graduate testimony with the named MSc Digital Education, 2026 designation"
+    used_for: "Public primary evidence of actual award and named programme occurrence. No route-specific quantitative foreground data."
+  - id: "edinburgh-digital-msc-dissertation"
+    type: "official_guidance"
+    reference: "[University of Edinburgh Digital Education MSc dissertation course](https://www.de.ed.ac.uk/course/dissertation), Course description and Learning Resources, assigned supervisor and dissertation submission"
+    used_for: "University evidence for supervised independent research, feedback, data collection and assessed dissertation as a distinct route stage. No material quantitative defaults."
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I §§4.4.3, 4.4.4 and 4.5, PDF pp. 54, 59 and 87"
+    used_for: "General travel scope, capital relevance and verified physical allocation methods. No Edinburgh pathway environmental data. Annex I §4.4.3(4) on PDF p. 54 covers attributable empty-return vehicle-km and asks whether the transport dataset utilization factor already includes the return."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:06bb5228de5a0cb50d38da0f0e8f6fb3279d335c7d3b87b3fc49aa8074fd4b36"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6946"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6946
+          line: 60
+          column: 1
+        end:
+          offset: 10706
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An eligible enrolled learner starts the applicable Edinburgh fully online Digital Education MSc track. Include attributable digital resource preparation and remote teaching site operation before learner delivery. |\n| starting_condition_role | Include actual taught participation, asynchronous work or live delivery, linked feedback, approved dissertation supervision, independent assessed research and assessment close-out. Include actual data retention or archival use supporting the scoped pathway to the bounded verified extent. |\n| product_classification_scope | Specific taught MSc pathway with a dissertation under an ISCED level 7 qualification. The home or campus location of the staff or endpoint does not change the programme’s fully online delivery route. |\n| recursive_input_rule | Connect actual upstream electricity, campus room operation, endpoint, contracted hosting, network provider and equipment inventories. When a bought service includes electricity, server capital or data network, review decomposition before adding same resources. Add only actual standalone physical materials or necessary approved project travel where applicable. |\n| upstream_dataset_requirement | Match actual endpoint, educator and platform electricity mixes to supply sites and observation time. Match hardware by actual asset function and life, and any network by service boundary and geography. Track separately provisioned material and waste by actual identity and fate. |\n| disclosure | Report approved editions, actual period and study status, complete cohort definition, study and teaching sites, modes, actual ICT scope and supply geography, resource sharing, and reason for material exclusion, unresolved quantities or absent provider records. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_digital_education_boundary` | Taught study, assessment and actual dissertation | Link coursework, required feedback, supervision and assessment to the official module and dissertation records. Include in-scope data collection, preparation and writing supporting the assessed dissertation. Separate additional company work, research funded or produced for a downstream commissioning service, independent publication, and award or graduation events. Exclude separately supplied PgCert and PgDip provision. Review recognition or exit status against actual educational delivery. | `edinburgh-msc-programme`, `edinburgh-online-alumni-2026`, `edinburgh-digital-msc-dissertation` |\n| `bound_modes_and_periods` | Synchronous class, recording, independent study and retained assets | Operate one learning activity ledger using unique event, activity and material identifiers. Separate a live stream, recording and repeated subsequent plays by resource use while counting actual required participation or approved equivalent once. Include verified repeated physical work and actual shared resource standby across the study window, including known pauses, and allocate reusable content when the linked beneficiary and storage life can be evidenced. | `edinburgh-msc-programme`, `eu-pef-2021` |\n| `bound_actual_sites` | Learner, teaching, facilities and network location | Inventory actual learner and staff endpoint use, at-home or institutional room energy when causally attributable, and contracted provider assets and load without overlap. Include a non-campus journey only if documented as necessary for the assessed path or delivery-support activity. An optional visit, independent travel, graduation event or personal commute provides no basis to assume a required journey. | `edinburgh-msc-programme`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 178
+              line: 8
+              column: 1
+            end:
+              offset: 251
+              line: 8
+              column: 74
+          text: "# University of Edinburgh part-time online MSc Digital Education delivery"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6946
+              line: 60
+              column: 1
+            end:
+              offset: 6967
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23365"
+      family: "allocation"
+      span:
+        start:
+          offset: 23365
+          line: 286
+          column: 1
+        end:
+          offset: 26775
+          line: 296
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_msc_from_external_work` | Teaching and overlapping employer or research activity | Directly assign MSc-only module and supervision activities first. Split evidenced work used for assessed dissertation learning and independently produced employer, sponsor or academic publication work by verifiable activity, asset use and responsible organization. If both functions use the same research operation, prefer subdivision of distinct tasks. Allocate the remaining shared operation by causal physical activity using all beneficiaries. A published thesis, award, funding amount or continuing employer access alone is insufficient to determine a separate product or share. | `edinburgh-msc-programme`, `eu-pef-2021` |\n| `assign_reusable_education_media` | Content preparation, recordings and shared virtual class | Link new content production to documented resource use and beneficiary groups. Allocate reused media over its supported effective life and actual or justified verifiable user activity, incorporating other programmes with access. Distinguish creation, one-time encoding, record copies, retained storage and each stream. Reconcile one original recording to underlying teaching and the single capture event. Attribute multiple views or repeated work only where actual additional service use is recorded. | `edinburgh-msc-programme`, `eu-pef-2021` |\n| `reconcile_computing_and_sites` | Shared platform, endpoints and facility operation | Subdivide by physical system and site before allocation. Use actual electricity or matched and calibrated compute, storage retention or traffic drivers within shared loads. Allocate material background load or unused capacity with a documented causal pool. Route actual facility energy and staff or learner endpoint energy once, and do not add separately estimated operations already in host or network service. Do not treat titles, log-ins, nominal cloud fees, or one generic kWh-per-GB relationship as evidence. | `edinburgh-msc-programme`, `eu-pef-2021` |\n| `share_durable_ict_and_rooms` | Endpoints, institutional rooms and hosted asset lifecycle | Review relevance of capital under the study method. For each included asset calculate the share of physical inventory from attributed educational activity divided by all corresponding user activity over the complete useful life. Use a verified matching driver for a device, a room or a server. Include relevant maintenance, replacements and treatment. Reconcile residuals and uncertainty across all users, including employer or household uses. The current intake, loan period or study window is not the lifetime denominator. | `edinburgh-msc-programme`, `eu-pef-2021` |\n| `assign_open_cohort_work` | Cohort breaks, resubmission or incomplete delivery | Report direct and shared attributable resubmission, cancellations and interruptions once as scoped activity. Include actual residual resource use of a paused or withdrawn learner in a declared shared burden pool when attributable. Where physically separable unrelated or separately supplied partial provision is removed report the excluded numerator basis and its output separately. Do not count incomplete pathways as completed or omit linked resources simply because records span periods. | `edinburgh-msc-programme`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 178
+              line: 8
+              column: 1
+            end:
+              offset: 251
+              line: 8
+              column: 74
+          text: "# University of Edinburgh part-time online MSc Digital Education delivery"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23365
+              line: 286
+              column: 1
+            end:
+              offset: 23405
+              line: 286
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_40677"
+      family: "validation"
+      span:
+        start:
+          offset: 40677
+          line: 326
+          column: 1
+        end:
+          offset: 42992
+          line: 335
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_named_msc` | Programme applicability | Require verified fully online University of Edinburgh MSc Digital Education with the applicable course and dissertation requirements. Reject substitute PgDip, PgCert, independent modules, a doctoral route, campus taught programs or employer development output offered as the same product. | `un-cpc-3-2025`, `scotland-isced-levels`, `edinburgh-msc-programme`, `edinburgh-digital-msc-dissertation` |\n| `reject_invalid_delivery_counts` | Reference flow and measurement scope | Reject zero, negative, nonfinite, fractional or unverified D, missing documented required instruction or dissertation assessment, double counted participation or cross-period duplication of completion. Course completions, actual degree awards and time online cannot determine D. | `edinburgh-msc-programme`, `edinburgh-online-alumni-2026` |\n| `validate_no_load_overlap` | Endpoint, electricity, hosted network and shared capital overlap | Reject unsupported use of registered learner counts, study hours, data quantity or cloud spend as direct electricity proxies. Require energy boundary reconciliation and physically matched driver and population, non-overlap of own device, host and room scope and valid full-lifetime denominators. Do not claim a complete result when materially missing external, learner or staff loads cannot be credibly bounded. | `edinburgh-msc-programme`, `eu-pef-2021` |\n| `validate_travel_and_separate_outputs` | Separate educational, optional and other outputs or travel | Do not use trips or events as educational inputs without observed required activity. For included travel require measured routes and verified allocation, and reject a passenger service and other fuel or operation of the same trip counted twice. Require independent transaction or disjoint product evidence before assigning a commercial research, training or publishing output to a separate inventory. Verify the passenger-specific shares on each leg and their application once in education pkm. Verify any whole-vehicle allocation applies only to the vehicle burden. Confirm one dataset basis per leg and reconcile overlap with any bundled travel. | `edinburgh-msc-programme`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 178
+              line: 8
+              column: 1
+            end:
+              offset: 251
+              line: 8
+              column: 74
+          text: "# University of Edinburgh part-time online MSc Digital Education delivery"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 40677
+              line: 326
+              column: 1
+            end:
+              offset: 40699
+              line: 326
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "verify_digital_education_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6946"
+      source_span:
+        start:
+          offset: 8881
+          line: 75
+          column: 1
+        end:
+          offset: 9565
+          line: 75
+          column: 685
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "bound_modes_and_periods"
+      identity_kind: "explicit"
+      unit_id: "normative_6946"
+      source_span:
+        start:
+          offset: 9566
+          line: 76
+          column: 1
+        end:
+          offset: 10173
+          line: 76
+          column: 608
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "bound_actual_sites"
+      identity_kind: "explicit"
+      unit_id: "normative_6946"
+      source_span:
+        start:
+          offset: 10174
+          line: 77
+          column: 1
+        end:
+          offset: 10704
+          line: 77
+          column: 531
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_msc_from_external_work"
+      identity_kind: "explicit"
+      unit_id: "normative_23365"
+      source_span:
+        start:
+          offset: 23478
+          line: 290
+          column: 1
+        end:
+          offset: 24200
+          line: 290
+          column: 723
+    - pointer: "/allocation_rules/1"
+      rule_id: "assign_reusable_education_media"
+      identity_kind: "explicit"
+      unit_id: "normative_23365"
+      source_span:
+        start:
+          offset: 24201
+          line: 291
+          column: 1
+        end:
+          offset: 24843
+          line: 291
+          column: 643
+    - pointer: "/allocation_rules/2"
+      rule_id: "reconcile_computing_and_sites"
+      identity_kind: "explicit"
+      unit_id: "normative_23365"
+      source_span:
+        start:
+          offset: 24844
+          line: 292
+          column: 1
+        end:
+          offset: 25490
+          line: 292
+          column: 647
+    - pointer: "/allocation_rules/3"
+      rule_id: "share_durable_ict_and_rooms"
+      identity_kind: "explicit"
+      unit_id: "normative_23365"
+      source_span:
+        start:
+          offset: 25491
+          line: 293
+          column: 1
+        end:
+          offset: 26154
+          line: 293
+          column: 664
+    - pointer: "/allocation_rules/4"
+      rule_id: "assign_open_cohort_work"
+      identity_kind: "explicit"
+      unit_id: "normative_23365"
+      source_span:
+        start:
+          offset: 26155
+          line: 294
+          column: 1
+        end:
+          offset: 26773
+          line: 294
+          column: 619
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_named_msc"
+      identity_kind: "explicit"
+      unit_id: "normative_40677"
+      source_span:
+        start:
+          offset: 40772
+          line: 330
+          column: 1
+        end:
+          offset: 41221
+          line: 330
+          column: 450
+    - pointer: "/validation_rules/1"
+      rule_id: "reject_invalid_delivery_counts"
+      identity_kind: "explicit"
+      unit_id: "normative_40677"
+      source_span:
+        start:
+          offset: 41222
+          line: 331
+          column: 1
+        end:
+          offset: 41638
+          line: 331
+          column: 417
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_no_load_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_40677"
+      source_span:
+        start:
+          offset: 41639
+          line: 332
+          column: 1
+        end:
+          offset: 42193
+          line: 332
+          column: 555
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_travel_and_separate_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_40677"
+      source_span:
+        start:
+          offset: 42194
+          line: 333
+          column: 1
+        end:
+          offset: 42990
+          line: 333
+          column: 797
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6946"
+      source_span:
+        start:
+          offset: 6946
+          line: 60
+          column: 1
+        end:
+          offset: 6967
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6946"
+      source_span:
+        start:
+          offset: 6995
+          line: 64
+          column: 1
+        end:
+          offset: 8808
+          line: 71
+          column: 278
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23365"
+      source_span:
+        start:
+          offset: 23365
+          line: 286
+          column: 1
+        end:
+          offset: 23405
+          line: 286
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_40677"
+      source_span:
+        start:
+          offset: 40677
+          line: 326
+          column: 1
+        end:
+          offset: 40699
+          line: 326
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:06bb5228de5a0cb50d38da0f0e8f6fb3279d335c7d3b87b3fc49aa8074fd4b36"
+  generated_content_sha256: "sha256:f7991d8f133b9408871759ea7f1a4fab8460ac1777c58e74b99389af27c5f3af"

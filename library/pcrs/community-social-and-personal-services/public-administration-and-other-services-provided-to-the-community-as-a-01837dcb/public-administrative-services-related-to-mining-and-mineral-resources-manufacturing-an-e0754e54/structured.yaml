@@ -1,10 +1,1425 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91133"
-  title: "Public administrative services related to mining and mineral resources, manufacturing and construction"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.public-administrative-services-related-to-mining-and-mineral-resources-manufacturing-an-e0754e54"
+  classification_refs: "CPC 3.0 91133 Public administrative services related to mining and mineral resources, manufacturing and construction (narrower scope)"
+  covered_products: "First ordinary BA occupation permit for one complete new domestic apartment block in Hong Kong"
+  excluded_products: "BA12 or temporary or partial occupation, reissued document, conversion or extension, non-domestic or inseparable multiple-block authorizations, physical construction or fit-out, FS 172 production, private completion certification"
+  representative_product: "One authenticated ordinary full-block occupation permit at its first documented availability"
+  production_route: "Formal BA13 receipt, completion evidence review and statutory liaison, OP inspection and evidence closure, sign-off and first release"
+  market_state: "Completed public building-control service"
+functional_unit:
+  what: "Provide the first statutory ordinary authorization to occupy one newly completed domestic apartment block, with eligibility, approved scope and relevant review verified by BD"
+  how_much: "One independently authorized, first made-available ordinary permit for that one block"
+  how_well: "Document BA13 and the applicable legal edition, approved whole-block identity, required completion and statutory evidence, closure of inspection findings, authorized permit and initial availability"
+  how_long_or_cycle: "First official BA13 receipt in the linked case through authorized initial availability, including regulator corrections, resubmissions and repeat inspections while the initial qualifying lineage continues"
+  reference_flow_link: "issued_occupation_permit"
+system_boundary:
+  rules:
+    - rule_id: statutory_dependencies
+      applies_to: "BA13 review and statutory coordination"
+      rule: "Include BD review of completion certificates, approved and record plans and case-specific schedules, and qualified verification of applicable statutory prerequisites, communications and decision readiness. Record the Fire Services Certificate FS 172 when applicable. Independently issued FS 172 and its underlying Fire Services Department inspections and tests are a separate service. Include BD review and shared liaison only once. Independently supplied private completion certification, compliance testing and unrelated permits remain outside the regulator’s service. Document BD’s review of applicable water connections or access, lift installation/protection or geotechnical evidence separately where section 21(6) and the issued scope call for them. The actual building supply or installation and the separately issued authority certificate remain outside."
+      source_ids:
+        - hk-buildings-cap123
+        - bd-new-building
+        - bd-app78-2026
+        - hk-fsd-approval
+    - rule_id: field_work
+      applies_to: "actual permit inspection, reinspection and support"
+      rule: "Include actual BD-directed scheduling, regulator travel, examination of completed work, site audit measurements, recorded deficiencies, review of documentary or photographic closure and reinspection as needed. Include only evidenced incremental site access or demonstration requested for the statutory visit, with separately measured electricity, materials or other physical exchanges. Exclude contractor defect rectification and remediation, general commissioning, construction plant or electricity, erection or removal of scaffolds, and delivery of the physical development."
+      source_ids:
+        - bd-new-building
+        - bd-app78-2026
+        - eu-pef-2021
+    - rule_id: pre_gate_evidence
+      applies_to: "advance submissions and optional comprehensive inspection"
+      rule: "Use the BA13 receipt as the gate. Include regulator review after receipt of relevant advance material, including records from any critical-stage comprehensive inspection. Earlier plan approvals, construction oversight and facilitation are outside the ordinary gate. Where an earlier regulator task is demonstrably a substituted portion of this same distinct OP assessment and its physical activity is separable, attribute it once as prior-stage decision support and disclose its date, evidence, allocation and impact. Otherwise record the earlier evidence as a dependency only."
+      source_ids:
+        - bd-app78-2026
+        - eu-pef-2021
+    - rule_id: release_and_support
+      applies_to: "approval, first delivery and supporting systems"
+      rule: "Include permit decision authorization, immediate registry entry required for issue, first authenticated transmission or access, first dispatch or collection handling, and linked case-working provider supply. Separate permit application from actual delivery channel. Stop at first authorized availability. Keep later public records lookup, certified copies, retention after release, tenant handover, and authority enforcement outside. Treat shared agency and site loads with distinct user and producer boundaries."
+      source_ids:
+        - hk-buildings-cap123
+        - bd-ba12-ba13
+        - bd-app78-2026
+        - bd-environment-2025
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "BD’s first official receipt of a formal BA13 application in an identifiable new domestic single-block case lineage. Link earlier submitted evidence consumed by the formal review."
+  starting_condition_role: "Starts attributable BA13 case activity. Trace supporting information previously lodged so that authority review within the gate is counted once."
+  product_classification_scope: "Public administration of building standards through issuing an occupation certificate is expressly within CPC 3.0 91133. Housing programme administration (91123), fuel administration (91132) and physical construction are distinct scopes."
+  recursive_input_rule: "Trace BA13 and plan evidence through BD intake, statutory check, inspection closeout and approval without building a second market supply for internal records. Cover directly attributable commissioned authority work by either a compatible provider dataset or underlying quantities with disjoint stages."
+  upstream_dataset_requirement: "Model demand-side office electricity, charge and fuel, transport, intake and inspection devices, hosting, media, treatment, relevant manufacture and maintenance on compatible upstream boundaries. Prerequisite information and independent authority outputs need explicit coverage so no underlying work is duplicated."
+  disclosure: "Document statutory permission, edition and observed workflow, block/cohort, BA13 lineage and evidence reuse, applicable consultation and site activity, eligible decision scopes and first release, office and provider boundaries, residuals and all shared or lifetime drivers."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First-issued ordinary domestic apartment-block occupation permit"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "BA issuing office and applicable ordinance and practice editions"
+    - "stable BA13 lineage and first formal receipt"
+    - "new domestic one-block approved scope"
+    - "ordinary whole-block permit and issued identifier"
+    - "evidence and time of first authorized availability"
+    - "observed issue channel"
+    - "statutory liaison and actual inspection or repeat-inspection status"
+    - "separate temporary or concurrent outputs and prerequisites"
+    - "completion-cohort period and declared authority/site/supplier boundaries"
+reference_flows:
+  []
+measurement_rules:
+  - id: first_permit_count
+    applies_to: "reference output"
+    required_property_ref:
+      name: "Number of completed independent ordinary permits"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count the first eligible whole-block ordinary permit once by legal identity, case lineage and authorized release. Multiple housing units, floors, permits for different purposes, attached conditions or plans, administrative records, duplicate notices and replacement copies do not add ordinary reference outputs. Verify a distinct ordinary one-block authorization before counting any grouped or split development."
+  - id: document_and_site_basis
+    applies_to: "case evidence and field inspection"
+    required_property_ref:
+      name: "Version and scope linkage, observed extent"
+      uuid: ""
+    required_unit: "original record and physical units"
+    rule: "Record approved plan and completion record revisions, case and block linkage, visit scope, inspection findings and their closure. Measured physical work relates to the permitting team and actual in-boundary host support. Floor area, floors, units and statutory elapsed days describe case context and do not establish per-case resources."
+  - id: physical_quantities
+    applies_to: "source flow and circulation records"
+    required_property_ref:
+      name: "Exchange-specific physical unit"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Keep resource quantities in measured source units through attribution, conversions and a common completion cohort. Specify metering point, exchange technology and covered stage. Account for electricity source, delivered charge and losses disjointly. Keep material flow balances and lifetime utilization shares distinct."
+process_map:
+  - id: ba13_intake
+    name: "BA13 case registration and completion-document check"
+    inclusion: "required"
+    inclusion_condition: "One linked formal BA13 application for an eligible new domestic apartment block"
+    role: "Identify application and approved block, verify the received submission and acquire missing or advance material"
+    quantitative_reference: "One linked validated BA13 dossier"
+  - id: op_review
+    name: "Technical review, statutory liaison and joint OP inspection"
+    inclusion: "required"
+    inclusion_condition: "All eligible cases with actual inspection and reinspection route recorded"
+    role: "Check statutory evidence, inspect approved work, review follow-up and certify readiness for decision"
+    quantitative_reference: "One assessed OP case record with findings closed or dispositioned"
+  - id: op_issue
+    name: "Authority sign-off and first available ordinary permit"
+    inclusion: "required"
+    inclusion_condition: "Positive ordinary permit covering the single approved domestic block"
+    role: "Authorize and link the operative permit to first delivery evidence"
+    quantitative_reference: "One issued ordinary permit"
+  - id: op_support
+    name: "Case travel, physical site support, office and provider operations"
+    inclusion: "required"
+    inclusion_condition: "Observed resources attributable to the authority's qualifying activities"
+    role: "Reconcile travel, charger, office, site, IT and capital loads, excluding matched supplies already booked directly"
+    quantitative_reference: "Reconciled physical quantities per first ordinary permit"
+process_inventory:
+  - id: ba13_intake
+    label: "BA13 case registration and completion-document check"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: validated_ba13
+          role: "Validated BA13 occupation permit dossier"
+          name: "Validated BA13 occupation permit dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The retained BA13 application, operative plan references and submitted completion evidence form one identified package handed to the regulator’s review team."
+          amount:
+            expression: "Attributable quantity from cp_intake per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - bd-ba12-ba13
+                - bd-app78-2026
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Divide the number of distinct operative BA13 dossier keys delivered to the regulator review team by the positive gross count of recorded complete handoff events in the same queue. Verify that each unique key has one qualifying initial handoff. Attachments belong to the operative dossier, and repeated transfers of that same dossier add events but no unique output. Log incomplete submissions separately."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - bd-ba12-ba13
+      waste:
+        []
+      elementary:
+        []
+  - id: op_review
+    label: "Technical review, statutory liaison and joint OP inspection"
+    inputs:
+      product:
+        - row_id: validated_ba13_received
+          role: "Validated BA13 occupation permit dossier"
+          name: "Validated BA13 occupation permit dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Match case, building and revision across the intake handover. Carry the linked dossier once as an internal record."
+          amount:
+            expression: "Attributable quantity from cp_intake per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - bd-ba12-ba13
+                - bd-app78-2026
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: assessed_op_case
+          role: "Assessed occupation permit decision dossier"
+          name: "Assessed occupation permit decision dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the eligible completed block, evidence checks, consultation, actual inspections and closure of relevant findings in one versioned dossier for authorization."
+          amount:
+            expression: "Attributable quantity from cp_review per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_review
+              source_ids:
+                - bd-app78-2026
+                - hk-fsd-approval
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: op_issue
+    label: "Authority sign-off and first available ordinary permit"
+    inputs:
+      product:
+        - row_id: assessed_op_received
+          role: "Assessed occupation permit decision dossier"
+          name: "Assessed occupation permit decision dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Accept the assessed dossier into sign-off once and match the exact authorized scope and internal transfer."
+          amount:
+            expression: "Attributable quantity from cp_review per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_review
+              source_ids:
+                - bd-app78-2026
+                - hk-fsd-approval
+            ranges: []
+        - row_id: op_issue_paper
+          role: "A4 uncoated office paper for permit issue"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Measure consumed paper when printed documentation was produced for first issue. Separate A3 plan sheets and other actual media by grade and mass when material. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - bd-environment-2025
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For occupation permit print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: op_issue_envelope
+          role: "Paper envelope for initial permit dispatch"
+          name: "Paper envelope for initial permit dispatch"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual envelopes dispatched for the first permit, using a measured mass or matched unit weight. Add the separate mail-transport stage when actually provided and material."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - bd-environment-2025
+                - eu-pef-2021
+            ranges: []
+        - row_id: op_black_toner
+          role: "Black laser printer toner used for permit issue"
+          name: "Black laser printer toner used for permit issue"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure apportioned toner consumption against observed print jobs or replacement mass. Use a cartridge profile or distinct toner and container exchanges without double counting."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - bd-environment-2025
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: issued_occupation_permit
+          role: "First-issued ordinary domestic apartment-block occupation permit"
+          name: "First-issued ordinary domestic apartment-block occupation permit"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Document one statutory ordinary permit for the whole eligible block at first authorized availability. Attach evidence of identity, issue, eligible coverage and initial channel without transferring personal information to the public model."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_issue
+              source_ids:
+                - hk-buildings-cap123
+                - bd-ba12-ba13
+                - bd-op-case-2026-09
+            ranges: []
+      waste:
+        - row_id: op_discarded_paper
+          role: "Waste paper from permit preparation sent to recycling"
+          name: "Waste paper from permit preparation sent to recycling"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track failed or superseded in-gate prints confirmed to enter paper recycling. Account for confidential disposal through a distinct flow when used."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - bd-environment-2025
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For discarded permit prints sent to recycling only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      elementary:
+        []
+  - id: op_support
+    label: "Case travel, physical site support, office and provider operations"
+    inputs:
+      product:
+        - row_id: op_office_grid_power
+          role: "Grid electricity imported for permit office operations"
+          name: "Grid electricity imported for permit office operations"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter grid import for attributable office and equipment load. Reconcile outstations, office chargers and any provider data centres already included in the meter or dataset."
+          amount:
+            expression: "Attributable quantity from cp_energy per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - bd-environment-2025
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Use for BD permit office grid imports with reconciled fleet charging and outstations. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: op_office_rooftop_pv
+          role: "On-site rooftop photovoltaic electricity consumed by permit office"
+          name: "On-site rooftop photovoltaic electricity consumed by permit office"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Identify actual on-site self-consumed electricity by time and meter and use a matched photovoltaic supply profile. Exclude exported electricity from case use and partition PV infrastructure stages if already covered."
+          amount:
+            expression: "Attributable quantity from cp_energy per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - bd-environment-2025
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Only with time-aligned inverter, export and local load records, divide attributed direct PV self-consumption by positive generation on the same AC side and over matching intervals. Reconcile exported and other uses and count conversion losses only once. Where storage shifts generation between periods, trace source and opening/closing storage before using this ratio, or keep stored PV in a separate balance."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: op_site_grid_power
+          role: "Grid electricity used in the authority-requested site demonstration"
+          name: "Grid electricity used in the authority-requested site demonstration"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute only measured incremental electricity for an authority-requested OP visit demonstration such as running an installation for that visit. Retain the activity, duration or metered reading and a disjoint host supply boundary."
+          amount:
+            expression: "Attributable quantity from cp_energy per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - bd-app78-2026
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "For the authority-requested permit demonstration, divide the attributable positive draw above routine baseline by positive gross metered grid draw. Both must cover the same equipment, duty, grid supply and duration, and routine baseline must be independently supported and nonnegative. Reconcile any other simultaneous use or meter uncertainty before computing the split. Use actual separately metered consumption if the baseline cannot be matched."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: op_fleet_grid_charge
+          role: "Grid electricity supplied to BD inspection fleet charging"
+          name: "Grid electricity supplied to BD inspection fleet charging"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Assign grid-supplied charge and actual charging losses from fleet and charger records for electric vehicle legs. If the office meter includes this energy, transfer the attributed quantity from the office pool. Model demonstrated PV-sourced charging separately."
+          amount:
+            expression: "Attributable quantity from cp_route per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_route
+              source_ids:
+                - bd-environment-2025
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "10"
+                upper: "35"
+                unit: "kWh/100 vehicle-km"
+                basis: "For BD inspection EV charging, use only with a verified small or mid-size battery-electric car in ordinary moving duty. The provisional screen combines 10–28 kWh per 100 vehicle-km of battery-side demand with 0.8–0.95 session charge efficiency, rounded outward to whole kWh. Use matched grid-side measurements and actual distance, reconcile opening and closing charge and allocate real charging loss once. Track any separately measured non-grid charge."
+                basis_kind: "transport_service"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: op_fleet_petrol
+          role: "Unleaded petrol used by an authority inspection passenger vehicle"
+          name: "Petrol"
+          flow_type: "product"
+          flow_ref:
+            uuid: "1611d42e-3a3f-46ff-b994-466fa33ca65d"
+          property_unit: "Volume / L"
+          description: "For an observed authority-run petrol trip trace fuel to the vehicle and route. Use separate fuel supply and tailpipe stages, or a documented transport supplier boundary disjoint from this fuel exchange. For matching unleaded motor petrol use the point-of-use fuel input. Verify supplied grade and blend, and convert recorded litres to m³ by dividing by 1,000. Verify the production and delivery coverage of the fuel supplier profile and account for direct combustion once."
+          amount:
+            expression: "Attributable quantity from cp_route per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_route
+              source_ids:
+                - bd-environment-2025
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "4"
+                upper: "16"
+                unit: "L/100 vehicle-km"
+                basis: "For the BD operated compact or mid-size conventional petrol inspection car, assume 6.25–25 vehicle-km/L for ordinary moving operation, equivalent to 4–16 L per 100 actual vehicle-km. Use matching fuel and odometer records and account for idle fuel, cold operation and deadhead in observed route totals. Apply to neither purchased transport nor electric legs."
+                basis_kind: "transport_service"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: op_host_compute
+          role: "Hosted virtual CPU service for occupation-permit case processing"
+          name: "Hosted virtual CPU service for occupation-permit case processing"
+          flow_type: "product"
+          property_unit: "Compute service time / vCPU·h"
+          description: "Measure compute attributable to the actual BA13 submission, plan viewing, review and delivery system. Identify provider, facility region, machine class, operating scope, and overlapping direct office systems."
+          amount:
+            expression: "Attributable quantity from cp_host per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_host
+              source_ids:
+                - bd-app78-2026
+                - bd-environment-2025
+                - itu-l1410-2024
+            ranges: []
+        - row_id: op_host_storage
+          role: "Hosted active block storage for the operative permit dossier"
+          name: "Hosted active block storage for the operative permit dossier"
+          flow_type: "product"
+          property_unit: "Storage capacity-time / GB·h"
+          description: "Track supported pre-issue capacity-time when separate from bundled compute. Long-term completed-permit storage after first availability remains outside."
+          amount:
+            expression: "Attributable quantity from cp_host per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_host
+              source_ids:
+                - bd-app78-2026
+                - bd-environment-2025
+                - itu-l1410-2024
+            ranges: []
+        - row_id: op_field_tablet
+          role: "Tablet computer for BD site inspection"
+          name: "Tablet computer for BD site inspection"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate the measured or evidenced life share for the tablet used to view approved plans and record inspection evidence. Keep operating electricity, repairs and waste treatment outside the manufacture stage when measured separately."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - bd-environment-2025
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "For the identified BD field tablet used for an actual visit, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via matched activity time per tagged tablet across its supported use life. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: op_office_computer
+          role: "Office desktop computer used for occupation-permit review"
+          name: "Office desktop computer used for occupation-permit review"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Assign the actual office computer’s manufacturing and upkeep stages across its full-life user workload. Reconcile separately metered office and hosting electricity."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - bd-environment-2025
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "For a tagged computer used by the occupation-permit office, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via its complete workload ledger, including other permit and non-permit work. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: op_ev_asset
+          role: "Battery-electric passenger car used on BD inspection duty"
+          name: "Battery-electric passenger car used on BD inspection duty"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Attribute the capital and relevant upkeep of the actual authority electric car over its total lifetime mileage. Disclose battery replacement separately if the car profile omits it, and avoid overlapping provider capital or charge."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - bd-environment-2025
+                - eu-pef-2021
+            ranges: []
+        - row_id: op_charger_asset
+          role: "Installed electric-vehicle charging point supporting inspection journeys"
+          name: "Installed electric-vehicle charging point supporting inspection journeys"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Attribute the deployed charger’s asset, upkeep and relevant retirement stages across all users over its life using documented serviced charge throughput or justified equivalent load. The presence of a shared government charger does not give the study exclusive capacity."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - bd-environment-2025
+                - eu-pef-2021
+            ranges: []
+        - row_id: op_office_fitout
+          role: "Office fit-out area supporting the building-control team"
+          name: "Office fit-out area supporting the building-control team"
+          flow_type: "product"
+          property_unit: "Area / m²"
+          description: "Apply a distinct fit-out product and upkeep coverage only with evidence of the area, occupancies and relevant useful life. Use compatible definitions for shared installations with other departmental users."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - bd-environment-2025
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: op_retired_tablet
+          role: "Discarded inspection tablet sent to electronics treatment"
+          name: "Discarded inspection tablet sent to electronics treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use weighed or documented tablet waste and documented treatment disposition when not covered by the tablet product dataset. Attribute mass by the same documented full-life tablet use share and track battery separation where actually performed."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - bd-environment-2025
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "For a weighed BD tablet waste consignment at handover, divide apportioned waste mass by positive the independently weighed net discard mass of the same unit. Allocate via the matched full-life use balance of the same tablet. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      elementary:
+        - row_id: op_tailpipe_fossil_co2
+          role: "Carbon dioxide, fossil, to air from inspection vehicle exhaust"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Record fossil CO₂ from the attributed authority fleet fuel using compatible fuel- and technology-specific data. Keep direct exhaust outside electricity and upstream petrol supply profiles covering production alone. Add other actual material emitted constituents individually. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory. Apply the named fossil CO₂ exchange for direct release to non-long-term air with no evidenced finer receiving compartment. Confirm the fuel fossil carbon share separately for a blend."
+          amount:
+            expression: "Attributable quantity from cp_route per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_route
+              source_ids:
+                - epa-ghg-hub-2024
+            ranges:
+              - role: uncertainty_range
+                lower: "67500"
+                upper: "73000"
+                unit: "kg/TJ"
+                basis: "Per TJ of attributed motor gasoline at net calorific value for on-road operation, IPCC Energy Table 3.2.1. Multiply by the documented fossil-fuel energy and keep all non-fossil contributions separate. Use direct measurements or a better matched fuel-specific factor where available."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
+allocation_rules:
+  - rule_id: separate_authorizations
+    applies_to: "direct work and true separate regulatory outputs"
+    rule: "Directly assign BD staff, specific provider and incremental host work to assessed case activities. Separate ordinary permits, TOP, independent FSD and utility certification and other authorizations, including where the same staff or visit works for several offices or scopes. Use evidenced review time, itemized tests or separately metered use for genuinely common work. If an appreciable joint scope cannot be partitioned physically, withhold the study result and disclose the omitted or mixed activities."
+    source_ids:
+      - hk-buildings-cap123
+      - bd-app78-2026
+      - hk-fsd-approval
+      - eu-pef-2021
+  - rule_id: case_attempts_and_non_outputs
+    applies_to: "refusals, stopped inspections, linked re-application and open cases"
+    rule: "Count zero output for pending, withdrawn, cancelled, expired or finally refused cases and for permit deeming without actual issue. Retain their separately attributable work and shares in each all-user denominator. After refusal, determine from authority records whether correction or any fresh BA13 continues the same first ordinary permit lineage. If it does, carry the linked eligible work to first issue. An independent altered scope or final refusal with no continuation receives no issue share. Reconcile abortive scheduling, failed visits, repeat inspections and each transition once across periods."
+    source_ids:
+      - hk-buildings-cap123
+      - bd-app78-2026
+      - eu-pef-2021
+  - rule_id: operating_driver_partition
+    applies_to: "common BD and site operations"
+    rule: "Use disaggregated and measured load first. Shared review and support use actual active task time where comparable. Shared visit legs use measured or recorded distances, occupant or served-stop weights and actual route purposes, including return and failed visits. For the common charging supply reconcile all departments’ delivered charge, upstream metering and losses before apportioning to eligible cases. Partition shared office base and active loads using served area/occupancy time and measured workload, and shared digital services with observed compute or capacity-time, network throughput or equivalent causal load. Retain idle and unassigned shares and avoid assigning them twice."
+    source_ids:
+      - bd-environment-2025
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: lifetime_driver_partition
+    applies_to: "full asset service life and stage coverage"
+    rule: "For each materially relevant vehicle, charger, tablet, computing, building-fit-out or other asset, take the case users’ fraction of all users’ physical service across its entire justified life. Use the applicable lifetime distance, charger metered throughput, effective service time or occupied area-time. Include all case and non-case work, predictive future life if evidenced, and reserved/idle capacity as applicable. Model manufacture, replacements, maintenance and retirement with allocated stage inventories, avoiding duplicates with direct energy, provider services and overlapping treatment."
+    source_ids:
+      - bd-environment-2025
+      - eu-pef-2021
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake
+      process_id: "ba13_intake"
+      flow_role: "BA13 dossier linkage and handover"
+      record_type: "Authority submission and validation log"
+      raw_fields: "De-identified case lineage, BA13 first receipt, case and block scope, approved and record plan versions, completion evidence receipt, prerequisites and handover ID"
+      collection_method: "Reconcile authority register and actual received records. Distinguish ESH material lodged earlier from formal BA13 and trace its actual reuse. Resolve correspondence, duplicate submission and separately applied TOP by lineage and output."
+      unit: "item"
+      frequency: "Per submission, correction and handover"
+      temporal_coverage: "First formal receipt through validated handoff"
+      site_scope: "BD intake and actual processing site or supplied system"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped records and approved block crosswalk"
+    - protocol_id: cp_review
+      process_id: "op_review"
+      flow_role: "Decision dossier, consultation and site findings"
+      record_type: "Technical and statutory coordination logs, joint inspection reports"
+      raw_fields: "Scope and case key, authority review and liaison minutes, approved plans, separate FS 172 when applicable, site visit work and repeat checks, deficiency/written/photographic closure, timestamps"
+      collection_method: "Link technical reviewers and evidence to the complete application scope. Track independent approvals and any earlier case-specific substituted inspection. Log actual attendance, site demonstrations and response outcomes separately from physical rectification work."
+      unit: "item, h"
+      frequency: "Per review, visit, response and sign-off handover"
+      temporal_coverage: "BA13 receipt through decision handoff, with separately documented attributable earlier support if applicable"
+      site_scope: "BD, documented statutory partners and approved case site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Versioned case inspection and sign-off evidence with distinct statutory certificates where relevant"
+    - protocol_id: cp_issue
+      process_id: "op_issue"
+      flow_role: "Distinct first authorized ordinary permit"
+      record_type: "Permit record and initial availability audit"
+      raw_fields: "Unique permit number, original permit/form type, site and complete block, parent case and attempts, actual authority issue, delivery channel, initial access/dispatch/collection proof and timing"
+      collection_method: "Match signed or authenticated whole-block ordinary permit to first authorized availability. Use an actual electronic release or recorded physical issue event under the authority’s procedure. Keep refusals and pending records with zero qualifying issue, and deduplicate repeated notices."
+      unit: "item"
+      frequency: "Every ordinary issue and status correction"
+      temporal_coverage: "Completion cohort by first availability"
+      site_scope: "Authorized BD approval and recipient release point"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Authority decision, release record and legally identified case history"
+    - protocol_id: cp_media
+      process_id: "op_issue"
+      flow_role: "Issue print and dispatch materials; paper waste"
+      record_type: "Job logs, inventory movement and waste collection tickets"
+      raw_fields: "Job or permit linkage, paper grade and dimensions and unit mass, toners actually consumed, envelope count/mass, waste weight and route, completed and spoiled prints"
+      collection_method: "Ascertain physical versus digital delivery from issuance evidence and reconcile purchases, stock, actual printed output and discards by material type. Use separate data for postal movement if material."
+      unit: "item, kg"
+      frequency: "Per job and applicable stock or waste interval"
+      temporal_coverage: "Actual case media use through first issue"
+      site_scope: "BD or commissioned print/issue supplier and waste route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Print/mail evidence, measured weight or substantiated density, matching waste receipt"
+    - protocol_id: cp_energy
+      process_id: "op_support"
+      flow_role: "Physical electricity load and supply reconciliation"
+      record_type: "Metering register, interval readings and host demonstration use record"
+      raw_fields: "Meter and site, grid import, PV generation and self-use and export, timestamp and coincident loads, shared groups, site baseline and increment, coverage boundaries"
+      collection_method: "Obtain attributable readings from facilities or site support. Reconcile imported, self-consumed and exported supply to measured loads and isolate documented incremental demonstration use from base operation and any independent acceptance testing."
+      unit: "kWh"
+      frequency: "Per interval, visit or relevant billing/meter period"
+      temporal_coverage: "Decision-gate and associated shared intervals"
+      site_scope: "BD offices, metered landlord premises or specific case-host demonstration"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Sub-meter, facility split and actor coverage, the inspection request and incremental-load evidence"
+    - protocol_id: cp_route
+      process_id: "op_support"
+      flow_role: "Duty travel, charger power, petrol and mobile emissions"
+      record_type: "Route and visit logs, fuel and charge ledger and meter map"
+      raw_fields: "Actual vehicle, leg distance and associated visits, riders, route, return or repeat travel, fuel L or grid charge kWh, charging meter and source, supplier coverage and compatible exhaust factor"
+      collection_method: "Match completed inspection attendance and any aborted dispatch to dated route legs and transport records. Reconcile meters, trip fuel/charge, directly measured or evidenced loss and all co-users before taking the qualifying case share. Capture a distinct purchased transport route only if the authority does not separately model the same fuel and vehicle stage."
+      unit: "vehicle-km, passenger-km, L, kWh, kg"
+      frequency: "Every qualifying or shared dispatch leg and fuel/charge period"
+      temporal_coverage: "Actual covered trips and meter/fleet accounting intervals"
+      site_scope: "BD fleet, case visit path and any actually shared charger or supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Trip and visit linkage, energy and emission conversion trace, across-department charger reconciliation"
+    - protocol_id: cp_host
+      process_id: "op_support"
+      flow_role: "Case workflow compute and storage"
+      record_type: "Service-owner work logs, telemetry and stage attestation"
+      raw_fields: "Workload keyed to case or queue, vCPU-hours, storage GB-hours, facilities and region, site/network or hardware and cooling scope, idle and shared workloads, cutoff and retention date"
+      collection_method: "Join actual ESH or observed workflow and release activity to measured provider workload. Isolate waiting-time storage and supervisory load during the service gate, and disclose the covered host and capital boundary. Exclude later access and retention."
+      unit: "vCPU·h, GB·h"
+      frequency: "Per workload and provider billing interval"
+      temporal_coverage: "Through first release and reconciled shared intervals"
+      site_scope: "BD systems, relevant provider and distinct delivery scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stage and geography attestation with matched case-workload ledger"
+    - protocol_id: cp_assets
+      process_id: "op_support"
+      flow_role: "Authority or provider equipment, vehicles, chargers, fit-out and end-of-life"
+      record_type: "Asset card, service and facility register, full-life driver and disposal records"
+      raw_fields: "Identified asset, stage inventory and use life, owned/occupied area, all users and forecast plus observed load, replacements and maintenance, staged treatment and measured retired mass"
+      collection_method: "Trace acquisition and lifespan to deployment and measured case use. Use vehicle lifetime distance, full-life device use time, charger all-user lifetime delivered charge or floor area-time drivers as appropriate. Reconcile non-case use, reserved or idle capacity and stage overlaps independently of operating loads."
+      unit: "item, vehicle-km, kWh, m², m²·h, kg"
+      frequency: "Per installation/service/retirement and period of utilization"
+      temporal_coverage: "Complete justified useful life and corresponding served workload"
+      site_scope: "Authority, case support and provider assets, distinct users and life stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset timestamps, records of full-life actuals and projections, treatment and supplier stage statement"
+  calculation_rules:
+    - id: permit_cohort
+      applies_to: "qualified outputs"
+      rule: "N = count of distinct first issued ordinary whole-block permits first made available within the completion cohort. Use one for each verified unique approval and initial issue lineage. If N = 0, report no licence intensity."
+      inputs:
+        - "BA13 case lineage"
+        - "original permit scope"
+        - "first availability and deduplication record"
+      output: "N in item"
+      source_ids:
+        - hk-buildings-cap123
+        - bd-ba12-ba13
+        - bd-op-case-2026-09
+    - id: period_pool
+      applies_to: "shared measured physical pools"
+      rule: "Allocate each compatible physical pool for its period by pool quantity × observed qualifying-case driver / complete user driver. Close each user balance including other authorizations, failed and open cases, genuine baseline and residual. Repeat over intervals touched by qualifying cases and transfer the linked shares to the chosen completion cohort. Segregate site generation, import, export and charger energy to maintain one physical ledger."
+      inputs:
+        - "Measured pool quantities"
+        - coverage
+        - "linked periods"
+        - "idle and other loads and physical drivers"
+      output: "Distinct exchange quantity attributed to the completion population"
+      source_ids:
+        - bd-environment-2025
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: case_work_bridge
+      applies_to: "cross-period case activity"
+      rule: "For every compatible physical quantity reconcile opening linked case work + current work = work transferred to eligible completions + closed non-producing or out-of-scope work + closing linked work. Keep unrelated resources and unexplained discrepancies separate. A repeat application adds work only, unless independently evidenced as a new distinct eligible first-issue case."
+      inputs:
+        - "Authority case status history"
+        - "stage records"
+        - "dated purchases/usage"
+        - "first-issue lineage"
+      output: "Physical quantities partitioned across case outcomes and periods"
+      source_ids:
+        - hk-buildings-cap123
+        - bd-app78-2026
+        - eu-pef-2021
+    - id: meter_and_stock_conversion
+      applies_to: "energy, media and fleet physical exchanges"
+      rule: "For conventional fleet use traced petrol volume by vehicle and leg or a compatible measured or evidenced actual fuel rate and distance. Apply the fuel- and vehicle-specific factor to attributable petrol for fossil CO₂. Reconcile charged vehicle energy and charging losses to metered input, then allocate all user and supplier load; avoid also charging electric traction energy as another import. Match media stock loss and consumption to measured or derived item mass, permit use, waste and inventory dispositions. Conversions follow exchange-specific units."
+      inputs:
+        - "Route/fuel/meter records and factor"
+        - "paper specifications"
+        - "stock receipts and waste manifest"
+      output: "L, kWh or kg depending on the exchange"
+      source_ids:
+        - bd-environment-2025
+        - eu-pef-2021
+    - id: capital_cover
+      applies_to: "lifetime allocation and unique staged coverage"
+      rule: "For each asset stage, apply relevant measured quantity or compatible profile × study cohort driven service / all-user total lifetime driven service. Compute stage-specific user use where asset replacement or stage switches change the service denominator. Disclose any prospective life, residual and maintenance or retirement stage coverage. Use the same documented asset share for a separately inventoried waste stage."
+      inputs:
+        - "Full-life observed and documented projected use"
+        - "asset stage datasets and waste records"
+      output: "Attributable item fractions, area, maintenance or treatment quantity"
+      source_ids:
+        - bd-environment-2025
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: normalize_atomic
+      applies_to: "individual non-overlapping inventory exchanges"
+      rule: "Quantity per reference flow = (dedicated case quantity + shared cohort quantity + relevant allocated asset stage quantity) / N for each exchange. Combine only compatible components of the same exchange. Declare the single reference output as one item. Balance matched intake and assessed dossiers as internal transfers."
+      inputs:
+        - "Completion-cohort work ledger"
+        - "disjoint physical and lifetime quantities"
+        - "valid output count"
+      output: "Atomic exchange units per first ordinary occupation permit"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+  data_quality_requirements:
+    - id: quality_actual_receipt
+      applies_to: "authority issue and exact permit scope"
+      requirement: "Use a linked original permit or authoritative authenticated record and contemporaneous delivery evidence when specifying the studied cohort. A monthly digest or site address alone cannot establish first availability, premises scope or an application route."
+      evidence: "Audit of BA13 lineage, issuer, original permit and first recipient availability"
+    - id: quality_site_and_liaison
+      applies_to: "actual authority work and independently produced prerequisites"
+      requirement: "Collect versioned plans and contemporaneous staff, consultation and visit records. Separate actual incremental site work and FSD or another authority’s independent activity, baseline building tests, commissioning and remedial construction. Record conditional earlier support and reinspection as observed evidence."
+      evidence: "Visit/liaison audit, issue file, authority and contractor role evidence and matched case dates"
+    - id: quality_allocation_and_supply
+      applies_to: "electricity, mobility, systems, consumables and capital"
+      requirement: "Retain actual technology, time, meter identity and geography. Reconcile co-users, split provider coverage and record all useful-life drivers, material stages and physical office/site boundaries. Do not use departmental energy, paper or per-staff intensities or statutory processing time as raw case inventory."
+      evidence: "Fuel, power, travel, supplier, site and asset ledger with matching stage records"
+    - id: quality_missing
+      applies_to: "conditional flow and factor gaps"
+      requirement: "Distinguish an evidenced unavailable pathway and zero measured consumption from missing evidence. Record unresolved flow identity and coverage gaps. Assess material uncertainties, including shared travel, chargers, capital life and ESH workload or case mix, and disclose effects and limitations."
+      evidence: "Data quality register, life assumptions and sensitivity and residual reconciliations"
+validation_rules:
+  - rule_id: validate_output
+    applies_to: "first ordinary whole-block permit"
+    rule: "Require a competent BD/BA actual ordinary issue and first availability, BA13 linked receipt, one eligible whole domestic block and one original permit. Reject table-based assumptions, multiple outputs for flats, mere passage of a statutory period, temporary or partial cases, and copies as a qualifying issued output."
+    source_ids:
+      - hk-buildings-cap123
+      - bd-ba12-ba13
+      - bd-op-case-2026-09
+  - rule_id: validate_path_and_cutoff
+    applies_to: "technical assessment and authorization path"
+    rule: "Confirm matched internal dossier handovers, required statutory evidence, actual OP inspections and rechecks, scope of each issued decision, first availability and applicable protocol version. Inspect separate FS 172, building-agent and other authorization stages. Disclose and prove any earlier substitution and separate physical activity exclusions."
+    source_ids:
+      - hk-buildings-cap123
+      - bd-new-building
+      - bd-app78-2026
+      - hk-fsd-approval
+  - rule_id: validate_inventory_balance
+    applies_to: "physical resources and matched coverage"
+    rule: "Check each row, direction, physical measure, coverage and dataset stage. Reconcile media stock and waste, vehicle/site fuel and electricity, solar and charge accounting, supplier/BD separation and direct emissions. Withhold results for material unsupported cases or inconsistent shared meter/asset denominators."
+    source_ids:
+      - bd-environment-2025
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: validate_full_cohort
+    applies_to: "attribution and useful life"
+    rule: "Verify zero qualifying output of excluded or pending branches, reuse of linked BA13 correction work exactly once, complete cross-period balances and full-life shares of user loads and stages. Require measured or documented driver bases for cross-office chargers, offices and shared site inspections. Report exclusions and incomplete shares."
+    source_ids:
+      - bd-app78-2026
+      - bd-environment-2025
+      - eu-pef-2021
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "secondary_dataset representing the authority’s regulatory administration from formal BA13 receipt through first documented availability of a distinct ordinary occupation permit for one newly built domestic block"
+  downstream_use: "Link one qualifying permit administration service in a downstream building or project LCA, or use the same service in a standalone study. Match the authority, BA13 route, domestic block scope and first documented availability gate."
+  allowed_use: "Verified BA13-to-first ordinary availability with separately identifiable public administrative work, measured resources and an independently confirmed complete domestic block"
+  excluded_use: "Other construction services, official or private completion tests as standalone products, building operation, inspection after first issue, all CPC 91133 and use of 28 Bonham Road document facts as environmental defaults"
+  required_metadata: "Authority, case and approved block, ordinance and actual workflow version, BA13 link and original ordinary permit, first availability and issue channel, actual consultation and site work, cohort, supplier and shared resource measures"
+  required_quality_disclosure: "Exclusions, conditional and historical evidence limits, missing flow links, shared stage and life coverage, reconciliation and uncertainty"
+  update_trigger: "Changes in governing law, BA13/temporary route, inspections or authority delivery, or materially new site, IT, travel or other allocation evidence"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 490–492. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "CPC 91133 explicitly covers public building standards administration and issuing occupation certificates. Neighboring administrative subclass and construction scope distinctions."
+  - id: "hk-buildings-cap123"
+    type: "official_guidance"
+    reference: "Hong Kong Department of Justice, Buildings Ordinance (Cap. 123), 1 March 2026 English chapter XML, §21(2), (4), (6)–(8). Official chapter locator https://www.elegislation.gov.hk/hk/cap123 Bulk archive https://resource.data.one.gov.hk/doj/data/hkel_c_leg_cap_1_cap_300_en.zip (ZIP SHA-256 c58bd196a222e02656bef36686e4bf01a5124ebf94633b2f1a50fda4ff5e7d48). Unchanged member cap_123_en_c\\cap_123_20260301000000_en_c.xml (member SHA-256 f5f297444f92b43adfaba3accb159e954ea68a230765dc015dd82a831229272b)."
+    used_for: "Ordinary occupation permit and separately issued temporary permit, possible deemed grant, applicable statutory requirements and distinct issuing powers. The chapter locator identifies the law, and the cited original member is separately extracted from the distribution."
+  - id: "bd-new-building"
+    type: "official_guidance"
+    reference: "Buildings Department, New building works, Completion of building works. https://www.bd.gov.hk/en/building-works/new-building-works/index.html"
+    used_for: "BD control of private building development, completion certification, inspection, document review and official permit issue."
+  - id: "bd-ba12-ba13"
+    type: "official_guidance"
+    reference: "Buildings Department official forms for new building works, BA12 and BA13, 01/2021 form entries. https://www.bd.gov.hk/en/resources/forms/form_nbw.html"
+    used_for: "Form BA13 applies for an ordinary permit for the new building. Form BA12 applies for a temporary permit and may cover whole or part. Application route is not evidence of the actual issue channel."
+  - id: "bd-app78-2026"
+    type: "official_guidance"
+    reference: "Buildings Department, PNAP APP-78, Occupation of New Buildings under Section 21 of the Buildings Ordinance, November 2026 revision, §§2–9 and 11–14, PDF pp. 1–3. https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP078.pdf"
+    used_for: "Formal BA13, advance documents and electronic filing, joint OP inspection, evidence closure, repeat applications and earlier comprehensive inspection conditions. This revision cannot prove historic case operations."
+  - id: "bd-op-case-2026-09"
+    type: "official_guidance"
+    reference: "Buildings Department Monthly Digest, September 2026, Table 5.6, PDF p. 27 (printed p. 23), HK45/2026/OP, 28 Bonham Road. https://www.bd.gov.hk/doc/en/whats-new/monthly-digests/Md202609e.pdf"
+    used_for: "One issued OP identifier for one completed domestic apartment block. The table has no original permit, first issue delivery audit or case resource inventory."
+  - id: "hk-fsd-approval"
+    type: "official_guidance"
+    reference: "Fire Services Department, One-stop Coordination Office for New Fire Protection Facilities Acceptance, Application for Acceptance Inspection of Fire Service Installation and Equipment and FS 172. https://www.hkfsd.gov.hk/eng/fire_protection/offa/"
+    used_for: "Separately supplied FSD acceptance inspection and FS 172, with receipt, validation or liaison by BD modeled only where part of the eligible OP decision."
+  - id: "bd-environment-2025"
+    type: "official_guidance"
+    reference: "Buildings Department Environmental Report 2025, printed pp. 17–18, 21–25 and 27. https://www.bd.gov.hk/doc/en/resources/codes-and-references/notices-and-reports/env_reports/EnvironmentalReport2025e.pdf"
+    used_for: "Department office energy, self-consumed solar power, public-service fleet, chargers shared across building users, hosted/cloud and site device activities, consumables and waste. Department values are not per-permit ranges or technology defaults."
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279, corrected Annex I, §§3.2.1, 4.4.3–4.4.4 and 4.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Functional and reference units, transport and capital relevance and causal attribution. Retain local physical data."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "ITU-T Recommendation L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Hosted platforms and network/server allocation, provider boundary and prevention of stage double counting. No service quantity defaults."
+  - id: "epa-ghg-hub-2024"
+    type: "method_factor"
+    reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
+    used_for: "Table 2 illustrates direct mobile CO₂ per fuel unit, and Tables 3–5 distinguish other combustion gases. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
+  - id: "ipcc-energy-2006"
+    type: "method_factor"
+    reference: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Table 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)"
+    used_for: "CO₂ factor uncertainty for matched fuel and combustion categories on a net calorific value basis."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:9b11903ac216972a2106994fb98a74d3c6f10ca468373e49ef605a32df7f5e26"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7155"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7155
+          line: 59
+          column: 1
+        end:
+          offset: 12006
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | BD’s first official receipt of a formal BA13 application in an identifiable new domestic single-block case lineage. Link earlier submitted evidence consumed by the formal review. |\n| starting_condition_role | Starts attributable BA13 case activity. Trace supporting information previously lodged so that authority review within the gate is counted once. |\n| product_classification_scope | Public administration of building standards through issuing an occupation certificate is expressly within CPC 3.0 91133. Housing programme administration (91123), fuel administration (91132) and physical construction are distinct scopes. |\n| recursive_input_rule | Trace BA13 and plan evidence through BD intake, statutory check, inspection closeout and approval without building a second market supply for internal records. Cover directly attributable commissioned authority work by either a compatible provider dataset or underlying quantities with disjoint stages. |\n| upstream_dataset_requirement | Model demand-side office electricity, charge and fuel, transport, intake and inspection devices, hosting, media, treatment, relevant manufacture and maintenance on compatible upstream boundaries. Prerequisite information and independent authority outputs need explicit coverage so no underlying work is duplicated. |\n| disclosure | Document statutory permission, edition and observed workflow, block/cohort, BA13 lineage and evidence reuse, applicable consultation and site activity, eligible decision scopes and first release, office and provider boundaries, residuals and all shared or lifetime drivers. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| statutory_dependencies | BA13 review and statutory coordination | Include BD review of completion certificates, approved and record plans and case-specific schedules, and qualified verification of applicable statutory prerequisites, communications and decision readiness. Record the Fire Services Certificate FS 172 when applicable. Independently issued FS 172 and its underlying Fire Services Department inspections and tests are a separate service. Include BD review and shared liaison only once. Independently supplied private completion certification, compliance testing and unrelated permits remain outside the regulator’s service. Document BD’s review of applicable water connections or access, lift installation/protection or geotechnical evidence separately where section 21(6) and the issued scope call for them. The actual building supply or installation and the separately issued authority certificate remain outside. | hk-buildings-cap123, bd-new-building, bd-app78-2026, hk-fsd-approval |\n| field_work | actual permit inspection, reinspection and support | Include actual BD-directed scheduling, regulator travel, examination of completed work, site audit measurements, recorded deficiencies, review of documentary or photographic closure and reinspection as needed. Include only evidenced incremental site access or demonstration requested for the statutory visit, with separately measured electricity, materials or other physical exchanges. Exclude contractor defect rectification and remediation, general commissioning, construction plant or electricity, erection or removal of scaffolds, and delivery of the physical development. | bd-new-building, bd-app78-2026, eu-pef-2021 |\n| pre_gate_evidence | advance submissions and optional comprehensive inspection | Use the BA13 receipt as the gate. Include regulator review after receipt of relevant advance material, including records from any critical-stage comprehensive inspection. Earlier plan approvals, construction oversight and facilitation are outside the ordinary gate. Where an earlier regulator task is demonstrably a substituted portion of this same distinct OP assessment and its physical activity is separable, attribute it once as prior-stage decision support and disclose its date, evidence, allocation and impact. Otherwise record the earlier evidence as a dependency only. | bd-app78-2026, eu-pef-2021 |\n| release_and_support | approval, first delivery and supporting systems | Include permit decision authorization, immediate registry entry required for issue, first authenticated transmission or access, first dispatch or collection handling, and linked case-working provider supply. Separate permit application from actual delivery channel. Stop at first authorized availability. Keep later public records lookup, certified copies, retention after release, tenant handover, and authority enforcement outside. Treat shared agency and site loads with distinct user and producer boundaries. | hk-buildings-cap123, bd-ba12-ba13, bd-app78-2026, bd-environment-2025, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 296
+              line: 8
+              column: 1
+            end:
+              offset: 378
+              line: 8
+              column: 83
+          text: "# First ordinary occupation permit for a new domestic apartment block in Hong Kong"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7155
+              line: 59
+              column: 1
+            end:
+              offset: 7176
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_42664"
+      family: "allocation"
+      span:
+        start:
+          offset: 42664
+          line: 581
+          column: 1
+        end:
+          offset: 45729
+          line: 590
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| separate_authorizations | direct work and true separate regulatory outputs | Directly assign BD staff, specific provider and incremental host work to assessed case activities. Separate ordinary permits, TOP, independent FSD and utility certification and other authorizations, including where the same staff or visit works for several offices or scopes. Use evidenced review time, itemized tests or separately metered use for genuinely common work. If an appreciable joint scope cannot be partitioned physically, withhold the study result and disclose the omitted or mixed activities. | hk-buildings-cap123, bd-app78-2026, hk-fsd-approval, eu-pef-2021 |\n| case_attempts_and_non_outputs | refusals, stopped inspections, linked re-application and open cases | Count zero output for pending, withdrawn, cancelled, expired or finally refused cases and for permit deeming without actual issue. Retain their separately attributable work and shares in each all-user denominator. After refusal, determine from authority records whether correction or any fresh BA13 continues the same first ordinary permit lineage. If it does, carry the linked eligible work to first issue. An independent altered scope or final refusal with no continuation receives no issue share. Reconcile abortive scheduling, failed visits, repeat inspections and each transition once across periods. | hk-buildings-cap123, bd-app78-2026, eu-pef-2021 |\n| operating_driver_partition | common BD and site operations | Use disaggregated and measured load first. Shared review and support use actual active task time where comparable. Shared visit legs use measured or recorded distances, occupant or served-stop weights and actual route purposes, including return and failed visits. For the common charging supply reconcile all departments’ delivered charge, upstream metering and losses before apportioning to eligible cases. Partition shared office base and active loads using served area/occupancy time and measured workload, and shared digital services with observed compute or capacity-time, network throughput or equivalent causal load. Retain idle and unassigned shares and avoid assigning them twice. | bd-environment-2025, eu-pef-2021, itu-l1410-2024 |\n| lifetime_driver_partition | full asset service life and stage coverage | For each materially relevant vehicle, charger, tablet, computing, building-fit-out or other asset, take the case users’ fraction of all users’ physical service across its entire justified life. Use the applicable lifetime distance, charger metered throughput, effective service time or occupied area-time. Include all case and non-case work, predictive future life if evidenced, and reserved/idle capacity as applicable. Model manufacture, replacements, maintenance and retirement with allocated stage inventories, avoiding duplicates with direct energy, provider services and overlapping treatment. | bd-environment-2025, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 296
+              line: 8
+              column: 1
+            end:
+              offset: 378
+              line: 8
+              column: 83
+          text: "# First ordinary occupation permit for a new domestic apartment block in Hong Kong"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 42664
+              line: 581
+              column: 1
+            end:
+              offset: 42704
+              line: 581
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_59184"
+      family: "validation"
+      span:
+        start:
+          offset: 59184
+          line: 625
+          column: 1
+        end:
+          offset: 61113
+          line: 634
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_output | first ordinary whole-block permit | Require a competent BD/BA actual ordinary issue and first availability, BA13 linked receipt, one eligible whole domestic block and one original permit. Reject table-based assumptions, multiple outputs for flats, mere passage of a statutory period, temporary or partial cases, and copies as a qualifying issued output. | hk-buildings-cap123, bd-ba12-ba13, bd-op-case-2026-09 |\n| validate_path_and_cutoff | technical assessment and authorization path | Confirm matched internal dossier handovers, required statutory evidence, actual OP inspections and rechecks, scope of each issued decision, first availability and applicable protocol version. Inspect separate FS 172, building-agent and other authorization stages. Disclose and prove any earlier substitution and separate physical activity exclusions. | hk-buildings-cap123, bd-new-building, bd-app78-2026, hk-fsd-approval |\n| validate_inventory_balance | physical resources and matched coverage | Check each row, direction, physical measure, coverage and dataset stage. Reconcile media stock and waste, vehicle/site fuel and electricity, solar and charge accounting, supplier/BD separation and direct emissions. Withhold results for material unsupported cases or inconsistent shared meter/asset denominators. | bd-environment-2025, eu-pef-2021, itu-l1410-2024 |\n| validate_full_cohort | attribution and useful life | Verify zero qualifying output of excluded or pending branches, reuse of linked BA13 correction work exactly once, complete cross-period balances and full-life shares of user loads and stages. Require measured or documented driver bases for cross-office chargers, offices and shared site inspections. Report exclusions and incomplete shares. | bd-app78-2026, bd-environment-2025, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 296
+              line: 8
+              column: 1
+            end:
+              offset: 378
+              line: 8
+              column: 83
+          text: "# First ordinary occupation permit for a new domestic apartment block in Hong Kong"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 59184
+              line: 625
+              column: 1
+            end:
+              offset: 59206
+              line: 625
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "statutory_dependencies"
+      identity_kind: "explicit"
+      unit_id: "normative_7155"
+      source_span:
+        start:
+          offset: 8940
+          line: 74
+          column: 1
+        end:
+          offset: 9943
+          line: 74
+          column: 1004
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "field_work"
+      identity_kind: "explicit"
+      unit_id: "normative_7155"
+      source_span:
+        start:
+          offset: 9944
+          line: 75
+          column: 1
+        end:
+          offset: 10636
+          line: 75
+          column: 693
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "pre_gate_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_7155"
+      source_span:
+        start:
+          offset: 10637
+          line: 76
+          column: 1
+        end:
+          offset: 11327
+          line: 76
+          column: 691
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "release_and_support"
+      identity_kind: "explicit"
+      unit_id: "normative_7155"
+      source_span:
+        start:
+          offset: 11328
+          line: 77
+          column: 1
+        end:
+          offset: 12004
+          line: 77
+          column: 677
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_authorizations"
+      identity_kind: "explicit"
+      unit_id: "normative_42664"
+      source_span:
+        start:
+          offset: 42777
+          line: 585
+          column: 1
+        end:
+          offset: 43431
+          line: 585
+          column: 655
+    - pointer: "/allocation_rules/1"
+      rule_id: "case_attempts_and_non_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_42664"
+      source_span:
+        start:
+          offset: 43432
+          line: 586
+          column: 1
+        end:
+          offset: 44193
+          line: 586
+          column: 762
+    - pointer: "/allocation_rules/2"
+      rule_id: "operating_driver_partition"
+      identity_kind: "explicit"
+      unit_id: "normative_42664"
+      source_span:
+        start:
+          offset: 44194
+          line: 587
+          column: 1
+        end:
+          offset: 44999
+          line: 587
+          column: 806
+    - pointer: "/allocation_rules/3"
+      rule_id: "lifetime_driver_partition"
+      identity_kind: "explicit"
+      unit_id: "normative_42664"
+      source_span:
+        start:
+          offset: 45000
+          line: 588
+          column: 1
+        end:
+          offset: 45727
+          line: 588
+          column: 728
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_59184"
+      source_span:
+        start:
+          offset: 59279
+          line: 629
+          column: 1
+        end:
+          offset: 59710
+          line: 629
+          column: 432
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_path_and_cutoff"
+      identity_kind: "explicit"
+      unit_id: "normative_59184"
+      source_span:
+        start:
+          offset: 59711
+          line: 630
+          column: 1
+        end:
+          offset: 60209
+          line: 630
+          column: 499
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_59184"
+      source_span:
+        start:
+          offset: 60210
+          line: 631
+          column: 1
+        end:
+          offset: 60647
+          line: 631
+          column: 438
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_full_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_59184"
+      source_span:
+        start:
+          offset: 60648
+          line: 632
+          column: 1
+        end:
+          offset: 61111
+          line: 632
+          column: 464
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7155"
+      source_span:
+        start:
+          offset: 7155
+          line: 59
+          column: 1
+        end:
+          offset: 7176
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7155"
+      source_span:
+        start:
+          offset: 7204
+          line: 63
+          column: 1
+        end:
+          offset: 8867
+          line: 70
+          column: 291
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_42664"
+      source_span:
+        start:
+          offset: 42664
+          line: 581
+          column: 1
+        end:
+          offset: 42704
+          line: 581
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_59184"
+      source_span:
+        start:
+          offset: 59184
+          line: 625
+          column: 1
+        end:
+          offset: 59206
+          line: 625
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:9b11903ac216972a2106994fb98a74d3c6f10ca468373e49ef605a32df7f5e26"
+  generated_content_sha256: "sha256:9ecf79374deed920810583aba65cd68063321bd93461218edd4b2d5730af8d98"

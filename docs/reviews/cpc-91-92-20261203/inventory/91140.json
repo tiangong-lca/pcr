@@ -1,0 +1,386 @@
+{
+  "code": "91140",
+  "files": {
+    "manifest.yaml": "c8653e6fc44a793f45a7aaced360bfafb7cc3084b5c825742a002757f40fa8c2",
+    "pcr.en-US.md": "83c8176d1b0963d24074ffac3c48e8e7f19117879a764b50cb163287bbc5de05",
+    "pcr.zh-CN.md": "90ae554c4c07e8ad5bc7909749a735050b2cb9fa2430647b89b10d3d3e78db83",
+    "structured.yaml": "0be2620d7c5b35eef792ce19c6e772909af407b6f8dfce26af5f78c338afe29e"
+  },
+  "exchanges": [
+    {
+      "process": "grant_intake",
+      "row": "track_i_intake_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_intake",
+      "baseline_name": "Linked Track I intake decision record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Linked Track I intake decision record",
+      "verify_with": "linked applicant docket"
+    },
+    {
+      "process": "programme_review",
+      "row": "review_intake_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_intake",
+      "baseline_name": "Linked Track I intake decision record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Linked Track I intake decision record",
+      "verify_with": "linked applicant docket"
+    },
+    {
+      "process": "programme_review",
+      "row": "commissioned_case_review",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_review",
+      "baseline_name": "Commissioned Track I case assessment report",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Commissioned Track I case assessment report",
+      "verify_with": "decision docket, staffing and supplier task records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain the procurement statement of work and acceptance ledger for distinct commissioned assessment reports actually used for the cohort, excluding internal review, repeated report versions and the supplier inventory already included. Use accepted reports per unique first issue. The program evidence establishes use of review, not a contract cap or report-count distribution."
+      }
+    },
+    {
+      "process": "programme_review",
+      "row": "linked_award_dossier",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_review",
+      "baseline_name": "Linked Track I award decision dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Linked Track I award decision dossier",
+      "verify_with": "decision docket, staffing and supplier task records"
+    },
+    {
+      "process": "initial_issuance",
+      "row": "issue_dossier_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_review",
+      "baseline_name": "Linked Track I award decision dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Linked Track I award decision dossier",
+      "verify_with": "decision docket, staffing and supplier task records"
+    },
+    {
+      "process": "initial_issuance",
+      "row": "office_copy_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_dispatch",
+      "baseline_name": "Uncoated office copy paper",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Apply where activity records actually show this paper is used in preparing and issuing the signed instrument. Record measured consumption, including spoiled sheets, no later than the issue gate. Link this mass flow only for actual uncoated copy stock procured for the case. Check the supplier paper grade and use the plant production boundary. Include delivery separately when outside the linked dataset.",
+      "quantity": {
+        "previous_warning": false,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Provisional stock-class estimate from declared formats and assumed ordinary grammage. It does not characterize print volume, document length, or the modelled case.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.004223",
+            "upper": "0.006237",
+            "unit": "kg/sheet",
+            "basis": "Per blank A4 or US Letter office sheet, assuming ordinary copy stock of 70–100 g/m² and using sheet area times grammage divided by 1,000. Verify actual area and stock grammage or weigh sheets. Count physical sheets regardless of printed sides.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "initial_issuance",
+      "row": "official_letter_dispatch",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_dispatch",
+      "baseline_name": "Letter postal delivery service",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Letter postal delivery service",
+      "verify_with": "printer job log, material specification and dispatch manifest"
+    },
+    {
+      "process": "initial_issuance",
+      "row": "first_issued_grant",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_issue",
+      "baseline_name": "First officially issued EPA Track I project Grant Agreement",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "First officially issued EPA Track I project Grant Agreement",
+      "verify_with": "signed instrument and official issue record",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Reference product count is exactly one documented distinct first completed event per reference flow. Verify issuing evidence, unique original lineage and the positive cohort denominator. An upper/lower range is inapplicable because the output is fixed by definition and the validator requires distinct bounds."
+      }
+    },
+    {
+      "process": "administrative_support",
+      "row": "office_grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_premises",
+      "baseline_name": "Office grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Office grid electricity",
+      "verify_with": "utility meter, occupancy or access records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Allocation integrity only for case-support tenancy grid kWh reconciled to the office meter. The admissible ratio follows from a verified matched residual and a matched complete causal driver across users. The residual and case share cannot be inferred from throughput or an annual aggregate.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide the allocated shared case-support tenancy grid kWh reconciled to the office meter by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "administrative_support",
+      "row": "office_tap_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_premises",
+      "baseline_name": "Potable tap water",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable tap water",
+      "verify_with": "utility meter, occupancy or access records",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Allocation integrity only for potable water volume within the grant office tenancy meter and actual occupancy period. The admissible ratio follows from a verified matched residual and a matched complete causal driver across users. The residual and case share cannot be inferred from throughput or an annual aggregate.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m³/m³",
+            "basis": "Divide the allocated shared potable water volume within the grant office tenancy meter and actual occupancy period by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "administrative_support",
+      "row": "data_centre_grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_digital",
+      "baseline_name": "Data centre grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Data centre grid electricity",
+      "verify_with": "hosting meter and resource-usage records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Allocation integrity only for provider electricity kWh after separating electricity already included in an external hosting bundle. The admissible ratio follows from a verified matched residual and a matched complete causal driver across users. The residual and case share cannot be inferred from throughput or an annual aggregate.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide the allocated shared provider electricity kWh after separating electricity already included in an external hosting bundle by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "itu-l1410-2024",
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "administrative_support",
+      "row": "administrative_packet_data",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data volume / GB",
+      "collection": "cp_network",
+      "baseline_name": "Packet data transmission service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Packet data transmission service",
+      "verify_with": "network counter or provider usage record"
+    },
+    {
+      "process": "administrative_support",
+      "row": "office_notebook_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Notebook computer",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Notebook computer",
+      "verify_with": "asset register and service-use evidence",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Bound applies to one verified asset-stage quantity. Different devices and nonoverlapping stages can contribute beyond one unit per service. Use physical lifetime, not annual or cohort-only use.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/item",
+            "basis": "Attributed items per verified grant-office notebook for this separate stage. Use actual cohort device-service hours divided by positive, compatible full-life all-user device-service hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021",
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "administrative_support",
+      "row": "office_building_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m2",
+      "collection": "cp_assets",
+      "baseline_name": "Office building",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Office building",
+      "verify_with": "asset register and service-use evidence"
+    },
+    {
+      "process": "administrative_support",
+      "row": "hosting_server_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Rack-mounted compute server",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Rack-mounted compute server",
+      "verify_with": "asset register and service-use evidence"
+    },
+    {
+      "process": "administrative_support",
+      "row": "office_paper_waste",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_waste",
+      "baseline_name": "Segregated waste office paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Segregated waste office paper",
+      "verify_with": "actual waste docket or weighing records",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Checks the measured dry paper substrate mass sent to this exchange’s treatment route against the positive independently reconciled dry mass of matching issued paper in the same stream, lot and period. Zero is route-specific and requires reconciled disposition evidence. Record alternate routes separately. Use gross treatment mass as the actual exchange where appropriate and skip the comparison if the dry substrates cannot be reconciled.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Divide the measured mass in kg of actual award dispatch and office paper discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

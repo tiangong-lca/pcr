@@ -1,10 +1,1980 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "92320"
-  title: "Lower secondary education services, technical and vocational"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.education-services.lower-secondary-education-services-technical-and-vocational"
+  classification_refs: "CPC 3.0 92320, narrower Portuguese CEF Tipo 2 bakery and pastry route"
+  covered_products: "Formal Portuguese CEF Tipo 2 lower secondary vocational education in bakery and pastry, with supervised school workshop, approved workplace training and final assessment"
+  excluded_products: "General school cookery, upper secondary vocational baking, adult training, independent assessment or commercial food production"
+  representative_product: "Delivered full bakery and pastry CEF Tipo 2 training pathway for one learner"
+  production_route: "School theory and workshop sessions, supervised workplace training and practical assessment integrated under one provider"
+  market_state: "Delivered formal education service, including public provision"
+functional_unit:
+  what: "Delivery of the declared CEF Tipo 2 bakery and pastry programme, including its school, supervised host and assessment components"
+  how_much: "One complete verified pathway delivered to one learner in a named cohort"
+  how_well: "Demonstrate the approved sociocultural, scientific, technological and practical training components, workplace supervision and applicable final assessment. Record marks and awards independently of counting delivery."
+  how_long_or_cycle: "The complete approved Tipo 2 course cycle across its academic years and credited placement, from attributable preparation through the final assessment and closure of the cohort's resource accounts. Record calendar dates, breaks, shared baseline operations and verified extensions."
+  reference_flow_link: "delivered_cef_pathway"
+system_boundary:
+  rules:
+    - rule_id: bound_curricular_delivery
+      applies_to: "School and vocational programme"
+      rule: "Cover sociocultural and scientific education, technology and occupational practice, learning resources, programme preparation and the practical examination. Track the practical assessment as a dated event. Assign its workshop resource use to the same batch and meter records as other practice, irrespective of who marks it."
+      source_ids:
+        - un-cpc3-2025
+        - pt-cef-framework
+        - valongo-assessment
+    - rule_id: bound_host_training
+      applies_to: "Credited workplace placements"
+      rule: "Include resource use of training documented in each current placement agreement, individual task plan and supervisor record. Include school planning, supervision and arranged journeys and attributable host workbench, hygiene, material, machinery and utilities. Separate independent production and training-only use at the host. Assign mixed batches following the allocation rules."
+      source_ids:
+        - pt-cef-framework
+        - valongo-provider
+        - eu-pef-2021
+    - rule_id: bound_batch_service
+      applies_to: "Workshop and assessment batches"
+      rule: "Include storage, weighing, mixing, proofing, oven preheat, partial-load baking and holding, extraction, cooling or chilling, cleaning and downstream treatment where applicable. Record shared workshop ventilation, hygiene power and water, and chilled storage across occupied and empty periods. Track reusable stock and transfer containers, food fractions and the final custody route."
+      source_ids:
+        - valongo-assessment
+        - bakery-lca-food
+        - bakery-lca-italy
+    - rule_id: bound_sites_and_assets
+      applies_to: "Shared school and host support"
+      rule: "Attribute classrooms, workshop, host equipment and relevant building and kitchen assets including repairs, refurbishment, replacements and end of life. Include actual cohort preparation, seasonal closure, standby and downtime loads and support relevant to delivery. Keep unrelated co-located education, routine household commuting, and host-only services outside the programme share."
+      source_ids:
+        - pt-cef-framework
+        - valongo-provider
+        - eu-pef-2021
+    - rule_id: bound_food_destinations
+      applies_to: "Food and wash streams"
+      rule: "Record actual internal sensory assessment or tasting, safe retention or rework, independent use, sales, donations and treatment, distinguished by food identity and origin. Trace washing water, screened solids and grease to the actual sewer, pretreatment, recovery or disposal routes. Keep retained and reused product as a tracked internal transfer until it crosses the study boundary."
+      source_ids:
+        - bakery-lca-food
+        - bakery-lca-italy
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Provider has an authorized Tipo 2 bakery/pastry cohort, its applicable curriculum and timetable, workshop capacity, and planned credited workplace training."
+  starting_condition_role: "Collect cohort preparation, materials and services, school delivery, approved placement, assessment and attributable closure through verified receiving routes."
+  product_classification_scope: "Formal lower secondary vocational training delivered as one approved bakery/pastry programme, including the occupational and general components and credited workplace practice."
+  recursive_input_rule: "If the host supplies a verified training service inventory, use that attributed inventory once or disaggregate it into actual exchanges. Check that purchased preparation, ingredient supply, plant service and downstream disposal are each counted once. The programme provider counts the final learner output."
+  upstream_dataset_requirement: "Match electricity, fuels, ingredients, packaging, equipment, building materials and treatment to actual route, material and physical unit. Document compatible supplier datasets and included freight, infrastructure and waste treatment."
+  disclosure: "Report timetable and delivery coverage by phase, sites and host activities, batch conditions, metering and idle loads, ingredient and food custody, fitness and destinations, major assets, scope exclusions and material unresolved exchanges."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered bakery and pastry CEF Tipo 2 training pathway"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Portugal CEF Tipo 2 and ISCED-P 254"
+    - "authorized qualification and curriculum edition"
+    - "provider and teaching sites and workplace hosts"
+    - "cohort identity and actual and approved cycle"
+    - "participation by school and workshop and host component"
+    - "assessment and accommodation scope"
+    - "complete delivery counts and cohort reconciliation"
+    - "school and host utilities and equipment scope"
+    - "food destinations and commercial overlap"
+    - "asset-life assumptions and material data gaps."
+reference_flows:
+  []
+measurement_rules:
+  - id: count_delivered_pathways
+    applies_to: "Reference delivery"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "D is the number of distinct learner pathways with verified delivery in every required component and documented participation in the final assessment. Use attendance, training and placement records, assessment occurrence, and the approved rules for absences, makeups and accommodations. Count a delivered pathway once even if the learner does not pass."
+  - id: disjoint_episodes
+    applies_to: "School, workshop and host participation"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Record nonoverlapping learner presence for each actual event. Separate attended time, scheduled but cancelled time and coach or worker time. Link transfers, repeat events and deferrals to the original delivery without duplicating hours or learner pathways. Use actual times in the placement agreement and evidence of delivery whenever schedules differ."
+  - id: physical_amounts
+    applies_to: "Individual resource and output exchanges"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Observed physical unit"
+    rule: "Use kg for ingredients and solid outputs, m3 for metered water and effluent, kWh for measured electricity, and the documented physical billing unit or measured quantity for actual fuel. Log usable volume, temperature and hold time as drivers where applicable. Reconcile stock changes and moisture loss separately from waste and use documented net masses. Normalize physical exchanges with the verified D for the same complete cycle."
+process_map:
+  - id: cef_teaching
+    name: "School curriculum, supervision and practical assessment"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Deliver the approved curriculum and reconcile individual delivery through the assessed cohort."
+    quantitative_reference: "1 item"
+  - id: school_batches
+    name: "School bakery and pastry practice"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Record actual teaching and assessment batches, ingredients, process utilities and food pathways."
+    quantitative_reference: "Per reference flow"
+  - id: workshop_hygiene
+    name: "Workshop cleaning and residue management"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Record cleaning inputs and verify water, food residue and waste destinations."
+    quantitative_reference: "Per reference flow"
+  - id: host_practice
+    name: "Approved workplace practice"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Attribute credited supervision and the host's training-related ingredients, equipment, hygiene and utilities."
+    quantitative_reference: "Per reference flow"
+  - id: site_service
+    name: "Shared school and workshop operation"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Attribute common site operation, distinct from dedicated logged workshop loads."
+    quantitative_reference: "Per reference flow"
+  - id: durable_assets
+    name: "School and host building and equipment service"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Count relevant infrastructure, equipment service life and documented exit."
+    quantitative_reference: "Per reference flow"
+  - id: managed_journeys
+    name: "Provider-arranged placement and supervision travel"
+    inclusion: "conditional"
+    inclusion_condition: "The provider or host arranges trips attributable to the placement or curriculum."
+    role: "Track purchased service or physical transport operation."
+    quantitative_reference: "Per reference flow"
+process_inventory:
+  - id: cef_teaching
+    label: "School curriculum, supervision and practical assessment"
+    inputs:
+      product:
+        - row_id: cef_printed_paper
+          role: "Uncoated office copy paper"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Count sheets issued for lessons, placement records and practical assessment and convert using measured or specified sheet mass. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_teaching
+              source_ids:
+                - pt-cef-framework
+                - valongo-assessment
+            ranges: []
+        - row_id: cef_recipe_book
+          role: "Printed paper recipe workbook"
+          name: "Printed paper recipe workbook"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reconcile cohort-issued workbooks with reusable stock and avoid overlap with copied pages."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_teaching
+              source_ids:
+                - valongo-assessment
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_cef_pathway
+          role: "Delivered bakery and pastry CEF Tipo 2 training pathway"
+          name: "Delivered bakery and pastry CEF Tipo 2 training pathway"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count a complete learner pathway only after reconciling school, workshop, placement and assessment records."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - pt-cef-level
+                - pt-cef-framework
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: school_batches
+    label: "School bakery and pastry practice"
+    inputs:
+      product:
+        - row_id: workshop_wheat_flour
+          role: "Wheat flour"
+          name: "Wheat flour"
+          flow_type: "product"
+          flow_ref:
+            uuid: "f87532de-91ec-4971-8cde-7cb05b236b0f"
+          property_unit: "Mass / kg"
+          description: "Record net wheat flour issued and used by batch, including measured flour used on benches. Use this flow for conventionally milled wheat flour at plant gate. Confirm the flour specification and add the unaccounted delivery leg to the actual workshop."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_batch
+              source_ids:
+                - valongo-assessment
+                - bakery-lca-italy
+            ranges: []
+        - row_id: workshop_fresh_yeast
+          role: "Fresh baker's yeast"
+          name: "Fresh baker's yeast"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this row for fresh yeast only when specified by the recipe and purchase record."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_batch
+              source_ids:
+                - valongo-assessment
+                - bakery-lca-italy
+            ranges: []
+        - row_id: workshop_salt
+          role: "Food-grade sodium chloride"
+          name: "Edible salt"
+          flow_type: "product"
+          flow_ref:
+            uuid: "ecd146c1-be6d-4521-bf71-9c0b7fdcc0ca"
+          property_unit: "Mass / kg"
+          description: "Count recipe salt separately as issued net mass. Use this plant-gate flow for edible solid sodium chloride of the confirmed supplier grade. Identify source, additives and delivery when they affect the study."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_batch
+              source_ids:
+                - valongo-assessment
+                - bakery-lca-italy
+            ranges: []
+        - row_id: workshop_sugar
+          role: "White granulated sugar"
+          name: "White granulated sugar"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the weighed refined sucrose in the relevant training recipes."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_batch
+              source_ids:
+                - valongo-assessment
+                - bakery-lca-italy
+            ranges: []
+        - row_id: workshop_eggs
+          role: "Shell chicken eggs"
+          name: "Shell chicken eggs"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use measured or recorded issued shell-egg mass and reconcile discarded shells separately if present."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_batch
+              source_ids:
+                - valongo-assessment
+            ranges: []
+        - row_id: workshop_butter
+          role: "Cow milk butter"
+          name: "Cow milk butter"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual batch records and distinguish butter from a vegetable fat formulation."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_batch
+              source_ids:
+                - valongo-assessment
+            ranges: []
+        - row_id: workshop_dough_water
+          role: "Potable water for dough preparation"
+          name: "Potable water for dough preparation"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Measure the potable water actually added to each training batch and match it to the weighed flour and actual recipe. Record added water used in each stage, water carried in preferments and other ingredients, and separately metered washing water. Use measured volume or convert measured water mass on its documented density basis."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_process_water
+              source_ids:
+                - bakery-lca-italy
+            ranges: []
+        - row_id: workshop_grid_power
+          role: "Grid electricity at the school workshop meter"
+          name: "Grid electricity at the school workshop meter"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Integrate actual appliance load for preheat, bake, proofing, chilling, extraction and standby at the tagged boundary."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_batch_energy
+              source_ids:
+                - bakery-lca-food
+                - bakery-lca-italy
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide subdivided school bakery grid draw by matched gross workshop grid meter before separately metered non-training draw is allocated elsewhere. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: workshop_ng
+          role: "Pipeline natural gas at the school workshop appliance"
+          name: "Natural gas, gaseous"
+          flow_type: "product"
+          flow_ref:
+            uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
+          property_unit: "Volume / m3"
+          description: "Use only where the event and appliance records show measured supplied pipeline gas. Retain the applicable billing conditions. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_fuel
+              source_ids:
+                - bakery-lca-italy
+            ranges: []
+        - row_id: school_bread_bag
+          role: "Kraft paper bread bag"
+          name: "Kraft paper bread bag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Report actual bag material and issued net mass where packaging is used. Record alternative materials as separate exchanges."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_batch
+              source_ids:
+                - bakery-lca-italy
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: school_external_bread
+          role: "Wheat bread transferred for independent use"
+          name: "Wheat bread transferred for independent use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Report verified wheat bread transfers beyond training with the actual acceptance, custody and allocation classification."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_food_destination
+              source_ids:
+                - eu-pef-2021
+                - bakery-lca-italy
+            ranges: []
+        - row_id: school_external_pastry
+          role: "Sweet wheat pastry transferred for independent use"
+          name: "Sweet wheat pastry transferred for independent use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Verify recipe identity, measured net mass, and whether the independent destination is a sale, donation or other documented use."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_food_destination
+              source_ids:
+                - eu-pef-2021
+                - bakery-lca-italy
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: workshop_hygiene
+    label: "Workshop cleaning and residue management"
+    inputs:
+      product:
+        - row_id: workshop_wash_water
+          role: "Tap water for workshop washing"
+          name: "Tap water for workshop washing"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Measure equipment and utensil wash and representative final rinse separately from formulation water where possible."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_process_water
+              source_ids:
+                - bakery-lca-food
+                - bakery-lca-italy
+            ranges: []
+        - row_id: workshop_dish_detergent
+          role: "Liquid dishwashing detergent"
+          name: "Liquid dishwashing detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Collect the dispensed formulation as supplied and keep concentration and additive accounting distinct."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hygiene
+              source_ids:
+                - bakery-lca-food
+                - bakery-lca-italy
+            ranges: []
+        - row_id: workshop_disinfectant
+          role: "Sodium hypochlorite solution"
+          name: "Sodium hypochlorite solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only if this formulation is used. Record its concentration and collect solution and dilution water without counting either twice."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hygiene
+              source_ids:
+                - valongo-assessment
+                - bakery-lca-food
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: school_wash_effluent
+          role: "Bakery wash wastewater to municipal sewer"
+          name: "Bakery wash wastewater to municipal sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Apply to sewered effluent only and retain evidence of pretreatment and the actual receiver."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_process_water
+              source_ids:
+                - bakery-lca-food
+                - bakery-lca-italy
+            ranges: []
+        - row_id: school_rejected_dough
+          role: "Discarded unbaked wheat dough"
+          name: "Discarded unbaked wheat dough"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record weighed discarded raw dough under the actual organic collection or disposal route, separate from rework."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_food_destination
+              source_ids:
+                - bakery-lca-italy
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "For each attributable school workshop training batch, divide weighed kg of rejected formed unbaked wheat dough by independently weighed gross kg of all formed unbaked wheat dough at the end of forming, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - bakery-lca-italy
+                  - eu-pef-2021
+        - row_id: school_rejected_bread
+          role: "Discarded baked wheat bread"
+          name: "Discarded baked wheat bread"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record baked bread rejected after training, assessment or expiry and verify its treatment destination."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_food_destination
+              source_ids:
+                - bakery-lca-italy
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "For each attributable school workshop training batch, divide weighed kg of rejected baked wheat bread by independently weighed gross kg of all baked wheat bread at the same cooling stage, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - bakery-lca-italy
+                  - eu-pef-2021
+        - row_id: school_rejected_pastry
+          role: "Discarded sweet wheat pastry"
+          name: "Discarded sweet wheat pastry"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record weighed discarded pastries separately from edible transfers or internal use."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_food_destination
+              source_ids:
+                - bakery-lca-italy
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "For each attributable school workshop training batch, divide weighed kg of rejected baked sweet wheat pastry by independently weighed gross kg of all baked sweet wheat pastry at the same cooling stage, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - bakery-lca-italy
+                  - eu-pef-2021
+        - row_id: school_trap_residue
+          role: "Food grease trap residue"
+          name: "Food grease trap residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use actual removal tickets or weighed receipts where a grease trap serves the workshop. Exclude this removed mass from downstream sewer loading."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hygiene
+              source_ids:
+                - bakery-lca-food
+            ranges: []
+      elementary:
+        []
+  - id: host_practice
+    label: "Approved workplace practice"
+    inputs:
+      product:
+        - row_id: host_wheat_flour
+          role: "Wheat flour used in the supervised host bakery"
+          name: "Wheat flour"
+          flow_type: "product"
+          flow_ref:
+            uuid: "f87532de-91ec-4971-8cde-7cb05b236b0f"
+          property_unit: "Mass / kg"
+          description: "Record flour for segregated practice or the documented training share of shared host batches. Use this flow for conventionally milled wheat flour at plant gate. Confirm the flour specification and add the unaccounted delivery leg to the actual workshop."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_host
+              source_ids:
+                - pt-cef-framework
+                - bakery-lca-italy
+            ranges: []
+        - row_id: host_grid_power
+          role: "Grid electricity at the placement host"
+          name: "Grid electricity at the placement host"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use host device/submeter data with actual training times, equipment and batch separation. Exclude commercial-only loads."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_host
+              source_ids:
+                - pt-cef-framework
+                - bakery-lca-italy
+            ranges: []
+        - row_id: host_ng
+          role: "Pipeline natural gas at placement host equipment"
+          name: "Natural gas, gaseous"
+          flow_type: "product"
+          flow_ref:
+            uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
+          property_unit: "Volume / m3"
+          description: "Record attributable natural gas at the distinct host supply or appliance boundary, if used. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_host
+              source_ids:
+                - pt-cef-framework
+                - bakery-lca-italy
+            ranges: []
+        - row_id: host_water
+          role: "Potable water at the placement host"
+          name: "Potable water at the placement host"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use observed host training and cleanup water without combining process water and effluent."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_host
+              source_ids:
+                - pt-cef-framework
+                - bakery-lca-food
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: host_sale_bread
+          role: "Wheat bread transferred to host commercial inventory"
+          name: "Wheat bread transferred to host commercial inventory"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual transfer from a verified training-involved batch and substantiate the separate commercial benefit."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_host_food
+              source_ids:
+                - pt-cef-framework
+                - eu-pef-2021
+            ranges: []
+        - row_id: host_sale_pastry
+          role: "Sweet wheat pastry transferred to host commercial inventory"
+          name: "Sweet wheat pastry transferred to host commercial inventory"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only documented pastry lots and their allocated common burdens. Keep ordinary host production outside the education share."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_host_food
+              source_ids:
+                - pt-cef-framework
+                - eu-pef-2021
+            ranges: []
+      waste:
+        - row_id: host_bakery_effluent
+          role: "Placement bakery wash wastewater to municipal sewer"
+          name: "Placement bakery wash wastewater to municipal sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Track verified host discharge and its training share under the actual wastewater arrangement."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_host_food
+              source_ids:
+                - pt-cef-framework
+                - bakery-lca-food
+            ranges: []
+        - row_id: host_rejected_dough
+          role: "Discarded unbaked wheat dough at placement"
+          name: "Discarded unbaked wheat dough at placement"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Trace training-related host dough to a separate documented disposal route."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_host_food
+              source_ids:
+                - pt-cef-framework
+                - bakery-lca-italy
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "For each attributable placement bakery training batch, divide weighed kg of rejected formed unbaked wheat dough by independently weighed gross kg of all formed unbaked wheat dough at the end of forming, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - bakery-lca-italy
+                  - eu-pef-2021
+        - row_id: host_rejected_bread
+          role: "Discarded baked wheat bread at placement"
+          name: "Discarded baked wheat bread at placement"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the rejected baked portion from attributable host work, preserving batch and receiving evidence."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_host_food
+              source_ids:
+                - pt-cef-framework
+                - bakery-lca-italy
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "For each attributable placement bakery training batch, divide weighed kg of rejected baked wheat bread by independently weighed gross kg of all baked wheat bread at the same cooling stage, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - bakery-lca-italy
+                  - eu-pef-2021
+      elementary:
+        []
+  - id: site_service
+    label: "Shared school and workshop operation"
+    inputs:
+      product:
+        - row_id: shared_site_electricity
+          role: "Grid electricity for shared school services"
+          name: "Grid electricity for shared school services"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Assign common lighting, classroom ICT, ventilation and utility baseline after reconciling separately metered workshop flows."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide attributed common electricity by matching school grid import less bakery and other directly assigned child meters. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: shared_site_water
+          role: "Tap water for general school service"
+          name: "Tap water for general school service"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use the programme share of metered common supply after subtracting all separately inventoried uses."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "Divide attributed ordinary school water by matching site intake less dough, wash-up and other separately metered uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: school_sanitary_effluent
+          role: "School sanitary wastewater to municipal sewer"
+          name: "School sanitary wastewater to municipal sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Separate shared sanitary effluent from school and host workshop wash water."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        - row_id: workshop_fossil_co2
+          role: "Fossil carbon dioxide to air from workshop fuel"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Collect direct on-site fossil CO₂ when fuel is combusted. Keep upstream fuel production and any host releases separately attributed. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_fuel
+              source_ids:
+                - bakery-lca-italy
+            ranges:
+              - role: qa_guardrail
+                lower: "54300"
+                upper: "58300"
+                unit: "kg/TJ"
+                basis: "kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-combustion-2006
+  - id: durable_assets
+    label: "School and host building and equipment service"
+    inputs:
+      product:
+        - row_id: training_electric_oven
+          role: "Electric batch oven for training"
+          name: "Electric batch oven for training"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Measure attributable lifetime equipment use for actual oven type and inventory configuration. Record other oven types separately."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - bakery-lca-italy
+                - eu-pef-2021
+            ranges: []
+        - row_id: training_dough_mixer
+          role: "Powered dough mixer for training"
+          name: "Powered dough mixer for training"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Base the recorded lifetime share on equipment reservation or loaded operation justified for the actual shared asset."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - bakery-lca-italy
+                - eu-pef-2021
+            ranges: []
+        - row_id: training_refrigerator
+          role: "Reach-in refrigerator for training food storage"
+          name: "Reach-in refrigerator for training food storage"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Bind lifetime allocation to identifiable refrigeration equipment, purpose and substantiated all-user usage or reserved capacity."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - bakery-lca-italy
+                - eu-pef-2021
+            ranges: []
+        - row_id: training_structure_concrete
+          role: "Ready-mixed structural concrete in the training building"
+          name: "Ready-mixed structural concrete in the training building"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use actual drawings or quantities for the relevant structure. Keep manufacture of separately counted ovens and refrigeration assets distinct."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_training_oven
+          role: "Decommissioned electric training oven"
+          name: "Decommissioned electric training oven"
+          flow_type: "waste"
+          property_unit: "Number of items / Item(s)"
+          description: "Reconcile discarded devices in the training oven cohort to retirement, continued use, repair, reuse and transfers. Use this count exchange only when the verified receiving treatment is specified per matching device. For a receiving treatment specified by mass, use a matching waste exchange in kg in place of the count exchange for those units. Obtain net received kg by matching the cohort to receiver scale tickets, excluding tare and components or accessories treated separately. For a documented prospective route, use evidence for the same device specification and received configuration. Apply the existing lifetime training-cohort use share to the matched quantity and include treatment once, only where the acquisition or asset profile excludes it. Keep the exchange unresolved when the quantity or receiving route lacks support."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: managed_journeys
+    label: "Provider-arranged placement and supervision travel"
+    inputs:
+      product:
+        - row_id: contracted_placement_minibus
+          role: "Contracted minibus transport for learners on placement"
+          name: "Contracted minibus transport for learners on placement"
+          flow_type: "product"
+          property_unit: "Transport service / vehicle-km"
+          description: "Use documented contracted service where actual technology and journey coverage are verified."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_journeys
+              source_ids:
+                - pt-cef-framework
+                - eu-pef-2021
+            ranges: []
+        - row_id: placement_supervision_rail
+          role: "Passenger rail trip for placement supervision"
+          name: "Passenger rail trip for placement supervision"
+          flow_type: "product"
+          property_unit: "Transport service / passenger-km"
+          description: "Record matched passenger distance where provider-arranged rail travel serves actual supervision or placement."
+          amount:
+            expression: "Attributed physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_journeys
+              source_ids:
+                - pt-cef-framework
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_before_shared
+    applies_to: "All education and commercial processes"
+    rule: "Directly assign dedicated ingredients, supervisor resources, event loads and packaging to the actual activity. Split commercial-only recipes, batches and work shifts first. Assign training-only demonstration, preparation, idle reservation, spoilage and remedial practice to the cohort where caused by its service, even if it yields no edible food or learner output. Follow physically separable transfers between school and host once."
+    source_ids:
+      - pt-cef-framework
+      - eu-pef-2021
+  - rule_id: divide_mixed_loads
+    applies_to: "Oven, proofing, lighting, cold store and wash sessions"
+    rule: "Track the actual energy draw, firing state and timing across preheat, productive load and idle windows. Use segregated metering or equipment event data where available. For a verified simultaneous mixed batch, use measured energy or a justified physical relation such as rack-space-time with settings and loading, energy-demand evidence or actual cleanup work by batch. For shared chilled storage use occupied or reserved volume-time by temperature regime and record baseline loads. Identify startup, changeover and committed idle for beneficiaries, and reconcile all training, commercial and other shares to the meter. A simple count of trainee hours does not by itself explain oven load."
+    source_ids:
+      - bakery-lca-italy
+      - bakery-lca-food
+      - eu-pef-2021
+  - rule_id: classify_food_benefit
+    applies_to: "Output of workshop and real host batches"
+    rule: "Track edible mass through internal tasting or assessment, reuse, independent donation or external provision, sale and rejection. An internal teaching sample remains part of educational consumption. Confirm an independently usable output from acceptance and destination records before separately assigning co-product burdens. A transfer for disposal remains a waste route. A side stream's price, no-price status or safety classification alone does not establish its function or a credit."
+    source_ids:
+      - bakery-lca-italy
+      - eu-pef-2021
+  - rule_id: partition_independent_outputs
+    applies_to: "Joint educational and independent food production"
+    rule: "Subdivide distinct tasks and end uses before assigning any joint pool. For the irreducible pool document a physical relation supported by records for each beneficiary and assign each input and waste once. On a commercial host line, an independently transferred batch can carry its demonstrated production share while the attributable training increment and support remain with education. If physical attribution is infeasible, disclose a sensitivity based on a justified alternative with documented measurable evidence. Where the relation or either beneficiary's share is unverified, flag the joint inventory as incomplete. Do not divide teaching overhead by food mass or use fees, market credits or substitution by default."
+    source_ids:
+      - eu-pef-2021
+      - bakery-lca-italy
+  - rule_id: allocate_site_baseload
+    applies_to: "Buildings, electrical loads and common services"
+    rule: "For common utilities after direct workshop and host assignment, use measured zone activity or a documented physically causal driver such as occupied or reserved area-time, operating hours and served airflow. Reconcile baseline operation, breaks and idle periods to the complete facility meter period and all programmes, hosts and commercial uses. Disclose any separately evidenced residual or missing share."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: allocate_lifetime_benefit
+    applies_to: "School and host buildings, refrigeration, ovens and durable equipment"
+    rule: "Identify included manufacture, installation, maintenance, replacement and retirement stages for each actual asset and its service life. For every shared asset use the cohort's attributable physical driver divided by the same driver accumulated over all users and all periods of the complete life. Include predecessor and later cohorts, non-education operation and committed idle or reserved capacity when these cause the burden. Reconcile lifetime shares to the full asset quantity, including accounted residual or idle shares. Use a documented asset life and future-use scenario if observed lifetime is incomplete. At transfer, carry forward only the unassigned lifetime burden and avoid duplicate manufacture, replacement or treatment in supplier profiles."
+    source_ids:
+      - bakery-lca-italy
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_delivery
+      process_id: "cef_teaching"
+      flow_role: "Countable full learner pathways"
+      record_type: "Approved programme, event and status reconciliation"
+      raw_fields: "curriculum edition, approved component and placement scope, learner key, cohort, event start/end/site, attendance, makeups and substitutions, interruption and transfer, host signature, first and repeated assessment participation and completion reason"
+      collection_method: "Check approved scope and join school attendance, practical events, signed host records, and assessment registers using stable learner keys. Check cycle boundaries, overlaps, phases, deferrals and completion against the same cohort."
+      unit: "item, linked hours"
+      frequency: "Each event and cycle close"
+      temporal_coverage: "Entire approved cycle through relevant actual closure and extensions"
+      site_scope: "Provider, workshop, host and assessment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated school, workshop, host and assessor records, eligibility and missing-episode report"
+    - protocol_id: cp_teaching
+      process_id: "cef_teaching"
+      flow_role: "Programme and assessment materials"
+      record_type: "Procurement, print and stock ledger"
+      raw_fields: "item, net mass or count and measured unit mass, delivery site, opening/closing stock, batches, school and host handovers, assessment purpose"
+      collection_method: "Reconcile issued stock and distinct print jobs, including dated preparation and remote support only when applicable. Count supplier and provider issues once."
+      unit: "kg by material"
+      frequency: "At relevant issue or stock close"
+      temporal_coverage: "Full course cycle with preparation and authorised repeats"
+      site_scope: "Provider teaching and administration areas and assessment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated records, physical conversion and responsibility check"
+    - protocol_id: cp_batch
+      process_id: "school_batches"
+      flow_role: "School ingredients and packaging"
+      record_type: "Recipe, calibrated scale and batch ledger"
+      raw_fields: "batch, module, purpose, attendance, asset, stock/product identity, inputs before/after, returns/rework, outputs, packaging and packaging mass"
+      collection_method: "Match weighed input and issued packaging to teaching, assessment or dual-use batch, record substitutions and trace usable stock between events."
+      unit: "kg per identified material"
+      frequency: "Each training or assessment batch"
+      temporal_coverage: "Full cycle with aborted, practice and resit batches"
+      site_scope: "School workshop"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated scale, recipe and stock reconciliation and usage event"
+    - protocol_id: cp_batch_energy
+      process_id: "school_batches"
+      flow_role: "Electricity and process runtime"
+      record_type: "Time-bound power log and event ledger"
+      raw_fields: "meter and parent meter, timestamp, oven/proofer/chiller/fan identifier, measured draw, settings, rack loading, standby, door openings, temperature and hold time, course and other activity"
+      collection_method: "Pair metered intervals and event logs, distinguishing startup, busy and idle states. Use verified connected-load tests and times when an end use is unmetered. Reconcile child and parent meters."
+      unit: "kWh, event h and capacity-time"
+      frequency: "Each event and bill period"
+      temporal_coverage: "Course cycle with between-event and break load"
+      site_scope: "School workshop and affected shared zones"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Readings, setting and schedule logs, calibration and fallback uncertainty"
+    - protocol_id: cp_fuel
+      process_id: "site_service"
+      flow_role: "Appliance fuel and direct releases"
+      record_type: "Fuel, appliance and combustion log"
+      raw_fields: "supplier and fuel identity, meter/bill units and conditions, interval, equipment, species, measurement or documented factor and basis"
+      collection_method: "Reconcile meters and supplier logs to the tagged appliance and education share. For direct releases use technology-specific measurements or matching species factors with documented unit conversion. Inventory all relevant species separately."
+      unit: "m3 for documented gas, kg by release species"
+      frequency: "Each bill and operating period"
+      temporal_coverage: "Complete course cycle and standby windows"
+      site_scope: "School appliance and any applicable attributable on-site combustion"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Invoice, meter, equipment type and source/factor match"
+    - protocol_id: cp_process_water
+      process_id: "workshop_hygiene"
+      flow_role: "Process/cleanup water and sewer"
+      record_type: "Water meter, batch and discharge log"
+      raw_fields: "incoming meter, net recipe water, wash and rinse meter or tests, measured effluent, held water, evaporation, wet stock and downstream destination"
+      collection_method: "Measure at water points and discharge where available. Reconcile with inventory and trace wet products and cleaning effluent to the observed routes. Check discharge permit and pretreatment when relevant."
+      unit: "m3 by supply or discharge"
+      frequency: "Per batch or washing event, reconciled by billing interval"
+      temporal_coverage: "Complete cycle including cancellation cleanup"
+      site_scope: "School workshop supply and sewer points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Measured events, receiver confirmation, water-balance and uncertainty"
+    - protocol_id: cp_hygiene
+      process_id: "workshop_hygiene"
+      flow_role: "Cleaning formulations and grease removal"
+      record_type: "Dispensing, cleaning log and waste ticket"
+      raw_fields: "cleaner formulation, concentration, tank/area, consumed mass, workload, grease appointment, wet removal mass and receiver"
+      collection_method: "Confirm cleaning and waste records against workshop event log. Weigh or convert volume by measured product-specific density. Trace collectable solids and grease independently of sewer."
+      unit: "kg per formulation or waste"
+      frequency: "Each preparation, cleanup and collection"
+      temporal_coverage: "Full course cycle and shared events"
+      site_scope: "Workshop and actual treatment receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Product sheet, quantity, dated ticket and receiver confirmation"
+    - protocol_id: cp_food_destination
+      process_id: "school_batches"
+      flow_role: "School edible outputs and discarded food"
+      record_type: "Batch mass ledger and custody/treatment tickets"
+      raw_fields: "food identity, assessed batch, weighed wet mass, rework, internal use, transfer, sale or donation, rejects, inedible fraction, custody, receiver and disposal. Record the school training lot, the pre-disposition gross mass independently weighed by material and stage including rejects, and the same-stage reject mass, moisture differences and each final destination."
+      collection_method: "Match weighing and product/stock issue to first final external destination or internal reuse. Reconcile paired transfers, moisture and after-use residues. Record status at transfer and actual treatment. Close gross pre-disposition kg against rejected, retained, transferred, used and reworked fates. For later reject weighings reconcile withdrawals and moisture to the matched stage and retain unsupported ratios as unresolved."
+      unit: "kg by food/state and destination"
+      frequency: "At batch completion, use or transfer"
+      temporal_coverage: "Whole cycle, including documented outputs after final class"
+      site_scope: "Provider workshop, custody points and receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Batch logs, weighing, receiving and documented disposition"
+    - protocol_id: cp_host
+      process_id: "host_practice"
+      flow_role: "Resource share of credited workplace activities"
+      record_type: "Signed agreement, observation and host process ledger"
+      raw_fields: "host/site, participant and supervisor roles, learning plan, start/end, commercial and training batch identifiers and measured co-use, ingredients, appliance times, utility and sanitation records"
+      collection_method: "Validate training task and actual attendance against host and provider evidence, separate training-only and independent production. Use a transparent physical share for common activity with measured host inventory and qualify material gaps."
+      unit: "kg, kWh, m3 and h by physical exchange or driver"
+      frequency: "Each practical event or shift, tied to meter intervals"
+      temporal_coverage: "Actual credited placement, preparation and relevant follow-up"
+      site_scope: "Each host and school coordination site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Agreement, host meter/recipe details, allocation and boundary coverage"
+    - protocol_id: cp_host_food
+      process_id: "host_practice"
+      flow_role: "Host food and wash stream custody"
+      record_type: "Host batch, output, transfer and discharge record"
+      raw_fields: "training-linked batch, measured or authorized estimate, marketed/donated or consumed quantity, reject, reuse, discharge and receiving process. Record the host training lot, the pre-disposition gross mass independently weighed by material and stage including rejects, and the same-stage reject mass, moisture differences and each final destination."
+      collection_method: "Inspect throughput and output custody with host. Match batch and disposal or stocking documents. Apply the same segregation to host cleaning, waste water and rejected material as to school records. Close gross pre-disposition kg against rejected, retained, transferred, used and reworked fates. For later reject weighings reconcile withdrawals and moisture to the matched stage and retain unsupported ratios as unresolved."
+      unit: "kg by material and m3 by discharge"
+      frequency: "During each evidenced shift and transfer"
+      temporal_coverage: "Complete contingent placement and relevant onward transfers"
+      site_scope: "Host dispatch and wastewater points and receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Host lot records, custody receipts, effluent evidence and coverage gaps"
+    - protocol_id: cp_site
+      process_id: "site_service"
+      flow_role: "Shared utility allocation and effluent"
+      record_type: "Main/submeter, bills and room-use records"
+      raw_fields: "meter, end-use, time periods, unit, programme-specific load, floor/served area, reservation, non-course uses, available closure and heat source"
+      collection_method: "Reconcile direct workshop load and remaining operational areas. Determine a causal split with submeter or documented observations. Confirm general-supply water and sewer scope separately from workshop use."
+      unit: "kWh and m3 with separate per-use drivers"
+      frequency: "Meter interval and annual balance"
+      temporal_coverage: "All periods overlapping the cohort course and its attributable facility baseline"
+      site_scope: "Relevant school and host facilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Site meter and room coverage, omitted users and residuals"
+    - protocol_id: cp_assets
+      process_id: "durable_assets"
+      flow_role: "Complete asset lifetime goods and treatment"
+      record_type: "Asset register, bills of quantity and lifetime use ledger"
+      raw_fields: "asset and material, manufacture and installation scope, dates, expected service life and usage at each period, maintenance, replace/transfer, each beneficiary and idle/reserved capacity, retirement. Record for the training oven cohort: device or lot identity, discarded versus reused or transferred state, receiving process, native treatment unit, net received kg, tare, separately handled components and any documented prospective configuration."
+      collection_method: "Verify physical quantities and durability basis, reconcile actual lifetime past and projected remaining use across each beneficiary. Use compatible equipment inventories and trace retirement and ownership transitions. Reconcile retirements and destinations. Use count for verified per-device treatment and match net kg to receiver scale tickets or a supported prospective specification for mass-based treatment. Use the existing lifetime training-cohort use share and check acquisition or asset profile overlaps. Leave unsupported quantity or route unresolved."
+      unit: "Item(s), kg, m3 and documented physical drivers. Retirement uses matching item count or net received kg according to the actual receiver."
+      frequency: "Asset commissioning, annual review, transactions and retirement"
+      temporal_coverage: "Lifetime history and projection covering all overlapping cohort cycles"
+      site_scope: "School and host sites and maintenance and retirement routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset identity, usage and lifetime model, split total and supplier coverage check. Retain scale and tare records or a compatible prospective device specification and treatment record."
+    - protocol_id: cp_journeys
+      process_id: "managed_journeys"
+      flow_role: "Attributable arranged transport"
+      record_type: "Carrier, travel and host record"
+      raw_fields: "route, purpose, distance, occupancy, modes, provider/host responsibility, empty segments, technology and dataset boundary"
+      collection_method: "Trace only recorded curricular, placement or supervision journeys in the declared service. Match measured distance and beneficiaries to purchased or operated coverage once."
+      unit: "vehicle-km or passenger-km on the documented route"
+      frequency: "Each trip and reconciliation interval"
+      temporal_coverage: "Full declared cohort cycle with visit and assessment moves"
+      site_scope: "Provider to workshop, host and approved destinations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Journey log, service invoice and actual mode/support route"
+  calculation_rules:
+    - id: derive_pathway_count
+      applies_to: "Cohort outcome reconciliation"
+      rule: "Set D to the count of unique learner keys with evidenced completion of the delivered requirements across the named school, workshop and approved practical placement components and participation in the final assessment. Match accommodated and deferred delivery once. Separately report registration, no start, interrupted, withdrawn, failed, absent, retake and credential results. Count a failure with complete delivery and participation. An absence or incomplete pathway enters the count only once its delivery is documented as made up."
+      inputs:
+        - "Cohort keys"
+        - "approved programme"
+        - attendance
+        - "host and assessment records and reconciliation"
+      output: "Verified D in items"
+      source_ids:
+        - pt-cef-framework
+        - valongo-assessment
+    - id: close_batch_balance
+      applies_to: "Recipe, product, waste and effluent tracks"
+      rule: "Compare total material in and inventory change to known outputs, evaporation, actual residues and transfers with compatible mass conditions. Where discharge is not directly measured, estimate from verified supply plus other inflows less retained, evaporated, exported and separately treated water. Track dry and wet material distinctly, assess salt, solids, fat and organic load when parameters matter, and resolve unbalanced or materially unknown streams before claiming complete coverage."
+      inputs:
+        - "Weighed net inputs/outputs"
+        - stock
+        - destination
+        - "measured volumes and observed losses"
+      output: "Reconciled category quantities by route and physical unit"
+      source_ids:
+        - bakery-lca-food
+        - bakery-lca-italy
+    - id: close_shared_pool
+      applies_to: "Attributable common quantities at each site"
+      rule: "Subtract direct differentiated quantities from the total once. Multiply each relevant remaining total by measured or supported programme driver share using all services sharing the driver boundary as the denominator. Each valid share uses the same unit and interval and is within zero to one. Reconcile the attribution and its documented closure, idle or residual shares to the full pool."
+      inputs:
+        - "Matched total"
+        - "direct component reads and all beneficiary driver totals"
+      output: "Cohort-attributed physical resource quantities"
+      source_ids:
+        - eu-pef-2021
+        - bakery-lca-italy
+    - id: assign_lifetime_quantity
+      applies_to: "Asset exchanges including end of life"
+      rule: "For each material phase or complete equipment unit, multiply the actual asset quantity by the documented share of the full same-unit lifetime driver consumed or reserved for the cohort during its defined period. Check that the complete period uses the full life denominator across every user and that the full set of attributed shares resolves to one asset quantity, including documented idle or residual shares."
+      inputs:
+        - "Asset quantities"
+        - "lifetime and use data"
+        - "replacement and retirement records"
+      output: "Cohort resource burden by asset and stage"
+      source_ids:
+        - eu-pef-2021
+    - id: normalize_education_inventory
+      applies_to: "Complete outcome and resource balance"
+      rule: "Divide each cohort-attributed compatible physical exchange total by the same verified positive D. Keep the exchange units and distinguish the service count from quantities of any separately supplied food. Include all attributable expenditures of materials, utilities and assets across delivery, cancelled events, partial work, unsuccessful assessment and repeat events assigned to the same cohort."
+      inputs:
+        - "Cohort-attributed total and D by homogeneous route"
+      output: "Quantity in original physical unit per reference flow"
+      source_ids:
+        - pt-cef-framework
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: eligibility_proof
+      applies_to: "ISCED educational level and scope"
+      requirement: "Document the Tipo 2 pathway and ISCED-P 254, cohort dates, curriculum and occupational field, school and host site responsibilities, and assessment."
+      evidence: "Approved offering, cohort minutes, component registers, host agreement and national classification"
+    - id: reconcile_workshop
+      applies_to: "Kitchen and workshop events"
+      requirement: "Disclose measured and estimated phases and limits, actual recipe, batch and temperature regime, equipment setting and utilization, and non-routine variation. Provide support for fixture, meter and site scope matching."
+      evidence: "Matched batch, electricity and fuel, cleaned loads, water and stock records"
+    - id: trace_material_custody
+      applies_to: "School and host food and wastewater"
+      requirement: "Verify product use, transfer, destination and class of residual material. Record loss, rejects, safe rework and co-products without implicit credits. Report absent material measurements or unattributable joint hosts as scope gaps."
+      evidence: "Inventory and custody logs, scales, treatment and supplier records"
+    - id: cover_complete_life
+      applies_to: "Attributable programme and asset cycles"
+      requirement: "Reconcile time periods and all users, trace wear-sensitive drivers, report forecast use and asset-lifetime sensitivity, and prevent repeat accounting at site or supplier transitions."
+      evidence: "Annual meter closure and asset-phase list with supplier inclusions"
+validation_rules:
+  - rule_id: verify_programme_classification
+    applies_to: "Route qualification"
+    rule: "Require confirmed authorised CEF Tipo 2 for the declared occupational qualification, a verified ISCED 254-level curriculum, practical instruction, documented workplace training and assessment. Identify other programmes and independent production even if the same facility, employee or age group is involved."
+    source_ids:
+      - un-cpc3-2025
+      - pt-cef-level
+      - pt-cef-framework
+      - valongo-provider
+      - pt-cef-call
+      - valongo-operations-2026
+      - valongo-actual-report
+  - rule_id: reject_invalid_pathways
+    applies_to: "Reference flow and comparison"
+    rule: "Reject unavailable, zero, negative, fractional or non-finite D, unexplained overlaps, incomplete phases or unsupported substitutions. Capacity, funding or fees, enrollment, grades or number of qualifications awarded cannot stand in for complete delivery. Retain incomplete, cancelled and repeat activity in the attributable ledger, alongside otherwise eligible complete pathways."
+    source_ids:
+      - pt-cef-framework
+      - eu-pef-2021
+  - rule_id: verify_meters_and_batches
+    applies_to: "Physical inventory"
+    rule: "Check dated start and closing reconciliation against material and utility records, and prevent duplicated invoices, meters, event exchanges or casual mixing of network energy and onsite production. Reject incompatible units, unverified typical batch or plant values, unsupported nonuse, and untraceable wastewater destination when material."
+    source_ids:
+      - bakery-lca-food
+      - bakery-lca-italy
+      - eu-pef-2021
+  - rule_id: reject_bad_shared_shares
+    applies_to: "Co-products and shared assets"
+    rule: "Reject zero or non-finite driver totals, negative drivers, inconsistent time or physical scope, omitted beneficiaries, shares outside zero to one, and unresolved co-product demand or asset-life partition. Do not assume a material flow is zero when school or host records are missing."
+    source_ids:
+      - eu-pef-2021
+      - bakery-lca-italy
+  - rule_id: check_upstream_coverage
+    applies_to: "Comparison and geographic transfer"
+    rule: "Confirm material, transport, electricity or fuel and treatment datasets match collected activities. Compare only with equivalent curricula, learning and host mix, completion criteria and resource scope. Record site and period, metered and estimated coverage, surviving gaps and sensitivity."
+    source_ids:
+      - pt-cef-framework
+      - eu-pef-2021
+      - bakery-lca-food
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Inventory for a compatible full Portuguese bakery and pastry CEF Tipo 2 service pathway"
+  allowed_use: "Programme delivery with documented completed pathway count, host scope, and attributed inventories across complete learning and assessment cycle"
+  excluded_use: "General education, unrelated vocational routes, industrial production per kg bakery product, grant cost per seat, examination-only service, educational success or cross-level comparisons"
+  required_metadata: "Jurisdiction, ISCED and qualification, actual cohort calendar and phases, provider and host sites, functional performance and delivery/assessment records, course duration, resources, food destinations, allocation drivers and life data"
+  required_quality_disclosure: "Scope limitations, verified and estimated resources, material gaps, actual batch and host share, meter losses and idle conditions, data coverage and uncertainty"
+  update_trigger: "Approved qualification, host, cohort duration or delivery changes, kitchen retrofit, energy carrier or operating mode changes, substantial change in food custody or joint production"
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 500–502"
+    used_for: "Lower secondary technical and vocational classification and adjacent general and upper secondary services"
+  - id: "pt-cef-level"
+    type: "official_guidance"
+    reference: "[Cedefop and ReferNet Portugal, EFP em destaque: Portugal](https://www.cedefop.europa.eu/files/8138_pt.pdf), PDF p. 3"
+    used_for: "CEF lower secondary vocational ISCED-P 254 and EQF level 2 distinction"
+  - id: "pt-cef-framework"
+    type: "official_guidance"
+    reference: "[Diário da República, Despacho Conjunto n.º 453/2004](https://files.diariodarepublica.pt/2s/2004/07/175000000/1129611307.pdf), Article 2 and training structure (PDF p. 3), Article 8 and placement protocol (p. 5), Article 15 and PAF (p. 6) and Annex II Tipo 2 matrix (p. 10)"
+    used_for: "Approved learning structure, workplace planning, supervision, attendance and final assessment framework"
+  - id: "pt-cef-call"
+    type: "official_guidance"
+    reference: "[Portugal 2030, CEF 2025/2026 notice](https://portugal2030.pt/wp-content/uploads/sites/3/2025/07/AVISO-CEF-OCS_2025_2026_23.07.2025.pdf), PDF pp. 1 and 4"
+    used_for: "Contemporary Tipo 2 route under applicable version of the national framework"
+  - id: "valongo-provider"
+    type: "official_guidance"
+    reference: "[Agrupamento de Escolas de Valongo, Projeto Educativo 2022–2026](https://aevalongo.dyndns.org/portal/pluginfile.php/131/mod_folder/content/0/Doc.%20de%20Referencia/pe.pdf), PDF p. 15"
+    used_for: "Distinct Tipo 2 baker and pastry education offering"
+  - id: "valongo-operations-2026"
+    type: "official_guidance"
+    reference: "[PESSOAS2030 List of Approved Operations, 31 January 2026](https://pessoas2030.gov.pt/wp-content/uploads/sites/19/2026/02/Lista-Operacoes-Aprovadas_31-01-2026.pdf), PDF pp. 188 and 229, operations PESSOAS-FSE+-02005000 and PESSOAS-FSE+-03368800"
+    used_for: "Named route in recent administrative records. Reported participation and planned dates do not establish completed delivery."
+  - id: "valongo-assessment"
+    type: "official_guidance"
+    reference: "[Agrupamento de Escolas de Valongo, Critérios de avaliação](https://aevalongo.dyndns.org/portal/mod/page/view.php?id=18475), CEF"
+    used_for: "Provider occupational domains in production, service organization, safety and hygiene"
+  - id: "bakery-lca-food"
+    type: "literature"
+    reference: "[LCAFood, Industrial baking of bread](https://lcafood.dk/processes/industry/baking.htm), description and technical scope"
+    used_for: "Direct observed process evidence for electricity, process resources and cleaning effluent routes. Industrial quantities and treatment choices are not education parameters."
+  - id: "bakery-lca-italy"
+    type: "literature"
+    reference: "[Moresi, Nionelli and Cimini, Packaged Bread and Its Carbon Footprint: Balancing Convenience and Waste](https://doi.org/10.3390/su17229957), §§3.1 and 3.2.1–3.2.6"
+    used_for: "Ingredient and product mass balance, powered baking and cold storage, losses and sanitation. Factory process evidence motivates collection and does not set school or host default quantities."
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279 Annex I, Product Environmental Footprint Method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§3.2.1, 4.4.4 and 4.5"
+    used_for: "Functional unit definition, judgement of capital relevance and physical subdivision/allocation principles. The curriculum reference and life-use allocation here are PCR-specific choices."
+  - id: "valongo-municipal-survey"
+    type: "official_guidance"
+    reference: "[Municipality of Valongo, Projeto Educativo Municipal](https://www.cm-valongo.pt/cmvalongo/uploads/writer_file/document/1105/PEM_-_Final.pdf), PDF p. 54, table 38"
+    used_for: "Actual historical occupation-specific lower secondary CEF class participation"
+  - id: "valongo-self-evaluation"
+    type: "official_guidance"
+    reference: "[Agrupamento de Escolas de Valongo, Relatório Final de Autoavaliação 2016/17](https://aevalongo.dyndns.org/portal/pluginfile.php/131/mod_folder/content/0/Doc.%20de%20Referencia/RelatorioAutoavaliacaoAgrupamento2016-17.pdf), PDF p. 6 / printed p. 5"
+    used_for: "Provider distinction between the Level 2 baker/pastry CEF and other culinary teaching"
+  - id: "valongo-expoval"
+    type: "official_guidance"
+    reference: "[Municipality of Valongo, Expoval 2017 final report](https://www.cm-valongo.pt/uploads/document/file/2857/02_Relat_rio_Expoval_2017.pdf), PDF and printed p. 23, §4.1.3"
+    used_for: "Actual school baking for a public exhibition project. The specific programme, food transfer and sales are unreported."
+  - id: "valongo-actual-report"
+    type: "official_guidance"
+    reference: "[Agrupamento de Escolas de Valongo, Relatório final PA 2024/2025](https://aevalongo.dyndns.org/portal/pluginfile.php/131/mod_folder/content/0/Doc.%20de%20Referencia/PARF.pdf), PDF pp. 17 and 20 / printed pp. 16 and 19"
+    used_for: "Actual CEF vocational guidance and assessed results reported in aggregate"
+  - id: "ipcc-energy-combustion-2006"
+    type: "method_factor"
+    reference: "[IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf), Table 2.4, printed pp. 2.20–2.21"
+    used_for: "Published lower and upper factors on the net calorific basis for the explicitly specified fuel and combustion category."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b36f28257390172ea7eb013dc497e69a3d041984660489a48555b751cc9f06c9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6859"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6859
+          line: 58
+          column: 1
+        end:
+          offset: 10922
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Provider has an authorized Tipo 2 bakery/pastry cohort, its applicable curriculum and timetable, workshop capacity, and planned credited workplace training. |\n| starting_condition_role | Collect cohort preparation, materials and services, school delivery, approved placement, assessment and attributable closure through verified receiving routes. |\n| product_classification_scope | Formal lower secondary vocational training delivered as one approved bakery/pastry programme, including the occupational and general components and credited workplace practice. |\n| recursive_input_rule | If the host supplies a verified training service inventory, use that attributed inventory once or disaggregate it into actual exchanges. Check that purchased preparation, ingredient supply, plant service and downstream disposal are each counted once. The programme provider counts the final learner output. |\n| upstream_dataset_requirement | Match electricity, fuels, ingredients, packaging, equipment, building materials and treatment to actual route, material and physical unit. Document compatible supplier datasets and included freight, infrastructure and waste treatment. |\n| disclosure | Report timetable and delivery coverage by phase, sites and host activities, batch conditions, metering and idle loads, ingredient and food custody, fitness and destinations, major assets, scope exclusions and material unresolved exchanges. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `bound_curricular_delivery` | School and vocational programme | Cover sociocultural and scientific education, technology and occupational practice, learning resources, programme preparation and the practical examination. Track the practical assessment as a dated event. Assign its workshop resource use to the same batch and meter records as other practice, irrespective of who marks it. | `un-cpc3-2025`, `pt-cef-framework`, `valongo-assessment` |\n| `bound_host_training` | Credited workplace placements | Include resource use of training documented in each current placement agreement, individual task plan and supervisor record. Include school planning, supervision and arranged journeys and attributable host workbench, hygiene, material, machinery and utilities. Separate independent production and training-only use at the host. Assign mixed batches following the allocation rules. | `pt-cef-framework`, `valongo-provider`, `eu-pef-2021` |\n| `bound_batch_service` | Workshop and assessment batches | Include storage, weighing, mixing, proofing, oven preheat, partial-load baking and holding, extraction, cooling or chilling, cleaning and downstream treatment where applicable. Record shared workshop ventilation, hygiene power and water, and chilled storage across occupied and empty periods. Track reusable stock and transfer containers, food fractions and the final custody route. | `valongo-assessment`, `bakery-lca-food`, `bakery-lca-italy` |\n| `bound_sites_and_assets` | Shared school and host support | Attribute classrooms, workshop, host equipment and relevant building and kitchen assets including repairs, refurbishment, replacements and end of life. Include actual cohort preparation, seasonal closure, standby and downtime loads and support relevant to delivery. Keep unrelated co-located education, routine household commuting, and host-only services outside the programme share. | `pt-cef-framework`, `valongo-provider`, `eu-pef-2021` |\n| `bound_food_destinations` | Food and wash streams | Record actual internal sensory assessment or tasting, safe retention or rework, independent use, sales, donations and treatment, distinguished by food identity and origin. Trace washing water, screened solids and grease to the actual sewer, pretreatment, recovery or disposal routes. Keep retained and reused product as a tracked internal transfer until it crosses the study boundary. | `bakery-lca-food`, `bakery-lca-italy`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 8
+              column: 1
+            end:
+              offset: 262
+              line: 8
+              column: 66
+          text: "# Portuguese CEF Tipo 2 vocational programme in baking and pastry"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6859
+              line: 58
+              column: 1
+            end:
+              offset: 6880
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_51806"
+      family: "allocation"
+      span:
+        start:
+          offset: 51806
+          line: 893
+          column: 1
+        end:
+          offset: 56142
+          line: 904
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_before_shared` | All education and commercial processes | Directly assign dedicated ingredients, supervisor resources, event loads and packaging to the actual activity. Split commercial-only recipes, batches and work shifts first. Assign training-only demonstration, preparation, idle reservation, spoilage and remedial practice to the cohort where caused by its service, even if it yields no edible food or learner output. Follow physically separable transfers between school and host once. | `pt-cef-framework`, `eu-pef-2021` |\n| `divide_mixed_loads` | Oven, proofing, lighting, cold store and wash sessions | Track the actual energy draw, firing state and timing across preheat, productive load and idle windows. Use segregated metering or equipment event data where available. For a verified simultaneous mixed batch, use measured energy or a justified physical relation such as rack-space-time with settings and loading, energy-demand evidence or actual cleanup work by batch. For shared chilled storage use occupied or reserved volume-time by temperature regime and record baseline loads. Identify startup, changeover and committed idle for beneficiaries, and reconcile all training, commercial and other shares to the meter. A simple count of trainee hours does not by itself explain oven load. | `bakery-lca-italy`, `bakery-lca-food`, `eu-pef-2021` |\n| `classify_food_benefit` | Output of workshop and real host batches | Track edible mass through internal tasting or assessment, reuse, independent donation or external provision, sale and rejection. An internal teaching sample remains part of educational consumption. Confirm an independently usable output from acceptance and destination records before separately assigning co-product burdens. A transfer for disposal remains a waste route. A side stream's price, no-price status or safety classification alone does not establish its function or a credit. | `bakery-lca-italy`, `eu-pef-2021` |\n| `partition_independent_outputs` | Joint educational and independent food production | Subdivide distinct tasks and end uses before assigning any joint pool. For the irreducible pool document a physical relation supported by records for each beneficiary and assign each input and waste once. On a commercial host line, an independently transferred batch can carry its demonstrated production share while the attributable training increment and support remain with education. If physical attribution is infeasible, disclose a sensitivity based on a justified alternative with documented measurable evidence. Where the relation or either beneficiary's share is unverified, flag the joint inventory as incomplete. Do not divide teaching overhead by food mass or use fees, market credits or substitution by default. | `eu-pef-2021`, `bakery-lca-italy` |\n| `allocate_site_baseload` | Buildings, electrical loads and common services | For common utilities after direct workshop and host assignment, use measured zone activity or a documented physically causal driver such as occupied or reserved area-time, operating hours and served airflow. Reconcile baseline operation, breaks and idle periods to the complete facility meter period and all programmes, hosts and commercial uses. Disclose any separately evidenced residual or missing share. | `eu-pef-2021` |\n| `allocate_lifetime_benefit` | School and host buildings, refrigeration, ovens and durable equipment | Identify included manufacture, installation, maintenance, replacement and retirement stages for each actual asset and its service life. For every shared asset use the cohort's attributable physical driver divided by the same driver accumulated over all users and all periods of the complete life. Include predecessor and later cohorts, non-education operation and committed idle or reserved capacity when these cause the burden. Reconcile lifetime shares to the full asset quantity, including accounted residual or idle shares. Use a documented asset life and future-use scenario if observed lifetime is incomplete. At transfer, carry forward only the unassigned lifetime burden and avoid duplicate manufacture, replacement or treatment in supplier profiles. | `bakery-lca-italy`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 8
+              column: 1
+            end:
+              offset: 262
+              line: 8
+              column: 66
+          text: "# Portuguese CEF Tipo 2 vocational programme in baking and pastry"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 51806
+              line: 893
+              column: 1
+            end:
+              offset: 51846
+              line: 893
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_73018"
+      family: "validation"
+      span:
+        start:
+          offset: 73018
+          line: 943
+          column: 1
+        end:
+          offset: 75355
+          line: 953
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_programme_classification` | Route qualification | Require confirmed authorised CEF Tipo 2 for the declared occupational qualification, a verified ISCED 254-level curriculum, practical instruction, documented workplace training and assessment. Identify other programmes and independent production even if the same facility, employee or age group is involved. | `un-cpc3-2025`, `pt-cef-level`, `pt-cef-framework`, `valongo-provider`, `pt-cef-call`, `valongo-operations-2026`, `valongo-actual-report` |\n| `reject_invalid_pathways` | Reference flow and comparison | Reject unavailable, zero, negative, fractional or non-finite D, unexplained overlaps, incomplete phases or unsupported substitutions. Capacity, funding or fees, enrollment, grades or number of qualifications awarded cannot stand in for complete delivery. Retain incomplete, cancelled and repeat activity in the attributable ledger, alongside otherwise eligible complete pathways. | `pt-cef-framework`, `eu-pef-2021` |\n| `verify_meters_and_batches` | Physical inventory | Check dated start and closing reconciliation against material and utility records, and prevent duplicated invoices, meters, event exchanges or casual mixing of network energy and onsite production. Reject incompatible units, unverified typical batch or plant values, unsupported nonuse, and untraceable wastewater destination when material. | `bakery-lca-food`, `bakery-lca-italy`, `eu-pef-2021` |\n| `reject_bad_shared_shares` | Co-products and shared assets | Reject zero or non-finite driver totals, negative drivers, inconsistent time or physical scope, omitted beneficiaries, shares outside zero to one, and unresolved co-product demand or asset-life partition. Do not assume a material flow is zero when school or host records are missing. | `eu-pef-2021`, `bakery-lca-italy` |\n| `check_upstream_coverage` | Comparison and geographic transfer | Confirm material, transport, electricity or fuel and treatment datasets match collected activities. Compare only with equivalent curricula, learning and host mix, completion criteria and resource scope. Record site and period, metered and estimated coverage, surviving gaps and sensitivity. | `pt-cef-framework`, `eu-pef-2021`, `bakery-lca-food` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 8
+              column: 1
+            end:
+              offset: 262
+              line: 8
+              column: 66
+          text: "# Portuguese CEF Tipo 2 vocational programme in baking and pastry"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 73018
+              line: 943
+              column: 1
+            end:
+              offset: 73040
+              line: 943
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "bound_curricular_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_6859"
+      source_span:
+        start:
+          offset: 8466
+          line: 73
+          column: 1
+        end:
+          offset: 8916
+          line: 73
+          column: 451
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "bound_host_training"
+      identity_kind: "explicit"
+      unit_id: "normative_6859"
+      source_span:
+        start:
+          offset: 8917
+          line: 74
+          column: 1
+        end:
+          offset: 9413
+          line: 74
+          column: 497
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "bound_batch_service"
+      identity_kind: "explicit"
+      unit_id: "normative_6859"
+      source_span:
+        start:
+          offset: 9414
+          line: 75
+          column: 1
+        end:
+          offset: 9920
+          line: 75
+          column: 507
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "bound_sites_and_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_6859"
+      source_span:
+        start:
+          offset: 9921
+          line: 76
+          column: 1
+        end:
+          offset: 10424
+          line: 76
+          column: 504
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "bound_food_destinations"
+      identity_kind: "explicit"
+      unit_id: "normative_6859"
+      source_span:
+        start:
+          offset: 10425
+          line: 77
+          column: 1
+        end:
+          offset: 10920
+          line: 77
+          column: 496
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_before_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_51806"
+      source_span:
+        start:
+          offset: 51919
+          line: 897
+          column: 1
+        end:
+          offset: 52458
+          line: 897
+          column: 540
+    - pointer: "/allocation_rules/1"
+      rule_id: "divide_mixed_loads"
+      identity_kind: "explicit"
+      unit_id: "normative_51806"
+      source_span:
+        start:
+          offset: 52459
+          line: 898
+          column: 1
+        end:
+          offset: 53287
+          line: 898
+          column: 829
+    - pointer: "/allocation_rules/2"
+      rule_id: "classify_food_benefit"
+      identity_kind: "explicit"
+      unit_id: "normative_51806"
+      source_span:
+        start:
+          offset: 53288
+          line: 899
+          column: 1
+        end:
+          offset: 53883
+          line: 899
+          column: 596
+    - pointer: "/allocation_rules/3"
+      rule_id: "partition_independent_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_51806"
+      source_span:
+        start:
+          offset: 53884
+          line: 900
+          column: 1
+        end:
+          offset: 54734
+          line: 900
+          column: 851
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocate_site_baseload"
+      identity_kind: "explicit"
+      unit_id: "normative_51806"
+      source_span:
+        start:
+          offset: 54735
+          line: 901
+          column: 1
+        end:
+          offset: 55239
+          line: 901
+          column: 505
+    - pointer: "/allocation_rules/5"
+      rule_id: "allocate_lifetime_benefit"
+      identity_kind: "explicit"
+      unit_id: "normative_51806"
+      source_span:
+        start:
+          offset: 55240
+          line: 902
+          column: 1
+        end:
+          offset: 56140
+          line: 902
+          column: 901
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_programme_classification"
+      identity_kind: "explicit"
+      unit_id: "normative_73018"
+      source_span:
+        start:
+          offset: 73113
+          line: 947
+          column: 1
+        end:
+          offset: 73622
+          line: 947
+          column: 510
+    - pointer: "/validation_rules/1"
+      rule_id: "reject_invalid_pathways"
+      identity_kind: "explicit"
+      unit_id: "normative_73018"
+      source_span:
+        start:
+          offset: 73623
+          line: 948
+          column: 1
+        end:
+          offset: 74102
+          line: 948
+          column: 480
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_meters_and_batches"
+      identity_kind: "explicit"
+      unit_id: "normative_73018"
+      source_span:
+        start:
+          offset: 74103
+          line: 949
+          column: 1
+        end:
+          offset: 74553
+          line: 949
+          column: 451
+    - pointer: "/validation_rules/3"
+      rule_id: "reject_bad_shared_shares"
+      identity_kind: "explicit"
+      unit_id: "normative_73018"
+      source_span:
+        start:
+          offset: 74554
+          line: 950
+          column: 1
+        end:
+          offset: 74938
+          line: 950
+          column: 385
+    - pointer: "/validation_rules/4"
+      rule_id: "check_upstream_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_73018"
+      source_span:
+        start:
+          offset: 74939
+          line: 951
+          column: 1
+        end:
+          offset: 75353
+          line: 951
+          column: 415
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6859"
+      source_span:
+        start:
+          offset: 6859
+          line: 58
+          column: 1
+        end:
+          offset: 6880
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6859"
+      source_span:
+        start:
+          offset: 6908
+          line: 62
+          column: 1
+        end:
+          offset: 8393
+          line: 69
+          column: 257
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_51806"
+      source_span:
+        start:
+          offset: 51806
+          line: 893
+          column: 1
+        end:
+          offset: 51846
+          line: 893
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_73018"
+      source_span:
+        start:
+          offset: 73018
+          line: 943
+          column: 1
+        end:
+          offset: 73040
+          line: 943
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b36f28257390172ea7eb013dc497e69a3d041984660489a48555b751cc9f06c9"
+  generated_content_sha256: "sha256:e59df36d9228fb1ba07eb6be2821e3ab5d85017468dd24a6805c958cbcf18473"

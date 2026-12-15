@@ -1,10 +1,1494 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91135"
-  title: "Public administrative services related to the distributive and catering trades, hotels and restaurants"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.public-administrative-services-related-to-the-distributive-and-catering-trades-hotels-a-97177849"
+  classification_refs: "CPC 3.0 91135, narrower Chicago municipal initial full retail food licence for a fixed-site seated restaurant"
+  covered_products: "First full statutory authorization for an identified operator and fixed premises with seated on-premises prepared-food dining, after linked CDPH inspection"
+  excluded_products: "Other retail and catering authorizations, permits or repeat transactions, post-issue regulatory work and restaurant operations"
+  representative_product: "One first full retail food operating licence issued and first made available to the eligible restaurant operator"
+  production_route: "Application and prerequisite review, linked CDPH on-site licensing checks, BACP decision and first licence release"
+  market_state: "Full issued initial regulatory authorization"
+functional_unit:
+  what: "Issuance and first official availability of a full retail food operating licence for an eligible fixed-site seated restaurant"
+  how_much: "One distinct first issued licence for a verified legal operator, premises and initial application lineage"
+  how_well: "Authoritative initial full issue with linked pre-issue CDPH licensing disposition and required case clearances. Identify the official issue and release evidence and disclose any timestamp precision limits."
+  how_long_or_cycle: "First documented official receipt or linked licence-specific public intake event through first authorized release or availability. Capture actual work in the delivery cycle across reporting periods."
+  reference_flow_link: "first_full_restaurant_licence"
+system_boundary:
+  rules:
+    - rule_id: bound_prerequisites
+      applies_to: "Licence prerequisites"
+      rule: "Include case-specific checking, receiving and using sanitation credentials, zoning confirmation and other official prerequisites. Separately supplied credentials, permissions and construction stay outside. Allocate the burden of shared municipal review only to its evidenced contributing work."
+      source_ids:
+        - chi-retail-food-license
+        - chi-zoning-review
+        - chi-regulatory-inspection-requirements
+    - rule_id: bound_pre_issue
+      applies_to: "CDPH inspection and correction sequence"
+      rule: "Include attributable preparation, visits, result entry and linked follow-up through first release. For an incomplete or Not Ready action, count only actual workload and travel. A cancelled visit without field dispatch may still entail scheduling or file work. Distinguish post-issue canvass, complaint and enforcement work using dispatch purpose, type and case status. Include incremental measured equipment operation during a required public check only if caused by the inspection and within the declared provider inventory."
+      source_ids:
+        - chi-case-inspections-3035897
+        - chi-food-inspection-metadata
+        - chi-regulatory-inspection-requirements
+    - rule_id: bound_release
+      applies_to: "Final issue and notice"
+      rule: "Include decision review, licence production, entry in the authority register and first dispatch or official availability. A pre-issue inspection disposition or approved-for-issuance date can support the gate, but cannot replace issue and release evidence. Routine post-release retention or processing relates to later administrative services."
+      source_ids:
+        - chi-business-license-metadata
+        - chi-case-license-3035897
+        - chi-inspection-existing-license-status
+    - rule_id: bound_restaurant
+      applies_to: "Restaurant assets and food handling"
+      rule: "Use refrigeration, handwashing, sanitation documentation and ventilation as observed readiness evidence. Keep the premises' equipment inventories, routine operating utilities, food, operator remediation and ongoing monitoring outside the regulatory service. No assumption of sampling or independent testing follows from a checklist."
+      source_ids:
+        - unsd-cpc-3-0-explanatory-notes
+        - chi-regulatory-inspection-requirements
+boundary_abstraction:
+  declared_starting_condition: "First evidenced official receipt of business information or licence application tied to the same initial docket. Identify operator, premises, declared activity and statutory route. Public application_created_date is a system creation date and cannot by itself date receipt."
+  starting_condition_role: "Trace required zoning confirmation, debt and payment-status checks, premises readiness scheduling, correction responses and reinspection to that same licence. Include case-attributable work by either department and required case-specific verification by supporting offices."
+  product_classification_scope: "Initial full authorization of restaurant operation in CPC 3.0 subclass 91135. Distinguish the administrative output from separate public health or sanitation administration and from the food service entering the market."
+  recursive_input_rule: "Use comparable upstream data for purchased goods, energy, hosting, passenger transport, mail and waste treatment. Unpack a provider's physical operations only after excluding overlapping exchanges from any purchased service profile."
+  upstream_dataset_requirement: "Match goods and waste by physical form, treatment, location and period. Match travel by mode, vehicle and energy source. Match outsourced digital resources to the covered hosting boundary and declared service activity."
+  disclosure: "Report the service boundary and evidence, periods, excluded authorizations, case disposition, interruptions and reinspection, provider offices and digital resources, allocated shared loads, asset and disposal profiles and unresolved gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First issued full municipal retail food operating licence for a seated restaurant"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Issuing authority"
+    - "route and rule edition"
+    - "statutory activity"
+    - "operator and premises linkage"
+    - "internal docket and public licence identifier"
+    - "inspection and reinspection outcomes and linkage"
+    - "official issue and release evidence"
+    - "time coverage and dispositions"
+    - "included provider and contracted resources"
+    - "shared drivers"
+    - "missing-data and allocation disclosures."
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_first_issue
+    applies_to: "Licensing output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "For each reporting interval, count a full first issue once using the verified issuer, legal operator, fixed premises and initial case identity. Confirm date_issued, issuance status or signed decision, and official release or availability by file or authorized channel. Treat later status changes independently. Deduplicate repeated notices and matching public and internal rows. A fee, approval for issuance, inspection pass or record creation alone gives no count. A new operator at a previously licensed site qualifies only with evidence of a legally distinct full first issue under this route."
+  - id: measure_case_activity
+    applies_to: "Case work and inspection cycle"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "min"
+    rule: "Tag actual handling, prerequisite review, inspection preparation, scheduling, site work, follow-up and release time to activity and case or shared pool. Distinguish work and travel from elapsed queue time. Use time only as a physical attribution driver where the resource follows time."
+  - id: measure_route
+    applies_to: "Inspection passenger travel"
+    required_property_ref:
+      name: "Length and energy"
+      uuid: ""
+    required_unit: "km and kWh"
+    rule: "Match dated, vehicle or mode-specific journey legs with agency visit and dispatch records. Reconcile odometer or log distance with depot, between-site and return legs. Use actual charge records for electric vehicles. Distinguish driven distance from purchased passenger-distance and record transport geography and mode."
+process_map:
+  - id: licence_docket
+    name: "Application, decision and first release"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Trace case work from receipt and eligibility to first issue and availability."
+    quantitative_reference: "1 item"
+  - id: field_inspection
+    name: "CDPH licensing preparation and site inspection"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Trace pre-issue inspection, disposition and case-linked attempts and follow-up."
+    quantitative_reference: "Per reference flow"
+  - id: inspection_mobility
+    name: "Travel for CDPH licensing inspection"
+    inclusion: "conditional"
+    inclusion_condition: "Recorded field dispatch entails agency or purchased transport."
+    role: "Trace each attributed leg and the actual vehicle or provider."
+    quantitative_reference: "Per reference flow"
+  - id: licensing_facilities
+    name: "Licensing offices and municipal or contracted digital operations"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Capture metered or reconciled shared office, public-contact and information system resources."
+    quantitative_reference: "Per reference flow"
+  - id: service_assets
+    name: "Licensing equipment, fleet and premises over service lives"
+    inclusion: "conditional"
+    inclusion_condition: "Include materially relevant documented asset processes under the declared capital boundary."
+    role: "Allocate production, material maintenance, replacement and retirement using complete service lives."
+    quantitative_reference: "Per reference flow"
+process_inventory:
+  - id: licence_docket
+    label: "Application, decision and first release"
+    inputs:
+      product:
+        - row_id: docket_copy_paper
+          role: "Uncoated office copy paper for the licence docket"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Use paper issued to the actual case or traced print batch including licensing rework and the first paper licence if produced. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_docket_stock
+              source_ids:
+                - chi-retail-food-license
+                - chi-fleet-facility-management
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For licence docket print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: licence_paper_envelope
+          role: "Paper mailing envelope for first licence delivery"
+          name: "Paper mailing envelope for first licence delivery"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use stock issue or documented mailing volume and measured empty envelope mass if the first release is mailed."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_docket_stock
+              source_ids:
+                - chi-fleet-facility-management
+            ranges: []
+        - row_id: mailed_licence_item
+          role: "Contracted carriage of a letter containing the first licence"
+          name: "Contracted carriage of a letter containing the first licence"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Enter each authorized first-release mail item where a matched mail service profile is used. Retain origin, destination, routing scope and service class. Use a separately measured carriage inventory if a matching service profile is unavailable."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_docket_stock
+              source_ids:
+                - chi-fleet-facility-management
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: first_full_restaurant_licence
+          role: "First issued full municipal retail food operating licence for a seated restaurant"
+          name: "First issued full municipal retail food operating licence for a seated restaurant"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one qualifying initial full licence after official issue and authorized release or availability. Visits and separate prerequisites produce no extra licence items."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: collect_case_gate
+              source_ids:
+                - chi-business-license-metadata
+                - chi-case-license-3035897
+                - chi-case-inspections-3035897
+            ranges: []
+      waste:
+        - row_id: discarded_docket_paper
+          role: "Confidential paper waste from licensing operations"
+          name: "Confidential paper waste from licensing operations"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Attribute paper destroyed or collected during in-scope licence work. Verify actual mass and treatment and remove retained records from this quantity."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_docket_stock
+              source_ids:
+                - chi-fleet-facility-management
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For confidential licence docket waste only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      elementary:
+        []
+  - id: field_inspection
+    label: "CDPH licensing preparation and site inspection"
+    inputs:
+      product:
+        - row_id: inspection_sanitizer_strip
+          role: "Single-use sanitizer test strip for site inspection"
+          name: "Single-use sanitizer test strip for site inspection"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include only if the field record demonstrates a public inspection actually used the identified strip chemistry and article. A site checklist cannot establish consumption."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_site_check
+              source_ids:
+                - chi-regulatory-inspection-requirements
+            ranges: []
+        - row_id: inspection_nitrile_glove
+          role: "Single-use nitrile glove for site inspection"
+          name: "Single-use nitrile glove for site inspection"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual issued gloves net of returns and measured or manufacturer-backed article mass if gloves are consumed during inspection."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_site_check
+              source_ids:
+                - chi-regulatory-inspection-requirements
+            ranges: []
+        - row_id: inspection_test_water
+          role: "Potable tap water used for a required licensing check"
+          name: "Potable tap water used for a required licensing check"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include separately observed incremental water under declared supplier scope. Record measured flow and duration or metered volume. Keep background handwashing and dishwashing outside."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_site_check
+              source_ids:
+                - chi-regulatory-inspection-requirements
+            ranges:
+              - role: default_estimate
+                lower: "2"
+                upper: "8"
+                unit: "L/min"
+                basis: "For a checked faucet with a conventional flow-restricting outlet temporarily opened only for the licensing check, use a provisional 2–8 L/min at the observed setting. Multiply by actual timed use. Replace the assumed rate with a timed graduated-vessel reading or a compatible meter. Quantify bottled liquids or other separately observed water inputs on their actual basis."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_inspection_strip
+          role: "Discarded sanitizer test strip from site inspection"
+          name: "Discarded sanitizer test strip from site inspection"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use actual collected mass or discarded count with documented unit mass. Record contamination and the receiving treatment route."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_site_check
+              source_ids:
+                - chi-regulatory-inspection-requirements
+            ranges:
+              - role: default_estimate
+                lower: "1.8e-05"
+                upper: "0.000144"
+                unit: "kg/item"
+                basis: "Use only for a dry simple paper sanitizer indicator strip matching the assumed width of 5–8 mm, length of 30–60 mm and effective full-strip grammage of 120–300 g/m². Multiply by the observed discarded dry count. Use as-discarded measured mass for wet, contaminated, plastic-backed or multi-pad items and retain the authorized destination."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: discarded_inspection_glove
+          role: "Discarded nitrile glove from site inspection"
+          name: "Discarded nitrile glove from site inspection"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Reconcile discarded mass with used stock, any retention and authorized destination. Confirm contamination and actual treatment."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_site_check
+              source_ids:
+                - chi-regulatory-inspection-requirements
+            ranges:
+              - role: default_estimate
+                lower: "0.002"
+                upper: "0.012"
+                unit: "kg/item"
+                basis: "For a dry disposable nitrile glove used during food licence inspection, assume 2–12 g for one conventional unlined disposable nitrile glove, excluding bag and tare. Multiply by observed discarded count. Use actual mass for contaminated, wet, lined or thicker stock and determine the authorized route from the waste record."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: inspection_check_effluent
+          role: "Effluent from an incremental licensing water check to sanitary sewer"
+          name: "Effluent from an incremental licensing water check to sanitary sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record only the incremental licensing check batch discharge that enters the sanitary sewer. Define the batch’s physical boundary, start and end times and receiving outlet. Retain measured outlet volume, other liquid destinations and any quality differences requiring separate treatment. Reconcile external inflows and opening and closing liquid stock inside the same boundary."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_site_check
+              source_ids:
+                - chi-regulatory-inspection-requirements
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "For the licensing check batch, match the physical boundary, time window and volume conditions. Divide measured or reconciled sanitary-sewer outflow at the matching outlet by positive available liquid volume. The divisor is all external liquid inflow crossing the batch boundary (including reagent carrier liquid) plus opening stock minus closing stock for liquid held inside that boundary. Retain the sign of the storage change so a stock increase reduces the available volume. Water drawn from inside stock is represented once by the stock change. Water brought in from outside is recorded once as inflow. Reconcile other outlets, evaporation and measurement uncertainty. Apply the stock change only once in the divisor. With an incomplete balance, omit the ratio and keep the verified outlet measurement."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      elementary:
+        []
+  - id: inspection_mobility
+    label: "Travel for CDPH licensing inspection"
+    inputs:
+      product:
+        - row_id: inspection_vehicle_gasoline
+          role: "Motor gasoline for agency-operated inspection vehicle"
+          name: "Petrol"
+          flow_type: "product"
+          flow_ref:
+            uuid: "1611d42e-3a3f-46ff-b994-466fa33ca65d"
+          property_unit: "Volume / L"
+          description: "Use matched vehicle-level fuel records and compatible service windows or verified telematics. Attribute fuel to the eligible visit share. Use a separate exchange for another actual fuel. For matching unleaded motor petrol use the point-of-use fuel input. Verify supplied grade and blend, and convert recorded litres to m³ by dividing by 1,000. Verify the production and delivery coverage of the fuel supplier profile and account for direct combustion once."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_route
+              source_ids:
+                - chi-fleet-facility-management
+                - chi-oig-fleet-data-2022
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "4"
+                upper: "16"
+                unit: "L/100 vehicle-km"
+                basis: "For the agency-operated compact or mid-size conventional petrol licensing car, assume 6.25–25 vehicle-km/L for ordinary moving operation, equivalent to 4–16 L per 100 actual vehicle-km. Use matching fuel and odometer records and account for idle fuel, cold operation and deadhead in observed route totals. Apply to neither purchased transport nor electric legs."
+                basis_kind: "transport_service"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: inspection_vehicle_charge
+          role: "Grid electricity delivered for charging an agency-operated inspection vehicle"
+          name: "Grid electricity delivered for charging an agency-operated inspection vehicle"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use grid-side charging records, including measured charger losses within the boundary, allocated to vehicle use. Avoid counting charging already assigned from the office supply meter."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_route
+              source_ids:
+                - chi-fleet-facility-management
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "10"
+                upper: "35"
+                unit: "kWh/100 vehicle-km"
+                basis: "For licensing fleet EV charging, use only with a verified small or mid-size battery-electric car in ordinary moving duty. The provisional screen combines 10–28 kWh per 100 vehicle-km of battery-side demand with 0.8–0.95 session charge efficiency, rounded outward to whole kWh. Use matched grid-side measurements and actual distance, reconcile opening and closing charge and allocate real charging loss once. Track any separately measured non-grid charge."
+                basis_kind: "transport_service"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: contracted_taxi_inspector_travel
+          role: "Purchased taxi travel for an inspector"
+          name: "Purchased taxi travel for an inspector"
+          flow_type: "product"
+          property_unit: "Passenger transport service / person-km"
+          description: "For actual purchased taxi travel, compute passenger distance with documented riders and ridden legs and match the supplier dataset basis. If the source is vehicle-distance-based, use its native basis with documented occupancy rather than counting both. Model other modes separately."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_route
+              source_ids:
+                - chi-fleet-facility-management
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: inspection_vehicle_fossil_co2
+          role: "Fossil carbon dioxide to air from agency vehicle gasoline combustion"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Use measured combustion or a compatible tailpipe factor with actual attributed gasoline. Exclude embodied fuel supply and outsourced travel emissions from this direct exchange. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it. Apply the named fossil CO₂ exchange for direct release to non-long-term air with no evidenced finer receiving compartment. Confirm the fuel fossil carbon share separately for a blend."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_route
+              source_ids:
+                - chi-oig-fleet-data-2022
+                - eu-pef-2021
+            ranges:
+              - role: uncertainty_range
+                lower: "67500"
+                upper: "73000"
+                unit: "kg/TJ"
+                basis: "Per TJ of attributed motor gasoline at net calorific value for on-road operation, IPCC Energy Table 3.2.1. Multiply by the documented fossil-fuel energy and keep all non-fossil contributions separate. Use direct measurements or a better matched fuel-specific factor where available."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
+  - id: licensing_facilities
+    label: "Licensing offices and municipal or contracted digital operations"
+    inputs:
+      product:
+        - row_id: licensing_office_power
+          role: "Purchased grid electricity for licensing office end uses"
+          name: "Purchased grid electricity for licensing office end uses"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute residual office plugs, lighting and electrically supplied building loads with service-specific records and compatible shared-use drivers. Remove parent-meter loads already represented in the fleet or digital subinventories."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_utilities
+              source_ids:
+                - chi-fleet-facility-management
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Use for licensing office electric loads with separately logged fleet and computing loads. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: licensing_office_gas
+          role: "Pipeline natural gas for licensing office heat"
+          name: "Natural gas, gaseous"
+          flow_type: "product"
+          flow_ref:
+            uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
+          property_unit: "Volume / m3"
+          description: "Use actual heating fuel under matched meter periods and declared volume conditions. Distinguish gas combustion from bought district heat or electric heating. Use the specified flow when the supply matches gaseous pipeline consumption handover. Match the regional profile and verify the same reference temperature, pressure, composition, density and net calorific value in the meter and supply records."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_utilities
+              source_ids:
+                - chi-fleet-facility-management
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "Divide assigned residual pipeline gas delivered for licensing office heat at matched reference conditions by positive residual metered supply after subtracting direct assignments at the same meter and over the same delivery period. Check closure among other direct gas uses and remaining non-licensing users, the case cohort and any unassigned residual. Keep separately supplied heat, boiler fuel and electricity in their respective pools."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: licensing_office_water
+          role: "Potable tap water for licensing office hygiene"
+          name: "Potable tap water for licensing office hygiene"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Collect agency building or submeter water and occupancy or observed use data. Do not attribute restaurant operating water to this office flow."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_utilities
+              source_ids:
+                - chi-fleet-facility-management
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.0045"
+                upper: "0.012"
+                unit: "m³/visit"
+                basis: "For observed uses of a conventional plumbed washroom in the licensing authority’s own office, assume one 4–9 L flush plus one 0.5–3 L handwash. Multiply by attributed fixture-use counts. Measure actual flush and basin draw and account for clean-up, drinking and other loads separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: licensing_owned_server_power
+          role: "Purchased grid electricity for a municipal licensing server workload"
+          name: "Purchased grid electricity for a municipal licensing server workload"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "For a municipally operated host, attribute computing, storage, network and matched site overhead using measured energy and documented workload, including preparation, shared idle and support. Include a contracted hosting profile only when supplier delivery, relative use and physical boundaries are evidenced and separated."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_host
+              source_ids:
+                - chi-retail-food-license
+                - chi-fleet-facility-management
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide the attributed residual kWh of the municipally operated licensing host by its positive measured residual over the same rack or site and metering period. First remove directly assigned loads. Reconcile measured shared idle and other users using compatible workload and storage accounting. Do not apply facility overhead where the same overhead is included in the parent meter or a purchased service."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: licensing_office_sanitary_effluent
+          role: "Licensing office sanitary effluent to municipal sewer"
+          name: "Licensing office sanitary effluent to municipal sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Determine the sewer-bound volume from discharge data or a supported physical balance. Separate other destinations, including check water at premises, from office discharge."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_utilities
+              source_ids:
+                - chi-fleet-facility-management
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "For the licensing authority office, excluding restaurant check discharges, divide measured sewer flow by positive total liquid input plus documented net storage depletion. Match site, time, physical allocation scope and volumetric conditions. Include all contributing mains and other liquid inputs, and reconcile other outlets, losses and metering uncertainty. At a treatment inlet use only the reconciled site-attributable volume. If the balance cannot close, use individual discharge records."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      elementary:
+        - row_id: licensing_office_gas_fossil_co2
+          role: "Fossil carbon dioxide to air from office gas combustion"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Use actual attributed stationary gas and compatible direct-gas combustion evidence. Differentiate the purchased fuel chain, purchased heat and actual direct releases. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it. Apply the named fossil CO₂ exchange for direct release to non-long-term air with no evidenced finer receiving compartment. Confirm the fuel fossil carbon share separately for a blend."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_utilities
+              source_ids:
+                - chi-fleet-facility-management
+                - eu-pef-2021
+            ranges:
+              - role: uncertainty_range
+                lower: "54300"
+                upper: "58300"
+                unit: "kg/TJ"
+                basis: "Per TJ of attributed pipeline natural gas at net calorific value for commercial and institutional stationary combustion, IPCC Energy Table 2.4. Multiply by the documented fossil-fuel energy and keep all non-fossil contributions separate. Use direct measurements or a better matched fuel-specific factor where available."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
+  - id: service_assets
+    label: "Licensing equipment, fleet and premises over service lives"
+    inputs:
+      product:
+        - row_id: inspection_fleet_car
+          role: "Light passenger car used for agency inspection circuits"
+          name: "Light passenger car used for agency inspection circuits"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use the actual vehicle registry and technology profile, including evidenced service life and maintenance. Separate manufacture and retirement where not already covered by a complete vehicle service profile."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_assets
+              source_ids:
+                - chi-fleet-facility-management
+                - chi-oig-fleet-data-2022
+                - eu-pef-2021
+            ranges: []
+        - row_id: licensing_workstation
+          role: "Laptop computer used by licensing staff"
+          name: "Laptop computer used by licensing staff"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Identify the actual platform, complete lifetime and case-specific use or shared resource driver. Isolate appropriately documented ancillary field devices and separate supplier-owned hosting assets."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_assets
+              source_ids:
+                - chi-retail-food-license
+                - chi-fleet-facility-management
+                - eu-pef-2021
+            ranges: []
+        - row_id: inspection_probe_thermometer
+          role: "Electronic probe thermometer for official site inspections"
+          name: "Electronic probe thermometer for official site inspections"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use item count and full-life device use for documented equipment use only. Document calibration, maintenance, replacements and end of service without assigning the operator's own implements."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_assets
+              source_ids:
+                - chi-regulatory-inspection-requirements
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: licensing_discarded_laptop
+          role: "Discarded licensing office laptop computer"
+          name: "Discarded licensing office laptop computer"
+          flow_type: "waste"
+          property_unit: "Number of items / Item(s)"
+          description: "Reconcile retirement records for municipal licensing laptops with receiving records for the same asset ID or traceable cohort of matching devices. Distinguish discarded equipment from units still in use, transferred for continued use or accepted for reuse. Use this count-based exchange only where the verified receiving treatment measures matching devices and treatment scope per item. For mass-native treatment, use a matching kg waste exchange. Use the net received kg on the receiver’s scale ticket for the same device or cohort. If the ticket records gross mass, subtract packaging and container tare. Account separately for removed accessories or components sent to a different treatment, deducting their mass from this exchange only if it was included in the received weight. A documented prospective scenario may estimate net kg using a mass specification for the matching configuration and handover scope. Label the result as estimated. Apply the existing lifetime-use driver once to the matching treatment burden. Model the treatment separately only when the acquisition or asset profile excludes it. Record the exchange as unresolved if the receiving route, unit or quantity lacks evidence."
+          amount:
+            expression: "Use verified discarded items for matched per-device treatment. Apply the existing lifetime driver and report per reference flow. For mass-native treatment, link the corresponding kg waste exchange using net received mass of the same device or cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_assets
+              source_ids:
+                - chi-fleet-facility-management
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Use only when the receiver measures matching municipal licensing laptops and treatment scope per item. Divide attributable item-equivalents by the positive discarded item count accepted by the receiver for the same asset ID or cohort. Use the existing lifetime-use driver and reconcile other uses and the residual. Exclude equipment still in use, transferred for continued use or accepted for reuse from the discarded count. Reconcile mass-native treatment on net received kg for the matched device or cohort."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      elementary:
+        []
+allocation_rules:
+  - rule_id: trace_docket_and_visits
+    applies_to: "Direct assignment and staged joint work"
+    rule: "Tag supplies, licensing staff work and each field event to the linked initial case wherever records permit. For one visit covering several purposes, subdivide tasks and attributable equipment use first. For each residual joint pool, name all cases and non-licence purposes and use verified resource-related time, stops or another validated physical driver. Keep unsuccessful, pending and unrelated cases in the shared denominator when they use the pool."
+    source_ids:
+      - chi-case-inspections-3035897
+      - eu-pef-2021
+  - rule_id: share_circuits
+    applies_to: "Vehicle and purchased passenger services"
+    rule: "Use recorded route legs including depot starts, return and empty legs. Assign dedicated legs to their service. Allocate common legs by the beneficiary visits or the passenger physical service actually supported by those legs, with a justified route driver and all beneficiaries present. Reconcile allocated distance, fuel and charging to the same vehicle and period. Keep a supplier's bundled vehicle operation separate from municipal fuel, power, tailpipe and asset exchanges."
+    source_ids:
+      - chi-oig-fleet-data-2022
+      - eu-pef-2021
+  - rule_id: share_public_office
+    applies_to: "Utilities, idle load and digital systems"
+    rule: "Match physical meters to site and end uses. Subtract separately metered loads before sharing. Allocate lighting and space conditioning by relevant served or occupied area-time and measured loads, staff-support facilities by documented applicable occupancy, and digital load by comparable measured computing, storage or network activity. Record idle and reserve by assignment, then divide supported idle common loads among all beneficiaries by defensible use or committed capacity. Record the residual share and justify its treatment. Do not use fees, permits granted or crude transaction counts to allocate materially different workloads."
+    source_ids:
+      - chi-fleet-facility-management
+      - eu-pef-2021
+  - rule_id: share_full_service_life
+    applies_to: "Material shared capital"
+    rule: "Screen for capital relevance under the declared study method. For included vehicle, device, document or host infrastructure and building components, assign each acquisition, material service, replacement and retirement phase on a documented full-life basis. Use vehicle distance, equipment activity time, host workload or served area-time matched to the cause for each asset. Include other public and contracted uses, downtime, unassigned capacity and disposition. Document full-lifetime actual and forecast portions and avoid overlap with bundled operations or purchased capital profiles."
+    source_ids:
+      - chi-fleet-facility-management
+      - eu-pef-2021
+  - rule_id: keep_outputs_distinct
+    applies_to: "Permits, notices and inspection evidence"
+    rule: "The full first licence issued and made available is the sole qualifying output. Internal inspection dispositions, payment confirmations, prerequisite acknowledgements and duplicate copies are administrative evidence. Drop separable direct work for independently authorized products and allocate genuinely shared burdens before normalizing. A discarded material flow is assigned to its documented receiving route."
+    source_ids:
+      - chi-inspection-existing-license-status
+      - chi-business-license-metadata
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: collect_case_gate
+      process_id: "licence_docket"
+      flow_role: "Licence output and case linkage"
+      record_type: "Official docket, issue ledger, CDPH observations and dispatch or availability audit"
+      raw_fields: "pseudonymous docket, operator and premises keys, declared activity, application lineage, first received or qualifying intake event, prerequisites and case handling timestamps, inspection IDs and purposes, issue authority and status, recorded issue and first release, interruptions and disposition"
+      collection_method: "Join the agency and operator-site docket to public licence identity and actual visit IDs. Reconcile outsourced or supporting activity and event history against signed status and access evidence. Mask nonpublic identifiers in reporting."
+      unit: "item and min"
+      frequency: "Each case event and release, plus period close"
+      temporal_coverage: "Full prior and current case life through first release"
+      site_scope: "Responsible BACP office, delegated units and participating CDPH district"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Synced docket, duplicate resolution, authorization record and release channel evidence"
+    - protocol_id: collect_docket_stock
+      process_id: "licence_docket"
+      flow_role: "Docket stock, actual mail and waste handling"
+      record_type: "Store ledger, print queue, mailing record and waste manifest"
+      raw_fields: "opening and closing stock, deliveries, issues, returns, net stock mass or counts and article mass, print batch and case link, first-release mail service and destination, destroyed paper mass, recipient and treatment"
+      collection_method: "Trace directly when possible and reconcile common print batches by actual paper issue or weighted sheets. Confirm parcel or letter basis and reconcile any destruction profiles already in a procured service."
+      unit: "kg and Item(s)"
+      frequency: "Per issue, stock event or measured disposal lot"
+      temporal_coverage: "Match operating and case release dates"
+      site_scope: "BACP, supporting document centre and release channel"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable stock count, close report, actual print and mail logs and verified treatment chain"
+    - protocol_id: collect_site_check
+      process_id: "field_inspection"
+      flow_role: "Direct workload and resources of required site checks"
+      record_type: "CDPH assignment, result, equipment log, stock and measured draw or waste record"
+      raw_fields: "visit ID, case link and purpose, dates, time by task, dispositions, stock components and actual issued and returned quantity, qualified product identity, measurement conditions, observed incremental water use and discharge, calibration and waste custody, check batch ID, physical boundary and opening and closing times, externally sourced liquid crossing the boundary in m³ by source including reagent carriers, opening and closing liquid stock inside the boundary, measured sewer outlet volume and destination, other fates and compatible volume conditions"
+      collection_method: "Observe or collate task records. Remove ordinary operator activity and reconcile actual single-case or joint support activity. Record evidence for measured zero and flag unknown separately. Define the liquid balance boundary and window for each licensing check batch. Measure external inflows by source, opening and closing liquid stock inside the same boundary, and actual discharge at the identified outlet. Distinguish internal transfers from external inflows and book each contribution once. Reconcile other outlets, evaporation, stock change and measurement uncertainty. Use verified outlet measurements if the balance is incomplete and disclose unknowns."
+      unit: "min, kg, Item(s) and m3"
+      frequency: "Per planned and actual field event and associated rework"
+      temporal_coverage: "From linked preparation to licensing disposition handed to BACP"
+      site_scope: "CDPH office and exact visited premises"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Case linkage, exact task and asset boundaries, metered records and waste custody, batch boundary and times, measured source inflows, opening and closing liquid stock records, identified receiving outlet and volume, other fate records"
+    - protocol_id: collect_route
+      process_id: "inspection_mobility"
+      flow_role: "Agency and purchased travel"
+      record_type: "Assignment, odometer or location logs, refueling or charging and travel vouchers"
+      raw_fields: "visit purpose, stop and leg times, driven and passenger distance, charge meter, energy and fuel identity, quantity and period, vehicle technology, custody, trip beneficiaries, measured or evidenced factor and boundary"
+      collection_method: "Reconcile complete route logs and vehicle-period fuel or traction electricity. Cross-check missing GPS with alternatives and distinguish dispatch with no field trip from a driven unsuccessful visit."
+      unit: "km, L, kWh, person-km and kg"
+      frequency: "Per trip and fuel or charge interval"
+      temporal_coverage: "All legs and users within the matched fuel or charging accounting interval"
+      site_scope: "City fleet depots, agency and contracted trips and exact premises"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Odometer or itinerary reconciliation, actual occupancy, meter and inventory corroboration and source coverage"
+    - protocol_id: collect_utilities
+      process_id: "licensing_facilities"
+      flow_role: "Office utilities and sanitary and stationary releases"
+      record_type: "Meter tree, bills, occupancy and facilities or disposal record"
+      raw_fields: "meter ID, zone and uses, served area and occupancy with timestamps, utility units and conditions, supplies, recorded downtime and site exclusions, sewage destination and energy reports including fuel, emissions and treatment boundaries"
+      collection_method: "Reconcile supplier billing and interval meter record with served users. Deduct fleet and server allocations from the common meter before residual allocation."
+      unit: "kWh, m3 and kg"
+      frequency: "Meter intervals and each bill close"
+      temporal_coverage: "Service activity and evidenced associated idle and shared load in matched intervals"
+      site_scope: "Involved office and ancillary facility zones only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated utilities, supported service footprint, outlet records and evidence for estimates"
+    - protocol_id: collect_host
+      process_id: "licensing_facilities"
+      flow_role: "Digital processing and storage for initial files"
+      record_type: "Workload logs, hosted service boundary, meter and contract records"
+      raw_fields: "task and file-class, compute duration or energy, storage-time, data movement, inspected idle capacity, facility overhead, vendor data centre and electricity geography, shared system users and matching service scope"
+      collection_method: "Attribute by measured workload and energy or corroborated supplier inventory. Retain facility versus device meter scope and any allocated hosting, network and capital content. Confirm in-case retention and background backups before allocation."
+      unit: "kWh, h, allocated device-hours and measured storage-time"
+      frequency: "Per workload sample with representative idle windows and contract period"
+      temporal_coverage: "From eligible initial intake through release and active case storage"
+      site_scope: "Declared municipal IT and applicable provider systems"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Usage reconciliation, meter and site, infrastructure profile and scope attestations"
+    - protocol_id: collect_assets
+      process_id: "service_assets"
+      flow_role: "Material lifetime shares"
+      record_type: "Agency or provider asset registry, procurement, usage and retirement evidence"
+      raw_fields: "asset ID and technical configuration, component and acquisition data, handover and retirement dates, actual and expected physical use by all beneficiaries, standby and downtime, repair, replacement, transfer and waste destination, device- or cohort-level retirement and discard count, continued use, reuse or transfer, receiver and treatment scope, native treatment unit, scale ticket and tare, separately treated accessories or components, and scenario mass specification"
+      collection_method: "Identify phases covered by procurement data and use physical matching over full useful life. Reconcile pooled and unassigned shares, separate maintenance identities and actual or projected final route. Match the asset or cohort to receiving evidence and distinguish discard from transfer or reuse. Verify the receiver’s unit. For mass-native treatment obtain net received kg. Deduct tare when deriving net kg from gross weight. Adjust for separately treated accessories or components only if their mass was included in the received weight. In a documented prospective scenario, use a mass specification of matching configuration and handover scope and identify the estimate. Apply the existing life driver once and check acquisition or capital coverage. Track unsupported routes, units or quantities as unresolved."
+      unit: "Item(s), kg, km, device-hours or area-time by physical record"
+      frequency: "Each equipment register change and inventory close"
+      temporal_coverage: "Complete elapsed and remaining life with explicit projections"
+      site_scope: "Declared municipal, delegated and applicable hosting assets"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset register, supply stage boundaries, actual use, comparable forecasts and final fate evidence, matching receiver ticket and native unit, net and tare weights or matched device mass specification for the documented scenario"
+  calculation_rules:
+    - id: reconcile_initial_case_window
+      applies_to: "Issuance count N and case stock"
+      rule: "Identify first qualifying releases within the declared window. Independently reconcile opening active initial cases and received initial cases against first full releases, denied, withdrawn or cancelled, other route or transfer, and closing active cases. Assign one status per initial lineage at close. Maintain a separate issue awaiting release status among active cases. Carry direct work across periods with the same case key and include all traced direct work on the released cases, including preparations and linked pre-issue retries. Report direct effort for unsuccessful and still-open cases separately. Never transfer it to granted cases unless genuinely shared."
+      inputs:
+        - "Linked stage ledger"
+        - "case-event history and nonduplicated first release evidence"
+      output: "Distinct full first licences N in item and separate case status ledger"
+      source_ids:
+        - chi-case-license-3035897
+        - chi-case-inspections-3035897
+        - chi-business-license-metadata
+    - id: close_physical_records
+      applies_to: "Docket, field-use and waste exchanges"
+      rule: "Match opening stock and receipts to closing stock, documented issues net of returns and other stock transfers. Assign relevant articles to actual tasks. Convert counts to mass with verified representative unit mass when required. Reconcile draw and discharge separately and keep retained stock and evidence distinct from recorded waste. Resolve unknown mass, grade, identity or open disposal before declaring a complete inventory."
+      inputs:
+        - "Material issues"
+        - "event logs"
+        - "stock closure"
+        - "item weights"
+        - "incremental water and receivers"
+      output: "Attributed exchanges in measured mass, volume or count"
+      source_ids:
+        - chi-regulatory-inspection-requirements
+        - chi-fleet-facility-management
+    - id: allocate_route_and_direct_release
+      applies_to: "Travel work, energy and direct emissions"
+      rule: "Combine each documented leg's distance with actual riders only for a passenger-distance basis. Reconcile a vehicle and period's available fuel using recorded fueling and opening and closing stocks or equivalent measured usage. Allocate common energy by matched physical route share or measured energy. Derive a direct combustion species only with an applicable same-technology tailpipe or stationary-consumption factor on its native fuel basis, performing any supported conversion once. Report any non-exhaust releases or additional measured species individually when relevant."
+      inputs:
+        - "Route IDs"
+        - "rider logs"
+        - odometer
+        - "fuel and charge record"
+        - "compatible factor coverage"
+      output: "Attributed travelled passenger distance, fuel and electricity and direct mass flows"
+      source_ids:
+        - chi-oig-fleet-data-2022
+        - eu-pef-2021
+    - id: attribute_shared_pools
+      applies_to: "Service period and full-life shares"
+      rule: "For each physically homogeneous pool, first subtract amounts already assigned by direct measurement. Multiply remaining physical quantity by the completed eligible cases' driver share of the full comparable driver quantity. For each included asset phase, multiply phase quantity by the matched eligible full-life use share. Reconcile residual, other users and idle capacity on the same physical basis. Test material alternatives and keep period use and lifetime utilization separate."
+      inputs:
+        - "Matched meter or asset-phase quantity"
+        - "eligible driver and complete period or lifetime driver"
+      output: "Attributed physical quantity and reconciled non-eligible and residual shares"
+      source_ids:
+        - chi-fleet-facility-management
+        - eu-pef-2021
+    - id: normalize_first_licence
+      applies_to: "Eligible first licences and allocated exchanges"
+      rule: "For each actual homogeneous exchange, sum eligible case- and stage-attributed amounts once, including supported cross-period and shared shares of the same releases. Divide that amount by the same verified positive whole N. Changes in date range, intake route, scope assumptions or boundary require full reconciliation of physical amounts and N."
+      inputs:
+        - "Case-attributed exchange totals and validated N"
+      output: "Quantity per first licence in native or documented converted units"
+      source_ids:
+        - chi-case-license-3035897
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: linkage_and_event_precision
+      applies_to: "Application, inspection, issue and release linkage"
+      requirement: "Establish repeatable linkage across agencies using the appropriate official licence and docket keys. Validate purpose, status and date granularity. Document first availability evidence and open gaps in exact timing. Keep public case observations separate from the participating cohort records and remove unnecessary personal identifiers."
+      evidence: "Public records and documented crosswalk with authorized records and controlled access"
+    - id: observed_and_unknown
+      applies_to: "Inventory and routes"
+      requirement: "Record independent supplier and operator scope, original units, measurements and documented estimates by physical flow. Mark true zeros with reasons and unresolved values as gaps. An inspection pass, a historical fleet study or a budget cannot establish specific consumption."
+      evidence: "Stock and purchase records, calibrated measurements, route, billing and custody evidence"
+    - id: periods_and_counter_claims
+      applies_to: "Cross-period case effort and shared resources"
+      requirement: "Record dates, district, responsible offices, vehicle or provider, activity mix and inventory completeness. Review cases and other services claiming the same route, office load or digital capacity. Explain sensitivity to supported allocation and lifetime alternatives."
+      evidence: "Period and case reconciliation, meter tree, driver ledger and full-life evidence"
+validation_rules:
+  - rule_id: check_route_and_output
+    applies_to: "Eligible legal service"
+    rule: "Require evidence for first non-conditional full municipal issuance and first availability for an eligible fixed-site seated restaurant. Reject candidate licence numbers with only payment, conditional approval, inspections, unreleased decisions, conflicting purposes or other place or operator identity. Exclude later canvass from initial work."
+    source_ids:
+      - chi-retail-food-license
+      - chi-case-license-3035897
+      - chi-case-inspections-3035897
+  - rule_id: reject_invalid_issue_count
+    applies_to: "Reference denominator and cohort"
+    rule: "Reject missing, zero, negative, fractional or non-finite N. Reject duplicated first grants, direct workloads of unrelated or unsuccessful cases assigned as eligible activity, unmatched movement between opening and closing case statuses and material missing eligible prior-period work."
+    source_ids:
+      - chi-business-license-metadata
+      - chi-case-license-3035897
+  - rule_id: reject_driver_and_inventory_mismatch
+    applies_to: "Physical quantities, shared pools and lifecycle"
+    rule: "Reject nonpositive or non-finite division bases, incompatible denominators and units, shares outside zero to one, double-counted utilities, routes or coupled assets and unexplained materially incomplete pools. Reject unsupported substitute quantities and unverified treatment where material. Record unknowns separately from actual zero use."
+    source_ids:
+      - chi-oig-fleet-data-2022
+      - eu-pef-2021
+  - rule_id: check_comparability
+    applies_to: "Comparisons and downstream application"
+    rule: "Compare only verified equivalent initial statutory scope, restaurant route, delivery and application statuses, geographically relevant providers, observed workload and supported attribution rules. Document differences in repeat visits, review structures, intake and release modes, travel, utilities and shared capital. Do not infer compliance risk or staffing performance from environmental exchanges."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes
+      - chi-retail-food-license
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Environmental inventory of first full municipal licensing for an eligible restaurant"
+  allowed_use: "Chicago reporting periods with equivalent statutory scope and materially matched physical foreground, agency roles and treatment boundaries"
+  excluded_use: "Meal supply, single inspection service, advisory screening, later public health surveillance, independent authorizations and restaurant permitting as a whole"
+  required_metadata: "Applicable authority procedures, case and premises scope, event linkage and timing, issue and first availability, period and dispositions, dispatch and site evidence, agency and contracted boundaries, resource profiles and allocation"
+  required_quality_disclosure: "Provider and reporting periods, evidenced coverage and unsupported gaps, case and route mix, estimation, actual zeroes and sensitivity of capital, shared load and transport"
+  update_trigger: "Change in jurisdictional rules, licence class, deciding authority, inspection or release workflow, fleet, contracted hosting, office service or physical source coverage"
+data_sources:
+  - id: "unsd-cpc-3-0-explanatory-notes"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), June 2025, pp. 492–493, subclass 91135"
+    used_for: "Restaurant operation regulation and distinct adjacent products"
+  - id: "chi-retail-food-license"
+    type: "official_guidance"
+    reference: "[Chicago BACP, Retail Food Establishment License](https://chicago.gov/city/en/sites/chicago-business-licensing/home/restaurantscafesgrocerystoresandmarkets.html), application and operating requirements"
+    used_for: "Initial licence sequence, prerequisite checks and independent ongoing oversight"
+  - id: "chi-business-license-metadata"
+    type: "official_guidance"
+    reference: "[Chicago Data Portal, Business Licenses](https://data.cityofchicago.org/Community-Economic-Development/Business-Licenses/r5kz-chrr), About and field definitions"
+    used_for: "Initial application, official issue field and status versus changes and renewal"
+  - id: "chi-food-inspection-metadata"
+    type: "official_guidance"
+    reference: "[Chicago Data Portal, Food Inspections](https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5), About and field definitions"
+    used_for: "Inspection ID, type and observed result semantics"
+  - id: "chi-case-license-3035897"
+    type: "official_guidance"
+    reference: "[Chicago BACP Business Licenses, licence 3035897](https://data.cityofchicago.org/resource/r5kz-chrr.json?license_number=3035897&%24select=id%2Clicense_id%2Clicense_number%2Cdoing_business_as_name%2Clicense_description%2Clicense_code%2Cbusiness_activity%2Capplication_type%2Capplication_created_date%2Capplication_requirements_complete%2Cpayment_date%2Cconditional_approval%2Clicense_approved_for_issuance%2Cdate_issued%2Clicense_status%2Clicense_start_date%2Cexpiration_date), official API extract, row 3035897-20251118"
+    used_for: "First actual non-conditional issue for the recorded seated dining activity"
+  - id: "chi-case-inspections-3035897"
+    type: "official_guidance"
+    reference: "[Chicago CDPH Food Inspections, licence 3035897](https://data.cityofchicago.org/resource/4ijn-s7e5.json?license_=3035897&%24select=inspection_id%2Cdba_name%2Clicense_%2Cfacility_type%2Crisk%2Cinspection_date%2Cinspection_type%2Cresults&%24order=inspection_date%20asc%2Cinspection_id%20asc&%24limit=100), official API extract, inspection IDs 2619866, 2626850 and 2630294"
+    used_for: "Separate recorded Not Ready and Pass before issue and later Canvass"
+  - id: "chi-inspection-existing-license-status"
+    type: "official_guidance"
+    reference: "[Chicago License Application Inspections](https://webapps1.chicago.gov/RestaurantLicenseInspections/home), portal notice on inspection clearance and issuance"
+    used_for: "CDPH or other inspection clearance does not itself establish first issue"
+  - id: "chi-regulatory-inspection-requirements"
+    type: "official_guidance"
+    reference: "[Chicago Licensing Requirements for Food Establishments](https://webapps1.chicago.gov/healthinspection/licrequirements), premises condition and sanitation standards"
+    used_for: "Scope of physical checks and distinction from restaurant operations and inventory amounts"
+  - id: "chi-zoning-review"
+    type: "official_guidance"
+    reference: "[Chicago Department of Business Affairs and Consumer Protection, Zoning](https://chicago.gov/city/en/depts/bacp/supp_info/zoning.html), overview of business licence zoning review"
+    used_for: "Case-specific zoning confirmation submitted for licensing"
+  - id: "chi-fleet-facility-management"
+    type: "official_guidance"
+    reference: "[City of Chicago, Moving Chicago Forward](https://movingforward.chicago.gov/download/Moving%20Chicago%20Forward.pdf), p. 129, Fleet and Facility Management"
+    used_for: "City fleet, facility utilities, graphics and mail operations as resource collection scope"
+  - id: "chi-oig-fleet-data-2022"
+    type: "official_guidance"
+    reference: "[Chicago Office of Inspector General, Third Quarter 2022 Report](https://igchicago.org/wp-content/uploads/2023/08/OIG-Third-Quarter-2022-Report.pdf), p. 32, non-public-safety vehicle GPS notification"
+    used_for: "Fleet data sources and historical reporting limitations, with no case inventory estimate"
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, PEF Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§4.4.3, 4.4.4 and 4.5, PDF pp. 54, 59 and 87"
+    used_for: "Transport parameters, conditional capital relevance and subdivision or physical allocation; no numerical input for Chicago"
+  - id: "ipcc-energy-2006"
+    type: "method_factor"
+    reference: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Table 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)"
+    used_for: "CO₂ factor uncertainty for matched fuel and combustion categories on a net calorific value basis."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:961436bd9471a1efa91bab72c8d34f203968096234bdee9ba52f8686afdce664"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6765"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6765
+          line: 59
+          column: 1
+        end:
+          offset: 10659
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First evidenced official receipt of business information or licence application tied to the same initial docket. Identify operator, premises, declared activity and statutory route. Public application_created_date is a system creation date and cannot by itself date receipt. |\n| starting_condition_role | Trace required zoning confirmation, debt and payment-status checks, premises readiness scheduling, correction responses and reinspection to that same licence. Include case-attributable work by either department and required case-specific verification by supporting offices. |\n| product_classification_scope | Initial full authorization of restaurant operation in CPC 3.0 subclass 91135. Distinguish the administrative output from separate public health or sanitation administration and from the food service entering the market. |\n| recursive_input_rule | Use comparable upstream data for purchased goods, energy, hosting, passenger transport, mail and waste treatment. Unpack a provider's physical operations only after excluding overlapping exchanges from any purchased service profile. |\n| upstream_dataset_requirement | Match goods and waste by physical form, treatment, location and period. Match travel by mode, vehicle and energy source. Match outsourced digital resources to the covered hosting boundary and declared service activity. |\n| disclosure | Report the service boundary and evidence, periods, excluded authorizations, case disposition, interruptions and reinspection, provider offices and digital resources, allocated shared loads, asset and disposal profiles and unresolved gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `bound_prerequisites` | Licence prerequisites | Include case-specific checking, receiving and using sanitation credentials, zoning confirmation and other official prerequisites. Separately supplied credentials, permissions and construction stay outside. Allocate the burden of shared municipal review only to its evidenced contributing work. | `chi-retail-food-license`, `chi-zoning-review`, `chi-regulatory-inspection-requirements` |\n| `bound_pre_issue` | CDPH inspection and correction sequence | Include attributable preparation, visits, result entry and linked follow-up through first release. For an incomplete or Not Ready action, count only actual workload and travel. A cancelled visit without field dispatch may still entail scheduling or file work. Distinguish post-issue canvass, complaint and enforcement work using dispatch purpose, type and case status. Include incremental measured equipment operation during a required public check only if caused by the inspection and within the declared provider inventory. | `chi-case-inspections-3035897`, `chi-food-inspection-metadata`, `chi-regulatory-inspection-requirements` |\n| `bound_release` | Final issue and notice | Include decision review, licence production, entry in the authority register and first dispatch or official availability. A pre-issue inspection disposition or approved-for-issuance date can support the gate, but cannot replace issue and release evidence. Routine post-release retention or processing relates to later administrative services. | `chi-business-license-metadata`, `chi-case-license-3035897`, `chi-inspection-existing-license-status` |\n| `bound_restaurant` | Restaurant assets and food handling | Use refrigeration, handwashing, sanitation documentation and ventilation as observed readiness evidence. Keep the premises' equipment inventories, routine operating utilities, food, operator remediation and ongoing monitoring outside the regulatory service. No assumption of sampling or independent testing follows from a checklist. | `unsd-cpc-3-0-explanatory-notes`, `chi-regulatory-inspection-requirements` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 296
+              line: 8
+              column: 1
+            end:
+              offset: 385
+              line: 8
+              column: 90
+          text: "# Chicago’s first full retail food establishment licence issuance for a seated restaurant"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6765
+              line: 59
+              column: 1
+            end:
+              offset: 6786
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_47658"
+      family: "allocation"
+      span:
+        start:
+          offset: 47658
+          line: 660
+          column: 1
+        end:
+          offset: 50968
+          line: 670
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `trace_docket_and_visits` | Direct assignment and staged joint work | Tag supplies, licensing staff work and each field event to the linked initial case wherever records permit. For one visit covering several purposes, subdivide tasks and attributable equipment use first. For each residual joint pool, name all cases and non-licence purposes and use verified resource-related time, stops or another validated physical driver. Keep unsuccessful, pending and unrelated cases in the shared denominator when they use the pool. | `chi-case-inspections-3035897`, `eu-pef-2021` |\n| `share_circuits` | Vehicle and purchased passenger services | Use recorded route legs including depot starts, return and empty legs. Assign dedicated legs to their service. Allocate common legs by the beneficiary visits or the passenger physical service actually supported by those legs, with a justified route driver and all beneficiaries present. Reconcile allocated distance, fuel and charging to the same vehicle and period. Keep a supplier's bundled vehicle operation separate from municipal fuel, power, tailpipe and asset exchanges. | `chi-oig-fleet-data-2022`, `eu-pef-2021` |\n| `share_public_office` | Utilities, idle load and digital systems | Match physical meters to site and end uses. Subtract separately metered loads before sharing. Allocate lighting and space conditioning by relevant served or occupied area-time and measured loads, staff-support facilities by documented applicable occupancy, and digital load by comparable measured computing, storage or network activity. Record idle and reserve by assignment, then divide supported idle common loads among all beneficiaries by defensible use or committed capacity. Record the residual share and justify its treatment. Do not use fees, permits granted or crude transaction counts to allocate materially different workloads. | `chi-fleet-facility-management`, `eu-pef-2021` |\n| `share_full_service_life` | Material shared capital | Screen for capital relevance under the declared study method. For included vehicle, device, document or host infrastructure and building components, assign each acquisition, material service, replacement and retirement phase on a documented full-life basis. Use vehicle distance, equipment activity time, host workload or served area-time matched to the cause for each asset. Include other public and contracted uses, downtime, unassigned capacity and disposition. Document full-lifetime actual and forecast portions and avoid overlap with bundled operations or purchased capital profiles. | `chi-fleet-facility-management`, `eu-pef-2021` |\n| `keep_outputs_distinct` | Permits, notices and inspection evidence | The full first licence issued and made available is the sole qualifying output. Internal inspection dispositions, payment confirmations, prerequisite acknowledgements and duplicate copies are administrative evidence. Drop separable direct work for independently authorized products and allocate genuinely shared burdens before normalizing. A discarded material flow is assigned to its documented receiving route. | `chi-inspection-existing-license-status`, `chi-business-license-metadata`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 296
+              line: 8
+              column: 1
+            end:
+              offset: 385
+              line: 8
+              column: 90
+          text: "# Chicago’s first full retail food establishment licence issuance for a seated restaurant"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 47658
+              line: 660
+              column: 1
+            end:
+              offset: 47698
+              line: 660
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_65355"
+      family: "validation"
+      span:
+        start:
+          offset: 65355
+          line: 702
+          column: 1
+        end:
+          offset: 67383
+          line: 711
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `check_route_and_output` | Eligible legal service | Require evidence for first non-conditional full municipal issuance and first availability for an eligible fixed-site seated restaurant. Reject candidate licence numbers with only payment, conditional approval, inspections, unreleased decisions, conflicting purposes or other place or operator identity. Exclude later canvass from initial work. | `chi-retail-food-license`, `chi-case-license-3035897`, `chi-case-inspections-3035897` |\n| `reject_invalid_issue_count` | Reference denominator and cohort | Reject missing, zero, negative, fractional or non-finite N. Reject duplicated first grants, direct workloads of unrelated or unsuccessful cases assigned as eligible activity, unmatched movement between opening and closing case statuses and material missing eligible prior-period work. | `chi-business-license-metadata`, `chi-case-license-3035897` |\n| `reject_driver_and_inventory_mismatch` | Physical quantities, shared pools and lifecycle | Reject nonpositive or non-finite division bases, incompatible denominators and units, shares outside zero to one, double-counted utilities, routes or coupled assets and unexplained materially incomplete pools. Reject unsupported substitute quantities and unverified treatment where material. Record unknowns separately from actual zero use. | `chi-oig-fleet-data-2022`, `eu-pef-2021` |\n| `check_comparability` | Comparisons and downstream application | Compare only verified equivalent initial statutory scope, restaurant route, delivery and application statuses, geographically relevant providers, observed workload and supported attribution rules. Document differences in repeat visits, review structures, intake and release modes, travel, utilities and shared capital. Do not infer compliance risk or staffing performance from environmental exchanges. | `unsd-cpc-3-0-explanatory-notes`, `chi-retail-food-license`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 296
+              line: 8
+              column: 1
+            end:
+              offset: 385
+              line: 8
+              column: 90
+          text: "# Chicago’s first full retail food establishment licence issuance for a seated restaurant"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 65355
+              line: 702
+              column: 1
+            end:
+              offset: 65377
+              line: 702
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "bound_prerequisites"
+      identity_kind: "explicit"
+      unit_id: "normative_6765"
+      source_span:
+        start:
+          offset: 8555
+          line: 74
+          column: 1
+        end:
+          offset: 8991
+          line: 74
+          column: 437
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "bound_pre_issue"
+      identity_kind: "explicit"
+      unit_id: "normative_6765"
+      source_span:
+        start:
+          offset: 8992
+          line: 75
+          column: 1
+        end:
+          offset: 9690
+          line: 75
+          column: 699
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "bound_release"
+      identity_kind: "explicit"
+      unit_id: "normative_6765"
+      source_span:
+        start:
+          offset: 9691
+          line: 76
+          column: 1
+        end:
+          offset: 10184
+          line: 76
+          column: 494
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "bound_restaurant"
+      identity_kind: "explicit"
+      unit_id: "normative_6765"
+      source_span:
+        start:
+          offset: 10185
+          line: 77
+          column: 1
+        end:
+          offset: 10657
+          line: 77
+          column: 473
+    - pointer: "/allocation_rules/0"
+      rule_id: "trace_docket_and_visits"
+      identity_kind: "explicit"
+      unit_id: "normative_47658"
+      source_span:
+        start:
+          offset: 47771
+          line: 664
+          column: 1
+        end:
+          offset: 48346
+          line: 664
+          column: 576
+    - pointer: "/allocation_rules/1"
+      rule_id: "share_circuits"
+      identity_kind: "explicit"
+      unit_id: "normative_47658"
+      source_span:
+        start:
+          offset: 48347
+          line: 665
+          column: 1
+        end:
+          offset: 48933
+          line: 665
+          column: 587
+    - pointer: "/allocation_rules/2"
+      rule_id: "share_public_office"
+      identity_kind: "explicit"
+      unit_id: "normative_47658"
+      source_span:
+        start:
+          offset: 48934
+          line: 666
+          column: 1
+        end:
+          offset: 49692
+          line: 666
+          column: 759
+    - pointer: "/allocation_rules/3"
+      rule_id: "share_full_service_life"
+      identity_kind: "explicit"
+      unit_id: "normative_47658"
+      source_span:
+        start:
+          offset: 49693
+          line: 667
+          column: 1
+        end:
+          offset: 50389
+          line: 667
+          column: 697
+    - pointer: "/allocation_rules/4"
+      rule_id: "keep_outputs_distinct"
+      identity_kind: "explicit"
+      unit_id: "normative_47658"
+      source_span:
+        start:
+          offset: 50390
+          line: 668
+          column: 1
+        end:
+          offset: 50966
+          line: 668
+          column: 577
+    - pointer: "/validation_rules/0"
+      rule_id: "check_route_and_output"
+      identity_kind: "explicit"
+      unit_id: "normative_65355"
+      source_span:
+        start:
+          offset: 65450
+          line: 706
+          column: 1
+        end:
+          offset: 65937
+          line: 706
+          column: 488
+    - pointer: "/validation_rules/1"
+      rule_id: "reject_invalid_issue_count"
+      identity_kind: "explicit"
+      unit_id: "normative_65355"
+      source_span:
+        start:
+          offset: 65938
+          line: 707
+          column: 1
+        end:
+          offset: 66354
+          line: 707
+          column: 417
+    - pointer: "/validation_rules/2"
+      rule_id: "reject_driver_and_inventory_mismatch"
+      identity_kind: "explicit"
+      unit_id: "normative_65355"
+      source_span:
+        start:
+          offset: 66355
+          line: 708
+          column: 1
+        end:
+          offset: 66833
+          line: 708
+          column: 479
+    - pointer: "/validation_rules/3"
+      rule_id: "check_comparability"
+      identity_kind: "explicit"
+      unit_id: "normative_65355"
+      source_span:
+        start:
+          offset: 66834
+          line: 709
+          column: 1
+        end:
+          offset: 67381
+          line: 709
+          column: 548
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6765"
+      source_span:
+        start:
+          offset: 6765
+          line: 59
+          column: 1
+        end:
+          offset: 6786
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6765"
+      source_span:
+        start:
+          offset: 6814
+          line: 63
+          column: 1
+        end:
+          offset: 8482
+          line: 70
+          column: 256
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_47658"
+      source_span:
+        start:
+          offset: 47658
+          line: 660
+          column: 1
+        end:
+          offset: 47698
+          line: 660
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_65355"
+      source_span:
+        start:
+          offset: 65355
+          line: 702
+          column: 1
+        end:
+          offset: 65377
+          line: 702
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:961436bd9471a1efa91bab72c8d34f203968096234bdee9ba52f8686afdce664"
+  generated_content_sha256: "sha256:9ffeca65945b1100c3cd479b4406c752813aab2a0f6a608aa03df9ccfe3ac665"

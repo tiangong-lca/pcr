@@ -1,0 +1,500 @@
+{
+  "code": "91191",
+  "files": {
+    "manifest.yaml": "0c6170067ca671d79d345b3e7017177309b1474a27dd8c971d0515f8f62da440",
+    "pcr.en-US.md": "4c5e977b9ae3fe1ad3defa77e305c6ea9fe5ee5ace8e16a0a79dca022e8d53eb",
+    "pcr.zh-CN.md": "fcd0b7ab0523c1f9657345dd47bd240d4f398f8d33d23a7a122669c187a7bdfb",
+    "structured.yaml": "d43fd2accc6b0dab94c827d7e836102daf90ca5a0e6866e8f891635c82be924f"
+  },
+  "exchanges": [
+    {
+      "process": "qualify_surplus",
+      "row": "formal_surplus_intake",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_eligibility",
+      "baseline_name": "Verified statutory surplus case intake dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Verified statutory surplus case intake dossier",
+      "verify_with": "Masked case opening and eligibility event ledger"
+    },
+    {
+      "process": "prepare_registration",
+      "row": "received_surplus_intake",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_eligibility",
+      "baseline_name": "Verified statutory surplus case intake dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Verified statutory surplus case intake dossier",
+      "verify_with": "Masked case opening and eligibility event ledger"
+    },
+    {
+      "process": "prepare_registration",
+      "row": "prepared_surplus_registration",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_register",
+      "baseline_name": "Consented initial statutory surplus PIMS registration dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Consented initial statutory surplus PIMS registration dossier",
+      "verify_with": "Recorded consent, manager attestation and submission statuses"
+    },
+    {
+      "process": "validate_activation",
+      "row": "received_surplus_registration",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_register",
+      "baseline_name": "Consented initial statutory surplus PIMS registration dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Consented initial statutory surplus PIMS registration dossier",
+      "verify_with": "Recorded consent, manager attestation and submission statuses",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "At most one matching final handoff exists per tracked case at the cutoff. Zero is a verified pre-handoff state, never an output unit for completed modeling or missing evidence. The final-copy count does not quantify total handled files or unsuccessful/reworked workload.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/case",
+            "basis": "One consented dossier per matched final handoff to activation validation. Revisions and repeated contacts are case work, with no additional final transfer. Test per candidate case lineage at the handoff cutoff. Count zero only where the ledger confirms no completed final handoff by that cutoff. The range applies to the linked case state before normalization.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "psc-surplus-priority-guide"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "validate_activation",
+      "row": "first_activated_surplus_priority_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_activate",
+      "baseline_name": "First active PIMS statutory surplus priority administration record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "First active PIMS statutory surplus priority administration record",
+      "verify_with": "PIMS authorization and status event record with masked references"
+    },
+    {
+      "process": "case_support",
+      "row": "surplus_priority_written_translation",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of words / word",
+      "collection": "cp_contact",
+      "baseline_name": "Authority-commissioned written translation for surplus registration support",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Authority-commissioned written translation for surplus registration support",
+      "verify_with": "Task and attendance log, supplier delivery and occupancy records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain provider accepted-word records and commissioning agreements by language and case through first activation. Count actually delivered scope against the source-text count definition agreed with the provider. A portal/manual or the existence of translations establishes no job frequency or word-count cap. Record absence only from the actual procurement/eligibility route."
+      }
+    },
+    {
+      "process": "case_support",
+      "row": "surplus_priority_interpretation",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Duration / min",
+      "collection": "cp_contact",
+      "baseline_name": "Authority-commissioned interpretation for required registration consultation",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Authority-commissioned interpretation for required registration consultation",
+      "verify_with": "Task and attendance log, supplier delivery and occupancy records"
+    },
+    {
+      "process": "case_support",
+      "row": "priority_admin_meeting_room",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area-time / m²·h",
+      "collection": "cp_contact",
+      "baseline_name": "Externally supplied room service for actual priority entitlement casework",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Externally supplied room service for actual priority entitlement casework",
+      "verify_with": "Task and attendance log, supplier delivery and occupancy records"
+    },
+    {
+      "process": "case_support",
+      "row": "priority_admin_a4_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / sheet",
+      "collection": "cp_media",
+      "baseline_name": "Uncoated A4 office paper for actual surplus registration paperwork",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Uncoated A4 office paper for actual surplus registration paperwork",
+      "verify_with": "Media stock and actual print or packing records, discard and receiving logs",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "case_support",
+      "row": "priority_admin_black_toner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Black dry toner consumed in priority registration office printing",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Black dry toner consumed in priority registration office printing",
+      "verify_with": "Media stock and actual print or packing records, discard and receiving logs"
+    },
+    {
+      "process": "case_support",
+      "row": "priority_admin_document_envelope",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_media",
+      "baseline_name": "Uncoated paper envelope used for evidenced pre-activation document dispatch",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Uncoated paper envelope used for evidenced pre-activation document dispatch",
+      "verify_with": "Media stock and actual print or packing records, discard and receiving logs",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain accepted stock issues and dispatch register including repeat evidence dispatch, returns, and destroyed stock before first activation. Use physical package counts per actual event and reconcile to stock. Portal route and case count do not establish a maximum packing count."
+      }
+    },
+    {
+      "process": "case_support",
+      "row": "priority_admin_pregate_road_courier",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Transport work / tonne-km",
+      "collection": "cp_dispatch",
+      "baseline_name": "Purchased road courier transport for verified pre-activation evidence transfer",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Purchased road courier transport for verified pre-activation evidence transfer",
+      "verify_with": "Shipping and actual receipt records indicating causal role"
+    },
+    {
+      "process": "case_support",
+      "row": "priority_admin_grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_site",
+      "baseline_name": "Grid electricity delivered to an in-scope priority casework office",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity delivered to an in-scope priority casework office",
+      "verify_with": "Workplace meters and physical users' activity/occupancy",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Allocation integrity only for priority-case office grid kWh before PIMS activation. The admissible ratio follows from a verified matched residual and a matched complete causal driver across users. The residual and case share cannot be inferred from throughput or an annual aggregate.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide the allocated shared priority-case office grid kWh before PIMS activation by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "psc-sustainability-2024-25",
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "case_support",
+      "row": "priority_admin_tap_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m³",
+      "collection": "cp_site",
+      "baseline_name": "Metered municipal drinking water supplied to the priority administration office",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Metered municipal drinking water supplied to the priority administration office",
+      "verify_with": "Workplace meters and physical users' activity/occupancy",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Allocation integrity only for potable water volume for priority office activity before first activation. The admissible ratio follows from a verified matched residual and a matched complete causal driver across users. The residual and case share cannot be inferred from throughput or an annual aggregate.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m³/m³",
+            "basis": "Divide the allocated shared potable water volume for priority office activity before first activation by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "case_support",
+      "row": "pims_case_compute",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Compute time / vCPU·h",
+      "collection": "cp_platform",
+      "baseline_name": "Hosted virtual compute for pre-activation PIMS and portal case processing",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted virtual compute for pre-activation PIMS and portal case processing",
+      "verify_with": "Masked platform or telecom telemetry and supplier stage declaration",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Allocation integrity only for pre-activation compute on the same verified virtual instance class and billing interval, excluding direct jobs and reconciling idle and unassigned usage. The admissible ratio follows from a verified matched residual and a matched complete causal driver across users. The residual and case share cannot be inferred from throughput or an annual aggregate.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "vCPU·h/vCPU·h",
+            "basis": "Divide the allocated shared pre-activation compute on the same verified virtual instance class and billing interval, excluding direct jobs and reconciling idle and unassigned usage by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "case_support",
+      "row": "pims_case_record_storage",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Storage-time / GB·h",
+      "collection": "cp_platform",
+      "baseline_name": "Hosted record storage for pre-activation PIMS case materials",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted record storage for pre-activation PIMS case materials",
+      "verify_with": "Masked platform or telecom telemetry and supplier stage declaration"
+    },
+    {
+      "process": "case_support",
+      "row": "priority_case_fixed_voice",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Duration / min",
+      "collection": "cp_platform",
+      "baseline_name": "Fixed-network voice service during priority registration administration",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Fixed-network voice service during priority registration administration",
+      "verify_with": "Masked platform or telecom telemetry and supplier stage declaration"
+    },
+    {
+      "process": "case_support",
+      "row": "priority_case_laptop",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Office laptop computer used for priority casework",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Office laptop computer used for priority casework",
+      "verify_with": "Whole-life asset and utilization records and e-waste receipts",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000"
+    },
+    {
+      "process": "case_support",
+      "row": "priority_case_office_printer",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Office laser printer used for in-scope priority records",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Office laser printer used for in-scope priority records",
+      "verify_with": "Whole-life asset and utilization records and e-waste receipts",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Bound applies to one verified asset-stage quantity. Different devices and nonoverlapping stages can contribute beyond one unit per service. Use physical lifetime, not annual or cohort-only use.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/item",
+            "basis": "Attributed items per verified priority case printer for this separate stage. Use actual cohort printer impressions or compatible operating hours divided by positive, compatible full-life all-user printer impressions or compatible operating hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021",
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "case_support",
+      "row": "priority_admin_fitout",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m²",
+      "collection": "cp_assets",
+      "baseline_name": "Administrative office fit-out used by priority file staff",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Administrative office fit-out used by priority file staff",
+      "verify_with": "Whole-life asset and utilization records and e-waste receipts"
+    },
+    {
+      "process": "case_support",
+      "row": "priority_admin_waste_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Office paper waste from priority registration sent to evidenced recycling",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Office paper waste from priority registration sent to evidenced recycling",
+      "verify_with": "Media stock and actual print or packing records, discard and receiving logs",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Checks the measured dry paper substrate mass sent to this exchange’s treatment route against the positive independently reconciled dry mass of matching issued paper in the same stream, lot and period. Zero is route-specific and requires reconciled disposition evidence. Record alternate routes separately. Use gross treatment mass as the actual exchange where appropriate and skip the comparison if the dry substrates cannot be reconciled.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Divide the measured mass in kg of priority registration working paper discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "psc-sustainability-2024-25",
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "case_support",
+      "row": "priority_case_laptop_waste",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_assets",
+      "baseline_name": "Waste office laptop sent to documented electronics treatment",
+      "searched": true,
+      "status": "open",
+      "screen": "e-waste",
+      "reason": "The WEEE candidate is mixed manufacturing scrap. Check the actual retired equipment class, handover mass or unit count and collector or treatment boundary.",
+      "scope": "Waste office laptop sent to documented electronics treatment",
+      "verify_with": "Whole-life asset and utilization records and e-waste receipts",
+      "screened_identity": "26d0c8c6-6f1e-4fe2-8d42-32d356a3c689@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Sum 0.2 + 0.8 and 0.6 + 2.9 kg. Deliberately broad engineering sanity screen for one retired ordinary portable in the stated configuration, not an observation, material limit, or waste amount per outcome. Reuse, no route or separate battery are assessed independently.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "1",
+            "upper": "3.5",
+            "unit": "kg/item",
+            "basis": "Per complete priority casework office laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    }
+  ]
+}

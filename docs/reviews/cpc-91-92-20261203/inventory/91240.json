@@ -1,0 +1,409 @@
+{
+  "code": "91240",
+  "files": {
+    "manifest.yaml": "0d6ad8a33c264cdca429992cd6d4a2914d8950895c5c88fe8be3751072717ea6",
+    "pcr.en-US.md": "0ffb30b3eee1ce59fa818e08ff9502a3e5b0344adfa6417a111bb3b6d54bdf87",
+    "pcr.zh-CN.md": "92b0807cccdc549561b55f2c9ba51d58fdc6dae2a9718ec8fca14068071413eb",
+    "structured.yaml": "d547bcbdb695a0b27d91249bd0a5b0f3ade2d52a6d034a874ae36d2d421b6df7"
+  },
+  "exchanges": [
+    {
+      "process": "receive_paid_attendance",
+      "row": "verified_class_a_pay_intake",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_reception",
+      "baseline_name": "Verified historical Class A regular payroll intake dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Verified historical Class A regular payroll intake dossier",
+      "verify_with": "Masked existing evidence and intake case ledger"
+    },
+    {
+      "process": "validate_routine_payroll",
+      "row": "received_class_a_pay_intake",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_reception",
+      "baseline_name": "Verified historical Class A regular payroll intake dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Verified historical Class A regular payroll intake dossier",
+      "verify_with": "Masked existing evidence and intake case ledger"
+    },
+    {
+      "process": "validate_routine_payroll",
+      "row": "approved_class_a_pay_dossier",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_review",
+      "baseline_name": "Reconciled authorized regular Class A payroll dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Reconciled authorized regular Class A payroll dossier",
+      "verify_with": "Historical documented office intake/transcription, actual reconciliations and authorized decisions"
+    },
+    {
+      "process": "post_first_regular_payroll",
+      "row": "received_approved_class_a_pay_dossier",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_review",
+      "baseline_name": "Reconciled authorized regular Class A payroll dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Reconciled authorized regular Class A payroll dossier",
+      "verify_with": "Historical documented office intake/transcription, actual reconciliations and authorized decisions"
+    },
+    {
+      "process": "post_first_regular_payroll",
+      "row": "first_class_a_regular_payroll_posting",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_post",
+      "baseline_name": "First approved regular DND Class A Reserve Force payroll case posting",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "First approved regular DND Class A Reserve Force payroll case posting",
+      "verify_with": "Anonymized historical ordinary payroll status and original posting evidence"
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_office_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / sheet",
+      "collection": "cp_media",
+      "baseline_name": "Uncoated letter-size office paper used for verified Class A payroll documents",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Uncoated letter-size office paper used for verified Class A payroll documents",
+      "verify_with": "Office materials, printing/scan log and accepted treatment ledger",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_printer_toner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Black dry office printer toner consumed for regular Class A payroll casework",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Black dry office printer toner consumed for regular Class A payroll casework",
+      "verify_with": "Office materials, printing/scan log and accepted treatment ledger"
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_preposting_envelope",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_media",
+      "baseline_name": "Paper envelope used for documented pre-posting office payroll transfer",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Paper envelope used for documented pre-posting office payroll transfer",
+      "verify_with": "Office materials, printing/scan log and accepted treatment ledger",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain masked historical authorized transfer and stock records for each physical pre-posting office dispatch. Count actual packaging separately from paper and supplier-included packing. No envelope quantity follows from the historical process review or audit sample counts."
+      }
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_scanned_pages_service",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of pages / page",
+      "collection": "cp_media",
+      "baseline_name": "Externally supplied scanning service for qualifying payroll documents",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Externally supplied scanning service for qualifying payroll documents",
+      "verify_with": "Office materials, printing/scan log and accepted treatment ledger",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain masked historical supplier delivery and acceptance ledger by page, including sides, repeated scans and rejection dispositions. Distinguish accepted outsourced pages from in-house equipment and records gathered later. Do not infer quantity from modern payroll or pension evidence practices."
+      }
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_office_courier",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Transport work / tonne-km",
+      "collection": "cp_transfer",
+      "baseline_name": "Hired road courier transport of actual pre-posting payroll documents",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Hired road courier transport of actual pre-posting payroll documents",
+      "verify_with": "Deidentified authorized transport evidence"
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_office_grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_site",
+      "baseline_name": "Grid electricity supplied to payroll-serving offices",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity supplied to payroll-serving offices",
+      "verify_with": "Meter, relevant masked occupancy and work share log",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Allocation integrity only for historical payroll-office electricity on administration-only submeters or a verified administrative pool. The admissible ratio follows from a verified matched residual and a matched complete causal driver across users. The residual and case share cannot be inferred from throughput or an annual aggregate.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide the allocated shared historical payroll-office electricity on administration-only submeters or a verified administrative pool by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021",
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_payroll_room_service",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area-time / m²·h",
+      "collection": "cp_site",
+      "baseline_name": "Externally supplied office meeting-room occupancy for payroll review",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Externally supplied office meeting-room occupancy for payroll review",
+      "verify_with": "Meter, relevant masked occupancy and work share log"
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_rpsr_compute",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Compute duration / CPU·h",
+      "collection": "cp_platform",
+      "baseline_name": "Attributable processor time supplied to the historical RPSR payroll workflow",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Attributable processor time supplied to the historical RPSR payroll workflow",
+      "verify_with": "Masked ICT work telemetry and observed case service/provider scopes"
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_payroll_record_storage",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Storage-time / GB·h",
+      "collection": "cp_platform",
+      "baseline_name": "Data storage service for actual payroll records through first approved posting",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Data storage service for actual payroll records through first approved posting",
+      "verify_with": "Masked ICT work telemetry and observed case service/provider scopes"
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_office_voice",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Duration / min",
+      "collection": "cp_platform",
+      "baseline_name": "Fixed-network voice service for actual ordinary payroll reconciliation",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Fixed-network voice service for actual ordinary payroll reconciliation",
+      "verify_with": "Masked ICT work telemetry and observed case service/provider scopes"
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_casework_computer",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Office laptop computer used for attributable payroll work",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Office laptop computer used for attributable payroll work",
+      "verify_with": "Lifecycle, actual office utilization and treatment evidence",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Bound applies to one verified asset-stage quantity. Different devices and nonoverlapping stages can contribute beyond one unit per service. Use physical lifetime, not annual or cohort-only use.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/item",
+            "basis": "Attributed items per verified historical payroll laptop for this separate stage. Use actual cohort active device-service hours divided by positive, compatible full-life all-user active device-service hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021",
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_office_printer",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Office laser printer used for historical payroll casework",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Office laser printer used for historical payroll casework",
+      "verify_with": "Lifecycle, actual office utilization and treatment evidence"
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_payroll_office_fitout",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m²",
+      "collection": "cp_assets",
+      "baseline_name": "Office fit-out for space serving actual Class A payroll casework",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Office fit-out for space serving actual Class A payroll casework",
+      "verify_with": "Lifecycle, actual office utilization and treatment evidence"
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_waste_paper_recycling",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Discarded payroll office paper sent for documented recycling",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Discarded payroll office paper sent for documented recycling",
+      "verify_with": "Office materials, printing/scan log and accepted treatment ledger",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Checks the measured dry paper substrate mass sent to this exchange’s treatment route against the positive independently reconciled dry mass of matching issued paper in the same stream, lot and period. Zero is route-specific and requires reconciled disposition evidence. Record alternate routes separately. Use gross treatment mass as the actual exchange where appropriate and skip the comparison if the dry substrates cannot be reconciled.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "Divide the measured mass in kg of historical payroll office paper discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "dnd-review-reserve-payroll-2017",
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "payroll_office_support",
+      "row": "class_a_retired_payroll_laptop",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_assets",
+      "baseline_name": "Waste office laptop delivered to confirmed electronics treatment",
+      "searched": true,
+      "status": "open",
+      "screen": "e-waste",
+      "reason": "The WEEE candidate is mixed manufacturing scrap. Check the actual retired equipment class, handover mass or unit count and collector or treatment boundary.",
+      "scope": "Waste office laptop delivered to confirmed electronics treatment",
+      "verify_with": "Lifecycle, actual office utilization and treatment evidence",
+      "screened_identity": "26d0c8c6-6f1e-4fe2-8d42-32d356a3c689@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Sum 0.2 + 0.8 and 0.6 + 2.9 kg. Deliberately broad engineering sanity screen for one retired ordinary portable in the stated configuration, not an observation, material limit, or waste amount per outcome. Reuse, no route or separate battery are assessed independently.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "1",
+            "upper": "3.5",
+            "unit": "kg/item",
+            "basis": "Per complete historical payroll office laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    }
+  ]
+}

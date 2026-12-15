@@ -1,37 +1,74 @@
 schema_version: 1
-id: pcr.metal-products-machinery-and-equipment.special-purpose-machinery.military-weapons-other-than-revolvers-pistols-and-swords-and-the-like
+id: "pcr.metal-products-machinery-and-equipment.special-purpose-machinery.military-weapons-other-than-revolvers-pistols-and-swords-and-the-like"
+version: "0.1.0"
 title:
-  en-US: "Military weapons, other than revolvers, pistols and swords and the like"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Environmental inventory for lot acceptance of new military weapons"
+  zh-CN: "新制军用武器成品的批次验收环境核算"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "metal-products-machinery-and-equipment"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "44720"
     title: "Military weapons, other than revolvers, pistols and swords and the like"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  semantic_boundary_decision: "Only producer-owned, already classified complete goods under closed procurement lot acceptance. The physical product remains the reference output. The foreground covers the site release interval and reconciles partial acceptance, closed stock, repeated reviews and shared resources. The broader two-code proxy account cannot supply this cut or establish eligibility.\n"
+  unresolved_quantity_ranges:
+    - "rejected_goods (kg, cp_stock) — Match final write-off weights to accepted net mass across reconciled lots."
+    - "lot_power (kWh, cp_power) — Pair interval meter totals and shared load records with accepted net mass."
+    - "pallet_share (kg, cp_pool) — Verify pallet tare, service life and lot trips against pool records before normalizing."
+    - "carton_waste (kg, cp_carton) — Pair weighed packing losses with the same lot, moisture basis and accepted mass."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "incoming_goods"
+        reason_code: "no_exact_candidate"
+        explanation: "Category-level flows do not establish the pre-acceptance stock state and ownership."
+      - row_id: "rejected_goods"
+        reason_code: "no_exact_candidate"
+        explanation: "The terminal lot write-off needs a verified waste identity and receiver record."
+      - row_id: "lot_power"
+        reason_code: "no_exact_candidate"
+        explanation: "A voltage transformation service or generator-specific output does not establish the purchased grid supply."
+      - row_id: "carton_input"
+        reason_code: "no_exact_candidate"
+        explanation: "Simulated cartons and fixed fibre mixes do not establish the actual supplied carton."
+      - row_id: "pallet_share"
+        reason_code: "no_exact_candidate"
+        explanation: "Conflicting classification metadata in the candidate pallet record prevents a verified match."
+      - row_id: "released_goods"
+        reason_code: "no_exact_candidate"
+        explanation: "A broad category record does not establish the accepted complete product and release gate."
+    foreground_records:
+      - "Require traceable lot classification and ownership, net mass closure, site meters and applicable packaging histories before deriving any dataset values."
+      - "Verify upstream inputs, receiver evidence and the remaining flow identities before dataset use."
+updated_at_utc: "2026-12-14T17:00:44.925Z"

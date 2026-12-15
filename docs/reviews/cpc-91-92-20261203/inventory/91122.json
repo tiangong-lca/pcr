@@ -1,0 +1,630 @@
+{
+  "code": "91122",
+  "files": {
+    "manifest.yaml": "e8c334f53053fab0ef23ff3b49e490c4446142f36375ab0ec069d3b84606d4ee",
+    "pcr.en-US.md": "11af9453f6671f7709efa484539c19c75afd88acbdfa2ddcf3971e4801e19509",
+    "pcr.zh-CN.md": "6598c014778adf1169150948d3d913eb7b49f882247a12b33fd3b9a065ce285a",
+    "structured.yaml": "5e60d4b31cad7703774d9775e1936aa4b7ea92c9781a1e7bf7774f38a16a6d1b"
+  },
+  "exchanges": [
+    {
+      "process": "system",
+      "row": "gas_n2o",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_system",
+      "baseline_name": "Nitrous oxide to air",
+      "searched": true,
+      "status": "bound",
+      "identity": "08a91e70-3ddc-11dd-94c3-0050c2490048@03.00.004",
+      "conditions": "Use actual fuel and a versioned, applicable equipment factor or direct measurement of the attributed combustion nitrous oxide. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Reproduces IPCC Energy Vol. 2 Table 2.4 natural gas N₂O published lower and upper factors (0.03, 0.3) kg/TJ net calorific input. Site fuel use and eligible service count are still required.",
+        "ranges": [
+          {
+            "role": "uncertainty_range",
+            "lower": "0.03",
+            "upper": "0.3",
+            "unit": "kg/TJ",
+            "basis": "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "system",
+      "row": "gas_ch4",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_system",
+      "baseline_name": "Methane to air",
+      "searched": true,
+      "status": "bound",
+      "identity": "08a91e70-3ddc-11dd-9610-0050c2490048@03.00.004",
+      "conditions": "When onsite natural gas combustion is attributable to the case, measure or derive methane from actual fuel and a suitable equipment-specific factor. Use this fossil methane exchange for the portion attributable to verified fossil fuel. For blended fuels, verify and separately account for non-fossil methane using the applicable factor and flow. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Reproduces IPCC Energy Vol. 2 Table 2.4 natural gas CH₄ published lower and upper factors (1.5, 15) kg/TJ net calorific input. Site fuel use and eligible service count are still required.",
+        "ranges": [
+          {
+            "role": "uncertainty_range",
+            "lower": "1.5",
+            "upper": "15",
+            "unit": "kg/TJ",
+            "basis": "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "system",
+      "row": "gas_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_system",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "Where attributable natural gas is burned onsite, use measured stack mass or calculate from fuel use and a verified fuel-specific factor. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Reproduces IPCC Energy Vol. 2 Table 2.4 natural gas CO₂ published lower and upper factors (54300, 58300) kg/TJ net calorific input. Site fuel use and eligible service count are still required.",
+        "ranges": [
+          {
+            "role": "uncertainty_range",
+            "lower": "54300",
+            "upper": "58300",
+            "unit": "kg/TJ",
+            "basis": "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "prepare",
+      "row": "office_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_case",
+      "baseline_name": "Uncoated office printing paper",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Where the case requires paper evidence worksheets or printing, capture weighed mass or case print records and validated sheet mass. Exclude pre-existing clinical files. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade."
+    },
+    {
+      "process": "prepare",
+      "row": "printer_toner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_case",
+      "baseline_name": "Black printer toner",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Black printer toner",
+      "verify_with": "authority workflow ledger and activity records"
+    },
+    {
+      "process": "visit",
+      "row": "rail_passenger",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger transport / passenger-km",
+      "collection": "cp_travel",
+      "baseline_name": "Passenger transport by electric train",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Passenger transport by electric train",
+      "verify_with": "departmental trip logs and supplier records"
+    },
+    {
+      "process": "visit",
+      "row": "car_passenger",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger transport / passenger-km",
+      "collection": "cp_travel",
+      "baseline_name": "Passenger transport by petrol passenger car",
+      "searched": true,
+      "status": "open",
+      "screen": "passenger car",
+      "reason": "The public passenger-car hit uses goods mass-distance for a forest collection route. Verify passenger-km and bus, car or other mode coverage separately.",
+      "scope": "Passenger transport by petrol passenger car",
+      "verify_with": "departmental trip logs and supplier records",
+      "screened_identity": "44ab0ffe-8818-4086-9406-d61d3c2e28e5@01.01.000"
+    },
+    {
+      "process": "visit",
+      "row": "hotel_stay",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Accommodation / room-night",
+      "collection": "cp_travel",
+      "baseline_name": "Hotel room accommodation",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Hotel room accommodation",
+      "verify_with": "departmental trip logs and supplier records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Visit geography, coordination and overnight requirements vary. Use actual lodging invoices and booked room-nights tied to the inspection trip, avoiding hotel utility amounts already represented in accommodation profiles."
+      }
+    },
+    {
+      "process": "visit",
+      "row": "disposable_glove",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_site",
+      "baseline_name": "Disposable nitrile glove",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Disposable nitrile glove",
+      "verify_with": "issue logs, host support logs, room and waste records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Actual hospital visitor protection rules and glove changes depend on the inspection route; gloves may be absent. Use recorded issuance net of returns and convert each pack to individual gloves."
+      }
+    },
+    {
+      "process": "visit",
+      "row": "disposable_mask",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_site",
+      "baseline_name": "Disposable polypropylene face mask",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Disposable polypropylene face mask",
+      "verify_with": "issue logs, host support logs, room and waste records"
+    },
+    {
+      "process": "visit",
+      "row": "used_nitrile_glove",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_site",
+      "baseline_name": "Discarded nitrile glove",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Discarded nitrile glove",
+      "verify_with": "issue logs, host support logs, room and waste records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Dry disposable glove mass is an initial manual estimate only; counted issued items tie to case disposal only if used and transferred in scope.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.002",
+            "upper": "0.012",
+            "unit": "kg/item",
+            "basis": "Per single discarded standard disposable nitrile examination glove, after removing any container tare. Provisional 2–12 g dry mass per glove covers lightweight through thicker examination stock. Use measured discarded mass if wet or contaminated and record the actual permitted route.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "visit",
+      "row": "used_polypropylene_mask",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_site",
+      "baseline_name": "Discarded polypropylene face mask",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Discarded polypropylene face mask",
+      "verify_with": "issue logs, host support logs, room and waste records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Conditional dry-mask mass assumption for light pleated stock. No common sterilisation profile or care-waste allocation is implied.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.002",
+            "upper": "0.006",
+            "unit": "kg/item",
+            "basis": "Per single dry discarded flat polypropylene procedure mask. The assumed range is 2–6 g for a light disposable pleated mask. Measure the actual discard for different masks, moisture or soiling and retain the verified waste route.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "decide",
+      "row": "inspection_case",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_publish",
+      "baseline_name": "Completed public regulatory inspection of a hospital emergency department",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Completed public regulatory inspection of a hospital emergency department",
+      "verify_with": "workflow and release records"
+    },
+    {
+      "process": "system",
+      "row": "regulator_grid",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_system",
+      "baseline_name": "Grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity",
+      "verify_with": "submeters, energy bills, device logs, private usage records, supplier activity and treatment reports",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Engineering calculation of energy for one hour at 15–150 W for the endpoint in scoping, review and drafting, with the actual device or mode measured under the linked protocol. It does not imply service activity duration or a facility total.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": ".015",
+            "upper": ".15",
+            "unit": "kWh/h",
+            "basis": "Per active device-hour for one regulator notebook or desktop plus at most one display. The screen assumes 15–150 W for the endpoint in scoping, review and drafting. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "system",
+      "row": "host_grid",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_system",
+      "baseline_name": "Grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity",
+      "verify_with": "submeters, energy bills, device logs, private usage records, supplier activity and treatment reports",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Verify whether the licensed inspection actually increases hospital room/equipment loads. Time-match host metering and booked inspection activities and strip clinical loads and regulator office use before attribution."
+      }
+    },
+    {
+      "process": "system",
+      "row": "site_heat",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_system",
+      "baseline_name": "Purchased district heat",
+      "searched": true,
+      "status": "open",
+      "screen": "heat",
+      "reason": "Industrial natural-gas heat at plant cannot identify a local heat service without the heat source, network losses, meter boundary and energy basis.",
+      "scope": "Purchased district heat",
+      "verify_with": "submeters, energy bills, device logs, private usage records, supplier activity and treatment reports",
+      "screened_identity": "260672cc-62f0-48c3-b09e-22e71519be74@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Purchased heat requires a compatible metered hospital or regulator zone, service agreement and event period. Separate room profiles already covering heat and document local thermal attribution."
+      }
+    },
+    {
+      "process": "system",
+      "row": "site_gas",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_system",
+      "baseline_name": "Natural gas",
+      "searched": true,
+      "status": "open",
+      "screen": "gas",
+      "reason": "Confirm compressed pipeline delivery in m³ at supplier reference conditions. Energy and mass need matched composition, heating-value basis or density.",
+      "scope": "Natural gas",
+      "verify_with": "submeters, energy bills, device logs, private usage records, supplier activity and treatment reports",
+      "screened_identity": "4f19ca0a-7b3b-11dd-ad8b-0800200c9a66@27.00.006",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Vendor energy mix and controlled end-use differ across settings. Confirm actual metered fuel and calorific convention, allocate the fuel to the inspected administrative boundary and retain matched direct emissions."
+      }
+    },
+    {
+      "process": "system",
+      "row": "office_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m³",
+      "collection": "cp_system",
+      "baseline_name": "Potable mains water",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable mains water",
+      "verify_with": "submeters, energy bills, device logs, private usage records, supplier activity and treatment reports",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Assumed 4–9 L flush plus 0.5–3 L handwash, divided by 1000 to express m³ per visit. Match installed fixtures and observed visits; no absolute cap on water per service.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.0045",
+            "upper": "0.012",
+            "unit": "m³/visit",
+            "basis": "Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the matched administrative spaces outside clinical operations. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "system",
+      "row": "evidence_storage",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data capacity × time / GB-hours",
+      "collection": "cp_system",
+      "baseline_name": "Managed digital evidence storage service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Managed digital evidence storage service",
+      "verify_with": "submeters, energy bills, device logs, private usage records, supplier activity and treatment reports"
+    },
+    {
+      "process": "system",
+      "row": "packet_transport",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data quantity / GB",
+      "collection": "cp_system",
+      "baseline_name": "Managed packet data transmission",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Managed packet data transmission",
+      "verify_with": "submeters, energy bills, device logs, private usage records, supplier activity and treatment reports"
+    },
+    {
+      "process": "system",
+      "row": "discarded_office_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_system",
+      "baseline_name": "Discarded office printing paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Discarded office printing paper",
+      "verify_with": "submeters, energy bills, device logs, private usage records, supplier activity and treatment reports",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Area × provisional grammage for dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts), rounded outward. Conditional on confirmed sheet format and separated actual outputs.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00436",
+            "upper": "0.00624",
+            "unit": "kg/sheet",
+            "basis": "Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "system",
+      "row": "administrative_wastewater",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m³",
+      "collection": "cp_system",
+      "baseline_name": "Sanitary wastewater sent to municipal treatment",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Sanitary wastewater sent to municipal treatment",
+      "verify_with": "submeters, energy bills, device logs, private usage records, supplier activity and treatment reports",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Water balance by conservation for matched volume boundary once carrier liquids and storage changes are reconciled. Not a per-service sewer factor.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m³/m³",
+            "basis": "Actual sewer outflow for inspection-attributed administrative discharge boundary excluding all clinical systems divided by verified positive total liquid inflow plus measured net depletion of liquid storage, all on matched site, time and allocation scopes. Include every water source and carrier liquid. Track other exits and uncertainty. With no complete balance, use the actual discharge record and omit the ratio.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "assets",
+      "row": "work_laptop",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_capital",
+      "baseline_name": "Regulatory staff notebook computer",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Regulatory staff notebook computer",
+      "verify_with": "asset ledger, supplier and facility inventory, and weighed waste transfer records",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Link hardware/device-hours to actual casework and total lifetime device utilization including staff activities beyond the inspection. Obtain specific replacement and refurbishment assumptions from the supplier or asset ledger."
+      }
+    },
+    {
+      "process": "assets",
+      "row": "case_smartphone",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_capital",
+      "baseline_name": "Regulatory staff smartphone",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Regulatory staff smartphone",
+      "verify_with": "asset ledger, supplier and facility inventory, and weighed waste transfer records"
+    },
+    {
+      "process": "assets",
+      "row": "document_scanner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_capital",
+      "baseline_name": "Office document scanner",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Office document scanner",
+      "verify_with": "asset ledger, supplier and facility inventory, and weighed waste transfer records"
+    },
+    {
+      "process": "assets",
+      "row": "office_building",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m²",
+      "collection": "cp_capital",
+      "baseline_name": "Constructed administrative office floor area",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Constructed administrative office floor area",
+      "verify_with": "asset ledger, supplier and facility inventory, and weighed waste transfer records"
+    },
+    {
+      "process": "assets",
+      "row": "discarded_notebook",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_capital",
+      "baseline_name": "Discarded notebook computer",
+      "searched": true,
+      "status": "open",
+      "screen": "e-waste",
+      "reason": "The WEEE candidate is mixed manufacturing scrap. Check the actual retired equipment class, handover mass or unit count and collector or treatment boundary.",
+      "scope": "Discarded notebook computer",
+      "verify_with": "asset ledger, supplier and facility inventory, and weighed waste transfer records",
+      "screened_identity": "26d0c8c6-6f1e-4fe2-8d42-32d356a3c689@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The mass requires serial-linked endpoint disposition and actual route. Only model case-attributed treated mass where a separate waste operator handles it and subtract any bundled treatment."
+      }
+    }
+  ]
+}

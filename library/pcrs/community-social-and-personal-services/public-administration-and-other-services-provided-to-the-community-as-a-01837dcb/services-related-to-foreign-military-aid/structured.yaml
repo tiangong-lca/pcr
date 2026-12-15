@@ -1,10 +1,1159 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91230"
-  title: "Services related to foreign military aid"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.services-related-to-foreign-military-aid"
+  classification_refs: "CPC 3.0 91230, narrower coverage of initial donor national-government grant authorisation through initial official disclosure."
+  covered_products: "Initial donor central-government administrative authorisation of one non-lethal foreign military aid grant through the first verified official donor disclosure of the executed award."
+  excluded_products: "Embassy or foreign representation services, EU and other supranational institutional outputs, recipient administration, civilian aid, loans, generic publicity, later amendments or repeat notices, transactions, procurement and operations."
+  representative_product: "Japan MOFA's initial official disclosure of the executed FY2025 OSA emergency medical grant to the Republic of Fiji Military Forces on 30 March 2026."
+  production_route: "Documented case intake and review, donor central-government grant authorisation and recording, and first official donor disclosure reporting execution."
+  market_state: "Executed original eligible grant with a matched first official donor disclosure."
+functional_unit:
+  what: "One eligible donor national-government non-lethal foreign military aid grant authorisation with first official disclosure of the executed award."
+  how_much: "1 item"
+  how_well: "Match the grant's original lineage, central programme authority and completed execution to the first verified official donor disclosure. Record the authorisation, execution, legal effect and disclosure dates or evidenced gaps separately."
+  how_long_or_cycle: "From first documented donor central-authority case handling through the first official donor disclosure of the executed grant."
+  reference_flow_link: "disclosed_initial_military_aid_grant"
+system_boundary:
+  rules:
+    - rule_id: request_and_legal_review
+      applies_to: "inquiry, proposal and actual preparatory work"
+      rule: "Include documented national programme handling and case-linked review or drafting within the donor central authority's remit. Identify the actual office and any commissioned activity. A draft or a programme guideline gives documentary context only. Exclude diplomatic representation, security operations and information about assistance contents."
+      source_ids:
+        - mofa-osa-guidelines-2023
+        - mofa-osa-division-2023
+    - rule_id: authority_and_archive
+      applies_to: "grant authorisation and initial case filing"
+      rule: "Include observed competent central-authority approval, initial filing and preparation of the authorisation record. Reconcile the grant identity to distinct approval, signed execution and effect fields. Use signature evidence as corroboration of execution and keep embassy and recipient supplies out of the donor central-authority inventory."
+      source_ids:
+        - mofa-osa-guidelines-2023
+        - mofa-osa-division-2023
+        - mofa-fiji-osa-2026
+        - japan-embassy-fiji-osa-2026
+    - rule_id: publication_gate
+      applies_to: "first official donor disclosure of executed award"
+      rule: "Include the donor's attributable processing, version verification and first official disclosure that identifies a signed in-scope grant. A later list or media report may corroborate the case without becoming another unit. Keep the public notice separate from the grant instrument. General publicity, press operations beyond the formal grant disclosure and subsequent dissemination or amendments are outside."
+      source_ids:
+        - mofa-osa-guidelines-2023
+        - mofa-fiji-osa-2026
+    - rule_id: nonoverlapping_support
+      applies_to: "physical support for administrative service"
+      rule: "Include observed authority or commissioned office, language, collaboration, publishing, capital and waste exchanges through the gate. Use one documented coverage per exchange and separate the service from funds transfer, aid supplies, procurement and recipient activity."
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "Earliest documented actual case-linked handling by the competent donor central authority."
+  starting_condition_role: "Attach actual intake, preparation and review to a single original grant lineage. A request date alone cannot date the first actual handling."
+  product_classification_scope: "Donor central-government administration of a grant to foreign armed forces for non-lethal aid through the initial official donor disclosure of its execution."
+  recursive_input_rule: "Link internal versions to the same case. Use either a matched service inventory for commissioned language, collaboration or publishing work or its disjoint attributable component exchanges."
+  upstream_dataset_requirement: "Match time, geography, technology, actual task, assets and supplier scope for performed government office, document handling and publication work. Count each physical component once."
+  disclosure: "Report non-sensitive case identifiers, authority and programme role, the disclosure and evidence of completed execution, separate event dates or gaps, observed resource evidence and unresolved stages."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Initially disclosed national-government non-lethal foreign military aid grant authorisation"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "donor central authority and applicable grant programme"
+    - "foreign armed-forces beneficiary and non-lethal grant type"
+    - "non-sensitive original grant lineage"
+    - "evidenced first actual handling or gap"
+    - approval
+    - "execution and effect status or gaps"
+    - "first verified official donor disclosure date and identifier"
+    - "actual provider and period coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: one_published_initial_act
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Executed initial awards officially disclosed"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one original eligible grant administered by the donor central authority and matched to its first official disclosure of completed execution. Translations, attachments, copies, later programme listings, embassy reports, recipient statements and corrections add no unit. Drafts, proposed awards and decisions without verified execution and donor disclosure yield no counted output."
+  - id: separate_legal_events
+    applies_to: "evidence precision and cohort"
+    required_property_ref:
+      name: "Documented dates and distinct events"
+      uuid: ""
+    required_unit: "date or documented precision"
+    rule: "Preserve dates or evidence gaps separately for request, first actual handling, preparatory version, authorisation, signed execution, legal effect and official donor disclosure. The disclosure date alone gives no internal approval date, case chronology, legal effect or physical workload."
+  - id: physical_unit_completeness
+    applies_to: "resources and measured cohort"
+    required_property_ref:
+      name: "Attributable exchange per initially disclosed grant"
+      uuid: ""
+    required_unit: "physical row unit per item"
+    rule: "Divide distinct activity and allocated support once by the verified positive number of eligible initially disclosed grant lineages in the same cohort. Grant amount, expenditure, page counts and subscriber counts do not give physical exchanges."
+process_map:
+  - id: case_review
+    name: "Case intake and legal-administrative review"
+    inclusion: "required"
+    inclusion_condition: "Documented central-authority handling linked to one eligible grant"
+    role: "Attach actual review, drafting and scoped supplier work to one case"
+    quantitative_reference: "One linked reviewed proposal where evidenced"
+  - id: adoption_record
+    name: "Central-authority grant authorisation and filing"
+    inclusion: "required"
+    inclusion_condition: "Match the competent authority and signed original grant to the case"
+    role: "Record approval and filing as evidenced and retain execution and effect status separately"
+    quantitative_reference: "One original eligible grant authorisation record"
+  - id: first_donor_disclosure
+    name: "Initial official donor disclosure"
+    inclusion: "required"
+    inclusion_condition: "First verified official donor disclosure identifying the same original executed grant"
+    role: "Confirm lineage and initial availability and record attributable disclosure work"
+    quantitative_reference: "One initially disclosed national-government non-lethal foreign military aid grant authorisation"
+  - id: evidence_support
+    name: "Shared office digital and language support"
+    inclusion: "required"
+    inclusion_condition: "Documented physical support or provider work serving in-scope administrative phases"
+    role: "Capture actual office and digital use, capital and waste and reconcile scope"
+    quantitative_reference: "Attributed physical exchanges per initially disclosed grant"
+process_inventory:
+  - id: case_review
+    label: "Case intake and legal-administrative review"
+    inputs:
+      product:
+        - row_id: commissioned_legal_translation
+          role: "Commissioned legal text translation service"
+          name: "Commissioned legal text translation service"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Where actually requested and delivered outside the authority, record the matched legal translation job and its verified provider boundary. Capture the number of accepted jobs and actual source text basis, with administrative copy edits separate. Available language versions cannot establish outsourcing or effort."
+          amount:
+            expression: "Attributable quantity calculated from cp_language per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_language
+              source_ids:
+                - mofa-osa-guidelines-2023
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: grant_proposal_review_record
+          role: "Linked grant proposal review record"
+          name: "Linked grant proposal review record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Use the forward-linked reviewed proposal version, retaining distinct draft status and actual failed or superseded office work in the case ledger."
+          amount:
+            expression: "Attributable quantity calculated from cp_case per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_case
+              source_ids:
+                - mofa-osa-guidelines-2023
+                - mofa-osa-division-2023
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: adoption_record
+    label: "Central-authority grant authorisation and filing"
+    inputs:
+      product:
+        - row_id: grant_review_record_input
+          role: "Linked grant proposal review record"
+          name: "Linked grant proposal review record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Match the same eligible preparatory document to the actual public decision lineage. Internal linkage carries no isolated supplier burden."
+          amount:
+            expression: "Attributable quantity calculated from cp_case per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_case
+              source_ids:
+                - mofa-osa-guidelines-2023
+                - mofa-osa-division-2023
+            ranges: []
+        - row_id: actual_admin_interpretation
+          role: "Administrative meeting interpreting service"
+          name: "Administrative meeting interpreting service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include a separate interpreting service only if actually recorded in the public office scope for this grant. Measure attributable interpreter hours and distinguish wholly bundled services. Approval or signing alone does not establish government office meeting or interpretation inputs."
+          amount:
+            expression: "Attributable quantity calculated from cp_language per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_language
+              source_ids:
+                - mofa-osa-guidelines-2023
+                - eu-pef-2021
+            ranges: []
+        - row_id: authority_office_copy_paper
+          role: "Uncoated office copy paper"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Include paper actually consumed in preparing or filing the authorised version before initial official donor disclosure. Measure print stocks or actual sheets, including spoilage. Do not translate a publicly available PDF page to a printed sheet amount. Link this mass flow only for actual uncoated copy stock procured for the case. Check the supplier paper grade and use the plant production boundary. Include delivery separately when outside the linked dataset."
+          amount:
+            expression: "Attributable quantity calculated from cp_paper per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - mofa-osa-guidelines-2023
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.004223"
+                upper: "0.006237"
+                unit: "kg/sheet"
+                basis: "Per blank A4 or US Letter office sheet, assuming ordinary copy stock of 70–100 g/m² and using sheet area times grammage divided by 1,000. Verify actual area and stock grammage or weigh sheets. Count physical sheets regardless of printed sides."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: authorised_initial_grant
+          role: "Authorised initial grant record"
+          name: "Authorised initial grant record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Link the original authorised grant to its corresponding case record before official donor disclosure. Keep approval, signed execution, legal effect and disclosure distinct."
+          amount:
+            expression: "Attributable quantity calculated from cp_adopt per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_adopt
+              source_ids:
+                - mofa-fiji-osa-2026
+                - mofa-osa-guidelines-2023
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: first_donor_disclosure
+    label: "Initial official donor disclosure"
+    inputs:
+      product:
+        - row_id: publisher_intake_grant_record
+          role: "Authorised initial grant record"
+          name: "Authorised initial grant record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Link the original grant lineage, execution confirmation and donor disclosure assignment. Record actual publisher activity if documented."
+          amount:
+            expression: "Attributable quantity calculated from cp_adopt per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_adopt
+              source_ids:
+                - mofa-fiji-osa-2026
+                - mofa-osa-guidelines-2023
+            ranges: []
+        - row_id: donor_disclosure_publishing_service
+          role: "Official grant notice publishing service"
+          name: "Official grant notice publishing service"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Use this attributable publishing service if an evidence-backed provider profile represents actual publishing work. Identify its editorial, hosting, publication and archiving coverage. If using the underlying physical component exchanges, omit the overlapping service inventory."
+          amount:
+            expression: "Attributable quantity calculated from cp_publication per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_publication
+              source_ids:
+                - mofa-osa-guidelines-2023
+                - mofa-fiji-osa-2026
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: disclosed_initial_military_aid_grant
+          role: "Initially disclosed national-government non-lethal foreign military aid grant authorisation"
+          name: "Initially disclosed national-government non-lethal foreign military aid grant authorisation"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Record one original grant with verified signed execution and a matching first official donor disclosure, irrespective of format, language version or later copies."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_publication
+              source_ids:
+                - mofa-fiji-osa-2026
+                - mofa-osa-guidelines-2023
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: evidence_support
+    label: "Shared office digital and language support"
+    inputs:
+      product:
+        - row_id: office_grid_electricity
+          role: "Administrative office grid electricity"
+          name: "Administrative office grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure actual administrative and publisher office electricity or a compatible, observed pool share. Keep publisher hosting power and contracted facility loads separate where their scope is already included in another profile."
+          amount:
+            expression: "Attributable quantity calculated from cp_office per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide the allocated shared electricity kWh within each administrative-office or publisher-office meter scope by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: office_tap_water
+          role: "Potable tap water"
+          name: "Potable tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use a matched administrative office meter or compatible occupancy share of actual measured water supply. Funding amounts or beneficiary activities cannot determine this office exchange."
+          amount:
+            expression: "Attributable quantity calculated from cp_office per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "Divide the allocated shared administrative office potable volume in the disclosure cohort period, partitioned by water meter by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: administrative_data_transmission
+          role: "Packet data transmission service"
+          name: "Packet data transmission service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Use observed attributable communication volume for administrative coordination, grant document transfer, collaboration or initial official donor disclosure if relevant. Reconcile network coverage already included in a supplier profile. Disclose only non-sensitive aggregated use."
+          amount:
+            expression: "Attributable quantity calculated from cp_collaboration per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_collaboration
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges: []
+        - row_id: disclosure_host_grid_electricity
+          role: "Data centre grid electricity"
+          name: "Data centre grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Apply to actual relevant electronic record or publisher hosting activity with a compatible metered provider footprint. Attribute use to preparation and the initial publication interval only and separate long-term retrieval and unrelated records. Exclude overlap with the subscribed publisher service."
+          amount:
+            expression: "Attributable quantity calculated from cp_publication per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_publication
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide the allocated shared provider-metered initial-disclosure host electricity by matching physical use window by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
+                  - eu-pef-2021
+        - row_id: authority_notebook_capital
+          role: "Notebook computer"
+          name: "Notebook computer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Use the evidenced attributable physical endpoint, normalized over a compatible lifetime service-use denominator. Separate device manufacture and retirement from measured operating energy."
+          amount:
+            expression: "Attributable quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Attributed items per verified administrative notebook for this separate stage. Use actual cohort device-service hours divided by positive, compatible full-life all-user device-service hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+                  - itu-l1410-2024
+        - row_id: authority_office_capital
+          role: "Office building"
+          name: "Office building"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Attribute the non-operating building inventory of the used office over compatible lifetime area-hours. Check for equivalent capital already included through a premises supplier. Only administrative asset use is covered."
+          amount:
+            expression: "Attributable quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: publication_server_capital
+          role: "Rack-mounted compute server"
+          name: "Rack-mounted compute server"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Where an actually used host asset is separable, attribute the same server life-cycle inventory by case-linked use share over compatible total lifetime service-hours. Do not add capacity already included in a whole hosted or official publisher profile."
+          amount:
+            expression: "Attributable quantity calculated from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: administrative_waste_paper
+          role: "Segregated waste office paper"
+          name: "Segregated waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the measured segregated paper waste from linked administrative work and match actual treatment. Keep transmitted or archived records separate from the waste stream."
+          amount:
+            expression: "Attributable quantity calculated from cp_paper per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the measured mass in kg of administrative grant authorization and first disclosure paper discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      elementary:
+        []
+allocation_rules:
+  - rule_id: trace_publication_and_languages
+    applies_to: "administrative workflows and commissioned services"
+    rule: "Subdivide documented case-specific resources before allocating a remaining service. Link actual grant and version work, competent filing and publisher workflow physically. Where a contracted language, collaboration or publishing profile covers the same components, account for the verified profile or its measured constituents once. Language or document count gives no power or staffing amount by itself."
+    source_ids:
+      - mofa-osa-guidelines-2023
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: use_complete_pools
+    applies_to: "common institutional work and other grants"
+    rule: "Share a common resource only among compatible actual users, including other grants, closed or open cases, unsuccessful work and non-programme activities using the same facilities or systems. Measure case-specific active review or use where possible. Case-linked failed edits or attempted publication remain in the real activity ledger. Keep unsuccessful, unrelated and unresolved work visible and carry reusable open work forward once. Allocate based on observed activity across the complete pool of actual users."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: separate_durable_support
+    applies_to: "capital supplied to the authority or publisher"
+    rule: "For relevant capital use matching physical asset coverage and its compatible lifetime service or floor-area-hours. Reconcile facilities, endpoint and server operations with upstream supplier asset coverage. Where lifetime or beneficiary use is unresolved, report data gap and show evidence-based sensitivity rather than inventing case amounts."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_case
+      process_id: "case_review"
+      flow_role: "Intake through reviewed grant proposal"
+      record_type: "Document and stage registry"
+      raw_fields: "Non-sensitive case key, request reference and date where known, actual receipt or first handling indicator, status and version, review or drafting activity, provider coverage"
+      collection_method: "Reconcile first demonstrable handling and documented review or transfer with the donor authority's records. Preserve dates without actual activity evidence as context."
+      unit: "item, h and event dates"
+      frequency: "Each actual case transition"
+      temporal_coverage: "Earliest documented handling through grant submission"
+      site_scope: "Documented donor central-authority programme office"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "De-identified case history and matched public or lawful evidence"
+    - protocol_id: cp_language
+      process_id: "case_review"
+      flow_role: "Actual legal language services"
+      record_type: "Assignment and supplier ledger"
+      raw_fields: "Grant or public case identifier, language-work type, actual accepted translation job and source-word basis or interpreter hours, assigned office or supplier, bundled scope"
+      collection_method: "Use verified administrative aggregate job evidence. Separate work by actual distinct service and avoid duplicate inclusion if publisher or general legal review contracts already supplied it."
+      unit: "item, source words, h"
+      frequency: "Each documented work item"
+      temporal_coverage: "Through initial official donor disclosure as applicable"
+      site_scope: "Documented Office or commissioned provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Work order or lawful aggregated record and supplier coverage"
+    - protocol_id: cp_adopt
+      process_id: "adoption_record"
+      flow_role: "Grant authorisation and initial filing"
+      record_type: "Authority decision and case records"
+      raw_fields: "Original case and draft identifiers, donor authority, award approval date and status, signed execution date, legal effect where evidenced, filing and handoff where observed, actual linked version activity"
+      collection_method: "Match the donor central authority record and executed grant. Record approval, execution, effect, filing dates and unknowns separately. Exclude embassy and recipient operations."
+      unit: "item and event dates"
+      frequency: "Each recorded authority and filing event"
+      temporal_coverage: "Reviewed proposal through attributable handoff for public disclosure"
+      site_scope: "Competent donor central-government role"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Appropriately scoped authority record and executed grant or equivalent official corroboration"
+    - protocol_id: cp_publication
+      process_id: "first_donor_disclosure"
+      flow_role: "Initial official donor disclosure"
+      record_type: "Official disclosure proof and resource records"
+      raw_fields: "Grant lineage, donor authority, disclosure channel and dated identifier, execution confirmation, actual work or matched service quantities, included components"
+      collection_method: "Match the earliest verified official donor disclosure to the executed grant. Quantify documented processing and initial publication only, with embedded components reconciled. Exclude later listings and long-term hosting."
+      unit: "item, kWh and dates"
+      frequency: "Each disclosure task or measured interval"
+      temporal_coverage: "Official handoff through initial donor disclosure"
+      site_scope: "Competent donor authority and commissioned official publishing supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated attributable donor notice and actual scoped publishing evidence"
+    - protocol_id: cp_office
+      process_id: "evidence_support"
+      flow_role: "Authority and publisher office utilities"
+      record_type: "Meters, lease and occupancy records"
+      raw_fields: "Actual measured kWh, m3, site and matched interval, extent or person-hours, observer coverage, beneficiaries and omissions, operations already bundled"
+      collection_method: "Trace submetered administrative activity or use a site/period matched physical share. Reconcile institutional and supplier site bounds against all compatible uses. No measure by amount authorized."
+      unit: "kWh, m3 and compatible driver units"
+      frequency: "Each administrative or bills interval"
+      temporal_coverage: "Actual bounded calendar periods of office work"
+      site_scope: "Verified government or publisher office"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meters, occupancy and full pool reconciliation"
+    - protocol_id: cp_collaboration
+      process_id: "evidence_support"
+      flow_role: "Electronic administration and collaboration"
+      record_type: "Provider and aggregate activity log"
+      raw_fields: "Non-sensitive scoped provider, recorded administrative tasks, actually used aggregate network traffic, related coverage and provider activity time, all compatible user and overlap counts"
+      collection_method: "Match activity evidence to actually used communications and edit/transfer scopes; convert bytes to decimal GB by dividing by 10^9 if applicable. Keep individual and network records out of the shared inventory. Reconcile bundled publisher services."
+      unit: "GB, h and verified service units"
+      frequency: "Each observation or provider billing window"
+      temporal_coverage: "Earliest recorded use through initial official donor disclosure"
+      site_scope: "Administrative office or aggregate provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Usage report, subscription coverage and compatible driver totals"
+    - protocol_id: cp_assets
+      process_id: "evidence_support"
+      flow_role: "Relevant buildings, endpoints and hosts"
+      record_type: "Asset and total utilization record"
+      raw_fields: "Actually used asset class and original units, site, expected or measured life, replacement and retirement, attributable and total compatible lifetime use, embedded provider coverage"
+      collection_method: "Match actual case activities and asset profile. Use positive supported consistent service-hours or floor-area-hours for life and case. Identify material uncertainty and any publisher or premises coverage before separating inventory."
+      unit: "item, m2, h, m2 h"
+      frequency: "Asset and activity tracking interval"
+      temporal_coverage: "Relevant asset service lives allocated through initial disclosure"
+      site_scope: "Verified authority or scoped provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset inventory, usage and service life evidence"
+    - protocol_id: cp_paper
+      process_id: "evidence_support"
+      flow_role: "Actual paper and waste"
+      record_type: "Internal material job and waste records"
+      raw_fields: "Actual job and scope, measured stock or sheet count and area and mass per area, retained or spoiled sheets, net waste and treatment date"
+      collection_method: "Measure actual paper and waste separately. If calculated record material information and verify actual print-job counts, then reconcile whole supplier profiles. General archive disposal after initial disclosure is outside. A later transfer for treatment can evidence disposal of documented paper waste generated before the initial disclosure gate."
+      unit: "kg"
+      frequency: "Each evidenced print or waste action"
+      temporal_coverage: "Actual administrative use and traceable treatment"
+      site_scope: "Donor central authority, official publisher or documented supplier offices"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Ink/stock or weighing record and matching paper waste log"
+  calculation_rules:
+    - id: verified_first_issues
+      applies_to: "eligible initially disclosed grants"
+      rule: "N counts unique original eligible grant lineages for which completed execution and a matched initial official donor disclosure are verified. Drafts, versions, translations, other-body statements and copies never add units."
+      inputs:
+        - cp_adopt
+        - "cp_publication identifiers"
+        - "date precision"
+        - "evidence and status"
+      output: "Documented eligible count N"
+      source_ids:
+        - mofa-fiji-osa-2026
+        - fiji-parliament-osa-2026
+    - id: shared_physical_burden
+      applies_to: "remaining same-boundary operational pool k"
+      rule: "A_act,k = Q_k × u_act,k / U_all,k. First remove direct uses and their matching drivers from any residual pool. Use compatible same-scope positive total usage U across all benefiting uses. Retain unmatched balances, or report a separately documented usable share if the remaining basis is uncertain."
+      inputs:
+        - cp_office
+        - cp_collaboration
+        - "cp_publication evidence of resource amount"
+        - "matched driver and all user resource report"
+      output: "Allocated physical row per grant"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: capital_use_share
+      applies_to: "supported in-scope assets"
+      rule: "C_act = C_asset × h_act / H_life, using compatible service-hours or area-hours for each separate asset and strictly positive total lifetime use H. Do not add any asset already included in a provider inventory of the same scope."
+      inputs:
+        - "cp_assets physical asset scope and inventory unit"
+        - "act use and matched lifetime total use"
+      output: "Case share of physical item count or floor area"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: measure_document_material
+      applies_to: "actual internal printing"
+      rule: "Use measured paper mass or actual sheet count × area in m2 × applicable grammage in g/m2 divided by 1000 for each paper type. Separate paper supplied, discarded and retained. Page counts in online notices do not establish printing."
+      inputs:
+        - "cp_adopt and cp_paper validated physical paper evidence"
+      output: "Attributable kg of paper and separate waste quantities"
+      source_ids:
+        - eu-pef-2021
+    - id: normalize_case_cohort
+      applies_to: "all distinct eligible resource exchanges"
+      rule: "Sum directly observed and assigned physical exchanges across the cohort of matched eligible initially disclosed grants, reconcile overlapping constituents, and divide by N once where positive. If N = 0 report absolute activity without a unit footprint. Keep unrelated and unfinished activity, balances and coverage separate."
+      inputs:
+        - "Linked case boundary ledger"
+        - "matched resource data and verified_first_issues"
+      output: "Physical exchange per initially disclosed grant"
+      source_ids:
+        - mofa-fiji-osa-2026
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: authentic_case_identity
+      applies_to: "grant identity, execution and first donor disclosure"
+      requirement: "Match donor programme authority, original executed award lineage and verified first donor disclosure. Record request, internal approval and filing where available, execution, legal effect and disclosure with separate dates or gaps and recorded precision."
+      evidence: "Donor notice, documented donor case record when available and independent corroborating record"
+    - id: actual_administrative_work
+      applies_to: "authority and publisher supply"
+      requirement: "Disclose actual roles, technological scope and measured amounts or evidence gaps. Process rules, elapsed days and gross budgets do not supply use data. Do not disclose restricted records as resource evidence."
+      evidence: "Non-sensitive case histories, official version identifiers, aggregate provider and usage evidence"
+    - id: matched_coverage
+      applies_to: "linked work and resource pools"
+      requirement: "Reconcile all actual users, separate nonadopted and unfinished work, and expose shared and contained service or asset scope. Report any data and representation limitations."
+      evidence: "Role scope, provider boundary matrix, documented time and unit-compatible balances, lifetime and uncertainty evidence"
+validation_rules:
+  - rule_id: eligible_original_act
+    applies_to: "reference product"
+    rule: "Count only an eligible original grant of the donor central government with documented signed execution and matching first official donor disclosure. Reject proposals, undisclosed signatures, revisions, duplicates and grants with only an embassy or recipient notice. Reject implementation evidence as a substitute for the original disclosure."
+    source_ids:
+      - unsd-cpc-3-91230
+      - mofa-osa-guidelines-2023
+      - mofa-fiji-osa-2026
+  - rule_id: administrative_only_inventory
+    applies_to: "physical scope"
+    rule: "Require records of actual donor administrative or initial publishing work for every included quantity. Reject transfers, aid implementation and physical aid items, and reject quantities inferred from programme remit or grant amount. Verify case quantities against physical activity records."
+    source_ids:
+      - mofa-osa-guidelines-2023
+      - mofa-osa-division-2023
+      - eu-pef-2021
+  - rule_id: compatible_total_use
+    applies_to: "allocation and normalized footprint"
+    rule: "Reject a normalized footprint if boundaries or physical units mismatch, the eligible count is nonpositive, shared use omits relevant users, stalled or unfinished cases are unreconciled, or purchased service and its constituent exchanges overlap."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "Upon publication, secondary_dataset for administration of one eligible original non-lethal national-government grant through first official donor disclosure of signed execution."
+  downstream_use: "Use one eligible grant-lineage unit for donor central-government administration in a downstream environmental inventory. Include covered publishing work once."
+  allowed_use: "Reuse only for a matched central-government programme, original grant, signed execution and first official donor disclosure with compatible verified administrative boundary and supplier coverage."
+  excluded_use: "EU or embassy services, recipient administration, grant transfers, procurement, recipient use, operations, aid project materials and projections based on aggregate funding values."
+  required_metadata: "Original eligible grant lineage, donor central programme role, execution and disclosure evidence, actual approval and legal effect chronology or evidenced gaps, measured administrative inputs and compatible cohort."
+  required_quality_disclosure: "Actual administrative route, delivery scope, unknown work and asset use, publisher and authority coverage, overlapping and unassigned resources."
+  update_trigger: "Changes in donor programme competence or eligibility, official disclosure gate, authority or official publishing supplier scope, or physical measurement procedures."
+data_sources:
+  - id: "mofa-osa-guidelines-2023"
+    type: "official_guidance"
+    reference: "https://www.mofa.go.jp/files/100487375.pdf"
+    used_for: "National Security Council's 5 April 2023 implementation guidelines, official provisional English translation. §§2(2)(b), 3(3)(a) and 4 distinguish humanitarian support through foreign armed forces, programme agreements, public disclosure and national implementation structure."
+  - id: "mofa-osa-division-2023"
+    type: "official_guidance"
+    reference: "https://www.mofa.go.jp/press/kaiken/kaiken23e_000053.html"
+    used_for: "11 July 2023 MOFA press conference, opening remarks §(2). Identifies the ministry's central Security Cooperation Division and its OSA formulation and implementation remit. This programme remit gives no case-specific approval or workflow evidence."
+  - id: "mofa-fiji-osa-2026"
+    type: "official_guidance"
+    reference: "https://www.mofa.go.jp/press/release/pressite_000001_02220.html"
+    used_for: "30 March 2026 national ministry grant disclosure, opening paragraph and numbered paragraph 2. Identifies the signed notes, programme and military beneficiary. The national notice confirms signed execution at calendar-day precision. Compare the separate embassy confirmation for signatory and ceremony roles."
+  - id: "japan-embassy-fiji-osa-2026"
+    type: "official_guidance"
+    reference: "https://www.fj.emb-japan.go.jp/itpr_ja/11_000001_00913.html"
+    used_for: "Embassy's 30 March 2026 ceremony notice identifies the Suva venue and signatories. It corroborates signature and overseas representation only."
+  - id: "fiji-parliament-osa-2026"
+    type: "official_guidance"
+    reference: "https://www.parliament.gov.fj/wp-content/uploads/2026/05/Daily-Hansard-Monday-27-April-2026.pdf"
+    used_for: "Fiji Parliament Daily Hansard, 27 April 2026, printed p. 355, question 08/2026 and the Minister's reply. Recipient confirmation of the FY2025 Japanese grant signed on 30 March 2026 and its emergency medical purpose."
+  - id: "unsd-cpc-3-91230"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/91230"
+    used_for: "Government administrative services relating to foreign military aid, including administration of grants and loans."
+  - id: "unsd-cpc-3-99000"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/99000"
+    used_for: "Provider scope for extraterritorial organizations and bodies, expressly including embassies and foreign representations, and the European Union."
+  - id: "eu-pef-2021"
+    type: "method_factor"
+    reference: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Recommendation (EU) 2021/2279 Annex I §§4.4.3–4.5. Standard boundary basis for actual physical inputs, administrative capital and compatible usage allocation."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ITU-T L.1410 November 2024 §§7.1.5, 7.2.3.5 and 7.3.3.9. General ICT capital and operating-scope boundary and allocation using physical use. Does not give case technology or resource data."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:a98be2dde79d9cd5fb47993523f1e171dc680a8fac3e42144dafea748f487dd8"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7723"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7723
+          line: 61
+          column: 1
+        end:
+          offset: 10916
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Earliest documented actual case-linked handling by the competent donor central authority. |\n| starting_condition_role | Attach actual intake, preparation and review to a single original grant lineage. A request date alone cannot date the first actual handling. |\n| product_classification_scope | Donor central-government administration of a grant to foreign armed forces for non-lethal aid through the initial official donor disclosure of its execution. |\n| recursive_input_rule | Link internal versions to the same case. Use either a matched service inventory for commissioned language, collaboration or publishing work or its disjoint attributable component exchanges. |\n| upstream_dataset_requirement | Match time, geography, technology, actual task, assets and supplier scope for performed government office, document handling and publication work. Count each physical component once. |\n| disclosure | Report non-sensitive case identifiers, authority and programme role, the disclosure and evidence of completed execution, separate event dates or gaps, observed resource evidence and unresolved stages. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| request_and_legal_review | inquiry, proposal and actual preparatory work | Include documented national programme handling and case-linked review or drafting within the donor central authority's remit. Identify the actual office and any commissioned activity. A draft or a programme guideline gives documentary context only. Exclude diplomatic representation, security operations and information about assistance contents. | mofa-osa-guidelines-2023, mofa-osa-division-2023 |\n| authority_and_archive | grant authorisation and initial case filing | Include observed competent central-authority approval, initial filing and preparation of the authorisation record. Reconcile the grant identity to distinct approval, signed execution and effect fields. Use signature evidence as corroboration of execution and keep embassy and recipient supplies out of the donor central-authority inventory. | mofa-osa-guidelines-2023, mofa-osa-division-2023, mofa-fiji-osa-2026, japan-embassy-fiji-osa-2026 |\n| publication_gate | first official donor disclosure of executed award | Include the donor's attributable processing, version verification and first official disclosure that identifies a signed in-scope grant. A later list or media report may corroborate the case without becoming another unit. Keep the public notice separate from the grant instrument. General publicity, press operations beyond the formal grant disclosure and subsequent dissemination or amendments are outside. | mofa-osa-guidelines-2023, mofa-fiji-osa-2026 |\n| nonoverlapping_support | physical support for administrative service | Include observed authority or commissioned office, language, collaboration, publishing, capital and waste exchanges through the gate. Use one documented coverage per exchange and separate the service from funds transfer, aid supplies, procurement and recipient activity. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 8
+              column: 1
+            end:
+              offset: 340
+              line: 8
+              column: 101
+          text: "# National-government authorisation and initial disclosure of non-lethal foreign military aid grants"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7723
+              line: 61
+              column: 1
+            end:
+              offset: 7744
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31414"
+      family: "allocation"
+      span:
+        start:
+          offset: 31414
+          line: 442
+          column: 1
+        end:
+          offset: 33148
+          line: 450
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| trace_publication_and_languages | administrative workflows and commissioned services | Subdivide documented case-specific resources before allocating a remaining service. Link actual grant and version work, competent filing and publisher workflow physically. Where a contracted language, collaboration or publishing profile covers the same components, account for the verified profile or its measured constituents once. Language or document count gives no power or staffing amount by itself. | mofa-osa-guidelines-2023, eu-pef-2021, itu-l1410-2024 |\n| use_complete_pools | common institutional work and other grants | Share a common resource only among compatible actual users, including other grants, closed or open cases, unsuccessful work and non-programme activities using the same facilities or systems. Measure case-specific active review or use where possible. Case-linked failed edits or attempted publication remain in the real activity ledger. Keep unsuccessful, unrelated and unresolved work visible and carry reusable open work forward once. Allocate based on observed activity across the complete pool of actual users. | eu-pef-2021, itu-l1410-2024 |\n| separate_durable_support | capital supplied to the authority or publisher | For relevant capital use matching physical asset coverage and its compatible lifetime service or floor-area-hours. Reconcile facilities, endpoint and server operations with upstream supplier asset coverage. Where lifetime or beneficiary use is unresolved, report data gap and show evidence-based sensitivity rather than inventing case amounts. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 8
+              column: 1
+            end:
+              offset: 340
+              line: 8
+              column: 101
+          text: "# National-government authorisation and initial disclosure of non-lethal foreign military aid grants"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31414
+              line: 442
+              column: 1
+            end:
+              offset: 31454
+              line: 442
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_43492"
+      family: "validation"
+      span:
+        start:
+          offset: 43492
+          line: 483
+          column: 1
+        end:
+          offset: 44792
+          line: 491
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| eligible_original_act | reference product | Count only an eligible original grant of the donor central government with documented signed execution and matching first official donor disclosure. Reject proposals, undisclosed signatures, revisions, duplicates and grants with only an embassy or recipient notice. Reject implementation evidence as a substitute for the original disclosure. | unsd-cpc-3-91230, mofa-osa-guidelines-2023, mofa-fiji-osa-2026 |\n| administrative_only_inventory | physical scope | Require records of actual donor administrative or initial publishing work for every included quantity. Reject transfers, aid implementation and physical aid items, and reject quantities inferred from programme remit or grant amount. Verify case quantities against physical activity records. | mofa-osa-guidelines-2023, mofa-osa-division-2023, eu-pef-2021 |\n| compatible_total_use | allocation and normalized footprint | Reject a normalized footprint if boundaries or physical units mismatch, the eligible count is nonpositive, shared use omits relevant users, stalled or unfinished cases are unreconciled, or purchased service and its constituent exchanges overlap. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 8
+              column: 1
+            end:
+              offset: 340
+              line: 8
+              column: 101
+          text: "# National-government authorisation and initial disclosure of non-lethal foreign military aid grants"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 43492
+              line: 483
+              column: 1
+            end:
+              offset: 43514
+              line: 483
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "request_and_legal_review"
+      identity_kind: "explicit"
+      unit_id: "normative_7723"
+      source_span:
+        start:
+          offset: 9017
+          line: 76
+          column: 1
+        end:
+          offset: 9493
+          line: 76
+          column: 477
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "authority_and_archive"
+      identity_kind: "explicit"
+      unit_id: "normative_7723"
+      source_span:
+        start:
+          offset: 9494
+          line: 77
+          column: 1
+        end:
+          offset: 10008
+          line: 77
+          column: 515
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "publication_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7723"
+      source_span:
+        start:
+          offset: 10009
+          line: 78
+          column: 1
+        end:
+          offset: 10538
+          line: 78
+          column: 530
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "nonoverlapping_support"
+      identity_kind: "explicit"
+      unit_id: "normative_7723"
+      source_span:
+        start:
+          offset: 10539
+          line: 79
+          column: 1
+        end:
+          offset: 10914
+          line: 79
+          column: 376
+    - pointer: "/allocation_rules/0"
+      rule_id: "trace_publication_and_languages"
+      identity_kind: "explicit"
+      unit_id: "normative_31414"
+      source_span:
+        start:
+          offset: 31527
+          line: 446
+          column: 1
+        end:
+          offset: 32078
+          line: 446
+          column: 552
+    - pointer: "/allocation_rules/1"
+      rule_id: "use_complete_pools"
+      identity_kind: "explicit"
+      unit_id: "normative_31414"
+      source_span:
+        start:
+          offset: 32079
+          line: 447
+          column: 1
+        end:
+          offset: 32692
+          line: 447
+          column: 614
+    - pointer: "/allocation_rules/2"
+      rule_id: "separate_durable_support"
+      identity_kind: "explicit"
+      unit_id: "normative_31414"
+      source_span:
+        start:
+          offset: 32693
+          line: 448
+          column: 1
+        end:
+          offset: 33146
+          line: 448
+          column: 454
+    - pointer: "/validation_rules/0"
+      rule_id: "eligible_original_act"
+      identity_kind: "explicit"
+      unit_id: "normative_43492"
+      source_span:
+        start:
+          offset: 43587
+          line: 487
+          column: 1
+        end:
+          offset: 44041
+          line: 487
+          column: 455
+    - pointer: "/validation_rules/1"
+      rule_id: "administrative_only_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_43492"
+      source_span:
+        start:
+          offset: 44042
+          line: 488
+          column: 1
+        end:
+          offset: 44449
+          line: 488
+          column: 408
+    - pointer: "/validation_rules/2"
+      rule_id: "compatible_total_use"
+      identity_kind: "explicit"
+      unit_id: "normative_43492"
+      source_span:
+        start:
+          offset: 44450
+          line: 489
+          column: 1
+        end:
+          offset: 44790
+          line: 489
+          column: 341
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7723"
+      source_span:
+        start:
+          offset: 7723
+          line: 61
+          column: 1
+        end:
+          offset: 7744
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7723"
+      source_span:
+        start:
+          offset: 7772
+          line: 65
+          column: 1
+        end:
+          offset: 8944
+          line: 72
+          column: 218
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31414"
+      source_span:
+        start:
+          offset: 31414
+          line: 442
+          column: 1
+        end:
+          offset: 31454
+          line: 442
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_43492"
+      source_span:
+        start:
+          offset: 43492
+          line: 483
+          column: 1
+        end:
+          offset: 43514
+          line: 483
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:a98be2dde79d9cd5fb47993523f1e171dc680a8fac3e42144dafea748f487dd8"
+  generated_content_sha256: "sha256:5a8b9823f2d1c76c477948e040a595b85d1fb7f3550b50b3a929628a34d402df"

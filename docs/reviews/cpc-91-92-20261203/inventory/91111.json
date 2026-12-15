@@ -1,0 +1,578 @@
+{
+  "code": "91111",
+  "files": {
+    "manifest.yaml": "55fe855ba4596c6f001959b011557d01009297e039265dd2887af352a96c6024",
+    "pcr.en-US.md": "c8807272d6dea71b0f1915896e02dbd83ddc3d4313aae769b8ca1f828644096f",
+    "pcr.zh-CN.md": "62af663c7299821670a3e81c57c681ccd4694c57745fee4b90203332dcaa5433",
+    "structured.yaml": "86d712c480886095e7f3d3961e44fdf6c1097d2208a4828f9096f52af42cd43e"
+  },
+  "exchanges": [
+    {
+      "process": "run_chamber",
+      "row": "boiler_ch4",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_stack",
+      "baseline_name": "Fossil methane to air",
+      "searched": true,
+      "status": "bound",
+      "identity": "08a91e70-3ddc-11dd-9610-0050c2490048@03.00.004",
+      "conditions": "Use the applicable direct CH4 measurement or documented fuel- and plant-specific combustion factor. Where absent obtain evidence for the missing exchange. Use this fossil methane exchange for the portion attributable to verified fossil fuel. For blended fuels, verify and separately account for non-fossil methane using the applicable factor and flow. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Reproduces IPCC Energy Vol. 2 Table 2.4 natural gas CH₄ published lower and upper factors (1.5, 15) kg/TJ net calorific input. Site fuel use and eligible service count are still required.",
+        "ranges": [
+          {
+            "role": "uncertainty_range",
+            "lower": "1.5",
+            "upper": "15",
+            "unit": "kg/TJ",
+            "basis": "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "run_chamber",
+      "row": "boiler_n2o",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_stack",
+      "baseline_name": "Dinitrogen monoxide to air",
+      "searched": true,
+      "status": "bound",
+      "identity": "08a91e70-3ddc-11dd-94c3-0050c2490048@03.00.004",
+      "conditions": "Use the applicable direct N2O measurement or documented fuel- and plant-specific combustion factor. Report substance mass rather than CO2-equivalent. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Reproduces IPCC Energy Vol. 2 Table 2.4 natural gas N₂O published lower and upper factors (0.03, 0.3) kg/TJ net calorific input. Site fuel use and eligible service count are still required.",
+        "ranges": [
+          {
+            "role": "uncertainty_range",
+            "lower": "0.03",
+            "upper": "0.3",
+            "unit": "kg/TJ",
+            "basis": "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "run_chamber",
+      "row": "r134a_air",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_refrigerant",
+      "baseline_name": "R-134a to air",
+      "searched": true,
+      "status": "bound",
+      "identity": "fe0acd60-3ddc-11dd-a6d2-0050c2490048@03.00.004",
+      "conditions": "Calculate only for an installed R-134a circuit from the circuit's charge balance plus documented adjustments. Top-up is an input and is not necessarily identical to emissions in the same period. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
+    },
+    {
+      "process": "run_chamber",
+      "row": "boiler_nox",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_stack",
+      "baseline_name": "Nitrogen oxides to air expressed as nitrogen dioxide",
+      "searched": true,
+      "status": "open",
+      "screen": "nox",
+      "reason": "The public mass-to-air identity does not specify NOx expressed as NO2. Verify the reporting convention including conversion to NO2 equivalent.",
+      "scope": "Nitrogen oxides to air expressed as nitrogen dioxide",
+      "verify_with": "Stack monitoring or site-specific calculation",
+      "screened_identity": "f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625@01.00.004"
+    },
+    {
+      "process": "run_chamber",
+      "row": "boiler_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_stack",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "Include direct fossil CO2 for attributed controlled combustion. Use specific measurements or a matching fuel-combustion factor and retain the calculation basis. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Reproduces IPCC Energy Vol. 2 Table 2.4 natural gas CO₂ published lower and upper factors (54300, 58300) kg/TJ net calorific input. Site fuel use and eligible service count are still required.",
+        "ranges": [
+          {
+            "role": "uncertainty_range",
+            "lower": "54300",
+            "upper": "58300",
+            "unit": "kg/TJ",
+            "basis": "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "prepare_sitting",
+      "row": "preparation_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_preparation",
+      "baseline_name": "Grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity",
+      "verify_with": "Meter log linked with work and room bookings",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Engineering calculation of energy for one hour at 15–120 W at the plug for the chosen setup, with the actual device or mode measured under the linked protocol. It does not imply service activity duration or a facility total.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": ".015",
+            "upper": ".12",
+            "unit": "kWh/h",
+            "basis": "Per active device-hour for one document-preparation notebook or notebook plus one display. The screen assumes 15–120 W at the plug for the chosen setup. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "prepare_sitting",
+      "row": "agenda_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_print",
+      "baseline_name": "Uncoated office printing paper",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Count actual paper mass for docket and division papers, including spoiled copies. Reconcile common print runs by attributable sheets and paper grade. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade."
+    },
+    {
+      "process": "prepare_sitting",
+      "row": "agenda_toner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_print",
+      "baseline_name": "Black dry printing toner",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Black dry printing toner",
+      "verify_with": "Print and stock ledger"
+    },
+    {
+      "process": "prepare_sitting",
+      "row": "docket_waste_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_docket_waste",
+      "baseline_name": "Discarded office printing paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Discarded office printing paper",
+      "verify_with": "Weigh ticket and security destruction statement",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Area × provisional grammage for dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts), rounded outward. Conditional on confirmed sheet format and separated actual outputs.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00436",
+            "upper": "0.00624",
+            "unit": "kg/sheet",
+            "basis": "Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "run_chamber",
+      "row": "chamber_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_chamber_energy",
+      "baseline_name": "Grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity",
+      "verify_with": "Utility meters, closed invoices, building controls",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Computes a same-site causal subdivision ratio from measured residual kWh with a positive divisor. No class intensity or unmetered bound assumed.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Attributed residual kWh for sitting preparations, reserved chamber intervals and cooldown on the common lighting and ventilation meter divided by independently metered parent kWh less all directly assigned kWh on the same meter, boundary and intervals. The divisor must be positive. Preserve unassigned uses and check that every allocation and remainder closes within meter uncertainty before adding separately metered loads.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-jrc-ilcd-2010"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "run_chamber",
+      "row": "boiler_natural_gas",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_chamber_energy",
+      "baseline_name": "Natural gas",
+      "searched": true,
+      "status": "open",
+      "screen": "gas",
+      "reason": "Confirm compressed pipeline delivery in m³ at supplier reference conditions. Energy and mass need matched composition, heating-value basis or density.",
+      "scope": "Natural gas",
+      "verify_with": "Utility meters, closed invoices, building controls",
+      "screened_identity": "4f19ca0a-7b3b-11dd-ad8b-0800200c9a66@27.00.006",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "A single chamber’s share cannot be inferred from the estate’s reported gas use. Meter the boiler input, retain the supplier heat-value basis, and allocate the common plant and distribution losses by delivered zone heat over the event and readiness intervals."
+      }
+    },
+    {
+      "process": "run_chamber",
+      "row": "purchased_hot_water_heat",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_chamber_energy",
+      "baseline_name": "District heat supplied as hot water",
+      "searched": true,
+      "status": "open",
+      "screen": "heat",
+      "reason": "Industrial natural-gas heat at plant cannot identify a local heat service without the heat source, network losses, meter boundary and energy basis.",
+      "scope": "District heat supplied as hot water",
+      "verify_with": "Utility meters, closed invoices, building controls",
+      "screened_identity": "260672cc-62f0-48c3-b09e-22e71519be74@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Separate district heat may be absent or confined to parts of the chamber. Reconcile circuit meter kWh to delivered heat billed for served zones; document utility combustion coverage separately."
+      }
+    },
+    {
+      "process": "run_chamber",
+      "row": "chamber_potable_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_water",
+      "baseline_name": "Mains potable water",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Mains potable water",
+      "verify_with": "Meter, service bill and water balance",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Assumed 4–9 L flush plus 0.5–3 L handwash, divided by 1000 to express m³ per visit. Match installed fixtures and observed visits; no absolute cap on water per service.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.0045",
+            "upper": "0.012",
+            "unit": "m³/visit",
+            "basis": "Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the attributable plenary chamber facilities. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "run_chamber",
+      "row": "chamber_cleaner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_cleaning",
+      "baseline_name": "Neutral liquid surface detergent",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Neutral liquid surface detergent",
+      "verify_with": "Work order and stock issue"
+    },
+    {
+      "process": "run_chamber",
+      "row": "r134a_recharge",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_refrigerant",
+      "baseline_name": "R-134a refrigerant",
+      "searched": true,
+      "status": "bound",
+      "identity": "210b4222-adda-4097-9e79-f2c9a6c172e4@00.00.001",
+      "conditions": "Record actual R-134a top-up delivered to a controlled cooling system if that refrigerant is installed. New initial charge from asset installation belongs with that asset's inventory. Use the specified at-plant product for 1,1,1,2-tetrafluoroethane on a kg basis. Account separately for delivery or packaging when outside the linked supply boundary. Determine the direct air release independently through the circuit balance and record any recovered refrigerant through its actual route.",
+      "quantity": {
+        "previous_warning": false,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Cooling asset capacity and the number of service interventions vary by circuit. Weigh purchased R-134a added to the chamber cooling circuit by service event, separate installation and recovered gas, then apply the supported use share and sitting count."
+      }
+    },
+    {
+      "process": "run_chamber",
+      "row": "chamber_staff_trip",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger distance / pkm",
+      "collection": "cp_logistics",
+      "baseline_name": "Passenger rail transport",
+      "searched": true,
+      "status": "open",
+      "screen": "rail",
+      "reason": "Freight transport has a mass-distance reference. Verify passenger-km, passenger mode, route mix and service inclusions.",
+      "scope": "Passenger rail transport",
+      "verify_with": "Provider contracts and actual journeys",
+      "screened_identity": "8accca29-beb0-466e-af46-363909d1d344@01.01.002"
+    },
+    {
+      "process": "run_chamber",
+      "row": "chamber_sewer_water",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m3",
+      "collection": "cp_water",
+      "baseline_name": "Sanitary wastewater to municipal sewer",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Sanitary wastewater to municipal sewer",
+      "verify_with": "Meter, service bill and water balance",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Water balance by conservation for matched volume boundary once carrier liquids and storage changes are reconciled. Not a per-service sewer factor.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m³/m³",
+            "basis": "Actual sewer outflow for the served chamber and auxiliary cleaning/sanitation zones divided by verified positive total liquid inflow plus measured net depletion of liquid storage, all on matched site, time and allocation scopes. Include every water source and carrier liquid. Track other exits and uncertainty. With no complete balance, use the actual discharge record and omit the ratio.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-jrc-ilcd-2010"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "run_chamber",
+      "row": "chamber_residual_waste",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_waste",
+      "baseline_name": "Residual municipal solid waste",
+      "searched": true,
+      "status": "bound",
+      "identity": "67370179-9b96-478a-b82c-51b9c10cb126@01.01.001",
+      "conditions": "Weigh the attributed residual stream and link its actual collection and destination. Separately sorted material or hazardous waste uses separate exchanges. Use this flow for the residual municipal stream only where the receiving process accepts the same mass-based exchange and composition class at its plant boundary. Include collection and transfer once between the facility and receiving plant.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Representative chamber-bin composition and sorted residual weights are unavailable. Weigh identified containers net of tare at collection and reconcile the mass with the residual treatment docket and the sitting cohort."
+      }
+    },
+    {
+      "process": "issue_record",
+      "row": "record_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_record_energy",
+      "baseline_name": "Grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity",
+      "verify_with": "Device or circuit meters, render and job logs",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Capture, editing, rendering and pre-handoff storage have different demand and ownership. Obtain dedicated circuit and render job logs and reconcile associated cooling once with the chamber and supplier ledgers."
+      }
+    },
+    {
+      "process": "issue_record",
+      "row": "record_hosting",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_hosting",
+      "baseline_name": "Managed digital record hosting before official handoff",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Managed digital record hosting before official handoff",
+      "verify_with": "Work order, supplier activity and bounded inventory",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Supplier job count, compute, retention and booked standby are contract dependent. Match each work order to the first handoff, test activity coverage and count only the disjoint staging jobs associated with qualifying sittings."
+      }
+    },
+    {
+      "process": "issue_record",
+      "row": "sitting_service",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_register",
+      "baseline_name": "Completed in-person legislative plenary sitting administration",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Completed in-person legislative plenary sitting administration",
+      "verify_with": "Sitting register and official handoff record"
+    },
+    {
+      "process": "supply_capital",
+      "row": "capital_structure",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Legislative chamber building structure",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Legislative chamber building structure",
+      "verify_with": "Asset register, procurement bills and life-cycle inventory"
+    },
+    {
+      "process": "supply_capital",
+      "row": "capital_air_handler",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Air-handling unit",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Air-handling unit",
+      "verify_with": "Asset register, procurement bills and life-cycle inventory"
+    },
+    {
+      "process": "supply_capital",
+      "row": "capital_console",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Digital audio mixing console",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Digital audio mixing console",
+      "verify_with": "Asset register, procurement bills and life-cycle inventory",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Console lifetime utilization cannot be assigned from sitting length. Obtain its installation and retirement dates, documented useful or reserved console hours and committee or other uses before allocating the equipment inventory."
+      }
+    },
+    {
+      "process": "supply_capital",
+      "row": "capital_record_server",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Rack server",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Rack server",
+      "verify_with": "Asset register, procurement bills and life-cycle inventory"
+    }
+  ]
+}

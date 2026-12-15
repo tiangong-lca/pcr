@@ -1,37 +1,93 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.office-machinery-and-equipment-except-computers-and-peripheral-equipment-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.office-machinery-and-equipment-except-computers-and-peripheral-equipment-manufacturing-services"
 title:
-  en-US: "Office machinery and equipment (except computers and peripheral equipment) manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Contract assembly of customer-owned pocket electronic calculators"
+  zh-CN: "客户自有袖珍电子计算器来料总装服务"
+version: "0.1.0"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88767"
     title: "Office machinery and equipment (except computers and peripheral equipment) manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  scope_note: "Paid final assembly of new pocket LCD calculators from customer-owned principal parts, through first accepted physical handback. The service is counted once and the article is tracked separately for custody."
+  evidence_limits: "Published accounts support the product and processing arrangement. No single public lot establishes all title, settlement, configuration, resource and acceptance facts. Require linked primary records for every modelled lot. No generic inventory rates are inferred."
+  unresolved_quantity_ranges:
+    - "grid_power (MJ, cp_energy) — Match metered shares and conversion to the same configuration and accepted count."
+    - "calculator_out (kg, cp_release) — Measure unpacked accepted handback mass per unique accepted unit."
+    - "reject_return (kg, cp_exits) — Separate weighed rejected returns from accepted and disposed units per lot."
+    - "cell_waste (kg, cp_exits) — Weigh segregated spent cells and verify the recycler handoff per lot."
+    - "calculator_waste (kg, cp_exits) — Use battery-free waste transfer weights after separation by disposition."
+    - "box_waste (kg, cp_pack) — Reconcile waste board weights with box receipts and dispatches per accepted unit."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "The item property and unit group do not identify a dedicated calculator assembly service."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "core_in"
+        flow_name: "Calculator LCD module with integrated arithmetic chip"
+        reason: "No matching processor-on-glass calculator assembly identified. A display alone omits the circuit."
+      - row_id: "keypad_in"
+        flow_name: "Calculator keypad assembly"
+        reason: "Verify calculator-specific contacts and integrated film. Computer keyboards are outside scope."
+      - row_id: "screw_in"
+        flow_name: "Steel calculator case screw"
+        reason: "Confirm the actual fastener geometry and material."
+      - row_id: "box_in"
+        flow_name: "Corrugated fibreboard shipping box"
+        reason: "Confirm the actual incoming board grade and box configuration."
+      - row_id: "assembly_service"
+        flow_name: "Final assembly service for one accepted customer-owned pocket electronic calculator"
+        reason: "No verified count-based calculator assembly service. A mass-based manufactured goods identity cannot represent a processing fee service."
+      - row_id: "calculator_out"
+        flow_name: "Accepted customer-owned pocket LCD calculator"
+        reason: "The available goods class includes other pocket data devices and does not establish this accepted custody state."
+      - row_id: "reject_return"
+        flow_name: "Rejected pocket calculator returned for customer evaluation"
+        reason: "Verify the actual incomplete or failed state and customer disposition."
+      - row_id: "box_out"
+        flow_name: "Corrugated fibreboard shipping box"
+        reason: "Confirm outbound box grade, condition and reuse history."
+      - row_id: "cell_waste"
+        flow_name: "Waste LR44 alkaline button cell"
+        reason: "Confirm a native waste flow for separated LR44 cells transferred by mass for recycling. A product flow labelled as a discarded battery cannot establish that identity."
+      - row_id: "calculator_waste"
+        flow_name: "Waste pocket LCD calculator without battery"
+        reason: "Verify battery removal and the receiving waste route."
+      - row_id: "box_waste"
+        flow_name: "Waste corrugated fibreboard"
+        reason: "Verify the segregated board condition and actual waste destination."
+updated_at_utc: "2026-12-14T17:03:47.151Z"

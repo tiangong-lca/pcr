@@ -55,6 +55,8 @@ const abaloneRelativePcrPath =
   "library/pcrs/agriculture-forestry-and-fishery-products/fish-crustaceans-molluscs-and-other-aquatic-invertebrates-products/farmed-abalone-live-fresh-or-chilled";
 const scaffoldRelativePcrPath =
   "library/pcrs/community-social-and-personal-services/education-services/primary-education-services";
+// Frozen test data: the canonical primary-education record can gain methodology.
+const scaffoldSourcePath = path.join(repoRoot, "packages/pcr-core/fixtures/empty-primary-education");
 const pilot99000PcrId =
   "pcr.community-social-and-personal-services.services-provided-by-extraterritorial-organizations-and-bodies.services-provided-by-extraterritorial-organizations-and-bodies";
 const pilot99000RelativePcrPath =
@@ -91,7 +93,7 @@ test("catalog scopes separate material methodology from legacy scaffold referenc
     for (const relativePath of [wheatRelativePcrPath, scaffoldRelativePcrPath]) {
       const target = path.join(root, relativePath);
       mkdirSync(path.dirname(target), { recursive: true });
-      cpSync(path.join(repoRoot, relativePath), target, { recursive: true });
+      cpSync(relativePath === scaffoldRelativePcrPath ? scaffoldSourcePath : path.join(repoRoot, relativePath), target, { recursive: true });
     }
 
     const all = listPcrs({ root, refresh: true });
@@ -168,7 +170,7 @@ test("material scope does not read excluded legacy artifacts before manifest-onl
     for (const relativePath of [wheatRelativePcrPath, scaffoldRelativePcrPath]) {
       const target = path.join(root, relativePath);
       mkdirSync(path.dirname(target), { recursive: true });
-      cpSync(path.join(repoRoot, relativePath), target, { recursive: true });
+      cpSync(relativePath === scaffoldRelativePcrPath ? scaffoldSourcePath : path.join(repoRoot, relativePath), target, { recursive: true });
     }
 
     const legacyManifestPath = path.join(legacyDir, "manifest.yaml");
@@ -267,7 +269,7 @@ test("PCR readiness distinguishes authored guidance from empty scaffolds", () =>
     for (const relativePath of [wheatRelativePcrPath, scaffoldRelativePcrPath]) {
       const target = path.join(root, relativePath);
       mkdirSync(path.dirname(target), { recursive: true });
-      cpSync(path.join(repoRoot, relativePath), target, { recursive: true });
+      cpSync(relativePath === scaffoldRelativePcrPath ? scaffoldSourcePath : path.join(repoRoot, relativePath), target, { recursive: true });
     }
     const authored = getPcrReadiness({ root, pcrId: wheatSeedPcrId, refresh: true });
     const scaffold = getPcrReadiness({ root, pcrId: scaffoldPcrId });
@@ -1133,7 +1135,9 @@ test("CPC 99000 physical pilot keeps coverage and old-id routing after directory
     (entry) => entry.record_kind === "legacy_scaffold_reference",
   ).length;
   assert.ok(methodologyCount > 0);
-  assert.ok(legacyScaffoldCount > 0);
+  const materialIndex = parseYaml(readFileSync(path.join(repoRoot, "library/indexes/pcr-index.yaml"), "utf8"));
+  assert.equal(methodologyCount, record(materialIndex.summary).total);
+  assert.equal(legacyScaffoldCount, all.filter((entry) => entry.content_maturity === "empty_scaffold").length);
   assert.equal(methodologyCount + legacyScaffoldCount, all.length);
   assert.equal(all.some((entry) => entry.id === pilot99000PcrId), false);
 });
@@ -1363,9 +1367,13 @@ test("buildGuidance returns structured rules for Agent data package construction
   assert.equal(guidance.readiness.usable_for_guidance, true);
 });
 
-test("buildGuidance redirects retired scaffold ids before attempting content access", () => {
+test("buildGuidance redirects retired scaffold ids before attempting content access", (t) => {
+  const root = createBoundRepositoryFixture("tiangong-pcr-retired-");
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  writePcrAliasFixture(root);
+  writeCoverageFixture(root);
   assert.throws(
-    () => buildGuidance({ root: repoRoot, pcrId: scaffoldPcrId }),
+    () => buildGuidance({ root, pcrId: scaffoldPcrId }),
     (error) => {
       assert.equal(field(error, "code"), "PCR_LEGACY_ID_REDIRECT");
       assert.equal(errorDetails(error).source_pcr_id, scaffoldPcrId);
@@ -1661,9 +1669,13 @@ test("read context rejects catalog drift between parsing declarations and captur
   }
 });
 
-test("validation redirects retired scaffold ids before attempting content access", () => {
+test("validation redirects retired scaffold ids before attempting content access", (t) => {
+  const root = createBoundRepositoryFixture("tiangong-pcr-retired-");
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  writePcrAliasFixture(root);
+  writeCoverageFixture(root);
   assert.throws(
-    () => validateDatasetAgainstGuidance({ root: repoRoot, pcrId: scaffoldPcrId, dataset: {} }),
+    () => validateDatasetAgainstGuidance({ root, pcrId: scaffoldPcrId, dataset: {} }),
     (error) => {
       assert.equal(field(error, "code"), "PCR_LEGACY_ID_REDIRECT");
       assert.equal(errorDetails(error).source_pcr_path, scaffoldRelativePcrPath);
@@ -1800,7 +1812,7 @@ function writeCoverageFixture(root: string): void {
   for (const relativePath of [wheatRelativePcrPath, scaffoldRelativePcrPath]) {
     const target = path.join(root, relativePath);
     mkdirSync(path.dirname(target), { recursive: true });
-    cpSync(path.join(repoRoot, relativePath), target, { recursive: true });
+    cpSync(relativePath === scaffoldRelativePcrPath ? scaffoldSourcePath : path.join(repoRoot, relativePath), target, { recursive: true });
   }
   const mappingDir = path.join(root, "classifications/mappings");
   mkdirSync(mappingDir, { recursive: true });
@@ -1952,7 +1964,7 @@ function writePcrAliasFixture(root: string): void {
   for (const relativePath of [wheatRelativePcrPath, scaffoldRelativePcrPath]) {
     const target = path.join(root, relativePath);
     mkdirSync(path.dirname(target), { recursive: true });
-    cpSync(path.join(repoRoot, relativePath), target, { recursive: true });
+    cpSync(relativePath === scaffoldRelativePcrPath ? scaffoldSourcePath : path.join(repoRoot, relativePath), target, { recursive: true });
   }
   const decisionPath = path.join(root, "docs/decisions/retired-id.md");
   mkdirSync(path.dirname(decisionPath), { recursive: true });

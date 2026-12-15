@@ -1,10 +1,1279 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91290"
-  title: "Public administrative services related to other public order and safety affairs"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.public-administrative-services-related-to-other-public-order-and-safety-affairs"
+  classification_refs: "CPC 3.0 91290 Public administrative services related to other public order and safety affairs (narrower scope)"
+  covered_products: "First officially accepted, completed FEMA-coordinated drinking-water assistance order from an eligible State request during domestic peacetime disaster response"
+  excluded_products: "Water production or market delivery, utility operation, independent carrier transportation, fire protection or civil defence, financial grant/payment, subsequent state and local distribution or end-user pickup"
+  representative_product: "FEMA domestic disaster drinking-water administrative assistance order first accepted by the authorized state recipient"
+  production_route: "Eligible state request, federal scope review and authorization, documented administrative verification of supply custody and acceptance, order-level matched state handover"
+  market_state: "Completed authorized federal relief administrative order accepted by the state"
+functional_unit:
+  what: "Administer an eligible federal domestic disaster drinking-water assistance order and formally transfer custody of its authorized completed scope to the state"
+  how_much: "One distinct authorized completed order at first verified order-level state acceptance of the approved scope"
+  how_well: "Confirm the authorized parties and eligible type, linked request and approved order version, complete approved scope (or valid revised scope), and matched first authorized state acceptance and its order-level receiving evidence"
+  how_long_or_cycle: "From official linked state request receipt to the first verified order-level state custody acceptance covering the approved scope, including contemporaneous evidence creation required to complete that handover"
+  reference_flow_link: "first_completed_state_water_order"
+system_boundary:
+  rules:
+    - rule_id: eligible_authority_request
+      applies_to: "Case intake and authorization roles"
+      rule: "Include the actual formal request from an authorized state agency, FEMA validation of eligibility or linked evidence and approved drinking-water assistance scope. Keep disaster declaration, stock planning, civilian preparedness, broader field response, financial assistance payments and ordinary municipal water service outside. A delegated actor must be traceable to an authorized state role at the receiving decision."
+      source_ids:
+        - unsd-cpc3-2025
+        - fema-distribution-plan-2022
+        - fema-helene-delivered-oct21
+    - rule_id: verify_scope_and_approval
+      applies_to: "Scope, authorized revisions and fulfillment administration"
+      rule: "Include documented case review, original approval and authorized amendments before acceptance, order tracking in the administrative programme, direct documentation and stated actor participation. Measure actual separately identifiable agency role or ordered supplier support through approval, validation and handover. Do not include commodity water production, inventory build-up, underlying dispatch or standalone carriage as that activity's physical workload. Arrival, shipment and report totals only speak to their recorded stage."
+      source_ids:
+        - fema-distribution-plan-2022
+        - fema-helene-shipped-oct04
+        - fema-helene-delivered-oct21
+        - eu-pef-2021
+    - rule_id: order_custody_cut
+      applies_to: "First complete authorized state acceptance"
+      rule: "Match original key, applicable approved scope, count of relevant supporting batch evidence, any approved amendments and documented authorized first order-level state acceptance. Actual in-person handover administration and digitally recorded receipt are both eligible when they carry authority evidence; mere notification, scans or logistics tracking do not prove state custody. Exclude first partial receipt when the approved scope remains incomplete, downstream state redistribution, routine updating and later repeated releases."
+      source_ids:
+        - fema-distribution-plan-2022
+        - fema-helene-delivered-oct21
+        - fema-helene-shipped-oct04
+    - rule_id: distinct_admin_support
+      applies_to: "Direct and commissioned office, document and handover support"
+      rule: "Measure actual administrative resources at verified federal, state acceptance and directed supplier stages. Distinguish office material, administrative communication, actual inspection/record service and digital site or equipment used. Capture paper and metered or commissioned resources only when observed. Do not allocate unrelated warehousing, cargo movement, supply production or later water distribution to the activity. Record no personal identifiers, precise operational sites, routes or security information."
+      source_ids:
+        - fema-distribution-plan-2022
+        - eu-pef-2021
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "First linked documentary receipt by the federal programme from an authorized state requesting entity for the qualifying domestic disaster drinking-water order."
+  starting_condition_role: "Starts the case and identifies the state and federal administrative roles that actually handled the case. General preincident stockpiles, water treatment, declarations and independent preparation are outside."
+  product_classification_scope: "CPC 3.0 91290 includes public administration connected to emergency supplies for domestic peacetime disasters. The narrower output is FEMA-supported federal water order administration to state acceptance, distinct from 91250 preparedness and civil defence, 91260 actual rescue or firefighting, foreign/military aid and water utility services."
+  recursive_input_rule: "Carry request, qualified authorized order and completed acceptance evidence forward once. Attribute the measured work of actual commissioned administrative providers and documented case and handover administration. Independent transport, commodities and after-state-acceptance distribution must be treated outside the administrative inventory."
+  upstream_dataset_requirement: "Use actual site-region appropriate electricity, recordkeeping, office work, actual support and evidence-handling materials or services and disjoint ICT and equipment stages. No route, addresses or operational positions are required for the environmental inventory."
+  disclosure: "Declare authorized authority functions, anonymized order version and scope, actual matched complete acceptance, observed administrative facilities and supplier coverage, measured physical resource status and boundaries. Do not expose recipient individuals, delivery locations, security details or tactical procedures."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "FEMA domestic disaster drinking-water administrative assistance order first accepted by the authorized state recipient"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "domestic peacetime disaster and FEMA authority"
+    - "eligible state requesting and receiving roles"
+    - "deidentified original approved order and linked versions"
+    - "authorized drinking-water scope or documented revision"
+    - "separate batch and quantities status"
+    - "verified first complete order-level custody acceptance showing approved scope"
+    - "linked receiving evidence for that first order-level state acceptance"
+    - "administrative execution and disjoint outside transport or supply"
+    - "declared cohort and provider stage coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: approved_order_first_acceptance
+    applies_to: "Completed custody at order scope"
+    required_property_ref:
+      name: "Distinct authorized drinking-water orders accepted at state level"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count once when the authorized recipient first confirms order-level acceptance of the completed approved scope and traceable receiving record, with authorized revision evidence where used. Distinguish batch, dispatch, arrival, acknowledgement, partial receipt and order closure. Unaccepted, returned or pending orders without first full qualifying acceptance add no reference output. Do not count water volume, shipments, duplicates, distribution sites or recipients as order units."
+  - id: custody_amount_reconciliation
+    applies_to: "Separate commodity custody quantities and administrative first acceptance"
+    required_property_ref:
+      name: "Observed accepted volume or mass with records and compatible conversions"
+      uuid: ""
+    required_unit: "recorded source unit"
+    rule: "Record and reconcile the actual authorized and accepted water quantities, with batch units and rejected, held or unresolved quantities distinguished. Measure physical units only from verified records with compatible conversion when needed. Keep that water flow balance separate from this product's administrative inventory count and exclude production and consumption of water. Do not infer a volume or mass from programme reporting."
+  - id: administrative_activity_basis
+    applies_to: "Actual in-person or digital transfers and pre-acceptance administration"
+    required_property_ref:
+      name: "Measured admin physical effort and support resources"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Measure actual verified office/contact, document or commissioned administrative work, recording and controls needed for order approval and state receiving. Distinguish execution actor, modality and shared pool at the acceptance edge. Use administrative observed time, asset/full-life activity and actual support, not liters delivered, quantity targets or calendar hours waiting for cargo."
+process_map:
+  - id: state_order_intake
+    name: "Official state drinking-water request intake and case linkage"
+    inclusion: "required"
+    inclusion_condition: "Formal request and supportable state role and declared emergency case"
+    role: "Link eligibility and approved programme authority to a traceable request lineage"
+    quantitative_reference: "One linked eligible drinking-water request dossier"
+  - id: authorize_water_order
+    name: "FEMA assistance validation and approved order scope"
+    inclusion: "required"
+    inclusion_condition: "Authorized formal federal assistance order and verified effective scope"
+    role: "Record actual approval, authorized revision and order-level modality excluding commodity production or logistics"
+    quantitative_reference: "One approved scoped drinking-water assistance order dossier"
+  - id: accept_state_custody
+    name: "First verified order-level acceptance by authorized state custodian"
+    inclusion: "required"
+    inclusion_condition: "Complete approved order scope tied to first official accepting record"
+    role: "Verify linked batches and authority, actual scope completion and first custody proof, including contemporaneous receipt"
+    quantitative_reference: "One fully scoped completed assistance order first accepted by the authorized state"
+  - id: water_order_support
+    name: "Federal and state-side acceptance administrative and provider support"
+    inclusion: "required"
+    inclusion_condition: "Actual administrative support attributed before the order-level gate"
+    role: "Separate measured facility, document and digital workflow, administrative handover contributions and useful-life resources"
+    quantitative_reference: "One set of attributable measured resources per verified order"
+process_inventory:
+  - id: state_order_intake
+    label: "Official state drinking-water request intake and case linkage"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: verified_state_request_dossier
+          role: "Verified state drinking-water assistance request dossier"
+          name: "Verified state drinking-water assistance request dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Transfer the linked eligible original state request evidence once. Related corrections or supporting material belong to the same coded case. Count one linked verified original state request per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output."
+          amount:
+            expression: "Attributable quantity from cp_intake per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - fema-distribution-plan-2022
+                - fema-helene-delivered-oct21
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: authorize_water_order
+    label: "FEMA assistance validation and approved order scope"
+    inputs:
+      product:
+        - row_id: received_state_request_dossier
+          role: "Verified state drinking-water assistance request dossier"
+          name: "Verified state drinking-water assistance request dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Match the original linked request if accepted for federal review. Retain the documented requester role without personal details. Count one linked request accepted into review per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output."
+          amount:
+            expression: "Attributable quantity from cp_intake per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - fema-distribution-plan-2022
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: approved_water_order_dossier
+          role: "Authorized drinking-water aid order scope dossier"
+          name: "Authorized drinking-water aid order scope dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Pass the approved scope and tracked authorized revisions to the state acceptance stage. The approved scope is the baseline for verification of actual completed handover, not its evidence. Count one linked approved order-scope package per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output."
+          amount:
+            expression: "Attributable quantity from cp_order per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_order
+              source_ids:
+                - fema-distribution-plan-2022
+                - fema-helene-delivered-oct21
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: accept_state_custody
+    label: "First verified order-level acceptance by authorized state custodian"
+    inputs:
+      product:
+        - row_id: received_approved_water_order_dossier
+          role: "Authorized drinking-water aid order scope dossier"
+          name: "Authorized drinking-water aid order scope dossier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Receive the matching authoritative order scope and documented revisions. Retain completed, incomplete and refused batch states for full-scope reconciliation. Count one linked approved order-scope package received by the accepting authority per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output."
+          amount:
+            expression: "Attributable quantity from cp_order per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_order
+              source_ids:
+                - fema-distribution-plan-2022
+                - fema-helene-shipped-oct04
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: first_completed_state_water_order
+          role: "FEMA domestic disaster drinking-water administrative assistance order first accepted by the authorized state recipient"
+          name: "FEMA domestic disaster drinking-water administrative assistance order first accepted by the authorized state recipient"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Output one order at the first verified authoritative state acceptance of its entire completed approved scope. If an earlier shipment was only partially accepted, include linkable earlier administrative activity without adding an order. Exactly one item per unique eligible administrative assistance order at the first verified state acceptance of its complete approved scope. Count split batches and corrected documents within the original order lineage."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_accept
+              source_ids:
+                - fema-distribution-plan-2022
+                - fema-helene-delivered-oct21
+                - fema-helene-shipped-oct04
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: water_order_support
+    label: "Federal and state-side acceptance administrative and provider support"
+    inputs:
+      product:
+        - row_id: commissioned_order_acceptance_admin
+          role: "Commissioned order-acceptance records administration"
+          name: "Commissioned order-acceptance records administration"
+          flow_type: "product"
+          property_unit: "Duration / task-hour"
+          description: "When required and evidenced, use actually received administrative verification or documentation service from a commissioned provider. Exclude goods handling, independent shipping and the supplier's other work. If embedded, substantiate the distinct scoped administrative share."
+          amount:
+            expression: "Attributable quantity from cp_admin per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_admin
+              source_ids:
+                - fema-distribution-plan-2022
+                - eu-pef-2021
+            ranges: []
+        - row_id: authorized_acceptance_record_scan_service
+          role: "Outsourced scanning of order receiving documents"
+          name: "Outsourced scanning of order receiving documents"
+          flow_type: "product"
+          property_unit: "Number of pages / page"
+          description: "Use observed delivered pages for verified actual commission. Distinguish a digital scan of a shipment from evidence of order-level acceptance, and separate energy/equipment stages from own-site operations."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - fema-distribution-plan-2022
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "page/page"
+                basis: "Divide attributable delivered page count for scanning commissioned in state acceptance administration by the positive total delivered pages of the same invoiced or accepted scan batch, with the same interpretation of a page for both. Deduplicate retransmissions and keep chargeable attempts and provider equipment scope separately."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: administrative_order_paper
+          role: "Uncoated letter-size office paper"
+          name: "Uncoated letter-size office paper"
+          flow_type: "product"
+          property_unit: "Number of items / sheet"
+          description: "Use actual issue and net consumed sheet counts for authorization, verified receiving or contemporaneous handover record. Do not include supplier packaging, label counts or paper assumed for digital processes."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - fema-distribution-plan-2022
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "sheet/sheet"
+                basis: "Divide attributable consumed sheets by the positive consumed sheet count of the same letter-stock batch and period after reconciling inventories, issue, return, and documented spoilage. Subtract separately assigned print work only from the matching batch."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: administrative_order_black_toner
+          role: "Black dry toner used to print authorized order records"
+          name: "Black dry toner used to print authorized order records"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual attributable toner consumption for printed order work where evidenced. Separate unused material and cartridge body from toner consumed."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "2e-05"
+                upper: "0.0002"
+                unit: "kg/impression"
+                basis: "Per actually printed side of standard monochrome office text near rated cartridge coverage. The provisional calculation divides 60–200 g net dry toner by 1,000–3,000 printed sides. Check net consumable and actual yields for the device and exclude cartridge housing. Observe reprints separately from delivered pages."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: actual_acceptance_room_service
+          role: "Externally supplied room occupancy for documented administrative handover"
+          name: "Externally supplied room occupancy for documented administrative handover"
+          flow_type: "product"
+          property_unit: "Area-time / m²·h"
+          description: "If externally purchased and identifiable in an actual case, use attributable room area and occupied duration, with provider electricity, facility and asset coverage kept disjoint."
+          amount:
+            expression: "Attributable quantity from cp_admin per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_admin
+              source_ids:
+                - fema-distribution-plan-2022
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m²·h/m²·h"
+                basis: "Actual contracted area-hours attributed to verified state acceptance administration divided by positive area-hours of the same shared room hire after removing excluded bookings and directly assigned portions. Use a compatible floor-area convention and mutually exclusive room intervals or disjoint spatial shares where concurrent users occupy the room."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: order_admin_site_electricity
+          role: "Metered grid electricity for order administration"
+          name: "Metered grid electricity for order administration"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Separate measured office/admin work from goods warehousing and distribution operation. Use matching office case workload with meter scopes, and avoid counting hosting or venue-supplier energy twice."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - fema-distribution-plan-2022
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Electricity attributed to verified order administration through accepted handover kWh divided by the positive residual kWh of the separately verified order administration office meter, without goods handling or distribution. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: water_order_hosted_compute
+          role: "Hosted compute service for order and receipt administration"
+          name: "Hosted compute service for order and receipt administration"
+          flow_type: "product"
+          property_unit: "Compute time / vCPU·h"
+          description: "Include observed attributable workload only if delivered as a hosted resource. Document appropriate broad provider energy and capital scope. No platform technology, deployment or quantities are assumed."
+          amount:
+            expression: "Attributable quantity from cp_ict per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ict
+              source_ids:
+                - fema-distribution-plan-2022
+                - itu-l1410-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "vCPU·h/vCPU·h"
+                basis: "Divide vCPU-hours logged for administration of drinking-water orders through state acceptance by positive independently recorded all-user vCPU-hours on that same provider billing pool and interval, using the same execution or reservation definition for both. Exclude separately metered pools and reconcile all other workloads and the unassigned remainder."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
+        - row_id: water_order_hosted_storage
+          role: "Hosted data storage for assistance order documentation through first acceptance"
+          name: "Hosted data storage for assistance order documentation through first acceptance"
+          flow_type: "product"
+          property_unit: "Storage-time / GB·h"
+          description: "Measure actual attributable data amount and retained hours prior to first approved order custody acceptance. Keep later archives or duplicate recipient systems separate unless they represent verified disjoint in-scope roles."
+          amount:
+            expression: "Attributable quantity from cp_ict per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ict
+              source_ids:
+                - fema-distribution-plan-2022
+                - itu-l1410-2024
+            ranges: []
+        - row_id: water_order_fixed_line_voice
+          role: "Fixed-network voice service for order administrative coordination"
+          name: "Fixed-network voice service for order administrative coordination"
+          flow_type: "product"
+          property_unit: "Duration / min"
+          description: "Measure actual case-linked in-gate administrative call duration. Exclude provisioning, dispatch supervision and general public information. Record no phone numbers, routes, site or persons."
+          amount:
+            expression: "Attributable quantity from cp_ict per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ict
+              source_ids:
+                - fema-distribution-plan-2022
+                - itu-l1410-2024
+            ranges: []
+        - row_id: water_assistance_office_laptop
+          role: "Office laptop computer for case administration"
+          name: "Office laptop computer for case administration"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use the actual asset or a stage-defined procurement dataset and attributable workload across its full useful life. Exclude ICT capital already supplied in a covered endpoint/provider dataset."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: water_receiving_admin_tablet
+          role: "Tablet computer used for documented digital custody acceptance"
+          name: "Tablet computer used for documented digital custody acceptance"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Only include when an actual distinct tablet supported the administrative acceptance gate. Attribute measured relevant use against comparable complete life use, preserving separate office, host and material scope."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - fema-distribution-plan-2022
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: water_order_record_printer
+          role: "Office laser printer for order records"
+          name: "Office laser printer for order records"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Relate verified printer work and lifetime impressions to the case. Keep leased print service that already includes equipment and metered office energy in disjoint stages."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "impression/impression"
+                basis: "Divide attributed actual impressions counted at the device, including relevant reprints for one verified office printer by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
+        - row_id: water_order_office_fitout
+          role: "Office fit-out for order administration"
+          name: "Office fit-out for order administration"
+          flow_type: "product"
+          property_unit: "Area / m²"
+          description: "If evidenced and separately covered, attribute actual fit-out stage over documented complete-life occupancy, with disjoint responsibility between host office and procured room service."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: order_working_paper_for_recycling
+          role: "Discarded order working paper sent for evidenced recycling"
+          name: "Discarded order working paper sent for evidenced recycling"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Class paper as discarded or retained by actual disposition. Count this exchange only when the receiving route is confirmed as recycling and disclose other or unspecified waste destinations separately."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00422"
+                upper: "0.00604"
+                unit: "kg/sheet"
+                basis: "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: water_order_laptop_e_waste
+          role: "Waste office laptop sent for documented electronics treatment"
+          name: "Waste office laptop sent for documented electronics treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Link each retired laptop or counted homogeneous batch to the verified electronics treatment route. Record net kg of the hardware delivered to the receiving treatment boundary, with packaging tare deducted. Include installed parts as delivered and record separately routed accessories or components separately. Allocate the compatible net mass once using the documented case share of asset use. If a separately declared prospective scenario is used, substantiate net mass for the same device configuration and match the evidenced receiving route. Keep unresolved mass or route explicit."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: role_assignment
+    applies_to: "Distinct federal, state acceptance and provider work"
+    rule: "Directly assign measured activities to the documented actor and stage: federal request/approval, provider administrative evidence, state acceptance and its contemporaneous recording. Actual in-person or digital administrative verification is used only when evidenced. Split roles and services so the same joint call, custody check, record transfer or document creation only enters once. Separate any actually commissioned administrative support from underlying supply or distribution services sold with it."
+    source_ids:
+      - fema-distribution-plan-2022
+      - fema-helene-delivered-oct21
+      - eu-pef-2021
+  - rule_id: complete_physical_pool
+    applies_to: "Full shared federal/state work, facilities and ICT"
+    rule: "Where more than one use shares a physical administrative resource, subdivide or apply evidenced attributable task hours, initial administrative communications, actual occupied area-time, metered distributed loads or matching observed provider workload. Reconcile each stage-specific pool with all relevant beneficiaries and uses over the same activity scope, including other orders, products, public services, open cases and idle/basic load. Water transferred, mass of commodity and order value are not physical administrative allocation bases. End-user, warehouse or cargo service shares belong outside the represented scope."
+    source_ids:
+      - fema-distribution-plan-2022
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: case_pool_timing
+    applies_to: "Open, rejected, expired and completed cohort chronology"
+    rule: "Track actual eligible order administration even if requests or orders are cancelled, rejected, withdrawn or still incomplete. Closed no-output work attributable to the same service family remains in its relevant physical numerator. Pending partial stages are reconciled across periods; they create no extra output and are counted only once if later completed and accepted. Use a complete original order-acceptance cohort or a defined accounting interval with a matched work-in-progress bridge. Preserve materially untraceable activity for review without silently normalizing it."
+    source_ids:
+      - fema-distribution-plan-2022
+      - fema-helene-shipped-oct04
+      - fema-helene-delivered-oct21
+      - eu-pef-2021
+  - rule_id: complete_useful_life
+    applies_to: "All-user and full-life supplier and equipment stages"
+    rule: "Use the actual equipment/service stage type and observed case work with a comparable full-useful-life denominator on the same physical unit. Include all co-users and service life, such as non-disaster workloads, recorded idle or reserved time and replacements. Separate manufacturing, fit-out, routine work, maintenance and final treatment from purchased facility or ICT scope. Do not add facility or provider capital already included elsewhere."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake
+      process_id: "state_order_intake"
+      flow_role: "Authorized state request and federal intake"
+      record_type: "Masked request and initial review ledger"
+      raw_fields: "Unique masked request key, authorized requesting role and disaster scope class, documented intake status, programme applicability, completeness, version dates and verified casework"
+      collection_method: "Match the verified authorization and masked request and distinguish new requests, updates, linked corrected forms and rejected or still-open requests. Receipt alone provides no state acceptance. Track actual federal and state roles and resource effort without names or operational sites."
+      unit: "item; task-hour"
+      frequency: "Each evidenced administrative event or comparable accounting interval"
+      temporal_coverage: "First official request receipt to authorized intake handover"
+      site_scope: "Relevant requesting state and federal programme casework roles"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Anonymous factual authority, receipt/time and matched request evidence"
+    - protocol_id: cp_order
+      process_id: "authorize_water_order"
+      flow_role: "Original federal approval and recorded revised scope if applicable"
+      record_type: "Order authorization and approved scope change evidence"
+      raw_fields: "Linked request/order key, actual authority and applicable case edition, commodity input scope and actual accepted units to track outside the inventory, approval and revised scope/version, preparatory roles and timed administrative work"
+      collection_method: "Verify new order approval, any officially modified scope and authorized state role. Track document and work status by version and case and avoid counting an instruction, amendment, several shipment events or an approval as a completed order."
+      unit: "item; task-hour"
+      frequency: "Each evidenced administrative event or comparable accounting interval"
+      temporal_coverage: "From verified request review through documented approved scope to the first handover check"
+      site_scope: "FEMA and actual state-side approval contributors or directed service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Approval record, authorized scope/version ledger and accountable role evidence"
+    - protocol_id: cp_accept
+      process_id: "accept_state_custody"
+      flow_role: "Verified first order-level acceptance matching the completed scope"
+      record_type: "Masked order and authorized state custody or complete-scope acceptance ledger"
+      raw_fields: "Same approved order/version, current authorized scope, receiving authority/delegation, linked supporting receipt events, original acceptance status/date, approved and actually received water quantities with units, formally authorized revision where applicable, rejected, returned or pending quantities, actual administrative modality or tasks"
+      collection_method: "Reconcile the original qualified approved scope with matched evidence of completed acceptance and actual date. Compare batches, shipment and arrival states as distinct records and count only the first state acceptance of the completed approved order-wide scope. Treat later notifications as corroboration, not a duplicate event. Record custody amounts separately, excluding routes and delivery particulars."
+      unit: "item; recorded commodity unit; task-hour"
+      frequency: "Each evidenced administrative event or comparable accounting interval"
+      temporal_coverage: "Approved scope review through first complete state custody acceptance"
+      site_scope: "Verified authorized state recipient and counterpart FEMA administrative role"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Role authority and original matched version, scope completion and earliest order-level acceptance evidence"
+    - protocol_id: cp_admin
+      process_id: "water_order_support"
+      flow_role: "In-person or digital administrative verification and receiving support"
+      record_type: "Administrative task and actual supplier/acceptance work log"
+      raw_fields: "Masked case key, fulfillment stage, independent administrative roles and actual in-person/digital event types, observed time, actual supplier deliverables and room use, nonoverlap with outside supply or logistics"
+      collection_method: "Verify real administrative preparation, handover, evidence capture and state acceptance checking, with separate time and room/ICT workloads for actual role and administrative mode. If outsourced, attribute only the documented distinct service and avoid counting supplier tasks also reported by the state or federal provider. No logistics details necessary."
+      unit: "task-hour; m²·h"
+      frequency: "Each evidenced administrative event or comparable accounting interval"
+      temporal_coverage: "In-gate administrative checking and documented acceptance activities"
+      site_scope: "Federal office or authorized state receiving administration, including directed administrative providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Observed or evidenced scope-specific work, role match and space/ICT coverage"
+    - protocol_id: cp_media
+      process_id: "water_order_support"
+      flow_role: "Actual administrative use of documents and retention, recycling or other disposal"
+      record_type: "Administrative media/scan logs and traceable disposition record"
+      raw_fields: "Material form, sheets/area/observed grammage, printed quantity, actual returned/retained and waste mass and destination, actual delivered scan pages and overlap boundaries, toner consumed"
+      collection_method: "Reconcile actual medium movements through the relevant order-based administrative work, separately from shipment labels and commodity packaging. Use actual documents or scans only where performed. Distinguish retained, unused and discarded paper and treatment paths with real evidence, no retrospective guess of volumes."
+      unit: "sheet; kg; page"
+      frequency: "Each evidenced administrative event or comparable accounting interval"
+      temporal_coverage: "Actual eligible use through the acceptance gate and corresponding verified treatment"
+      site_scope: "Actual administration office and instructed record provider or waste treatment service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Measured issue/use, accepted external document service and waste-destination records"
+    - protocol_id: cp_site
+      process_id: "water_order_support"
+      flow_role: "Metered administrative facility use and occupied space"
+      record_type: "Actual meter and physical all-user area/time or work log"
+      raw_fields: "Broadly applicable facility and utility market, total metered amount and interval, documented own case and other occupiers/use or actual base/idle load, outsourced service inclusions"
+      collection_method: "Verify electricity for the administrative function or allocate compatible measured shared load. Remove separate warehousing, water handling and downstream distribution as distinct physical users. Check boundaries with room and ICT supplier quantities and rely on the whole administrative activity pool without site identifiers."
+      unit: "kWh; m²·h"
+      frequency: "Each evidenced administrative event or comparable accounting interval"
+      temporal_coverage: "Matching actual meter and occupation period"
+      site_scope: "Broad verified office function and supplier utility regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and physical causal allocation all uses and coverage"
+    - protocol_id: cp_ict
+      process_id: "water_order_support"
+      flow_role: "Actual order records and supporting telecommunications"
+      record_type: "Masked digital workload measures and provider coverage registry"
+      raw_fields: "Service provider and relevant broad electricity region, actual compute or storage quantities and duration, call-minute support, inclusion of energy or asset stages and all supported users and baseload"
+      collection_method: "Measure attributable case-linked processing, first receipt records, actual communication and retention prior to gate, and allocate all-user physical workload. Treat routine retention or field tracking after acceptance as outside. Separate in-house power and services such as voice, storage and case compute to avoid counting a covered stage twice. Do not export platform configurations or actual accounts."
+      unit: "vCPU·h; GB·h; min"
+      frequency: "Each evidenced administrative event or comparable accounting interval"
+      temporal_coverage: "Actual administrative workload to first state acceptance"
+      site_scope: "Actual broad region and service provider or government role"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Measured compatible workload and declared provider stage boundaries"
+    - protocol_id: cp_assets
+      process_id: "water_order_support"
+      flow_role: "Disjoint asset stages for actual order support"
+      record_type: "Actual equipment or fit-out use, lifecycle and retirement records"
+      raw_fields: "Actual broad device type and owner role, observed workload or area-time, full use including other use and idle share, asset lifespan evidence, production/replacement and treatment coverage, physical waste amount and receiver evidence"
+      collection_method: "Use the same physical driver for recorded case use and comparable observed or justified full useful-life use. Split actual manufacturing, maintenance, use and treatment stages and verify any already bought with other supplier roles, equipment services or premises. Avoid deploying site or equipment operational details in data outputs. For retired laptops, record device configuration or batch and item count, net kg with the tare measurement, and the corresponding treatment receipt or traceable configuration and receiving-route evidence for a declared scenario."
+      unit: "item; m²; use-hour; kg"
+      frequency: "Each evidenced administrative event or comparable accounting interval"
+      temporal_coverage: "First-order administration in-use activity; actual or documented complete useful life for denominator"
+      site_scope: "Broad verified equipment ownership and supply regions and actual treatment recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Comparable complete lifespan and case usage documentation and receiving treatment if used"
+  calculation_rules:
+    - id: count_first_completed_order
+      applies_to: "Distinct complete accepted order scope"
+      rule: "N = count of distinct eligible approved original order keys with verified first state custody acceptance for the completed authorized scope within the cohort. If the scope was revised, match approval of that scope and evidence of completing it. Receipts which do not establish completion and order-level acceptance contribute zero to N."
+      inputs:
+        - "Matched request"
+        - "approved original or revised scope and accepted authority event"
+      output: "Verified first completed state-accepted orders, item"
+      source_ids:
+        - fema-distribution-plan-2022
+        - fema-helene-delivered-oct21
+        - fema-helene-shipped-oct04
+    - id: reconcile_water_custody
+      applies_to: "Accepted volume or mass, only as custody evidence"
+      rule: "Keep an order-level non-reference custody ledger. Classify each distinct batch quantity once as accepted, rejected, returned or pending. Reconcile confirmed accepted quantities against the approved scope, remove documented reversals only if already included in accepted totals, and retain all scope still incomplete. Compare any formally approved revised scope to actual completed receiving. Use actual source units and documented equivalent conversion. Leave insufficiently compatible quantities unresolved instead of assuming water density or container size."
+      inputs:
+        - "Actual approved scope and receiving quantity per distinct validated batch"
+        - "each unit"
+      output: "Custody reconciliation and documented scope completion, not an order multiplier"
+      source_ids:
+        - fema-distribution-plan-2022
+        - fema-helene-delivered-oct21
+        - fema-helene-shipped-oct04
+    - id: bridge_pending_and_closed
+      applies_to: "Matched administration cohort and periods"
+      rule: "For a bounded observation interval and matching physical unit: closed-family quantity = verified opening pending quantity + observed current accrued quantity − matched closing pending quantity, adjusting explicitly for unrelated stages and pooling. A completed order cohort carries earlier observed work only once under the same lineage. Preserve closed no-output work in the corresponding service family and no output in N."
+      inputs:
+        - "Relevant administrative workload"
+        - "cross-period statuses of eligible orders and closed no-output resources"
+      output: "Reconciled physical quantities and traceable case-resource status"
+      source_ids:
+        - fema-distribution-plan-2022
+        - eu-pef-2021
+    - id: share_resources
+      applies_to: "Partitioned administrative resource pools"
+      rule: "Allocated case quantity = distinct provider/site pool quantity × attributable case physical work / total compatible physical work across all users. Use the same resource time and units, reconcile idle or baseline use and separately describe any unresolved balance. For verified paper when needed kg = sheets × verified sheet area m² × grammage g/m² / 1000. Compute record storage as observed occupied GB × in-scope elapsed hours, summed over disjoint intervals."
+      inputs:
+        - "Actual resource total then matched recorded workloads and relevant compatible stored"
+        - "paper or service measurements"
+      output: "Compatible attributed physical exchange quantities"
+      source_ids:
+        - fema-distribution-plan-2022
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: full_life_share
+      applies_to: "Asset or meeting venue stage"
+      rule: "Allocated phase quantity = distinct stage amount × in-scope case use / total comparable use over complete useful life. Use the same physical driver and actual or documented expected full life basis. Include other users, administrative/nonadministrative activity, shared supplier stages and idle load with distinct boundary allocations. Prevent double inclusion of the same device manufacturing or end-of-life stages."
+      inputs:
+        - "Actual site/equipment"
+        - "separately evidenced stage quantity and life-use activity"
+      output: "One case-administrative attributed amount for the distinct stage"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: per_accepted_order
+      applies_to: "Every nonfixed inventory exchange"
+      rule: "Result per order = (reconciled direct administrative quantity + nonoverlapping allocated administrative quantity) / N. Require N > 0 and complete material traceable physical resource coverage. Fixed reference quantity is one item. Commodity quantities and deliverable water volumes do not enter the administrative normalization."
+      inputs:
+        - "Actual physical office/provider quantities and unique complete custody-confirmed count"
+      output: "Distinct physical administrative exchange per accepted completed order"
+      source_ids:
+        - fema-distribution-plan-2022
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: quality_match_complete_acceptance
+      applies_to: "Full authorized scope and actual first acceptance"
+      requirement: "Identify matched original authorization, permissible and authorized revised scope where relevant, documented actual supported state role, earliest complete approved scope at order-level acceptance, and corresponding receiving proof for that first order-level acceptance. Treat partial receipt, uncertain completion and mere acknowledgment separately. Do not assume that actual custody took place at the date of a public release."
+      evidence: "Masked case, approval/version, eligible receiving role and actual complete case status"
+    - id: quality_record_physical_basis
+      applies_to: "Real resource data and supplier/non-disclosure scope"
+      requirement: "Collect actual administrative work and physical quantity, keeping provider and stage scopes compatible with event dates and actual modes. Mark estimates, observed zero, inapplicable and unclear data independently. Do not infer a specific administrative technology, personnel, location, or physical work from press announcements."
+      evidence: "Physical workload and supplier acceptance, actual meter and material use evidence"
+    - id: quality_study_denominator
+      applies_to: "Complete physical pools and comparable cohort"
+      requirement: "Require an actual completed-order N and full matching physical denominators; keep material gaps open. Establish custody balance separately. Use the 4 and 21 October programme aggregates in their recorded scope only. Direct water production, transport, downstream distribution and commodity quantities do not constitute administrative burden defaults."
+      evidence: "Linked order ledger, supply reference, no-output resource record and total physical pool evidence"
+validation_rules:
+  - rule_id: validate_first_eligible_completed
+    applies_to: "First documented order-level handover"
+    rule: "Verify domestic peacetime public emergency water aid, authorization, actual complete approved scope and state recipient custody at the first complete acceptance. Require approval of any officially revised scope and completion evidence on that scope. No counted output for an earlier partial shipment receipt, rejected amount or duplicate notice."
+    source_ids:
+      - unsd-cpc3-2025
+      - fema-distribution-plan-2022
+      - fema-helene-shipped-oct04
+      - fema-helene-delivered-oct21
+  - rule_id: validate_disjoint_acceptance_process
+    applies_to: "Matched request and order records, admin roles and actual milestones"
+    rule: "Check both internal dossier transfers, FEMA authorization and government recipient role, actual case evidence and disjoint supplier-stage contribution. Distinguish order-level custody from tracking, dispatch or physical arrival status. Keep independent carrier scope, commodity production, inventories and later state or local receipt and distribution outside."
+    source_ids:
+      - fema-distribution-plan-2022
+      - fema-helene-shipped-oct04
+      - fema-helene-delivered-oct21
+  - rule_id: validate_water_balance_and_n
+    applies_to: "Physical custody balance versus administrative output"
+    rule: "Check actual recorded compatible authorized and accepted quantities, batch retention and documented revisions/returns without duplicate counts. A public delivery total or water-volume denominator cannot supply an order quantity. Verify scope separately from physical fulfillment work and keep absent underlying case records as a limitation."
+    source_ids:
+      - fema-distribution-plan-2022
+      - fema-helene-shipped-oct04
+      - fema-helene-delivered-oct21
+      - eu-pef-2021
+  - rule_id: validate_physical_allocation
+    applies_to: "Historical actual resources and administrative stage scope"
+    rule: "Validate actual resource circumstances, atomic rows, compatible units, available physical denominators, same-cohort no-output work and whole-life attribution including all users. Exclude unrelated state distributions and protective or tactical information. Unresolved actual quantities and identity matches must be explicit."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "Upon publication, secondary_dataset for FEMA-linked administration of one domestic disaster drinking-water order through first authorized state acceptance."
+  downstream_use: "Use one accepted order as an administrative input in a downstream emergency drinking-water programme LCA. Keep water production and distribution in separate inventories."
+  allowed_use: "Reuse only for comparable completed orders with matching authorized state acceptance, programme scope, participating authorities, resource evidence and provider coverage. Reconcile shared administrative support already counted elsewhere."
+  excluded_use: "Operational delivery or site logistics comparison, water product footprint, independent freight or storage, household receipt, claims/finance, civil defence, ongoing distribution and other separate supply services."
+  required_metadata: "Authorized FEMA and recipient roles and applicable scope, original order and revision history, verified actual completion and acceptance, breadth of physical administrative workload and available bases."
+  required_quality_disclosure: "Separate shipment and custody evidence, actual resource measurement completeness, any unresolved case status or supplier scope, and privacy-safe reporting boundaries."
+  update_trigger: "New authorized programme or scope regime, verified receipt methods, physical supplier or operating stages, or improved case evidence availability."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Frozen CPC 3.0 Explanatory Notes original PDF pp. 496–497; 91290 peacetime domestic emergency supply public administration and distinct 91250 and 91260."
+  - id: "fema-helene-delivered-oct21"
+    type: "official_guidance"
+    reference: "https://www.fema.gov/ht/print/pdf/node/686867"
+    used_for: "FEMA 21 October 2024 public release, English report body, physical PDF p. 2, actual 13.2 million liters delivered to states affected by Helene. Programme-level occurrence and no matched order, record-level acceptance or administrative volumes asserted."
+  - id: "fema-helene-shipped-oct04"
+    type: "official_guidance"
+    reference: "https://www.fema.gov/print/pdf/node/685851"
+    used_for: "FEMA 4 October 2024 release, original PDF p. 1, more than 12.6 million liters shipped to the region. Different stage, date and receiving scope from the 21 October delivery report."
+  - id: "fema-distribution-plan-2022"
+    type: "official_guidance"
+    reference: "https://www.fema.gov/sites/default/files/documents/fema_distribution-management-plan-guide-2.0.pdf"
+    used_for: "FEMA Distribution Management Plan Guide 2.0, January 2022, physical PDF p. 24 §2.9 formal Federal Request Process and p. 33 §6 state/federal custody-handoff context. Planning guidance identifies roles rather than establishing a documented Helene order, actual scope completion or amount of work."
+  - id: "eu-pef-2021"
+    type: "standard"
+    reference: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Corrected EU Recommendation 2021/2279 Annex I §§3.2.1, 4.4.4 and 4.5 for reference unit, capital goods and physical administration-activity share. No numeric values adopted."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ITU-T L.1410 (November 2024), §§7.2.3.5 and 7.3.3.9, ICT provider/asset boundaries and full-use physical basis. No specified FEMA technology presumed."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:50fafb37861abbfb233a8bcc147758baf8a47a4a3a985f6d548defdd6de5a60d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7508"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7508
+          line: 57
+          column: 1
+        end:
+          offset: 12127
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First linked documentary receipt by the federal programme from an authorized state requesting entity for the qualifying domestic disaster drinking-water order. |\n| starting_condition_role | Starts the case and identifies the state and federal administrative roles that actually handled the case. General preincident stockpiles, water treatment, declarations and independent preparation are outside. |\n| product_classification_scope | CPC 3.0 91290 includes public administration connected to emergency supplies for domestic peacetime disasters. The narrower output is FEMA-supported federal water order administration to state acceptance, distinct from 91250 preparedness and civil defence, 91260 actual rescue or firefighting, foreign/military aid and water utility services. |\n| recursive_input_rule | Carry request, qualified authorized order and completed acceptance evidence forward once. Attribute the measured work of actual commissioned administrative providers and documented case and handover administration. Independent transport, commodities and after-state-acceptance distribution must be treated outside the administrative inventory. |\n| upstream_dataset_requirement | Use actual site-region appropriate electricity, recordkeeping, office work, actual support and evidence-handling materials or services and disjoint ICT and equipment stages. No route, addresses or operational positions are required for the environmental inventory. |\n| disclosure | Declare authorized authority functions, anonymized order version and scope, actual matched complete acceptance, observed administrative facilities and supplier coverage, measured physical resource status and boundaries. Do not expose recipient individuals, delivery locations, security details or tactical procedures. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| eligible_authority_request | Case intake and authorization roles | Include the actual formal request from an authorized state agency, FEMA validation of eligibility or linked evidence and approved drinking-water assistance scope. Keep disaster declaration, stock planning, civilian preparedness, broader field response, financial assistance payments and ordinary municipal water service outside. A delegated actor must be traceable to an authorized state role at the receiving decision. | unsd-cpc3-2025, fema-distribution-plan-2022, fema-helene-delivered-oct21 |\n| verify_scope_and_approval | Scope, authorized revisions and fulfillment administration | Include documented case review, original approval and authorized amendments before acceptance, order tracking in the administrative programme, direct documentation and stated actor participation. Measure actual separately identifiable agency role or ordered supplier support through approval, validation and handover. Do not include commodity water production, inventory build-up, underlying dispatch or standalone carriage as that activity's physical workload. Arrival, shipment and report totals only speak to their recorded stage. | fema-distribution-plan-2022, fema-helene-shipped-oct04, fema-helene-delivered-oct21, eu-pef-2021 |\n| order_custody_cut | First complete authorized state acceptance | Match original key, applicable approved scope, count of relevant supporting batch evidence, any approved amendments and documented authorized first order-level state acceptance. Actual in-person handover administration and digitally recorded receipt are both eligible when they carry authority evidence; mere notification, scans or logistics tracking do not prove state custody. Exclude first partial receipt when the approved scope remains incomplete, downstream state redistribution, routine updating and later repeated releases. | fema-distribution-plan-2022, fema-helene-delivered-oct21, fema-helene-shipped-oct04 |\n| distinct_admin_support | Direct and commissioned office, document and handover support | Measure actual administrative resources at verified federal, state acceptance and directed supplier stages. Distinguish office material, administrative communication, actual inspection/record service and digital site or equipment used. Capture paper and metered or commissioned resources only when observed. Do not allocate unrelated warehousing, cargo movement, supply production or later water distribution to the activity. Record no personal identifiers, precise operational sites, routes or security information. | fema-distribution-plan-2022, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 279
+              line: 8
+              column: 1
+            end:
+              offset: 374
+              line: 8
+              column: 96
+          text: "# Completed FEMA emergency drinking-water assistance order at first authorized state acceptance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7508
+              line: 57
+              column: 1
+            end:
+              offset: 7529
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_38286"
+      family: "allocation"
+      span:
+        start:
+          offset: 38286
+          line: 498
+          column: 1
+        end:
+          offset: 41141
+          line: 507
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| role_assignment | Distinct federal, state acceptance and provider work | Directly assign measured activities to the documented actor and stage: federal request/approval, provider administrative evidence, state acceptance and its contemporaneous recording. Actual in-person or digital administrative verification is used only when evidenced. Split roles and services so the same joint call, custody check, record transfer or document creation only enters once. Separate any actually commissioned administrative support from underlying supply or distribution services sold with it. | fema-distribution-plan-2022, fema-helene-delivered-oct21, eu-pef-2021 |\n| complete_physical_pool | Full shared federal/state work, facilities and ICT | Where more than one use shares a physical administrative resource, subdivide or apply evidenced attributable task hours, initial administrative communications, actual occupied area-time, metered distributed loads or matching observed provider workload. Reconcile each stage-specific pool with all relevant beneficiaries and uses over the same activity scope, including other orders, products, public services, open cases and idle/basic load. Water transferred, mass of commodity and order value are not physical administrative allocation bases. End-user, warehouse or cargo service shares belong outside the represented scope. | fema-distribution-plan-2022, eu-pef-2021, itu-l1410-2024 |\n| case_pool_timing | Open, rejected, expired and completed cohort chronology | Track actual eligible order administration even if requests or orders are cancelled, rejected, withdrawn or still incomplete. Closed no-output work attributable to the same service family remains in its relevant physical numerator. Pending partial stages are reconciled across periods; they create no extra output and are counted only once if later completed and accepted. Use a complete original order-acceptance cohort or a defined accounting interval with a matched work-in-progress bridge. Preserve materially untraceable activity for review without silently normalizing it. | fema-distribution-plan-2022, fema-helene-shipped-oct04, fema-helene-delivered-oct21, eu-pef-2021 |\n| complete_useful_life | All-user and full-life supplier and equipment stages | Use the actual equipment/service stage type and observed case work with a comparable full-useful-life denominator on the same physical unit. Include all co-users and service life, such as non-disaster workloads, recorded idle or reserved time and replacements. Separate manufacturing, fit-out, routine work, maintenance and final treatment from purchased facility or ICT scope. Do not add facility or provider capital already included elsewhere. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 279
+              line: 8
+              column: 1
+            end:
+              offset: 374
+              line: 8
+              column: 96
+          text: "# Completed FEMA emergency drinking-water assistance order at first authorized state acceptance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 38286
+              line: 498
+              column: 1
+            end:
+              offset: 38326
+              line: 498
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_56441"
+      family: "validation"
+      span:
+        start:
+          offset: 56441
+          line: 541
+          column: 1
+        end:
+          offset: 58608
+          line: 550
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_first_eligible_completed | First documented order-level handover | Verify domestic peacetime public emergency water aid, authorization, actual complete approved scope and state recipient custody at the first complete acceptance. Require approval of any officially revised scope and completion evidence on that scope. No counted output for an earlier partial shipment receipt, rejected amount or duplicate notice. | unsd-cpc3-2025, fema-distribution-plan-2022, fema-helene-shipped-oct04, fema-helene-delivered-oct21 |\n| validate_disjoint_acceptance_process | Matched request and order records, admin roles and actual milestones | Check both internal dossier transfers, FEMA authorization and government recipient role, actual case evidence and disjoint supplier-stage contribution. Distinguish order-level custody from tracking, dispatch or physical arrival status. Keep independent carrier scope, commodity production, inventories and later state or local receipt and distribution outside. | fema-distribution-plan-2022, fema-helene-shipped-oct04, fema-helene-delivered-oct21 |\n| validate_water_balance_and_n | Physical custody balance versus administrative output | Check actual recorded compatible authorized and accepted quantities, batch retention and documented revisions/returns without duplicate counts. A public delivery total or water-volume denominator cannot supply an order quantity. Verify scope separately from physical fulfillment work and keep absent underlying case records as a limitation. | fema-distribution-plan-2022, fema-helene-shipped-oct04, fema-helene-delivered-oct21, eu-pef-2021 |\n| validate_physical_allocation | Historical actual resources and administrative stage scope | Validate actual resource circumstances, atomic rows, compatible units, available physical denominators, same-cohort no-output work and whole-life attribution including all users. Exclude unrelated state distributions and protective or tactical information. Unresolved actual quantities and identity matches must be explicit. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 279
+              line: 8
+              column: 1
+            end:
+              offset: 374
+              line: 8
+              column: 96
+          text: "# Completed FEMA emergency drinking-water assistance order at first authorized state acceptance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 56441
+              line: 541
+              column: 1
+            end:
+              offset: 56463
+              line: 541
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "eligible_authority_request"
+      identity_kind: "explicit"
+      unit_id: "normative_7508"
+      source_span:
+        start:
+          offset: 9478
+          line: 72
+          column: 1
+        end:
+          offset: 10043
+          line: 72
+          column: 566
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "verify_scope_and_approval"
+      identity_kind: "explicit"
+      unit_id: "normative_7508"
+      source_span:
+        start:
+          offset: 10044
+          line: 73
+          column: 1
+        end:
+          offset: 10769
+          line: 73
+          column: 726
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "order_custody_cut"
+      identity_kind: "explicit"
+      unit_id: "normative_7508"
+      source_span:
+        start:
+          offset: 10770
+          line: 74
+          column: 1
+        end:
+          offset: 11456
+          line: 74
+          column: 687
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "distinct_admin_support"
+      identity_kind: "explicit"
+      unit_id: "normative_7508"
+      source_span:
+        start:
+          offset: 11457
+          line: 75
+          column: 1
+        end:
+          offset: 12125
+          line: 75
+          column: 669
+    - pointer: "/allocation_rules/0"
+      rule_id: "role_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_38286"
+      source_span:
+        start:
+          offset: 38399
+          line: 502
+          column: 1
+        end:
+          offset: 39054
+          line: 502
+          column: 656
+    - pointer: "/allocation_rules/1"
+      rule_id: "complete_physical_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_38286"
+      source_span:
+        start:
+          offset: 39055
+          line: 503
+          column: 1
+        end:
+          offset: 39822
+          line: 503
+          column: 768
+    - pointer: "/allocation_rules/2"
+      rule_id: "case_pool_timing"
+      identity_kind: "explicit"
+      unit_id: "normative_38286"
+      source_span:
+        start:
+          offset: 39823
+          line: 504
+          column: 1
+        end:
+          offset: 40581
+          line: 504
+          column: 759
+    - pointer: "/allocation_rules/3"
+      rule_id: "complete_useful_life"
+      identity_kind: "explicit"
+      unit_id: "normative_38286"
+      source_span:
+        start:
+          offset: 40582
+          line: 505
+          column: 1
+        end:
+          offset: 41139
+          line: 505
+          column: 558
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_first_eligible_completed"
+      identity_kind: "explicit"
+      unit_id: "normative_56441"
+      source_span:
+        start:
+          offset: 56536
+          line: 545
+          column: 1
+        end:
+          offset: 57063
+          line: 545
+          column: 528
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_disjoint_acceptance_process"
+      identity_kind: "explicit"
+      unit_id: "normative_56441"
+      source_span:
+        start:
+          offset: 57064
+          line: 546
+          column: 1
+        end:
+          offset: 57624
+          line: 546
+          column: 561
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_water_balance_and_n"
+      identity_kind: "explicit"
+      unit_id: "normative_56441"
+      source_span:
+        start:
+          offset: 57625
+          line: 547
+          column: 1
+        end:
+          offset: 58155
+          line: 547
+          column: 531
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_physical_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_56441"
+      source_span:
+        start:
+          offset: 58156
+          line: 548
+          column: 1
+        end:
+          offset: 58606
+          line: 548
+          column: 451
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7508"
+      source_span:
+        start:
+          offset: 7508
+          line: 57
+          column: 1
+        end:
+          offset: 7529
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7508"
+      source_span:
+        start:
+          offset: 7557
+          line: 61
+          column: 1
+        end:
+          offset: 9405
+          line: 68
+          column: 335
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_38286"
+      source_span:
+        start:
+          offset: 38286
+          line: 498
+          column: 1
+        end:
+          offset: 38326
+          line: 498
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_56441"
+      source_span:
+        start:
+          offset: 56441
+          line: 541
+          column: 1
+        end:
+          offset: 56463
+          line: 541
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:50fafb37861abbfb233a8bcc147758baf8a47a4a3a985f6d548defdd6de5a60d"
+  generated_content_sha256: "sha256:ca2f87ace770acf3b0c2340e3cbe56fd3aba283347b023a6c74612504f1fc4e2"

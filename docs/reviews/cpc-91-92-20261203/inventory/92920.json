@@ -1,0 +1,300 @@
+{
+  "code": "92920",
+  "files": {
+    "manifest.yaml": "ca9d780ad9b0a0ede745c8b2cc93022d2d05825f085521c1cb7c8fe96ed44472",
+    "pcr.en-US.md": "55b2cc19f35daba73ff3fc9730720c688cc38d82488ae723c932746729d91ee8",
+    "pcr.zh-CN.md": "5cdd9c333489d8512ca2138428e588167ca18cac111c7466786aeb9551eec479",
+    "structured.yaml": "f2e577955f392c736acf4a85c9f4580d01a8bc935fb68bc71db5c3fbb9a3f81d"
+  },
+  "exchanges": [
+    {
+      "process": "proctored_level1_delivery",
+      "row": "completed_level1_first_official_report",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "authorized_sitting_and_first_report",
+      "baseline_name": "Completed institutional Level 1 assessment with first official provision",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Completed institutional Level 1 assessment with first official provision",
+      "verify_with": "Institutional de-identified administration and scoring status logs, official release record or receipt and roster case summaries"
+    },
+    {
+      "process": "campus_proctoring_resources",
+      "row": "exam_room_grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "exam_room_and_device_power",
+      "baseline_name": "Grid electricity supplied to the proctored exam room",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity supplied to the proctored exam room",
+      "verify_with": "Facility account or submeter, activity records and actual site role and equipment lists",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Captures event preparation and standby separately from other exams or separately counted endpoints.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "assigned Level 1 room electricity from shared building use after separately collected exam endpoints divided by independently metered positive building pool residual after compatible endpoint and other direct meters are deducted for the same exam-related interval. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "campus_proctoring_resources",
+      "row": "exam_candidate_endpoint_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "exam_room_and_device_power",
+      "baseline_name": "Electricity used by the actual digital exam endpoint",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity used by the actual digital exam endpoint",
+      "verify_with": "Facility account or submeter, activity records and actual site role and equipment lists",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Standalone terminal input screen for digital sittings only. Excludes shared displays, room speakers and external scoring.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0.005",
+            "upper": "0.15",
+            "unit": "kWh/device-hour",
+            "basis": "one measured active wall-powered hour of one active candidate laptop or compact all-in-one terminal for the digital sitting during actual supervised digital testing, using a provisional 5–150 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "physical_assessment_media",
+      "row": "printed_level1_test_booklet",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "assessment_media_custody",
+      "baseline_name": "Printed Level 1 test booklet",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Printed Level 1 test booklet",
+      "verify_with": "Anonymized print order and issue or transfer account, measured material and inventory/fate evidence"
+    },
+    {
+      "process": "physical_assessment_media",
+      "row": "printed_level1_answer_sheet",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "assessment_media_custody",
+      "baseline_name": "Printed Level 1 answer sheet",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Printed Level 1 answer sheet",
+      "verify_with": "Anonymized print order and issue or transfer account, measured material and inventory/fate evidence"
+    },
+    {
+      "process": "physical_assessment_media",
+      "row": "first_official_paper_report",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "assessment_media_custody",
+      "baseline_name": "Paper report used for the first official provision",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Paper report used for the first official provision",
+      "verify_with": "Anonymized print order and issue or transfer account, measured material and inventory/fate evidence",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "physical_assessment_media",
+      "row": "discarded_assessment_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "assessment_media_custody",
+      "baseline_name": "Discarded assessment paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Discarded assessment paper",
+      "verify_with": "Anonymized print order and issue or transfer account, measured material and inventory/fate evidence",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Requires authorized custody and route separation between returned secure media and actual paper disposal.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "documented waste paper mass from the declared testing batch, excluding nonpaper packaging divided by same-basis available assessment-paper mass from attributable booklets, answer sheets and report papers issued plus opening stock, net of transfers already accounted elsewhere. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "authorized_material_logistics",
+      "row": "road_freight_test_material",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Freight transport / tkm",
+      "collection": "authorized_carrier_log",
+      "baseline_name": "Road freight transport of actual assessment material",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Road freight transport of actual assessment material",
+      "verify_with": "Carrier invoice or movement record, anonymized manifest and weighed batch"
+    },
+    {
+      "process": "scoring_and_result_operations",
+      "row": "scorer_scan_station_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "scoring_provider_activity",
+      "baseline_name": "Electricity for scoring intake scan operation",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity for scoring intake scan operation",
+      "verify_with": "Real provider and on-site intake report, time/throughput/energy meter or supported allocation evidence with aggregate permissions",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Broad standalone scanner power estimate. Excludes video/scoring compute and paper-only route without scanner use.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0.01",
+            "upper": "0.25",
+            "unit": "kWh/scanner-hour",
+            "basis": "one elapsed active hour for a standalone powered sheet-feed scanner, with screening input power 10–250 W divided by 1000. Log idle, workstation use, scanning and separate supplier services independently.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "scoring_and_result_operations",
+      "row": "authorized_scoring_compute_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "scoring_provider_activity",
+      "baseline_name": "Electricity supplied to scoring computation",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity supplied to scoring computation",
+      "verify_with": "Real provider and on-site intake report, time/throughput/energy meter or supported allocation evidence with aggregate permissions",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Requires provider activity/site proof and compatible measured kWh after separating valid, invalid and duplicate workload.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "attributable authorized scoring task kWh from a scoped compute pool divided by positive metered scoring compute pool kWh for the same processing period and site, excluding separately metered intake and first report hosting. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "scoring_and_result_operations",
+      "row": "first_report_hosting_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "scoring_provider_activity",
+      "baseline_name": "Electricity supplied to first official report hosting",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity supplied to first official report hosting",
+      "verify_with": "Real provider and on-site intake report, time/throughput/energy meter or supported allocation evidence with aggregate permissions",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Operator first-release stage, persistence boundaries and supplier pool energy are not known. Storage/compute after first release cannot proxy it. Trace authorized first provision by provider event and meter period; subdivide ongoing score database activity and estimate remaining shared releases by measured physical load, retaining overlap checks."
+      }
+    },
+    {
+      "process": "assessment_capital",
+      "row": "digital_assessment_terminal_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "assessment_asset_lifetimes",
+      "baseline_name": "Terminal used for institutional assessment",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Terminal used for institutional assessment",
+      "verify_with": "Approved device and facility registry, ownership and maintenance data, actual operational records"
+    }
+  ]
+}

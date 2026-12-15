@@ -1,0 +1,447 @@
+{
+  "code": "91132",
+  "files": {
+    "manifest.yaml": "9aeb985d2945336cc9b5ce961f756067fe7a4881865c78490036d1c349c46ac9",
+    "pcr.en-US.md": "f7c7da10e253c7eccdb2d504dfe809634776e5c0285318a035f2754aac6695a3",
+    "pcr.zh-CN.md": "928fee09f9b0d18cf542fac9a02681894cb1af629bee4079415f719ca57ddc83",
+    "structured.yaml": "20a0b11f03791085be287fe695e93934751ddf2c00c0e7732e3706c12e6671ef"
+  },
+  "exchanges": [
+    {
+      "process": "case_intake",
+      "row": "case_screen_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_intake",
+      "baseline_name": "Linked gas shipper licensing intake record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Linked gas shipper licensing intake record",
+      "verify_with": "Licensing authority workflow register"
+    },
+    {
+      "process": "shipper_assessment",
+      "row": "assessment_case_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_intake",
+      "baseline_name": "Linked gas shipper licensing intake record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Linked gas shipper licensing intake record",
+      "verify_with": "Licensing authority workflow register"
+    },
+    {
+      "process": "shipper_assessment",
+      "row": "commissioned_analyst_report",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assess",
+      "baseline_name": "Commissioned gas shipper licence case assessment report",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Commissioned gas shipper licence case assessment report",
+      "verify_with": "Work logs, supplier evidence and travel records"
+    },
+    {
+      "process": "shipper_assessment",
+      "row": "assessor_business_rail",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger distance / passenger-km",
+      "collection": "cp_assess",
+      "baseline_name": "Passenger transport by intercity rail",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Passenger transport by intercity rail",
+      "verify_with": "Work logs, supplier evidence and travel records"
+    },
+    {
+      "process": "shipper_assessment",
+      "row": "completed_assessment_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assess",
+      "baseline_name": "Reviewed gas shipper licence decision dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Reviewed gas shipper licence decision dossier",
+      "verify_with": "Work logs, supplier evidence and travel records"
+    },
+    {
+      "process": "grant_provision",
+      "row": "assessment_record_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assess",
+      "baseline_name": "Reviewed gas shipper licence decision dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Reviewed gas shipper licence decision dossier",
+      "verify_with": "Work logs, supplier evidence and travel records"
+    },
+    {
+      "process": "grant_provision",
+      "row": "delivery_data_network",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data volume / GB",
+      "collection": "cp_digital",
+      "baseline_name": "Fixed data network transmission service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Fixed data network transmission service",
+      "verify_with": "Platform and provider usage records"
+    },
+    {
+      "process": "grant_provision",
+      "row": "first_grant_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Uncoated office printing paper",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Use only for actual in-boundary print work or evidenced physical provision. Match direct mass or the actual paper format and grammage. Paper in a delivered instrument is not producer waste. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Area times provisional grammage for first Ofgem grant printing gives 4.3659–6.237 g per sheet, rounded outward. Matched stock and physical sheet counts or waste-specific weights are required.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00436",
+            "upper": "0.00624",
+            "unit": "kg/sheet",
+            "basis": "For first Ofgem grant printing only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "grant_provision",
+      "row": "licence_print_toner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Black printer toner",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Black printer toner",
+      "verify_with": "Physical media ledger and print supplier data"
+    },
+    {
+      "process": "grant_provision",
+      "row": "first_delivered_shipper_licence",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_grant",
+      "baseline_name": "First officially provided Ofgem gas shipper licence",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "First officially provided Ofgem gas shipper licence",
+      "verify_with": "Approved licence and authorised delivery log"
+    },
+    {
+      "process": "grant_provision",
+      "row": "grant_print_paper_waste",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Discarded uncoated office printing paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Discarded uncoated office printing paper",
+      "verify_with": "Physical media ledger and print supplier data",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Area times provisional grammage for discarded grant-office prints gives 4.3659–6.237 g per sheet, rounded outward. Matched stock and physical sheet counts or waste-specific weights are required.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00436",
+            "upper": "0.00624",
+            "unit": "kg/sheet",
+            "basis": "For discarded grant-office prints only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "shared_support",
+      "row": "office_grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_workplace",
+      "baseline_name": "Grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity",
+      "verify_with": "Direct metering and occupancy records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Measured residual subdivision for occupied Ofgem workplace circuits excluding separately supplied hosting. Requires same-meter and time matches. All unattributed uses remain visible. Foreground meters and the eligible output count establish the service intensity.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Use for occupied Ofgem workplace circuits excluding separately supplied hosting. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "shared_support",
+      "row": "office_district_heat",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / MJ",
+      "collection": "cp_workplace",
+      "baseline_name": "Delivered district heat",
+      "searched": true,
+      "status": "open",
+      "screen": "heat",
+      "reason": "Industrial natural-gas heat at plant cannot identify a local heat service without the heat source, network losses, meter boundary and energy basis.",
+      "scope": "Delivered district heat",
+      "verify_with": "Direct metering and occupancy records",
+      "screened_identity": "260672cc-62f0-48c3-b09e-22e71519be74@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Actual metered thermal carrier and causal share for purchased delivered heat at the Ofgem delivery meter. No assumed heat demand, efficiency or gas-to-heat substitution.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "MJ/MJ",
+            "basis": "Divide assigned residual purchased delivered heat at the Ofgem delivery meter by positive residual metered supply after subtracting direct assignments at the same meter and over the same delivery period. Check closure among other served spaces and direct assignments, the case cohort and any unassigned residual. Keep separately supplied heat, boiler fuel and electricity in their respective pools.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "shared_support",
+      "row": "office_mains_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m³",
+      "collection": "cp_workplace",
+      "baseline_name": "Potable mains water",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable mains water",
+      "verify_with": "Direct metering and occupancy records",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Engineering screen converts explicitly assumed 4–9 L flush plus 0.5–3 L handwash to m³ per visit. Site fixture data and attributable counts control service totals.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.0045",
+            "upper": "0.012",
+            "unit": "m³/visit",
+            "basis": "For observed uses of a conventional plumbed washroom in the occupied Ofgem office, assume one 4–9 L flush plus one 0.5–3 L handwash. Multiply by attributed fixture-use counts. Measure actual flush and basin draw and account for clean-up, drinking and other loads separately.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "shared_support",
+      "row": "case_hosted_compute",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Compute use / vCPU·h",
+      "collection": "cp_digital",
+      "baseline_name": "Hosted virtual compute service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted virtual compute service",
+      "verify_with": "Platform and provider usage records"
+    },
+    {
+      "process": "shared_support",
+      "row": "case_retained_storage",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data storage exposure / GB·h",
+      "collection": "cp_digital",
+      "baseline_name": "Hosted case-record storage service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted case-record storage service",
+      "verify_with": "Platform and provider usage records"
+    },
+    {
+      "process": "shared_support",
+      "row": "licensing_workstation",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Office laptop computer",
+      "searched": true,
+      "status": "open",
+      "screen": "laptop",
+      "reason": "Portable computer candidate is kg of a machine weighing at most 10 kg. Identify equipment, configuration, actual unit mass and whether the card purchases an asset or allocates lifetime service.",
+      "scope": "Office laptop computer",
+      "verify_with": "Capital and lifetime-use register",
+      "screened_identity": "c4cb6070-944d-41be-a231-a0a2b9477174@01.01.000"
+    },
+    {
+      "process": "shared_support",
+      "row": "licensing_office_area",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m²",
+      "collection": "cp_assets",
+      "baseline_name": "Constructed administrative office floor area",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Constructed administrative office floor area",
+      "verify_with": "Capital and lifetime-use register"
+    },
+    {
+      "process": "shared_support",
+      "row": "office_sanitary_wastewater",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m³",
+      "collection": "cp_workplace",
+      "baseline_name": "Sanitary wastewater sent to municipal treatment",
+      "searched": true,
+      "status": "bound",
+      "identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "conditions": "Use matched measured office wastewater or a reconciled site water balance with consumption and treatment pathways documented. Report only the retained office share. Use the listed exchange for untreated municipal wastewater at the receiving plant inlet, where that volume and the office discharge can be reconciled. Verify the receiving route, attribute the inlet quantity to the office and count conveyance and treatment once.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "A single outlet is limited by the reconciled volume available to all outlets on one boundary. Storage release, other source inputs and losses are explicitly accounted for.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m³/m³",
+            "basis": "For Ofgem office wastewater routed to the matched receiving works, divide measured sewer flow by positive total liquid input plus documented net storage depletion. Match site, time, physical allocation scope and volumetric conditions. Include all contributing mains and other liquid inputs, and reconcile other outlets, losses and metering uncertainty. At a treatment inlet use only the reconciled site-attributable volume. If the balance cannot close, use individual discharge records.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "shared_support",
+      "row": "licensing_retired_laptop",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Discarded office laptop computer",
+      "searched": true,
+      "status": "open",
+      "screen": "e-waste",
+      "reason": "The WEEE candidate is mixed manufacturing scrap. Check the actual retired equipment class, handover mass or unit count and collector or treatment boundary.",
+      "scope": "Discarded office laptop computer",
+      "verify_with": "Capital and lifetime-use register",
+      "screened_identity": "26d0c8c6-6f1e-4fe2-8d42-32d356a3c689@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The item/item reconciliation applies only to verified per-device receiving treatment. The observed denominator is the independently recorded accepted discard count for the same tagged devices or cohort, and the existing lifetime-use driver apportions treatment once. For kg treatment use evidenced net received mass and reconcile the matched receiver and acquisition/asset coverage.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/item",
+            "basis": "Use only when the receiver measures matching Ofgem office laptops and treatment scope per item. Divide attributable item-equivalents by the positive discarded item count accepted by the receiver for the same asset ID or cohort. Use the existing lifetime-use driver and reconcile other uses and the residual. Exclude equipment still in use, transferred for continued use or accepted for reuse from the discarded count. Reconcile mass-native treatment on net received kg for the matched device or cohort.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

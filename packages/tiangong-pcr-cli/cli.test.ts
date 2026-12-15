@@ -13,6 +13,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 
+import { createCatalogFixture } from "../pcr-core/fixtures/offline-distribution-fixture.ts";
 import { parsePcrMarkdownToStructured } from "../../builder/lib/markdown-projection.ts";
 import { structuredProjectionYaml } from "../../builder/lib/structured-yaml-projection.ts";
 
@@ -266,37 +267,43 @@ test("coverage summary is bounded and coverage list exposes stable pagination co
     "--format",
     "json",
   ]));
-  const page = json(runCli([
-    "coverage",
-    "list",
-    "--classification",
-    "cpc:3.0",
-    "--status",
-    "unmapped",
-    "--page-size",
-    "2",
-    "--format",
-    "json",
-  ]));
-
   assert.deepEqual(summary.summary, record(cpcCoverageIndex.summary));
   assert.equal(record(summary.completeness).bounded, true);
   assert.equal(record(summary.completeness).entry_details_included, false);
   assert.equal(Object.hasOwn(summary, "entries"), false);
   match(summary.next_command, /coverage list --classification cpc:3\.0/);
 
-  assert.deepEqual(page.filters, { status: "unmapped" });
-  assert.equal(record(page.completeness).page, 1);
-  assert.equal(record(page.completeness).page_size, 2);
-  assert.equal(record(page.completeness).returned_count, 2);
-  assert.equal(record(page.completeness).total_count, record(cpcCoverageIndex.summary).unmapped);
-  assert.equal(record(page.completeness).has_more, true);
-  assert.ok(array(page.items).every((entry) => record(entry).coverage_status === "unmapped"));
-  assert.ok(array(page.items).every((entry) => record(entry).mapping === null));
-  match(page.next_command, /--status unmapped/);
-  match(page.next_command, /--page 2/);
-  match(page.next_command, /--root /);
-  match(page.next_command, /--format json/);
+  // Use the mapped page to exercise pagination even when all leaves are covered.
+  for (const status of ["mapped", "unmapped"] as const) {
+    const page = json(runCli([
+      "coverage", "list", "--classification", "cpc:3.0", "--status", status,
+      "--page-size", "2", "--format", "json",
+    ]));
+    const total = number(record(cpcCoverageIndex.summary)[status]);
+    const items = array(page.items);
+    const completeness = record(page.completeness);
+    assert.deepEqual(page.filters, { status });
+    assert.equal(completeness.page, 1);
+    assert.equal(completeness.page_size, 2);
+    assert.equal(completeness.returned_count, Math.min(total, 2));
+    assert.equal(items.length, completeness.returned_count);
+    assert.equal(completeness.total_count, total);
+    assert.equal(completeness.has_more, total > 2);
+    assert.equal(page.previous_command, null);
+    for (const item of items) {
+      assert.equal(record(item).coverage_status, status);
+      if (status === "unmapped") assert.equal(record(item).mapping, null);
+      else assert.ok(string(record(record(item).mapping).pcr_id));
+    }
+    if (total > 2) {
+      match(page.next_command, new RegExp(`--status ${status}`));
+      match(page.next_command, /--page 2/);
+      match(page.next_command, /--root /);
+      match(page.next_command, /--format json/);
+    } else {
+      assert.equal(page.next_command, null);
+    }
+  }
 });
 
 test("guidance help routes authoring and existing-data review with source-cited topic selection", () => {
@@ -343,7 +350,7 @@ test("resolve prints deterministic classification mapping as JSON", () => {
   match(result.next_command, /--format json/);
 });
 
-test("resolve returns retired classification leaves as known unmapped coverage", () => {
+test("resolve retains unmapped coverage for the upstream CPC 99000 pilot", () => {
   const result = json(runCli([
     "resolve",
     "--classification",
@@ -359,8 +366,36 @@ test("resolve returns retired classification leaves as known unmapped coverage",
   match(result.next_command, /coverage list/);
 });
 
-test("resolve accepts exactly one selector and does not auto-follow retired PCR ids", () => {
-  const redirected = json(runCli([
+test("resolve returns retired classification leaves as known unmapped coverage", (t) => {
+  const root = createCatalogFixture(t, "92200");
+  const page = json(runCliAtRoot(root, [
+    "coverage", "list", "--classification", "cpc:3.0", "--status", "unmapped",
+    "--page-size", "2", "--format", "json",
+  ]));
+  assert.equal(record(page.completeness).total_count, 1);
+  assert.equal(record(page.completeness).has_more, false);
+  assert.equal(page.next_command, null);
+  assert.deepEqual(array(page.items).map((item) => record(item).code), ["92200"]);
+  assert.equal(record(array(page.items)[0]).mapping, null);
+
+  const result = json(runCliAtRoot(root, [
+    "resolve",
+    "--classification",
+    "cpc:3.0:92200",
+    "--format",
+    "json",
+  ]));
+
+  assert.equal(result.resolution_status, "unmapped");
+  assert.equal(result.coverage_status, "unmapped");
+  assert.equal(result.mapping, null);
+  assert.equal(result.pcr, null);
+  match(result.next_command, /coverage list/);
+});
+
+test("resolve accepts exactly one selector and does not auto-follow retired PCR ids", (t) => {
+  const root = createCatalogFixture(t, "92200");
+  const redirected = json(runCliAtRoot(root, [
     "resolve",
     "--pcr",
     scaffoldPcrId,
@@ -465,9 +500,10 @@ test("guidance prints Agent-facing data-production PCR rules", () => {
   assert.equal(record(guidance.readiness).usable_for_guidance, true);
 });
 
-test("guidance redirects a retired scaffold id with no JSON stdout", () => {
+test("guidance redirects a retired scaffold id with no JSON stdout", (t) => {
+  const root = createCatalogFixture(t, "92200");
   assert.throws(
-    () => runCliFailure(["guidance", "--pcr", scaffoldPcrId, "--format", "json"]),
+    () => runCliAtRoot(root, ["guidance", "--pcr", scaffoldPcrId, "--format", "json"]),
     (error) => {
       assert.equal(String(childError(error).stdout), "");
       const envelope = json(String(childError(error).stderr));
@@ -480,9 +516,10 @@ test("guidance redirects a retired scaffold id with no JSON stdout", () => {
   );
 });
 
-test("show returns the stable retired-id redirect code before content lookup", () => {
+test("show returns the stable retired-id redirect code before content lookup", (t) => {
+  const root = createCatalogFixture(t, "92200");
   assert.throws(
-    () => runCliFailure(["show", "--pcr", scaffoldPcrId]),
+    () => runCliAtRoot(root, ["show", "--pcr", scaffoldPcrId]),
     (error) => {
       assert.equal(String(childError(error).stdout), "");
       match(String(childError(error).stderr), /\[PCR_LEGACY_ID_REDIRECT\]/);
@@ -890,9 +927,10 @@ test("pagination accepts only bounded positive safe integer tokens", async (t) =
   );
 });
 
-test("JSON error envelopes retain stable retired-id redirect details", () => {
+test("JSON error envelopes retain stable retired-id redirect details", (t) => {
+  const root = createCatalogFixture(t, "92200");
   assert.throws(
-    () => runCliFailure(["guidance", "--pcr", scaffoldPcrId, "--format", "json"]),
+    () => runCliAtRoot(root, ["guidance", "--pcr", scaffoldPcrId, "--format", "json"]),
     (error) => {
       assert.equal(String(childError(error).stdout), "");
       const envelope = json(String(childError(error).stderr));

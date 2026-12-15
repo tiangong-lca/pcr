@@ -1,0 +1,262 @@
+{
+  "code": "92520",
+  "files": {
+    "manifest.yaml": "41f4cbc5cbedb3bf87965f279e4f14b3ae3cfcac70dc7ba646692ea62590b824",
+    "pcr.en-US.md": "c745bef3aea5485342ee12e39b7c500e090e860290e76590408ec8de7d060357",
+    "pcr.zh-CN.md": "2096590d40cf159cf431ee73a0e182c181736499d8b738f84d2dd0624a3d3789",
+    "structured.yaml": "10b85094615e3bf66fb4fd0eda622e339099c382a93f5c27a735abf33d124cb9"
+  },
+  "exchanges": [
+    {
+      "process": "degree_instruction",
+      "row": "delivered_photography_ba_topup",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "complete_topup",
+      "baseline_name": "Delivered Professional Photography BA top-up",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Delivered Professional Photography BA top-up",
+      "verify_with": "Approved programme and participation or assessment records"
+    },
+    {
+      "process": "image_capture",
+      "row": "studio_capture_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "capture_meter_and_log",
+      "baseline_name": "Grid electricity for photography studio operation",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for photography studio operation",
+      "verify_with": "Studio booking plus actual shoot, lighting meters, utilities, and site operator logs",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Externally supplied or separately metered gear cannot inflate the studio circuit allocation.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "capture-attributable electricity from a shared metered studio circuit divided by independent circuit electricity over the same capture, setup, reset and standby interval. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "image_capture",
+      "row": "supplied_studio_heat",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / MJ",
+      "collection": "capture_meter_and_log",
+      "baseline_name": "Heat supplied to the photography studio",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Heat supplied to the photography studio",
+      "verify_with": "Studio booking plus actual shoot, lighting meters, utilities, and site operator logs",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Compare compatible delivered MJ; plant fuel input and off-site heat belong to other pools.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "MJ/MJ",
+            "basis": "studio-attributed delivered heat from a matched shared zone divided by independently measured total useful heat delivered to that zone in the same period, at the same delivery boundary. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "image_editing",
+      "row": "editing_workstation_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "digital_use_log",
+      "baseline_name": "Electricity for photography editing workstation",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity for photography editing workstation",
+      "verify_with": "Workstation meter, session and project records, actual hosting service documentation",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Desktop plus display screen permits demanding rendering loads. Excludes shared cooling and export server scope. Actual draw is measured.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0.04",
+            "upper": "0.6",
+            "unit": "kWh/device-hour",
+            "basis": "one measured active wall-powered hour of one desktop image-editing workstation and one display during interactive image editing or rendering, using a provisional 40–600 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "portfolio_print",
+      "row": "printing_line_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "printing_runs",
+      "baseline_name": "Electricity for photographic printer operation",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Electricity for photographic printer operation",
+      "verify_with": "Print queue, machine or supplier invoice, stock receipts, mass and waste records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Provisional power × duration check for one standalone inkjet, deliberately excludes heat-set or lab minilab lines; actual wall meter and print job logs determine inventory.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0.015",
+            "upper": "0.5",
+            "unit": "kWh/printer-hour",
+            "basis": "one actual powered printing or maintenance hour for a single standalone electric inkjet photo printer, using a provisional 15–500 W band divided by 1000. Exclude separate drying, industrial presses and external print suppliers. Record off or standby independently.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "portfolio_print",
+      "row": "portfolio_photographic_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "printing_runs",
+      "baseline_name": "Photographic paper used for portfolio printing",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Photographic paper used for portfolio printing",
+      "verify_with": "Print queue, machine or supplier invoice, stock receipts, mass and waste records",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "portfolio_print",
+      "row": "photographic_printer_ink",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "printing_runs",
+      "baseline_name": "Ink for the photographic printer",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Ink for the photographic printer",
+      "verify_with": "Print queue, machine or supplier invoice, stock receipts, mass and waste records"
+    },
+    {
+      "process": "portfolio_print",
+      "row": "photographic_paper_waste",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "printing_runs",
+      "baseline_name": "Discarded photographic paper",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Discarded photographic paper",
+      "verify_with": "Print queue, machine or supplier invoice, stock receipts, mass and waste records",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Distinguishes material input, proofs, held prints and external client stock without capping total paper waste across periods.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "measured discarded photographic base paper from matching print runs divided by opening and newly issued photographic base paper mass physically available to those runs, on an equivalent coating and moisture basis and excluding added ink. Calculate only for a matched positive pool after excluding meter overlap.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "project_transport",
+      "row": "required_trip_bus_passenger_transport",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Passenger transport / pkm",
+      "collection": "travel_legs",
+      "baseline_name": "Bus passenger transport for required project travel",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Bus passenger transport for required project travel",
+      "verify_with": "Approved activity and actual journey or travel observations"
+    },
+    {
+      "process": "shared_capital",
+      "row": "camera_body_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "production_asset_life",
+      "baseline_name": "Camera body used for photography practice",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Camera body used for photography practice",
+      "verify_with": "Asset register, calibrated equipment store use logs, studio bookings and maintenance"
+    }
+  ]
+}

@@ -1,10 +1,1106 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "92920"
-  title: "Educational support services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.education-services.educational-support-services"
+  classification_refs: "CPC 3.0 92920, narrower. Standalone institutional testing and evaluation service through the first authorized official Level 1 report."
+  covered_products: "On-campus supervised ETS TOEFL ITP Level 1 institutional sitting with completed scored result and first official score provision."
+  excluded_products: "Language course, study preparation, examination built inseparably into a different academic product, online remote appointment, Level 2, Speaking, provisional score and duplicate reports, certification or subsequent programme admission decision supplied separately."
+  representative_product: "One valid completed scored TOEFL ITP Level 1 assessment with its first authorized official result provided."
+  production_route: "Institution’s on-campus actual proctoring, documented physical or digital intake, authorized scoring, and first institutional report provision through the actual channel."
+  market_state: "Delivered educational assessment service"
+functional_unit:
+  what: "Administer and score one authorized institutional TOEFL ITP Level 1 assessment in an on-campus proctored setting, including actual required components and real official provision of results."
+  how_much: "One observed eligible complete and scored sitting for one distinct candidate, with one first authorized official report provision."
+  how_well: "Reconcile attendance and actual prescribed assessment completion, valid scoring, recognized report status, chosen recipient boundary and first delivery event. Use one candidate–sitting–report relationship. Cancelled, incomplete, rejected, practice and preliminary outputs are not complete assessment units. Personal identity, item responses, actual scores and payment amounts are never needed in the study artifact."
+  how_long_or_cycle: "From scoped preparation and actual proctored delivery through dependent scoring, authorized issue and attributable media, site and processing close-out. Declare whether the first official handoff is to the administering institution or includes its first authorized provision to the candidate. A provisional electronic view, later retrieval, reprinting or reissue does not extend this cycle."
+  reference_flow_link: "completed_level1_first_official_report"
+system_boundary:
+  rules:
+    - rule_id: bound_testing_and_first_handoff
+      applies_to: "Sitting, scoring and first authorization"
+      rule: "Trace actual authorized processes from physical campus exam to valid scoring and first official report journey. Where the contract ends at institution receipt, confirm actual official arrival or authorized availability there. Where the institution’s first candidate provision is the declared service, add only actual linked release to the candidate and keep the upstream handoff as an internal step. Use delivery or release evidence, not an informal preview, timestamp inferred from exam day, score achievement or subsequent date of viewing."
+      source_ids:
+        - ets-itp-administration
+        - ets-itp-handbook
+        - juntendo-itp-campus-2025
+    - rule_id: observe_mode_before_material
+      applies_to: "Paper, local digital and scoring interfaces"
+      rule: "Associate actual delivery mode with the activity records. Separate paper copies, storage, physical intake or capture and actual transport from site device and remote authorized provider loads. A paper sitting with digital scoring is one accepted test, not two assessment units. The report medium can differ from the examination medium and must be confirmed independently."
+      source_ids:
+        - ets-itp-administration
+        - ets-itp-handbook
+        - juntendo-itp-campus-2025
+    - rule_id: separate_unrelated_roles_and_data
+      applies_to: "Authorized activity, transfers and privacy"
+      rule: "Record actual campus proctor, scoring provider, report issuer and authorized carrier scope with aggregated or pseudonymized identifiers. Link each physical test-material or first official report shipment to the scoped service and destination using a coded manifest. Record only the status, quantity, duration and resource data necessary for verification and allocation. Independent practice, later instruction, personal travel, subsequent copies and unrelated administration fall outside this test service."
+      source_ids:
+        - ets-itp-handbook
+        - juntendo-itp-campus-2025
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "The administering institution and its authorized assessment provider prepare an identified and actually delivered on-campus Level 1 sitting. Include relevant ordering, scheduling, media allocation and proctoring resources tied to this actual service."
+  starting_condition_role: "Follow actual assembly or test environment setup, supervised sitting and answer media transfer or verified digitized intake, authorized scoring and first official provision. Include matched scorer and campus resources, and attributable media custody and disposition. Paper and digital paths are alternatives for taking the test, but actual crossover handoffs or separate format of the report may occur with evidence."
+  product_classification_scope: "Standalone non-instructional, on-campus institutional Level 1 English testing with individual official result. Use of the score as one input into later education, mobility, language learning or academic decisions is outside."
+  recursive_input_rule: "Use the documented boundaries of the on-campus proctor, actual scorer and official report issuer, plus authorized printers, carriers and treatment suppliers where evidenced. If a purchased service includes room operation, hardware use, energy, printing, scoring, data transfer or courier, identify these inclusions before adding disaggregated flows."
+  upstream_dataset_requirement: "Match actual facility grid and time, real paper form and supplied printing stages, tracer records of transport, verified systems for scoring and release and site-specific physical usage and disposition. Transport for personal arrival and unrelated preparation is outside the analysed boundary."
+  disclosure: "State which Level 1 administration mode, report endpoint and authorized operator actually apply. Document test-site and scoring locations, measured study periods, equipment and material flows, scoring work drivers, material returns, life-cycle supply boundaries and observed exclusions and gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed institutional Level 1 assessment with first official provision"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "sponsor and institution or test site"
+    - "actual mode and sitting dates"
+    - "Level 1 separate provision"
+    - "complete sitting and first authorized recipient"
+    - "scoring intermediary and actual regions"
+    - "physical and electronic custody scope"
+    - "unique linked report status"
+    - "allocation and privacy scope"
+    - "verified transport and media fate"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_completed_level1_service
+    applies_to: "Completed scored institutional sitting with first official report"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Verify separately the complete eligible sitting, actual Level 1 scoring and initial authorized official provision. Count one distinct candidate and sitting combination once after reconciliation. No score level, performance threshold, enrollment number or fee converts to the reference unit."
+  - id: measure_testing_site_and_scoring_power
+    applies_to: "On-campus and scoring electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use matched actual meter kWh or measured operating-state watts times recorded hours divided by 1000. Include appropriate active and standby time without overlap of site totals, devices or vendor and network service inventories. Do not use test length, scores, score arithmetic or licensed seats to infer actual power."
+  - id: measure_distinct_test_paper
+    applies_to: "Verified test materials or first official printed report"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use measured mass directly for each printed medium. For a verified count of physical sheets or finished items, multiply by the corresponding documented unit mass. If the record gives pages or printed sides, derive physical sheets from the actual per-copy print layout before converting to kg. Apply the layout conversion once. Separate each medium and distinguish raw inputs, purchased printed product, reuse, retention, return and disposal."
+  - id: measure_authorized_shipments
+    applies_to: "Actual physical inter-site shipment on scope"
+    required_property_ref:
+      name: "Freight transport"
+      uuid: ""
+    required_unit: "tkm"
+    rule: "For actual authorized transport of scoped physical assessment material or first official printed reports, multiply attributable payload tonnes by verified route kilometres for each included leg. Obtain payload and route from delivery or carrier records. Verify the exam and report media separately and activate freight only for observed physical legs. Use a matching vehicle-km basis where the dataset requires it. Count the leg once, including when a vendor service already covers it. Personal travel falls outside the freight boundary."
+process_map:
+  - id: proctored_level1_delivery
+    name: "Institutional Level 1 delivery and first official report"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Reconcile each actually eligible completed sitting, qualified scoring and first authorized provision."
+    quantitative_reference: "1 item"
+  - id: campus_proctoring_resources
+    name: "Campus exam room and listening delivery"
+    inclusion: "conditional"
+    inclusion_condition: "Documented local resource and staffed room actually served the scoped test."
+    role: "Assign site energy and technology, physical readiness, actual parallel uses and custody and field records."
+    quantitative_reference: "Per reference flow"
+  - id: physical_assessment_media
+    name: "Printed assessment, handling and first report material"
+    inclusion: "conditional"
+    inclusion_condition: "Exam, scoring handoff or first official report involved a documented physical material."
+    role: "Separate printed media, actually consumed stock and phase transitions including physical return or destruction."
+    quantitative_reference: "Per reference flow"
+  - id: authorized_material_logistics
+    name: "Actual physical test and report shipments"
+    inclusion: "conditional"
+    inclusion_condition: "An evidenced authorized leg moves scoped physical assessment materials or first official reports between verified operators or recipients within the declared service boundary."
+    role: "Measure actual route, restricted batch identity, mass and recipient without revealing content, credential or participant data."
+    quantitative_reference: "Per reference flow"
+  - id: scoring_and_result_operations
+    name: "Authorized scoring and first report operation"
+    inclusion: "conditional"
+    inclusion_condition: "Validated scoring and official report requires evidenced site or digital resources at any actual operator."
+    role: "Track media intake, actual batch work and supplier stage from scoring to official first report without double counting digital operations or actor work."
+    quantitative_reference: "Per reference flow"
+  - id: assessment_capital
+    name: "Allocated assessment equipment and site assets"
+    inclusion: "conditional"
+    inclusion_condition: "Identified assessment-support assets materially contribute within the declared goal and scope."
+    role: "Assign the matched full-life asset share to actual institutional testing and scoring work."
+    quantitative_reference: "Per reference flow"
+process_inventory:
+  - id: proctored_level1_delivery
+    label: "Institutional Level 1 delivery and first official report"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_level1_first_official_report
+          role: "Completed institutional Level 1 assessment with first official provision"
+          name: "Completed institutional Level 1 assessment with first official provision"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "One actual on-campus complete eligible sitting, its authorized scoring and documented first official provision at the declared endpoint. Scores, official reference number or candidate identity are not inventory quantities."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: authorized_sitting_and_first_report
+              source_ids:
+                - ets-itp-handbook
+                - juntendo-itp-campus-2025
+                - ets-itp-2025-score-data
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: campus_proctoring_resources
+    label: "Campus exam room and listening delivery"
+    inputs:
+      product:
+        - row_id: exam_room_grid_electricity
+          role: "Grid electricity supplied to the proctored exam room"
+          name: "Grid electricity supplied to the proctored exam room"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure actual room lighting, facility operation and applicable common-service loads over matched activity. Distinguish site energy circuits and include equipment electricity once. If institution hall use overlaps routine business, separate by actual delivered physical service scope."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: exam_room_and_device_power
+              source_ids:
+                - ets-itp-handbook
+                - juntendo-itp-campus-2025
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "assigned Level 1 room electricity from shared building use after separately collected exam endpoints divided by independently metered positive building pool residual after compatible endpoint and other direct meters are deducted for the same exam-related interval. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: exam_candidate_endpoint_electricity
+          role: "Electricity used by the actual digital exam endpoint"
+          name: "Electricity used by the actual digital exam endpoint"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Enable only for actual digital use with measured devices and valid room/terminal boundaries. Where a site or purchased computer service already includes device power, treat the endpoint reading as a reconciled subportion, not an additional exchange."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: exam_room_and_device_power
+              source_ids:
+                - ets-itp-administration
+                - ets-itp-handbook
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0.005"
+                upper: "0.15"
+                unit: "kWh/device-hour"
+                basis: "one measured active wall-powered hour of one active candidate laptop or compact all-in-one terminal for the digital sitting during actual supervised digital testing, using a provisional 5–150 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: physical_assessment_media
+    label: "Printed assessment, handling and first report material"
+    inputs:
+      product:
+        - row_id: printed_level1_test_booklet
+          role: "Printed Level 1 test booklet"
+          name: "Printed Level 1 test booklet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for verified physical booklets issued into the studied test path. Document supplier case, weighed mass and actual reuse or disposition without copying test contents. If printed product is procured as a service do not add overlapping printing, paper or binding inputs."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: assessment_media_custody
+              source_ids:
+                - ets-itp-handbook
+                - eu-pef-2021
+            ranges: []
+        - row_id: printed_level1_answer_sheet
+          role: "Printed Level 1 answer sheet"
+          name: "Printed Level 1 answer sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Track actual physical answer sheet issue, collected custody and returned, retained or destroyed disposition. An internal movement of the same used answer sheet to a capture or scoring process is not a new paper input."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: assessment_media_custody
+              source_ids:
+                - ets-itp-handbook
+                - eu-pef-2021
+            ranges: []
+        - row_id: first_official_paper_report
+          role: "Paper report used for the first official provision"
+          name: "Paper report used for the first official provision"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Activate only if the declared official provision was physically printed. Use the recorded report media batch, actual paper mass and scoped printing. Exclude pages printed for previews, extra copies, practice or subsequent retrieval unless evidenced as attributable to the first issue process and reconcile distinct use."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: assessment_media_custody
+              source_ids:
+                - ets-itp-handbook
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_assessment_paper
+          role: "Discarded assessment paper"
+          name: "Discarded assessment paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record actual paper collected for a verified confidential handling or disposal stream. Separate return, retained material, rejected print stock and other waste routes from the applicable measured waste stream. Preserve identity only at aggregate or coded shipment level."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: assessment_media_custody
+              source_ids:
+                - ets-itp-handbook
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "documented waste paper mass from the declared testing batch, excluding nonpaper packaging divided by same-basis available assessment-paper mass from attributable booklets, answer sheets and report papers issued plus opening stock, net of transfers already accounted elsewhere. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      elementary:
+        []
+  - id: authorized_material_logistics
+    label: "Actual physical test and report shipments"
+    inputs:
+      product:
+        - row_id: road_freight_test_material
+          role: "Road freight transport of actual assessment material"
+          name: "Road freight transport of actual assessment material"
+          flow_type: "product"
+          property_unit: "Freight transport / tkm"
+          description: "Apply only to the actual observed road movement of authorized physical test materials, answer or first report media when not already within a purchased or included logistics service. Verify test and report media separately. Match batch mass, actual route and carrier to delivery records, and record other modes as separate atomic exchanges."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: authorized_carrier_log
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: scoring_and_result_operations
+    label: "Authorized scoring and first report operation"
+    inputs:
+      product:
+        - row_id: scorer_scan_station_electricity
+          role: "Electricity for scoring intake scan operation"
+          name: "Electricity for scoring intake scan operation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Enable only when actual workflow includes measured paper-to-digital scanning for scoped scoring. Match operator and measurement coverage and avoid duplicating the scanner’s load within the scoring provider’s facility or service inventory."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: scoring_provider_activity
+              source_ids:
+                - ets-itp-administration
+                - ets-itp-handbook
+                - juntendo-itp-campus-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "0.01"
+                upper: "0.25"
+                unit: "kWh/scanner-hour"
+                basis: "one elapsed active hour for a standalone powered sheet-feed scanner, with screening input power 10–250 W divided by 1000. Log idle, workstation use, scanning and separate supplier services independently."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: authorized_scoring_compute_electricity
+          role: "Electricity supplied to scoring computation"
+          name: "Electricity supplied to scoring computation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use provider-specific electricity linked to actual accepted scoring workload. Separate campus administration from provider site energy and check compute, storage and any included cooling and networking boundaries. A score metric or generic number on a report does not quantify actual computational work or energy."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: scoring_provider_activity
+              source_ids:
+                - ets-itp-handbook
+                - juntendo-itp-campus-2025
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "attributable authorized scoring task kWh from a scoped compute pool divided by positive metered scoring compute pool kWh for the same processing period and site, excluding separately metered intake and first report hosting. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: first_report_hosting_electricity
+          role: "Electricity supplied to first official report hosting"
+          name: "Electricity supplied to first official report hosting"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use actual hosted operations necessary to provide the first authorized official report and associated physically attributable data retention. Use as a separate flow only for a distinct measured or reconciled nonoverlapping service; integrated scoring/reporting operation power must be counted only once."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: scoring_provider_activity
+              source_ids:
+                - ets-itp-administration
+                - ets-itp-handbook
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: assessment_capital
+    label: "Allocated assessment equipment and site assets"
+    inputs:
+      product:
+        - row_id: digital_assessment_terminal_capital
+          role: "Terminal used for institutional assessment"
+          name: "Terminal used for institutional assessment"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Enable only for an actual identifiable terminal used in the approved delivery path and method-relevant capital. Match physical type, operations, ownership, repair and complete useful-life use across testing and non-test users."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: assessment_asset_lifetimes
+              source_ids:
+                - ets-itp-administration
+                - ets-itp-handbook
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: split_actual_mode_and_shared_sites
+    applies_to: "On-campus exam rooms, staffed time and devices"
+    rule: "Separate unused or external facility activity and attributable delivered session preparation. Allocate direct room and device meter loads first. For genuinely shared resources, allocate using verified serviced room floor area-time, actual supervised seat-time where capacity and operation follow occupation, or measured equipment activity. Compute all-user drivers for the same building or site interval and keep certified proctor work purpose separate from classroom teaching and general administration."
+    source_ids:
+      - ets-itp-administration
+      - ets-itp-handbook
+      - juntendo-itp-campus-2025
+      - eu-pef-2021
+  - rule_id: reconcile_scoring_and_official_release
+    applies_to: "Intake, capture, scorer work and issuance host"
+    rule: "Subdivide independent paper scanning, scorer computation and first report generation wherever separately measured. Use physical processing equivalents such as measured scanner runtime or CPU job-hours or separately validated workload when algorithm, hosting and physical pool are compatible. Distinguish provider-side daily fixed load, shared service and observed failed or invalid run contributions when attributable. Match actor and geography, split all-user common pools coherently, and do not charge duplicate scanner, room, compute, platform or report operation already embedded in a combined provider inventory."
+    source_ids:
+      - ets-itp-handbook
+      - juntendo-itp-campus-2025
+      - eu-pef-2021
+  - rule_id: allocate_reuse_and_asset_lifetime
+    applies_to: "Booklet reuse and physical capital across providers"
+    rule: "Track actual number of usable deployments of any authorized, demonstrably reused printed material. Allocate its production and disposal share across its evidenced service uses, and treat single-use response or report paper as actual consumed material. Assess capital relevance under the declared study method. For included assets multiply full life-cycle asset inventory by the actual study share of comparable full-lifetime operation, including other users, maintenance, replacements and end of life. Do not use one cohort, one test season or license seat count as a lifetime denominator."
+    source_ids:
+      - ets-itp-handbook
+      - eu-pef-2021
+  - rule_id: paired_reconciliation_of_unsuccessful_work
+    applies_to: "Cancelled, invalid or replaced work and test independent outputs"
+    rule: "Count each actual eligible completed and officially provided sitting once. A rescheduled test that is actually completed may count only as the unique valid sitting; rejected, cancelled or preparatory-only work has no complete unit. Retain attributable setup, rejected media, rescans or deferred work within a substantiated common operated pool but do not count it twice. Exclude independently delivered tuition, later reports and optional credentials with their verified separate resources."
+    source_ids:
+      - ets-itp-administration
+      - ets-itp-handbook
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: authorized_sitting_and_first_report
+      process_id: "proctored_level1_delivery"
+      flow_role: "Administration, valid scoring and first report events"
+      record_type: "Institutional de-identified administration and scoring status logs, official release record or receipt and roster case summaries"
+      raw_fields: "Temporary candidate token and unique sitting, verified Level and route, date/site and actual eligible completion, documented scoring acceptance, anonymized batch and report status, first authorized release recipient and timestamp, cancellation, resit and duplicate status"
+      collection_method: "Match completion, authorized valid scoring and first official provision from separate operator records without exposing names, scores, exam answers, money or report contents. Mark test-sitting duplicates, rescans, invalid attempts, retrieval and official reissue as distinct states. Never infer provision from a public exam date."
+      unit: "item, date/time recorded as service milestone only"
+      frequency: "Each actual administration and linked official scoring/provision combination"
+      temporal_coverage: "From pre-administration through actual first authorized provision and accountable process close-out"
+      site_scope: "Institutional room, authorized scoring and initial official recipient site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Anonymized candidate-sitting reconciliation and independently logged proof of first official status and receipt boundary"
+    - protocol_id: exam_room_and_device_power
+      process_id: "campus_proctoring_resources"
+      flow_role: "Site, equipment and staff facility operation"
+      record_type: "Facility account or submeter, activity records and actual site role and equipment lists"
+      raw_fields: "Event slot, date and physical boundary, actual setup/delivery/reset hours, room coverage, delivered mode, site grid, lead and shared operator roles, metered device watts and duty, separate hearing or screen equipment when relevant, actual active/standby time"
+      collection_method: "Confirm actual test delivery from campus records. Match room meters, actual listening and other hardware boundaries and measurements, room-hours/area-time or supervised participant counts only where causal and complete. Reconcile total and submetered use, other exam groups and unused room periods. Radio or computer booking is not observed energy."
+      unit: "kWh or measured W and h, observed physical room h or area-time for actual appropriate driver"
+      frequency: "Per observed official sitting and actual metering interval"
+      temporal_coverage: "Preparation through enabled room use and linked reset, with attributable standby handled separately"
+      site_scope: "Real campus rooms and measured supply locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Auditable site-meter map, nonoverlap with devices and all relevant activities accounted"
+    - protocol_id: assessment_media_custody
+      process_id: "physical_assessment_media"
+      flow_role: "Physical assessment and immediate official report materials"
+      record_type: "Anonymized print order and issue or transfer account, measured material and inventory/fate evidence"
+      raw_fields: "Medium and batch, measured kg or counted physical sheets or finished items, actual sheet size and grade or documented unit mass, printed page or side totals and job layout where only those counts exist, actual custody, reuse, retention, returns, waste and supplier coverage"
+      collection_method: "Track each actual booklet, answer sheet and official printed report by issue or receipt without retaining test content. Use measured kg or counted physical units directly on their documented mass basis. For page or side counts only, use the actual per-copy layout and documented separate jobs to derive physical sheets. Reconcile issue, stock, reuse, return and disposal, and distinguish purchased printing from local production."
+      unit: "kg per medium separately plus actual counts, dimensions and paper grade where used"
+      frequency: "Each actual issue batch or independent live report provision"
+      temporal_coverage: "From ordering and issuance to scope-attributable retention, transfer or disposal"
+      site_scope: "Campus, physical scorer or authorized print and treatment provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Evidence of mass, physical count or actual layout and unit mass by medium, plus verified custody and closing inventory"
+    - protocol_id: authorized_carrier_log
+      process_id: "authorized_material_logistics"
+      flow_role: "Actual authorized shipment"
+      record_type: "Carrier invoice or movement record, anonymized manifest and weighed batch"
+      raw_fields: "Coded batch and shipment link to the test or first official printed report, authorization, date, origin, recipient and actual legs, mode and route, attributable weight and packaging basis, shared consignments and contracted service coverage"
+      collection_method: "Match the documented cargo, route and recipient to the actual authorized test-material movement or first official report endpoint. Include returns or disposal only when documented within the scoped service. Record the contracted shipping coverage before allocating shipment mass or distance. Use anonymized evidence without test content, names, markings, fees or security details."
+      unit: "kg, tonnes, km and tkm, and where needed actual vehicle-km"
+      frequency: "Each actual evidenced shipment or closed cohort batch"
+      temporal_coverage: "Within preparatory supply to final scoped report or verified internal return"
+      site_scope: "Actual authorizing operators and their route jurisdictions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Batch allocation, compatible carrier basis, nonoverlap of purchased shipping and logistics"
+    - protocol_id: scoring_provider_activity
+      process_id: "scoring_and_result_operations"
+      flow_role: "Separate operator scoring and first official provision"
+      record_type: "Real provider and on-site intake report, time/throughput/energy meter or supported allocation evidence with aggregate permissions"
+      raw_fields: "Operator and actual actor/site, case batch, physical scan load, measured compute or scoped site load, valid and invalid or duplicate workload, time and response processing activities, distinct storage/hosting and actual first authorized release, cooling/standby and included networks, allocated study group"
+      collection_method: "Identify actual scorer responsibilities and intake, whether local contracted, international host or institution. Match operational logs to the physical power period and nonoverlapping media conversion and scoring batches. Subdivide actual first result releases and later database use where possible. Verify physical eligibility of workload drivers against matched measured loads; prohibit value, score or package price as resource drivers."
+      unit: "kWh and measured W h, verified scan count, compute time or hosting workload as applicable"
+      frequency: "Each processing interval or sufficiently distinct scoring and official report activity pool"
+      temporal_coverage: "From scoring receipt through first authorized provision, relevant correction or confirmed disposition only"
+      site_scope: "Actual scorer, capture/compute, host or official release site and its supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Reconciliation of provider and campus loads and published availability/receipt versus internal processing as distinct evidence"
+    - protocol_id: assessment_asset_lifetimes
+      process_id: "assessment_capital"
+      flow_role: "Capital equipment and physical use across full life"
+      record_type: "Approved device and facility registry, ownership and maintenance data, actual operational records"
+      raw_fields: "Owner, site, device model, actual relevant scope, prior and later use, repair/replacement, life duration, all users and service orders, verified disposal and purchased-service cover"
+      collection_method: "Use relevant complete material asset life and actual use by the assessment stage; distinguish campus, owned and contracted equipment and reuse. Attribute capital proportionally to verified full-life service events or measured runtime and all recipients. Match local and contract coverage once and reconcile replacements."
+      unit: "item, h, and validated equivalent physical asset service units"
+      frequency: "For each included material asset and actual operation window"
+      temporal_coverage: "Complete declared useful life (installation, use, service, component changes and retirement)"
+      site_scope: "Actual campus or contracted operator’s facility and any evidenced shared owner"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Full-lifetime all-user scope, inclusive capital and physical matching evidence"
+  calculation_rules:
+    - id: derive_complete_sitting_denominator
+      applies_to: "Observed usable Level 1 assessment service count"
+      rule: "D is the positive integer count of de-identified unique eligible completed Level 1 institutional sittings with valid scoring and first authorized official result provided at the declared endpoint. Report sites or modes separately when materially different. Neither registration nor local or worldwide score-count tables, volumes by contract, score profile or practice tests can supply this case-specific D."
+      inputs:
+        - "Matched pseudonymous candidate tokens"
+        - "actual completed sitting"
+        - "site and authorized valid scoring with first official delivery evidence"
+      output: "Integer completed delivered assessments D"
+      source_ids:
+        - ets-itp-administration
+        - ets-itp-handbook
+        - juntendo-itp-campus-2025
+        - ets-itp-2025-score-data
+    - id: normalize_distinct_assessment_resources
+      applies_to: "Physical supply and consumed resources"
+      rule: "For each verified separately identified physical flow sum actual dedicated quantities and shares justified by measured support. Include attributable common loads and actual used media or third-party service only once. Divide by D. Assign equivalent scope to numerator and denominator and do not use regional or score-provided population sizes to normalize."
+      inputs:
+        - "Actual site/scoring/provider measurement"
+        - "compatible shares and allocated accepted institutional units"
+      output: "Attributable physical quantities in their inventory unit per reference flow"
+      source_ids:
+        - ets-itp-administration
+        - ets-itp-handbook
+        - juntendo-itp-campus-2025
+        - eu-pef-2021
+    - id: compute_separated_processing_pool
+      applies_to: "Campus room/device and verified provider meter or workload"
+      rule: "Where whole circuit kWh is not separable by direct meter use measured operating watts times actual corresponding state hours divided by 1000 for the device or multiply a compatible whole load by study workload divided by total comparable workload in that pool. Restrict loading stages to actual resource type, geography and recorded time. Sum only disjoint amounts and reconcile facility and purchased service coverage as well as additional actual supported work before dividing by D."
+      inputs:
+        - "Actual operating-state energy data"
+        - "attributable and total physical workload or direct reading"
+        - "processing and report boundary evidence"
+      output: "kWh per site and attributable operation per reference flow"
+      source_ids:
+        - ets-itp-administration
+        - ets-itp-handbook
+        - juntendo-itp-campus-2025
+        - eu-pef-2021
+    - id: reconcile_independent_print_mass
+      applies_to: "Physical print stocks and verified disposition"
+      rule: "Use actual measured kg directly. For counted physical sheets or finished items, calculate kg = physical count × documented kg per matching sheet or item. If only page or printed-side counts exist, use the actual layout for each copy and job to derive physical sheets first. For one page per side, simplex uses one sheet per printed side and uniform duplex uses one sheet per pair of sides, plus one for an unpaired final side in each copy. For mixed layouts, derive sheets from the job’s actual pairing and page placement. Measured mass and counted physical sheets already represent the physical quantity. Reconcile opening stock, purchases and local production, reuse, issue, returns, retention and actual delivery or disposal. Track the same answer sheet through custody once. Divide each material and evidenced waste quantity by D."
+      inputs:
+        - "Measured kg or count and unit mass of physical sheets or finished items"
+        - "or page/side counts with actual per-copy layout and sheet mass"
+        - "plus observed custody and stock or disposal records"
+      output: "kg by distinct physical material or true disposition per reference flow"
+      source_ids:
+        - ets-itp-handbook
+        - eu-pef-2021
+    - id: attribute_actual_batch_transport
+      applies_to: "Actual road freight or verified other mode"
+      rule: "Use actual delivery or carrier records for each verified physical shipment. Divide attributable payload kilograms by 1000 to obtain tonnes. Multiply attributable tonnes by actual kilometres and reconcile packaging/tare and other consignments on the documented trip and supplier basis. Use vehicle-km only for a matching vehicle-based input and never add an equivalent payload basis for the same leg. Normalize the sum for each applicable mode by D."
+      inputs:
+        - "Actual cargo mass and verified route"
+        - "linked batch shares"
+        - "courier mode and actual provider boundaries"
+      output: "tkm broken down by verified physical leg identity and per reference flow"
+      source_ids:
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: verify_admin_and_official_provision
+      applies_to: "Complete administered assessment and first report"
+      requirement: "Use actual complete Level 1 attendance and documented first official report status, independent from a provisional display. Require actual case mode and scorer responsibility but do not copy item responses, scores, identity or payments. Document actual institution or candidate endpoint choice and no double counting of receipt and provision."
+      evidence: "Matched dated event records with approved roles, status, site and anonymized batch."
+    - id: show_route_and_load_scope
+      applies_to: "Scoring, test events and physical resources"
+      requirement: "Document each actual campus and scoring provider, material sourcing and actual printed format, valid scoring status and the power denominator and fit. Split route, meter and contract overlaps and document unknown loads. Keep measurements and evidence collection anonymized and no exam artifacts in the public study filing."
+      evidence: "Observed equipment, asset scope, matched site/measurement and medium records and handling scope."
+    - id: qualify_equivalent_delivery
+      applies_to: "Cross-case comparison and unknowns"
+      requirement: "Compare cases only with declared Level 1, compatible institutional exam and reporting boundary, actual test modes, applicable logistics, comparable operations and data completeness. Document physically plausible allocations, known actual zeros, genuine exclusions and missing operations without inferring quantities from published statistics."
+      evidence: "Actual case scope, separated report modes, verified region and period, material-data reconciliation and sensitivity."
+validation_rules:
+  - rule_id: verify_named_scope_and_operator
+    applies_to: "Independent campus assessment and authorized result"
+    rule: "Require verified separately administered on-campus proctored TOEFL ITP Level 1 with actual candidate event, scorer role and first official recipient. Reject other tests, preparatory tuition, remote appointments and instructor course assessment or advice as substitute services."
+    source_ids:
+      - un-cpc-3-2025
+      - ets-itp-administration
+      - ets-itp-handbook
+      - juntendo-itp-campus-2025
+  - rule_id: require_d_and_first_official_status
+    applies_to: "Complete useful case count and valid scope"
+    rule: "Reject zero, negative, missing, nonfinite, fractional or unproven D and duplicated sittings, provisional display or repeated result disclosures treated as a second counted service. If actual endpoint evidence for the first official report does not exist, withhold the complete unit for the affected sitting. Do not infer any precise first report date or medium from the campus study’s dates."
+    source_ids:
+      - ets-itp-administration
+      - ets-itp-handbook
+      - juntendo-itp-campus-2025
+      - ets-itp-2025-score-data
+  - rule_id: reject_operational_overlap
+    applies_to: "Site, paper, digital and scorer data boundaries"
+    rule: "Verify printed-paper mass using measured kg, counted physical units and their unit mass or a documented page/side-to-sheet conversion followed by the mass calculation. An already physical quantity uses its original basis. Require each freight exchange to link an authorized physical movement to the declared test service. Reject personal travel, duplicate vendor or carrier freight, overlapping campus or scorer and terminal or host energy, unsupported quantities or disposal, mixed logistics units and incomplete asset life. Withhold a complete result when material quantities cannot be credibly bounded."
+    source_ids:
+      - ets-itp-administration
+      - ets-itp-handbook
+      - juntendo-itp-campus-2025
+      - eu-pef-2021
+  - rule_id: preserve_protected_identity_and_case_logs
+    applies_to: "Evidence precision and confidentiality"
+    rule: "If eligibility, active parameters, mode or operator workload cannot be established without sensitive record exposure, use authorized pseudonymized or aggregated proofs. Reject publication of identity, test content, answers, scores or fee records from source case materials. Scores and monetary amounts cannot be used as physical proxies or title quantities."
+    source_ids:
+      - ets-itp-handbook
+      - juntendo-itp-campus-2025
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use the inventory per completed Level 1 sitting through first authorized official score provision in a downstream assessment LCA with equivalent boundaries."
+  allowed_use: "Match the actual on-campus test, scoring provider, first official recipient, examination and reporting media, and verified physical logistics scope before reuse."
+  excluded_use: "Independent instruction, test simulation, remote appointment, support outside actual assessment, unofficial scores and later duplication."
+  required_metadata: "Provider and recipient chain, dates and scope of completed Level 1 sitting, actual mode, assigned physical locations, verified eligibility and formal first release status, scorer/workload scope, actual quantities and material routes."
+  required_quality_disclosure: "State test and scorer method boundaries, actual campus and supplier data and what is measured, estimated or unknown. Disclose material limits on comparability and check event counts and no data duplication."
+  update_trigger: "Reassess when actual campus modality, processing or release system, site, actual first recipient, equipment, confidentiality limits or physical service boundary changes materially."
+data_sources:
+  - id: "un-cpc-3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), PDF p. 505, 92920 educational support services and educational testing"
+    used_for: "Positive non-instructional test service boundary and difference from instruction."
+  - id: "ets-itp-administration"
+    type: "official_guidance"
+    reference: "[ETS TOEFL ITP Administration](https://www.ets.org/toefl/itp/administration.html), Flexible administration and Digital testing indications"
+    used_for: "Alternative conditional modes and distinction of immediate unofficial scoring output."
+  - id: "ets-itp-handbook"
+    type: "official_guidance"
+    reference: "[ETS TOEFL ITP Test Taker Handbook](https://www.jp.ets.org/pdfs/toefl-itp-test-taker-handbook.pdf), PDF pp. 5 and 11, Overview, About the Tests and Score Report"
+    used_for: "Provider’s test formats and institution-based reporting and cancellation boundaries. No candidate score values adopted."
+  - id: "juntendo-itp-campus-2025"
+    type: "literature"
+    reference: "[Park, Fukuda and Umehara, English Proficiency Gains in Four Weeks Abroad: Evidence from Cebu](https://www.juntendo.ac.jp/academics/faculty/ila/assets/0bc025f258270e189f60bdd05aa31fcc.pdf), Juntendo Journal of Global Studies, vol. 11, March 2026, §3.3 Measures and procedure, printed p. 7 (whole-issue PDF p. 8, [article PDF](https://www.juntendo.ac.jp/academics/faculty/ila/assets/01_English%20Proficiency%20Gains%20in%20Four%20Weeks%20Abroad%20Evidence%20from%20Ceb.pdf) p. 5)"
+    used_for: "Observed on-campus assessments and local ETS scoring in 2025. Verify exam medium, first official provision and any shipment from operating records."
+  - id: "ets-itp-2025-score-data"
+    type: "official_guidance"
+    reference: "[ETS TOEFL ITP test and score data summary, 2025](https://www.in.ets.org/content/dam/ets-org/pdfs/toefl/toefl-itp-test-score-data-2025.pdf), PDF p. 5, worldwide Level 1 administration description"
+    used_for: "Independent corroboration of actual Level 1 global test activity, with no foreground adoption of scores or world totals."
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I §§4.4.3, 4.4.4 and 4.5, PDF pp. 54, 59 and 87"
+    used_for: "Freight modelling parameters, including mode, load and distance, capital relevance and subdivision or physical allocation. Actual shipment data come from delivery or carrier records."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:55b2cc19f35daba73ff3fc9730720c688cc38d82488ae723c932746729d91ee8"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7366"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7366
+          line: 60
+          column: 1
+        end:
+          offset: 11419
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The administering institution and its authorized assessment provider prepare an identified and actually delivered on-campus Level 1 sitting. Include relevant ordering, scheduling, media allocation and proctoring resources tied to this actual service. |\n| starting_condition_role | Follow actual assembly or test environment setup, supervised sitting and answer media transfer or verified digitized intake, authorized scoring and first official provision. Include matched scorer and campus resources, and attributable media custody and disposition. Paper and digital paths are alternatives for taking the test, but actual crossover handoffs or separate format of the report may occur with evidence. |\n| product_classification_scope | Standalone non-instructional, on-campus institutional Level 1 English testing with individual official result. Use of the score as one input into later education, mobility, language learning or academic decisions is outside. |\n| recursive_input_rule | Use the documented boundaries of the on-campus proctor, actual scorer and official report issuer, plus authorized printers, carriers and treatment suppliers where evidenced. If a purchased service includes room operation, hardware use, energy, printing, scoring, data transfer or courier, identify these inclusions before adding disaggregated flows. |\n| upstream_dataset_requirement | Match actual facility grid and time, real paper form and supplied printing stages, tracer records of transport, verified systems for scoring and release and site-specific physical usage and disposition. Transport for personal arrival and unrelated preparation is outside the analysed boundary. |\n| disclosure | State which Level 1 administration mode, report endpoint and authorized operator actually apply. Document test-site and scoring locations, measured study periods, equipment and material flows, scoring work drivers, material returns, life-cycle supply boundaries and observed exclusions and gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `bound_testing_and_first_handoff` | Sitting, scoring and first authorization | Trace actual authorized processes from physical campus exam to valid scoring and first official report journey. Where the contract ends at institution receipt, confirm actual official arrival or authorized availability there. Where the institution’s first candidate provision is the declared service, add only actual linked release to the candidate and keep the upstream handoff as an internal step. Use delivery or release evidence, not an informal preview, timestamp inferred from exam day, score achievement or subsequent date of viewing. | `ets-itp-administration`, `ets-itp-handbook`, `juntendo-itp-campus-2025` |\n| `observe_mode_before_material` | Paper, local digital and scoring interfaces | Associate actual delivery mode with the activity records. Separate paper copies, storage, physical intake or capture and actual transport from site device and remote authorized provider loads. A paper sitting with digital scoring is one accepted test, not two assessment units. The report medium can differ from the examination medium and must be confirmed independently. | `ets-itp-administration`, `ets-itp-handbook`, `juntendo-itp-campus-2025` |\n| `separate_unrelated_roles_and_data` | Authorized activity, transfers and privacy | Record actual campus proctor, scoring provider, report issuer and authorized carrier scope with aggregated or pseudonymized identifiers. Link each physical test-material or first official report shipment to the scoped service and destination using a coded manifest. Record only the status, quantity, duration and resource data necessary for verification and allocation. Independent practice, later instruction, personal travel, subsequent copies and unrelated administration fall outside this test service. | `ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 166
+              line: 8
+              column: 1
+            end:
+              offset: 254
+              line: 8
+              column: 89
+          text: "# On-campus TOEFL ITP Level 1 administration, scoring and first official score provision"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7366
+              line: 60
+              column: 1
+            end:
+              offset: 7387
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28651"
+      family: "allocation"
+      span:
+        start:
+          offset: 28651
+          line: 359
+          column: 1
+        end:
+          offset: 31623
+          line: 368
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `split_actual_mode_and_shared_sites` | On-campus exam rooms, staffed time and devices | Separate unused or external facility activity and attributable delivered session preparation. Allocate direct room and device meter loads first. For genuinely shared resources, allocate using verified serviced room floor area-time, actual supervised seat-time where capacity and operation follow occupation, or measured equipment activity. Compute all-user drivers for the same building or site interval and keep certified proctor work purpose separate from classroom teaching and general administration. | `ets-itp-administration`, `ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021` |\n| `reconcile_scoring_and_official_release` | Intake, capture, scorer work and issuance host | Subdivide independent paper scanning, scorer computation and first report generation wherever separately measured. Use physical processing equivalents such as measured scanner runtime or CPU job-hours or separately validated workload when algorithm, hosting and physical pool are compatible. Distinguish provider-side daily fixed load, shared service and observed failed or invalid run contributions when attributable. Match actor and geography, split all-user common pools coherently, and do not charge duplicate scanner, room, compute, platform or report operation already embedded in a combined provider inventory. | `ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021` |\n| `allocate_reuse_and_asset_lifetime` | Booklet reuse and physical capital across providers | Track actual number of usable deployments of any authorized, demonstrably reused printed material. Allocate its production and disposal share across its evidenced service uses, and treat single-use response or report paper as actual consumed material. Assess capital relevance under the declared study method. For included assets multiply full life-cycle asset inventory by the actual study share of comparable full-lifetime operation, including other users, maintenance, replacements and end of life. Do not use one cohort, one test season or license seat count as a lifetime denominator. | `ets-itp-handbook`, `eu-pef-2021` |\n| `paired_reconciliation_of_unsuccessful_work` | Cancelled, invalid or replaced work and test independent outputs | Count each actual eligible completed and officially provided sitting once. A rescheduled test that is actually completed may count only as the unique valid sitting; rejected, cancelled or preparatory-only work has no complete unit. Retain attributable setup, rejected media, rescans or deferred work within a substantiated common operated pool but do not count it twice. Exclude independently delivered tuition, later reports and optional credentials with their verified separate resources. | `ets-itp-administration`, `ets-itp-handbook`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 166
+              line: 8
+              column: 1
+            end:
+              offset: 254
+              line: 8
+              column: 89
+          text: "# On-campus TOEFL ITP Level 1 administration, scoring and first official score provision"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28651
+              line: 359
+              column: 1
+            end:
+              offset: 28691
+              line: 359
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_45885"
+      family: "validation"
+      span:
+        start:
+          offset: 45885
+          line: 399
+          column: 1
+        end:
+          offset: 48322
+          line: 408
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_named_scope_and_operator` | Independent campus assessment and authorized result | Require verified separately administered on-campus proctored TOEFL ITP Level 1 with actual candidate event, scorer role and first official recipient. Reject other tests, preparatory tuition, remote appointments and instructor course assessment or advice as substitute services. | `un-cpc-3-2025`, `ets-itp-administration`, `ets-itp-handbook`, `juntendo-itp-campus-2025` |\n| `require_d_and_first_official_status` | Complete useful case count and valid scope | Reject zero, negative, missing, nonfinite, fractional or unproven D and duplicated sittings, provisional display or repeated result disclosures treated as a second counted service. If actual endpoint evidence for the first official report does not exist, withhold the complete unit for the affected sitting. Do not infer any precise first report date or medium from the campus study’s dates. | `ets-itp-administration`, `ets-itp-handbook`, `juntendo-itp-campus-2025`, `ets-itp-2025-score-data` |\n| `reject_operational_overlap` | Site, paper, digital and scorer data boundaries | Verify printed-paper mass using measured kg, counted physical units and their unit mass or a documented page/side-to-sheet conversion followed by the mass calculation. An already physical quantity uses its original basis. Require each freight exchange to link an authorized physical movement to the declared test service. Reject personal travel, duplicate vendor or carrier freight, overlapping campus or scorer and terminal or host energy, unsupported quantities or disposal, mixed logistics units and incomplete asset life. Withhold a complete result when material quantities cannot be credibly bounded. | `ets-itp-administration`, `ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021` |\n| `preserve_protected_identity_and_case_logs` | Evidence precision and confidentiality | If eligibility, active parameters, mode or operator workload cannot be established without sensitive record exposure, use authorized pseudonymized or aggregated proofs. Reject publication of identity, test content, answers, scores or fee records from source case materials. Scores and monetary amounts cannot be used as physical proxies or title quantities. | `ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 166
+              line: 8
+              column: 1
+            end:
+              offset: 254
+              line: 8
+              column: 89
+          text: "# On-campus TOEFL ITP Level 1 administration, scoring and first official score provision"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 45885
+              line: 399
+              column: 1
+            end:
+              offset: 45907
+              line: 399
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "bound_testing_and_first_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_7366"
+      source_span:
+        start:
+          offset: 9530
+          line: 75
+          column: 1
+        end:
+          offset: 10229
+          line: 75
+          column: 700
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "observe_mode_before_material"
+      identity_kind: "explicit"
+      unit_id: "normative_7366"
+      source_span:
+        start:
+          offset: 10230
+          line: 76
+          column: 1
+        end:
+          offset: 10759
+          line: 76
+          column: 530
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "separate_unrelated_roles_and_data"
+      identity_kind: "explicit"
+      unit_id: "normative_7366"
+      source_span:
+        start:
+          offset: 10760
+          line: 77
+          column: 1
+        end:
+          offset: 11417
+          line: 77
+          column: 658
+    - pointer: "/allocation_rules/0"
+      rule_id: "split_actual_mode_and_shared_sites"
+      identity_kind: "explicit"
+      unit_id: "normative_28651"
+      source_span:
+        start:
+          offset: 28764
+          line: 363
+          column: 1
+        end:
+          offset: 29450
+          line: 363
+          column: 687
+    - pointer: "/allocation_rules/1"
+      rule_id: "reconcile_scoring_and_official_release"
+      identity_kind: "explicit"
+      unit_id: "normative_28651"
+      source_span:
+        start:
+          offset: 29451
+          line: 364
+          column: 1
+        end:
+          offset: 30228
+          line: 364
+          column: 778
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_reuse_and_asset_lifetime"
+      identity_kind: "explicit"
+      unit_id: "normative_28651"
+      source_span:
+        start:
+          offset: 30229
+          line: 365
+          column: 1
+        end:
+          offset: 30950
+          line: 365
+          column: 722
+    - pointer: "/allocation_rules/3"
+      rule_id: "paired_reconciliation_of_unsuccessful_work"
+      identity_kind: "explicit"
+      unit_id: "normative_28651"
+      source_span:
+        start:
+          offset: 30951
+          line: 366
+          column: 1
+        end:
+          offset: 31621
+          line: 366
+          column: 671
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_named_scope_and_operator"
+      identity_kind: "explicit"
+      unit_id: "normative_45885"
+      source_span:
+        start:
+          offset: 45980
+          line: 403
+          column: 1
+        end:
+          offset: 46443
+          line: 403
+          column: 464
+    - pointer: "/validation_rules/1"
+      rule_id: "require_d_and_first_official_status"
+      identity_kind: "explicit"
+      unit_id: "normative_45885"
+      source_span:
+        start:
+          offset: 46444
+          line: 404
+          column: 1
+        end:
+          offset: 47026
+          line: 404
+          column: 583
+    - pointer: "/validation_rules/2"
+      rule_id: "reject_operational_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_45885"
+      source_span:
+        start:
+          offset: 47027
+          line: 405
+          column: 1
+        end:
+          offset: 47807
+          line: 405
+          column: 781
+    - pointer: "/validation_rules/3"
+      rule_id: "preserve_protected_identity_and_case_logs"
+      identity_kind: "explicit"
+      unit_id: "normative_45885"
+      source_span:
+        start:
+          offset: 47808
+          line: 406
+          column: 1
+        end:
+          offset: 48320
+          line: 406
+          column: 513
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7366"
+      source_span:
+        start:
+          offset: 7366
+          line: 60
+          column: 1
+        end:
+          offset: 7387
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7366"
+      source_span:
+        start:
+          offset: 7415
+          line: 64
+          column: 1
+        end:
+          offset: 9457
+          line: 71
+          column: 313
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28651"
+      source_span:
+        start:
+          offset: 28651
+          line: 359
+          column: 1
+        end:
+          offset: 28691
+          line: 359
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_45885"
+      source_span:
+        start:
+          offset: 45885
+          line: 399
+          column: 1
+        end:
+          offset: 45907
+          line: 399
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:55b2cc19f35daba73ff3fc9730720c688cc38d82488ae723c932746729d91ee8"
+  generated_content_sha256: "sha256:12065b72b6c38bf09dcbeecc6de7610173d332f46fcd794c78270c56e32f88e3"

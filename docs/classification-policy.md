@@ -21,9 +21,9 @@ checkPaths:
   - .docpact/config.yaml
   - builder/**
   - classifications/**
-lastReviewedAt: 2026-11-29
-lastReviewedCommit: d86f65712009d646d8a17f075143efd9c51d2df3
-lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate."
+lastReviewedAt: "2026-12-15"
+lastReviewedCommit: "e11e3f8e34657d6475df67395930d154b14d4f92"
+lastReviewedNote: "Reviewed the single accepted 88909 mapping and preservation of the separate historical canopy decision. Reviewed the independent decisions for 58 narrower mappings, including the external evidence required for 92590. PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate."
 ---
 
 # Classification Policy
@@ -74,6 +74,13 @@ references define the current accepted set and count. Adding another classificat
 mapping edges only for reviewed semantic matches, never by copying a PCR tree or manufacturing one edge per leaf.
 
 External classification codes must not become PCR directory names. If two classification leaves resolve to the same semantic PCR, map both leaves to that PCR id. If two different PCRs would otherwise share the same semantic slug, disambiguate with a short stable hash or a clearer semantic qualifier, not with the classification code.
+
+When integrating separate decisions, distinguish an earlier hold on a shared proxy from later acceptance of
+individual methods. A narrower mapping can require an external classification decision for the precise supply.
+In that case, the accepted edge alone cannot establish that a particular delivery qualifies.
+
+The [CPC 88909 restoration](adr/2026-12-15-restore-cpc-88909-original-identity.md) retains the original ID for the complete umbrella service.
+The historical detached-canopy review applies only to the archived files and provides no accepted mapping.
 
 ## Coverage Read Model
 

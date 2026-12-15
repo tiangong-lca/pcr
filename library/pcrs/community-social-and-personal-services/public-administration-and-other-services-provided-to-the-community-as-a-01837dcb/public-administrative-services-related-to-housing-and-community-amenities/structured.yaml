@@ -1,10 +1,1380 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91123"
-  title: "Public administrative services related to housing and community amenities"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.public-administrative-services-related-to-housing-and-community-amenities"
+  classification_refs: "CPC 3.0 91123 Public administrative services related to housing and community amenities (narrower scope)"
+  covered_products: "Initial standard positive public determination for new residential domestic potable-water service on existing mains without extension or upgrade"
+  excluded_products: "Unchanged existing service and no-new-service decisions, Not Approved and Approved with Contract, separate permits and fire-flow tests, inseparable combined determinations, private utility advice, physical connections and drinking-water supply"
+  representative_product: "First issued public water-availability determination for one eligible residential case"
+  production_route: "Authority intake, parcel and capacity review of existing public infrastructure, verification of standard eligibility and first authorized release"
+  market_state: "Completed public administrative service"
+functional_unit:
+  what: "Determine that the existing public mains can serve the proposed new residential domestic potable-water demand and officially issue the determination"
+  how_much: "One complete first issued and released standard positive determination for one eligible authority case"
+  how_well: "Carry a verified public service-area and parcel basis, documented domestic flow/pressure and main eligibility under the applicable rule, standard approval without system changes, and attributable first release"
+  how_long_or_cycle: "First official receipt or referral through first signed or authenticated decision availability, including linked queries, corrections and review before issue. Record timing, applicable policy edition and channel."
+  reference_flow_link: "issued_water_determination"
+system_boundary:
+  rules:
+    - rule_id: authority_gate
+      applies_to: "eligible case"
+      rule: "Include intake, case identity and completeness checks, service area and main eligibility, domestic demand and capacity checks, ordinary standard conditions, clarification, correction, signing and first release. Stages include necessary authority staff work and attributable resources. Initial decision preparation excludes applicant pre-lodgement and unrelated pre-application advice."
+      source_ids:
+        - spu-development-2019
+        - spu-wac-2018
+    - rule_id: water_split
+      applies_to: "joint certificate and referrals"
+      rule: "Where a competent department bundles water, drainage, wastewater or building work, require evidence of a separately identifiable potable-water decision, distinct stages and a causal resource split for common work before applicability. Do not infer a separate product from a heading, ratio of pages, fee or the 2018 example. Include the water authority’s receipt and first release across the referral handoff. Exclude distinct work by the building and fire authorities."
+      source_ids:
+        - spu-development-2019
+        - spu-wtr440-2026
+        - spu-wac-portal
+        - eu-pef-2021
+    - rule_id: excluded_physical
+      applies_to: "water-system activity"
+      rule: "Existing main, pressure, hydrant and demand records remain administrative inputs to the decision. Include use and case-specific verification of those records, plus ordinary duty travel if proved. Exclude separate fire-flow tests or capacity engineering projects, upgrades, meter and connection installation, extraction, treatment, pumping, use and later water operation. Stop at the first authorized release. Exclude appeal, changes reopening the project, long-term archiving and service orders after issue."
+      source_ids:
+        - unsd-cpc3-2025
+        - spu-development-2019
+        - spu-wac-2018
+    - rule_id: resource_gate
+      applies_to: "support across case stages"
+      rule: "Cover case-specific desktop and hydraulic-record retrieval, workflow and GIS systems, communications and record delivery, office resources, utilities, conditional paper and material evidence handling, and attributable business travel. Attribute only incremental contracted work or physically apportioned agency/provider resources within the case window. Separate in-scope operational asset use and relevant capital stages from ongoing utility operations or supplier inventories already embedded."
+      source_ids:
+        - spu-development-2019
+        - spu-ghg-2022
+        - eu-pef-2021
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "First official receipt of a new domestic potable-water request or qualifying referral by the competent authority, linked to one identifiable case and scope."
+  starting_condition_role: "Opens the authority’s case ledger and permits matching early incomplete submissions, duplicate referrals and pre-issue review to the same delivery lineage."
+  product_classification_scope: "Application of public water-supply regulation to a new residential service case, within CPC 3.0 subclass 91123."
+  recursive_input_rule: "For an authorized reviewer, shared GIS or ICT provider, take the in-scope supporting supply once through the underlying inventory or a matched supplier service boundary. An intermediate case file or duplicated departmental register remains part of the same service."
+  upstream_dataset_requirement: "Link attributable energy, purchased hosting or communications, business travel, paper and consumables, infrastructure manufacture and maintenance, and waste handling to profiles that match technology, location, time and stage coverage."
+  disclosure: "State water-only eligibility, observed first-issue event, case lineages and exclusions, decision role of existing data, distinct site and supplier scopes, shared resource and asset shares, and any conditional travel or paper route that was actually used."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First issued standard residential potable-water availability determination"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "issuing authority and service area"
+    - "applicable instrument and edition at application"
+    - "stable case identifier and approved parcel/project scope"
+    - "new domestic potable-water service flag"
+    - "approved existing public main with no system change"
+    - "evidence of first authority receipt and first issue"
+    - "operating channel and route"
+    - "standalone or demonstrably separated combined case"
+    - "cohort period and coverage of facilities and suppliers"
+reference_flows:
+  []
+measurement_rules:
+  - id: case_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Completed determination count"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one completed first issue per issuing authority, stable case lineage and declared approved project and parcel scope. Pages, copies, lots, dwellings, maps, revision messages, shared contacts and meters under one documented decision add no output. Where the authority groups or splits cases, prove independently issued decisions and retain the crosswalk. Renewals after expiry, appeals and materially altered projects are excluded from this cohort."
+  - id: engineering_evidence
+    applies_to: "capacity eligibility"
+    required_property_ref:
+      name: "Flow, pressure and physical configuration"
+      uuid: ""
+    required_unit: "recorded engineering units"
+    rule: "Keep demand, pressure and flow records tied to the correct parcel, pressure zone, network option and date. Record source, unit and valid configuration and apply the versioned authority criterion. These are decision evidence. Model the staff and information system activity that uses them."
+  - id: flow_basis
+    applies_to: "non-reference exchanges"
+    required_property_ref:
+      name: "Physical quantity specific to the exchange"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Preserve measured source units and physical conversions with period, geography, measurement scope and evidence. Normalize atomically by the same completed cohort. Reconcile paper mass by actual format and basis weight or direct weighing. Keep existing-main hydraulic capacity and projected water demand out of the inventory denominator."
+process_map:
+  - id: case_intake
+    name: "Receipt and case definition"
+    inclusion: "required"
+    inclusion_condition: "Every eligible authority case"
+    role: "Receive or match referral, deduplicate project/parcel identity and establish jurisdiction and new-service status"
+    quantitative_reference: "One linked intake dossier for an eligible completed output"
+  - id: capacity_review
+    name: "Existing-main and domestic capacity review"
+    inclusion: "required"
+    inclusion_condition: "Every eligible standard determination"
+    role: "Check service territory, public main and pressure zone, declared new demand and recorded suitability; document standard decision and manageable conditions"
+    quantitative_reference: "One reviewed potable-water case record"
+  - id: first_issue
+    name: "Decision approval and first release"
+    inclusion: "required"
+    inclusion_condition: "Every eligible issued decision"
+    role: "Authenticate, retain authoritative issue record and make the initial standard determination available"
+    quantitative_reference: "One issued standard determination"
+  - id: case_support
+    name: "Case support and shared resources"
+    inclusion: "required"
+    inclusion_condition: "Documented authority, office, electronic and supplier resource boundary"
+    role: "Assign actual resource use and lifetime shares to the three direct stages without repeating resources already booked there"
+    quantitative_reference: "Per issued reference flow, disjoint resource pools"
+process_inventory:
+  - id: case_intake
+    label: "Receipt and case definition"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: linked_intake
+          role: "Linked potable-water application dossier"
+          name: "Linked potable-water application dossier"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Transfer the single identity-reconciled case to capacity review. Repeated intake messages and copies remain in the same case."
+          amount:
+            expression: "Attributable quantity from cp_intake per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - spu-development-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: capacity_review
+    label: "Existing-main and domestic capacity review"
+    inputs:
+      product:
+        - row_id: review_dossier
+          role: "Linked potable-water application dossier"
+          name: "Linked potable-water application dossier"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Match the dossier to the receipt stage. Model the internal transfer once without a market dataset for a duplicate dossier."
+          amount:
+            expression: "Attributable quantity from cp_intake per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake
+              source_ids:
+                - spu-development-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reviewed_determination
+          role: "Reviewed existing-main potable-water determination record"
+          name: "Reviewed existing-main potable-water determination record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Count one reviewed determination record carried forward to the signed eligible first release. Keep approval and denial branches identifiable."
+          amount:
+            expression: "Attributable quantity from cp_review per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_review
+              source_ids:
+                - spu-development-2019
+                - spu-wac-2018
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: first_issue
+    label: "Decision approval and first release"
+    inputs:
+      product:
+        - row_id: issue_determination_input
+          role: "Reviewed existing-main potable-water determination record"
+          name: "Reviewed existing-main potable-water determination record"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Link the internal decision record to its signed output. Intermediate review and release are two stages of one administrative service."
+          amount:
+            expression: "Attributable quantity from cp_review per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_review
+              source_ids:
+                - spu-development-2019
+                - spu-wac-2018
+            ranges: []
+        - row_id: office_paper
+          role: "Uncoated office printing paper"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Where paper accompanies the authorized issue or its pre-issue review, use net stock movement or actual sheets and exact format mass. Keep incoming documents and retained archives out of waste unless actually discarded in scope. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - spu-development-2019
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: print_toner
+          role: "Black printer toner"
+          name: "Black printer toner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When monochrome printing occurs, meter toner consumption or allocate verified cartridge drawdown using the attributable print run. Record cartridge housing separately if relevant and uncovered."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: paper_envelope
+          role: "Paper mailing envelope"
+          name: "Paper mailing envelope"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If first release uses mail, measure envelopes issued for that dispatch and their mass. The same delivery by secure electronic access creates no envelope input."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - spu-development-2019
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: issued_water_determination
+          role: "First issued standard residential potable-water availability determination"
+          name: "First issued standard residential potable-water availability determination"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "An eligible signed determination with documented first delivery or official availability. It records standard positive availability from existing mains for new residential domestic service."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_issue
+              source_ids:
+                - spu-development-2019
+                - spu-wac-2018
+            ranges: []
+      waste:
+        - row_id: discarded_paper
+          role: "Discarded uncoated office printing paper"
+          name: "Discarded uncoated office printing paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where pre-issue or issue activity creates this waste, obtain the attributable mass and link its actual treatment. A signed certificate released to the recipient is the service record."
+          amount:
+            expression: "Attributable quantity from cp_media per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      elementary:
+        []
+  - id: case_support
+    label: "Case support and shared resources"
+    inputs:
+      product:
+        - row_id: office_grid
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure or physically allocate office electricity covering attributable intake, desk review and release. Use end-use subdivision where possible and remove independently booked local IT or provider electricity from overlapping totals."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - spu-ghg-2022
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges:
+              - role: default_estimate
+                lower: ".015"
+                upper: ".15"
+                unit: "kWh/h"
+                basis: "Per active device-hour for one casework desk endpoint with a single display. The screen assumes 15–150 W for the assumed notebook or desktop configuration. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: facility_gas
+          role: "Natural gas"
+          name: "Natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "If the office consumes this fuel for facility operation and the use is not already in a matched premises profile, allocate its metered or invoiced fuel energy on a documented compatible basis."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - spu-ghg-2022
+                - eu-pef-2021
+            ranges: []
+        - row_id: purchased_heat
+          role: "District heat"
+          name: "District heat"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Apply only where the occupied office receives this delivered heat. Use meter or supplier delivered-heat data and distinguish it from direct boiler combustion and electricity already modelled."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: office_water
+          role: "Potable mains water"
+          name: "Potable mains water"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Use water actually consumed by the in-scope office or apportioned from a qualified office pool. Keep proposed residential demand and distribution-system water delivery out of the administrative inventory."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: default_estimate
+                lower: "0.0045"
+                upper: "0.012"
+                unit: "m³/visit"
+                basis: "Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the case-processing office, separate from the proposed development site. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: virtual_compute
+          role: "Hosted virtual compute service"
+          name: "Hosted virtual compute service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Use measured case-related compute or instance hours on the applicable hardware or tenancy for hosted intake, GIS or case-release work. Record the relevant capacity per hour and covered electricity, equipment and cooling stages. Use a matching service profile or separate disjoint physical inventories."
+          amount:
+            expression: "Attributable quantity from cp_it per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_it
+              source_ids:
+                - spu-development-2019
+                - itu-l1410-2024
+            ranges: []
+        - row_id: record_storage
+          role: "Hosted case-record storage service"
+          name: "Hosted case-record storage service"
+          flow_type: "product"
+          property_unit: "Data storage time / GB·h"
+          description: "Quantify attributable active-case and necessary pre-issue record storage by retained volume and time. Deduplicate replicated data according to the provider metering boundary and stop at issue. Separate this flow only when the compute profile does not already cover it."
+          amount:
+            expression: "Attributable quantity from cp_it per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_it
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: network_transfer
+          role: "Fixed data network transfer service"
+          name: "Fixed data network transfer service"
+          flow_type: "product"
+          property_unit: "Data transfer / GB"
+          description: "Track authority-side notice and necessary map/document transfer within the gate for the matching network service. Deduplicate transfers already scoped into hosting or another service profile."
+          amount:
+            expression: "Attributable quantity from cp_it per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_it
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: duty_travel
+          role: "Passenger transport by petrol passenger car"
+          name: "Passenger transport by petrol passenger car"
+          flow_type: "product"
+          property_unit: "Passenger transport / passenger-km"
+          description: "Use attributable case-specific duty journeys in this mode if documented, including the relevant return or routed shares. Model alternative travel modes, supplier trips and paper transport as separate route-specific exchanges when evidenced."
+          amount:
+            expression: "Attributable quantity from cp_transport per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: workstation_asset
+          role: "Office laptop computer"
+          name: "Office laptop computer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Attribute the lifetime inventory of this workstation type where deployed to in-scope case tasks by matched lifetime device-hours. Keep office operating electricity and any delegated embedded stages outside the device profile when modelled separately."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: printer_asset
+          role: "Office laser printer"
+          name: "Office laser printer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Use this asset only where an observed printing route uses it. Attribute lifetime capacity or print work shares with a consistent lifetime denominator and exclude toner and power already recorded separately."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: premises_asset
+          role: "Constructed administrative office floor area"
+          name: "Constructed administrative office floor area"
+          flow_type: "product"
+          property_unit: "Area / m²"
+          description: "Attribute the in-scope life-cycle stages of shared office space using service area-time over total comparable use over the space life. Leave operational utilities in their own pool and reconcile the owner and provider profiles."
+          amount:
+            expression: "Attributable quantity from cp_assets per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: office_sewage
+          role: "Sanitary wastewater sent to municipal treatment"
+          name: "Sanitary wastewater sent to municipal treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m³"
+          description: "Use the attributable office discharge and actual treatment route if material and documented. Distinguish sewered discharge from any use that does not flow to the wastewater system."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "Actual sewer outflow for casework office occupation holding building-system coverage constant divided by verified positive total liquid inflow plus measured net depletion of liquid storage, all on matched site, time and allocation scopes. Include every water source and carrier liquid. Track other exits and uncertainty. With no complete balance, use the actual discharge record and omit the ratio."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: retired_laptop
+          role: "Discarded office laptop computer"
+          name: "Discarded office laptop computer"
+          flow_type: "waste"
+          property_unit: "Count / item"
+          description: "Use this count-based exchange only if the verified receiving treatment accepts one discarded device as its reference unit. Reconcile retired devices against treatment receipts and devices sent for reuse or transfer. For a mass-based treatment, retain the count in the asset ledger and use a compatible waste exchange in kg for the same treatment instead. Use net mass actually received for the matching devices or cohort from a scale receipt with tare removed and separately treated accessories excluded. A documented prospective scenario may use the matching device specification for the same discarded configuration and a supported route. Do not assume a generic device mass. If the receiving route or treatment quantity is unsupported, record an unresolved gap. Include the allocated treatment once, only when it falls within the foreground or traced supplier scope and the acquisition or asset profile excludes that stage."
+          amount:
+            expression: "Attributable discarded device count from cp_assets per reference flow, for verified per-device treatment."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - eu-pef-2021
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        - row_id: facility_co2
+          role: "Fossil carbon dioxide to air"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Include measured or supported separately calculated emissions if gas combustion occurs within the assigned office boundary. Do not repeat combustion already characterised in an upstream heat profile. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - epa-ghg-hub-2024
+            ranges:
+              - role: uncertainty_range
+                lower: "54300"
+                upper: "58300"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
+        - row_id: facility_ch4
+          role: "Fossil methane to air"
+          name: "methane (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9610-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Account for documented office fuel combustion methane using constituent-specific evidence where applicable. Use this fossil methane exchange for the portion attributable to verified fossil fuel. For blended fuels, verify and separately account for non-fossil methane using the applicable factor and flow. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - spu-ghg-2022
+                - eu-pef-2021
+            ranges:
+              - role: uncertainty_range
+                lower: "1.5"
+                upper: "15"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
+        - row_id: facility_n2o
+          role: "Nitrous oxide to air"
+          name: "nitrous oxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Account for documented office fuel combustion nitrous oxide using constituent-specific evidence where applicable. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
+          amount:
+            expression: "Attributable quantity from cp_site per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - spu-ghg-2022
+                - eu-pef-2021
+            ranges:
+              - role: uncertainty_range
+                lower: "0.03"
+                upper: "0.3"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
+allocation_rules:
+  - rule_id: direct_shared
+    applies_to: "case operations and co-delivery"
+    rule: "Assign direct measurements to eligible actions and stage lineage first. From each well-defined shared period pool remove directly assigned quantities, divide the remaining quantity by physical driver totals across all beneficiaries and apply the eligible share. Document each split or exclusion for concurrent drainage, wastewater, building, fire or construction decisions and other work. Where a material shared quantity cannot be separated, the combined case or pool is unavailable for this narrow unit."
+    source_ids:
+      - spu-wtr440-2026
+      - eu-pef-2021
+  - rule_id: lifecycle_shares
+    applies_to: "shared assets and purchased platforms"
+    rule: "Use a consistent physical lifetime driver by asset and phase and multiply relevant per-asset manufacture, replacement, maintenance and retirement inventories by the eligible share. Match device-hours for workstation or assigned equipment, comparable capacity-time for hosting, and occupied or assigned zone area-time for office space. Document service dates, replacement, shared use, attributable reserve/idle capacity and expected remaining life. Reconcile period case / other uses / assigned idle to total covered use and reconcile the full lifetime ledger including past, study and forecast use. Remove embedded capital and operating stages supplied elsewhere before adding separate quantities. For discarded laptops, apply the existing device-hour share to the matched treatment quantity on the receiving process basis and include treatment only where the acquisition or asset profile excludes it. A count recorded for stock reconciliation does not create an additional treatment burden."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: nonoutput_work
+    applies_to: "declined, incomplete and carried cases"
+    rule: "Keep negative, existing-only, contract, still-open, canceled, repeated and inseparable combined case work visible in the receipt and resource ledger. Link and include pre-issue work and corrections of the same case that later delivers the eligible outcome. Do not charge directly traceable work of another outcome to a positive case. Allocate genuinely shared administration across all beneficiaries, track carry-in and carry-out explicitly, and reconcile unassigned residuals. Preserve one output even if internally rerouted or reissued for unchanged scope."
+    source_ids:
+      - spu-development-2019
+      - spu-wtr440-2026
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake
+      process_id: "case_intake"
+      flow_role: "Receipt and internal case reference"
+      record_type: "authority referral or intake log"
+      raw_fields: "jurisdiction, anonymized stable case key, linked identifiers, receipt time, project and parcel set, requested use, new-service status, channel, revision and referral links"
+      collection_method: "Review initial intake and related referrals, resolve repeated submissions to one lineage, archive qualifying public service and new potable-water flag, record non-output statuses and any missing receipt records."
+      unit: "item, h"
+      frequency: "At first receipt and each status or scope update"
+      temporal_coverage: "First receipt through handoff and any pre-issue return"
+      site_scope: "Issuing authority, referral entrance and intake sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Authority case-link crosswalk, activity timestamps and eligibility evidence"
+    - protocol_id: cp_review
+      process_id: "capacity_review"
+      flow_role: "Potable-water review record and work drivers"
+      record_type: "authority utility review log and existing network records"
+      raw_fields: "case key, water-only stage, policy edition, proposed scope, recorded main class and pressure zone, demand and pressure/flow evidence with dates, standard conditions, active time, corrections and combined-scope exclusion key"
+      collection_method: "Reconcile case-specific records from maps, engineering or asset systems, the first desk analysis and any independent water review. Subdivide documented active effort by potable-water and other decisions. Record referral links and version/condition changes."
+      unit: "item, h, recorded engineering units"
+      frequency: "Each review stage and revision"
+      temporal_coverage: "Official first receipt through signed-off review and any pre-issue clarification"
+      site_scope: "Issuing authority case unit and any delegated reviewers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Versioned records, service/parcel match, no-upgrade decision basis and time/route evidence"
+    - protocol_id: cp_issue
+      process_id: "first_issue"
+      flow_role: "First authorized potable-water determination"
+      record_type: "authoritative issue register and dispatch/notification records"
+      raw_fields: "stable linked case key, parcel/project scope, new-service flag, category, water-only disposition or separated evidence, signing or authentication date/time, separately recorded first external availability date/time and supporting record, route and corrections"
+      collection_method: "Join the signed or authenticated record to a dated first external portal release, verifiable external receipt or first paper dispatch under authority protocol. Establish the reporting period from the evidenced first external availability event. Treat cases with unverified first availability as uncounted until the event is verified. Deduplicate copies and record distinct cases and excluded paperwork."
+      unit: "item"
+      frequency: "Each first issue or qualifying correction"
+      temporal_coverage: "From official intake to first signed decision availability"
+      site_scope: "Authority issue point and first authorized recipient or referring agency"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Authenticated issue record, first delivery/availability witness and crosswalk to case cohort"
+    - protocol_id: cp_media
+      process_id: "first_issue"
+      flow_role: "Paper use and waste"
+      record_type: "print counter, stock, batch and waste records"
+      raw_fields: "route, issue and return quantities by format, exact sheet format and basis weight or sampled mass, toner drawdown, envelope stock, retained/dispatched/consumed/waste status and waste destination"
+      collection_method: "Measure by direct issue, retained printing logs or comparable device batch data. Reconcile opening, issue, return, dispatch and discarded stock without double-counting dispositions."
+      unit: "item, kg"
+      frequency: "Each dispatch or stock period"
+      temporal_coverage: "In-scope pre-issue printing through first issue"
+      site_scope: "Authority or its allocated printing and dispatch site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Sheet and stock trace, route proof for absence when digital, and waste receipt"
+    - protocol_id: cp_it
+      process_id: "case_support"
+      flow_role: "Case systems, utility-record retrieval and hosted resources"
+      record_type: "software, server and provider allocation logs"
+      raw_fields: "active user/device time, case events, GIS processing runtime or capacity, instance hour type and measured power, storage byte-time, file transfer in GB, shared totals, hosting geography and scope, provider cooling and embedded asset coverage"
+      collection_method: "Capture actual office device and backend work serving this cohort, including map or hydraulic record access, authority notifications and authentication activity. Use resource-owner metering and time/retention/network records to separate load, common overhead and operator boundaries. Allocate reserve/idle physically and reconcile totals when material."
+      unit: "h, kWh, GB·h, GB"
+      frequency: "By office interval and provider billing/meter interval"
+      temporal_coverage: "First receipt through first release and corresponding common service intervals"
+      site_scope: "Authority offices, any shared municipal GIS and digital suppliers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or allocation basis and trace to actual referenced records, grid/site owner and non-overlap check"
+    - protocol_id: cp_site
+      process_id: "case_support"
+      flow_role: "Office utilities, water and direct releases"
+      record_type: "utility meters, landlord, premises and occupancy records"
+      raw_fields: "site, meter intervals, served spaces, actual utility carrier, occupied/assigned area-time, tenant pools, documented purchased heat, fuel quantity and energy basis, water, discharge destination and constituent-specific combustion or leakage evidence"
+      collection_method: "Assign separately metered office use first. Reconcile supplier/landlord coverage by space, utility and interval. Allocate common loads by dominant physical driver across all users. Apply constituent-specific conversions only to actual combustion or leakage evidenced for the office boundary."
+      unit: "kWh, MJ, m³, kg, m²·h"
+      frequency: "Each meter, invoicing and documented service interval"
+      temporal_coverage: "Full shared interval and in-scope stage shares"
+      site_scope: "Documented issuer and dependent support premises, excluding utility plant sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Utility hierarchy, occupancy/heat-use evidence, site-specific factors and supplier boundary reconciliation"
+    - protocol_id: cp_transport
+      process_id: "case_support"
+      flow_role: "Duty movement and physical delivery"
+      record_type: "duty trip and supplier consignment records"
+      raw_fields: "case reason, origin/destination boundary, route, legs and vehicle/mode, travelers or allocated load, distance, fuel/charge if the vehicle is modelled directly, supplier scope and return routing"
+      collection_method: "Capture actual special duty journeys for authority records or a routine case verification where observed, and first postal dispatch transport when documented. Trace route shares to all served cases. Exclude regular commuting, separate physical flow testing and post-issue trips. Use a transport service or underlying vehicle inventory for the same movement."
+      unit: "km, passenger-km, tonne-km, documented fuel/charge unit"
+      frequency: "Each relevant leg or consignment"
+      temporal_coverage: "First receipt through first authorized release"
+      site_scope: "Authority office, verified field activity and first recipient pathway"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Duty reason, route, payload evidence and fuel or transport non-overlap"
+    - protocol_id: cp_assets
+      process_id: "case_support"
+      flow_role: "Asset and supplier lifecycle"
+      record_type: "asset registers, supplier inventories, maintenance and retirement records"
+      raw_fields: "asset type and count or area, site, life start and end or expected interval, repair and replacement, use/availability by beneficiary and time, idle/reserve, supplier stage coverage and retirement destination, retired device or matched cohort identifiers, disposition counts for treatment, reuse and transfer, receiving process and reference unit, weighing receipt with gross weight, tare, separately treated removals and net received weight, matching device configuration and specification for a documented prospective scenario"
+      collection_method: "Follow administrative equipment, facility, ICT and contracted resource use across all users and lifetime intervals. Obtain per-unit inventory or documented supplier profile. Reconcile allocated and residual capacity with observed or explicitly estimated lifetime denominator, avoiding overlapping energy, repair, capital and treatment. Match the retirement ledger and consignment. Confirm the receiving process and use its applicable count or net mass basis. Allocate the same retirement burden once using the matched lifetime driver, after checking acquisition, asset and supplier coverage. Report unknown route or quantity as an unresolved gap."
+      unit: "item, kg, m², h, capacity·h, m²·h"
+      frequency: "Per deployment, service interval, repair and disposal, plus regular inventory"
+      temporal_coverage: "Entire modeled life with an isolated study-period share"
+      site_scope: "Agency, landlord and service or ICT provider with disjoint boundaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset count balance, life evidence, complete measured plus forecast shares, and stage coverage audit. Retirement count reconciliation, receiving process and unit confirmation, net weighing receipt or configuration-specific prospective evidence, and no-overlap check"
+  calculation_rules:
+    - id: count_first_issue
+      applies_to: "issued_water_determination"
+      rule: "N is the number of distinct qualifying authority/case/approved-project scopes with linked new domestic potable service, standard positive result, existing mains without change and verified first external availability of the signed determination in the reporting period. Preserve one output for each linked case irrespective of parcel, copy or work handoff. Require a positive and evidenced N."
+      inputs:
+        - cp_intake
+        - cp_review
+        - cp_issue
+      output: "N in item"
+      source_ids:
+        - spu-development-2019
+        - spu-wac-2018
+        - spu-wtr440-2026
+    - id: cohort_bridge
+      applies_to: "first issue and attributable cases"
+      rule: "Match receipt and metric samples across reporting windows. Reconcile opening work-in-progress plus new authority receipts into qualifying first issues, other final dispositions and closing work-in-progress using stable case IDs. Deduplicate linked receipts. Tie direct effort in all covered windows to each qualifying issued case. Maintain a physical effort ledger for remaining ongoing, changed, unapproved, returned and canceled cases and isolate it from the positive direct numerator. Allocate common resources across their true users before selecting the issued share."
+      inputs:
+        - cp_intake
+        - cp_review
+        - cp_issue
+      output: "Reconciled output and case activity population"
+      source_ids:
+        - spu-development-2019
+        - spu-wtr440-2026
+        - eu-pef-2021
+    - id: common_physical_share
+      applies_to: "shared utilities, ICT and support"
+      rule: "For each compatible residual shared quantity multiply that quantity by eligible physical driver divided by the complete driver sum for the same pool and time. Subtract direct metered entries once before sharing a residual. Separately reconcile intake and portal support, desktop/GIS power, provider resource time, communications and common premises energy. A meter driver or server activity may be used at only one layer of a partition unless a different resource quantity is identified. Document and reconcile idle or unallocable shares, and do not assign broad utility-provider totals directly to this work."
+      inputs:
+        - cp_it
+        - cp_site
+        - cp_transport
+      output: "Compatible attributable physical quantities"
+      source_ids:
+        - spu-ghg-2022
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: lifetime_asset_share
+      applies_to: "each relevant asset and lifecycle stage"
+      rule: "For each asset use eligible cohort driver divided by its documented total lifetime value in the same unit, time and asset boundary. Apply this share to the asset's matching physical production or used count, maintenance/replacement and retirement inventories or phases separately. Show actual and estimated lifetime shares for cohort, other clients, other years and assigned unused capacity. Reconcile the sum to the chosen complete lifetime denominator and do not add stages already represented by supplier profiles."
+      inputs:
+        - cp_assets
+        - cp_it
+        - cp_site
+      output: "Asset-stage quantity attributable to the issued cohort"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+    - id: physical_exchange
+      applies_to: "paper, travel and facility exchanges"
+      rule: "Reconcile stock by exact format with weighed stock or sheet area multiplied by technical basis weight, and track active disposal separately from retained or issued records. For travel multiply attributable persons or tonnes by actual leg distance on matching modes, while separately accounting for an empty leg not included in the transport profile. For documented onsite combustion or refrigerant leakage calculate each compound separately from measured flow or an applicable factor with specified numerator, denominator, fuel and geography. Where a utility or transport profile already covers an exchange omit the duplicate direct entry."
+      inputs:
+        - cp_media
+        - cp_transport
+        - cp_site
+      output: "Mass, compatible transport quantities and constituent-level quantities"
+      source_ids:
+        - spu-ghg-2022
+        - eu-pef-2021
+    - id: scale_case_inventory
+      applies_to: "all exchange rows"
+      rule: "For each exchange divide the sum of eligible case-direct quantities and the reconciled eligible allocated shares by N for the same cohort. Reconcile temporal and spatial scope between numerator and denominator before division. Convert physical units consistently, disclose distinct channels and strategies for materially different cases, and retain excluded residuals separately. Document an affirmative absence or bounded estimate when primary evidence is missing, and reject unreconciled material scope."
+      inputs:
+        - cp_intake
+        - cp_review
+        - cp_issue
+        - cp_media
+        - cp_it
+        - cp_site
+        - cp_transport
+        - cp_assets
+      output: "One amount in the stated unit per reference flow"
+      source_ids:
+        - eu-pef-2021
+        - itu-l1410-2024
+  data_quality_requirements:
+    - id: scope_trace
+      applies_to: "reference case"
+      requirement: "Observe authority, dated rule, water-only purpose, new domestic scope, no distribution change, standard outcome and first delivery. Flag the nonqualifying branches and provide a boundary statement if the document is combined."
+      evidence: "Anonymized case and issue crosswalk, policy version and engineering/scope evidence"
+    - id: total_trace
+      applies_to: "resource and temporal reconciliation"
+      requirement: "Keep primary measured, authority ledger, supplier primary and explicitly modelled quantities identifiable. Explain uncertainty and validate that shared, lifecycle and carryover quantities reconcile. Document a material data gap rather than assuming zero."
+      evidence: "Meters, case-time and supplier traces, demand from all users, phase map and stock bridge"
+    - id: privacy
+      applies_to: "case-level evidence and reporting"
+      requirement: "Represent cases using stable non-personal identifiers or controlled keys. Keep residential addresses, applicant identities, private engineering extracts and unnecessary infrastructure locations out of downstream inventory evidence."
+      evidence: "Redacted source pointers with verifiable authority, dates and flags"
+validation_rules:
+  - rule_id: valid_first_issue
+    applies_to: "reference product"
+    rule: "Reject a dataset unless there is evidence of competent authority and an eligible first released standard approval for new residential domestic service on existing mains without a system change. Reject a generic request, an unissued favorable recommendation, unchanged existing-service or no-service approval, expired reissue, contract or refusal. Reject a mixed case without separately traceable water decision and resource shares."
+    source_ids:
+      - spu-development-2019
+      - spu-wac-2018
+      - spu-wtr440-2026
+  - rule_id: valid_case_count
+    applies_to: "case and normalization"
+    rule: "Require nonzero reconciled N from deduplicated first issues and matching activity records across periods. Reject page, dwelling, parcel, fee, contracted volume or case activity as a substitute count. Reject the same authority case in two cohorts and cases without traceable linkage to the issue event."
+    source_ids:
+      - spu-development-2019
+      - spu-wac-2018
+      - eu-pef-2021
+  - rule_id: valid_scope_and_shares
+    applies_to: "inventory and allocations"
+    rule: "Reject material unassigned quantities, time/asset scope gaps and duplicated authority-supplier burdens. Require same-scope shared and lifetime denominators, tracked negative/outside/carryover uses, embedded stage reconciliation and disclosed unknowns and positive absence evidence. Do not include residential consumption, mains operations or independent construction in this administrative product."
+    source_ids:
+      - spu-ghg-2022
+      - eu-pef-2021
+      - itu-l1410-2024
+  - rule_id: valid_laptop_retirement
+    applies_to: "Discarded office laptops"
+    rule: "Require a reconciled retirement ledger that separates units actually sent for treatment from reuse or other transfers, plus evidence of the receiving route and reference unit. Accept count only for a matching per-device treatment. For mass-based treatment, require matched net kg supported by a receipt or by a configuration-specific mass and supported route for a documented prospective scenario. Reject duplicate treatment across count, mass, acquisition, asset or supplier profiles. Report an unsupported route or quantity as an unresolved gap."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Provider-side inventory of one first-issued standard residential potable-water availability decision"
+  allowed_use: "Use once as a standalone authority input to a broader residential permitting or eligible building service model when the receiving gate and equivalence criteria match."
+  excluded_use: "Do not apply it to drinking-water consumption, network or connection operations, construction, service orders, sewerage or inseparable joint availability, field testing, and other permitting decisions."
+  required_metadata: "Authority, instrument version and dates, approved existing-main and new potable-service flags, covered cohort and issue channel, water-only evidence, department and vendor scope, paired digital/physical route details and first-issue proof."
+  required_quality_disclosure: "Reconcile first-issue case count, negative and cross-window activities, combined output separation, physical drivers and capital stages, route gaps, supplier/host coverage and uncertainty."
+  update_trigger: "Changed rule or combined output, case register or geographic capacity review process, eligible service definition, delivery channel, provider, ICT mix, asset life or allocation changing result materially."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 490–492 and 494 and subclasses 91123, 91133, and 91140. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Government water-supply administration and separation from physical delivery and other regulatory activities."
+  - id: "spu-development-2019"
+    type: "official_guidance"
+    reference: "Seattle Public Utilities 2019 Water System Plan Volume 2 Part C, Development Services §§18.5.1–18.5.2 (October 2018, PDF pp. 146–147) and signed CS-101 §§1, 4 (effective May 2011, PDF pp. 195–197). https://www.seattle.gov/documents/departments/spu/aboutus/plans/water/water-historical/spufinal2019_wsp_volume2-partc.pdf"
+    used_for: "Historic water-only output, actual administrative stages and new-service screening. Historical process does not establish current workflow parameters."
+  - id: "spu-wac-2018"
+    type: "official_guidance"
+    reference: "Seattle Hearing Examiner, Exhibit 4, signed WAC 20181384, 24 October 2018, PDF p. 2. https://web6.seattle.gov/Examiner/case/document/12720#page=2"
+    used_for: "Evidence of receipt and signed standard approval on 24 October 2018, unchanged distribution mains, and a separate subsequent service ordering stage. First external availability requires separate dated evidence."
+  - id: "spu-wtr440-2026"
+    type: "standard"
+    reference: "Seattle Public Utilities Director's Rule WTR-440, Requirements for Water Service, effective 1 January 2026, §§VI–VII, especially PDF pp. 5–6. https://www.seattle.gov/documents/Departments/SPU/AboutUs/Policies-Directors-Rules/WTR/WTR-440_Requirements-Water-Service.pdf"
+    used_for: "Defines current combined certificate and water decision statuses. It does not prove modern water-only resource separation."
+  - id: "spu-wac-portal"
+    type: "official_guidance"
+    reference: "Seattle Public Utilities, Water, Drainage, and Wastewater Availability Certificate, application and issuance sections. https://www.seattle.gov/utilities/construction-resources/water/water-drainage-and-wastewater-availability-certificate"
+    used_for: "Authority intake and referral or direct application channels, actual gate and separately validated platform/agency coverage."
+  - id: "spu-ghg-2022"
+    type: "official_guidance"
+    reference: "Seattle Public Utilities, 2022 Greenhouse Gas Emissions Annual Inventory, purchased energy and Facility Fossil Gas and Fugitive Emissions, PDF pp. 4, 11 and 20. https://www.seattle.gov/documents/Departments/SPU/protecting-our-environment/climate-change/climate-change_HISTORICAL-CONTENT/Greenhouse-Gas-Emissions-Annual-Inventory_2022.pdf"
+    used_for: "Authority operating resource categories and organisation boundary. No permit-level factors, resource values or cross-service quantities adopted."
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279 corrected Annex I, §§3.2.1 and 4.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Functional unit and physical allocation hierarchy, with local case and lifetime driver evidence required."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9, PDF pp. 45 and 59. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ICT service delivery and separate host, provider and equipment boundary categories. No quantitative provider defaults adopted."
+  - id: "epa-ghg-hub-2024"
+    type: "method_factor"
+    reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
+    used_for: "Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
+  - id: "ipcc-energy-2006"
+    type: "method_factor"
+    reference: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Tables 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)"
+    used_for: "Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0eef2cf61fa23bf2e5c1ef68f7a0cd19c61bd7ae331a62ca37ed0e03f61d0fbb"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7043"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7043
+          line: 59
+          column: 1
+        end:
+          offset: 10826
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First official receipt of a new domestic potable-water request or qualifying referral by the competent authority, linked to one identifiable case and scope. |\n| starting_condition_role | Opens the authority’s case ledger and permits matching early incomplete submissions, duplicate referrals and pre-issue review to the same delivery lineage. |\n| product_classification_scope | Application of public water-supply regulation to a new residential service case, within CPC 3.0 subclass 91123. |\n| recursive_input_rule | For an authorized reviewer, shared GIS or ICT provider, take the in-scope supporting supply once through the underlying inventory or a matched supplier service boundary. An intermediate case file or duplicated departmental register remains part of the same service. |\n| upstream_dataset_requirement | Link attributable energy, purchased hosting or communications, business travel, paper and consumables, infrastructure manufacture and maintenance, and waste handling to profiles that match technology, location, time and stage coverage. |\n| disclosure | State water-only eligibility, observed first-issue event, case lineages and exclusions, decision role of existing data, distinct site and supplier scopes, shared resource and asset shares, and any conditional travel or paper route that was actually used. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| authority_gate | eligible case | Include intake, case identity and completeness checks, service area and main eligibility, domestic demand and capacity checks, ordinary standard conditions, clarification, correction, signing and first release. Stages include necessary authority staff work and attributable resources. Initial decision preparation excludes applicant pre-lodgement and unrelated pre-application advice. | spu-development-2019, spu-wac-2018 |\n| water_split | joint certificate and referrals | Where a competent department bundles water, drainage, wastewater or building work, require evidence of a separately identifiable potable-water decision, distinct stages and a causal resource split for common work before applicability. Do not infer a separate product from a heading, ratio of pages, fee or the 2018 example. Include the water authority’s receipt and first release across the referral handoff. Exclude distinct work by the building and fire authorities. | spu-development-2019, spu-wtr440-2026, spu-wac-portal, eu-pef-2021 |\n| excluded_physical | water-system activity | Existing main, pressure, hydrant and demand records remain administrative inputs to the decision. Include use and case-specific verification of those records, plus ordinary duty travel if proved. Exclude separate fire-flow tests or capacity engineering projects, upgrades, meter and connection installation, extraction, treatment, pumping, use and later water operation. Stop at the first authorized release. Exclude appeal, changes reopening the project, long-term archiving and service orders after issue. | unsd-cpc3-2025, spu-development-2019, spu-wac-2018 |\n| resource_gate | support across case stages | Cover case-specific desktop and hydraulic-record retrieval, workflow and GIS systems, communications and record delivery, office resources, utilities, conditional paper and material evidence handling, and attributable business travel. Attribute only incremental contracted work or physically apportioned agency/provider resources within the case window. Separate in-scope operational asset use and relevant capital stages from ongoing utility operations or supplier inventories already embedded. | spu-development-2019, spu-ghg-2022, eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 273
+              line: 8
+              column: 1
+            end:
+              offset: 355
+              line: 8
+              column: 83
+          text: "# Public certification of residential potable-water availability on existing mains"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7043
+              line: 59
+              column: 1
+            end:
+              offset: 7064
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39401"
+      family: "allocation"
+      span:
+        start:
+          offset: 39401
+          line: 583
+          column: 1
+        end:
+          offset: 41865
+          line: 591
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_shared | case operations and co-delivery | Assign direct measurements to eligible actions and stage lineage first. From each well-defined shared period pool remove directly assigned quantities, divide the remaining quantity by physical driver totals across all beneficiaries and apply the eligible share. Document each split or exclusion for concurrent drainage, wastewater, building, fire or construction decisions and other work. Where a material shared quantity cannot be separated, the combined case or pool is unavailable for this narrow unit. | spu-wtr440-2026, eu-pef-2021 |\n| lifecycle_shares | shared assets and purchased platforms | Use a consistent physical lifetime driver by asset and phase and multiply relevant per-asset manufacture, replacement, maintenance and retirement inventories by the eligible share. Match device-hours for workstation or assigned equipment, comparable capacity-time for hosting, and occupied or assigned zone area-time for office space. Document service dates, replacement, shared use, attributable reserve/idle capacity and expected remaining life. Reconcile period case / other uses / assigned idle to total covered use and reconcile the full lifetime ledger including past, study and forecast use. Remove embedded capital and operating stages supplied elsewhere before adding separate quantities. For discarded laptops, apply the existing device-hour share to the matched treatment quantity on the receiving process basis and include treatment only where the acquisition or asset profile excludes it. A count recorded for stock reconciliation does not create an additional treatment burden. | eu-pef-2021, itu-l1410-2024 |\n| nonoutput_work | declined, incomplete and carried cases | Keep negative, existing-only, contract, still-open, canceled, repeated and inseparable combined case work visible in the receipt and resource ledger. Link and include pre-issue work and corrections of the same case that later delivers the eligible outcome. Do not charge directly traceable work of another outcome to a positive case. Allocate genuinely shared administration across all beneficiaries, track carry-in and carry-out explicitly, and reconcile unassigned residuals. Preserve one output even if internally rerouted or reissued for unchanged scope. | spu-development-2019, spu-wtr440-2026, eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 273
+              line: 8
+              column: 1
+            end:
+              offset: 355
+              line: 8
+              column: 83
+          text: "# Public certification of residential potable-water availability on existing mains"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39401
+              line: 583
+              column: 1
+            end:
+              offset: 39441
+              line: 583
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_56413"
+      family: "validation"
+      span:
+        start:
+          offset: 56413
+          line: 625
+          column: 1
+        end:
+          offset: 58574
+          line: 634
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_first_issue | reference product | Reject a dataset unless there is evidence of competent authority and an eligible first released standard approval for new residential domestic service on existing mains without a system change. Reject a generic request, an unissued favorable recommendation, unchanged existing-service or no-service approval, expired reissue, contract or refusal. Reject a mixed case without separately traceable water decision and resource shares. | spu-development-2019, spu-wac-2018, spu-wtr440-2026 |\n| valid_case_count | case and normalization | Require nonzero reconciled N from deduplicated first issues and matching activity records across periods. Reject page, dwelling, parcel, fee, contracted volume or case activity as a substitute count. Reject the same authority case in two cohorts and cases without traceable linkage to the issue event. | spu-development-2019, spu-wac-2018, eu-pef-2021 |\n| valid_scope_and_shares | inventory and allocations | Reject material unassigned quantities, time/asset scope gaps and duplicated authority-supplier burdens. Require same-scope shared and lifetime denominators, tracked negative/outside/carryover uses, embedded stage reconciliation and disclosed unknowns and positive absence evidence. Do not include residential consumption, mains operations or independent construction in this administrative product. | spu-ghg-2022, eu-pef-2021, itu-l1410-2024 |\n| valid_laptop_retirement | Discarded office laptops | Require a reconciled retirement ledger that separates units actually sent for treatment from reuse or other transfers, plus evidence of the receiving route and reference unit. Accept count only for a matching per-device treatment. For mass-based treatment, require matched net kg supported by a receipt or by a configuration-specific mass and supported route for a documented prospective scenario. Reject duplicate treatment across count, mass, acquisition, asset or supplier profiles. Report an unsupported route or quantity as an unresolved gap. | eu-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 273
+              line: 8
+              column: 1
+            end:
+              offset: 355
+              line: 8
+              column: 83
+          text: "# Public certification of residential potable-water availability on existing mains"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 56413
+              line: 625
+              column: 1
+            end:
+              offset: 56435
+              line: 625
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "authority_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7043"
+      source_span:
+        start:
+          offset: 8556
+          line: 74
+          column: 1
+        end:
+          offset: 9014
+          line: 74
+          column: 459
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "water_split"
+      identity_kind: "explicit"
+      unit_id: "normative_7043"
+      source_span:
+        start:
+          offset: 9015
+          line: 75
+          column: 1
+        end:
+          offset: 9604
+          line: 75
+          column: 590
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "excluded_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_7043"
+      source_span:
+        start:
+          offset: 9605
+          line: 76
+          column: 1
+        end:
+          offset: 10213
+          line: 76
+          column: 609
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "resource_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7043"
+      source_span:
+        start:
+          offset: 10214
+          line: 77
+          column: 1
+        end:
+          offset: 10824
+          line: 77
+          column: 611
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_39401"
+      source_span:
+        start:
+          offset: 39514
+          line: 587
+          column: 1
+        end:
+          offset: 40104
+          line: 587
+          column: 591
+    - pointer: "/allocation_rules/1"
+      rule_id: "lifecycle_shares"
+      identity_kind: "explicit"
+      unit_id: "normative_39401"
+      source_span:
+        start:
+          offset: 40105
+          line: 588
+          column: 1
+        end:
+          offset: 41189
+          line: 588
+          column: 1085
+    - pointer: "/allocation_rules/2"
+      rule_id: "nonoutput_work"
+      identity_kind: "explicit"
+      unit_id: "normative_39401"
+      source_span:
+        start:
+          offset: 41190
+          line: 589
+          column: 1
+        end:
+          offset: 41863
+          line: 589
+          column: 674
+    - pointer: "/validation_rules/0"
+      rule_id: "valid_first_issue"
+      identity_kind: "explicit"
+      unit_id: "normative_56413"
+      source_span:
+        start:
+          offset: 56508
+          line: 629
+          column: 1
+        end:
+          offset: 57037
+          line: 629
+          column: 530
+    - pointer: "/validation_rules/1"
+      rule_id: "valid_case_count"
+      identity_kind: "explicit"
+      unit_id: "normative_56413"
+      source_span:
+        start:
+          offset: 57038
+          line: 630
+          column: 1
+        end:
+          offset: 57437
+          line: 630
+          column: 400
+    - pointer: "/validation_rules/2"
+      rule_id: "valid_scope_and_shares"
+      identity_kind: "explicit"
+      unit_id: "normative_56413"
+      source_span:
+        start:
+          offset: 57438
+          line: 631
+          column: 1
+        end:
+          offset: 57937
+          line: 631
+          column: 500
+    - pointer: "/validation_rules/3"
+      rule_id: "valid_laptop_retirement"
+      identity_kind: "explicit"
+      unit_id: "normative_56413"
+      source_span:
+        start:
+          offset: 57938
+          line: 632
+          column: 1
+        end:
+          offset: 58572
+          line: 632
+          column: 635
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7043"
+      source_span:
+        start:
+          offset: 7043
+          line: 59
+          column: 1
+        end:
+          offset: 7064
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7043"
+      source_span:
+        start:
+          offset: 7092
+          line: 63
+          column: 1
+        end:
+          offset: 8483
+          line: 70
+          column: 272
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39401"
+      source_span:
+        start:
+          offset: 39401
+          line: 583
+          column: 1
+        end:
+          offset: 39441
+          line: 583
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_56413"
+      source_span:
+        start:
+          offset: 56413
+          line: 625
+          column: 1
+        end:
+          offset: 56435
+          line: 625
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0eef2cf61fa23bf2e5c1ef68f7a0cd19c61bd7ae331a62ca37ed0e03f61d0fbb"
+  generated_content_sha256: "sha256:435681e3fded0d9a1bee0572f975e793bf24c2255de414e86ea5efc237d263e8"

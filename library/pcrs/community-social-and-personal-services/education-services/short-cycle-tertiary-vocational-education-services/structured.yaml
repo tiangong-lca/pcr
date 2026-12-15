@@ -1,10 +1,1323 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "92512"
-  title: "Short-cycle tertiary vocational education services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.education-services.short-cycle-tertiary-vocational-education-services"
+  classification_refs: "CPC 3.0 92512, narrower full Edinburgh College Technical Theatre and Production Arts HND, SCQF 8 and ISCED 5"
+  covered_products: "Complete two-year full-time vocational HND with technical instruction, applied stage work, curricular placement and integrated assessment"
+  excluded_products: "Early exit or standalone HNC, top-up-only HND, BA, independent exam, cultural instruction, performance services, commercial technical work and venue hire"
+  representative_product: "A complete supplied Technical Theatre and Production Arts HND pathway for one distinct learner"
+  production_route: "College studios and workshops, supervised technical roles in productions and industry placement, practical and portfolio assessment"
+  market_state: "Delivered short-cycle vocational tertiary education"
+functional_unit:
+  what: "Full Edinburgh College Technical Theatre and Production Arts HND teaching and assessment, including required studio, production and industry practice"
+  how_much: "One complete pathway supplied to a distinct eligible learner"
+  how_well: "Verify actual participation in the approved two-year provision, required technical crew and workshop practice, supervised curricular placement, and the applicable practical or portfolio assessment. Document authorized alternatives and keep grades and awards separate."
+  how_long_or_cycle: "One complete actual two-year cohort cycle with attributable preparation, technical and industry work, documented breaks and linked assessment or programme closure"
+  reference_flow_link: "delivered_technical_theatre_hnd"
+system_boundary:
+  rules:
+    - rule_id: bound_curriculum
+      applies_to: "Classroom teaching, workshops and integrated assessment"
+      rule: "Include actual taught design, approved practical sessions, accessible equipment and assigned roles, required individual evidence and feedback, industry learning and practical or portfolio assessment. Exclude standalone exam provision, independently bought student tuition, personal work unrelated to learning and awarded credentials as separate outputs. Record access arrangements at actual delivery and use."
+      source_ids:
+        - edinburgh-technical-arts-hnd
+        - edinburgh-class-2026
+    - rule_id: bound_technical_venues
+      applies_to: "Rehearsal, production, live run and strike"
+      rule: "Include documented event preparation, scenic fabrication, fit-up, rehearsal, in-show technical work, shut-down or strike, and material returns that deliver the declared educational work. Identify stage and room boundaries, actual tools, task names and responsibilities. Include public production only for verified education-attributable or physically allocated contributions and document distinct artists, venue operators and audiences. Attendance or ticket service is not participation in this HND."
+      source_ids:
+        - edinburgh-technical-arts-hnd
+        - edinburgh-pass-dance-festival
+        - edinburgh-pass-venue
+    - rule_id: bound_industry_placement
+      applies_to: "Actual industry training and supervised technical work"
+      rule: "Match a named approved host, actual supervised task, accessible support and learner participation to the cohort. Separate independently paid duties, host ordinary operation, unrelated performances and equipment hire provided to others. A historical placement or an industry relationship does not establish any specific cohort trip, job or host inventory. Include attributable arranged travel and carriage only where actual routes and beneficiaries are evidenced."
+      source_ids:
+        - edinburgh-technical-arts-hnd
+    - rule_id: bound_scenic_custody
+      applies_to: "Sets, props and technical equipment across shows"
+      rule: "Verify physical goods, acquired or borrowed ownership, measured quantity and whether an item stays as reusable training stock, is returned, transferred, externally sold or disposed. Temporally extend the attributable part of a material life when a documented reuse or hire continues outside the cohort. Keep procurement, material use and waste handling scopes separate from performances and digital release."
+      source_ids:
+        - edinburgh-technical-arts-hnd
+        - edinburgh-pass-venue
+        - theatre-green-book-v2
+boundary_abstraction:
+  declared_starting_condition: "The provider has a named HND cohort whose verified full Year 1 and Year 2 teaching, workshops and assessment include recorded assignments and curricular placements."
+  starting_condition_role: "Trace attributable planning, technical training, sets and props, practical production and supervision, actual industry work, assessment and training-related load-out or custody handover. Distinguish each operational stage, site and responsible operator."
+  product_classification_scope: "The full Edinburgh College occupational HND in technical theatre and production, SCQF 8 and ISCED 5, with actual curricular backstage roles. Similar titles or common production venues do not establish identical provision."
+  recursive_input_rule: "Inventory physical site, venue hire, training, hired technical equipment, material supply, freight and waste handling only once. Review supplier coverage of electricity, labour-support resources, transport, equipment manufacture, maintenance and end-of-life before decomposing any bought service."
+  upstream_dataset_requirement: "Use locally and temporally appropriate metered electricity and other evidenced utilities. Match sound and lighting equipment types, hire custody and allocation period, wood, fabric or paint actual grade, and material routing to real foreground records."
+  disclosure: "Identify the applicable HND edition, participating cohort and status, technical venues and event attribution, measured resources and retained items, actual placement, verified market output and unresolved lifetimes or consumption."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Complete delivered Edinburgh College Technical Theatre and Production Arts HND pathway"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Institution and actual venues"
+    - "identified HND edition and entrant route"
+    - "cohort cycle and scheduled and delivered roles"
+    - "practice and placement evidence"
+    - "actual technical and final assessment coverage"
+    - "stock and production disposition"
+    - "verified shared audience-facing work"
+    - "site and metering boundaries"
+    - "full-life allocation scope"
+    - "gaps and uncertainty"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_complete_technical_hnd
+    applies_to: "Distinct full HND pathways"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count D once per learner with documented actual participation in both years of required education including practical instruction, adopted graded or non-graded production activity, curricular placement and required practical or portfolio assessment. Accept a documented equivalent mode or makeup only within the full declared school pathway and with matched real delivery. Award, exam result, enrolment, job offer or theatre ticket counts are distinct records."
+  - id: record_distinct_roles
+    applies_to: "Crew activity, sessions and technical runtime"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "min"
+    rule: "Distinguish the actual teaching, fabrication, design, focus or sound checks, rehearsal, public event, strike and storage, and host or assessment work. Record actual role and duration against shared task keys. If two courses share the same lighting or sound cue, count one physical event while recording actual participant role and time once per learner. Separate staff, other users, idle and booked-but-unused return times where material."
+  - id: measure_material_and_power
+    applies_to: "Material stage integrity and separately observed electricity"
+    required_property_ref:
+      name: "Mass and energy"
+      uuid: ""
+    required_unit: "kg and kWh"
+    rule: "Record build, prop and consumable quantities by actual physical form and stage. Convert lengths, sheets or units only with tested product dimensions and mass or supplier specification matched to order. Use meter kWh or integrate actual equipment duty over exclusive intervals. Treat standby and active demand separately and avoid counting a submetered stage or workshop load again in a main meter."
+process_map:
+  - id: hnd_instruction
+    name: "HND teaching, practical and portfolio assessment"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Trace complete closed-cohort delivery of approved practical and theoretical work."
+    quantitative_reference: "1 item"
+  - id: scenic_and_props
+    name: "Scenic workshop and prop use and custody"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Trace stock, fabrication or modification, checks, post-show strike, returns, transfer and waste."
+    quantitative_reference: "Per reference flow"
+  - id: technical_production
+    name: "Sound, lighting and stage technical operations"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Record actual practice and technical provision by event, crew and measured end use."
+    quantitative_reference: "Per reference flow"
+  - id: industry_practice
+    name: "Supervised placement and external-venue technical learning"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Record the verified host contribution, tasks, paid and curricular activity and independently procured services."
+    quantitative_reference: "Per reference flow"
+  - id: studio_utilities
+    name: "Studio, workshop and theatre shared services"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Allocate nonduplicated building services and utilities by period and physical use."
+    quantitative_reference: "Per reference flow"
+  - id: production_asset_life
+    name: "Technical and reusable scenic asset phases"
+    inclusion: "conditional"
+    inclusion_condition: "Use verified materially relevant durable assets and phase records under the declared capital boundary."
+    role: "Track owned, rented or shared items over all users and useful-life stages."
+    quantitative_reference: "Per reference flow"
+process_inventory:
+  - id: hnd_instruction
+    label: "HND teaching, practical and portfolio assessment"
+    inputs:
+      product:
+        - row_id: hnd_technical_print_paper
+          role: "Uncoated copy paper for technical assignments"
+          name: "Copy paper"
+          flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
+          property_unit: "Mass / kg"
+          description: "Use actual print, drawing or portfolio evidence where a paper version is prepared. Separate paper stock used for public tickets or other courses. Apply the linked identity only to confirmed uncoated copy paper in kg at the paper plant boundary. Document the actual paper grade and include delivery separately when it is outside the supply dataset. Track any other material print substrate separately."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_pathway
+              source_ids:
+                - edinburgh-technical-arts-hnd
+            ranges: []
+        - row_id: hnd_editing_device_electricity
+          role: "Grid electricity for metered programme editing workstations"
+          name: "Grid electricity for metered programme editing workstations"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute the recorded device duty for actual technical design, editing and assessed submissions and any measured idle. Remove these previously attributed readings from common-meter inventories."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_pathway
+              source_ids:
+                - edinburgh-technical-arts-hnd
+                - edinburgh-pass-venue
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0.035"
+                upper: "0.5"
+                unit: "kWh/device-hour"
+                basis: "one measured active wall-powered hour of one technical coursework desktop editing terminal and its integral or single external monitor during actual media or design assignment, using a provisional 35–500 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_technical_theatre_hnd
+          role: "Complete delivered Edinburgh College Technical Theatre and Production Arts HND pathway"
+          name: "Complete delivered Edinburgh College Technical Theatre and Production Arts HND pathway"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one distinct eligible learner after verified full two-year pathway, verified placement and participation in applicable assessment. Grades and qualification awards form separate records."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: collect_pathway
+              source_ids:
+                - scotland-hnd-isced5
+                - edinburgh-technical-arts-hnd
+                - edinburgh-class-2026
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: scenic_and_props
+    label: "Scenic workshop and prop use and custody"
+    inputs:
+      product:
+        - row_id: scenic_plywood_sheet
+          role: "Plywood sheet issued for a verified scenic workshop build"
+          name: "Plywood sheet issued for a verified scenic workshop build"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual grade, moisture if relevant, measured mass or actual sheet dimensions and density. Trace stock reused and returned separately. The production guide identifies plywood as a sector material without establishing use by this cohort."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_scenic_material
+              source_ids:
+                - edinburgh-technical-arts-hnd
+                - theatre-green-book-v2
+            ranges: []
+        - row_id: scenic_softwood_frame_stock
+          role: "Sawn softwood stock issued for a scenic frame"
+          name: "Sawn softwood stock issued for a scenic frame"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use verified procurement and actual net issue by grade and form. Match any offcuts, retained elements or loan stock once by material ID."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_scenic_material
+              source_ids:
+                - edinburgh-technical-arts-hnd
+                - theatre-green-book-v2
+            ranges: []
+        - row_id: scenic_paint_batch
+          role: "Scenic paint issued for an actual teaching build"
+          name: "Scenic paint issued for an actual teaching build"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Separate actual as-supplied paint by identified formulation and physical form. Use actual store issue and retained amount. Record residual material and any separately routed cleaning burden where evidenced."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_scenic_material
+              source_ids:
+                - edinburgh-technical-arts-hnd
+                - theatre-green-book-v2
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_plywood_offcut
+          role: "Separated discarded plywood offcut from scenery"
+          name: "Separated discarded plywood offcut from scenery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record weighed waste and actual route, distinguishing painted or treated material. Exclude reused set components and articles held in common stock."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_scenic_fate
+              source_ids:
+                - theatre-green-book-v2
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "measured offcut dry mass from verified eligible plywood stock divided by initial and newly issued same-grade and same-batch plywood dry mass available to the build, before subtracting retained and reused pieces. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: discarded_scenic_paint
+          role: "Discarded liquid scenic paint residue from an eligible build"
+          name: "Discarded liquid scenic paint residue from an eligible build"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record identified residual paint category, chemical form, mass and actual destination. Keep unused paint returned to store in inventory and verify any independently collected wastewater route."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_scenic_fate
+              source_ids:
+                - theatre-green-book-v2
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "dry solids of the identified discarded paint batch before waste mixing divided by same product paint solids available from measured opening and newly issued paint and additions attributable to the build. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      elementary:
+        []
+  - id: technical_production
+    label: "Sound, lighting and stage technical operations"
+    inputs:
+      product:
+        - row_id: stage_lighting_grid_energy
+          role: "Grid electricity for stage lighting circuits"
+          name: "Grid electricity for stage lighting circuits"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Observe actual task-linked circuits and events, including documented setup, rehearsal, public operation and standby where attributable. Use submetered draw or actual measured operating states; deduct separate readings from shared stage totals."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_stage
+              source_ids:
+                - edinburgh-technical-arts-hnd
+                - edinburgh-pass-dance-festival
+                - edinburgh-pass-venue
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "verified HND lighting energy from cue-linked setup, running and strike in the circuit divided by same-interval independent active lighting feeder kWh including other show roles and measured standby. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: stage_sound_grid_energy
+          role: "Grid electricity for stage sound equipment"
+          name: "Grid electricity for stage sound equipment"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use recorded audio check, rehearsal, mixing and live operating data with the actual sound equipment supply boundary. Keep communication, video, studio editing and building ventilation separate where metered."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_stage
+              source_ids:
+                - edinburgh-technical-arts-hnd
+                - edinburgh-pass-dance-festival
+                - edinburgh-pass-venue
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "actual rehearsal and production sound kWh assigned to HND technical use divided by independently measured all-user electricity on the sound circuit for the same operating, setup and standby period. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: industry_practice
+    label: "Supervised placement and external-venue technical learning"
+    inputs:
+      product:
+        - row_id: placement_technical_electricity
+          role: "Host grid electricity for a verified educational technical task"
+          name: "Host grid electricity for a verified educational technical task"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Count externally supervised work only with task-level or documented causal use evidence. Distinguish as-delivered training support from a paid duty or separate production. Confirm the actual venue's different energy boundary."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_placement
+              source_ids:
+                - edinburgh-technical-arts-hnd
+                - eu-pef-2021
+            ranges: []
+        - row_id: contracted_scenery_freight
+          role: "Contracted road carriage of documented scenic items for training"
+          name: "Contracted road carriage of documented scenic items for training"
+          flow_type: "product"
+          property_unit: "Transport service / tkm"
+          description: "Use actual carried mass, mode and routed legs including verifiable return allocation where contracted. Separate travel and transport for other productions and costs from independently hired venues. Use a separate compatible supplier basis if cargo mass-distance does not match."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_placement
+              source_ids:
+                - edinburgh-technical-arts-hnd
+                - theatre-green-book-v2
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: studio_utilities
+    label: "Studio, workshop and theatre shared services"
+    inputs:
+      product:
+        - row_id: shared_pass_venue_electricity
+          role: "Grid electricity for shared Granton theatre facilities"
+          name: "Grid electricity for shared Granton theatre facilities"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use actual electricity billed and metered residuals after removing separately traced equipment or provider electricity. Allocate common ventilation, shared lighting and measured load by service time and area or measured causal alternative."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_site
+              source_ids:
+                - edinburgh-pass-venue
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "the verified programme share of shared venue electricity after identifying independent stage and hire activities divided by the same-interval independently metered venue pool residual after separate lighting, sound and other direct meter scopes. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: shared_building_tap_water
+          role: "Potable tap water for Granton venue services"
+          name: "Potable tap water for Granton venue services"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include actual separately attributed venue water, including measured hygiene or relevant workspace duty. Establish actual end use and sewer or other destination. Separate public, hire and school use by their observed physical drivers."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_site
+              source_ids:
+                - edinburgh-pass-venue
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "observed programme tap-water uptake assigned from shared building supply divided by positive independently metered same-boundary potable delivery volume for the matched site and interval, after subtracting other independently supplied streams. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: venue_sanitary_wastewater
+          role: "Sanitary wastewater from attributable venue use to municipal sewer"
+          name: "Sanitary wastewater from attributable venue use to municipal sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Model only at verified actual outlet. Exclude separately collected workshop wastewater, evaporated water or other routed quantities. Reconcile measurable or evidenced balance."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_site
+              source_ids:
+                - edinburgh-pass-venue
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: production_asset_life
+    label: "Technical and reusable scenic asset phases"
+    inputs:
+      product:
+        - row_id: technical_lighting_control_desk
+          role: "Stage lighting control desk used by the HND"
+          name: "Stage lighting control desk used by the HND"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Verify actual installed or hired desk identity, inventory stages and use by programme and other venue roles. Allocate using equipment-relevant usage and avoid overlapping equipment and site service contributions."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_assets
+              source_ids:
+                - edinburgh-pass-venue
+                - edinburgh-technical-arts-hnd
+                - eu-pef-2021
+            ranges: []
+        - row_id: technical_sound_mixing_console
+          role: "Stage sound mixing desk used by the HND"
+          name: "Stage sound mixing desk used by the HND"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Match the distinct sound asset model and physically attributable use through all service users. Separate manufacture and eventual treatment from electricity and separately procured hire where covered."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_assets
+              source_ids:
+                - edinburgh-pass-venue
+                - edinburgh-technical-arts-hnd
+                - eu-pef-2021
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "desk-hour/desk-hour"
+                basis: "eligible technical programme sound-desk operating hours for the observed asset divided by positive full lifetime of documented operating hours of that same desk across teaching, rehearsals, hire and commercial productions. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+        - row_id: reused_scenery_frame
+          role: "Reusable scenery frame introduced to the teaching asset pool"
+          name: "Reusable scenery frame introduced to the teaching asset pool"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use the verified frame and physical composition as a separate asset only when actual retained reuse is confirmed. Assign its upstream material burden once and retain installation, preparatory teaching and use distinctions. Avoid adding production of an assembly on top of the already assigned construction input."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_assets
+              source_ids:
+                - theatre-green-book-v2
+                - edinburgh-technical-arts-hnd
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_stage_sound_desk
+          role: "Discarded stage sound mixing desk"
+          name: "Discarded stage sound mixing desk"
+          flow_type: "waste"
+          property_unit: "Number of items / Item(s)"
+          description: "Reconcile the identified discarded console and its device cohort with the actual e-waste receiver. Record further use or transfer as a custody change. Use the count on this card only with a verified treatment inventory referenced per compatible device. If the receiving process is referenced in kg, retain the physical count for custody and use the separately evidenced net received mass of the matching device or reconciled cohort for the treatment calculation. Obtain scale or receiver records with tare deducted, separating removed accessories where treated separately. For a documented prospective scenario, use a matching model and configuration specification with the same included components and treatment boundary. Keep quantity or treatment route unresolved if either lacks evidence. Allocate the matched treatment burden once using the existing full-life physical driver and add separate treatment only if it is outside the acquisition, hire or asset profile."
+          amount:
+            expression: "Attributable physical quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: collect_assets
+              source_ids:
+                - edinburgh-pass-venue
+                - theatre-green-book-v2
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: partition_technical_events
+    applies_to: "Shared crew, stage tasks and learners"
+    rule: "Identify task purpose and actual provider before allocation. Assign directly traced studio work, material issue, supervision and stage cues to the appropriate service. Keep one physical lighting or sound event across all learner and artistic groups and assign individual participation separately. Document all production roles, accessible technical assignments, supporting departments and host operators. Allocate residual shared tasks only on a causal physical basis matched to actual contribution or supported capacity."
+    source_ids:
+      - edinburgh-technical-arts-hnd
+      - edinburgh-pass-dance-festival
+      - eu-pef-2021
+  - rule_id: partition_stage_and_market
+    applies_to: "Training practice, public production and independently sold service"
+    rule: "Separate stand-alone rental, performing work, host employment and other externally supplied work orders. Only record a joint market output when the actual run or delivered technical service, the supplying party and contractual acceptance, transaction or venue handover are verified. Keep the output quantity on its own actual show or service basis. Where unavoidable shared events remain, split measured setup, rehearsal, performance, close and standby by metered equipment duty, specific stock, circuit runtime or a documented served zone basis appropriate to that exchange. Reconcile every partner and audience-serving use. A public presentation alone does not prove a sale. Material unsplit burdens block a complete education inventory."
+    source_ids:
+      - edinburgh-pass-venue
+      - edinburgh-pass-dance-festival
+      - theatre-green-book-v2
+      - eu-pef-2021
+  - rule_id: allocate_scene_returns
+    applies_to: "Sets, scenic stock, held props and waste"
+    rule: "Specify the physical material source and route of each set, prop and panel after strike. Separate return, continued reuse, storage for another event, actual external supply and documented waste. Trace acquisition and manufacture as one burden over actual and defensible forecast uses when the long-lived item is retained. Keep original cohort-only fabrication or practice consumables separately. Do not treat lending or return as new production or automatically award substitution credits."
+    source_ids:
+      - edinburgh-technical-arts-hnd
+      - theatre-green-book-v2
+      - eu-pef-2021
+  - rule_id: allocate_common_room_loads
+    applies_to: "Common venue utilities and reserve time"
+    rule: "Deduct all directly assigned meter children from matched parent totals before allocation. Use actual served area-time for shared room ventilation or heat, documented electric load state for technical supply and end-use or applicable occupancy for water. Separate campus and external actual supply and include all production partners, hire users, actors, technicians, class groups, applicable seat-area uses and justified blank or idle periods. Report common standby once and residual unallocated load independently."
+    source_ids:
+      - edinburgh-pass-venue
+      - theatre-green-book-v2
+      - eu-pef-2021
+  - rule_id: allocate_complete_use_life
+    applies_to: "Owned and hired technical and venue assets"
+    rule: "Screen material capital under the declared study method, then match assigned shares to the complete useful life of verified workshop, lighting, sound, IT or scenic and room assets. Include historical and appropriately documented future work by all operators, distinct training and commercial shows, hires, idle or reserve and continued uses. Record actual or supported lifetime, supplier coverage, maintenance, replacements and final treatment. Apply the same lifetime scope to direct and shared use. Separate the useful life from the ownership or rental period and avoid double counting with capital already covered by an actual service profile."
+    source_ids:
+      - edinburgh-pass-venue
+      - theatre-green-book-v2
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: collect_pathway
+      process_id: "hnd_instruction"
+      flow_role: "One eligible full pathway and associated desk or print load"
+      record_type: "Course and actual stage log, approved assessments and participant, studio and device records"
+      raw_fields: "pseudonymous learner key, HND edition and delivery route, Year 1 and 2 activities, role, attendance and duration, availability evidence, portfolio or practical assessment, allowed adjustments and deferred work, actual printed or editing duty"
+      collection_method: "Join actual learning, crew and placement duties and assessed delivery to each learner. Reconcile transfers, interruptions, re-entries and effective delivery. Record assigned physical resource by actual task and site or trace shared resources to meter pool."
+      unit: "item, min, kWh and kg"
+      frequency: "Every role, participation and closure event, with volume use by period"
+      temporal_coverage: "Full Year 1 and Year 2 cycle and linked prep and closure"
+      site_scope: "Granton and verified associated teaching, host and assessment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Approved offer, actual role/time and assessed delivery or observed use, pseudonymous reconciliation"
+    - protocol_id: collect_scenic_material
+      process_id: "scenic_and_props"
+      flow_role: "Scenic build and prop stock use"
+      record_type: "Project, material, supply, workshop stores and checkout records"
+      raw_fields: "asset or material batch, origin and grade, purchaser, actual size, moisture or density as needed, measured stock in and out, re-used input, cutting or assembly loss, date and actual task"
+      collection_method: "Trace actual scenic and prop activities using a material bill and store issue. Observe physical quantity and actual component or liquid grade, identify shared use and keep batch link through return or transfer."
+      unit: "kg and Item(s)"
+      frequency: "Per issue, construction task, stage and stock reconciliation"
+      temporal_coverage: "Actual prep, fabrication, production and end-of-activity periods"
+      site_scope: "Actual workshop, studio, supplied prop store and venue"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Measured inputs, material type, receiving records and contemporaneous event evidence"
+    - protocol_id: collect_scenic_fate
+      process_id: "scenic_and_props"
+      flow_role: "Retained stock, actual release and scenic residues"
+      record_type: "Strike, return and storage register, stock balance, transfer or waste receipts"
+      raw_fields: "material and item, original batch, structural condition, actual weight and units, identified reused or hired return, retained stock, delivered product, observed waste receiver, actual treatment and reporting date"
+      collection_method: "Verify each physical disposition, monitor material balance and trace staff or external responsibility. Record components by compatible properties and contamination or liquid/waste classification. No assumed routes for temporary set storage or later uses."
+      unit: "kg and Item(s)"
+      frequency: "Per return, transfer, store close, disposal or released job"
+      temporal_coverage: "Workshop and use through strike or corroborated related next stage"
+      site_scope: "Whichever actual institution, supplier, venue and end receiver handled the item"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Inventory and drop-off receipts or asset custodian records"
+    - protocol_id: collect_stage
+      process_id: "technical_production"
+      flow_role: "Stage demand, activity modes and educational or market roles"
+      record_type: "Production call sheet, task and venue logs, end-use or circuit meter and contracted job evidence"
+      raw_fields: "event and role, actor, course or hirer, actual dates, supervised work and room, rehearsal, work call, in-show, pre/post and inactive states, matched equipment power and duty, independent commercial release and supplied units"
+      collection_method: "Link cue and equipment logs to timed activity and actual users. Use actual operating power and time only when same-scope submeter data fail. Verify market or contracted output separately and reconcile the full electricity boundary with main meter."
+      unit: "min, kWh and actual native supplied event quantity"
+      frequency: "Per activity and relevant measurement interval"
+      temporal_coverage: "Actual setup, check, live operation and strike through asset return"
+      site_scope: "Actual studio, stage or external production and appropriate panel under measurement"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Event role evidence, reproducible metering, separately defined venue and operation scopes"
+    - protocol_id: collect_placement
+      process_id: "industry_practice"
+      flow_role: "Curricular host activity and any actual external delivery"
+      record_type: "Formal placement evidence, supervisor log, contracted scopes, stage records and freight consignment"
+      raw_fields: "cohort and learner, host and actual task, supervised time and resource identity, accessible alternative arrangements, release by owner, circumstances for paid work, actual legs and carried mass, service lines and owned or hired stages"
+      collection_method: "Match placement task and actual attendance to curriculum. Subdivide independent paid work and identify overlapping shared support, supplier use and venue hire. Include actual cargo mass-distance or documented native basis as appropriate."
+      unit: "min, kg, kWh and tkm on appropriate basis"
+      frequency: "Per host event, practical work period and shipment"
+      temporal_coverage: "Actual placement involvement and attributable support until closure"
+      site_scope: "Each verified placement host, relevant studio, independent supplier and route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Placement agreement, verified attendance and distinct utility and service records"
+    - protocol_id: collect_site
+      process_id: "studio_utilities"
+      flow_role: "Venue utilities, independent hire and residual load"
+      record_type: "Meter tree, facility schedules and contract, tenant end use and disposal data"
+      raw_fields: "site, dates, meter and submeter scope, actual bill and load quantities, room area and served conditioning, actual duty, active and reserve, qualifying usage and other beneficiaries, treatment and non-sewer routes"
+      collection_method: "Reconcile measured parent and child meters and rental profiles to actual served zones and operators, use matched operating and idle states, and classify water inputs and actual release destinations. Delete overlaps before matching the allocation drivers."
+      unit: "kWh, m3 and area-time"
+      frequency: "Per operational and utility interval"
+      temporal_coverage: "Observed programme-related setup, activity, shutdown and supported idle"
+      site_scope: "Each venue and its conditional common facility and service points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Bounded site operation, compatible meter topologies and bills or supplier evidence"
+    - protocol_id: collect_assets
+      process_id: "production_asset_life"
+      flow_role: "Verified equipment and scenic component lifetime exchanges"
+      record_type: "Asset and storage records, ownership or hire, usage and retirement data"
+      raw_fields: "asset and phase, documented age, actual provisions and ownership, time and use by all roles, manufacture and repair profile, replacements and available or inactive periods, possible transfer and care or end-of-life. For a retired sound desk, record its device or cohort ID, model, configuration, count, custody or disposal fate, receiver, treatment unit and stage coverage. For a mass-native receiving process, retain matching net received kg, tare and separately treated accessories. Retain the exact equipment specification and covered components when used for a documented prospective treatment scenario."
+      collection_method: "Determine full-life physical driver and documented phase effects. Link usage and justified future allocation to owned, hired or retained equipment, building components or props. Prevent overlap from procured services or reused build material. Reconcile discarded counts against reused or transferred units. Use per-device treatment only where the receiver inventory has a verified matching device basis. Otherwise use evidenced kg of the matching received device or cohort. Verify the route, use the same full-life allocation driver for applicable treatment, and exclude stages already covered by the asset, acquisition or hire profile. Record quantity or receiving-route gaps as unresolved."
+      unit: "Item(s), kg, equipment-hours or area-time"
+      frequency: "Per asset change, actual period and inventory closure"
+      temporal_coverage: "All actual elapsed and justified projected remaining useful life"
+      site_scope: "Actual owned, hired and borrowed workshop, stage and facility components"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset registry, technical scope, consumption reconciliation, verified custody and receiving route, matched treatment unit and net quantity, and life-stage coverage"
+  calculation_rules:
+    - id: derive_hnd_delivery_count
+      applies_to: "Verified cohort and reference count D"
+      rule: "Reconcile applications, actual full-pathway entrants, starts, actual Year 1 and Year 2 provision, dropouts, HNC early exits, role changes, placements and actual curricular assessment records as different states. Count one distinct eligible learner for whom the whole required pathway was supplied and documented actual participation took place. Link authorized alternate role, transfer or progression evidence into the same complete delivery once and only when the chosen route and associated resource boundaries remain complete. Leave pathway result and awards separate."
+      inputs:
+        - "Complete linked pathway"
+        - "actual participation"
+        - "observed placement and appropriate assessment records"
+      output: "Verified distinct full delivered HND pathways D in item"
+      source_ids:
+        - scotland-hnd-isced5
+        - edinburgh-technical-arts-hnd
+        - edinburgh-class-2026
+    - id: close_scenic_balance
+      applies_to: "Material acquisition, set custody and residual fate"
+      rule: "Reconcile opening stock and documented receipts with closing stock, net physical issue and externally transferred quantities. Reconcile issue and returned, reused, retired or waste mass per comparable component form. Use measured or supplier-specific conversion from verified sizes to mass where needed. For a retained staged asset transfer attach documented production stages and lifespan with matching composition and condition. Do not count a material on both return and disposal lines. Track actual residue separately by verified source and receiver."
+      inputs:
+        - "Store and project records"
+        - "actual mass or verified conversion"
+        - "and custody or recipient records"
+      output: "Physical stocks, supplied materials and reported waste per matched component and role"
+      source_ids:
+        - edinburgh-technical-arts-hnd
+        - theatre-green-book-v2
+    - id: reconcile_stage_power_and_load
+      applies_to: "Matched stage, meter and event energy"
+      rule: "For each separately evidenced end use use measured delivered kWh or calculate kWh using observed power in kW times matching active or standby hours, without reusing the same interval or nameplate as measured duty. Subtract documented end-use loads from the applicable common meter. Allocate physically compatible residual and relevant output duties by their driver fraction over all beneficiaries and supported idle uses. Retain operating states and separate panel, room or provider terms."
+      inputs:
+        - "Matched energy"
+        - "circuit state"
+        - events
+        - agencies
+        - "directly assigned quantities and full drivers"
+      output: "Assigned and reconciled energy per phase, equipment boundary and service"
+      source_ids:
+        - edinburgh-pass-dance-festival
+        - edinburgh-pass-venue
+        - eu-pef-2021
+    - id: allocate_hire_and_phase_life
+      applies_to: "Independent service and complete asset use"
+      rule: "Verify any commercially supplied show or technical service by actual acceptance or contract boundary and maintain its measured scope separate from D. For an included scenario, take each non-overlapping capital phase quantity times the documented share of complete use-life device duty, relevant structure area-time or verified reuse cycles. Treat earlier and future stages, independent rentals and client scenarios separately and match the remaining shared period, full capital use and total holdings. For procured road freight multiply actual tonnes by actual attributable kilometres for each matched leg when using tkm."
+      inputs:
+        - "Observed independent output and physical turnover"
+        - "full-life driver and phase scope"
+        - "actual service legs"
+      output: "Physically attributed full-life exchanges, separate market evidence and compatible transport units"
+      source_ids:
+        - edinburgh-pass-venue
+        - theatre-green-book-v2
+        - eu-pef-2021
+    - id: normalize_technical_hnd
+      applies_to: "Allocated complete cohort and D"
+      rule: "Sum physically compatible eligible quantities across the matching full programme boundary, including attributable preparation, concluded and cancelled tasks, practice, closed periods, withdrawal or partial delivery, documented linked placement and rework. Divide each total by the same verified positive whole D. Where any material part of actual venue use, placement or role boundary is missing, disclose the partial coverage, and do not infer missing inventory or an independent commercial count from delivered qualifications."
+      inputs:
+        - "Complete matched physical exchange inventory and validated cohort D"
+      output: "Physically attributable exchange per complete pathway"
+      source_ids:
+        - edinburgh-technical-arts-hnd
+        - edinburgh-class-2026
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: verify_course_and_crew
+      applies_to: "Actual HND route and stage participation"
+      requirement: "Check the actual edition and dates, scope of both years, role and venue, supervised placement and integrated practical or portfolio assessment. Use anonymized data for participants, distinguish required participation from assessment results and maintain the factual limit of qualification evidence."
+      evidence: "Authorized schedule, placements and completion or phase evidence and anonymized reconciliations"
+    - id: verify_technical_scope
+      applies_to: "Venue, production and measurements"
+      requirement: "Report actual meter and technical role coverage, assessed materials and time by duty, custody, asset phase and current method. Describe observed and modelled portions and incomplete segments, and keep actual zero use distinct from unknown material or technical operation."
+      evidence: "Dated event records, compatible meter logs, device or space scopes and sources"
+    - id: verify_common_use_and_fate
+      applies_to: "Asset, hire and market independence"
+      requirement: "Check shared duration and beneficiaries, actual useful-stage assignments and separately supplied performance or hire, document end-of-life routes and shared provision. Report sensitivity to significant physical alternatives. Present one accepted allocation once and independently show inventory coverage and estimates."
+      evidence: "Set and equipment ledger, signed venue or placement scope, actual delivery and treatment"
+validation_rules:
+  - rule_id: check_hnd_route
+    applies_to: "Education and market boundary"
+    rule: "Require Edinburgh College full Year 1–2 Technical Theatre and Production Arts HND, SCQF 8 and ISCED 5, with actual programme delivery, placement and assessment. Reject HNC-only, top-up, bachelor's level, independent assessment, recreational art instruction and commercially supplied stage production or venue hire substituted as the education product."
+    source_ids:
+      - unsd-cpc-92512
+      - scotland-hnd-isced5
+      - edinburgh-technical-arts-hnd
+  - rule_id: reject_ineligible_pathway_count
+    applies_to: "Denominator D and course pathway"
+    rule: "Reject missing, zero, negative, fractional or non-finite D, unresolved duplicate learners, missing required actual participation, incomplete linked placement or unknown assessment scope. Registered students, entry or exit awards, signed offers, performance dates and student or audience tickets cannot replace a verified full delivery."
+    source_ids:
+      - edinburgh-technical-arts-hnd
+      - edinburgh-class-2026
+  - rule_id: reject_incomplete_resource_scope
+    applies_to: "Stocks, physical assignments and roles"
+    rule: "Reject incompatible units or bases, nonpositive or non-finite divisors, shares outside zero to one, duplicated power charges or asset stages, unexplained inventory discrepancy, and unverifiable independent product claims or treatment. Where the relevant educational, commercial or venue-hire share is materially unclear, disclose the verified partial inventory and withhold the complete result."
+    source_ids:
+      - edinburgh-pass-venue
+      - theatre-green-book-v2
+      - eu-pef-2021
+  - rule_id: check_equivalent_hnd_delivery
+    applies_to: "Comparability of pathway and venue delivery"
+    rule: "Compare only complete and demonstrably equivalent HND occupation scope, actual taught and supervised practical delivery, placement and portfolio or practical assessments and matched stock, venue, asset and market activity boundaries. Identify stage configuration, site, energy and programme differences. Do not rank student or event performance from an environmental result."
+    source_ids:
+      - unsd-cpc-92512
+      - edinburgh-technical-arts-hnd
+      - edinburgh-pass-venue
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use the published inventory as a secondary input for one complete delivered Edinburgh College Technical Theatre and Production Arts HND pathway in a downstream education-service LCA."
+  allowed_use: "Reuse for the same two-year route with comparable technical teaching and assessment, cohort and venue operations, actual placement and host roles, and material and shared-asset boundaries. Document and adjust material differences without repeating included burdens."
+  excluded_use: "Exclude other HNDs, HNC-only or direct second-year entry, separately hired venues or supplied productions, stand-alone assessment, award outcomes and later education."
+  required_metadata: "Provider, exact route and entry edition, both years, participant attendance and scope, crew, venue, host and assessment roles, actual stock and products, equipment and utility scope and full lifetime attribution"
+  required_quality_disclosure: "Actual observation, uncertainty, missing sources or coverage, independently supplied event and inventory boundary, scope of estimated asset life and end use"
+  update_trigger: "Curriculum version or assessment change, new venue or host, technical and occupancy change, material life or supplier boundary change, or new counter-evidence on actual measured shares"
+data_sources:
+  - id: "unsd-cpc-92512"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), June 2025, PDF p. 503"
+    used_for: "Short-cycle tertiary vocational education and adjacent bachelor level"
+  - id: "scotland-hnd-isced5"
+    type: "official_guidance"
+    reference: "[Scottish Government, Scottish qualifications and UNESCO ISCED levels](https://www.gov.scot/publications/scottish-qualifications-unesco-isced-levels/), September 2015, SCQF levels 7–10 rows"
+    used_for: "HND SCQF 8 maps to ISCED 5, with HNC and bachelor rows distinct"
+  - id: "edinburgh-technical-arts-hnd"
+    type: "official_guidance"
+    reference: "[Edinburgh College, Technical Theatre HND CR1PLAYB26](https://www.edinburghcollege.ac.uk/courses/browse/technical-theatre-hnd-cr1playb26), August 2026 listing, Course overview, What you will learn, Placement, Assessment and Entry requirements"
+    used_for: "Named HND, two years and technical and placement assessment design, and distinct direct entry"
+  - id: "edinburgh-class-2026"
+    type: "official_guidance"
+    reference: "[Edinburgh College, Class of 2026](https://www.edinburghcollege.ac.uk/class-of-2026), HND Technical Theatre and Production Arts heading"
+    used_for: "Same named qualification occurrence, separate from individual full-pathway count and exact later edition"
+  - id: "edinburgh-pass-dance-festival"
+    type: "official_guidance"
+    reference: "[Edinburgh College, PASS Dance Festival with peers from across Scotland](https://www.edinburghcollege.ac.uk/news-and-events/news/pass-students-take-part-in-dance-festival-with-peers-from-across-scotland), 6 February 2024, actual shared dance performances at PASS and supervised technical duties"
+    used_for: "Departmental sound and lighting contribution across groups, not HND cohort or commercial figures"
+  - id: "edinburgh-pass-venue"
+    type: "official_guidance"
+    reference: "[Edinburgh College, Performing Arts Venue Hire](https://www.edinburghcollege.ac.uk/facilities-and-services/venue-hire/performing-arts-venue-hire), Granton PASS Theatre, facilities and hire description"
+    used_for: "Specific stage sound and lighting assets and separately supplied hire scope, without programme use quantities"
+  - id: "theatre-green-book-v2"
+    type: "official_guidance"
+    reference: "[Theatre Green Book, Sustainable Productions](https://theatregreenbook.com/wp-content/uploads/2024/03/TGB_v2_Productions.pdf), version 2, PDF pp. 7, 11–12"
+    used_for: "Planning of reuse, returns and scenic materials, recording and context for residuals without default case amounts"
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, PEF Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§4.4.3, 4.4.4 and 4.5, PDF pp. 54, 59 and 87"
+    used_for: "Transport, conditional capital relevance and physical allocation. No technical theatre coefficients."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:1fde896ef788d74eb3efe6b5e067ffcfca16c3453bef4ef8709e3f82c7899ff1"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6712"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6712
+          line: 59
+          column: 1
+        end:
+          offset: 10837
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The provider has a named HND cohort whose verified full Year 1 and Year 2 teaching, workshops and assessment include recorded assignments and curricular placements. |\n| starting_condition_role | Trace attributable planning, technical training, sets and props, practical production and supervision, actual industry work, assessment and training-related load-out or custody handover. Distinguish each operational stage, site and responsible operator. |\n| product_classification_scope | The full Edinburgh College occupational HND in technical theatre and production, SCQF 8 and ISCED 5, with actual curricular backstage roles. Similar titles or common production venues do not establish identical provision. |\n| recursive_input_rule | Inventory physical site, venue hire, training, hired technical equipment, material supply, freight and waste handling only once. Review supplier coverage of electricity, labour-support resources, transport, equipment manufacture, maintenance and end-of-life before decomposing any bought service. |\n| upstream_dataset_requirement | Use locally and temporally appropriate metered electricity and other evidenced utilities. Match sound and lighting equipment types, hire custody and allocation period, wood, fabric or paint actual grade, and material routing to real foreground records. |\n| disclosure | Identify the applicable HND edition, participating cohort and status, technical venues and event attribution, measured resources and retained items, actual placement, verified market output and unresolved lifetimes or consumption. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `bound_curriculum` | Classroom teaching, workshops and integrated assessment | Include actual taught design, approved practical sessions, accessible equipment and assigned roles, required individual evidence and feedback, industry learning and practical or portfolio assessment. Exclude standalone exam provision, independently bought student tuition, personal work unrelated to learning and awarded credentials as separate outputs. Record access arrangements at actual delivery and use. | `edinburgh-technical-arts-hnd`, `edinburgh-class-2026` |\n| `bound_technical_venues` | Rehearsal, production, live run and strike | Include documented event preparation, scenic fabrication, fit-up, rehearsal, in-show technical work, shut-down or strike, and material returns that deliver the declared educational work. Identify stage and room boundaries, actual tools, task names and responsibilities. Include public production only for verified education-attributable or physically allocated contributions and document distinct artists, venue operators and audiences. Attendance or ticket service is not participation in this HND. | `edinburgh-technical-arts-hnd`, `edinburgh-pass-dance-festival`, `edinburgh-pass-venue` |\n| `bound_industry_placement` | Actual industry training and supervised technical work | Match a named approved host, actual supervised task, accessible support and learner participation to the cohort. Separate independently paid duties, host ordinary operation, unrelated performances and equipment hire provided to others. A historical placement or an industry relationship does not establish any specific cohort trip, job or host inventory. Include attributable arranged travel and carriage only where actual routes and beneficiaries are evidenced. | `edinburgh-technical-arts-hnd` |\n| `bound_scenic_custody` | Sets, props and technical equipment across shows | Verify physical goods, acquired or borrowed ownership, measured quantity and whether an item stays as reusable training stock, is returned, transferred, externally sold or disposed. Temporally extend the attributable part of a material life when a documented reuse or hire continues outside the cohort. Keep procurement, material use and waste handling scopes separate from performances and digital release. | `edinburgh-technical-arts-hnd`, `edinburgh-pass-venue`, `theatre-green-book-v2` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 188
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 80
+          text: "# Edinburgh College two-year Technical Theatre and Production Arts HND delivery"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6712
+              line: 59
+              column: 1
+            end:
+              offset: 6733
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35058"
+      family: "allocation"
+      span:
+        start:
+          offset: 35058
+          line: 504
+          column: 1
+        end:
+          offset: 38880
+          line: 514
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `partition_technical_events` | Shared crew, stage tasks and learners | Identify task purpose and actual provider before allocation. Assign directly traced studio work, material issue, supervision and stage cues to the appropriate service. Keep one physical lighting or sound event across all learner and artistic groups and assign individual participation separately. Document all production roles, accessible technical assignments, supporting departments and host operators. Allocate residual shared tasks only on a causal physical basis matched to actual contribution or supported capacity. | `edinburgh-technical-arts-hnd`, `edinburgh-pass-dance-festival`, `eu-pef-2021` |\n| `partition_stage_and_market` | Training practice, public production and independently sold service | Separate stand-alone rental, performing work, host employment and other externally supplied work orders. Only record a joint market output when the actual run or delivered technical service, the supplying party and contractual acceptance, transaction or venue handover are verified. Keep the output quantity on its own actual show or service basis. Where unavoidable shared events remain, split measured setup, rehearsal, performance, close and standby by metered equipment duty, specific stock, circuit runtime or a documented served zone basis appropriate to that exchange. Reconcile every partner and audience-serving use. A public presentation alone does not prove a sale. Material unsplit burdens block a complete education inventory. | `edinburgh-pass-venue`, `edinburgh-pass-dance-festival`, `theatre-green-book-v2`, `eu-pef-2021` |\n| `allocate_scene_returns` | Sets, scenic stock, held props and waste | Specify the physical material source and route of each set, prop and panel after strike. Separate return, continued reuse, storage for another event, actual external supply and documented waste. Trace acquisition and manufacture as one burden over actual and defensible forecast uses when the long-lived item is retained. Keep original cohort-only fabrication or practice consumables separately. Do not treat lending or return as new production or automatically award substitution credits. | `edinburgh-technical-arts-hnd`, `theatre-green-book-v2`, `eu-pef-2021` |\n| `allocate_common_room_loads` | Common venue utilities and reserve time | Deduct all directly assigned meter children from matched parent totals before allocation. Use actual served area-time for shared room ventilation or heat, documented electric load state for technical supply and end-use or applicable occupancy for water. Separate campus and external actual supply and include all production partners, hire users, actors, technicians, class groups, applicable seat-area uses and justified blank or idle periods. Report common standby once and residual unallocated load independently. | `edinburgh-pass-venue`, `theatre-green-book-v2`, `eu-pef-2021` |\n| `allocate_complete_use_life` | Owned and hired technical and venue assets | Screen material capital under the declared study method, then match assigned shares to the complete useful life of verified workshop, lighting, sound, IT or scenic and room assets. Include historical and appropriately documented future work by all operators, distinct training and commercial shows, hires, idle or reserve and continued uses. Record actual or supported lifetime, supplier coverage, maintenance, replacements and final treatment. Apply the same lifetime scope to direct and shared use. Separate the useful life from the ownership or rental period and avoid double counting with capital already covered by an actual service profile. | `edinburgh-pass-venue`, `theatre-green-book-v2`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 188
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 80
+          text: "# Edinburgh College two-year Technical Theatre and Production Arts HND delivery"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35058
+              line: 504
+              column: 1
+            end:
+              offset: 35098
+              line: 504
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_53054"
+      family: "validation"
+      span:
+        start:
+          offset: 53054
+          line: 546
+          column: 1
+        end:
+          offset: 55191
+          line: 555
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `check_hnd_route` | Education and market boundary | Require Edinburgh College full Year 1–2 Technical Theatre and Production Arts HND, SCQF 8 and ISCED 5, with actual programme delivery, placement and assessment. Reject HNC-only, top-up, bachelor's level, independent assessment, recreational art instruction and commercially supplied stage production or venue hire substituted as the education product. | `unsd-cpc-92512`, `scotland-hnd-isced5`, `edinburgh-technical-arts-hnd` |\n| `reject_ineligible_pathway_count` | Denominator D and course pathway | Reject missing, zero, negative, fractional or non-finite D, unresolved duplicate learners, missing required actual participation, incomplete linked placement or unknown assessment scope. Registered students, entry or exit awards, signed offers, performance dates and student or audience tickets cannot replace a verified full delivery. | `edinburgh-technical-arts-hnd`, `edinburgh-class-2026` |\n| `reject_incomplete_resource_scope` | Stocks, physical assignments and roles | Reject incompatible units or bases, nonpositive or non-finite divisors, shares outside zero to one, duplicated power charges or asset stages, unexplained inventory discrepancy, and unverifiable independent product claims or treatment. Where the relevant educational, commercial or venue-hire share is materially unclear, disclose the verified partial inventory and withhold the complete result. | `edinburgh-pass-venue`, `theatre-green-book-v2`, `eu-pef-2021` |\n| `check_equivalent_hnd_delivery` | Comparability of pathway and venue delivery | Compare only complete and demonstrably equivalent HND occupation scope, actual taught and supervised practical delivery, placement and portfolio or practical assessments and matched stock, venue, asset and market activity boundaries. Identify stage configuration, site, energy and programme differences. Do not rank student or event performance from an environmental result. | `unsd-cpc-92512`, `edinburgh-technical-arts-hnd`, `edinburgh-pass-venue`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 188
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 80
+          text: "# Edinburgh College two-year Technical Theatre and Production Arts HND delivery"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 53054
+              line: 546
+              column: 1
+            end:
+              offset: 53076
+              line: 546
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "bound_curriculum"
+      identity_kind: "explicit"
+      unit_id: "normative_6712"
+      source_span:
+        start:
+          offset: 8465
+          line: 74
+          column: 1
+        end:
+          offset: 9013
+          line: 74
+          column: 549
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "bound_technical_venues"
+      identity_kind: "explicit"
+      unit_id: "normative_6712"
+      source_span:
+        start:
+          offset: 9014
+          line: 75
+          column: 1
+        end:
+          offset: 9679
+          line: 75
+          column: 666
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "bound_industry_placement"
+      identity_kind: "explicit"
+      unit_id: "normative_6712"
+      source_span:
+        start:
+          offset: 9680
+          line: 76
+          column: 1
+        end:
+          offset: 10265
+          line: 76
+          column: 586
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "bound_scenic_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6712"
+      source_span:
+        start:
+          offset: 10266
+          line: 77
+          column: 1
+        end:
+          offset: 10835
+          line: 77
+          column: 570
+    - pointer: "/allocation_rules/0"
+      rule_id: "partition_technical_events"
+      identity_kind: "explicit"
+      unit_id: "normative_35058"
+      source_span:
+        start:
+          offset: 35171
+          line: 508
+          column: 1
+        end:
+          offset: 35848
+          line: 508
+          column: 678
+    - pointer: "/allocation_rules/1"
+      rule_id: "partition_stage_and_market"
+      identity_kind: "explicit"
+      unit_id: "normative_35058"
+      source_span:
+        start:
+          offset: 35849
+          line: 509
+          column: 1
+        end:
+          offset: 36791
+          line: 509
+          column: 943
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_scene_returns"
+      identity_kind: "explicit"
+      unit_id: "normative_35058"
+      source_span:
+        start:
+          offset: 36792
+          line: 510
+          column: 1
+        end:
+          offset: 37428
+          line: 510
+          column: 637
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_common_room_loads"
+      identity_kind: "explicit"
+      unit_id: "normative_35058"
+      source_span:
+        start:
+          offset: 37429
+          line: 511
+          column: 1
+        end:
+          offset: 38086
+          line: 511
+          column: 658
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocate_complete_use_life"
+      identity_kind: "explicit"
+      unit_id: "normative_35058"
+      source_span:
+        start:
+          offset: 38087
+          line: 512
+          column: 1
+        end:
+          offset: 38878
+          line: 512
+          column: 792
+    - pointer: "/validation_rules/0"
+      rule_id: "check_hnd_route"
+      identity_kind: "explicit"
+      unit_id: "normative_53054"
+      source_span:
+        start:
+          offset: 53149
+          line: 550
+          column: 1
+        end:
+          offset: 53630
+          line: 550
+          column: 482
+    - pointer: "/validation_rules/1"
+      rule_id: "reject_ineligible_pathway_count"
+      identity_kind: "explicit"
+      unit_id: "normative_53054"
+      source_span:
+        start:
+          offset: 53631
+          line: 551
+          column: 1
+        end:
+          offset: 54098
+          line: 551
+          column: 468
+    - pointer: "/validation_rules/2"
+      rule_id: "reject_incomplete_resource_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_53054"
+      source_span:
+        start:
+          offset: 54099
+          line: 552
+          column: 1
+        end:
+          offset: 54640
+          line: 552
+          column: 542
+    - pointer: "/validation_rules/3"
+      rule_id: "check_equivalent_hnd_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_53054"
+      source_span:
+        start:
+          offset: 54641
+          line: 553
+          column: 1
+        end:
+          offset: 55189
+          line: 553
+          column: 549
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6712"
+      source_span:
+        start:
+          offset: 6712
+          line: 59
+          column: 1
+        end:
+          offset: 6733
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6712"
+      source_span:
+        start:
+          offset: 6761
+          line: 63
+          column: 1
+        end:
+          offset: 8392
+          line: 70
+          column: 248
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35058"
+      source_span:
+        start:
+          offset: 35058
+          line: 504
+          column: 1
+        end:
+          offset: 35098
+          line: 504
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_53054"
+      source_span:
+        start:
+          offset: 53054
+          line: 546
+          column: 1
+        end:
+          offset: 53076
+          line: 546
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:1fde896ef788d74eb3efe6b5e067ffcfca16c3453bef4ef8709e3f82c7899ff1"
+  generated_content_sha256: "sha256:3d797eb1be43d125f0582216161071da1116edce52c7e9e52558dad6e6f9328f"

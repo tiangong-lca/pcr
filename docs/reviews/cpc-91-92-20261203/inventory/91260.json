@@ -1,0 +1,504 @@
+{
+  "code": "91260",
+  "files": {
+    "manifest.yaml": "c20402d5a6b2ac8c869f990ef8a26a587dd343b5d948985fb89b511433de9e59",
+    "pcr.en-US.md": "31823f3be546d68e76d50ea953e8a80b0a7e827c1247fd262d82308c49e635af",
+    "pcr.zh-CN.md": "0e81c85887b8162a13fbfc6d739bb90cff24f637d21a91586d09f3d0d42a5521",
+    "structured.yaml": "0abe4dd78e813c26b2f40e330d14e92679e4bafd1bcc4b168516f5fa81221b71"
+  },
+  "exchanges": [
+    {
+      "process": "public_fire_response",
+      "row": "direct_fleet_fossil_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_fleet",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "This exchange records fossil CO₂ to air from in-scope provider vehicle combustion. Use measured emissions or actual fuel consumed and a compatible factor. For each other applicable emission, check whether a complete provider process already covers it, a separate elementary exchange is required, or evidence establishes inapplicability. Check at least CH₄ and N₂O and assess other relevant combustion emissions within the study scope. Separate upstream supply from direct combustion and avoid duplicate coverage. Keep releases from the affected property outside the provider inventory. Use the selected Tiangong flow when the inventory supports classifying the release as a direct release to non-long-term air with no supported finer compartment. Where the case records substantiate a more specific air compartment, select and document the corresponding verified Tiangong flow for the produced dataset.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Bounds are published for the applicable IPCC gas/diesel oil road combustion factor on an NCV basis. They do not describe incident fuel use, the EPA gallon-based factor, nonroad equipment or the amount per closed incident.",
+        "ranges": [
+          {
+            "role": "uncertainty_range",
+            "lower": "72600",
+            "upper": "74800",
+            "unit": "kg/TJ",
+            "basis": "Per TJ net calorific value of verified fossil gas/diesel oil actually combusted in applicable provider road vehicles, from IPCC 2006 Volume 2 Table 3.2.1. Multiply by independently established compatible fossil fuel energy only when applying that method; use more specific compatible measured or supplier data where available. Separate electricity, non-fossil blend components, other fuels and other release compartments.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "response_case",
+      "row": "fire_case_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_case",
+      "baseline_name": "Linked residential structural fire incident record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Linked residential structural fire incident record",
+      "verify_with": "Confirmed classification, actual service and incident register"
+    },
+    {
+      "process": "public_fire_response",
+      "row": "response_input_dossier",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_case",
+      "baseline_name": "Linked residential structural fire incident record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Linked residential structural fire incident record",
+      "verify_with": "Confirmed classification, actual service and incident register"
+    },
+    {
+      "process": "public_fire_response",
+      "row": "provider_diesel_fuel",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / L",
+      "collection": "cp_fleet",
+      "baseline_name": "Petroleum diesel fuel",
+      "searched": true,
+      "status": "open",
+      "screen": "diesel",
+      "reason": "Verify fuel product grade, point of delivery, fossil or bio shares and temperature-linked density or heating value. A direct emission identity cannot represent supplied fuel.",
+      "scope": "Petroleum diesel fuel",
+      "verify_with": "Aggregate fuel or charging and environmental record",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Eligible litres allocated from one reconciled use pool must be contained in its observed remaining amount. Evidence of a deficit, loss or unclassified fuel must be investigated before applying the share.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "L/L",
+            "basis": "Case-linked litres attributed from a shared fossil diesel stock divided by the positive unassigned litres actually consumed from that same stock and period, after netting opening stock, receipts, closing stock, transfers, measured non-combustion losses and separately assigned withdrawals. Match temperature basis and fuel grade. Keep the remaining vehicle uses and unexplained differences visible.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "public_fire_response",
+      "row": "provider_fleet_charging",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_fleet",
+      "baseline_name": "Grid electricity for vehicle charging",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for vehicle charging",
+      "verify_with": "Aggregate fuel or charging and environmental record",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Traced charging electricity assigned to the actual response at the same delivery point after other separately assigned withdrawals is a subset of the remaining compatible meter pool. Requires a positive residual and disjoint metering, and does not bound consumption per completed output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Charging electricity assigned to the actual response at the same delivery point after other separately assigned withdrawals kWh divided by the positive residual kWh of an independently metered aggregate of compatible charger output during observed charge-to-use records. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "public_fire_response",
+      "row": "actual_response_tap_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_response_water",
+      "baseline_name": "Potable tap water for fire response",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable tap water for fire response",
+      "verify_with": "De-identified facility or response consumption and supplier records",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Check a traced subset of actual utility withdrawals. A general demand model or site response rate does not provide the denominator.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m3/m3",
+            "basis": "Divide the response-attributed municipal potable draw by the positive metered supplied volume at the same connection and interval after removing separately logged draws. Use only where the provider draw is reconciled against this common supply, with losses and unassigned volume disclosed.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "public_fire_response",
+      "row": "performed_response_record",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_case",
+      "baseline_name": "Performed FDNY residential fire response record",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Performed FDNY residential fire response record",
+      "verify_with": "Confirmed classification, actual service and incident register"
+    },
+    {
+      "process": "closure_record",
+      "row": "closure_response_record_input",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_case",
+      "baseline_name": "Performed FDNY residential fire response record",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Performed FDNY residential fire response record",
+      "verify_with": "Confirmed classification, actual service and incident register"
+    },
+    {
+      "process": "closure_record",
+      "row": "equipment_cleaning_tap_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_clean",
+      "baseline_name": "Potable tap water for equipment cleaning",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable tap water for equipment cleaning",
+      "verify_with": "Actual job, material measurement and treatment records",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "All batch potable water contains the attributed quantity only for one matched batch and with any other uses still represented.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m3/m3",
+            "basis": "Divide the case-linked cleaning potable water by the positive separately measured all-use cleaning batch total. Use only where the batch meter covers the same potable water as the linked cleaning work. Track other cases, exclude separately supplied cleaning and keep total volume and differences.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "closure_record",
+      "row": "measured_laundry_detergent",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_clean",
+      "baseline_name": "Liquid laundry detergent",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Liquid laundry detergent",
+      "verify_with": "Actual job, material measurement and treatment records"
+    },
+    {
+      "process": "closure_record",
+      "row": "closed_fdny_residential_fire_response",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_close",
+      "baseline_name": "Closed FDNY residential structural fire response",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Closed FDNY residential structural fire response",
+      "verify_with": "FDNY case closure and confirming linkage"
+    },
+    {
+      "process": "closure_record",
+      "row": "collected_equipment_washwater",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m3",
+      "collection": "cp_clean",
+      "baseline_name": "Collected equipment washwater",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Collected equipment washwater",
+      "verify_with": "Actual job, material measurement and treatment records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Check an actual volume subset at the same washwater batch and boundary. Use directly measured m³ or divide tared net effluent kg by verified matching density in kg/m³. Potable input is not a bound for collected effluent.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m3/m3",
+            "basis": "Divide attributed m³ by the positive total collected washwater volume from the same batch at the same boundary. Measure volume directly or divide net effluent mass in kg after container tare by verified density in kg/m³ for that effluent under matching measurement conditions. Preserve volumes from other jobs and any unexplained balance. Keep the treatment receipt and reconcile any conveyance losses or added water separately.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "station_and_capital",
+      "row": "station_grid_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_station",
+      "baseline_name": "Fire station grid electricity",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Fire station grid electricity",
+      "verify_with": "Aggregated utility meter and facility-usage ledger",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Traced station electricity attributed to the documented response after removing fleet charging on that meter is a subset of the remaining compatible meter pool. Requires a positive residual and disjoint metering, and does not bound consumption per completed output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Station electricity attributed to the documented response after removing fleet charging on that meter kWh divided by the positive residual kWh of the station electricity meter with documented administrative or readiness scope. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "station_and_capital",
+      "row": "station_tap_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_station",
+      "baseline_name": "Potable tap water for station operation",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable tap water for station operation",
+      "verify_with": "Aggregated utility meter and facility-usage ledger",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Traced station water attributed to the eligible station functions after removing separately recorded response and wash draws on the same meter is a subset of the remaining compatible meter pool. Requires a positive residual and disjoint metering, and does not bound consumption per completed output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m3/m3",
+            "basis": "Station water attributed to the eligible station functions after removing separately recorded response and wash draws on the same meter m3 divided by the positive residual m3 of the matched station potable supply meter. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "station_and_capital",
+      "row": "provider_network_use",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Data volume / GB",
+      "collection": "cp_digital",
+      "baseline_name": "Packet data transmission service",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Packet data transmission service",
+      "verify_with": "Operator usage ledger and system boundary",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Reconcile only like-for-like byte counts. A data-volume share does not prescribe network energy.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "GB/GB",
+            "basis": "Divide actual case-associated transferred decimal GB by positive aggregate decimal GB for the same network provider service boundary, interval, directions and byte-count convention. Include other cases and uncategorized traffic in the balance. Where provider traffic counters cannot describe the scoped aggregate, leave the amount unresolved.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "itu-l1410-2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "station_and_capital",
+      "row": "fire_response_vehicle_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Diesel fire service road vehicle",
+      "searched": true,
+      "status": "open",
+      "screen": "diesel",
+      "reason": "Verify fuel product grade, point of delivery, fossil or bio shares and temperature-linked density or heating value. A direct emission identity cannot represent supplied fuel.",
+      "scope": "Diesel fire service road vehicle",
+      "verify_with": "Provider asset and use records with non-sensitive aggregation",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The covered driver for one verified provider vehicle is a subset of compatible total life use. Zero is valid with observed non-use. A total cohort asset-equivalent count can exceed one.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "h/h",
+            "basis": "Divide case-linked operating hours, if hours are the compatible lifetime basis for one verified provider vehicle by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "station_and_capital",
+      "row": "station_building_capital",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m2",
+      "collection": "cp_assets",
+      "baseline_name": "Fire station building",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Fire station building",
+      "verify_with": "Provider asset and use records with non-sensitive aggregation"
+    },
+    {
+      "process": "station_and_capital",
+      "row": "reusable_protective_jacket_asset",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Count / item",
+      "collection": "cp_assets",
+      "baseline_name": "Reusable protective jacket",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Reusable protective jacket",
+      "verify_with": "Provider asset and use records with non-sensitive aggregation",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The covered driver for one verified reusable jacket is a subset of compatible total life use. Zero is valid with observed non-use. A total cohort asset-equivalent count can exceed one.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "wear-cycle/wear-cycle",
+            "basis": "Divide attributable wear cycles using the same cycle definition for one verified reusable jacket by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

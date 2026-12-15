@@ -1,0 +1,588 @@
+{
+  "code": "91133",
+  "files": {
+    "manifest.yaml": "7e325edcea428c0a891a1d10b96bc0dc455a668f747543fbf125892967b10f97",
+    "pcr.en-US.md": "9b11903ac216972a2106994fb98a74d3c6f10ca468373e49ef605a32df7f5e26",
+    "pcr.zh-CN.md": "46362bdfebff92fe36e75b062ff246516efb3e4fa35e0e670d8fd2b0d03d59e5",
+    "structured.yaml": "656458ab39b29652b38e0f8dabd55bf5066e9715adc5da0ab17207b3edeed08f"
+  },
+  "exchanges": [
+    {
+      "process": "op_support",
+      "row": "op_tailpipe_fossil_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_route",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "Record fossil CO₂ from the attributed authority fleet fuel using compatible fuel- and technology-specific data. Keep direct exhaust outside electricity and upstream petrol supply profiles covering production alone. Add other actual material emitted constituents individually. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory. Apply the named fossil CO₂ exchange for direct release to non-long-term air with no evidenced finer receiving compartment. Confirm the fuel fossil carbon share separately for a blend.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Reproduces IPCC Vol. 2 Table 3.2.1 lower and upper for motor gasoline. The number is a factor interval and depends on the matched fuel, fuel energy and operation.",
+        "ranges": [
+          {
+            "role": "uncertainty_range",
+            "lower": "67500",
+            "upper": "73000",
+            "unit": "kg/TJ",
+            "basis": "Per TJ of attributed motor gasoline at net calorific value for on-road operation, IPCC Energy Table 3.2.1. Multiply by the documented fossil-fuel energy and keep all non-fossil contributions separate. Use direct measurements or a better matched fuel-specific factor where available.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "ba13_intake",
+      "row": "validated_ba13",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_intake",
+      "baseline_name": "Validated BA13 occupation permit dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Validated BA13 occupation permit dossier",
+      "verify_with": "Authority submission and validation log",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "A matched handoff register provides independently countable transfer events. Unique positive docket keys are a subset of these events, and duplicates remain visible. This is a cardinality check on intake handoffs.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/item",
+            "basis": "Divide the number of distinct operative BA13 dossier keys delivered to the regulator review team by the positive gross count of recorded complete handoff events in the same queue. Verify that each unique key has one qualifying initial handoff. Attachments belong to the operative dossier, and repeated transfers of that same dossier add events but no unique output. Log incomplete submissions separately.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "bd-ba12-ba13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "op_review",
+      "row": "validated_ba13_received",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_intake",
+      "baseline_name": "Validated BA13 occupation permit dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Validated BA13 occupation permit dossier",
+      "verify_with": "Authority submission and validation log"
+    },
+    {
+      "process": "op_review",
+      "row": "assessed_op_case",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_review",
+      "baseline_name": "Assessed occupation permit decision dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Assessed occupation permit decision dossier",
+      "verify_with": "Technical and statutory coordination logs, joint inspection reports"
+    },
+    {
+      "process": "op_issue",
+      "row": "assessed_op_received",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_review",
+      "baseline_name": "Assessed occupation permit decision dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "linked input",
+      "reason": "Match the originating output, version and receiving register for this internal handover. Count the originating burden once and avoid attaching a second purchased service.",
+      "scope": "Assessed occupation permit decision dossier",
+      "verify_with": "Technical and statutory coordination logs, joint inspection reports"
+    },
+    {
+      "process": "op_issue",
+      "row": "op_issue_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "A4 uncoated office paper for permit issue",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Measure consumed paper when printed documentation was produced for first issue. Separate A3 plan sheets and other actual media by grade and mass when material. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade.",
+      "quantity": {
+        "previous_warning": false,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "For occupation permit print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00436",
+            "upper": "0.00624",
+            "unit": "kg/sheet",
+            "basis": "For occupation permit print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "op_issue",
+      "row": "op_issue_envelope",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Paper envelope for initial permit dispatch",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Paper envelope for initial permit dispatch",
+      "verify_with": "Job logs, inventory movement and waste collection tickets"
+    },
+    {
+      "process": "op_issue",
+      "row": "op_black_toner",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Black laser printer toner used for permit issue",
+      "searched": true,
+      "status": "open",
+      "screen": "ink",
+      "reason": "Confirm consumable formulation, cartridge or equipment basis and whether the measured service includes consumables. Match the provider unit and output specification.",
+      "scope": "Black laser printer toner used for permit issue",
+      "verify_with": "Job logs, inventory movement and waste collection tickets"
+    },
+    {
+      "process": "op_issue",
+      "row": "issued_occupation_permit",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_issue",
+      "baseline_name": "First-issued ordinary domestic apartment-block occupation permit",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "First-issued ordinary domestic apartment-block occupation permit",
+      "verify_with": "Permit record and initial availability audit"
+    },
+    {
+      "process": "op_issue",
+      "row": "op_discarded_paper",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_media",
+      "baseline_name": "Waste paper from permit preparation sent to recycling",
+      "searched": true,
+      "status": "open",
+      "screen": "waste paper",
+      "reason": "Unspecified recovered paper class 39249 omits individual grade, contamination, segregation and receiving stage. Identify the actual stream at handover and avoid assigning a paper product to outgoing waste.",
+      "scope": "Waste paper from permit preparation sent to recycling",
+      "verify_with": "Job logs, inventory movement and waste collection tickets",
+      "screened_identity": "f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Area times provisional grammage for discarded permit prints sent to recycling gives 4.3659–6.237 g per sheet, rounded outward. Matched stock and physical sheet counts or waste-specific weights are required.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "0.00436",
+            "upper": "0.00624",
+            "unit": "kg/sheet",
+            "basis": "For discarded permit prints sent to recycling only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.",
+            "basis_kind": "process_output",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "op_support",
+      "row": "op_office_grid_power",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_energy",
+      "baseline_name": "Grid electricity imported for permit office operations",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity imported for permit office operations",
+      "verify_with": "Metering register, interval readings and host demonstration use record",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Measured residual subdivision for BD permit office grid imports with reconciled fleet charging and outstations. Requires same-meter and time matches. All unattributed uses remain visible. Foreground meters and the eligible output count establish the service intensity.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Use for BD permit office grid imports with reconciled fleet charging and outstations. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "op_support",
+      "row": "op_office_rooftop_pv",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_energy",
+      "baseline_name": "On-site rooftop photovoltaic electricity consumed by permit office",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "On-site rooftop photovoltaic electricity consumed by permit office",
+      "verify_with": "Metering register, interval readings and host demonstration use record",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Measured same-interval AC electricity is partitioned into attributed direct use, exports and other pathways. Generation shifted through storage must close separately.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Only with time-aligned inverter, export and local load records, divide attributed direct PV self-consumption by positive generation on the same AC side and over matching intervals. Reconcile exported and other uses and count conversion losses only once. Where storage shifts generation between periods, trace source and opening/closing storage before using this ratio, or keep stored PV in a separate balance.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "op_support",
+      "row": "op_site_grid_power",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_energy",
+      "baseline_name": "Grid electricity used in the authority-requested site demonstration",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity used in the authority-requested site demonstration",
+      "verify_with": "Metering register, interval readings and host demonstration use record",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Gross test electricity minus an independent nonnegative comparable routine baseline gives an increment, only for the authority-requested permit demonstration with matched boundaries.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "For the authority-requested permit demonstration, divide the attributable positive draw above routine baseline by positive gross metered grid draw. Both must cover the same equipment, duty, grid supply and duration, and routine baseline must be independently supported and nonnegative. Reconcile any other simultaneous use or meter uncertainty before computing the split. Use actual separately metered consumption if the baseline cannot be matched.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "op_support",
+      "row": "op_fleet_grid_charge",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_route",
+      "baseline_name": "Grid electricity supplied to BD inspection fleet charging",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity supplied to BD inspection fleet charging",
+      "verify_with": "Route and visit logs, fuel and charge ledger and meter map",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Conditional driving load and wall-to-battery efficiency screen. 10/0.95 rounds down to 10 kWh, and 28/0.8 = 35 kWh. Driver and charge period require records.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "10",
+            "upper": "35",
+            "unit": "kWh/100 vehicle-km",
+            "basis": "For BD inspection EV charging, use only with a verified small or mid-size battery-electric car in ordinary moving duty. The provisional screen combines 10–28 kWh per 100 vehicle-km of battery-side demand with 0.8–0.95 session charge efficiency, rounded outward to whole kWh. Use matched grid-side measurements and actual distance, reconcile opening and closing charge and allocate real charging loss once. Track any separately measured non-grid charge.",
+            "basis_kind": "transport_service",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "op_support",
+      "row": "op_fleet_petrol",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / L",
+      "collection": "cp_route",
+      "baseline_name": "Unleaded petrol used by an authority inspection passenger vehicle",
+      "searched": true,
+      "status": "bound",
+      "identity": "1611d42e-3a3f-46ff-b994-466fa33ca65d@01.01.000",
+      "conditions": "For an observed authority-run petrol trip trace fuel to the vehicle and route. Use separate fuel supply and tailpipe stages, or a documented transport supplier boundary disjoint from this fuel exchange. For matching unleaded motor petrol use the point-of-use fuel input. Verify supplied grade and blend, and convert recorded litres to m³ by dividing by 1,000. Verify the production and delivery coverage of the fuel supplier profile and account for direct combustion once.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Reciprocal of broad assumed moving fuel economy for the BD operated compact or mid-size conventional petrol inspection car. Use observed telematics and fuel to establish trip distance, idle intensity and actual volume.",
+        "ranges": [
+          {
+            "role": "default_estimate",
+            "lower": "4",
+            "upper": "16",
+            "unit": "L/100 vehicle-km",
+            "basis": "For the BD operated compact or mid-size conventional petrol inspection car, assume 6.25–25 vehicle-km/L for ordinary moving operation, equivalent to 4–16 L per 100 actual vehicle-km. Use matching fuel and odometer records and account for idle fuel, cold operation and deadhead in observed route totals. Apply to neither purchased transport nor electric legs.",
+            "basis_kind": "transport_service",
+            "evidence_kind": "reasoned_estimate",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "process": "op_support",
+      "row": "op_host_compute",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Compute service time / vCPU·h",
+      "collection": "cp_host",
+      "baseline_name": "Hosted virtual CPU service for occupation-permit case processing",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted virtual CPU service for occupation-permit case processing",
+      "verify_with": "Service-owner work logs, telemetry and stage attestation"
+    },
+    {
+      "process": "op_support",
+      "row": "op_host_storage",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Storage capacity-time / GB·h",
+      "collection": "cp_host",
+      "baseline_name": "Hosted active block storage for the operative permit dossier",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Hosted active block storage for the operative permit dossier",
+      "verify_with": "Service-owner work logs, telemetry and stage attestation"
+    },
+    {
+      "process": "op_support",
+      "row": "op_field_tablet",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Tablet computer for BD site inspection",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Tablet computer for BD site inspection",
+      "verify_with": "Asset card, service and facility register, full-life driver and disposal records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Check the attributed amount against the independently tracked asset or measured handover quantity for the identified BD field tablet used for an actual visit. The appropriate native unit is item/item. A complete positive compatible lifetime driver and all other uses are required.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/item",
+            "basis": "For the identified BD field tablet used for an actual visit, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via matched activity time per tagged tablet across its supported use life. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "op_support",
+      "row": "op_office_computer",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Office desktop computer used for occupation-permit review",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Office desktop computer used for occupation-permit review",
+      "verify_with": "Asset card, service and facility register, full-life driver and disposal records",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Check the attributed amount against the independently tracked asset or measured handover quantity for a tagged computer used by the occupation-permit office. The appropriate native unit is item/item. A complete positive compatible lifetime driver and all other uses are required.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "item/item",
+            "basis": "For a tagged computer used by the occupation-permit office, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via its complete workload ledger, including other permit and non-permit work. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "op_support",
+      "row": "op_ev_asset",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Battery-electric passenger car used on BD inspection duty",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Battery-electric passenger car used on BD inspection duty",
+      "verify_with": "Asset card, service and facility register, full-life driver and disposal records"
+    },
+    {
+      "process": "op_support",
+      "row": "op_charger_asset",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_assets",
+      "baseline_name": "Installed electric-vehicle charging point supporting inspection journeys",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Installed electric-vehicle charging point supporting inspection journeys",
+      "verify_with": "Asset card, service and facility register, full-life driver and disposal records"
+    },
+    {
+      "process": "op_support",
+      "row": "op_office_fitout",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Area / m²",
+      "collection": "cp_assets",
+      "baseline_name": "Office fit-out area supporting the building-control team",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Office fit-out area supporting the building-control team",
+      "verify_with": "Asset card, service and facility register, full-life driver and disposal records"
+    },
+    {
+      "process": "op_support",
+      "row": "op_retired_tablet",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_assets",
+      "baseline_name": "Discarded inspection tablet sent to electronics treatment",
+      "searched": true,
+      "status": "open",
+      "screen": "e-waste",
+      "reason": "The WEEE candidate is mixed manufacturing scrap. Check the actual retired equipment class, handover mass or unit count and collector or treatment boundary.",
+      "scope": "Discarded inspection tablet sent to electronics treatment",
+      "verify_with": "Asset card, service and facility register, full-life driver and disposal records",
+      "screened_identity": "26d0c8c6-6f1e-4fe2-8d42-32d356a3c689@01.01.000",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Check the attributed amount against the independently tracked asset or measured handover quantity for a weighed BD tablet waste consignment at handover. The appropriate native unit is kg/kg. A complete positive compatible lifetime driver and all other uses are required.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "For a weighed BD tablet waste consignment at handover, divide apportioned waste mass by positive the independently weighed net discard mass of the same unit. Allocate via the matched full-life use balance of the same tablet. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,918 @@
+{
+  "code": "92320",
+  "files": {
+    "manifest.yaml": "0cd4613e254bc7e13a584b835810e39e8fc2c67620b6a550b9d55c27ef6e7f39",
+    "pcr.en-US.md": "b36f28257390172ea7eb013dc497e69a3d041984660489a48555b751cc9f06c9",
+    "pcr.zh-CN.md": "4d7e50c1e11d4f1266867f6a0b9860b60a85c5a9aafa3bccc0308055c520cd94",
+    "structured.yaml": "b8a52acc9e9e33e76807f09ec698af37c33634f0cb3768ac849a5d40ff8a3262"
+  },
+  "exchanges": [
+    {
+      "process": "site_service",
+      "row": "workshop_fossil_co2",
+      "direction": "outputs",
+      "kind": "elementary",
+      "unit": "Mass / kg",
+      "collection": "cp_fuel",
+      "baseline_name": "carbon dioxide (fossil)",
+      "searched": false,
+      "status": "retained",
+      "identity": "08a91e70-3ddc-11dd-923d-0050c2490048@03.00.004",
+      "conditions": "Collect direct on-site fossil CO₂ when fuel is combusted. Keep upstream fuel production and any host releases separately attributed. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "IPCC Table 2.4 natural gas commercial/institutional row gives the published CO2 interval 54300–58300 kg/TJ NCV. Foreground matched fossil natural-gas combustion records provide a compatible fuel numerator before service normalization.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "54300",
+            "upper": "58300",
+            "unit": "kg/TJ",
+            "basis": "kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.",
+            "basis_kind": "fuel_inventory",
+            "evidence_kind": "external_source",
+            "source_ids": [
+              "ipcc-energy-combustion-2006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "cef_teaching",
+      "row": "cef_printed_paper",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_teaching",
+      "baseline_name": "Uncoated office copy paper",
+      "searched": true,
+      "status": "bound",
+      "identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002",
+      "conditions": "Count sheets issued for lessons, placement records and practical assessment and convert using measured or specified sheet mass. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
+    },
+    {
+      "process": "cef_teaching",
+      "row": "cef_recipe_book",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_teaching",
+      "baseline_name": "Printed paper recipe workbook",
+      "searched": true,
+      "status": "open",
+      "screen": "paper",
+      "reason": "Confirm ordinary uncoated copy stock at plant in kg, including sheet weight, grade and print/finishing boundary. Controlled forms, packaging and printing services require separate identities.",
+      "scope": "Printed paper recipe workbook",
+      "verify_with": "Procurement, print and stock ledger",
+      "screened_identity": "55cda1f2-ac5d-4505-af3a-58d6eec9a409@01.01.002"
+    },
+    {
+      "process": "cef_teaching",
+      "row": "delivered_cef_pathway",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Number of items / item",
+      "collection": "cp_delivery",
+      "baseline_name": "Delivered bakery and pastry CEF Tipo 2 training pathway",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Delivered bakery and pastry CEF Tipo 2 training pathway",
+      "verify_with": "Approved programme, event and status reconciliation"
+    },
+    {
+      "process": "school_batches",
+      "row": "workshop_wheat_flour",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_batch",
+      "baseline_name": "Wheat flour",
+      "searched": true,
+      "status": "bound",
+      "identity": "f87532de-91ec-4971-8cde-7cb05b236b0f@01.01.002",
+      "conditions": "Record net wheat flour issued and used by batch, including measured flour used on benches. Use this flow for conventionally milled wheat flour at plant gate. Confirm the flour specification and add the unaccounted delivery leg to the actual workshop."
+    },
+    {
+      "process": "school_batches",
+      "row": "workshop_fresh_yeast",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_batch",
+      "baseline_name": "Fresh baker's yeast",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Fresh baker's yeast",
+      "verify_with": "Recipe, calibrated scale and batch ledger"
+    },
+    {
+      "process": "school_batches",
+      "row": "workshop_salt",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_batch",
+      "baseline_name": "Food-grade sodium chloride",
+      "searched": true,
+      "status": "bound",
+      "identity": "ecd146c1-be6d-4521-bf71-9c0b7fdcc0ca@01.01.001",
+      "conditions": "Count recipe salt separately as issued net mass. Use this plant-gate flow for edible solid sodium chloride of the confirmed supplier grade. Identify source, additives and delivery when they affect the study."
+    },
+    {
+      "process": "school_batches",
+      "row": "workshop_sugar",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_batch",
+      "baseline_name": "White granulated sugar",
+      "searched": true,
+      "status": "open",
+      "screen": "sugar",
+      "reason": "Version 01.01.002 names soft white sugar. Verify granulation and product form against bakery purchase and supplier records.",
+      "scope": "White granulated sugar",
+      "verify_with": "Recipe, calibrated scale and batch ledger",
+      "screened_identity": "d3dfedfb-7d93-4553-aba3-02940edaf6aa@01.01.002"
+    },
+    {
+      "process": "school_batches",
+      "row": "workshop_eggs",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_batch",
+      "baseline_name": "Shell chicken eggs",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Shell chicken eggs",
+      "verify_with": "Recipe, calibrated scale and batch ledger"
+    },
+    {
+      "process": "school_batches",
+      "row": "workshop_butter",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_batch",
+      "baseline_name": "Cow milk butter",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Cow milk butter",
+      "verify_with": "Recipe, calibrated scale and batch ledger"
+    },
+    {
+      "process": "school_batches",
+      "row": "workshop_dough_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_process_water",
+      "baseline_name": "Potable water for dough preparation",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable water for dough preparation",
+      "verify_with": "Water meter, batch and discharge log",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The retained bakery recipe and water studies do not establish an interval for Valongo training, and no representative batch-level training recipe and meter evidence establishes endpoints. Collect matched net potable water addition and weighed wheat flour for each lean dough route, recipe and batch, separate water supplied in preferment or other ingredients and washing, and record the water meter or measured mass-to-volume basis. Only compare route-compatible batches once enough measured observations support a range."
+      }
+    },
+    {
+      "process": "school_batches",
+      "row": "workshop_grid_power",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_batch_energy",
+      "baseline_name": "Grid electricity at the school workshop meter",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity at the school workshop meter",
+      "verify_with": "Time-bound power log and event ledger",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The gross workshop meter is independent of event allocation. Separately reconcile the non-training reading and the shared school meter.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide subdivided school bakery grid draw by matched gross workshop grid meter before separately metered non-training draw is allocated elsewhere. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "school_batches",
+      "row": "workshop_ng",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_fuel",
+      "baseline_name": "Pipeline natural gas at the school workshop appliance",
+      "searched": true,
+      "status": "bound",
+      "identity": "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66@01.01.002",
+      "conditions": "Use only where the event and appliance records show measured supplied pipeline gas. Retain the applicable billing conditions. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "School/industrial sources do not supply metered workshop fuel at its appliance boundary. Confirm natural gas operation for the school batch and use gas feed meter or reconciled burner use on declared supply temperature, pressure and calorific basis."
+      }
+    },
+    {
+      "process": "school_batches",
+      "row": "school_bread_bag",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_batch",
+      "baseline_name": "Kraft paper bread bag",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Kraft paper bread bag",
+      "verify_with": "Recipe, calibrated scale and batch ledger",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The event and recipe records do not disclose bags per externally transferred bread or paper weight. Count actual kraft bags by batch and weigh representative empty bags, with package supplier and transferable bread verified."
+      }
+    },
+    {
+      "process": "school_batches",
+      "row": "school_external_bread",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_food_destination",
+      "baseline_name": "Wheat bread transferred for independent use",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Wheat bread transferred for independent use",
+      "verify_with": "Batch mass ledger and custody/treatment tickets"
+    },
+    {
+      "process": "school_batches",
+      "row": "school_external_pastry",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_food_destination",
+      "baseline_name": "Sweet wheat pastry transferred for independent use",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Sweet wheat pastry transferred for independent use",
+      "verify_with": "Batch mass ledger and custody/treatment tickets"
+    },
+    {
+      "process": "workshop_hygiene",
+      "row": "workshop_wash_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_process_water",
+      "baseline_name": "Tap water for workshop washing",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Tap water for workshop washing",
+      "verify_with": "Water meter, batch and discharge log",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Manufacturer wash-water coefficients have production scale and sanitation differences. Meter school workshop wash-down and rinse separately or measure actual batches by water and fixture time, leaving formulation water independent."
+      }
+    },
+    {
+      "process": "workshop_hygiene",
+      "row": "workshop_dish_detergent",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_hygiene",
+      "baseline_name": "Liquid dishwashing detergent",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Liquid dishwashing detergent",
+      "verify_with": "Dispensing, cleaning log and waste ticket"
+    },
+    {
+      "process": "workshop_hygiene",
+      "row": "workshop_disinfectant",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_hygiene",
+      "baseline_name": "Sodium hypochlorite solution",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Sodium hypochlorite solution",
+      "verify_with": "Dispensing, cleaning log and waste ticket",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Neither bakery study establishes school sodium hypochlorite strength and label or use event. Collect purchased solution mass, product concentration, actual dispensed amounts and water dilution per school-sanitation record."
+      }
+    },
+    {
+      "process": "workshop_hygiene",
+      "row": "school_wash_effluent",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m3",
+      "collection": "cp_process_water",
+      "baseline_name": "Bakery wash wastewater to municipal sewer",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Bakery wash wastewater to municipal sewer",
+      "verify_with": "Water meter, batch and discharge log",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The industrial route is suggestive but has incompatible recipes, trap collection and discharge boundary. Meter school wash discharge or reconcile same-batch washwater plus recorded additions, retained solids and losses at the sewer outfall confirmed by the operator."
+      }
+    },
+    {
+      "process": "workshop_hygiene",
+      "row": "school_rejected_dough",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_food_destination",
+      "baseline_name": "Discarded unbaked wheat dough",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Discarded unbaked wheat dough",
+      "verify_with": "Batch mass ledger and custody/treatment tickets",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Independent production weighing includes all formed unbaked wheat dough at the end of forming, including subsequent rejects. Same-stage and same-moisture accounting avoids an apparent ratio above one from excluding the waste or comparing later stock with earlier output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "For each attributable school workshop training batch, divide weighed kg of rejected formed unbaked wheat dough by independently weighed gross kg of all formed unbaked wheat dough at the end of forming, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "bakery-lca-italy",
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "workshop_hygiene",
+      "row": "school_rejected_bread",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_food_destination",
+      "baseline_name": "Discarded baked wheat bread",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Discarded baked wheat bread",
+      "verify_with": "Batch mass ledger and custody/treatment tickets",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Independent production weighing includes all baked wheat bread at the same cooling stage, including subsequent rejects. Same-stage and same-moisture accounting avoids an apparent ratio above one from excluding the waste or comparing later stock with earlier output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "For each attributable school workshop training batch, divide weighed kg of rejected baked wheat bread by independently weighed gross kg of all baked wheat bread at the same cooling stage, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "bakery-lca-italy",
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "workshop_hygiene",
+      "row": "school_rejected_pastry",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_food_destination",
+      "baseline_name": "Discarded sweet wheat pastry",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Discarded sweet wheat pastry",
+      "verify_with": "Batch mass ledger and custody/treatment tickets",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Independent production weighing includes all baked sweet wheat pastry at the same cooling stage, including subsequent rejects. Same-stage and same-moisture accounting avoids an apparent ratio above one from excluding the waste or comparing later stock with earlier output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "For each attributable school workshop training batch, divide weighed kg of rejected baked sweet wheat pastry by independently weighed gross kg of all baked sweet wheat pastry at the same cooling stage, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "bakery-lca-italy",
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "workshop_hygiene",
+      "row": "school_trap_residue",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_hygiene",
+      "baseline_name": "Food grease trap residue",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Food grease trap residue",
+      "verify_with": "Dispensing, cleaning log and waste ticket",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The presence, maintenance and receiver of a school grease trap are not confirmed. For a fitted trap obtain wet collection net-tare and composition, identify water retained and attribute emptying across actual baking operations."
+      }
+    },
+    {
+      "process": "host_practice",
+      "row": "host_wheat_flour",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_host",
+      "baseline_name": "Wheat flour used in the supervised host bakery",
+      "searched": true,
+      "status": "bound",
+      "identity": "f87532de-91ec-4971-8cde-7cb05b236b0f@01.01.002",
+      "conditions": "Record flour for segregated practice or the documented training share of shared host batches. Use this flow for conventionally milled wheat flour at plant gate. Confirm the flour specification and add the unaccounted delivery leg to the actual workshop."
+    },
+    {
+      "process": "host_practice",
+      "row": "host_grid_power",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_host",
+      "baseline_name": "Grid electricity at the placement host",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity at the placement host",
+      "verify_with": "Signed agreement, observation and host process ledger",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Placement operator records do not include training-specific electricity or background commercial load. Collect activity-tagged branch meter readings or independently metered host residual and use just the measured training split for the identified shift."
+      }
+    },
+    {
+      "process": "host_practice",
+      "row": "host_ng",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_host",
+      "baseline_name": "Pipeline natural gas at placement host equipment",
+      "searched": true,
+      "status": "bound",
+      "identity": "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66@01.01.002",
+      "conditions": "Record attributable natural gas at the distinct host supply or appliance boundary, if used. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Host burner stock and gas bill reference conditions are not in the school evidence. Establish actual host appliance operation, reconcile measured host gas within the attended shift, and distinguish host commercial and training fractions."
+      }
+    },
+    {
+      "process": "host_practice",
+      "row": "host_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_host",
+      "baseline_name": "Potable water at the placement host",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Potable water at the placement host",
+      "verify_with": "Signed agreement, observation and host process ledger",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "No host intake or isolated tap activities prove the training share. Collect same-shift recipe, cleanup and service water by meter or observed fixture flow and reconcile to host intake within the assigned process boundary."
+      }
+    },
+    {
+      "process": "host_practice",
+      "row": "host_sale_bread",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_host_food",
+      "baseline_name": "Wheat bread transferred to host commercial inventory",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Wheat bread transferred to host commercial inventory",
+      "verify_with": "Host batch, output, transfer and discharge record"
+    },
+    {
+      "process": "host_practice",
+      "row": "host_sale_pastry",
+      "direction": "outputs",
+      "kind": "product",
+      "unit": "Mass / kg",
+      "collection": "cp_host_food",
+      "baseline_name": "Sweet wheat pastry transferred to host commercial inventory",
+      "searched": true,
+      "status": "open",
+      "screen": "service or linked output",
+      "reason": "Match the service event or linked intermediate to the documented handover, numerator and receiving process. Retain the PCR-defined local identity while the exact provider unit is unverified.",
+      "scope": "Sweet wheat pastry transferred to host commercial inventory",
+      "verify_with": "Host batch, output, transfer and discharge record"
+    },
+    {
+      "process": "host_practice",
+      "row": "host_bakery_effluent",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m3",
+      "collection": "cp_host_food",
+      "baseline_name": "Placement bakery wash wastewater to municipal sewer",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "Placement bakery wash wastewater to municipal sewer",
+      "verify_with": "Host batch, output, transfer and discharge record",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The independent host treatment and wastewater amount are unreported. Record the authorized receiving boundary and weigh/meter actual attributable host wash effluent, balancing wash input and separately captured trap liquid before extrapolating to full intervals."
+      }
+    },
+    {
+      "process": "host_practice",
+      "row": "host_rejected_dough",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_host_food",
+      "baseline_name": "Discarded unbaked wheat dough at placement",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Discarded unbaked wheat dough at placement",
+      "verify_with": "Host batch, output, transfer and discharge record",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Independent production weighing includes all formed unbaked wheat dough at the end of forming, including subsequent rejects. Same-stage and same-moisture accounting avoids an apparent ratio above one from excluding the waste or comparing later stock with earlier output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "For each attributable placement bakery training batch, divide weighed kg of rejected formed unbaked wheat dough by independently weighed gross kg of all formed unbaked wheat dough at the end of forming, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "bakery-lca-italy",
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "host_practice",
+      "row": "host_rejected_bread",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Mass / kg",
+      "collection": "cp_host_food",
+      "baseline_name": "Discarded baked wheat bread at placement",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Discarded baked wheat bread at placement",
+      "verify_with": "Host batch, output, transfer and discharge record",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Independent production weighing includes all baked wheat bread at the same cooling stage, including subsequent rejects. Same-stage and same-moisture accounting avoids an apparent ratio above one from excluding the waste or comparing later stock with earlier output.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kg/kg",
+            "basis": "For each attributable placement bakery training batch, divide weighed kg of rejected baked wheat bread by independently weighed gross kg of all baked wheat bread at the same cooling stage, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "bakery-lca-italy",
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "site_service",
+      "row": "shared_site_electricity",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Energy / kWh",
+      "collection": "cp_site",
+      "baseline_name": "Grid electricity for shared school services",
+      "searched": true,
+      "status": "open",
+      "screen": "electricity",
+      "reason": "The candidate is grid-average AC delivered below 1 kV with net calorific value as reference property. Confirm voltage, supply mix, delivery and property conversion at that meter.",
+      "scope": "Grid electricity for shared school services",
+      "verify_with": "Main/submeter, bills and room-use records",
+      "screened_identity": "50657322-939c-4829-a87b-47c093bfa6a7@01.01.003",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "The scope is a common grid residual only after independent reconciliation of the bakery end use, not all of the school’s imports.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "kWh/kWh",
+            "basis": "Divide attributed common electricity by matching school grid import less bakery and other directly assigned child meters. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "site_service",
+      "row": "shared_site_water",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_site",
+      "baseline_name": "Tap water for general school service",
+      "searched": true,
+      "status": "open",
+      "screen": "tap",
+      "reason": "Candidate tap water is kg delivered at consumer. Verify supply and treatment route and an evidenced conversion if metered by volume.",
+      "scope": "Tap water for general school service",
+      "verify_with": "Main/submeter, bills and room-use records",
+      "screened_identity": "e5fef5ef-cb14-4e50-b037-cbf93e30b87c@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": false,
+        "decision": "range",
+        "basis": "Measure common and process water separately; subtract each directly counted flow before physically allocating any residual.",
+        "ranges": [
+          {
+            "role": "qa_guardrail",
+            "lower": "0",
+            "upper": "1",
+            "unit": "m3/m3",
+            "basis": "Divide attributed ordinary school water by matching site intake less dough, wash-up and other separately metered uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.",
+            "basis_kind": "process_output",
+            "evidence_kind": "method_formula",
+            "source_ids": [
+              "eu-pef-2021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "process": "site_service",
+      "row": "school_sanitary_effluent",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Volume / m3",
+      "collection": "cp_site",
+      "baseline_name": "School sanitary wastewater to municipal sewer",
+      "searched": true,
+      "status": "open",
+      "screen": "influent",
+      "reason": "A measured treatment-plant inlet m³ requires a documented connection from the discharge point, with conveyance, changes in volume, stream quality and actual treatment reconciled.",
+      "scope": "School sanitary wastewater to municipal sewer",
+      "verify_with": "Main/submeter, bills and room-use records",
+      "screened_identity": "41eb8873-6852-40fe-8b5d-b792fe4d4754@01.01.001",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "The school and bakery do not have a verified segregated sanitary-discharge split. Measure school sanitary flows or perform a local water balance with actual users, while keeping bakery process discharge independently measured or reconciled."
+      }
+    },
+    {
+      "process": "durable_assets",
+      "row": "training_electric_oven",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "cp_assets",
+      "baseline_name": "Electric batch oven for training",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Electric batch oven for training",
+      "verify_with": "Asset register, bills of quantity and lifetime use ledger"
+    },
+    {
+      "process": "durable_assets",
+      "row": "training_dough_mixer",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "cp_assets",
+      "baseline_name": "Powered dough mixer for training",
+      "searched": true,
+      "status": "open",
+      "screen": "specific input",
+      "reason": "Verify the exact procurement or internal transfer specification, unit, provider and included stages against the linked process and collection protocol.",
+      "scope": "Powered dough mixer for training",
+      "verify_with": "Asset register, bills of quantity and lifetime use ledger"
+    },
+    {
+      "process": "durable_assets",
+      "row": "training_refrigerator",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Number of items / Item(s)",
+      "collection": "cp_assets",
+      "baseline_name": "Reach-in refrigerator for training food storage",
+      "searched": true,
+      "status": "open",
+      "screen": "network",
+      "reason": "Match metered service units, workload period, provider scope and any included hardware, network and energy. Asset and service purchases have different boundaries.",
+      "scope": "Reach-in refrigerator for training food storage",
+      "verify_with": "Asset register, bills of quantity and lifetime use ledger"
+    },
+    {
+      "process": "durable_assets",
+      "row": "training_structure_concrete",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Volume / m3",
+      "collection": "cp_assets",
+      "baseline_name": "Ready-mixed structural concrete in the training building",
+      "searched": true,
+      "status": "open",
+      "screen": "building",
+      "reason": "Check the exact building asset or occupancy service, area versus area-time, service life and included operations against the facility register.",
+      "scope": "Ready-mixed structural concrete in the training building",
+      "verify_with": "Asset register, bills of quantity and lifetime use ledger"
+    },
+    {
+      "process": "durable_assets",
+      "row": "retired_training_oven",
+      "direction": "outputs",
+      "kind": "waste",
+      "unit": "Number of items / Item(s)",
+      "collection": "cp_assets",
+      "baseline_name": "Decommissioned electric training oven",
+      "searched": true,
+      "status": "open",
+      "screen": "waste",
+      "reason": "Match the material at discard by condition, moisture or contamination, physical unit and receiving route before using a treatment provider.",
+      "scope": "Decommissioned electric training oven",
+      "verify_with": "Asset register, bills of quantity and lifetime use ledger",
+      "quantity": {
+        "previous_warning": true,
+        "current_warning": true,
+        "decision": "foreground",
+        "basis": "Obtain the training oven cohort retirement register with matching receiver and treatment unit, and distinguish discarded units from repair, reuse and transfers. Use verified count-native treatment or receiver net kg from matched scale and tare records (matched specification and received configuration for a supported prospective route). Use the existing lifetime training-cohort use share and include treatment only where absent from the acquisition or asset profile. Leave unknown unit quantities or receiving routes unresolved."
+      }
+    },
+    {
+      "process": "managed_journeys",
+      "row": "contracted_placement_minibus",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Transport service / vehicle-km",
+      "collection": "cp_journeys",
+      "baseline_name": "Contracted minibus transport for learners on placement",
+      "searched": true,
+      "status": "open",
+      "screen": "transport",
+      "reason": "Confirm the observed mode, route and carrier contract, shipment or passenger unit, and which legs and direct burdens are included.",
+      "scope": "Contracted minibus transport for learners on placement",
+      "verify_with": "Carrier, travel and host record"
+    },
+    {
+      "process": "managed_journeys",
+      "row": "placement_supervision_rail",
+      "direction": "inputs",
+      "kind": "product",
+      "unit": "Transport service / passenger-km",
+      "collection": "cp_journeys",
+      "baseline_name": "Passenger rail trip for placement supervision",
+      "searched": true,
+      "status": "open",
+      "screen": "rail",
+      "reason": "Freight transport has a mass-distance reference. Verify passenger-km, passenger mode, route mix and service inclusions.",
+      "scope": "Passenger rail trip for placement supervision",
+      "verify_with": "Carrier, travel and host record",
+      "screened_identity": "8accca29-beb0-466e-af46-363909d1d344@01.01.002"
+    }
+  ]
+}

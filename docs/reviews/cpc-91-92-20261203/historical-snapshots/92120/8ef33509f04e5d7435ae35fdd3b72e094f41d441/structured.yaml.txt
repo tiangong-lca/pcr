@@ -1,0 +1,1654 @@
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.education-services.pre-primary-education-services"
+  classification_refs: "CPC 3.0 92120, narrower group-classroom route"
+  covered_products: "Delivered curriculum-led pre-primary classroom education for children aged three through five"
+  excluded_products: "Under-three developmental programmes, custodial or separately scheduled care, camps, formal primary instruction, remote and home-based routes, standalone specialist programmes"
+  representative_product: "Delivered in-person pre-primary classroom education attendance unit"
+  production_route: "Programme and room preparation, supervised classroom and outdoor curriculum, integrated routines, and site support"
+  market_state: "Completed service during a recorded reporting period, including publicly provided service"
+functional_unit:
+  what: "Delivery of in-person group pre-primary education in an eligible classroom programme"
+  how_much: "One eligible child-hour of actual attendance, represented by one delivery unit"
+  how_well: "The relevant pre-primary curriculum and delivered learning activities are documented, with group size and staffing disclosed. Use comparable programme scope and eligible attendance rules for comparison."
+  how_long_or_cycle: "60 eligible child-minutes. Collect delivery and attributable resources over a common reporting period covering the full school-year operating cycle, including the facility's idle intervals assigned to eligible delivery."
+  reference_flow_link: "classroom_attendance"
+system_boundary:
+  rules:
+    - rule_id: include_classroom
+      applies_to: "educational delivery"
+      rule: "Include programme planning, classroom preparation, learning materials, classroom and outdoor learning, room turnover, and integrated meals, rest, hygiene and accommodations when delivered. Identify pre-primary sessions independently from services that share their rooms, timetables or staff."
+      source_ids:
+        - un-cpc3-2025
+        - sfusd-tk
+        - fairsite-preschool
+        - djusd-spark
+    - rule_id: include_site
+      applies_to: "facility and playground"
+      rule: "Include attributable heating, cooling, ventilation, lighting, water, cleaning and maintenance during both occupied and vacant periods. Include the attributable manufacture, delivery, installation, maintenance, replacement and retirement of relevant building, playground, HVAC and classroom assets, whether owned or leased. Record any asset omission with relevance screening and sensitivity."
+      source_ids:
+        - kousovista-kindergarten-2025
+        - ec-pef-2021
+    - rule_id: include_supply
+      applies_to: "supplies and food"
+      rule: "Include upstream provision and freight for actually consumed materials, food and other operator-provided inputs. Where parents provide food, include site storage, service and treatment and disclose the excluded upstream household-supplied food. Treat kitchen activities and leftovers as programme inputs and wastes where evidenced."
+      source_ids:
+        - sfusd-tk
+        - ec-pef-2021
+    - rule_id: include_transport
+      applies_to: "logistics and transport"
+      rule: "Include operator-provided or contracted pupil transport serving the eligible programme, including attributable empty legs. Household travel and ordinary staff commuting are outside this product boundary. Disclose transport modes, excluded travel and shared route attribution."
+      source_ids:
+        - ec-pef-2021
+    - rule_id: include_treatment
+      applies_to: "emissions and residues"
+      rule: "Record on-site combustion and refrigerant release as direct elementary flows when present. Transfer collected waste and sewered wastewater to their verified routes. Include attributable collection and actual treatment once, at the modelled discharge point for each elementary release."
+      source_ids:
+        - kousovista-kindergarten-2025
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "An identified institution prepares an eligible classroom programme in a documented room and playground configuration, supported by records for acquired materials, utilities and assets."
+  starting_condition_role: "Foreground collection begins with programme and facility preparation and ends with completed eligible attendance and attribution of service residues. Include upstream supplies and asset life cycles and downstream treatment of residues."
+  product_classification_scope: "Institution-based, curriculum-led pre-primary group education, including integrated routines within the delivered educational schedule."
+  recursive_input_rule: "Consolidate a subcontracted eligible session using verified supplier quantities or the underlying activities once. Count its attendance only in the consolidated delivery model and reconcile it against operator and supplier records."
+  upstream_dataset_requirement: "Match commodity, equipment, delivery and treatment datasets to actual route, geography, period and physical unit. Separate any utility, freight or treatment already included by a supplier."
+  disclosure: "Disclose curriculum and observed session eligibility, time and room allocation, included routines and transport, inventory sources, asset life and exclusions, and unverified quantities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered pre-primary classroom education attendance unit"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Facility and room cohort"
+    - "curriculum and education level"
+    - "age bands at attendance"
+    - "session schedule and actual attendance coverage"
+    - "group size and educator ratio"
+    - "integrated meals and routines"
+    - "reporting period and location"
+    - "shared rooms and programme splits"
+    - "asset and transport boundary."
+reference_flows:
+  []
+measurement_rules:
+  - id: eligible_attendance
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "One delivery unit equals 60 eligible child-minutes. Intersect each child's documented presence with the education session actually delivered and the interval from the third birthday up to the sixth birthday. Deduplicate and merge overlaps across rooms and activity records before summing. Keep fractional delivered units until final reporting."
+  - id: numerator_quantity
+    applies_to: "attributable physical exchanges"
+    required_property_ref:
+      name: "Flow-specific property"
+      uuid: ""
+    required_unit: "Exchange unit"
+    rule: "Preserve actual meter commodity and units. Use the correct meter multiplier and gas reference conditions. Scale purchased classroom and cleaning supplies by physical use and document any count-to-mass conversion against batch-specific net contents."
+  - id: same_period
+    applies_to: "foreground quantity and attendance"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Quantity per reference flow"
+    rule: "Divide each eligible programme quantity by eligible units for that site and period. Collect full occupied and idle intervals, or disclose an incomplete period and withhold use as a representative full-cycle dataset."
+process_map:
+  - id: classroom
+    name: "Curriculum preparation and class delivery"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Provide and document eligible classroom and outdoor sessions."
+    quantitative_reference: "1 Item(s)"
+  - id: facility
+    name: "Room climate, lighting and water supply"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Condition and operate classrooms and shared site areas."
+    quantitative_reference: "Per reference flow"
+  - id: hygiene
+    name: "Classroom hygiene and waste handoff"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Supply hygiene and turnover, and route facility and classroom residues."
+    quantitative_reference: "Per reference flow"
+  - id: meal
+    name: "Meals in the programme day"
+    inclusion: "conditional"
+    inclusion_condition: "Meals or snacks are prepared or served in an eligible programme."
+    role: "Account for physical food supply, service and discards."
+    quantitative_reference: "Per reference flow"
+  - id: capital
+    name: "Building, playground and learning equipment"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Attribute relevant site and equipment life-cycle quantities."
+    quantitative_reference: "Per reference flow"
+  - id: pupil_transport
+    name: "Operator-provided pupil transport"
+    inclusion: "conditional"
+    inclusion_condition: "The provider operates or contracts transport attributed to eligible delivery."
+    role: "Include the attributable share of the vehicle route and upstream support."
+    quantitative_reference: "Per reference flow"
+process_inventory:
+  - id: classroom
+    label: "Curriculum preparation and class delivery"
+    inputs:
+      product:
+        - row_id: drawing_paper
+          role: "Uncoated drawing paper"
+          name: "Uncoated drawing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual mass issued for classroom art and work samples, allowing for stock returns."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_class_materials
+              source_ids:
+                - sfusd-tk
+            ranges: []
+        - row_id: wax_crayon
+          role: "Wax crayon"
+          name: "Wax crayon"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mass of crayons consumed in guided activities, from net issue records and observed stock changes."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_class_materials
+              source_ids:
+                - sfusd-tk
+            ranges: []
+        - row_id: pva_glue
+          role: "Polyvinyl acetate adhesive emulsion"
+          name: "Polyvinyl acetate adhesive emulsion"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Net mass of formulated adhesive issued and used where the product label identifies this formulation."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_class_materials
+              source_ids:
+                - sfusd-tk
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: classroom_attendance
+          role: "Delivered pre-primary classroom education attendance unit"
+          name: "Delivered pre-primary classroom education attendance unit"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Actual, non-overlapping eligible child attendance within the delivered group curriculum. A delivery unit represents 60 eligible child-minutes."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_attendance
+              source_ids:
+                - un-cpc3-2025
+                - sfusd-tk
+                - fairsite-preschool
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: facility
+    label: "Room climate, lighting and water supply"
+    inputs:
+      product:
+        - row_id: grid_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Gross metered grid electricity imported for attributable classroom and support loads, including the assigned standby share."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - kousovista-kindergarten-2025
+            ranges: []
+        - row_id: pipeline_gas
+          role: "Pipeline natural gas"
+          name: "Pipeline natural gas"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Metered gas fed to site heating equipment, if installed, at reported reference conditions."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - kousovista-kindergarten-2025
+            ranges: []
+        - row_id: district_heat
+          role: "Purchased district heat"
+          name: "Purchased district heat"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Thermal energy metered at the point of purchase where district heating serves the relevant zones."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: tap_water
+          role: "Municipal potable tap water"
+          name: "Municipal potable tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Metered intake attributable to the programme. Tag toilet, handwash, cleaning, kitchen and irrigation end uses without repeating the site inlet quantity."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: r32_added
+          role: "R-32 refrigerant"
+          name: "R-32 refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Service fill from maintenance records if the equipment nameplate confirms the use of R-32."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hvac
+              source_ids:
+                - kousovista-kindergarten-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: exported_electricity
+          role: "Electricity delivered to the grid"
+          name: "Electricity delivered to the grid"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Metered gross export where present, maintained separately as the generator co-output for partition and reconciliation. Do not subtract export from purchased electricity or add a credit to eligible classroom delivery."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - kousovista-kindergarten-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: r32_release
+          role: "Difluoromethane to air"
+          name: "Difluoromethane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Direct R-32 loss determined by refrigerant charge and recovery balance where this refrigerant is installed. Distinguish recovered mass from released mass."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hvac
+              source_ids:
+                - kousovista-kindergarten-2025
+            ranges: []
+        - row_id: fossil_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Direct carbon dioxide from attributed on-site gas combustion with a fuel- and equipment-matched factor or verified measurement when burning gas."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_combustion
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: fossil_methane
+          role: "Fossil methane to air"
+          name: "Fossil methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Direct methane from attributed on-site combustion, supported by fuel and equipment-specific evidence where applicable."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_combustion
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: combustion_n2o
+          role: "Nitrous oxide to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Direct nitrous oxide from attributed on-site combustion, supported by fuel and equipment-specific evidence where applicable."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_combustion
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+  - id: hygiene
+    label: "Classroom hygiene and waste handoff"
+    inputs:
+      product:
+        - row_id: liquid_hand_soap
+          role: "Liquid hand soap"
+          name: "Liquid hand soap"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Net soap consumed at attributable sinks, derived from recorded dispenser refill and stock quantities."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hygiene
+              source_ids:
+                - sfusd-tk
+            ranges: []
+        - row_id: sodium_hypochlorite
+          role: "Sodium hypochlorite solution"
+          name: "Sodium hypochlorite solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Mass of the purchased solution used if confirmed by label and cleaning inventory. Record formulation strength and count dilution water through the water inventory."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hygiene
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: pe_bin_liner
+          role: "Polyethylene bin liner"
+          name: "Polyethylene bin liner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Net mass of verified polyethylene liners used in eligible rooms and attributable shared points."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hygiene
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: sanitary_sewage
+          role: "Sanitary wastewater to municipal sewer"
+          name: "Sanitary wastewater to municipal sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Volume discharged to sewer. Use direct measurement or a documented water balance excluding irrigation, evaporation, and water in products or removed wastes."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residue
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: paper_recycling
+          role: "Source-separated waste paper"
+          name: "Source-separated waste paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mass of classroom paper transferred to the identified recycling stream, excluding incompatible items."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residue
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: residual_msw
+          role: "Residual municipal solid waste"
+          name: "Residual municipal solid waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mass received by the contracted residual collection route, excluding the separately weighed paper and food waste streams."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residue
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: meal
+    label: "Meals in the programme day"
+    inputs:
+      product:
+        - row_id: milk
+          role: "Pasteurized cow milk"
+          name: "Pasteurized cow milk"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Net amount of milk used during eligible meals where served. Measure milk on its as-served mass basis, including attributable leftovers in the input."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_meal
+              source_ids:
+                - sfusd-tk
+            ranges: []
+        - row_id: dry_rice
+          role: "Dry milled rice"
+          name: "Dry milled rice"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Uncooked mass issued to identified eligible meals where the kitchen prepares milled rice. Keep cooked weight in the recipe balance."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_meal
+              source_ids:
+                - sfusd-tk
+            ranges: []
+        - row_id: dish_detergent
+          role: "Liquid dishwashing detergent"
+          name: "Liquid dishwashing detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Formulated detergent consumed for eligible meal service where dishwashing takes place at the site."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_meal
+              source_ids:
+                - sfusd-tk
+            ranges: []
+        - row_id: paperboard_carton
+          role: "Aseptic multilayer beverage carton"
+          name: "Aseptic multilayer beverage carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Purchased packaging mass attributable to beverages actually served, where the identified carton is used. Add it only if the linked beverage inventory excludes this carton."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_meal
+              source_ids:
+                - sfusd-tk
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: separate_food_waste
+          role: "Separately collected food waste"
+          name: "Separately collected food waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weighed kitchen and plate food waste in its collected wet condition where a distinct stream is collected."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_meal
+              source_ids:
+                - sfusd-tk
+            ranges: []
+        - row_id: carton_recycling
+          role: "Source-separated beverage carton waste"
+          name: "Source-separated beverage carton waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Mass of emptied beverage cartons transferred to a verified separate route where segregated. If disposed with residual waste, retain the share there and make no separate output entry."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_meal
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: capital
+    label: "Building, playground and learning equipment"
+    inputs:
+      product:
+        - row_id: structural_concrete
+          role: "Ready-mix structural concrete"
+          name: "Ready-mix structural concrete"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Attributed quantity of installed ready-mix structural concrete for component-based building inventories, where present."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - kousovista-kindergarten-2025
+            ranges: []
+        - row_id: clay_brick
+          role: "Fired clay masonry brick"
+          name: "Fired clay masonry brick"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Attributed mass of installed fired clay brick where the asset inventory confirms brick masonry."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - kousovista-kindergarten-2025
+            ranges: []
+        - row_id: play_slide
+          role: "Stainless-steel playground slide"
+          name: "Stainless-steel playground slide"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Attributed count from the register of installed stainless-steel slides, with manufacturing and retirement inventory tied to the actual design."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - sfusd-tk
+                - ec-pef-2021
+            ranges: []
+        - row_id: plywood_shelf
+          role: "Plywood classroom shelf"
+          name: "Plywood classroom shelf"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Attributed count from the furniture register where the item uses the named material and has a compatible life-cycle profile."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: air_water_heat_pump
+          role: "Air-to-water heat pump"
+          name: "Air-to-water heat pump"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Attributed number of units of this heat pump type, where installed. Keep operational electricity and service fills separate from asset manufacture."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - kousovista-kindergarten-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: demolition_brick
+          role: "Brick demolition waste"
+          name: "Brick demolition waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Attributed nonreused brick discard with a verified handling route, where separately modelled and not already covered by the linked asset profile."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - kousovista-kindergarten-2025
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: pupil_transport
+    label: "Operator-provided pupil transport"
+    inputs:
+      product:
+        - row_id: contracted_bus
+          role: "Contracted school bus transport service"
+          name: "Contracted school bus transport service"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Eligible share of contracted bus route vehicle-km, including attributable deadhead. Use an inventory for the actual mode and vehicle."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: bus_diesel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Recorded diesel physically consumed by an operator-run diesel bus, if used, net of unrelated or supplier-modelled fuel."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: bus_fossil_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Direct carbon dioxide from operator-run diesel bus combustion where modelled from actual fuel with a matched factor. Record other direct pollutant identities separately."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: bus_n2o
+          role: "Nitrous oxide to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Direct nitrous oxide from operator-run diesel bus combustion when a vehicle- and fuel-matched estimate or measurement is available. The flow cards identify specific possible exchanges. A product example is applicable only when the site's measured carrier, material, formulation or disposal route matches it. Record each additional material, refrigerant, emission, packaging component or treatment route that occurs as its own physical exchange. Document the reason for every material exclusion. A blank record is an evidence gap, distinct from a demonstrated absence. Use site records for quantities."
+          amount:
+            expression: "Attributable physical quantity divided by eligible delivered units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+allocation_rules:
+  - rule_id: separate_programmes
+    applies_to: "eligible classroom and other uses"
+    rule: "Identify each co-located programme, including primary school, before- and after-care and non-school community use. Trace dedicated assets, supplies and submetered resources directly to the programmes served. Retain all measured use in the reconciliation, including use outside the study scope."
+    source_ids:
+      - djusd-spark
+      - ec-pef-2021
+  - rule_id: share_facility
+    applies_to: "residual common metered totals"
+    rule: "Subtract directly assigned quantities first. For remaining variable thermal or lighting use, prefer verified zone load and operating schedules. Otherwise use serviced area × relevant scheduled system hours where a check against the loads shows this is representative. For shared water, use fixture activity or documented water-user visits where consumption behaves similarly. Separate idle and standby pools and assign their use by reserved serviced area and time, or direct evidence of the programmes causing that load. Reconcile the residual, all programme shares and any measured discrepancy to the original meter."
+    source_ids:
+      - ec-pef-2021
+      - kousovista-kindergarten-2025
+  - rule_id: share_activity
+    applies_to: "cleaning, meals, and transport"
+    rule: "Trace cleaning to cleaned area and cleaning events for each service, meals to comparable portions or measured ingredient and serving loads, and mixed bus journeys to passenger-distance by route segment. For each dedicated or pooled empty leg, use evidenced route ownership or the associated loaded route shares. Where child attendance is absent but a trip still occurs, retain its quantity by the reserved service route or fleet assignment. Do not drop unused trips from the numerator."
+    source_ids:
+      - sfusd-tk
+      - djusd-spark
+      - ec-pef-2021
+  - rule_id: share_assets
+    applies_to: "buildings, play equipment, furniture and HVAC"
+    rule: "Allocate each identified asset cohort across its full evidenced useful life and all programmes. Use reserved serviced area and time for rooms and building fabric, or task and use records for dedicated and shared equipment. Include idle reservation in the beneficiaries' shares and account separately for evidenced uses outside the eligible service. Reconcile all period and programme shares of each asset to its complete life-cycle quantity. Record each routine maintenance exchange either in the current period's operating inventory or in the linked asset profile, according to the selected boundary and coverage. Treat a replacement as a separate linked cohort only where its embedded burden is outside the original cohort profile."
+    source_ids:
+      - ec-pef-2021
+      - kousovista-kindergarten-2025
+  - rule_id: separate_exports
+    applies_to: "exported electricity and routed wastes"
+    rule: "If on-site generation exports electricity, record measured import, self-use and export separately, subdivide export-related equipment and generation first, then allocate any unresolved generation infrastructure by verified lifetime delivered electricity shares. Assign attributable self-use to site loads. Never net export against gross import or assign an avoided-electricity credit here. Link actual waste treatment and any verified recovery without a second avoided-product credit."
+    source_ids:
+      - ec-pef-2021
+      - kousovista-kindergarten-2025
+  - rule_id: reject_invalid_share
+    applies_to: "all allocated exchanges"
+    rule: "Require a finite positive driver total, finite nonnegative components on the same boundary and basis, and shares that close to one within reported measurement precision. Investigate missing beneficiaries, unmeasured residuals, conflicting units and zero denominators before use. Retain the evidence for any alternative physical driver and a sensitivity check when the choice materially affects the result."
+    source_ids:
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_attendance
+      process_id: "classroom"
+      flow_role: "delivered units"
+      record_type: "attendance record"
+      raw_fields: "pseudonymous child key, age eligibility by date, presence interval, actual session start and end, programme, room, closure or cancellation"
+      collection_method: "Cross-check timestamped sign-ins or equivalent actual attendance records against the lesson timetable and actual delivery. Use data-minimized evidence outside the public dataset."
+      unit: "child-minute"
+      frequency: "each session"
+      temporal_coverage: "full reporting period"
+      site_scope: "eligible classrooms and their assigned outdoor learning"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "coverage reconciliation, exception and duplicate log, verified curriculum and delivery calendar"
+    - protocol_id: cp_class_materials
+      process_id: "classroom"
+      flow_role: "consumed learning supplies"
+      record_type: "issue and stock record"
+      raw_fields: "material, specification, packaging type, purchased quantity, net mass by SKU, beginning and ending stock, class issue, return"
+      collection_method: "Reconcile physical issues to stock and use representative measured net contents or batch specifications for unit conversion."
+      unit: "kg by article"
+      frequency: "each issue and period stocktake"
+      temporal_coverage: "same reporting period as attendance"
+      site_scope: "in-scope room plus shared preparation store"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "issue records, stocktake, product labels and measured sample basis"
+    - protocol_id: cp_utility
+      process_id: "facility"
+      flow_role: "metered utilities and shared drivers"
+      record_type: "meter and room log"
+      raw_fields: "serial, carrier, read dates, units, multiplier, import, export, zone, floor area, operating and standby schedules, fixture-use counts"
+      collection_method: "Reconcile submeter and main-meter bills or logs. Separate non-overlapping meters and utility commodities. Capture generation import and export boundaries where installed."
+      unit: "kWh, m3, m2·h, fixture visit"
+      frequency: "monthly or shorter interval"
+      temporal_coverage: "occupied and unoccupied intervals in the whole reporting cycle"
+      site_scope: "eligible rooms, served common spaces and all users of shared meters"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter diagram, bills, BMS or equipment schedules, balance and residual check"
+    - protocol_id: cp_hvac
+      process_id: "facility"
+      flow_role: "refrigerant charge and loss"
+      record_type: "equipment service record"
+      raw_fields: "unit ID, refrigerant identity, starting and closing charge, added mass, recovery, transfer and disposal details"
+      collection_method: "Match the unit nameplate to maintenance and recovery tickets. Account for installed charge in the asset ledger when included there."
+      unit: "kg by refrigerant"
+      frequency: "each event and closing reconciliation"
+      temporal_coverage: "same reporting period and any relevant installation or retirement event"
+      site_scope: "HVAC zones serving the school boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "nameplate, tickets, charge balance, transfer and recovery evidence"
+    - protocol_id: cp_combustion
+      process_id: "facility"
+      flow_role: "direct stationary releases"
+      record_type: "fuel and emission record"
+      raw_fields: "fuel, attributed amount, unit and standard conditions, equipment technology, emission species, measurement or factor and basis"
+      collection_method: "Reconcile actual fuel use to the utility records and select qualified measurement or compatible factors for each elementary emission."
+      unit: "kg by emitted species"
+      frequency: "billing period and source change"
+      temporal_coverage: "same reporting period"
+      site_scope: "on-site combustion only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "fuel records, equipment specification and factor or measurement provenance"
+    - protocol_id: cp_hygiene
+      process_id: "hygiene"
+      flow_role: "cleaning and hygiene consumables"
+      record_type: "cleaning log and stock record"
+      raw_fields: "site area, frequency, chemical identity and concentration, dispensed mass, product label, liner material and count, inventory change"
+      collection_method: "Log cleaning rounds and dispenser refills, and convert stock draws to net use by labeled composition and package weights. Record separately measured laundry or a verified contracted laundry inventory if provided."
+      unit: "kg by material, m2 by cleaning event"
+      frequency: "each event or auditable aggregate"
+      temporal_coverage: "same reporting period"
+      site_scope: "eligible rooms and attributable common areas"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "cleaning checklist, stock reconciliation and formulation or supplier evidence"
+    - protocol_id: cp_residue
+      process_id: "hygiene"
+      flow_role: "collected waste and wastewater"
+      record_type: "weight ticket and discharge record"
+      raw_fields: "stream code, origin, mass or volume, collected or discharged date, collection and receiving route, separate handling and contamination, water balance inputs"
+      collection_method: "Verify hauler and facility records. Use metered wastewater or reconciled intake and non-sewer uses. Check that measured quantities refer to each actual treatment route."
+      unit: "kg by stream, m3 by discharge route"
+      frequency: "each collection or billing cycle"
+      temporal_coverage: "same reporting period"
+      site_scope: "classroom, common rooms and sanitary catchment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "manifests, weight or meter calibration, utility balance and treatment route confirmation"
+    - protocol_id: cp_meal
+      process_id: "meal"
+      flow_role: "food, cleaning and meal residues"
+      record_type: "kitchen stock, service and waste log"
+      raw_fields: "menu, ingredient batch and net mass, delivered and served portions by programme, spills and leftovers, packaging, detergent, kitchen meter share, food waste route"
+      collection_method: "Weigh or reconstruct consumed ingredient quantities from issue and recipe records. Reconcile prepared and served portions with discards and stock. Separate operator and household supply and record route-specific treatment."
+      unit: "kg by ingredient or waste stream, portions as allocation evidence"
+      frequency: "each meal or traced lot"
+      temporal_coverage: "same reporting period"
+      site_scope: "serving and shared preparation areas"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "menus, weighed yield or recipes, delivery notes, segregated waste tickets"
+    - protocol_id: cp_assets
+      process_id: "capital"
+      flow_role: "lifetime stock and attributable shares"
+      record_type: "asset cohort ledger"
+      raw_fields: "asset ID, zone, component quantities, installed dates, evidenced service life, use by period and programme, ownership, repair, replacement and disposal"
+      collection_method: "Reconcile plans, purchase and maintenance evidence and treatment records against the register. Use supplier lifecycle coverage or traceable bills of material with explicit phase boundaries."
+      unit: "component physical unit, years, m2·h or equipment use hours"
+      frequency: "commissioning and each change, review annually"
+      temporal_coverage: "original service life plus replacement cohorts and reporting-period slices"
+      site_scope: "shared building, dedicated classroom, outdoor play site and equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "quantity takeoff, lifetime evidence, share matrix and non-overlap audit"
+    - protocol_id: cp_transport
+      process_id: "pupil_transport"
+      flow_role: "attributable bus runs and direct release"
+      record_type: "route and fuel log"
+      raw_fields: "mode, vehicle, origin/destination, segment distance, riders by programme, empty legs, dedicated use, fuel or electricity, supplier boundary and factor evidence"
+      collection_method: "Reconcile dispatch and anonymized rider logs against vehicle data or carrier quantities. Quantify owned and contracted legs separately and keep related empty travel."
+      unit: "vehicle-km, passenger-km, L, kWh, kg by species"
+      frequency: "each run, reconcile by billing period"
+      temporal_coverage: "same reporting period"
+      site_scope: "eligible and shared operator-arranged routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "route ledger, invoices, vehicle measurement and attribution basis"
+  calculation_rules:
+    - id: delivered_units
+      applies_to: "reference output"
+      rule: "D = total eligible child-minutes / 60. Clip presence to actual eligible sessions, apply the age window, take the union of each child's overlapping eligible intervals, and then sum. Retain fractions. Exclude signed-up children with no evidence of presence, staff, cancelled sessions and time outside the eligible programme."
+      inputs:
+        - "timestamped attendance"
+        - "actual delivered timetable"
+        - "age eligibility"
+      output: "D delivered units in the observation period"
+      source_ids:
+        - un-cpc3-2025
+        - sfusd-tk
+        - fairsite-preschool
+    - id: allocate_meter_pool
+      applies_to: "shared resource or waste stream"
+      rule: "Directly assigned quantities are taken out first. For each residual pool R, assign R × d / T, where d is the eligible programme's causal driver and T is the driver total for all beneficiaries including uses outside the boundary. Direct quantities plus all allocated amounts must reconcile to the meter or stream total."
+      inputs:
+        - "total reading"
+        - "direct evidence"
+        - "physical drivers and beneficiaries"
+      output: "attributable quantity by programme and commodity"
+      source_ids:
+        - ec-pef-2021
+        - kousovista-kindergarten-2025
+    - id: annual_asset_quantity
+      applies_to: "asset phase inventory"
+      rule: "For an asset cohort with full lifetime inventory vector A, installed use period length t and full useful life L on the same time basis, assign A × t / L × s to the eligible programme, where s is its physical-use share in that period. Sum time slices across the complete service life and all mutually exclusive programmes, with one accounting for each idle share. Verify that time weights sum to one, and s across all beneficiaries in each period sums to one. Reconcile every like-for-like inventory component to A. Split replacements or allocate their documented share inside a full asset profile once. Include future slices explicitly when forecast, and re-evaluate the reconciled schedule if retirement or use changes."
+      inputs:
+        - "phase quantities"
+        - "installed life"
+        - "consecutive time slices and use shares"
+      output: "attributable reporting-period assets, maintenance, replacement and retirement quantities by phase"
+      source_ids:
+        - ec-pef-2021
+        - kousovista-kindergarten-2025
+    - id: refrigerant_balance
+      applies_to: "refrigerant charge and direct release"
+      rule: "Direct loss = opening installed charge + charge added − closing installed charge − recovered or transferred mass. Apply by equipment and refrigerant identity. Resolve a negative or otherwise inconsistent balance before use. Assign actual releases to zones using the served load or physical evidence."
+      inputs:
+        - "opening and closing charge"
+        - additions
+        - recovery
+        - "transfers and zones"
+      output: "direct emitted mass by compound or confirmed formulation"
+      source_ids:
+        - kousovista-kindergarten-2025
+        - ec-pef-2021
+    - id: transport_segments
+      applies_to: "operator-arranged pupil travel"
+      rule: "For each mixed loaded segment, attribute vehicle-distance and corresponding fuel to the eligible passenger-distance share on that segment. Allocate empty legs linked to the same route using the documented loaded route share or attributable reserved trip. Link complete supplier inventory or model background fuel supply, assets and direct releases, once per segment."
+      inputs:
+        - "trip manifest"
+        - "segment distance"
+        - "programme roster"
+        - "vehicle data and carrier boundary"
+      output: "attributable travel quantities and direct emissions"
+      source_ids:
+        - ec-pef-2021
+    - id: normalize_inventory
+      applies_to: "all eligible exchanges"
+      rule: "Divide the same-period eligible quantity Q by delivered units D. If D is zero, negative, non-finite or unverified, reject the result. For a compatible combined dataset, sum the attributable quantities and verified delivered units before division. Keep original numerator units and report fractional activity."
+      inputs:
+        - "eligible physical exchange quantities and verified D"
+      output: "exchange quantity per reference flow"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: quality_attendance
+      applies_to: "denominator"
+      requirement: "Report attendance coverage, data gaps, off-schedule records, closures and the age cut. Use actual records rather than seats, capacity, scheduled hours or enrolled headcount."
+      evidence: "anonymized attendance coverage audit and programme calendar"
+    - id: quality_driver
+      applies_to: "electricity, fuels, water, waste and shared support"
+      requirement: "Use a common date, meter and programme boundary. Separate occupied service attribution, shared operating pools and idle loads. Separate measured, supplier-provided, calculated and estimated fractions."
+      evidence: "meter balance, material reconciliation, shared-driver worksheet and uncertainty"
+    - id: quality_assets
+      applies_to: "buildings and durable items"
+      requirement: "Verify inventory and relevant service life against procurement, drawings and maintained registers. Document asset coverage, actually observed versus projected slices and sensitivity to life and intensity assumptions."
+      evidence: "linked asset scope, component quantities and reconciled whole-life table"
+    - id: quality_treatment
+      applies_to: "treatment, transport and packaging"
+      requirement: "Verify where food, paper, residual waste, recovered refrigerant and retired assets are handled. Track applicable fuel, transport and materials by exact identity and source route."
+      evidence: "vendor evidence, invoices, manifests, formulated product labels and route match"
+validation_rules:
+  - rule_id: validate_product
+    applies_to: "scope and qualifiers"
+    rule: "Require the actual group curriculum, delivered schedule and classroom setting in the eligible age band. Reject combined education and childcare or primary-school attendance with no reliable schedule and attribution split."
+    source_ids:
+      - un-cpc3-2025
+      - sfusd-tk
+      - djusd-spark
+  - rule_id: validate_denominator
+    applies_to: "completed attendance units"
+    rule: "Require a finite positive verified D. Reject enrolment, classrooms, capacity, gross site hours, contracted slots or costs as the reference denominator. Require documented coverage for the same site, programme and reporting cycle as the numerator."
+    source_ids:
+      - sfusd-tk
+      - fairsite-preschool
+      - ec-pef-2021
+  - rule_id: validate_shares
+    applies_to: "allocation and overlapping records"
+    rule: "Require causal drivers and reconciled totals. Reject duplicate charge from main meters and submeters, overlapping programmes assigned the same measured amount, unsupported zero fills, mixed-unit drivers, and missing or nonpositive driver totals."
+    source_ids:
+      - ec-pef-2021
+      - kousovista-kindergarten-2025
+  - rule_id: validate_asset
+    applies_to: "service life and equipment"
+    rule: "Reject zero, negative, unverified or inconsistent service life; overlapping cohort coverage; missing other-user or idle shares; and a life-cycle schedule that fails to reconcile to the asset basis."
+    source_ids:
+      - ec-pef-2021
+      - kousovista-kindergarten-2025
+  - rule_id: validate_flows
+    applies_to: "physical inventory"
+    rule: "Require one specific exchange per flow with consistent property, unit, material or substance and route. Reject double-counted utility supply or emissions, wastewater treatment and disposal; disclose unresolved identities, treatments and relevant input gaps."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: validate_comparison
+    applies_to: "downstream reuse"
+    rule: "Restrict comparison to compatible scope, age and curriculum strata, session and staffing structure, occupancy, climate, transport and asset assumptions. Environmental comparisons of eligible attendance cannot substantiate learning equivalence or outcomes."
+    source_ids:
+      - un-cpc3-2025
+      - ec-pef-2021
+      - kousovista-kindergarten-2025
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "A physical inventory contribution for a compatible institution-based pre-primary service measured in eligible delivery units"
+  allowed_use: "Model comparable delivered eligible child-hours with documented location, education programme, calendar, premises and inclusion profile"
+  excluded_use: "Extrapolation to day care, early development education for under-three children, formal primary instruction, unverified slot-hours or learning-outcome comparisons"
+  required_metadata: "Facility, location, measured period, programme description, eligible age bands, indoor and outdoor groups, class and staffing structure, reports of meal and support inclusion, allocations, assets and transport"
+  required_quality_disclosure: "Attendance coverage, billed and unmetered periods, allocation and idle operations, fuel and technology mix, asset life evidence and uncertainty, wastewater and waste routes, data gaps and exclusions"
+  update_trigger: "Curriculum classification, age cohort, attendance system, timetable, room sharing, meal or transport scope, utilities, installed equipment or asset-service assumptions change"
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 498–499 and 511"
+    used_for: "Education level, subclass boundaries and service exclusions"
+  - id: "sfusd-tk"
+    type: "official_guidance"
+    reference: "[SFUSD Transitional Kindergarten](https://www.sfusd.edu/vi/node/16652), programme, example daily routine and school-term sections"
+    used_for: "Institutional classroom service, curriculum and integrated routines"
+  - id: "fairsite-preschool"
+    type: "official_guidance"
+    reference: "[Fairsite Learning Center Registration and Program Descriptions](https://fairsite.galt.k12.ca.us/Preschool--TK/Registration--Program-Descriptions/), State Preschool Program"
+    used_for: "Institutional preschool operation and distinct programme schedules"
+  - id: "djusd-spark"
+    type: "official_guidance"
+    reference: "[Davis Joint Unified School District S.P.A.R.K. After-School Programs](https://www.djusd.k12.ca.us/instruction/programs/DJUSDSPARK), TK S.P.A.R.K."
+    used_for: "Distinct care services surrounding the educational timetable"
+  - id: "kousovista-kindergarten-2025"
+    type: "literature"
+    reference: "[Kousovista et al., Applied Sciences 15(5), 2330](https://doi.org/10.3390/app15052330), sections 3.1–3.2 and 4.1.1 and Tables 2–3"
+    used_for: "Observed and modelled kindergarten energy, HVAC assets and idle loads; no transferable quantities or factors"
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), PEF Method sections 3.2.1, 4.4.4 and 4.5"
+    used_for: "Relevance of infrastructure and allocation hierarchy; the classroom denominator, activity drivers and reconciliation are specific to this PCR"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:d960a687d36a5ace285f4d421f96ea33700b9e62fdfce05d80d228fec60853d4"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5378"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5378
+          line: 57
+          column: 1
+        end:
+          offset: 8898
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identified institution prepares an eligible classroom programme in a documented room and playground configuration, supported by records for acquired materials, utilities and assets. |\n| starting_condition_role | Foreground collection begins with programme and facility preparation and ends with completed eligible attendance and attribution of service residues. Include upstream supplies and asset life cycles and downstream treatment of residues. |\n| product_classification_scope | Institution-based, curriculum-led pre-primary group education, including integrated routines within the delivered educational schedule. |\n| recursive_input_rule | Consolidate a subcontracted eligible session using verified supplier quantities or the underlying activities once. Count its attendance only in the consolidated delivery model and reconcile it against operator and supplier records. |\n| upstream_dataset_requirement | Match commodity, equipment, delivery and treatment datasets to actual route, geography, period and physical unit. Separate any utility, freight or treatment already included by a supplier. |\n| disclosure | Disclose curriculum and observed session eligibility, time and room allocation, included routines and transport, inventory sources, asset life and exclusions, and unverified quantities. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `include_classroom` | educational delivery | Include programme planning, classroom preparation, learning materials, classroom and outdoor learning, room turnover, and integrated meals, rest, hygiene and accommodations when delivered. Identify pre-primary sessions independently from services that share their rooms, timetables or staff. | `un-cpc3-2025`, `sfusd-tk`, `fairsite-preschool`, `djusd-spark` |\n| `include_site` | facility and playground | Include attributable heating, cooling, ventilation, lighting, water, cleaning and maintenance during both occupied and vacant periods. Include the attributable manufacture, delivery, installation, maintenance, replacement and retirement of relevant building, playground, HVAC and classroom assets, whether owned or leased. Record any asset omission with relevance screening and sensitivity. | `kousovista-kindergarten-2025`, `ec-pef-2021` |\n| `include_supply` | supplies and food | Include upstream provision and freight for actually consumed materials, food and other operator-provided inputs. Where parents provide food, include site storage, service and treatment and disclose the excluded upstream household-supplied food. Treat kitchen activities and leftovers as programme inputs and wastes where evidenced. | `sfusd-tk`, `ec-pef-2021` |\n| `include_transport` | logistics and transport | Include operator-provided or contracted pupil transport serving the eligible programme, including attributable empty legs. Household travel and ordinary staff commuting are outside this product boundary. Disclose transport modes, excluded travel and shared route attribution. | `ec-pef-2021` |\n| `include_treatment` | emissions and residues | Record on-site combustion and refrigerant release as direct elementary flows when present. Transfer collected waste and sewered wastewater to their verified routes. Include attributable collection and actual treatment once, at the modelled discharge point for each elementary release. | `kousovista-kindergarten-2025`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 168
+              line: 8
+              column: 1
+            end:
+              offset: 200
+              line: 8
+              column: 33
+          text: "# Pre-primary education services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5378
+              line: 57
+              column: 1
+            end:
+              offset: 5399
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35905"
+      family: "allocation"
+      span:
+        start:
+          offset: 35905
+          line: 695
+          column: 1
+        end:
+          offset: 39642
+          line: 706
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_programmes` | eligible classroom and other uses | Identify each co-located programme, including primary school, before- and after-care and non-school community use. Trace dedicated assets, supplies and submetered resources directly to the programmes served. Retain all measured use in the reconciliation, including use outside the study scope. | `djusd-spark`, `ec-pef-2021` |\n| `share_facility` | residual common metered totals | Subtract directly assigned quantities first. For remaining variable thermal or lighting use, prefer verified zone load and operating schedules. Otherwise use serviced area × relevant scheduled system hours where a check against the loads shows this is representative. For shared water, use fixture activity or documented water-user visits where consumption behaves similarly. Separate idle and standby pools and assign their use by reserved serviced area and time, or direct evidence of the programmes causing that load. Reconcile the residual, all programme shares and any measured discrepancy to the original meter. | `ec-pef-2021`, `kousovista-kindergarten-2025` |\n| `share_activity` | cleaning, meals, and transport | Trace cleaning to cleaned area and cleaning events for each service, meals to comparable portions or measured ingredient and serving loads, and mixed bus journeys to passenger-distance by route segment. For each dedicated or pooled empty leg, use evidenced route ownership or the associated loaded route shares. Where child attendance is absent but a trip still occurs, retain its quantity by the reserved service route or fleet assignment. Do not drop unused trips from the numerator. | `sfusd-tk`, `djusd-spark`, `ec-pef-2021` |\n| `share_assets` | buildings, play equipment, furniture and HVAC | Allocate each identified asset cohort across its full evidenced useful life and all programmes. Use reserved serviced area and time for rooms and building fabric, or task and use records for dedicated and shared equipment. Include idle reservation in the beneficiaries' shares and account separately for evidenced uses outside the eligible service. Reconcile all period and programme shares of each asset to its complete life-cycle quantity. Record each routine maintenance exchange either in the current period's operating inventory or in the linked asset profile, according to the selected boundary and coverage. Treat a replacement as a separate linked cohort only where its embedded burden is outside the original cohort profile. | `ec-pef-2021`, `kousovista-kindergarten-2025` |\n| `separate_exports` | exported electricity and routed wastes | If on-site generation exports electricity, record measured import, self-use and export separately, subdivide export-related equipment and generation first, then allocate any unresolved generation infrastructure by verified lifetime delivered electricity shares. Assign attributable self-use to site loads. Never net export against gross import or assign an avoided-electricity credit here. Link actual waste treatment and any verified recovery without a second avoided-product credit. | `ec-pef-2021`, `kousovista-kindergarten-2025` |\n| `reject_invalid_share` | all allocated exchanges | Require a finite positive driver total, finite nonnegative components on the same boundary and basis, and shares that close to one within reported measurement precision. Investigate missing beneficiaries, unmeasured residuals, conflicting units and zero denominators before use. Retain the evidence for any alternative physical driver and a sensitivity check when the choice materially affects the result. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 168
+              line: 8
+              column: 1
+            end:
+              offset: 200
+              line: 8
+              column: 33
+          text: "# Pre-primary education services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35905
+              line: 695
+              column: 1
+            end:
+              offset: 35945
+              line: 695
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_51877"
+      family: "validation"
+      span:
+        start:
+          offset: 51877
+          line: 743
+          column: 1
+        end:
+          offset: 53980
+          line: 754
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_product` | scope and qualifiers | Require the actual group curriculum, delivered schedule and classroom setting in the eligible age band. Reject combined education and childcare or primary-school attendance with no reliable schedule and attribution split. | `un-cpc3-2025`, `sfusd-tk`, `djusd-spark` |\n| `validate_denominator` | completed attendance units | Require a finite positive verified D. Reject enrolment, classrooms, capacity, gross site hours, contracted slots or costs as the reference denominator. Require documented coverage for the same site, programme and reporting cycle as the numerator. | `sfusd-tk`, `fairsite-preschool`, `ec-pef-2021` |\n| `validate_shares` | allocation and overlapping records | Require causal drivers and reconciled totals. Reject duplicate charge from main meters and submeters, overlapping programmes assigned the same measured amount, unsupported zero fills, mixed-unit drivers, and missing or nonpositive driver totals. | `ec-pef-2021`, `kousovista-kindergarten-2025` |\n| `validate_asset` | service life and equipment | Reject zero, negative, unverified or inconsistent service life; overlapping cohort coverage; missing other-user or idle shares; and a life-cycle schedule that fails to reconcile to the asset basis. | `ec-pef-2021`, `kousovista-kindergarten-2025` |\n| `validate_flows` | physical inventory | Require one specific exchange per flow with consistent property, unit, material or substance and route. Reject double-counted utility supply or emissions, wastewater treatment and disposal; disclose unresolved identities, treatments and relevant input gaps. | `ec-pef-2021` |\n| `validate_comparison` | downstream reuse | Restrict comparison to compatible scope, age and curriculum strata, session and staffing structure, occupancy, climate, transport and asset assumptions. Environmental comparisons of eligible attendance cannot substantiate learning equivalence or outcomes. | `un-cpc3-2025`, `ec-pef-2021`, `kousovista-kindergarten-2025` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 168
+              line: 8
+              column: 1
+            end:
+              offset: 200
+              line: 8
+              column: 33
+          text: "# Pre-primary education services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 51877
+              line: 743
+              column: 1
+            end:
+              offset: 51899
+              line: 743
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "include_classroom"
+      identity_kind: "explicit"
+      unit_id: "normative_5378"
+      source_span:
+        start:
+          offset: 6873
+          line: 72
+          column: 1
+        end:
+          offset: 7279
+          line: 72
+          column: 407
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "include_site"
+      identity_kind: "explicit"
+      unit_id: "normative_5378"
+      source_span:
+        start:
+          offset: 7280
+          line: 73
+          column: 1
+        end:
+          offset: 7765
+          line: 73
+          column: 486
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "include_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_5378"
+      source_span:
+        start:
+          offset: 7766
+          line: 74
+          column: 1
+        end:
+          offset: 8168
+          line: 74
+          column: 403
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "include_transport"
+      identity_kind: "explicit"
+      unit_id: "normative_5378"
+      source_span:
+        start:
+          offset: 8169
+          line: 75
+          column: 1
+        end:
+          offset: 8512
+          line: 75
+          column: 344
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "include_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_5378"
+      source_span:
+        start:
+          offset: 8513
+          line: 76
+          column: 1
+        end:
+          offset: 8896
+          line: 76
+          column: 384
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_programmes"
+      identity_kind: "explicit"
+      unit_id: "normative_35905"
+      source_span:
+        start:
+          offset: 36018
+          line: 699
+          column: 1
+        end:
+          offset: 36406
+          line: 699
+          column: 389
+    - pointer: "/allocation_rules/1"
+      rule_id: "share_facility"
+      identity_kind: "explicit"
+      unit_id: "normative_35905"
+      source_span:
+        start:
+          offset: 36407
+          line: 700
+          column: 1
+        end:
+          offset: 37128
+          line: 700
+          column: 722
+    - pointer: "/allocation_rules/2"
+      rule_id: "share_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_35905"
+      source_span:
+        start:
+          offset: 37129
+          line: 701
+          column: 1
+        end:
+          offset: 37713
+          line: 701
+          column: 585
+    - pointer: "/allocation_rules/3"
+      rule_id: "share_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_35905"
+      source_span:
+        start:
+          offset: 37714
+          line: 702
+          column: 1
+        end:
+          offset: 38564
+          line: 702
+          column: 851
+    - pointer: "/allocation_rules/4"
+      rule_id: "separate_exports"
+      identity_kind: "explicit"
+      unit_id: "normative_35905"
+      source_span:
+        start:
+          offset: 38565
+          line: 703
+          column: 1
+        end:
+          offset: 39163
+          line: 703
+          column: 599
+    - pointer: "/allocation_rules/5"
+      rule_id: "reject_invalid_share"
+      identity_kind: "explicit"
+      unit_id: "normative_35905"
+      source_span:
+        start:
+          offset: 39164
+          line: 704
+          column: 1
+        end:
+          offset: 39640
+          line: 704
+          column: 477
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_product"
+      identity_kind: "explicit"
+      unit_id: "normative_51877"
+      source_span:
+        start:
+          offset: 51972
+          line: 747
+          column: 1
+        end:
+          offset: 52285
+          line: 747
+          column: 314
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_51877"
+      source_span:
+        start:
+          offset: 52286
+          line: 748
+          column: 1
+        end:
+          offset: 52640
+          line: 748
+          column: 355
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_shares"
+      identity_kind: "explicit"
+      unit_id: "normative_51877"
+      source_span:
+        start:
+          offset: 52641
+          line: 749
+          column: 1
+        end:
+          offset: 52995
+          line: 749
+          column: 355
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_asset"
+      identity_kind: "explicit"
+      unit_id: "normative_51877"
+      source_span:
+        start:
+          offset: 52996
+          line: 750
+          column: 1
+        end:
+          offset: 53293
+          line: 750
+          column: 298
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_flows"
+      identity_kind: "explicit"
+      unit_id: "normative_51877"
+      source_span:
+        start:
+          offset: 53294
+          line: 751
+          column: 1
+        end:
+          offset: 53611
+          line: 751
+          column: 318
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_51877"
+      source_span:
+        start:
+          offset: 53612
+          line: 752
+          column: 1
+        end:
+          offset: 53978
+          line: 752
+          column: 367
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5378"
+      source_span:
+        start:
+          offset: 5378
+          line: 57
+          column: 1
+        end:
+          offset: 5399
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5378"
+      source_span:
+        start:
+          offset: 5427
+          line: 61
+          column: 1
+        end:
+          offset: 6800
+          line: 68
+          column: 203
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35905"
+      source_span:
+        start:
+          offset: 35905
+          line: 695
+          column: 1
+        end:
+          offset: 35945
+          line: 695
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_51877"
+      source_span:
+        start:
+          offset: 51877
+          line: 743
+          column: 1
+        end:
+          offset: 51899
+          line: 743
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:d960a687d36a5ace285f4d421f96ea33700b9e62fdfce05d80d228fec60853d4"
+  generated_content_sha256: "sha256:025b795b4cbf5a7e9f4f459ed8dbcbcea312951783c8bcc00f4d167c1befcb5f"

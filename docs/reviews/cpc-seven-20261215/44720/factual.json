@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "kind": "pcr-factual-review",
+  "pcr_path": "library/pcrs/metal-products-machinery-and-equipment/special-purpose-machinery/military-weapons-other-than-revolvers-pistols-and-swords-and-the-like",
+  "workspace": "current",
+  "files": {
+    "manifest.yaml": "dfb579df02c112613cf09dcb4a04935720863f0f80467749eec45529beea166f",
+    "pcr.en-US.md": "18468bc76f8f42e94c663f7def56169e90c25ccbc63d132bdc9918680d1682c5",
+    "pcr.zh-CN.md": "1f333dd7f24e94525ec0cf30377cddf1c1f8626020e2d42abd880f418e39a6c8",
+    "structured.yaml": "1d7c49500233ee923409c32fee8322e576e97c25ec8bbfa91babac71f8b45b4d"
+  },
+  "author_id": "codex-pr66-revision-controller",
+  "reviewer_id": "/root/review_88720",
+  "conclusion": "pass",
+  "dimensions": [
+    {
+      "id": "F01",
+      "conclusion": "pass",
+      "finding": "A is the distinct, final accepted net mass of one closed lot. Both ledgers use the same positive A. External tare is removed once, and neither a repeated decision nor a rejected quantity creates accepted output.",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:32–55,91–121,177–189,221–222,231",
+          "source_ref": "structured.yaml",
+          "locator": "reference_flow_definition, net_release, cp_stock, cp_release and lot_balance",
+          "observation": "In a check with 100 kg admitted, 90 kg accepted and 10 kg written off, the separate mass rows give 100/90 and 10/90. Their difference is exactly the reference kg. The same lot using 180 kWh yields 2 kWh per accepted kg. A zero denominator blocks reporting."
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "conclusion": "pass",
+      "finding": "The lot closes with no pending mass. The carton balance distinguishes unused returns leaving the stock account from internal returns retained at closing. Final waste and shipped tare have separate records.",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:72,111,146,179,195,224,231,233,249–252",
+          "source_ref": "pcr.zh-CN.md",
+          "locator": "Lines 224 and 233, cp_carton and carton_balance, checked against lines 146, 195 and 249–252",
+          "observation": "For a test in kg, opening 3 plus receipts 17 less returns out of the account 2 and closing 5 gives consumption 13. The 5 can contain internally returned stock. Outgoing tare 12 and documented waste 1 close to 13. Deducting the internal return again fails closure."
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:93,111,211,221–222,231,240–241",
+          "source_ref": "structured.yaml",
+          "locator": "cp_stock, cp_release, lot_balance and physical_closure",
+          "observation": "Distinct stock entries and final disposition receipts exclude duplicate scans and temporary holds. All losses stay with the accepted balance. Measurement uncertainty cannot be resolved by altering A."
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "conclusion": "pass",
+      "finding": "Dedicated readings precede sharing, repeat reviews retain their burden and acquisition mass is distributed over actual pallet life. The retirement count and assigned manufacturing mass have separate closure checks.",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:131,211–212,223,232,250",
+          "source_ref": "materials:d2eed2ef15a5f5b82364368aeb5e125e0e4b1fb644da4a77dd20a152e86ed4cd/subdivision-276",
+          "locator": "JRC ILCD, first edition 2010, §7.9.2, printed p. 256, PDF 276",
+          "observation": "The subdivision provisions support exclusive meter collection first. In a 100 kWh interval with disjoint 30 and 10 kWh loads, comparable residual load hours of 2 and 1 give 70 and 30 kWh in total. Negative residuals fail. Zero residual requires no shared division."
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:74,158–171,213,225,234,241,251",
+          "source_ref": "materials:beef6ed5a213ed4dfb14795913faa1e728d06aecc64aefa86a7afece45824e54/page-79",
+          "locator": "Recommendation (EU) 2021/2279, corrected Annex I, p. 79, §§4.4.9.1–2",
+          "observation": "Lifetime rotations include the first use. With a hypothetical 20 kg pallet and 3 of 10 completed uses, 6 kg is attributable to the lot and 14 kg remains across the other uses. A live asset lacking its lifetime count cannot yield a final result. The return and cleaning burden remains separate."
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "conclusion": "pass",
+      "finding": "Only a preclassified closed procurement lot of one grade is eligible. Ownership through physical release, the finished-stock start and the cutoff before outward transport bound this stage. The shared historical proxy and adjacent family remain outside its scope.",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:12–26,63–74,248,258–261",
+          "source_ref": "docs/reviews/pcr149-original-ids-20261127/44720-44730.json",
+          "locator": "Historical rationale and reviewed boundary compared with the revised product_classification_scope",
+          "observation": "The historical hold concerned an undifferentiated proxy for two classes. This method requires prior independent documentation for the same lot. It cannot establish classification itself, accept a fee-only service or stand in for earlier production."
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:63–68,72,211",
+          "source_ref": "structured.yaml",
+          "locator": "boundary_abstraction and lot_boundary",
+          "observation": "The starting stock already exists. An extended account must link the matching prior cut for all admitted mass and exclude any duplicate release burden. A reporting date alone cannot close pending stock."
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "conclusion": "pass",
+      "finding": "The cited originals support subdivision, defensible physical drivers and the production share of reusable packaging. They supply no lot-specific rates. The four range gaps in the manifest require actual data.",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:212,232,270",
+          "source_ref": "materials:d2eed2ef15a5f5b82364368aeb5e125e0e4b1fb644da4a77dd20a152e86ed4cd/physical-allocation-283",
+          "locator": "JRC ILCD 2010, printed p. 263, PDF 283, physical criteria and justification",
+          "observation": "Time is one possible physical basis for the relevant operations and requires justification. Comparable electrical loads and interval records are local evidence requirements."
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:74,213,234,271",
+          "source_ref": "materials:beef6ed5a213ed4dfb14795913faa1e728d06aecc64aefa86a7afece45824e54/page-79",
+          "locator": "Corrected Annex I, p. 79, §§4.4.9.1–2, reuse count and material acquisition",
+          "observation": "The source divides actual packaging weight by total uses. The method applies the proportion only to the declared acquisition share and imports no example rate or broader conformity claim."
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "conclusion": "pass",
+      "finding": "Seven distinct exchanges use five collection protocols. The sole assigned waste identity is restricted to packaging losses. Six unmatched identities including both stock states remain explicit and block a final linked dataset.",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:144–156,193–205,224,233",
+          "source_ref": "tiangong:flow:72270223-04b1-4986-a546-94e5a0821317",
+          "locator": "Packaging waste, cardboard, mass reference, compared with cp_carton and the transfer records required by the PCR",
+          "observation": "The site loss is weighed at handoff. Cartons accompanying released stock are separately disclosed. A database identity supplies neither a scrap rate nor a treatment route."
+        },
+        {
+          "pcr_pointer": "manifest.yaml#review_metadata.unresolved",
+          "source_ref": "structured.yaml",
+          "locator": "process_inventory lines 98–255 and collection protocols",
+          "observation": "The missing flow references are incoming_goods, rejected_goods, lot_power, carton_input, pallet_share and released_goods. The two stock states and the terminal waste have distinct roles. Every card points to a protocol in its own process."
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "conclusion": "pass",
+      "finding": "Both texts and the projection retain the independent determination, identical lot scope, paired ledgers and separate internal and external return treatment. The seven card protocols and all calculation inputs resolve.",
+      "evidence": [
+        {
+          "pcr_pointer": "pcr.en-US.md:12–74,91–205,211–252,258–271",
+          "source_ref": "pcr.zh-CN.md",
+          "locator": "Sections 1–11, especially lines 65, 224 and 233",
+          "observation": "The Chinese scope requires an independent prior determination for the same lot and adds no separate issuer condition. Both languages keep internal returns on hand in closing stock only. Weights, energy, first use, optional exchanges and the prohibitions match."
+        },
+        {
+          "pcr_pointer": "pcr.en-US.md:65,224,231–234",
+          "source_ref": "structured.yaml",
+          "locator": "product_classification_scope, cp_carton, carton_balance and projection_metadata",
+          "observation": "Two in-memory projections reproduced the reviewed file bytes. The two sources resolve all nine source references. Five protocols serve the two ledgers, and all four calculations use declared protocol IDs."
+        }
+      ]
+    }
+  ]
+}

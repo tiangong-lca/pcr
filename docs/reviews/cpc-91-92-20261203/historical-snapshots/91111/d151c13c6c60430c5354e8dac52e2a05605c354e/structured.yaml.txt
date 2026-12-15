@@ -1,0 +1,1366 @@
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.executive-and-legislative-services"
+  classification_refs: "CPC 3.0 91111, narrower legislative administration scope (unsd-cpc3-2025)"
+  covered_products: "Administrative delivery of a completed in-person plenary sitting of one legislative chamber, with its required official record"
+  excluded_products: "Separate committee or parallel hall business, remote-only or hybrid sittings, executive administration, financial and fiscal services, overall planning and statistical services, elections, public tours, legislative outcomes, and standalone publication and broadcasting services"
+  representative_product: "Completed in-person legislative plenary sitting administration"
+  production_route: "Docket and chamber preparation → supported in-person proceedings → official record acceptance and first release"
+  market_state: "Delivered public service with one identifiable completed sitting and the chamber's required published or formally filed record"
+functional_unit:
+  what: "Administer one in-person plenary sitting of the declared legislative chamber and deliver its required official record"
+  how_much: "1 completed sitting"
+  how_well: "The sitting has an official opening and close, and its record has been approved and released or formally filed under the chamber's standing procedure"
+  how_long_or_cycle: "From attributable preparation through first official issue or filing. Record elapsed opening-to-close time, suspension intervals, active proceedings and attributable setup and closeout separately"
+  reference_flow_link: "sitting_service"
+system_boundary:
+  rules:
+    - rule_id: sb_chamber_cycle
+      applies_to: "Administrative delivery"
+      rule: "Include agenda and division preparation, clerk and presiding support, chamber setup and restoration, dedicated access control and cleaning, actual legislative proceedings, recording or interpretation when required, editing, quality check and first official release or filing. Include resource use during suspensions while the chamber remains reserved. Identify actual preheating and cooldown by operating records."
+      source_ids:
+        - uk-commons-sitting-217
+        - uk-commons-accounts-2025
+    - rule_id: sb_handoff
+      applies_to: "Official record"
+      rule: "End delivery at first controlled release or filing of the required accepted record. Include editing and failed render or delivery attempts before acceptance and attributable staging up to handoff. Report post-handoff audience streaming, downloads, long-term archive access and separate onward distribution outside the boundary. Include an audio or video feed only where required for administration or official record production up to the controlled handoff."
+      source_ids:
+        - uk-commons-sitting-217
+        - uk-commons-accounts-2025
+    - rule_id: sb_support
+      applies_to: "Estate and support services"
+      rule: "Include the attributable electricity, heating, cooling, ventilation, sanitary water and waste, event-specific logistics ordered by the provider, and sitting-specific paid support. Separate independent tenant, tourism, commercial catering, member travel to attend, commuting, parallel legislative and executive activities. Split shared seats, rooms, utility plants and digital infrastructure by their own service drivers."
+      source_ids:
+        - uk-commons-accounts-2025
+        - eu-jrc-ilcd-2010
+    - rule_id: sb_whole_life
+      applies_to: "Capital and treatments"
+      rule: "Include attributable building, fit-out and installed or rented equipment production, installation, actual or projected refurbishment and replacement, and end-of-life treatment. Link water supply, sewer and waste treatment to recorded routes. Classify a result with missing material lifecycle burdens or unverifiable attributable supplier activity as a partial inventory with explicit gaps."
+      source_ids:
+        - uk-commons-accounts-2025
+        - eu-jrc-ilcd-2010
+boundary_abstraction:
+  declared_starting_condition: "Identified public chamber has an authorised calendar, a planned legislative agenda and allocated venue support"
+  starting_condition_role: "Provider prepares and delivers the sitting with a verifiable administrative docket and official record"
+  product_classification_scope: "In-person plenary sitting administration for one legislative chamber"
+  recursive_input_rule: "Treat contracted sitting support as a compatible upstream service or split it into physical inputs. Count the actual contracted function once. Previous sittings and their outcomes are context."
+  upstream_dataset_requirement: "Match electricity, fuels, water, materials, supplier services, waste treatment, and capital manufacture, installation, replacements and retirement to their actual interfaces, geography, period and technology"
+  disclosure: "Distinguish direct collection, attributed shared operations, supplier life-cycle inventory, and capital scenarios. Describe responsibility, missing stages, actual treatment routes and coverage before downstream use."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed in-person legislative plenary sitting administration"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "jurisdiction and chamber"
+    - "venue and conditioned zones"
+    - "sitting identifier and local time zone"
+    - "sitting type and operating mode"
+    - opening
+    - "suspension and closing times"
+    - "preparation and closeout windows"
+    - "declared occupancy and active duration profile"
+    - "required record"
+    - "language and release or filing timestamp"
+    - "production and distribution handoff"
+    - "accounting period and seasonal coverage"
+    - "shared plant"
+    - digital
+    - "asset and supplier boundary"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count unique completed sittings with their required official record using cp_register. The unit item represents one Item(s) in the referenced unit group. Compare duration and function within like strata. Hours, participants, speeches and pages are explanatory drivers."
+  - id: energy_meter_basis
+    applies_to: "electricity, gas and purchased heat"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Preserve meter interval and import direction. Convert electrical or thermal MJ to kWh by dividing by 3.6 when needed. Convert gas billing volume only with the supplier’s applicable corrected volume and calorific-value convention. Keep higher and lower heating values consistent with any emission factor."
+  - id: water_and_waste_basis
+    applies_to: "water and wastewater, solid waste"
+    required_property_ref:
+      name: "Volume or mass as specified by exchange"
+      uuid: ""
+    required_unit: "m3 or kg"
+    rule: "Record water and sewer exchanges on a volume basis and solid waste at measured net wet mass. Reconcile sewer volume with recorded uses, losses and discharges. Derive paper mass from sheets only with the verified dimensions and grammage for the actual stock."
+process_map:
+  - id: prepare_sitting
+    name: "Docket and sitting preparation"
+    inclusion: "required"
+    inclusion_condition: "Identifiable preparatory work and the relevant service readiness pool"
+    role: "Legislative preparation"
+    quantitative_reference: "1 completed sitting"
+  - id: run_chamber
+    name: "Chamber operations"
+    inclusion: "required"
+    inclusion_condition: "Actual chamber opening through adjournment and related setup and restoration"
+    role: "Legislative proceedings and facilities"
+    quantitative_reference: "1 completed sitting"
+  - id: issue_record
+    name: "Official record preparation and release"
+    inclusion: "required"
+    inclusion_condition: "Actual capture, editing, staging and first issue or filing"
+    role: "Official record delivery and reference output"
+    quantitative_reference: "1 completed sitting"
+  - id: supply_capital
+    name: "Building and equipment life cycle"
+    inclusion: "required"
+    inclusion_condition: "Assets necessary to deliver the eligible service, including shared or leased assets"
+    role: "Attributed capital inputs and retirement"
+    quantitative_reference: "1 completed sitting"
+process_inventory:
+  - id: prepare_sitting
+    label: "Docket and sitting preparation"
+    inputs:
+      product:
+        - row_id: preparation_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute electricity for agenda, procedural drafting and notice preparation, including supporting workstations and room load when the network or room is scheduled for this sitting."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_preparation
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+        - row_id: agenda_paper
+          role: "Uncoated office printing paper"
+          name: "Uncoated office printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count actual paper mass for docket and division papers, including spoiled copies. Reconcile common print runs by attributable sheets and paper grade."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_print
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+        - row_id: agenda_toner
+          role: "Black dry printing toner"
+          name: "Black dry printing toner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include when the docket is printed with black dry toner. Use cartridge issue and residual records with job-specific consumption or documented coverage. Apply a separate physical flow if a different toner is used."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_print
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: docket_waste_paper
+          role: "Discarded office printing paper"
+          name: "Discarded office printing paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh discarded docket paper by actual route, including controlled shredding and final treatment when required. Do not enter delivered copies as discarded before the transfer is measured."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_docket_waste
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+      elementary:
+        []
+  - id: run_chamber
+    label: "Chamber operations"
+    inputs:
+      product:
+        - row_id: chamber_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Capture chamber lighting, ventilation, access control, voting and audiovisual equipment, and any supplied electric cooling within the allocated power boundary. Isolate record-production loads or use one clearly labelled parent electricity pool."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_chamber_energy
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+        - row_id: boiler_natural_gas
+          role: "Natural gas"
+          name: "Natural gas"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include fuel for controlled boilers when physically attributable. Use zone heat delivery to split common boiler input, including the apportioned distribution loss, and preserve separate fuel and stack ledgers."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_chamber_energy
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+        - row_id: purchased_hot_water_heat
+          role: "District heat supplied as hot water"
+          name: "District heat supplied as hot water"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include only metered purchased heat delivered to attributed zones. Keep the utility's combustion outside the direct stack ledger and count its life-cycle inventory through the purchased supply."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_chamber_energy
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+        - row_id: chamber_potable_water
+          role: "Mains potable water"
+          name: "Mains potable water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Collect the attributed sanitary, cleaning and operation mains-water supply. Split reused water or direct abstraction into its own exchange with the correct source and accounting."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+        - row_id: chamber_cleaner
+          role: "Neutral liquid surface detergent"
+          name: "Neutral liquid surface detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include if used to prepare or restore the chamber. Quantify the supplied formulation from dilution and issue records. For other formulations use separately specified product identities."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cleaning
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+        - row_id: r134a_recharge
+          role: "R-134a refrigerant"
+          name: "R-134a refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual R-134a top-up delivered to a controlled cooling system if that refrigerant is installed. New initial charge from asset installation belongs with that asset's inventory."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_refrigerant
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+        - row_id: chamber_staff_trip
+          role: "Passenger rail transport"
+          name: "Passenger rail transport"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include only actual rail journeys specifically procured by the provider to deliver the sitting, such as required technician travel. Use actual passenger distance. Separate other travel modes and exclude attendance and commuting."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_logistics
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: chamber_sewer_water
+          role: "Sanitary wastewater to municipal sewer"
+          name: "Sanitary wastewater to municipal sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use measured or reconciled sewer volume and the receiving treatment route. Distinguish direct discharge to the environment if present. Do not equate freshwater intake and sewer discharge without a water balance."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+        - row_id: chamber_residual_waste
+          role: "Residual municipal solid waste"
+          name: "Residual municipal solid waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the attributed residual stream and link its actual collection and destination. Separately sorted material or hazardous waste uses separate exchanges."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+      elementary:
+        - row_id: boiler_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include direct fossil CO2 for attributed controlled combustion. Use specific measurements or a matching fuel-combustion factor and retain the calculation basis."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stack
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+        - row_id: boiler_ch4
+          role: "Fossil methane to air"
+          name: "Fossil methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the applicable direct CH4 measurement or documented fuel- and plant-specific combustion factor. Where absent obtain evidence for the missing exchange."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stack
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+        - row_id: boiler_n2o
+          role: "Dinitrogen monoxide to air"
+          name: "Dinitrogen monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the applicable direct N2O measurement or documented fuel- and plant-specific combustion factor. Report substance mass rather than CO2-equivalent."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stack
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+        - row_id: boiler_nox
+          role: "Nitrogen oxides to air expressed as nitrogen dioxide"
+          name: "Nitrogen oxides to air expressed as nitrogen dioxide"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include the direct NOx flow on the stated NO2 mass convention when documented. If source records instead resolve separate nitrogen oxide species, model those species on their own reported convention and avoid double counting."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stack
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+        - row_id: r134a_air
+          role: "R-134a to air"
+          name: "R-134a to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculate only for an installed R-134a circuit from the circuit's charge balance plus documented adjustments. Top-up is an input and is not necessarily identical to emissions in the same period."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_refrigerant
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+  - id: issue_record
+    label: "Official record preparation and release"
+    inputs:
+      product:
+        - row_id: record_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include the segregated capture, edit, render, check and pre-release storage load, with attributed cooling. Prevent overlap with chamber electricity and the hosting supplier."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_record_energy
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+        - row_id: record_hosting
+          role: "Managed pre-release digital record hosting"
+          name: "Managed pre-release digital record hosting"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include only actual outsourced staging through the first issue or filing. One contract unit represents a declared staging job with an explicit retention window, compute and storage scope and energy/asset coverage. Require use-linked supplier inventory or subdivided activity data."
+          amount:
+            expression: "Collection-protocol attribution and positive completed-sitting denominator"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - uk-commons-accounts-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: sitting_service
+          role: "Completed in-person legislative plenary sitting administration"
+          name: "Completed in-person legislative plenary sitting administration"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Release one service output for one unique completed sitting. Bind its official issue or filing to the sitting register. Subsequent copies and multi-format releases remain parts of the same output."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_register
+              source_ids:
+                - uk-commons-sitting-217
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: supply_capital
+    label: "Building and equipment life cycle"
+    inputs:
+      product:
+        - row_id: capital_structure
+          role: "Legislative chamber building structure"
+          name: "Legislative chamber building structure"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use a documented life-cycle amount for one identified structure or subsystem, then assign its attributable reference share. Keep structure and separately supplied fit-out inventories disjoint."
+          amount:
+            expression: "Full-life cohort share divided by the positive completed-sitting count"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - uk-commons-accounts-2025
+                - eu-jrc-ilcd-2010
+            ranges: []
+        - row_id: capital_air_handler
+          role: "Air-handling unit"
+          name: "Air-handling unit"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include installation, maintenance, replaced units and retirement for the actual system where these are not in the structure dataset. Reconcile all served zones and idle capacity."
+          amount:
+            expression: "Full-life cohort share divided by the positive completed-sitting count"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - uk-commons-accounts-2025
+                - eu-jrc-ilcd-2010
+            ranges: []
+        - row_id: capital_console
+          role: "Digital audio mixing console"
+          name: "Digital audio mixing console"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate the inventory of each applicable console over actual or evidenced lifetime uses, including unrelated shows or rooms. Take operating energy from the process meters."
+          amount:
+            expression: "Full-life cohort share divided by the positive completed-sitting count"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - uk-commons-accounts-2025
+                - eu-jrc-ilcd-2010
+            ranges: []
+        - row_id: capital_record_server
+          role: "Rack server"
+          name: "Rack server"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include own-operated rack server assets used for capture and official staging, with same-pool allocation. For externally hosted workloads, exclude a duplicated server and require supplier boundary disclosure."
+          amount:
+            expression: "Full-life cohort share divided by the positive completed-sitting count"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - uk-commons-accounts-2025
+                - eu-jrc-ilcd-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_direct_first
+    applies_to: "Operating inventories"
+    rule: "Use meter or work-order subdivision first. Tag raw intervals, materials, transfers and service events by chamber and role. Deduct directly assigned quantities from each matched parent pool before splitting its remainder. Never add an attributed child load to the same parent load. Account for every balance with the meter's or record's documented uncertainty."
+    source_ids:
+      - eu-jrc-ilcd-2010
+      - uk-commons-accounts-2025
+  - rule_id: alloc_variable
+    applies_to: "Common building and digital pools"
+    rule: "Partition by matching site, zone, period and operating regime. Allocate variable cooling and heating by measured delivered thermal energy or a calibrated load model. For common lighting or ventilation use controlled zone power or energy weighted by enabled intervals. Use person-hours of all users only for occupancy-driven water or sanitary services after checking the relationship with metering. Use measured workload energy, or calibrated resource-time and cooling for digital shared processing. Count each denominator across all beneficiary uses, including other chambers, committees and visitors where served."
+    source_ids:
+      - eu-jrc-ilcd-2010
+      - uk-commons-accounts-2025
+  - rule_id: alloc_readiness
+    applies_to: "Standing load and unsuccessful work"
+    rule: "Keep background plant demand, protective conditioning, shutdown periods and common staging in explicitly identified pools. Assign standing load by evidenced reserved service capacity or load responsibility, with all other uses and unassigned idle capacity retained in the parent reconciliation. For dedicated readiness assigned to this service class, spread its measured load, including eligible cancellations, across the completed sittings in the covered class. Keep unrelated idle load outside the sitting numerator with a documented disposition."
+    source_ids:
+      - eu-jrc-ilcd-2010
+      - uk-commons-accounts-2025
+  - rule_id: alloc_capital
+    applies_to: "Construction, fit-out, equipment and replacement"
+    rule: "For each distinct asset cohort and life-cycle component, use the expected full supported service life with observed elapsed use and evidenced remaining use. Follow capacity reserved over time for dedicated or shared zones and workload/capacity time for equipment; separate service classes, non-plenary uses and unassigned idle capacity. Document any allocation of idle shares to beneficiaries and keep a balancing remainder for outside uses. Reconcile all assigned shares plus that remainder to 1 over the complete useful life, including previous, current and future periods. Apply independent service lives to replacements and prevent overlap with maintenance, purchased services and waste treatment."
+    source_ids:
+      - eu-jrc-ilcd-2010
+      - uk-commons-accounts-2025
+  - rule_id: alloc_no_credits
+    applies_to: "Output and discards"
+    rule: "Report one reference service. Agendas, records, decision notices and vote counts inside the boundary are components of that service. Keep purchased provider outputs and separately sold services distinct. Record recovered paper and other discards as routed waste with treatment once. No default revenue allocation, avoided-production credit or monetary share is allowed for the target service."
+    source_ids:
+      - eu-jrc-ilcd-2010
+      - uk-commons-sitting-217
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_register
+      process_id: "issue_record"
+      flow_role: "Completed service, eligibility and timing"
+      record_type: "Sitting register and issued record"
+      raw_fields: "chamber and event ID, mode, venue, status, zone schedule, opening/suspension/close, staffing/occupancy profile, timezone, record version and disposition"
+      collection_method: "Join official minutes and authorised issue record by chamber and sitting ID. Mark late issues, corrections and cancellations; ensure full count coverage."
+      unit: "item, min, persons"
+      frequency: "Every scheduled sitting and closure"
+      temporal_coverage: "Full accounting window, including recess and the linked preparation and release tails"
+      site_scope: "One declared chamber, alternate venues identified"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Register and official record, time and season reconciliation, exception ledger"
+    - protocol_id: cp_preparation
+      process_id: "prepare_sitting"
+      flow_role: "Preparation power"
+      record_type: "Meter log linked with work and room bookings"
+      raw_fields: "meter hierarchy, intervals, kWh, event ID, occupied and reserved rooms, device use, cancellation status"
+      collection_method: "Subdivide direct load and allocate only the relevant shared pool to work orders, using actual usage and consistently logged idle state."
+      unit: "kWh"
+      frequency: "At available meter interval / per job"
+      temporal_coverage: "Same issue-linked cohort"
+      site_scope: "Preparation workrooms and assigned devices"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Time-matched instruments, bookings and parent reconciliation"
+    - protocol_id: cp_print
+      process_id: "prepare_sitting"
+      flow_role: "Paper and toner"
+      record_type: "Print and stock ledger"
+      raw_fields: "paper grade, sheet count, dimensions, grammage, failed copies, job allocation, cartridge mass and remaining toner"
+      collection_method: "Use measured stock/consumption or grade-specific count-to-mass. For toner document attributable use and reconcile common cartridges."
+      unit: "kg"
+      frequency: "Every in-scope print run; stock period close"
+      temporal_coverage: "Same issue-linked cohort"
+      site_scope: "Allocated print locations or supplier"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Mass or batch specifications, test records and stock balance"
+    - protocol_id: cp_chamber_energy
+      process_id: "run_chamber"
+      flow_role: "Power, fuel, delivered heat"
+      record_type: "Utility meters, closed invoices, building controls"
+      raw_fields: "parent and child meter IDs, sourcing and voltage, timestamps/time zone, kWh or gas volume/pressure and heat value, inlet and output heat, control schedule, served zones, idle state"
+      collection_method: "Reconcile local instruments to invoices at a common boundary. Separate bought heat, controlled fuel and electricity. Attribute direct and residual uses with plant conditions, preheat and cooldown."
+      unit: "kWh"
+      frequency: "Meter interval and invoice close"
+      temporal_coverage: "Covered service, preparations/closeout and idle periods"
+      site_scope: "Chamber, served auxiliary spaces and shared plant"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter hierarchy and calibration, supplier basis, zone and period closure"
+    - protocol_id: cp_water
+      process_id: "run_chamber"
+      flow_role: "Potable water and sanitary wastewater"
+      record_type: "Meter, service bill and water balance"
+      raw_fields: "water source, supply and sewer intervals, volume, cleaning use, losses, actual occupancy and discharge route"
+      collection_method: "Use supply and sewer records with same-coverage balance. Separate outside use, evaporation, any retention or alternate discharge, and document uncertainty."
+      unit: "m3"
+      frequency: "Meter interval or billing period with work/occupancy logs"
+      temporal_coverage: "Same cohort with invoice reconciliation"
+      site_scope: "Served facilities and treatment interface"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Calibration, sewer route, flow-balance reconciliation and justified occupancy proxy"
+    - protocol_id: cp_cleaning
+      process_id: "run_chamber"
+      flow_role: "Surface detergent"
+      record_type: "Work order and stock issue"
+      raw_fields: "zone, formulation, supplied concentration, issue and returned quantity, cleaning schedule"
+      collection_method: "Quantify actual product consumed and reconcile shared stock to dosed work orders."
+      unit: "kg"
+      frequency: "Each order or stock cycle"
+      temporal_coverage: "Setup and restoration for included service and related readiness"
+      site_scope: "Chamber and allocated support spaces"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Product data sheet and dosage or stock records"
+    - protocol_id: cp_refrigerant
+      process_id: "run_chamber"
+      flow_role: "Recharge and direct refrigerant release"
+      record_type: "Circuit inventory and technician log"
+      raw_fields: "circuit ID, species, installed/opening and closing charges, installed transfers, recharge, recovered mass, retirement and served locations"
+      collection_method: "Reconcile each species across the same circuit and period. Document separately new asset charge and recovered material routed to treatment."
+      unit: "kg"
+      frequency: "Each intervention and inventory close"
+      temporal_coverage: "Same asset period as allocations"
+      site_scope: "Controlled refrigeration circuit and beneficiaries"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Equipment identity, technician readings and recovery records"
+    - protocol_id: cp_logistics
+      process_id: "run_chamber"
+      flow_role: "In-scope passenger transport"
+      record_type: "Provider contracts and actual journeys"
+      raw_fields: "purpose, link to event, carrier, mode, occupancy, route length, passenger or load amount"
+      collection_method: "Verify ordered event-specific actual trips, convert passenger journeys to passenger-kilometres, and add separate activity rows for other verified transport modes or freight."
+      unit: "pkm"
+      frequency: "Each actual trip"
+      temporal_coverage: "Same issue-linked cohort"
+      site_scope: "Ordered supporting activities and observed routes"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Route evidence and exclusion of attendance and commuting"
+    - protocol_id: cp_docket_waste
+      process_id: "prepare_sitting"
+      flow_role: "Docket paper discard"
+      record_type: "Weigh ticket and security destruction statement"
+      raw_fields: "origin, paper grade, disposal mass, destruction where applicable, receiving treatment"
+      collection_method: "Segregate and weigh printed office paper at transfer, log actual treatment and reconcile the completed cohort."
+      unit: "kg"
+      frequency: "At transfer"
+      temporal_coverage: "Same cohort and documented handling lag"
+      site_scope: "Preparation site and receiving contractor"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Weigh ticket, contractor record and event or print job trace"
+    - protocol_id: cp_waste
+      process_id: "run_chamber"
+      flow_role: "Operating solid waste"
+      record_type: "Scale slips and treatment manifests"
+      raw_fields: "origin process, bin destination, waste type, net mass, transport and facility, actual route"
+      collection_method: "Deduct tare, log route per stream, and link chamber bins to attributable quantities. If collection is shared use composition checks and causal measured drivers."
+      unit: "kg"
+      frequency: "Each transfer and monthly closure"
+      temporal_coverage: "Same cohort and documented handling lag"
+      site_scope: "Chamber facilities and treatment interface"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Weigh tickets, contractor records and date/route reconciliation"
+    - protocol_id: cp_stack
+      process_id: "run_chamber"
+      flow_role: "Individual controlled combustion emissions"
+      record_type: "Stack monitoring or site-specific calculation"
+      raw_fields: "species, plant, kg or factor, factor basis, fuel quantity, heating value convention, effective period and compartment"
+      collection_method: "Assign stack records to correlated fuel and plant pool, or multiply measured attributable fuel by the matched physical emission factor. Keep factors traceable and report fossil and biogenic species independently where applicable."
+      unit: "kg"
+      frequency: "Each monitoring or fuel interval; factor on change"
+      temporal_coverage: "Matched fuel period and duty range"
+      site_scope: "Controlled combustion and air compartment"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Measurement checks, factor citation and version, duplicate check against fuel background"
+    - protocol_id: cp_record_energy
+      process_id: "issue_record"
+      flow_role: "Record production power"
+      record_type: "Device or circuit meters, render and job logs"
+      raw_fields: "meter IDs, work durations, processing and storage scope, peak and idle power, usage and cooling, issue cut-off"
+      collection_method: "Assign measured capture, editing and staging load to accepted record chain, including retries. Calibrate time-weighted proxy where needed. Reconcile excluded external hosting and chamber imports."
+      unit: "kWh"
+      frequency: "Meter interval and every issue job"
+      temporal_coverage: "From capture through first issue or filing"
+      site_scope: "Local recording, editing and hosting interfaces"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter calibration, log and platform reconciliation"
+    - protocol_id: cp_hosting
+      process_id: "issue_record"
+      flow_role: "Outsourced staging"
+      record_type: "Work order, supplier activity and bounded inventory"
+      raw_fields: "job and service ID, site, compute load, storage and time, study period, cooling and equipment coverage, cut-off and overlap"
+      collection_method: "Link the attributable service amount to physical activities and the supplied inventory. If boundaries cannot be verified, carry an explicit material coverage gap."
+      unit: "item, CPU-h, GB-h"
+      frequency: "Each contracted record job"
+      temporal_coverage: "Actual attributable staging through first issue"
+      site_scope: "Supplier site and customer delivery point"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Contract and matched activity, power and capital coverage"
+    - protocol_id: cp_assets
+      process_id: "supply_capital"
+      flow_role: "Capital life-cycle share"
+      record_type: "Asset register, procurement bills and life-cycle inventory"
+      raw_fields: "asset ID, subsystem boundary, construction, commissioning, replacement, maintenance and retirement route, useful life, observed and planned use and capacity, idle, geography"
+      collection_method: "Reconcile disjoint component ledgers over entire expected life. Use procurement inventory, verified supplier or engineering estimate. Separate related pools by capacity-hours or validated use driver, also for rented equipment."
+      unit: "item, m2-h or device-h"
+      frequency: "At asset installation, refurbishment, retirement and annual review"
+      temporal_coverage: "Lifetime with a reconciled current service cohort"
+      site_scope: "Owned, hired and supplier asset interface"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Dates, asset inventory, coverage mapping, full-life use ledger and lifetime sensitivity"
+  calculation_rules:
+    - id: normalize_sitting
+      applies_to: "all inventory rows"
+      rule: "Choose a chamber, eligible service stratum and covered cohort. Count N unique completed sittings under cp_register, each paired with its required official record. For each exchange pool, let A be the period total assigned solely to the N eligible sittings after matching direct, shared and readiness components. Inventory amount = A divided by N in the exchange's physical unit per sitting. Use the same completed cohort for numerator and denominator, even if related resource use spans a period boundary. For the linked reference output report 1 item."
+      inputs:
+        - cp_register
+        - "matched physical totals"
+        - "allocation shares"
+      output: "Quantity per sitting"
+      source_ids:
+        - uk-commons-sitting-217
+        - eu-jrc-ilcd-2010
+    - id: split_pool
+      applies_to: "Shared utility, record and support pools"
+      rule: "Remaining pool = parent amount minus sum of matched direct quantities. Allocate the remainder as remaining pool times beneficiary driver divided by the total driver over all uses in that same pool. Add the sitting stratum's direct share only once. Report idle/fallback separately, and verify all direct, allocated and documented outside quantities sum to the parent. A driver denominator must be strictly positive and fit the purpose."
+      inputs:
+        - parent
+        - "matched child amounts"
+        - "beneficiary drivers"
+        - "calibrated intervals"
+      output: "Attributed physical amount"
+      source_ids:
+        - eu-jrc-ilcd-2010
+        - uk-commons-accounts-2025
+    - id: allocate_asset
+      applies_to: "capital_structure, capital_air_handler, capital_console, capital_record_server"
+      rule: "For each asset component, denominator L is the full-life driver across prior, current and forecast beneficiaries plus explicit unassigned share in the same units. Assign B, the current eligible cohort driver, over L and apply that share to the full life-cycle inventory of one asset component. Divide the cohort share by N under normalize_sitting. Check that all lifetime share numerators sum to L. Reconcile each component and replacement separately. Forecast consistent future activity and compare alternative supported lives and utilization."
+      inputs:
+        - cp_assets
+        - "lifetime and current cohort drivers"
+        - cp_register
+      output: "Life-cycle component amount per sitting"
+      source_ids:
+        - eu-jrc-ilcd-2010
+        - uk-commons-accounts-2025
+    - id: compute_refrigerant
+      applies_to: "r134a_air"
+      rule: "Direct release is opening in-service charge plus incoming charge minus closing in-service charge, recovered material and documented non-emission transfers. Use only installed-system records within the same period and include removal or installation transitions consistently with capital records. Allocate by a justified cooling-system driver for the reporting cohort before dividing by completed sittings."
+      inputs:
+        - cp_refrigerant
+        - "charge and recovery logs"
+        - "cooling allocation"
+      output: "kg R-134a to air per sitting"
+      source_ids:
+        - uk-commons-accounts-2025
+        - eu-jrc-ilcd-2010
+  data_quality_requirements:
+    - id: dq_register
+      applies_to: "Count and function"
+      requirement: "Every output is supported by an official chamber register and its official issue or filing. Declare gaps, include qualifying short sittings, and separate hybrid meetings by eligibility."
+      evidence: "Register, disposition ledger, event linkage"
+    - id: dq_period
+      applies_to: "Readiness, inventory and normalization"
+      requirement: "Cover a representative operating period including sitting and non-sitting conditions and seasonal heating and cooling if a representative average is requested. State the sampling frame and separate strata when needed, use observed stratum counts for weighted aggregation, and retain accounting windows, receipt timing and scope."
+      evidence: "Service calendar, energy and operations coverage, period ledger, sensitivity calculation"
+    - id: dq_gap
+      applies_to: "Missing and conditional quantities"
+      requirement: "Use zero only for evidenced measured zero or evidenced absence. Flag missing measurements, unsupported upstream identities or proxies, unresolved residuals and capital scenarios. There is no cross-site event resource default. If all or part of a material exchange lacks evidence, disclose the gap and report partial coverage."
+      evidence: "Bill reconciliation, absence basis, scenario evidence, proxy uncertainty and gap register"
+validation_rules:
+  - rule_id: val_count
+    applies_to: "Reference output and denominator"
+    rule: "Reject zero or missing completed count, ambiguous chamber and date/time zone, unsatisfied official-record requirement, duplicate sittings, unlinked resource periods and hybrid or other out-of-scope outputs. Detect an unresolved shared record spanning facilities before counting it. Distinguish custody of the written record from downstream distribution."
+    source_ids:
+      - uk-commons-sitting-217
+  - rule_id: val_closure
+    applies_to: "Utilities, operations and allocation"
+    rule: "Reject material mismatches between child and parent, negative residuals or flows presented as valid without investigated correction, time-zone or meter overlap, a missing driver with a material shared pool, and allocation driven by total parliamentary budgets or annual estate totals divided solely by chamber sittings. Reconcile occupied, reserved and idle conditions across all beneficiaries, direct quantities and documented exclusions."
+    source_ids:
+      - uk-commons-accounts-2025
+      - eu-jrc-ilcd-2010
+  - rule_id: val_asset
+    applies_to: "Whole-life status"
+    rule: "Reject a claim of complete lifecycle inventory if material components or supplier stages, expected life and utilization evidence, retirement or replacement boundary, or lifetime share reconciliation is absent. Reject non-finite, negative or above-one shares and a material overlap with other assets, supplier inventories or waste processing. Maintain a documented tolerance grounded in recorded uncertainty without leaving a material residual."
+    source_ids:
+      - uk-commons-accounts-2025
+      - eu-jrc-ilcd-2010
+  - rule_id: val_flows
+    applies_to: "Physical flow and treatment"
+    rule: "Reject corporate impact totals as physical exchanges and unreconciled energy, water or refrigerant balances. Check the heating basis, electrical delivery geography, gas stack species, water intake and wastewater route, mass and treatment of individual waste streams, and the traceable supplier and treatment boundaries. Require disjoint sources for controlled emissions and background factors."
+    source_ids:
+      - uk-commons-accounts-2025
+      - eu-jrc-ilcd-2010
+  - rule_id: val_comparison
+    applies_to: "Comparative use"
+    rule: "Compare only declared equivalent administrative functions, record scope, operating mode, chamber venue, duration and occupancy strata, utility seasonality and ancillary services, boundary and capital coverage. Document remaining differences and their influence. The inventory cannot establish comparative performance of policies, elected members or legislative outcomes."
+    source_ids:
+      - uk-commons-sitting-217
+      - uk-commons-accounts-2025
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Legislative administration service accounting, facility operation scenarios, and procurement or redesign of comparable chamber service configurations"
+  allowed_use: "Use the one-sitting attribution within the declared chamber and operational strata, keeping qualified partial inventories explicit"
+  excluded_use: "Whole parliamentary-estate or national government footprint, political outcome appraisal, policy effects, independent broadcast, separate committees, and extrapolation to remote or hybrid operation"
+  required_metadata: "Declared reference, identifiers, regime and cohort, process boundaries, facility and supplier interfaces, inventories and period, measurement and allocations, treatment and capital lifespan evidence"
+  required_quality_disclosure: "Reconciliation and exclusions, disabled or missing flows, supplier stages, quality and uncertainty of proxy meters and capital life and utilization, positive count and comparable service limitations"
+  update_trigger: "New venue or plant service, changes in sitting mode, required official record, publishing interfaces, energy supplier, shared capacity, outsourced scope or relevant equipment changes"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Ver. 3.0 Explanatory Notes, 30 June 2025, pp. 489–490, subclass 91111 and neighbours. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Classification of the delivered administrative service and sibling boundaries"
+  - id: "uk-commons-sitting-217"
+    type: "literature"
+    reference: "UK House of Commons, Votes and Proceedings No. 217, 4 December 2025, Chamber business and Westminster Hall. https://commonsbusiness.parliament.uk/Document/100033/Html?subType=Standard"
+    used_for: "Observed plenary and distinct simultaneous activity, opening/suspension/adjournment and formal record"
+  - id: "uk-commons-accounts-2025"
+    type: "literature"
+    reference: "UK House of Commons Administration Annual Report and Accounts 2024–25, HC 1190, pp. 39–46 and 63–64. https://www.parliament.uk/globalassets/documents/commons-expenditure/admin-annual-accounts/administration_annual_report_and_accounts_2024-25_a.pdf"
+    used_for: "Chamber support roles and estate-wide environmental observations. These provide no per-sitting quantities or default treatments."
+  - id: "eu-jrc-ilcd-2010"
+    type: "handbook"
+    reference: "European Commission JRC, ILCD Handbook, General Guide for Life Cycle Assessment, first edition 2010, §§7.9.2–7.9.3. https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf"
+    used_for: "Subdivision then causally justified allocation. Specific chamber drivers and lifetime ledgers are PCR rules."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:44d91b04ed9a9063a0e1f0d65a257ddf413110fdfcd3a4a72010088e6fa49dc8"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5781"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5781
+          line: 58
+          column: 1
+        end:
+          offset: 9088
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified public chamber has an authorised calendar, a planned legislative agenda and allocated venue support |\n| starting_condition_role | Provider prepares and delivers the sitting with a verifiable administrative docket and official record |\n| product_classification_scope | In-person plenary sitting administration for one legislative chamber |\n| recursive_input_rule | Treat contracted sitting support as a compatible upstream service or split it into physical inputs. Count the actual contracted function once. Previous sittings and their outcomes are context. |\n| upstream_dataset_requirement | Match electricity, fuels, water, materials, supplier services, waste treatment, and capital manufacture, installation, replacements and retirement to their actual interfaces, geography, period and technology |\n| disclosure | Distinguish direct collection, attributed shared operations, supplier life-cycle inventory, and capital scenarios. Describe responsibility, missing stages, actual treatment routes and coverage before downstream use. |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_chamber_cycle` | Administrative delivery | Include agenda and division preparation, clerk and presiding support, chamber setup and restoration, dedicated access control and cleaning, actual legislative proceedings, recording or interpretation when required, editing, quality check and first official release or filing. Include resource use during suspensions while the chamber remains reserved. Identify actual preheating and cooldown by operating records. | `uk-commons-sitting-217`, `uk-commons-accounts-2025` |\n| `sb_handoff` | Official record | End delivery at first controlled release or filing of the required accepted record. Include editing and failed render or delivery attempts before acceptance and attributable staging up to handoff. Report post-handoff audience streaming, downloads, long-term archive access and separate onward distribution outside the boundary. Include an audio or video feed only where required for administration or official record production up to the controlled handoff. | `uk-commons-sitting-217`, `uk-commons-accounts-2025` |\n| `sb_support` | Estate and support services | Include the attributable electricity, heating, cooling, ventilation, sanitary water and waste, event-specific logistics ordered by the provider, and sitting-specific paid support. Separate independent tenant, tourism, commercial catering, member travel to attend, commuting, parallel legislative and executive activities. Split shared seats, rooms, utility plants and digital infrastructure by their own service drivers. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `sb_whole_life` | Capital and treatments | Include attributable building, fit-out and installed or rented equipment production, installation, actual or projected refurbishment and replacement, and end-of-life treatment. Link water supply, sewer and waste treatment to recorded routes. Classify a result with missing material lifecycle burdens or unverifiable attributable supplier activity as a partial inventory with explicit gaps. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 273
+              line: 9
+              column: 1
+            end:
+              offset: 333
+              line: 9
+              column: 61
+          text: "# Administration of an in-person legislative plenary sitting"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5781
+              line: 58
+              column: 1
+            end:
+              offset: 5802
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30584"
+      family: "allocation"
+      span:
+        start:
+          offset: 30584
+          line: 507
+          column: 1
+        end:
+          offset: 33852
+          line: 517
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_direct_first` | Operating inventories | Use meter or work-order subdivision first. Tag raw intervals, materials, transfers and service events by chamber and role. Deduct directly assigned quantities from each matched parent pool before splitting its remainder. Never add an attributed child load to the same parent load. Account for every balance with the meter's or record's documented uncertainty. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_variable` | Common building and digital pools | Partition by matching site, zone, period and operating regime. Allocate variable cooling and heating by measured delivered thermal energy or a calibrated load model. For common lighting or ventilation use controlled zone power or energy weighted by enabled intervals. Use person-hours of all users only for occupancy-driven water or sanitary services after checking the relationship with metering. Use measured workload energy, or calibrated resource-time and cooling for digital shared processing. Count each denominator across all beneficiary uses, including other chambers, committees and visitors where served. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_readiness` | Standing load and unsuccessful work | Keep background plant demand, protective conditioning, shutdown periods and common staging in explicitly identified pools. Assign standing load by evidenced reserved service capacity or load responsibility, with all other uses and unassigned idle capacity retained in the parent reconciliation. For dedicated readiness assigned to this service class, spread its measured load, including eligible cancellations, across the completed sittings in the covered class. Keep unrelated idle load outside the sitting numerator with a documented disposition. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_capital` | Construction, fit-out, equipment and replacement | For each distinct asset cohort and life-cycle component, use the expected full supported service life with observed elapsed use and evidenced remaining use. Follow capacity reserved over time for dedicated or shared zones and workload/capacity time for equipment; separate service classes, non-plenary uses and unassigned idle capacity. Document any allocation of idle shares to beneficiaries and keep a balancing remainder for outside uses. Reconcile all assigned shares plus that remainder to 1 over the complete useful life, including previous, current and future periods. Apply independent service lives to replacements and prevent overlap with maintenance, purchased services and waste treatment. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_no_credits` | Output and discards | Report one reference service. Agendas, records, decision notices and vote counts inside the boundary are components of that service. Keep purchased provider outputs and separately sold services distinct. Record recovered paper and other discards as routed waste with treatment once. No default revenue allocation, avoided-production credit or monetary share is allowed for the target service. | `eu-jrc-ilcd-2010`, `uk-commons-sitting-217` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 273
+              line: 9
+              column: 1
+            end:
+              offset: 333
+              line: 9
+              column: 61
+          text: "# Administration of an in-person legislative plenary sitting"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30584
+              line: 507
+              column: 1
+            end:
+              offset: 30624
+              line: 507
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_47305"
+      family: "validation"
+      span:
+        start:
+          offset: 47305
+          line: 555
+          column: 1
+        end:
+          offset: 49872
+          line: 565
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_count` | Reference output and denominator | Reject zero or missing completed count, ambiguous chamber and date/time zone, unsatisfied official-record requirement, duplicate sittings, unlinked resource periods and hybrid or other out-of-scope outputs. Detect an unresolved shared record spanning facilities before counting it. Distinguish custody of the written record from downstream distribution. | `uk-commons-sitting-217` |\n| `val_closure` | Utilities, operations and allocation | Reject material mismatches between child and parent, negative residuals or flows presented as valid without investigated correction, time-zone or meter overlap, a missing driver with a material shared pool, and allocation driven by total parliamentary budgets or annual estate totals divided solely by chamber sittings. Reconcile occupied, reserved and idle conditions across all beneficiaries, direct quantities and documented exclusions. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_asset` | Whole-life status | Reject a claim of complete lifecycle inventory if material components or supplier stages, expected life and utilization evidence, retirement or replacement boundary, or lifetime share reconciliation is absent. Reject non-finite, negative or above-one shares and a material overlap with other assets, supplier inventories or waste processing. Maintain a documented tolerance grounded in recorded uncertainty without leaving a material residual. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_flows` | Physical flow and treatment | Reject corporate impact totals as physical exchanges and unreconciled energy, water or refrigerant balances. Check the heating basis, electrical delivery geography, gas stack species, water intake and wastewater route, mass and treatment of individual waste streams, and the traceable supplier and treatment boundaries. Require disjoint sources for controlled emissions and background factors. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_comparison` | Comparative use | Compare only declared equivalent administrative functions, record scope, operating mode, chamber venue, duration and occupancy strata, utility seasonality and ancillary services, boundary and capital coverage. Document remaining differences and their influence. The inventory cannot establish comparative performance of policies, elected members or legislative outcomes. | `uk-commons-sitting-217`, `uk-commons-accounts-2025` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 273
+              line: 9
+              column: 1
+            end:
+              offset: 333
+              line: 9
+              column: 61
+          text: "# Administration of an in-person legislative plenary sitting"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 47305
+              line: 555
+              column: 1
+            end:
+              offset: 47327
+              line: 555
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_chamber_cycle"
+      identity_kind: "explicit"
+      unit_id: "normative_5781"
+      source_span:
+        start:
+          offset: 7012
+          line: 73
+          column: 1
+        end:
+          offset: 7531
+          line: 73
+          column: 520
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_5781"
+      source_span:
+        start:
+          offset: 7532
+          line: 74
+          column: 1
+        end:
+          offset: 8081
+          line: 74
+          column: 550
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_support"
+      identity_kind: "explicit"
+      unit_id: "normative_5781"
+      source_span:
+        start:
+          offset: 8082
+          line: 75
+          column: 1
+        end:
+          offset: 8600
+          line: 75
+          column: 519
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_whole_life"
+      identity_kind: "explicit"
+      unit_id: "normative_5781"
+      source_span:
+        start:
+          offset: 8601
+          line: 76
+          column: 1
+        end:
+          offset: 9086
+          line: 76
+          column: 486
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_30584"
+      source_span:
+        start:
+          offset: 30697
+          line: 511
+          column: 1
+        end:
+          offset: 31156
+          line: 511
+          column: 460
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_variable"
+      identity_kind: "explicit"
+      unit_id: "normative_30584"
+      source_span:
+        start:
+          offset: 31157
+          line: 512
+          column: 1
+        end:
+          offset: 31879
+          line: 512
+          column: 723
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_readiness"
+      identity_kind: "explicit"
+      unit_id: "normative_30584"
+      source_span:
+        start:
+          offset: 31880
+          line: 513
+          column: 1
+        end:
+          offset: 32539
+          line: 513
+          column: 660
+    - pointer: "/allocation_rules/3"
+      rule_id: "alloc_capital"
+      identity_kind: "explicit"
+      unit_id: "normative_30584"
+      source_span:
+        start:
+          offset: 32540
+          line: 514
+          column: 1
+        end:
+          offset: 33363
+          line: 514
+          column: 824
+    - pointer: "/allocation_rules/4"
+      rule_id: "alloc_no_credits"
+      identity_kind: "explicit"
+      unit_id: "normative_30584"
+      source_span:
+        start:
+          offset: 33364
+          line: 515
+          column: 1
+        end:
+          offset: 33850
+          line: 515
+          column: 487
+    - pointer: "/validation_rules/0"
+      rule_id: "val_count"
+      identity_kind: "explicit"
+      unit_id: "normative_47305"
+      source_span:
+        start:
+          offset: 47400
+          line: 559
+          column: 1
+        end:
+          offset: 47833
+          line: 559
+          column: 434
+    - pointer: "/validation_rules/1"
+      rule_id: "val_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_47305"
+      source_span:
+        start:
+          offset: 47834
+          line: 560
+          column: 1
+        end:
+          offset: 48381
+          line: 560
+          column: 548
+    - pointer: "/validation_rules/2"
+      rule_id: "val_asset"
+      identity_kind: "explicit"
+      unit_id: "normative_47305"
+      source_span:
+        start:
+          offset: 48382
+          line: 561
+          column: 1
+        end:
+          offset: 48912
+          line: 561
+          column: 531
+    - pointer: "/validation_rules/3"
+      rule_id: "val_flows"
+      identity_kind: "explicit"
+      unit_id: "normative_47305"
+      source_span:
+        start:
+          offset: 48913
+          line: 562
+          column: 1
+        end:
+          offset: 49403
+          line: 562
+          column: 491
+    - pointer: "/validation_rules/4"
+      rule_id: "val_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_47305"
+      source_span:
+        start:
+          offset: 49404
+          line: 563
+          column: 1
+        end:
+          offset: 49870
+          line: 563
+          column: 467
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5781"
+      source_span:
+        start:
+          offset: 5781
+          line: 58
+          column: 1
+        end:
+          offset: 5802
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5781"
+      source_span:
+        start:
+          offset: 5830
+          line: 62
+          column: 1
+        end:
+          offset: 6939
+          line: 69
+          column: 233
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30584"
+      source_span:
+        start:
+          offset: 30584
+          line: 507
+          column: 1
+        end:
+          offset: 30624
+          line: 507
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_47305"
+      source_span:
+        start:
+          offset: 47305
+          line: 555
+          column: 1
+        end:
+          offset: 47327
+          line: 555
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:44d91b04ed9a9063a0e1f0d65a257ddf413110fdfcd3a4a72010088e6fa49dc8"
+  generated_content_sha256: "sha256:d49e9fd635464129c000885b23fb2f1b22d825d620a5506002e2193d24f4d484"
