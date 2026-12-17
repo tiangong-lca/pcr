@@ -1,10 +1,1524 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "93123"
-  title: "Dental services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.human-health-and-social-care-services.dental-services"
+  classification_refs: "CPC 3.0 93123; exact"
+  covered_products: "Full section 1 dental clinical functions including inpatient dentistry and oral surgery"
+  excluded_products: "Product manufacture/sale alone, non-dental clinical functions and duplicated independent support"
+  representative_product: "One completed defined dental case with fixed function/site/material/extent, quality/endpoint and mode; not a numeric proxy for all dentistry"
+  production_route: "Assessment/defined plan → actual dental task and required diagnosis/anaesthesia → deliverable or bounded-course endpoint; parallel reprocessing and waste handoff"
+  market_state: "Delivered defined clinical service; fee or crowns/appliances sold is not a complete case"
+functional_unit:
+  what: "Deliver one dental service with defined function, site/material/extent and quality"
+  how_much: "One completed same-stratum dental case, explicitly a single visit or bounded course with actual extent"
+  how_well: "Preserve actual clinical specification, deliverable, quality/outcome; no assumed clinical equivalence between routes/materials"
+  how_long_or_cycle: "Declared start/end, all included visits/stages, actual chair/support durations, endpoint and follow-up scope"
+  reference_flow_link: "dental_case"
+system_boundary:
+  rules:
+    - rule_id: boundary_function
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual exam/prevention, treatment/restoration, required imaging/anaesthesia/recovery and attributable inpatient support for the declared function. Inpatient dentistry remains dental; independent support cannot add another whole admission."
+      source_ids:
+        - un-cpc-2025
+    - rule_id: boundary_reprocess
+      applies_to: "foreground_system_boundary"
+      rule: "Separate reusable manufacturing lifetime from each cleaning/packaging/reprocessing cycle; retain device instructions, monitoring and failed/recall work. Do not treat handpiece surface wiping as completion of required reprocessing."
+      source_ids:
+        - cdc-dental-reprocessing
+    - rule_id: boundary_suction
+      applies_to: "foreground_system_boundary"
+      rule: "Include suction, line cleaning, actual water/material contamination and separation. Distinguish legacy amalgam removal from new supply. Keep separator sludge, unused amalgam, drug residues and remaining suction wastewater separate with actual recipients; no assumed capture rate or sewer transfer treated as onsite environmental release."
+      source_ids:
+        - epa-dental-effluent
+        - who-healthcare-waste-2024
+    - rule_id: boundary_support
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable standby/compressed-air/vacuum and premises/device lifetime/maintenance. Complete supplier modules and split stages are exclusive. Declare actual transport/patient-visit travel modules or exclusions; omission is not zero burden or a complete lifetime oral-care pathway."
+      source_ids:
+        - ghg-product-2011
+        - fda-xray-imaging
+boundary_abstraction:
+  declared_starting_condition: "Defined dental case starts with declared task and patient dentition state; patient body/existing restorations are not newly manufactured inputs"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Full dental function across settings, including inpatient dentistry/oral surgery; model actual case scope"
+  recursive_input_rule: "Subcontracted tasks/imaging/anaesthesia/laboratory inputs use actual function/reference/stages once, replacing already-covered parent resources"
+  upstream_dataset_requirement: "Actual individual material/drug/product manufacture, device/premises lifecycle, utilities/reprocessing and waste treatment"
+  disclosure: "Function/site/material, visit/course interfaces, support/supply coverage, lifetime/allocation, legacy material removal, treatment/gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed defined dental service case"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "service_family/clinical function/indication"
+    - "disease and age/dentition stratum"
+    - "tooth/site/surface/root/arch extent/count"
+    - "material/product design"
+    - "actual technique/imaging/anaesthesia"
+    - "service_mode/all stages/visits"
+    - "times/endpoint"
+    - "quality/deliverable/outcome"
+    - "inpatient/support interfaces"
+    - "institution/geography/period"
+    - "supplier references/stages"
+    - "asset lifetime"
+    - "waste/gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: case_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "cp_case reconciles complete matching case count N >0; raw service output N normalizes to 1; do not divide literal 1 again."
+  - id: native_separation
+    applies_to: "dental_case"
+    required_property_ref:
+      name: "Native extent"
+      uuid: ""
+    required_unit: "declared native unit"
+    rule: "Retain tooth count, material mass, visits, time and imaging extent separately. Patient dose is not electricity and visit count does not replace a complete course."
+  - id: conversion
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Actual flow dimension"
+      uuid: ""
+    required_unit: "declared row unit"
+    rule: "Count-to-mass uses supported matching item mass; length-to-mass uses actual matching linear density, such as wire. Volume needs matching positive density and gas conditions; separate formulation/ingredient. Convert kWh toMJ by 3.6 once."
+process_map:
+  - id: dental
+    name: "Defined dental clinical case"
+    inclusion: "required"
+    inclusion_condition: "Actual case function and row conditions; no default material/device"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: assets
+    name: "Actual imaging, reusable devices and premises"
+    inclusion: "required"
+    inclusion_condition: "Actual case function and row conditions; no default material/device"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: reprocess
+    name: "Actual reprocessing and waste handoff"
+    inclusion: "required"
+    inclusion_condition: "Actual case function and row conditions; no default material/device"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: dental
+    label: "Defined dental clinical case"
+    inputs:
+      product:
+        - row_id: dental_power
+          role: "Electricity, alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Energy / kWh"
+          description: "Measure the actual dental unit, suction/vacuum, compressor, imaging and attributed clinic support load, including standby; exclude reprocessing power recorded separately."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids: []
+            ranges: []
+        - row_id: dental_water
+          role: "Water supplied to the dental delivery unit"
+          name: "Water supplied to the dental delivery unit"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record actual supplied water grade/quality, irrigation and line-maintenance use; distinguish recirculation, patient fluids and separately metered reprocessing water."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: fluoride
+          role: "Sodium fluoride dental varnish"
+          name: "Sodium fluoride dental varnish"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional preventive-care formulation candidate; require actual product composition/concentration and consumed varnish, not a universal fluoride dose."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: composite
+          role: "Resin-based dental restorative composite paste"
+          name: "Resin-based dental restorative composite paste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only for the actual restorative route; identify formulation and tooth/surface extent, weighing dispensed, returned and discarded paste. Other adhesives/etchants require their own exchanges."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: amalgam
+          role: "Encapsulated dental amalgam"
+          name: "Encapsulated dental amalgam"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only for actual placement where used in the declared setting/period; record supplied formulation and measured mercury fraction, separating capsule packaging. Removal of old fillings does not imply a new amalgam purchase."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_mercury
+              source_ids: []
+            ranges: []
+        - row_id: gutta_percha
+          role: "Gutta-percha root canal point"
+          name: "Gutta-percha root canal point"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only for the actual endodontic formulation and root/canal extent; record point mass, cut-off waste and every other actual sealing material separately."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: crown
+          role: "Zirconia dental crown"
+          name: "Zirconia dental crown"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only for an actual zirconia crown; retain tooth/site, design, fitted mass and laboratory fabrication stages. A complete crown supplier inventory replaces its covered manufacture, not the clinical fitting work."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: denture
+          role: "Polymethyl methacrylate denture"
+          name: "Polymethyl methacrylate denture"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only the actual removable-prosthesis design and arch/teeth extent; record composition and supplied mass. Other bases/teeth are not assumed equivalent materials."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: archwire
+          role: "Stainless-steel orthodontic archwire"
+          name: "Stainless-steel orthodontic archwire"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only for a matching actual orthodontic stage; record wire specification, issued/fitted/cut-off mass and replaced wires across the declared course. Other appliance components need separate cards."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: implant
+          role: "Titanium dental implant fixture"
+          name: "Titanium dental implant fixture"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only for the actually specified implant route; preserve material/design, sites, fixture mass and covered supplier stages; abutments and prosthetic crowns remain distinct components."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: lidocaine
+          role: "Lidocaine dental injectable solution"
+          name: "Lidocaine dental injectable solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only the actual local-anaesthetic formulation, including its concentration and any co-formulated agent; distinguish solution, cartridge/packaging, administered dose, usable return and discarded solution."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: propofol
+          role: "Propofol injectable emulsion"
+          name: "Propofol injectable emulsion"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only where actually used for sedation/anaesthesia in the declared case; record formulation, clinical extent and residues. This is not a proposed universal dental anaesthetic."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: n2o
+          role: "Nitrous oxide for dental sedation"
+          name: "Nitrous oxide for dental sedation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only when actually supplied; record chemical-specific stocks, delivery and pipeline/cylinder loss, recovery and actual destruction; no default gas rate or treatment duration."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_gas
+              source_ids: []
+            ranges: []
+        - row_id: oxygen
+          role: "Medical oxygen"
+          name: "Medical oxygen"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual oxygen supplied for the declared case; preserve gas conditions, mass, retention and supply-loss scope rather than treating carrier gas as free."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_gas
+              source_ids: []
+            ranges: []
+        - row_id: needle
+          role: "Stainless-steel dental injection needle"
+          name: "Stainless-steel dental injection needle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only the actual single-use needle design and quantity; record mass independently from syringe, cartridge and sharps-container materials."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: saliva_ejector
+          role: "Polyvinyl chloride saliva ejector"
+          name: "Polyvinyl chloride saliva ejector"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If this actual disposable design is used, record consumed mass, contamination and destination; reusable designs require separate lifetime/reprocessing records."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: dental_case
+          role: "Completed defined dental service case"
+          name: "Completed defined dental service case"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One completed fixed-function/site/material/extent dental case, with its declared single-visit or bounded-course endpoint; raw output is N matched cases, normalized to one."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_case
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: n2o_air
+          role: "Dinitrogen monoxide, to air"
+          name: "Dinitrogen monoxide, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only actual nitrous-oxide-specific air release, including scavenged gas vented outdoors; total NOx is not N2O and gas purchase/top-up is not an emission measurement."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_release
+              source_ids: []
+            ranges: []
+  - id: assets
+    label: "Actual imaging, reusable devices and premises"
+    inputs:
+      product:
+        - row_id: dental_unit
+          role: "Dental delivery unit"
+          name: "Dental delivery unit"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only the actual integrated delivery-unit configuration; retain manufacture, repairs and lifetime service drivers; operating electricity, water and suction support stay separately scoped."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+        - row_id: handpiece
+          role: "Reusable dental handpiece"
+          name: "Reusable dental handpiece"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only the actual handpiece/attachment and supported reuse life; record each actual compatible reprocessing cycle separately from manufacture already allocated over uses."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+        - row_id: forceps
+          role: "Reusable stainless-steel dental extraction forceps"
+          name: "Reusable stainless-steel dental extraction forceps"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only for an actual extraction/oral-surgery route using this instrument; track configuration, actual use/retirement and validated reprocessing, not an invented reuse count."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+        - row_id: dental_xray
+          role: "Dental X-ray imaging apparatus"
+          name: "Dental X-ray imaging apparatus"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only the actual modality/configuration, exam/site and acquisition extent; retain operating/standby and patient-quality/dose records without converting patient dose to electricity."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+        - row_id: sterilizer
+          role: "Steam sterilizer"
+          name: "Steam sterilizer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only for actual onsite steam sterilization; lifetime manufacturing differs from each measured cycle. Complete outsourced reprocessing replaces its covered equipment/operations once."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+        - row_id: building
+          role: "Dental care premises"
+          name: "Dental care premises"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Attribute actual construction/repair/retirement by supported whole-life occupied area-time, including relevant inpatient support when part of the dental case; no annual full-building reset."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reprocess
+    label: "Actual reprocessing and waste handoff"
+    inputs:
+      product:
+        - row_id: reprocess_power
+          role: "Electricity, alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Energy / kWh"
+          description: "Measure actual cleaning/sterilization loads and attributable idle, failed and recalled batches; exclude the same load already in dental-unit/whole-clinic meters."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reprocess
+              source_ids: []
+            ranges: []
+        - row_id: reprocess_water
+          role: "Purified water for dental instrument reprocessing"
+          name: "Purified water for dental instrument reprocessing"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Measure the actual cleaning/rinsing and in-scope steam-generation supply; retain water grade/purification and recirculation without counting condensate as new supply."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reprocess
+              source_ids: []
+            ranges: []
+        - row_id: cleaner
+          role: "Protease-based dental instrument cleaning detergent"
+          name: "Protease-based dental instrument cleaning detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only the actual compatible single formulation; record concentration, stock/consumption and batch loading. Other cleaners/disinfectants/lubricants require specific separate cards."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reprocess
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: suction_wastewater
+          role: "Dental suction wastewater for treatment"
+          name: "Dental suction wastewater for treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Measure actual aspirated/line-cleaning discharge with saliva/blood, material/drug contamination and actual recipient; segregated amalgam solids and drug waste are not counted again in this stream."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: amalgam_sludge
+          role: "Mercury-bearing dental amalgam separator sludge"
+          name: "Mercury-bearing dental amalgam separator sludge"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual separator sludge, with wet/dry basis, measured mercury composition and recovery/treatment recipient; it is not all amalgam removed or an assumed capture percentage."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_mercury_reprocess
+              source_ids: []
+            ranges: []
+        - row_id: unused_amalgam
+          role: "Unused encapsulated dental amalgam"
+          name: "Unused encapsulated dental amalgam"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual unusable unused formulation; distinguish usable inventory returns, capsule packaging, source mercury and recovery recipient."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_mercury_reprocess
+              source_ids: []
+            ranges: []
+        - row_id: lidocaine_waste
+          role: "Unused lidocaine dental injectable solution"
+          name: "Unused lidocaine dental injectable solution"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record actual discarded solution and concentration separately from usable returns, glass cartridge and needle waste, with a confirmed pharmaceutical-waste destination."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: propofol_waste
+          role: "Unused propofol injectable emulsion"
+          name: "Unused propofol injectable emulsion"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual discarded emulsion from the included anaesthetic route; retain formulation identity and recipient rather than presuming sewer disposal."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: needle_waste
+          role: "Used stainless-steel dental injection needle"
+          name: "Used stainless-steel dental injection needle"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh actual needle sharps after container tare; distinguish cartridge/syringe/container materials and trace actual treatment."
+          amount:
+            expression: "Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_native
+    applies_to: "foreground_burden_allocation"
+    rule: "Stratify function/site/material/mode and assign actual issues/submeters directly. Allocate shared chair/device, suction/compression/support with supported load-time or actual area-use drivers only for unassigned pools. Already assigned batch/asset/supply totals never receive another share; allocations plus residuals reconcile totals."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_lifetime
+    applies_to: "foreground_burden_allocation"
+    rule: "Manufacturing equivalents differ from purchases, opening in-use stock and current physical retirement. Lifetime cumulative fractions cover all users/periods, idle/reserved and early-retirement responsibility with preserved revisions and explicit remaining shares; complete-life closure conserves to 1. Already lifetime-allocated per-use native services and expanded assets are exclusive."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_interface
+    applies_to: "foreground_burden_allocation"
+    rule: "Fabricated products, subcontract imaging/anaesthesia, inpatient support and reprocessing use actual functional references/stages. Complete modules replace covered resources without another same service/manufacture. Recovery is not an automatic avoided-production credit; require an explicit method and destination."
+    source_ids:
+      - ghg-product-2011
+      - epa-dental-effluent
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_case
+      process_id: "dental"
+      flow_role: "dental_case"
+      record_type: "Case and clinical extent ledger"
+      raw_fields: "anonymous case ID; function/indication/severity; age/dentition; tooth/site/surface/root/arch/count; material/design; technique/imaging/anaesthesia; mode; every visit time/stage; quality/deliverable/outcome; inpatient interfaces; complete N"
+      collection_method: "Verify completed clinical records against actual planned endpoints; retain repeats/failures and incomplete courses. Imaging records actual modality/protocol, quality and applicable dose fields without inferring resource use."
+      unit: "Item(s); native counts; min; h"
+      frequency: "each case/visit, batch or transfer"
+      temporal_coverage: "complete matched case cohort and support period"
+      site_scope: "actual clinic/hospital and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original clinical, measurement, composition, scope, complete denominator and conserved-balance evidence"
+    - protocol_id: cp_utility
+      process_id: "dental"
+      flow_role: "dental_power"
+      record_type: "Meter/load-time ledger"
+      raw_fields: "native meter kWh; dental/suction/compression/imaging/support load-time; voltage/mix/region; standby; all-user/cohort drivers; reprocessing overlap; supplier R/unit/function/quality/stages/version"
+      collection_method: "Measure/reconcile direct/shared loads and standby; never reallocate direct assignments. Match native supply and supplier inventory with actual references."
+      unit: "kWh"
+      frequency: "each case/visit, batch or transfer"
+      temporal_coverage: "complete matched case cohort and support period"
+      site_scope: "actual clinic/hospital and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original clinical, measurement, composition, scope, complete denominator and conserved-balance evidence"
+    - protocol_id: cp_material
+      process_id: "dental"
+      flow_role: "dental_water; fluoride; composite; gutta_percha; crown; denture; archwire; implant; lidocaine; propofol; needle; saliva_ejector"
+      record_type: "Specific material/formulation consumption ledger"
+      raw_fields: "specific composition/concentration basis; raw mass/volume/count/length; matching measured item mass/linear density/batch density; opening/receipts/closing/external return/transfer or issues/internal return; administration/fitting/offcut/waste; packaging coverage; supplier R/unit/function/quality/configuration/stages/version"
+      collection_method: "Reconcile formulation, ingredient, packaging, fitting and waste separately; internal returns already in closing stock are not subtracted again. Purchases are not consumption."
+      unit: "kg; m3; Item(s); m"
+      frequency: "each case/visit, batch or transfer"
+      temporal_coverage: "complete matched case cohort and support period"
+      site_scope: "actual clinic/hospital and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original clinical, measurement, composition, scope, complete denominator and conserved-balance evidence"
+    - protocol_id: cp_gas
+      process_id: "dental"
+      flow_role: "n2o; oxygen"
+      record_type: "Species-specific gas stock/delivery ledger"
+      raw_fields: "species; raw volume/mass; temperature/absolute pressure/density; cylinder/pipeline/machine delivery; opening/closing stocks; loss/recovery/destruction; case times; supplier R/unit/function/quality/stages/version"
+      collection_method: "Reconcile actual consumption for the same substance/conditions/place/period; no default rate or release inferred from purchases/topups."
+      unit: "kg"
+      frequency: "each case/visit, batch or transfer"
+      temporal_coverage: "complete matched case cohort and support period"
+      site_scope: "actual clinic/hospital and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original clinical, measurement, composition, scope, complete denominator and conserved-balance evidence"
+    - protocol_id: cp_release
+      process_id: "dental"
+      flow_role: "n2o_air"
+      record_type: "Species-specific actual release ledger"
+      raw_fields: "raw cohort N2O input, opening/closing process retention, supported metabolism/transformation, recovery/export, actual destruction, other destinations and outdoor venting; sampling/method/uncertainty"
+      collection_method: "Measure or use a supported complete same-boundary balance. Outdoor scavenging is not destruction; total NOx is not N2O. Negative/unexplained terms need review."
+      unit: "kg"
+      frequency: "each case/visit, batch or transfer"
+      temporal_coverage: "complete matched case cohort and support period"
+      site_scope: "actual clinic/hospital and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original clinical, measurement, composition, scope, complete denominator and conserved-balance evidence"
+    - protocol_id: cp_reprocess
+      process_id: "reprocess"
+      flow_role: "reprocess_power; reprocess_water; cleaner"
+      record_type: "Device/batch reprocessing ledger"
+      raw_fields: "actual device/instructions/compatibility; cleaning/packaging/sterilization monitoring; loads/success/failure/recall; native kWh/water/each cleaner concentration and use; all-user/cohort drivers; supplier R/stages/quality and outsourced coverage"
+      collection_method: "Read complete measured batches/material ledgers with failed/recall and idle work. Match handpieces/sensors to actual processing requirements; surface wiping does not replace the required process."
+      unit: "kWh; m3; kg"
+      frequency: "each case/visit, batch or transfer"
+      temporal_coverage: "complete matched case cohort and support period"
+      site_scope: "actual clinic/hospital and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original clinical, measurement, composition, scope, complete denominator and conserved-balance evidence"
+    - protocol_id: cp_mercury
+      process_id: "dental"
+      flow_role: "amalgam"
+      record_type: "Mercury source/destination ledger"
+      raw_fields: "new formulation mass/actual mercury fraction; opening/closing unused stock, external receipts and disjoint external returns/transfers, issues and internal usable returns, waste; actual legacy restoration removal mass/composition; opening/closing line/separator retention; mercury retained in new restoration; captured sludge wet/dry basis/mercury; waste/water/other actual destinations; supplier R/treatment coverage"
+      collection_method: "Reconcile mercury and formulation mass by source; legacy removal does not invent new-material manufacture. Trace actual separator/bypass/wastewater recipients without a default capture/recovery fraction. Use only applicable fields for dental. Link shared records by source ID and count each quantity once across processes."
+      unit: "kg formulation; kg Hg separately"
+      frequency: "each case/visit, batch or transfer"
+      temporal_coverage: "complete matched case cohort and support period"
+      site_scope: "actual clinic/hospital and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original clinical, measurement, composition, scope, complete denominator and conserved-balance evidence"
+    - protocol_id: cp_mercury_reprocess
+      process_id: "reprocess"
+      flow_role: "amalgam_sludge; unused_amalgam"
+      record_type: "Mercury source/destination ledger"
+      raw_fields: "new formulation mass/actual mercury fraction; opening/closing unused stock, external receipts and disjoint external returns/transfers, issues and internal usable returns, waste; actual legacy restoration removal mass/composition; opening/closing line/separator retention; mercury retained in new restoration; captured sludge wet/dry basis/mercury; waste/water/other actual destinations; supplier R/treatment coverage"
+      collection_method: "Reconcile mercury and formulation mass by source; legacy removal does not invent new-material manufacture. Trace actual separator/bypass/wastewater recipients without a default capture/recovery fraction. Use only applicable fields for reprocess. Link shared records by source ID and count each quantity once across processes."
+      unit: "kg formulation; kg Hg separately"
+      frequency: "each case/visit, batch or transfer"
+      temporal_coverage: "complete matched case cohort and support period"
+      site_scope: "actual clinic/hospital and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original clinical, measurement, composition, scope, complete denominator and conserved-balance evidence"
+    - protocol_id: cp_waste
+      process_id: "reprocess"
+      flow_role: "suction_wastewater; amalgam_sludge; unused_amalgam; lidocaine_waste; propofol_waste; needle_waste"
+      record_type: "Specific waste/recipient ledger"
+      raw_fields: "specific material/formulation/contamination; mass/volume/container tare; patient-fluid/irrigation origins; individual drug liquid/sharps; recipient/transport/treatment; supplier treatment R/unit/stage coverage"
+      collection_method: "Weigh/meter specific segregated streams and reconcile actual recipients/treatment. Segregated medicine/mercury is not also mixed wastewater; treatment transfer is not automatically onsite environmental release."
+      unit: "kg; m3"
+      frequency: "each case/visit, batch or transfer"
+      temporal_coverage: "complete matched case cohort and support period"
+      site_scope: "actual clinic/hospital and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original clinical, measurement, composition, scope, complete denominator and conserved-balance evidence"
+    - protocol_id: cp_supplier
+      process_id: "dental"
+      flow_role: "supplier-backed exchanges in dental"
+      record_type: "Actual supplier reference and scope companion record"
+      raw_fields: "actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage"
+      collection_method: "Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for dental. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual native supplier unit"
+      frequency: "each actual supplier version/scope binding"
+      temporal_coverage: "actual supplier coverage period and life stages"
+      site_scope: "supplier and selected service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original supplier reference/stage/quality/configuration evidence, scaling and replacement record"
+    - protocol_id: cp_supplier_assets
+      process_id: "assets"
+      flow_role: "supplier-backed exchanges in assets"
+      record_type: "Actual supplier reference and scope companion record"
+      raw_fields: "actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage"
+      collection_method: "Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for assets. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual native supplier unit"
+      frequency: "each actual supplier version/scope binding"
+      temporal_coverage: "actual supplier coverage period and life stages"
+      site_scope: "supplier and selected service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original supplier reference/stage/quality/configuration evidence, scaling and replacement record"
+    - protocol_id: cp_supplier_reprocess
+      process_id: "reprocess"
+      flow_role: "supplier-backed exchanges in reprocess"
+      record_type: "Actual supplier reference and scope companion record"
+      raw_fields: "actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage"
+      collection_method: "Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for reprocess. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual native supplier unit"
+      frequency: "each actual supplier version/scope binding"
+      temporal_coverage: "actual supplier coverage period and life stages"
+      site_scope: "supplier and selected service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original supplier reference/stage/quality/configuration evidence, scaling and replacement record"
+    - protocol_id: cp_asset_dental
+      process_id: "dental"
+      flow_role: "asset use and shared lifetime drivers in dental"
+      record_type: "Persistent whole-life asset ledger"
+      raw_fields: "actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all N unit and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation"
+      collection_method: "Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for dental. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each service unit, batch, transfer or meter interval"
+      temporal_coverage: "complete matched service cohort and attributed support period"
+      site_scope: "actual institutions/devices and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence"
+    - protocol_id: cp_asset
+      process_id: "assets"
+      flow_role: "dental_unit; handpiece; forceps; dental_xray; sterilizer; building"
+      record_type: "Persistent whole-life asset ledger"
+      raw_fields: "actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all N unit and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation"
+      collection_method: "Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for assets. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each service unit, batch, transfer or meter interval"
+      temporal_coverage: "complete matched service cohort and attributed support period"
+      site_scope: "actual institutions/devices and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence"
+    - protocol_id: cp_asset_reprocess
+      process_id: "reprocess"
+      flow_role: "asset use and shared lifetime drivers in reprocess"
+      record_type: "Persistent whole-life asset ledger"
+      raw_fields: "actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all N unit and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation"
+      collection_method: "Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for reprocess. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each service unit, batch, transfer or meter interval"
+      temporal_coverage: "complete matched service cohort and attributed support period"
+      site_scope: "actual institutions/devices and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence"
+  calculation_rules:
+    - id: service_normalization
+      applies_to: "all inventory rows"
+      rule: "For every non-reference row normalized exchange = A / N with finite A >=0 and positive actual completed-unit count N in one fixed mode/function/native-extent stratum. Raw service output is N Item(s), normalized output 1 Item(s); never divide literal 1 again. This is the sole division by N."
+      inputs:
+        - cp_case
+        - A
+        - N
+      output: "exchange per reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: native_pool
+      applies_to: "all inventory rows except dental_case"
+      rule: "A = raw direct cohort total + pool P × cohort driver D / all-user driver T when a shared pool is allocated. D sums matched workload over all N units, T covers all users plus assigned idle/QC/failed/cancelled work in the same place/period. Remove direct assignments from P first; require finite nonnegative terms, T >0 and 0 <= D <= T. If no overlapping pool exists, set P=0 and A=direct total without evaluating D/T. Allocations plus residuals conserve each pool; no normalization here."
+      inputs:
+        - cp_case
+        - "each native protocol"
+        - P
+        - D
+        - T
+      output: "attributed raw cohort total A"
+      source_ids:
+        - ghg-product-2011
+    - id: supplier_native
+      applies_to: "all inventory rows"
+      rule: "Whenever importing a supplier inventory vector V_R, record its actual finite positive reference amount R, unit/property, reference flow/function, native extent, quality/state, technology/configuration, geography/period/version and covered life stages. Match these to raw cohort native demand q_native, finite and nonnegative; q_native is the attributed raw native amount A from native_pool; after a documented compatible unit conversion, raw cohort inventory = (q_native / R) × V_R. No assumption R=1 and no fee/function substitution is allowed. This is upstream vector scaling, not division by service count N; service_normalization alone divides the resulting raw cohort inventory by N. Choose either a complete-lifecycle supplier inventory for its declared scope or disjoint stage inventories whose combined coverage is documented; omit duplicate explicit stages/flows. Choose either native_service representation with its true supplier service flow/quantity and already allocated lifetime coverage, or expanded_lifetime physical-asset representation from asset_native. These are exclusive for the same scope: do not divide a per-use service inventory by lifetime again, or apply a service reference to a physical asset card. A native service replacement needs its own exact service exchange and removes covered asset/resources. Unknown R, unit/function/quality or stage coverage is an unresolved supplier input."
+      inputs:
+        - cp_supplier
+        - cp_supplier_assets
+        - cp_supplier_reprocess
+        - "applicable native protocols"
+        - q_native
+        - R
+        - V_R
+      output: "raw cohort supplier inventory vector"
+      source_ids: []
+    - id: stock_formulation
+      applies_to: "dental_water; fluoride; composite; amalgam; gutta_percha; crown; denture; archwire; implant; lidocaine; propofol; needle; saliva_ejector; n2o; oxygen"
+      rule: "For each specific product raw cohort consumption = opening attributable stock + external receipts - closing usable stock - usable external returns/transfers out. Internal returns already in closing stock are not subtracted again. Alternatively use reconciled issues - usable returns to the same stock; never add both methods. Reconcile consumption to administered/analytical use, opened-unused loss, waste and other evidenced destinations. Volume × positive matching density gives mass. Active ingredient/solute mass = formulation mass × supported mass fraction, or volume × mass-per-volume concentration with compatible units; fractions within 0–1. Do not duplicate full-formulation packaging with explicit bag/packaging rows."
+      inputs:
+        - cp_material
+        - cp_gas
+        - "stock/issue/destination records"
+      output: "raw cohort product consumption and separate ingredient quantity"
+      source_ids: []
+    - id: gas_native
+      applies_to: "n2o; oxygen"
+      rule: "Gas mass = measured volume × supported density at matching temperature/absolute pressure; liquid mass = volume × batch density. Units match, density/absolute temperature/pressure are positive and quantities finite nonnegative. Preserve actual delivered, stocked, lost, recovered and transformed boundaries by substance and sum matching records over the raw cohort; no generic flow or emitted fraction."
+      inputs:
+        - cp_gas
+        - volume
+        - density
+        - temperature
+        - pressure
+      output: "raw cohort chemical mass"
+      source_ids: []
+    - id: asset_native
+      applies_to: "dental_unit; handpiece; forceps; dental_xray; sterilizer; building"
+      rule: "Only for expanded_lifetime representation, raw cohort physical asset quantity q_asset = actual asset quantity Q_asset × sum of matched lifetime-use drivers over all N units / supported whole-life driver L. Q_asset is the actual asset quantity and is distinct from supplier reference R. Require finite nonnegative quantities, L >0, matching configuration/driver units and cross-beneficiary fractions <=1. Use occupied area-time for buildings and supported operating-use/cycle drivers for devices, with idle/reserved responsibility and uncertain future use recorded. Pass q_asset first to native_pool as a direct native quantity without an overlapping asset pool; after attribution, supplier_native scales a matching physical-asset supplier vector by resulting A / R, never by asset quantity alone unless documented R=1. Choose complete lifecycle or non-overlapping stage coverage; never combine with an already lifetime-allocated native service for the same scope. This rule produces only unnormalized physical q_asset, not an already scaled supplier vector. After attribution and supplier-vector scaling, service_normalization divides each respective raw quantity by N once."
+      inputs:
+        - cp_asset_dental
+        - cp_asset
+        - cp_asset_reprocess
+        - cp_supplier
+        - cp_supplier_assets
+        - cp_supplier_reprocess
+        - Q_asset
+        - "all cohort drivers"
+        - L
+        - R
+        - V_R
+      output: "raw cohort physical-asset quantity and matched scaled inventory"
+      source_ids: []
+    - id: lifetime_close
+      applies_to: "dental_unit; handpiece; forceps; dental_xray; sterilizer; building"
+      rule: "For each asset and inventory-scope ledger, reconcile sum of all booked beneficiary fractions plus explicit remaining fraction =1 at each revision. Include all users, periods, idle/reserved-capacity responsibility and early-retirement/unfulfilled-use responsibility; a fraction is not erased because no completed service received it. Preserve original denominators, assumptions, dated revisions, previously booked fractions and linked adjustments; never silently overwrite history or restart the asset. At actual lifetime closure, remaining fraction must be zero only after a documented consistent assignment to actual responsible beneficiaries/residual accounts, with no overlap and a closed total of 1. Until then retain the explicit remaining fraction and do not claim complete lifetime allocation. Revised life estimates must reconcile prior booking and future/residual responsibility rather than rescale history invisibly."
+      inputs:
+        - cp_asset_dental
+        - cp_asset
+        - cp_asset_reprocess
+        - "original/revised lifetime ledgers"
+        - "all beneficiaries"
+        - "residual accounts"
+      output: "auditable lifetime closure or explicit remaining share"
+      source_ids: []
+    - id: count_mass
+      applies_to: "crown; denture; archwire; implant; needle; saliva_ejector"
+      rule: "Actual native count × supported matching batch/design/material item mass = raw mass; length × supported matching linear density = raw mass. Units match, item/linear mass is positive and actual count/length finite nonnegative. No cross-specification catalog/fee conversion. If supplier R already uses matching count/length, retain that native dimension without unnecessary mass conversion."
+      inputs:
+        - cp_material
+        - "matching measurement/specification"
+      output: "raw material mass or compatible native quantity"
+      source_ids: []
+    - id: batch_native
+      applies_to: "reprocess_power; reprocess_water; cleaner"
+      rule: "For mixed batches, split the shared remainder over all actual beneficiaries, including cases outside the target cohort, and sum only the target cohort shares. Reconcile the batch total and keep directly assigned materials out of the shared remainder. Retain idle/QC; assigned amounts receive no second share. No N division here and no overlap between reprocessing and manufacturing-lifetime stages."
+      inputs:
+        - cp_reprocess
+        - "batch/load records"
+      output: "raw cohort reprocessing amounts"
+      source_ids:
+        - cdc-dental-reprocessing
+    - id: release_native
+      applies_to: "n2o_air"
+      rule: "For the same species/boundary raw cohort release = attributed input + opening process retention - closing retention - supported metabolism/transformation - external recovery - actual destruction - other non-air transfers, with finite nonnegative disjoint terms. Measure or reconcile a nonnegative result; negative/missing terms require review, never zero-clamping. Outdoor scavenging remains air release; total NOx is not N2O. Supply consumption and release are independent; purchases/topups do not establish release. Normalize once at the end."
+      inputs:
+        - cp_gas
+        - cp_release
+        - "supported actual species balance"
+      output: "raw cohort N2O release mass"
+      source_ids: []
+    - id: mercury_native
+      applies_to: "amalgam; amalgam_sludge; unused_amalgam; suction_wastewater"
+      rule: "Keep mercury mass separate from formulation or wet/dry sludge mass. Each mercury amount = corresponding material mass × supported actual mercury fraction within 0–1. Same-boundary raw cohort balance: mercury in consumed new formulation + mercury released by actual legacy-restoration removal + opening line/separator retention = mercury retained in new restorations + closing retention + segregated waste mercury + remaining wastewater mercury + actual separately evidenced environmental release/other destinations. Legacy removal is a memo source of existing material, not newly manufactured input or repeated upstream burden. Measure capture; unknown capture/release remains a gap, not sewer transfer treated as an elementary water release. Actual environmental release requires a specific species/compartment card. Destinations are disjoint, inputs finite nonnegative and negative/unexplained residuals require review, with no default capture rate."
+      inputs:
+        - cp_mercury
+        - cp_mercury_reprocess
+        - "actual formulation/legacy/retention/destination records"
+      output: "raw cohort formulation/sludge and separate mercury destinations"
+      source_ids:
+        - epa-dental-effluent
+    - id: waste_native
+      applies_to: "suction_wastewater; amalgam_sludge; unused_amalgam; lidocaine_waste; propofol_waste; needle_waste"
+      rule: "Use tare-corrected measured raw cohort masses/volumes and actual composition to reconcile each recipient/treatment. Segregated mercury and drug liquids are not also mixed suction wastewater. Recipient treatment emissions belong to its covered inventory, not duplicate onsite release; recovery gives no automatic credit."
+      inputs:
+        - cp_waste
+        - cp_mercury
+        - cp_mercury_reprocess
+        - "transfer/treatment records"
+      output: "raw cohort specific waste amounts"
+      source_ids:
+        - who-healthcare-waste-2024
+  data_quality_requirements:
+    - id: quality_case
+      applies_to: "dental_case"
+      requirement: "Fix function/site/material/extent/mode with complete matched N, actual quality/endpoint and every visit; no ongoing course or heterogeneous cases as the same output."
+      evidence: "cp_case"
+    - id: quality_native
+      applies_to: "all inventory rows"
+      requirement: "Preserve native measurements/count/length/density/concentration/gas conditions/balances; verify supplier R/unit/function/quality/stages. No second share for direct/assigned totals and only one service normalization."
+      evidence: "cp_supplier; cp_supplier_assets; cp_supplier_reprocess; specific protocols"
+    - id: quality_scope
+      applies_to: "all inventory rows"
+      requirement: "Sources support category/method context, not candidate identity or universal clinical quantities. Disclose institution/period/technology, sample scope, upstream stages, lifetime revisions/remaining shares and actual treatment; missing is not zero."
+      evidence: "actual source and foreground records"
+validation_rules:
+  - rule_id: validate_category
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify dental clinical function across the full category; inpatient dentistry/oral surgery does not change to another whole-admission category merely by hospital setting. Material fabrication/sale alone is not the reference function."
+    source_ids:
+      - un-cpc-2025
+  - rule_id: validate_case
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require all qualifiers, one unique dental_case product output of 1 Item(s), N >0 and matching function/site/material/extent/mode; verify stages/quality, with no generic visit/tooth-to-course conversion."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_accounting
+    applies_to: "foreground_dataset_conformance"
+    rule: "Separate raw quantities, attribution, supplier q/R and service normalization; actual finite positive R and unit/function/quality/stages must match. Complete/split stages and native-service/expanded-lifetime representations are exclusive. Manufacturing equivalents are not current purchases/retirement; all lifetime beneficiaries plus remaining share conserve total with preserved revisions."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_pathways
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify actual device processing, imaging/anaesthesia scope and N2O species balance; new/legacy mercury, captured sludge, unused formulation and remaining wastewater have disjoint destinations. Unknown fractions are not zero; wastewater transfer is not onsite environmental release."
+    source_ids:
+      - cdc-dental-reprocessing
+      - epa-dental-effluent
+  - rule_id: validate_gaps
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify conditions, identity/property/unit and supply/treatment scope per atomic flow. Applicable unmeasured flows, unverified UUIDs and unsupported ranges/lifetimes/disposal remain gaps, preventing scientific-approval, actual-inventory-completeness or publication claims."
+    source_ids:
+      - who-healthcare-waste-2024
+published_dataset_profile:
+  dataset_role: "Foreground dental-case inventory for a fixed clinical-function/native-extent stratum"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Dental service/defined component only where function/site/material/quality/mode, interfaces and supply conditions match"
+  excluded_use: "Unqualified proxy for all dentistry, visit-to-course substitution, clinical drug/material safety ranking, duplicate support or unreviewed publication"
+  required_metadata: "All qualifiers, actual quality/endpoint, all stages/visits, native protocols, supplier R/stages, device lifetime and treatment interfaces"
+  required_quality_disclosure: "Measured/gap coverage, UUID status, composition/conversion evidence, case mix, supplier coverage, lifetime revisions/remaining shares, legacy mercury/destinations and uncertainty"
+  update_trigger: "Material change in function/extent/material, technology/quality, visits/course, device supply, reprocessing or waste destination"
+data_sources:
+  - id: "un-cpc-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), pp. 506–508, especially 93123 on 507. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Full dental category/inpatient dental exception; case strata/LCA units are author methods"
+  - id: "ghg-product-2011"
+    type: "official_guidance"
+    reference: "GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), printed pp. 28, 31, 36, 62–63. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Service-unit/shared-attribution principles, GHG only; detailed equations/capital/closure/reference matching are author rules, not all-impact LCA factors"
+  - id: "cdc-dental-reprocessing"
+    type: "official_guidance"
+    reference: "CDC Sterilization and Disinfection (15 May 2024), patient-care items, Process, Monitoring and environmental sections. https://www.cdc.gov/dental-infection-control/hcp/summary/sterilization-disinfection.html (retrieved 2026-12-09)"
+    used_for: "Actual device cleaning/reprocessing/monitoring/failure context, no universal cycle or consumption"
+  - id: "epa-dental-effluent"
+    type: "official_guidance"
+    reference: "EPA Dental Effluent Guidelines, Background and separator/wastewater discussion. https://www.epa.gov/eg/dental-effluent-guidelines (retrieved 2026-12-09)"
+    used_for: "Placement/legacy removal, separator sludge/wastewater context; US technical/regulatory context is not a global legal determination; no numeric release/capture factor adopted"
+  - id: "fda-xray-imaging"
+    type: "official_guidance"
+    reference: "FDA Medical X-ray Imaging, Description and imaging-team QA/dose records. https://www.fda.gov/radiation-emitting-products/medical-imaging/medical-x-ray-imaging (retrieved 2026-12-09)"
+    used_for: "Actual imaging protocol/quality-record context, not dental-device identity/default exposure/energy"
+  - id: "who-healthcare-waste-2024"
+    type: "official_guidance"
+    reference: "WHO Health-care waste (24 October 2024), Types of waste and Environmental and climate impact. https://www.who.int/news-room/fact-sheets/detail/health-care-waste (retrieved 2026-12-09)"
+    used_for: "Specific contamination/actual-disposal context, no institutional mean waste fractions"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:56db63002869897129d18b728c6a163a62d7c3832e09896e8f84c05ac04fc7ae"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6892"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6892
+          line: 70
+          column: 1
+        end:
+          offset: 9201
+          line: 90
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Defined dental case starts with declared task and patient dentition state; patient body/existing restorations are not newly manufactured inputs |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Full dental function across settings, including inpatient dentistry/oral surgery; model actual case scope |\n| recursive_input_rule | Subcontracted tasks/imaging/anaesthesia/laboratory inputs use actual function/reference/stages once, replacing already-covered parent resources |\n| upstream_dataset_requirement | Actual individual material/drug/product manufacture, device/premises lifecycle, utilities/reprocessing and waste treatment |\n| disclosure | Function/site/material, visit/course interfaces, support/supply coverage, lifetime/allocation, legacy material removal, treatment/gaps |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| boundary_function | Include actual exam/prevention, treatment/restoration, required imaging/anaesthesia/recovery and attributable inpatient support for the declared function. Inpatient dentistry remains dental; independent support cannot add another whole admission. | un-cpc-2025 |\n| boundary_reprocess | Separate reusable manufacturing lifetime from each cleaning/packaging/reprocessing cycle; retain device instructions, monitoring and failed/recall work. Do not treat handpiece surface wiping as completion of required reprocessing. | cdc-dental-reprocessing |\n| boundary_suction | Include suction, line cleaning, actual water/material contamination and separation. Distinguish legacy amalgam removal from new supply. Keep separator sludge, unused amalgam, drug residues and remaining suction wastewater separate with actual recipients; no assumed capture rate or sewer transfer treated as onsite environmental release. | epa-dental-effluent; who-healthcare-waste-2024 |\n| boundary_support | Include attributable standby/compressed-air/vacuum and premises/device lifetime/maintenance. Complete supplier modules and split stages are exclusive. Declare actual transport/patient-visit travel modules or exclusions; omission is not zero burden or a complete lifetime oral-care pathway. | ghg-product-2011; fda-xray-imaging |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 211
+              line: 9
+              column: 1
+            end:
+              offset: 228
+              line: 9
+              column: 18
+          text: "# Dental services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6892
+              line: 70
+              column: 1
+            end:
+              offset: 6913
+              line: 70
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_38776"
+      family: "allocation"
+      span:
+        start:
+          offset: 38776
+          line: 592
+          column: 1
+        end:
+          offset: 40065
+          line: 600
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_native | Stratify function/site/material/mode and assign actual issues/submeters directly. Allocate shared chair/device, suction/compression/support with supported load-time or actual area-use drivers only for unassigned pools. Already assigned batch/asset/supply totals never receive another share; allocations plus residuals reconcile totals. | ghg-product-2011 |\n| allocation_lifetime | Manufacturing equivalents differ from purchases, opening in-use stock and current physical retirement. Lifetime cumulative fractions cover all users/periods, idle/reserved and early-retirement responsibility with preserved revisions and explicit remaining shares; complete-life closure conserves to 1. Already lifetime-allocated per-use native services and expanded assets are exclusive. | ghg-product-2011 |\n| allocation_interface | Fabricated products, subcontract imaging/anaesthesia, inpatient support and reprocessing use actual functional references/stages. Complete modules replace covered resources without another same service/manufacture. Recovery is not an automatic avoided-production credit; require an explicit method and destination. | ghg-product-2011; epa-dental-effluent |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 211
+              line: 9
+              column: 1
+            end:
+              offset: 228
+              line: 9
+              column: 18
+          text: "# Dental services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 38776
+              line: 592
+              column: 1
+            end:
+              offset: 38816
+              line: 592
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_67710"
+      family: "validation"
+      span:
+        start:
+          offset: 67710
+          line: 649
+          column: 1
+        end:
+          offset: 69410
+          line: 659
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_category | Verify dental clinical function across the full category; inpatient dentistry/oral surgery does not change to another whole-admission category merely by hospital setting. Material fabrication/sale alone is not the reference function. | un-cpc-2025 |\n| validate_case | Require all qualifiers, one unique dental_case product output of 1 Item(s), N >0 and matching function/site/material/extent/mode; verify stages/quality, with no generic visit/tooth-to-course conversion. | ghg-product-2011 |\n| validate_accounting | Separate raw quantities, attribution, supplier q/R and service normalization; actual finite positive R and unit/function/quality/stages must match. Complete/split stages and native-service/expanded-lifetime representations are exclusive. Manufacturing equivalents are not current purchases/retirement; all lifetime beneficiaries plus remaining share conserve total with preserved revisions. | ghg-product-2011 |\n| validate_pathways | Verify actual device processing, imaging/anaesthesia scope and N2O species balance; new/legacy mercury, captured sludge, unused formulation and remaining wastewater have disjoint destinations. Unknown fractions are not zero; wastewater transfer is not onsite environmental release. | cdc-dental-reprocessing; epa-dental-effluent |\n| validate_gaps | Verify conditions, identity/property/unit and supply/treatment scope per atomic flow. Applicable unmeasured flows, unverified UUIDs and unsupported ranges/lifetimes/disposal remain gaps, preventing scientific-approval, actual-inventory-completeness or publication claims. | who-healthcare-waste-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 211
+              line: 9
+              column: 1
+            end:
+              offset: 228
+              line: 9
+              column: 18
+          text: "# Dental services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 67710
+              line: 649
+              column: 1
+            end:
+              offset: 67732
+              line: 649
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_function"
+      identity_kind: "explicit"
+      unit_id: "normative_6892"
+      source_span:
+        start:
+          offset: 7873
+          line: 85
+          column: 1
+        end:
+          offset: 8157
+          line: 85
+          column: 285
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_reprocess"
+      identity_kind: "explicit"
+      unit_id: "normative_6892"
+      source_span:
+        start:
+          offset: 8158
+          line: 86
+          column: 1
+        end:
+          offset: 8439
+          line: 86
+          column: 282
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_suction"
+      identity_kind: "explicit"
+      unit_id: "normative_6892"
+      source_span:
+        start:
+          offset: 8440
+          line: 87
+          column: 1
+        end:
+          offset: 8849
+          line: 87
+          column: 410
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_support"
+      identity_kind: "explicit"
+      unit_id: "normative_6892"
+      source_span:
+        start:
+          offset: 8850
+          line: 88
+          column: 1
+        end:
+          offset: 9199
+          line: 88
+          column: 350
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_native"
+      identity_kind: "explicit"
+      unit_id: "normative_38776"
+      source_span:
+        start:
+          offset: 38870
+          line: 596
+          column: 1
+        end:
+          offset: 39248
+          line: 596
+          column: 379
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_lifetime"
+      identity_kind: "explicit"
+      unit_id: "normative_38776"
+      source_span:
+        start:
+          offset: 39249
+          line: 597
+          column: 1
+        end:
+          offset: 39681
+          line: 597
+          column: 433
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_interface"
+      identity_kind: "explicit"
+      unit_id: "normative_38776"
+      source_span:
+        start:
+          offset: 39682
+          line: 598
+          column: 1
+        end:
+          offset: 40063
+          line: 598
+          column: 382
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_category"
+      identity_kind: "explicit"
+      unit_id: "normative_67710"
+      source_span:
+        start:
+          offset: 67786
+          line: 653
+          column: 1
+        end:
+          offset: 68057
+          line: 653
+          column: 272
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_case"
+      identity_kind: "explicit"
+      unit_id: "normative_67710"
+      source_span:
+        start:
+          offset: 68058
+          line: 654
+          column: 1
+        end:
+          offset: 68299
+          line: 654
+          column: 242
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_accounting"
+      identity_kind: "explicit"
+      unit_id: "normative_67710"
+      source_span:
+        start:
+          offset: 68300
+          line: 655
+          column: 1
+        end:
+          offset: 68735
+          line: 655
+          column: 436
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_pathways"
+      identity_kind: "explicit"
+      unit_id: "normative_67710"
+      source_span:
+        start:
+          offset: 68736
+          line: 656
+          column: 1
+        end:
+          offset: 69088
+          line: 656
+          column: 353
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_gaps"
+      identity_kind: "explicit"
+      unit_id: "normative_67710"
+      source_span:
+        start:
+          offset: 69089
+          line: 657
+          column: 1
+        end:
+          offset: 69408
+          line: 657
+          column: 320
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6892"
+      source_span:
+        start:
+          offset: 6892
+          line: 70
+          column: 1
+        end:
+          offset: 6913
+          line: 70
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6892"
+      source_span:
+        start:
+          offset: 6941
+          line: 74
+          column: 1
+        end:
+          offset: 7819
+          line: 81
+          column: 152
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_38776"
+      source_span:
+        start:
+          offset: 38776
+          line: 592
+          column: 1
+        end:
+          offset: 38816
+          line: 592
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_67710"
+      source_span:
+        start:
+          offset: 67710
+          line: 649
+          column: 1
+        end:
+          offset: 67732
+          line: 649
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:56db63002869897129d18b728c6a163a62d7c3832e09896e8f84c05ac04fc7ae"
+  generated_content_sha256: "sha256:28103a8dcaf22328c9412f62c3d22c3a4a90ed09a2264ca80bc623fb83591251"

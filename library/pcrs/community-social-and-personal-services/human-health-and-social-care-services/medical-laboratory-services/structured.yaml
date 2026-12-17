@@ -1,10 +1,1651 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "93195"
-  title: "Medical laboratory services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.human-health-and-social-care-services.medical-laboratory-services"
+  classification_refs: "CPC 3.0: 9 Community, social and personal services > 93 Human health and social care services > 931 Human health services > 9319 Other human health services > 93195 Medical laboratory services"
+  covered_products: "All qualified human medical-laboratory analytical profiles with declared matrix/method/scope"
+  excluded_products: "83510/83520 veterinary; nonmedical tests; standalone sampling/imaging/clinical consultation; whole diagnosis/treatment"
+  representative_product: "One specified assay or fixed-panel medical laboratory service F"
+  production_route: "Request/specimen acceptance > actual preparation and analysis with QC > authorized technical report and declared retention/disposal"
+  market_state: "Delivered qualified laboratory result, not guaranteed clinical benefit or a treatment unit"
+functional_unit:
+  what: "F: exact analytical target(s)/fixed panel, human matrix, method/technology, pre-treatment and report/delivery scope"
+  how_much: "1 Item(s): one completed authorized F service; not an unspecified sample, tube, run, analyte-result count or report page"
+  how_well: "Required/delivered analytical quality and report scope, matrix suitability, detection/quantitation/uncertainty where relevant, time-temperature/turnaround, QC acceptance and method equivalence"
+  how_long_or_cycle: "Actual request/specimen/run/report interval and declared retention; W and cross-window responsibility explicit; no assumed tests per batch or retention duration"
+  reference_flow_link: "reference_service"
+system_boundary:
+  rules:
+    - rule_id: sb_process
+      applies_to: "all inventory rows"
+      rule: "Include actual collection supplies when in scope, receipt/identification/rejection, transport, aliquoting/preparation, analysis, QC/calibration/corrective repeat, technical review/reporting, required retention and final specimen/reagent/container treatment. Record boundary owners for subcontracted stages, hospital ward collection and independent clinical interpretation."
+      source_ids:
+        - who-lqms-2011
+        - unsd-cpc3-2025
+    - rule_id: sb_examples
+      applies_to: "all inventory rows"
+      rule: "Cards are minimal concrete conditional examples, not a glucose-only category or a universal reagent/assay recipe. Each actual other analyte/formulation/control/matrix, molecular reagent, culture/stain/fixative, consumable/packaging, energy, device, waste and elementary substance is individually added with a specific protocol and direct identity evidence; never use a plural medical-supply/reagent/waste selector."
+      source_ids:
+        - unsd-cpc3-2025
+        - who-lqms-2011
+    - rule_id: sb_cold_routes
+      applies_to: "refrigerator, courier, purchased_water"
+      rule: "Actual cold-chain temperature, holding time, load and energy are recorded, not presumed for every specimen. If an actual appliance/vehicle uses refrigerant, identify each gas and add separate external-origin refrigerant consumption, atmospheric release and actual recovery/treatment streams with a complete stored+installed charge ledger, equipment incoming/outgoing charge, internal recovery, external transfers and inside destruction. Topups are not leakage; preserve negative/unexplained residuals, remove initial-fill overlap with asset modules and never invent a gas identity/factor. Unknown applicable cooling data remains a gap. On-site water purification similarly uses actual feed/power/filter/reject resources; internal product water is not duplicate external production."
+      source_ids:
+        - who-lqms-2011
+        - ghg-product-2011
+    - rule_id: sb_missing
+      applies_to: "all inventory rows"
+      rule: "Only evidenced physical absence permits not_applicable. Applicable missing activity, unknown sample/reagent composition, supplier mismatch or identity gap is never zero. Safety/quality requirements remain explicit even when measured intensity is lower; do not credit rejected tests, skipped QC or reduced analytical quality as environmental improvement."
+      source_ids:
+        - who-lqms-2011
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Declared human test request and specimen acceptance/collection responsibility; prior preparation and supplied materials identified"
+  starting_condition_role: "Analytical service entry, not justification to zero upstream collection, procurement, cold-chain or capital"
+  product_classification_scope: "CPC 3.0 93195"
+  recursive_input_rule: "Bound referral/purchased lab modules by exact F/matrix/method/native unit/quality and covered stages; retain upstream inventory and stop recursion at the verified module without duplicate lab outputs"
+  upstream_dataset_requirement: "Actual formulation/material/energy/water, equipment/building, transport/cold-chain, data and waste datasets with matched finite positive native R"
+  disclosure: "Sampling/report/physician split; QC/failure burdens; purchased versus internal water; transport/cold/retention scope; supplier/stage overlaps; specimen fates; additional actual gases/materials"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Qualified human medical-laboratory testing service unit"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "F target/panel and matrix"
+    - "actual method/preparation"
+    - "requested/delivered/report authorization scope"
+    - "sample/aliquot/run/result/panel mapping"
+    - "analytical quality/turnaround"
+    - "W/N_F"
+    - "acceptance/rejection/retests"
+    - "QC/calibration/blank/setup/expiry allocation"
+    - "transport/cold chain/retention"
+    - "specimen/chemical fates"
+    - "suppliers/native R/stages"
+    - "assets and uncertainty"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_service
+    applies_to: "reference_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "N_F>0 counts unique completed requested F services meeting actual technical QC and authorized-delivery endpoint, independent of positive/negative/abnormal clinical result. An insufficient/rejected/invalid sample or partial panel is not a completed full requested panel; disclose partial work separately."
+  - id: count_bridges
+    applies_to: "reference_service"
+    required_property_ref:
+      name: "Count identities remain distinct"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Keep patient/order/specimen/aliquot/run/analyte/panel/report keys and actual mappings. Technical repeat, QC or reissued report is not another output. A separately ordered new clinically intended service requires its own service key; no fixed generic sample-to-result or panel-to-test multiplier."
+  - id: energy_unit
+    applies_to: "lab_power"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Actual measured AC kWh*3.6=MJ once; generic flow does not define supply geography/voltage/provider/mix."
+process_map:
+  - id: support
+    name: "Laboratory support"
+    inclusion: "required"
+    inclusion_condition: "Actual route for the selected F"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+  - id: preanalytical
+    name: "Specimen preparation"
+    inclusion: "conditional"
+    inclusion_condition: "Actual route for the selected F"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+  - id: analysis
+    name: "Analysis and quality control"
+    inclusion: "required"
+    inclusion_condition: "Actual route for the selected F"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+  - id: cold_chain
+    name: "Transport and cold chain"
+    inclusion: "conditional"
+    inclusion_condition: "Actual route for the selected F"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+  - id: reporting
+    name: "Reporting and data"
+    inclusion: "required"
+    inclusion_condition: "Actual route for the selected F"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+  - id: waste
+    name: "Specimen and chemical fates"
+    inclusion: "required"
+    inclusion_condition: "Actual route for the selected F"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+process_inventory:
+  - id: support
+    label: "Laboratory support"
+    inputs:
+      product:
+        - row_id: lab_power
+          role: "Electricity, alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual analytical, preparation, cold-storage, safety ventilation and information/support loads; meters and supplier-covered loads must not overlap."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_lab_power
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: purchased_water
+          role: "Deionized laboratory water"
+          name: "Deionized laboratory water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "External purchased-water route only. Internally purified water is physical transfer, not another external deionized-water production background."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_purchased_water
+              source_ids:
+                - who-lqms-2011
+            ranges: []
+        - row_id: disinfectant
+          role: "Sodium hypochlorite aqueous disinfectant"
+          name: "Sodium hypochlorite aqueous disinfectant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual formulation/route; other cleaning agents each separate. No prescribed clinical concentration."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_disinfectant
+              source_ids:
+                - who-waste-2024
+            ranges: []
+        - row_id: glove
+          role: "Nitrile examination glove"
+          name: "Nitrile examination glove"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual laboratory PPE only; each other protective material/fate individually added."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_glove
+              source_ids:
+                - who-waste-2024
+            ranges: []
+        - row_id: building
+          role: "Medical laboratory building service"
+          name: "Medical laboratory building service"
+          flow_type: "product"
+          property_unit: "Area-time / m2*year"
+          description: "Actual laboratory, safety and support space; declare ventilation, cleaning and life-stage supplier overlaps."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_building
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: preanalytical
+    label: "Specimen preparation"
+    inputs:
+      product:
+        - row_id: collection_tube
+          role: "K2EDTA-coated PET blood-collection tube"
+          name: "K2EDTA-coated PET blood-collection tube"
+          flow_type: "product"
+          property_unit: "Tube count / Item(s)"
+          description: "Only actual integrated collection/supplied tube route; tube/additive specification is not a clinical default and not suitable for every assay."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_collection_tube
+              source_ids:
+                - who-lqms-2011
+            ranges: []
+        - row_id: centrifuge
+          role: "Benchtop centrifuge service"
+          name: "Benchtop centrifuge service"
+          flow_type: "product"
+          property_unit: "Device-time / device*h"
+          description: "Only actual device route; other analytical technologies/instruments have separate atomic identities."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_centrifuge
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: analysis
+    label: "Analysis and quality control"
+    inputs:
+      product:
+        - row_id: ethanol
+          role: "Ethanol aqueous laboratory reagent"
+          name: "Ethanol aqueous laboratory reagent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual sample preparation/staining/cleaning route with declared composition; no default protocol."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ethanol
+              source_ids:
+                - who-lqms-2011
+            ranges: []
+        - row_id: glucose_reagent
+          role: "Glucose oxidase-peroxidase assay reagent"
+          name: "Glucose oxidase-peroxidase assay reagent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Concrete conditional clinical-chemistry example only; every other assay-specific formulation is independently added."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_glucose_reagent
+              source_ids:
+                - who-lqms-2011
+            ranges: []
+        - row_id: glucose_calibrator
+          role: "Aqueous D-glucose calibration solution"
+          name: "Aqueous D-glucose calibration solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual calibrator composition/concentration only; calibration activity is not another patient result."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_glucose_calibrator
+              source_ids:
+                - who-lqms-2011
+            ranges: []
+        - row_id: serum_control
+          role: "Lyophilized human-serum glucose control material"
+          name: "Lyophilized human-serum glucose control material"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual dry control product with lot/matrix/target range; not an undifferentiated QC-material family."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_serum_control
+              source_ids:
+                - who-lqms-2011
+            ranges: []
+        - row_id: agar
+          role: "Tryptic soy agar medium"
+          name: "Tryptic soy agar medium"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual microbiology medium only; each other medium, stain or organism control is individually represented."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_agar
+              source_ids:
+                - who-lqms-2011
+            ranges: []
+        - row_id: formalin
+          role: "Neutral-buffered formalin solution"
+          name: "Neutral-buffered formalin solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual histology fixation route only, with exact commercial composition; not a category-wide recipe."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_formalin
+              source_ids:
+                - who-lqms-2011
+            ranges: []
+        - row_id: pipette_tip
+          role: "Polypropylene pipette tip"
+          name: "Polypropylene pipette tip"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual selected tip material; filter/other polymer/additives/packaging separate where present."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pipette_tip
+              source_ids:
+                - who-lqms-2011
+            ranges: []
+        - row_id: microtube
+          role: "Polypropylene microcentrifuge tube"
+          name: "Polypropylene microcentrifuge tube"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual tube body only; caps/labels/other materials and sample residue remain distinct."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_microtube
+              source_ids:
+                - who-lqms-2011
+            ranges: []
+        - row_id: slide
+          role: "Glass microscope slide"
+          name: "Glass microscope slide"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual microscopy slide only; coverslip, stains and embedding media separately added."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_slide
+              source_ids:
+                - who-lqms-2011
+            ranges: []
+        - row_id: analyzer
+          role: "Automated clinical-chemistry analyzer service"
+          name: "Automated clinical-chemistry analyzer service"
+          flow_type: "product"
+          property_unit: "Device-time / device*h"
+          description: "Only actual device route; other analytical technologies/instruments have separate atomic identities."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analyzer
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: microscope
+          role: "Optical laboratory microscope service"
+          name: "Optical laboratory microscope service"
+          flow_type: "product"
+          property_unit: "Device-time / device*h"
+          description: "Only actual device route; other analytical technologies/instruments have separate atomic identities."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_microscope
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: cold_chain
+    label: "Transport and cold chain"
+    inputs:
+      product:
+        - row_id: refrigerator
+          role: "Laboratory specimen refrigerator service"
+          name: "Laboratory specimen refrigerator service"
+          flow_type: "product"
+          property_unit: "Device-time / device*h"
+          description: "Only actual device route; other analytical technologies/instruments have separate atomic identities."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_refrigerator
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: courier
+          role: "Refrigerated specimen road-transport service"
+          name: "Refrigerated specimen road-transport service"
+          flow_type: "product"
+          property_unit: "Mass-distance / t*km"
+          description: "Actual temperature-controlled road legs only; ambient/air/other modes are separate actual routes."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_courier
+              source_ids:
+                - who-lqms-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reporting
+    label: "Reporting and data"
+    inputs:
+      product:
+        - row_id: data_storage
+          role: "Laboratory data-storage service"
+          name: "Laboratory data-storage service"
+          flow_type: "product"
+          property_unit: "Storage-time / GB*h"
+          description: "Actual hosted storage/retention only, not all computation/reporting services in one inferred bundle."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_data_storage
+              source_ids:
+                - who-lqms-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_service
+          role: "Qualified human medical-laboratory testing service unit"
+          name: "Qualified human medical-laboratory testing service unit"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One defined assay or fixed panel F with specified human matrix, method, preparation and authorized report scope. Raw completed output N_F becomes N_F/N_F=1 Item(s)."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reference_service
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: waste
+    label: "Specimen and chemical fates"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: tip_waste
+          role: "Infectious waste polypropylene pipette tip"
+          name: "Infectious waste polypropylene pipette tip"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual classified infectious tips; chemical/noninfectious routes separate."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tip_waste
+              source_ids:
+                - who-waste-2024
+            ranges: []
+        - row_id: ethanol_waste
+          role: "Spent ethanol aqueous reagent"
+          name: "Spent ethanol aqueous reagent"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual waste solution route/composition only; ethanol evaporation is not inferred from purchase/waste difference."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ethanol_waste
+              source_ids:
+                - who-waste-2024
+            ranges: []
+        - row_id: formalin_waste
+          role: "Spent neutral-buffered formalin solution"
+          name: "Spent neutral-buffered formalin solution"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual chemical waste solution, separate from fixed tissue, container and any independently evidenced emission."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_formalin_waste
+              source_ids:
+                - who-waste-2024
+            ranges: []
+        - row_id: blood_residue
+          role: "Residual human whole-blood specimen"
+          name: "Residual human whole-blood specimen"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual whole-blood residue only; other serum/plasma/tissue/swab/culture matrices each require separate physical identities."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_blood_residue
+              source_ids:
+                - who-waste-2024
+            ranges: []
+        - row_id: tube_waste
+          role: "Used PET blood-collection tube"
+          name: "Used PET blood-collection tube"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual retired PET body; cap/additive and blood residue separate composition/identities rather than a generic clinical waste stream."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tube_waste
+              source_ids:
+                - who-waste-2024
+            ranges: []
+        - row_id: wastewater
+          role: "Laboratory washing wastewater"
+          name: "Laboratory washing wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual drain stream only; chemically/biohazardous collected liquids are not silently relabelled sewer water."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantities are not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wastewater
+              source_ids:
+                - who-waste-2024
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_batch
+    applies_to: "all inventory rows"
+    rule: "Prefer patient/run/item direct attribution, then physically assign shared QC/calibration/batch/facility support once. Match batch/support interval and all beneficiaries, including failures, standby and corrective work; preserve cumulative support and asset history. A count fraction alone cannot establish equal load across different analyses."
+    source_ids:
+      - who-lqms-2011
+      - ghg-product-2011
+  - rule_id: alloc_supplier
+    applies_to: "all inventory rows"
+    rule: "Use actual supplier modules OR split resources for the same stage; never both. Referral labs, collection providers, report versions and panel constituents share a stage/function map to prevent double outputs. Economic fallback requires justification and sensitivity. No credits for an abnormal/normal diagnosis, skipped quality control, fewer repeats or shorter turnaround without matched analytical function/quality and full boundary evidence."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_lab_power
+      process_id: "support"
+      flow_role: "lab_power"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "AC meter start/end kWh; device/support/standby components; direct-F or all-user pool; d/H; voltage/mix; charging boundary; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Calibrated AC meter and run logs; calc_power; DC measurements require evidenced charging bridge"
+      unit: "MJ"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_purchased_water
+      process_id: "support"
+      flow_role: "purchased_water"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "external received/stock/returns kg or m3/rho; purity; delivered boundary; onsite-versus-external origin; actual preparation/rinse use; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_stock; measure actual external consumption. Onsite production requires separate feed-water/power/filter/reject rows with measured balance, not this same external background"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_disinfectant
+      process_id: "support"
+      flow_role: "disinfectant"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "product concentration; stock; receipts/returns/transfers; solution V/rho; use/discard; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Stock and finished-formulation mass balance; calc_stock, not active chlorine mass"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_ethanol
+      process_id: "analysis"
+      flow_role: "ethanol"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "lot; concentration convention; stock; opened/used/discard V; rho; batch/aliquot links; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_stock/calc_batch; finished solution distinct from pure ethanol"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_glucose_reagent
+      process_id: "analysis"
+      flow_role: "glucose_reagent"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "formulation/lot; stock; actual patient/QC/calibration/blank/setup volumes; discarded/dead volume; rho; instrument/run; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Lot stock and instrument dispenses; calc_stock/calc_batch; no fixed reagent per report"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_glucose_calibrator
+      process_id: "analysis"
+      flow_role: "glucose_calibrator"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "reference lot; concentration/uncertainty; opened/used/discard volumes; rho; calibration validity interval; benefited runs; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_stock/calc_batch; trace shared calibration support across all benefited cohorts without reusing its whole burden each period"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_serum_control
+      process_id: "analysis"
+      flow_role: "serum_control"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "dry product mass; lot; reconstitution water; aliquots; use/expiry/discard; control run and support cohort keys; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_stock/calc_batch; dry product, reconstitution water and retained liquid are separate; no assumed controls per batch"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_agar
+      process_id: "analysis"
+      flow_role: "agar"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "formulation; dry-versus-ready medium basis; stock; prepared plates; used/QC/discard mass; sterilization stages; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_stock/calc_batch; purchased ready medium versus separate dry components/water/preparation is exclusive"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_formalin
+      process_id: "analysis"
+      flow_role: "formalin"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "formulation; formaldehyde fraction/convention; stock; used/discarded solution V/rho; tissue/run links; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_stock; actual solution mass not pure formaldehyde; spent solution and tissue separate"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_pipette_tip
+      process_id: "analysis"
+      flow_role: "pipette_tip"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "used count; dry PP mass/tip; stock/returns; QC/calibration/repeat/patient run labels; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Measured unit mass and stock/count reconciliation; calc_stock/calc_batch"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_microtube
+      process_id: "analysis"
+      flow_role: "microtube"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "new used count; dry tube mass; stock/returns; specimen/aliquot/run link; reuse status; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_stock; actual new consumption, not one per report assumed"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_slide
+      process_id: "analysis"
+      flow_role: "slide"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "used/retired slide count; glass mass; stock; reusable versus single-use; preparation/staining link; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_stock with declared disposable route; reusable slide life uses and cleaning require separate evidenced ledger"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_collection_tube
+      process_id: "preanalytical"
+      flow_role: "collection_tube"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "tube specification/lot; counts; stock/returns; collection owner; sample/recollection keys; supplier cap/additive/package scope; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_stock; finished tube supplied once versus separated components exclusive; no new tube per analyte in the same physical sample"
+      unit: "Item(s)"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_glove
+      process_id: "support"
+      flow_role: "glove"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "used count; dry unit mass; stock/returns; task/contamination class; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_stock; actual count and mass, no universal pairs per test"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_analyzer
+      process_id: "analysis"
+      flow_role: "analyzer"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "asset; active/assigned idle h; direct-F versus full-user pool; H_life; opening in-use; maintenance/retirement; cumulative ledger; patient/QC/calibration/setup run time; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Use/event and asset-life ledger; calc_device; cold-storage sharing uses actual compartment-volume-time and reserved-capacity responsibility"
+      unit: "device*h"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_centrifuge
+      process_id: "preanalytical"
+      flow_role: "centrifuge"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "asset; active/assigned idle h; direct-F versus full-user pool; H_life; opening in-use; maintenance/retirement; cumulative ledger; rotor loads; sample batch/aliquot time; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Use/event and asset-life ledger; calc_device; cold-storage sharing uses actual compartment-volume-time and reserved-capacity responsibility"
+      unit: "device*h"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_microscope
+      process_id: "analysis"
+      flow_role: "microscope"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "asset; active/assigned idle h; direct-F versus full-user pool; H_life; opening in-use; maintenance/retirement; cumulative ledger; slide/field/reading workload and active time; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Use/event and asset-life ledger; calc_device; cold-storage sharing uses actual compartment-volume-time and reserved-capacity responsibility"
+      unit: "device*h"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_refrigerator
+      process_id: "cold_chain"
+      flow_role: "refrigerator"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "asset; active/assigned idle h; direct-F versus full-user pool; H_life; opening in-use; maintenance/retirement; cumulative ledger; compartment capacity; sample volume*time; retention; temperature log; actual refrigerant ID/charge status; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Use/event and asset-life ledger; calc_device; cold-storage sharing uses actual compartment-volume-time and reserved-capacity responsibility"
+      unit: "device*h"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_courier
+      process_id: "cold_chain"
+      flow_role: "courier"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "Consignment/specimen-to-legl IDs; per-leg loading/unloading/carriedscope, distance_km_l and gross_carried_mass_kg_l under actual payload convention including specimen/packaging; direct-F mass OR full-load pool and d_l/H_l per leg; nativeunit/R/full-load supplier-service coverage and prior attribution; temperature/time, failed/rejected/referred, return/empty-leg responsibility and actual native service; supplier cooling/packaging coverage; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Use calc_transport per-leg products, then sum; F-consignment payload already attributed gets no secondshare, full-load pool one attribution per leg, retain quantity_state; match actual supplier R/nativeunit/stages then existing supplier_scale/normalization once, not specimen grams asvehiclekm; completecourier versus same ownstages exclusive, no invented empty-leg payload/zero burden"
+      unit: "t*km"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_data_storage
+      process_id: "reporting"
+      flow_role: "data_storage"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "stored bytes by time; GB/GiB; logical/physical copies; retention; report/assay linkage; supplier R/stages; failures/revisions; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_data; actual bytes*retention, no assumed storage per test; other compute/transmission/device resources individually added"
+      unit: "GB*h"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_building
+      process_id: "support"
+      flow_role: "building"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "A_all; evidenced life L; W overlap y; direct-F area-time or all-user pool; d/H; reserved/idle; life-stage/history ledger; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_building; native service versus expanded whole-life vector exclusive"
+      unit: "m2*year"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_tip_waste
+      process_id: "waste"
+      flow_role: "tip_waste"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "tip net kg; container tare; retained sample/reagent; contamination; treatment manifest; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Segregated actual weighing; calc_waste; reconcile retained liquid composition"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_ethanol_waste
+      process_id: "waste"
+      flow_role: "ethanol_waste"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "net solution mass; ethanol/water/contaminant composition; storage/transfer; retained-in-solids amount; destination; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_waste; each measured airborne substance requires separate elementary row and evidenced balance"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_formalin_waste
+      process_id: "waste"
+      flow_role: "formalin_waste"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "net solution kg; actual concentration/contamination; tissue/solid retention; disposal/return; treatment; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_waste; no double counting formalin retained with tissue"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_blood_residue
+      process_id: "waste"
+      flow_role: "blood_residue"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "Specimen/aliquotIDs and cp_specimen same-boundary/W; opening/closing wholeblood stocks; actual boundary-crossing wholebloodwaste netmass, time/contamination/fate; analysis/aliquot as intermediate events only; no duplicate tube-retained blood/separate liquids/other mixtures; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Reconcile actual terminal wholebloodwaste via cp_specimen/calc_specimen/calc_waste, not an extra waste amount from analysedmass orsamplecount; other matrices/reagentmixtures separately identified. Human specimen is the tested subject, not invented manufactured blood-product supply"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_tube_waste
+      process_id: "waste"
+      flow_role: "tube_waste"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "retired count; PET-only unit mass; contamination; residual blood/additive; container tare; fate; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_waste; tube body and sample residual not weighed twice"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_wastewater
+      process_id: "waste"
+      flow_role: "wastewater"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "supplied/internal task water; measured drain; densities; nonsewer collection; retained liquid; storage delta; treatment; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_liquid; disposal route and any substance-specific fate model explicit"
+      unit: "kg"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_reference_service
+      process_id: "reporting"
+      flow_role: "reference_service"
+      record_type: "Measured native quantity and stage ledger"
+      raw_fields: "order/specimen/aliquot/assay/panel/report keys; requested versus delivered scope; authorization; patient duplicates; QC linkage; report versions; W"
+      collection_method: "cp_service endpoint deduplication; QC, calibration, technical replicates and invalid/rejected samples are not additional completed patient outputs"
+      unit: "Item(s)"
+      frequency: "Each lot/run/event/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared human F and provider/system stages"
+      aggregation_rule: "Raw output N_F Item(s); normalized N_F/N_F=1 Item(s)"
+      quality_evidence: "Identity/unit/state; original run/stock trace; quality; stage overlap; uncertain residuals"
+    - protocol_id: cp_service
+      process_id: "reporting"
+      flow_role: "analytical_endpoint"
+      record_type: "Authorized service identity ledger"
+      raw_fields: "F targets/panel/matrix/method/preparation; patient-order/specimen/aliquot/run/result/report keys; completion/authorization/scope; rejected/partial/invalid/amended statuses; W"
+      collection_method: "Deduplicate clinical laboratory orders and authorized delivery; preserve actual one-to-many mappings and report versions"
+      unit: "Item(s)"
+      frequency: "Each service endpoint"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "One homogeneous human F"
+      aggregation_rule: "N_F=count completed authorized patient F services, not every run/value/page"
+      quality_evidence: "Requested/delivered scope; QC linkage; pseudonymous keys; failed service list"
+    - protocol_id: cp_batch
+      process_id: "analysis"
+      flow_role: "QC_calibration_allocation"
+      record_type: "Run/support ledger"
+      raw_fields: "batch and calibration-support interval; reagent/control lot; patient/QC/calibration/blank/setup/repeat counts and native dispenses/time/slots; pass/fail; corrective work; all beneficiary d/H and cumulative shares"
+      collection_method: "Reconcile machine logs, control release and stock; link every support run once across beneficiary cohorts/periods"
+      unit: "native kg/MJ/h/slot, distinct"
+      frequency: "Each run/support event"
+      temporal_coverage: "actual batch/support interval"
+      site_scope: "All human F cohorts and other actual beneficiaries"
+      aggregation_rule: "Producer support quantities precede native_state/calc_batch then one N_F normalization"
+      quality_evidence: "Positive driver denominator; QC outcomes; shares/history and failure trace"
+    - protocol_id: cp_specimen
+      process_id: "preanalytical"
+      flow_role: "matrix_and_fate"
+      record_type: "Specimen/aliquot custody ledger"
+      raw_fields: "Fixed physical boundary and W; matrix/mixture, parent-child specimenIDs; physical openingM_open and closingM_close stocks including pre-W retained, analysed-but-retained and in-process material; externalreceiptsM_external_in, actual reagentadditionsM_reagents_added/lots; disjoint actual externaltransfersM_external_out, solidwasteM_solid_waste, separate liquidwasteM_liquid_waste, other evidenced physicaloutflowsM_verified_other_out; analysis/aliquot/internal-transfer events and parent-child mass links as intermediate trace only; retained-in-solid liquid versus separate liquidwaste deduplication; dates/temperature/measured mass or matchedcompositiondensity; rejection/recall, final fateowner, residual/uncertainty"
+      collection_method: "Use calc_specimen same-boundary/W opening-to-closing terminal ledger; weigh or convert each stream with its own state/composition density, not additivevolume; analysis, aliquoting and internal transfers create neither new incoming patient specimens nor terminal sinks; retain custody across W through actual final responsibility"
+      unit: "kg"
+      frequency: "Each transfer/aliquot/disposal event"
+      temporal_coverage: "complete actual custody including W boundaries"
+      site_scope: "Declared human matrices and lab/referral stages"
+      aggregation_rule: "Physical specimen ledger separate from N_F service count"
+      quality_evidence: "Opening/closing and actual external-fate mass conservation; no intermediate-state extra sink; disjoint solid/liquid components; evidenced other physical outflows/transformation massaccount; specimen identity/cross-W responsibility; unresolved residual staysgap"
+  calculation_rules:
+    - id: native_state
+      applies_to: "all inventory rows"
+      rule: "Declare pool_unallocated (raw all-user native pool), cohort_attributed (already F), or per_F (already normalized). For disjoint native quantities only X_attr=X_direct_F+(d/H)*X_shared_all, H>0; all-user shares sum to 1. Direct-F or previously attributed outputs are not multiplied by another share; remaining shared pool=0. per_F retains prior attribution/normalization proof and is not divided by N_F again. Use measured causal drivers specific to reagent/run/equipment/load/stage, including standby and failed workload, not one unqualified test count across unlike methods."
+      inputs:
+        - "all quantity protocols"
+        - cp_service
+      output: "X_attr"
+      source_ids:
+        - ghg-product-2011
+        - who-lqms-2011
+    - id: calc_power
+      applies_to: "lab_power"
+      rule: "E=(meter_end_kWh-meter_start_kWh)*3.6 MJ/kWh with reset/import/export reconciled; direct-F or disjoint shared pool assigned once. Include attributable preparation, instrument/QC/repeat runs, refrigerator, ventilation and IT standby. Battery/DC data require actual charging/loss bridge to AC. Do not add energy already inside supplier modules."
+      inputs:
+        - cp_lab_power
+      output: "E_attr MJ"
+      source_ids:
+        - ghg-product-2011
+        - who-lqms-2011
+    - id: calc_stock
+      applies_to: "purchased_water, disinfectant, ethanol, glucose_reagent, glucose_calibrator, serum_control, agar, formalin, pipette_tip, microtube, slide, collection_tube, glove"
+      rule: "Per exact formulation/material/lot, Q_cons=opening_unused+external_receipts-closing_unused-unused_returns-external_transfers. Reconcile Q_cons with patient use+QC/calibration/blank/setup use+attributable expired/discarded material+evidenced loss. Purchases remaining unused are not consumption. Convert count/length by measured positive unit mass, or m_solution=V_mL/1000*rho_kg_per_L, rho>0; native tube counts remain Item(s). Concentration records retain mass/volume convention; active analyte/solvent mass is not automatically finished formulation mass. Dry control/medium versus ready/reconstituted mixture representations are exclusive for supplier-covered ingredients/water/preparation. Consumable input includes discarded material manufacture once; waste adds treatment, not another manufacture. Reusable glassware requires actual life/use/cleaning ledger, not one new item per test."
+      inputs:
+        - "each stock/formulation protocol"
+      output: "native consumed kg OR native Item(s)"
+      source_ids:
+        - ghg-product-2011
+        - who-lqms-2011
+    - id: calc_batch
+      applies_to: "glucose_reagent, glucose_calibrator, serum_control, agar, ethanol, pipette_tip"
+      rule: "Trace direct patient aliquot use/retests to their originating intended F case, regardless of final success; technical repeat does not create another reference output. Shared QC/calibration/blank/setup/failed-shared-run burden in batch/support interval b is X_shared_ib. Assign a_iFb=d_iFb/sum_g d_igb with positive all-beneficiary denominator and evidenced physical assay-time/dispensed-volume/slot-load driver; X_iF=sum_b(X_direct_iFb+a_iFb*X_shared_ib). Include all beneficiary patient/assay cohorts and their failed attempts, not only successful reports. Calibration/control support valid across future batches/windows keeps one support ledger with cumulative shares<=1 and closure to 1; do not charge its whole burden independently to each batch/year. Unknown beneficiaries/driver remain a gap. Once X_iF is cohort_attributed, do not reapply native_state share."
+      inputs:
+        - cp_batch
+        - "assay-specific consumable/run records"
+      output: "X_iF native cohort amount"
+      source_ids:
+        - ghg-product-2011
+        - who-lqms-2011
+    - id: calc_device
+      applies_to: "analyzer, centrifuge, microscope, refrigerator"
+      rule: "All-user route Q_device=(h_active_all+h_idle_all)*(d/H), H>0; direct-F route Q_device=h_active_F+h_idle_F with no additional share; mixed time pools are disjoint and assigned once. Refrigerators use actual compartment-volume*time/temperature/reserved-capacity drivers to allocate full-device hours; specimen residence time alone is not full-device time. Opening in-use assets contribute shares. Alternative expansion B_attr=B_life*Q_device/H_life with evidenced H_life>0 and identical driver/idle convention. Native service q/R and expanded lifecycle are exclusive; cumulative all-user/all-period sum(Q_device/H_life)<=1 and full-life closure=1 including assigned idle/early retirement. Preserve old shares and uncertain-life scenarios; reassess remaining shares on revisions, no invented default life."
+      inputs:
+        - "each device protocol"
+        - cp_batch
+      output: "Q_device device*h OR B_attr"
+      source_ids:
+        - ghg-product-2011
+        - who-lqms-2011
+    - id: calc_building
+      applies_to: "building"
+      rule: "Pool Q_area=A_all*y_W*(d/H), H>0; direct-F Q_area=sum A_F*y_F without another share. With full-asset A_all>0 and evidenced life L>0, native Q_area service OR B_attr=B_life*Q_area/(A_all*L), not both or another life division. Cumulative all-user/all-period shares<=1 with closure at 1, idle/safety-capacity/early-retirement responsibilities and preserved revision ledger. Actual biosafety/ventilation requirements are recorded; no universal m2 per test."
+      inputs:
+        - cp_building
+      output: "Q_area m2*year OR B_attr"
+      source_ids:
+        - ghg-product-2011
+        - who-lqms-2011
+    - id: calc_transport
+      applies_to: "courier"
+      rule: "For a matched mass-distance supplier reference, q_tkm=sum_l[(gross_carried_mass_kg_l/1000)*distance_km_l],each leg mass in kg and distance in km from its actual carried consignments/packaging and payload convention. Update loads after loading/unloading; never sum masses first then multiply a chosen leg distance. Full-load-pool route: q_l_all=(m_l_all/1000)*distance_km_l then one actual causal load/route responsibility s_l=d_l/H_l, H_l>0,to q_l_F. Direct-F-consignment route:q_l_F=(m_l_F/1000)*distance_km_l, without another s_l; mixed routes have disjoint direct/shared pools, q_attr=sum_l q_l_F, retain quantity_state and no second allocation under native_state. Supplier full-load reference R is its actual positive native reference matched in function/unit/quality/capacity/stages, not a second payload-allocation fraction; existing supplier_scale uses q_attr/R and N_F once, alreadyper_F no further normalization. Include attributable failed/rejected/referred samples, returns and declared empty-leg responsibility; empty legs have zero physical payload tonne-kilometres but not zero burden, covered supplier return/empty stages or separately matched native trip/vehicle resources must carry it, never invent payload. IfR isparcel/trip/vehiclekm rather thant*km, use actual evidenced native quantity/bridge, not service equivalence inferred from specimen mass. Complete courier/coldchain versus same own vehicle/fuel/cooling/capital split stages exclusive. Record temperature/time deviations, packaging and specimen versus payloadmass separately; no default payload/occupancy/distance/coldfactor."
+      inputs:
+        - cp_courier
+        - cp_specimen
+      output: "q_attr t*km or evidenced matching native unit"
+      source_ids:
+        - ghg-product-2011
+        - who-lqms-2011
+    - id: calc_data
+      applies_to: "data_storage"
+      rule: "q_GBh = sum_interval[(bytes_stored_interval / 10^9) × elapsed_hours_interval]; GiB uses actual byte conversion and elapsed calendar intervals. Logical/physical copies and supplier replication/retention conventions must match native R; no assumed copies, bytes per result or retention. Map sample/run/QC/report versions and failures once; data-storage q/R does not cover undeclared compute/transmission/device stages. Result is attributed once; already per_F storage is not divided again."
+      inputs:
+        - cp_data_storage
+      output: "q_attr GB*h"
+      source_ids:
+        - ghg-product-2011
+        - who-lqms-2011
+    - id: calc_specimen
+      applies_to: "blood_residue"
+      rule: "For one fixed physical boundary and W, track same-scope matrix/mixture masskg for each specimen/aliquot: M_open+M_external_in+M_reagents_added=M_close+M_external_out+M_solid_waste+M_liquid_waste+M_verified_other_out. Opening/closing include unprocessed, analysed-but-retained and in-process physical stocks; pre-W retention entersM_open, post-W retained material isM_close and next-windowM_open, not also current disposal. The RHS comprises closing in-boundary stock M_close plus mutually exclusive actual boundary-crossing terminal outflows; analysis, aliquoting and internal transfers are intermediate states/events, not additional sinks or new patient specimens; internal flows cancel. Add actual reagentmass once, with reagent background separate from this physical ledger. Assign retained-in-solid liquid versus separate liquidwaste once; container polymer mass is outside specimen/reagent balance unless the physical boundary explicitly includes its matching input; document selected specimen/mixture component basis. Evidencedloss/transformation entersM_verified_other_out only as verified actual material outflow; mere analysis/internalchemicalconversion does not destroy mass. Record species, outlet, conditions, evidence; unknown residual is not default release/sink, never negativeclipping orzero. Residual wholebloodwaste is the measured exact wholeblood stream, not inferred from analysedmass/submittedcount; other matrices/reagentmixtures are separately identified actual atomic rows. Patient specimen is the tested subject, not invented manufactured blood-product supply; collection materials/transport/actual treatment retain burdens. Retain temperature/time, rejection/recall, cross-W custody and final disposal owner; this physical ledger never changesF/N_F or turns aliquots/QC into extra services."
+      inputs:
+        - cp_specimen
+        - cp_blood_residue
+        - "relevant reagent/waste logs"
+      output: "actual matrix/mixture balance and residual kg"
+      source_ids:
+        - ghg-product-2011
+        - who-lqms-2011
+    - id: calc_waste
+      applies_to: "tip_waste, ethanol_waste, formalin_waste, blood_residue, tube_waste"
+      rule: "Waste_i=gross_i-container_tare_i-nonselected_components_i, or verified count*unit mass with contamination/moisture/composition matched to treatment. Retained sample/reagent liquid is assigned once between solid and liquid streams; do not count tube PET and blood residue twice. Chemical/infectious/ordinary routes are actual, not inferred by a blanket factor. Physical current retirement differs from cohort lifecycle disposal for reusable assets/containers; complete supplier lifecycle disposal and split disposal cannot both be added. Each additional matrix/polymer/chemical/sharp has its own atomic stream and protocol."
+      inputs:
+        - "each exact waste protocol"
+        - cp_specimen
+      output: "specific waste kg"
+      source_ids:
+        - ghg-product-2011
+        - who-lqms-2011
+    - id: calc_liquid
+      applies_to: "wastewater"
+      rule: "Measured drain kg or sum actual input liquid masses minus separately collected waste, retained-in-solids liquid, transfers, storage change and evidenced loss. Use each volume*matched density at its own state/composition; do not assume different solutions have additive volumes or rho=water. Include actual specimen-origin fluid in the physical ledger, not purchased water. Negative/unexplained balances remain gaps. Substance-specific air/water elementary emissions need independent quantity/fate/compartment evidence and separate rows; waste treatment background must not be duplicated."
+      inputs:
+        - cp_wastewater
+        - cp_specimen
+        - "liquid/chemical protocols"
+      output: "drain kg"
+      source_ids:
+        - ghg-product-2011
+        - who-lqms-2011
+    - id: supplier_scale
+      applies_to: "all inventory rows"
+      rule: "Record finite positive supplier native R and unit U, exact function/matrix/formulation, quality/capacity and covered stages. Quantity must match semantics and dimension; cross-dimension conversion requires actual evidence. Raw cohort route: B_cohort=B_R*(X_attr/R), then B_perF=B_cohort/N_F once. Already per_F route: B_perF=B_R*(x_perF/R) with no further N_F division. The routes are exclusive for the same stage; do not assume R=1 or interchange assay/report/kit, kg, instrument-hour, parcel or data unit. Native service scaling and expanded lifecycle representation are alternative, not additive; remove overlaps before scaling."
+      inputs:
+        - "each actual supplier protocol"
+        - quantity_state
+        - N_F
+      output: "B_perF"
+      source_ids:
+        - ghg-product-2011
+        - who-lqms-2011
+    - id: normalize_service
+      applies_to: "all inventory rows"
+      rule: "N_F>0 is the deduplicated count of completed authorized patient F services with requested assay/panel scope delivered. Rejected/invalid/cancelled samples, technical replicates, QC/calibration/blank runs and report copies/amendments do not create extra completed F units; their attributable resources remain. For each nonreference raw cohort X_attr, amount_per_F=X_attr/N_F once; already per_F is not divided again. Raw reference output=N_F Item(s), normalized=N_F/N_F=1 Item(s); never literal 1/N_F. Specimen, aliquot, analytical run, analyte result, fixed panel and report are different counts; any conversion uses explicit actual one-to-many mapping and complete delivered panel definition, not a generic ratio."
+      inputs:
+        - cp_service
+        - cp_batch
+        - "all quantity protocols"
+      output: "native quantities per one qualified F"
+      source_ids:
+        - ghg-product-2011
+        - who-lqms-2011
+  data_quality_requirements:
+    - id: dq_scope
+      applies_to: "reference_service"
+      requirement: "Preserve exact F, matrix, preparation, technology, requested/report scope, analytical quality and turnaround. No clinical equivalence from same count or similar assay title. Record specimen rejection, invalid results, repeat/QC/calibration burden and failed batches rather than excluding resource use. Protect patient privacy with traceable deidentified keys."
+      evidence: "who-lqms-2011"
+    - id: dq_trace
+      applies_to: "all inventory rows"
+      requirement: "Representative actual sampling across workload/season/batch conditions; disclose short windows, missing meters/identities/stages, life/driver assumptions and uncertainty. No universal reagent volume, controls per run, cold-chain temperature/time, capacity, batch size or device life is assumed."
+      evidence: "ghg-product-2011; who-lqms-2011"
+validation_rules:
+  - rule_id: validate_service
+    applies_to: "reference_service"
+    rule: "Require human F and positive N_F, complete target/panel/matrix/method/report qualifiers, actual technical authorization and count mapping; incomplete panels, invalid samples and QC are not additional completed patient tests."
+    source_ids:
+      - unsd-cpc3-2025
+      - who-lqms-2011
+  - rule_id: validate_quantities
+    applies_to: "all inventory rows"
+    rule: "Audit native quantity state, stock/formulation/density, batch/support allocation, cold/transport payload, sample fate and asset cumulative ledgers. Same-stage supplier q/R and single N_F normalization must be explicit and nonduplicative. Any unknown applicable route or unexplained/negative balance remains a study blocker; never clip or label not_applicable. For specimens verify same-boundary/W opening+externalin+reagents=closing+disjoint externalout/solidwaste/liquidwaste/evidenced other materialout; analysis/aliquot/internal transfer not extra sinks, retained liquid not duplicated, unknown transformation/loss remainsgap. For transport verify eachlegmass timesits owndistance then sum, loading/unloading, direct F versus full-load attribution once, R as supplier scaling not second allocation, and empty-leg responsibility retained despite zero payload; preserve soleN_F normalization."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_identity
+    applies_to: "all inventory rows"
+    rule: "Verify every atomic flow/type/official localized name and property/unit chain before UUID-bound handoff. Reference product and unverified rows remain manifest-tracked, never replaced by count/time properties. Machine pass is not complete identities, scientific approval, assay validity or clinical efficacy."
+    source_ids:
+      - ghg-product-2011
+published_dataset_profile:
+  dataset_role: "Attributional homogeneous human medical-laboratory service inventory"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Matched F laboratory models after study/identity review"
+  excluded_use: "Clinical diagnosis/prescribing; veterinary substitution; universal per-sample/panel/result factors; quality-unmatched platform rankings"
+  required_metadata: "All reference qualifiers; F/N_F/W; count maps; actual QC/failure support; supplier R/native state/stages; stock/cold/asset/sample-fate ledgers"
+  required_quality_disclosure: "Missing identities/resources/stages; rejected/invalid and repeated workloads; analytical comparability; scenarios/uncertainty; privacy/representativeness"
+  update_trigger: "Assay/panel/matrix/method/preparation, QC policy, supplier/formulation, device life, cold chain, retention or disposal route changes"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), PDF 508, adjacent 507–510. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Human medical laboratory category and explicit pet/livestock exclusions"
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General service reference, boundary and physical allocation only; laboratory equations and capital/data/travel choices are authored extensions"
+  - id: "who-waste-2024"
+    type: "official_guidance"
+    reference: "WHO Health-care waste, 24 October 2024, Types of waste/Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste"
+    used_for: "Specific infectious/chemical and other actual waste fates; no universal hospital/laboratory waste intensity imported"
+  - id: "who-lqms-2011"
+    type: "handbook"
+    reference: "WHO Laboratory quality management system: handbook, 2011 Version 1.1, chapter 4 inventory, 5 sample management, 6–8 QC; original PDF 49–76, 89–102. https://www.who.int/publications/i/item/9789241548274"
+    used_for: "Original inventory/sample collection/rejection/retention/transport/disposal and QC/repeat/reporting context. Concrete reagent/material examples are conditional actual-route candidates, not WHO assay recipes. This historical handbook does not establish current accreditation or reproduce a current ISO standard."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:41a0784aab317b014f3278c6713959cee98ecb68223c3f30110a58c25e611993"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5637"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5637
+          line: 55
+          column: 1
+        end:
+          offset: 9010
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Declared human test request and specimen acceptance/collection responsibility; prior preparation and supplied materials identified |\n| starting_condition_role | Analytical service entry, not justification to zero upstream collection, procurement, cold-chain or capital |\n| product_classification_scope | CPC 3.0 93195 |\n| recursive_input_rule | Bound referral/purchased lab modules by exact F/matrix/method/native unit/quality and covered stages; retain upstream inventory and stop recursion at the verified module without duplicate lab outputs |\n| upstream_dataset_requirement | Actual formulation/material/energy/water, equipment/building, transport/cold-chain, data and waste datasets with matched finite positive native R |\n| disclosure | Sampling/report/physician split; QC/failure burdens; purchased versus internal water; transport/cold/retention scope; supplier/stage overlaps; specimen fates; additional actual gases/materials |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| sb_process | all inventory rows | Include actual collection supplies when in scope, receipt/identification/rejection, transport, aliquoting/preparation, analysis, QC/calibration/corrective repeat, technical review/reporting, required retention and final specimen/reagent/container treatment. Record boundary owners for subcontracted stages, hospital ward collection and independent clinical interpretation. | `who-lqms-2011`; `unsd-cpc3-2025` |\n| sb_examples | all inventory rows | Cards are minimal concrete conditional examples, not a glucose-only category or a universal reagent/assay recipe. Each actual other analyte/formulation/control/matrix, molecular reagent, culture/stain/fixative, consumable/packaging, energy, device, waste and elementary substance is individually added with a specific protocol and direct identity evidence; never use a plural medical-supply/reagent/waste selector. | `unsd-cpc3-2025`; `who-lqms-2011` |\n| sb_cold_routes | refrigerator, courier, purchased_water | Actual cold-chain temperature, holding time, load and energy are recorded, not presumed for every specimen. If an actual appliance/vehicle uses refrigerant, identify each gas and add separate external-origin refrigerant consumption, atmospheric release and actual recovery/treatment streams with a complete stored+installed charge ledger, equipment incoming/outgoing charge, internal recovery, external transfers and inside destruction. Topups are not leakage; preserve negative/unexplained residuals, remove initial-fill overlap with asset modules and never invent a gas identity/factor. Unknown applicable cooling data remains a gap. On-site water purification similarly uses actual feed/power/filter/reject resources; internal product water is not duplicate external production. | `who-lqms-2011`; `ghg-product-2011` |\n| sb_missing | all inventory rows | Only evidenced physical absence permits not_applicable. Applicable missing activity, unknown sample/reagent composition, supplier mismatch or identity gap is never zero. Safety/quality requirements remain explicit even when measured intensity is lower; do not credit rejected tests, skipped QC or reduced analytical quality as environmental improvement. | `who-lqms-2011`; `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 184
+              line: 8
+              column: 1
+            end:
+              offset: 213
+              line: 8
+              column: 30
+          text: "# Medical laboratory services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5637
+              line: 55
+              column: 1
+            end:
+              offset: 5658
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28487"
+      family: "allocation"
+      span:
+        start:
+          offset: 28487
+          line: 548
+          column: 1
+        end:
+          offset: 29530
+          line: 555
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_batch | all inventory rows | Prefer patient/run/item direct attribution, then physically assign shared QC/calibration/batch/facility support once. Match batch/support interval and all beneficiaries, including failures, standby and corrective work; preserve cumulative support and asset history. A count fraction alone cannot establish equal load across different analyses. | `who-lqms-2011`; `ghg-product-2011` |\n| alloc_supplier | all inventory rows | Use actual supplier modules OR split resources for the same stage; never both. Referral labs, collection providers, report versions and panel constituents share a stage/function map to prevent double outputs. Economic fallback requires justification and sensitivity. No credits for an abnormal/normal diagnosis, skipped quality control, fewer repeats or shorter turnaround without matched analytical function/quality and full boundary evidence. | `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 184
+              line: 8
+              column: 1
+            end:
+              offset: 213
+              line: 8
+              column: 30
+          text: "# Medical laboratory services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28487
+              line: 548
+              column: 1
+            end:
+              offset: 28527
+              line: 548
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_66997"
+      family: "validation"
+      span:
+        start:
+          offset: 66997
+          line: 620
+          column: 1
+        end:
+          offset: 68733
+          line: 628
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_service | reference_service | Require human F and positive N_F, complete target/panel/matrix/method/report qualifiers, actual technical authorization and count mapping; incomplete panels, invalid samples and QC are not additional completed patient tests. | `unsd-cpc3-2025`; `who-lqms-2011` |\n| validate_quantities | all inventory rows | Audit native quantity state, stock/formulation/density, batch/support allocation, cold/transport payload, sample fate and asset cumulative ledgers. Same-stage supplier q/R and single N_F normalization must be explicit and nonduplicative. Any unknown applicable route or unexplained/negative balance remains a study blocker; never clip or label not_applicable. For specimens verify same-boundary/W opening+externalin+reagents=closing+disjoint externalout/solidwaste/liquidwaste/evidenced other materialout; analysis/aliquot/internal transfer not extra sinks, retained liquid not duplicated, unknown transformation/loss remainsgap. For transport verify eachlegmass timesits owndistance then sum, loading/unloading, direct F versus full-load attribution once, R as supplier scaling not second allocation, and empty-leg responsibility retained despite zero payload; preserve soleN_F normalization. | `ghg-product-2011` |\n| validate_identity | all inventory rows | Verify every atomic flow/type/official localized name and property/unit chain before UUID-bound handoff. Reference product and unverified rows remain manifest-tracked, never replaced by count/time properties. Machine pass is not complete identities, scientific approval, assay validity or clinical efficacy. | `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 184
+              line: 8
+              column: 1
+            end:
+              offset: 213
+              line: 8
+              column: 30
+          text: "# Medical laboratory services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 66997
+              line: 620
+              column: 1
+            end:
+              offset: 67019
+              line: 620
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_process"
+      identity_kind: "explicit"
+      unit_id: "normative_5637"
+      source_span:
+        start:
+          offset: 6760
+          line: 70
+          column: 1
+        end:
+          offset: 7206
+          line: 70
+          column: 447
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_examples"
+      identity_kind: "explicit"
+      unit_id: "normative_5637"
+      source_span:
+        start:
+          offset: 7207
+          line: 71
+          column: 1
+        end:
+          offset: 7696
+          line: 71
+          column: 490
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_cold_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_5637"
+      source_span:
+        start:
+          offset: 7697
+          line: 72
+          column: 1
+        end:
+          offset: 8578
+          line: 72
+          column: 882
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_missing"
+      identity_kind: "explicit"
+      unit_id: "normative_5637"
+      source_span:
+        start:
+          offset: 8579
+          line: 73
+          column: 1
+        end:
+          offset: 9008
+          line: 73
+          column: 430
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_batch"
+      identity_kind: "explicit"
+      unit_id: "normative_28487"
+      source_span:
+        start:
+          offset: 28600
+          line: 552
+          column: 1
+        end:
+          offset: 29020
+          line: 552
+          column: 421
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_supplier"
+      identity_kind: "explicit"
+      unit_id: "normative_28487"
+      source_span:
+        start:
+          offset: 29021
+          line: 553
+          column: 1
+        end:
+          offset: 29528
+          line: 553
+          column: 508
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_service"
+      identity_kind: "explicit"
+      unit_id: "normative_66997"
+      source_span:
+        start:
+          offset: 67092
+          line: 624
+          column: 1
+        end:
+          offset: 67395
+          line: 624
+          column: 304
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_quantities"
+      identity_kind: "explicit"
+      unit_id: "normative_66997"
+      source_span:
+        start:
+          offset: 67396
+          line: 625
+          column: 1
+        end:
+          offset: 68357
+          line: 625
+          column: 962
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_66997"
+      source_span:
+        start:
+          offset: 68358
+          line: 626
+          column: 1
+        end:
+          offset: 68731
+          line: 626
+          column: 374
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5637"
+      source_span:
+        start:
+          offset: 5637
+          line: 55
+          column: 1
+        end:
+          offset: 5658
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5637"
+      source_span:
+        start:
+          offset: 5686
+          line: 59
+          column: 1
+        end:
+          offset: 6687
+          line: 66
+          column: 210
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28487"
+      source_span:
+        start:
+          offset: 28487
+          line: 548
+          column: 1
+        end:
+          offset: 28527
+          line: 548
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_66997"
+      source_span:
+        start:
+          offset: 66997
+          line: 620
+          column: 1
+        end:
+          offset: 67019
+          line: 620
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:41a0784aab317b014f3278c6713959cee98ecb68223c3f30110a58c25e611993"
+  generated_content_sha256: "sha256:5cbe675be25bb71e8de94a2abdcf07621c4b6e998d80b8ff6fe08162adcf3299"

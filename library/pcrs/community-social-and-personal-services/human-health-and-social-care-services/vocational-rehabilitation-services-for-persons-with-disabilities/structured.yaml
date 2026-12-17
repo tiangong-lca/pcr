@@ -1,10 +1,1452 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "93411"
-  title: "Vocational rehabilitation services for persons with disabilities"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.human-health-and-social-care-services.vocational-rehabilitation-services-for-persons-with-disabilities"
+  classification_refs: "CPC 3.0: 9 Community, social and personal services > 93 Human health and social care services > 934 Social services without accommodation for the elderly and disabled > 9341 Vocational rehabilitation services > 93411 Vocational rehabilitation services for persons with disabilities"
+  covered_products: "Whole disability vocational-rehabilitation function with predominant social assistance; actual need/task/quality/stage/channel strata"
+  excluded_products: "Education-predominant 92; independent clinical/93193, pure 851, accommodation 932/933 or goods-only functions; distinct 93412"
+  representative_product: "One actually fulfilled finite F support encounter of specified function/need/task extent/quality/duration/channel"
+  production_route: "Actual eligibility/function and need assessment > selected support task/stage > evidenced delivered endpoint > bounded actual work-linkage/follow-up and material fates"
+  market_state: "Delivered support, not a job placement, completed qualification, successful employment or a manufactured commodity by default"
+functional_unit:
+  what: "F social-assistance-predominant vocational-rehabilitation support encounter for a defined person/functional need and actual stage/task"
+  how_much: "1 Item(s), one actually fulfilled specified support encounter; one F has a finite predeclared task extent and duration convention, not a standard class hour"
+  how_well: "Actual eligibility and disability-related functional/communication/access needs; social-assistance predominance; role/qualification; required/delivered support and task completion quality; individual/group/channel convention"
+  how_long_or_cycle: "Actual task/encounter start/end and active delivered duration; W plus explicit preparation, interruption and bounded follow-up responsibility. A whole programme and its separate encounters require actual linked history, not a fixed multiplier"
+  reference_flow_link: "reference_service"
+system_boundary:
+  rules:
+    - rule_id: sb_function
+      applies_to: "delivery"
+      rule: "Include actual eligibility/need assessment, planning and preparation, delivered vocational support/practice/adaptation and necessary hygiene, documentation, provider travel, remote support, actual assets and material fates, plus explicitly bounded work/placement follow-up. These are actual task candidates, not a mandatory sequence. Distinct academic/training, clinical treatment, pure employment agency, accommodation and goods functions stay separate; shared site/staff does not settle category."
+      source_ids:
+        - unsd-cpc3-2025
+        - ilo-workplace-disability-2002
+    - rule_id: sb_failed_followup
+      applies_to: "all inventory rows"
+      rule: "Preparation, accessible-format conversion, incomplete/failed visits/connections, standby and cancelled delivery retain actual resources with documented responsibleF or explicit capacity/failure account. They do not create delivered encounters. Define follow-up contacts/workplace liaison and stop/transfer limits, open work across W and recipient/provider keys; do not add all future employment/employer production or omit unsuccessful work. N_F=0 yields no encounter intensity, never zero burden."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: sb_products_assets
+      applies_to: "all inventory rows"
+      rule: "Actual useful workshop goods and sales have independent functionality, full physical production/stock/waste ledger and one explicit functional allocation. Service-allocated and joint multi-output source routes are exclusive, no sale revenue or avoided-product shortcut. Personal/employer/family-owned or loaned aids, adaptation assets and tools are traced across actual users and lifetime; permanence at a workplace does not mean a new asset charged wholly to one encounter."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: sb_atomic_gaps
+      applies_to: "all inventory rows"
+      rule: "Cards are minimum conditional physical examples, not required sewing, computer training, care recipe or exhaustive resource list. Add each actual other task material/product, assistive/adaptation asset, package, food/formulation, purchased clinical/education/employment module, utility/fuel/refrigerant, waste and elementary substance separately with exact scope. Only evidenced physical absence permits not_applicable; missing applicable identity, quantity, supplier R, life, quality or fate is a gap, never 0. Actual cooling/combustion/other digital service requires its own native balance/conversion and overlap evidence, no invented emission/resource/lifetime factor."
+      source_ids:
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Recorded disability-related eligibility/need and actual social-assistance-predominant vocational function, selected finiteF and responsible provider"
+  starting_condition_role: "Defines service entry, not permission to omit actual assessment/preparation/upstream or existing assets"
+  product_classification_scope: "CPC 3.0 93411"
+  recursive_input_rule: "Exact actual function/material/native unit/quality/capacity and stage matching at every supplier, retain upstream inventory and remove same-stage own/module overlaps"
+  upstream_dataset_requirement: "Actual task material, device/premises, utility, accessible digital, travel and treatment module with finite positive native R and lifecycle/covered-stage evidence"
+  disclosure: "Predominance and neighbors; actual needs/tasks/quality/duration/channel; failed/preparation/follow-up responsibility; recipient/group endpoint; full-user/goods split/model_route; stock/life history; native R/stages; identities/fates/uncertainty"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Disability vocational-rehabilitation support encounter"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "F purpose/predominance and neighbor decision"
+    - "actual eligibility/need/function/stage/tasks/extent/quality/duration/role"
+    - "channel/location/individual-group-asynchronous completion"
+    - "W/N_F"
+    - "preparation/partial/failed and bounded placement-tracking responsibility"
+    - "supplier native R/stages"
+    - "goods/model_route and full-beneficiary allocation"
+    - "actual stock/assets/energy/travel/digital/fates"
+    - uncertainty
+reference_flows:
+  []
+measurement_rules:
+  - id: encounter_count
+    applies_to: "reference_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "N_F>0 counts unique actually fulfilled F recipient endpoints inW, with actual duration/task extent. Booking, presence, message, staff time, qualification or job success alone does not satisfy the endpoint. Partial/failed records are not silently completed."
+  - id: group_channel
+    applies_to: "reference_service"
+    required_property_ref:
+      name: "Defined support extent"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Group participants require individual qualifying task/quality completion, not automaticN_F=attendance. Shared group resources allocated once over all actual beneficiaries; a repeated whole-session background per participant duplicates burden. Remote/asynchronous endpoint requires actual qualified task/review/report delivery evidence; connecting video or sending one message is insufficient."
+  - id: energy_unit
+    applies_to: "service_power"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Actual AC kWh*3.6=MJ once; generic flow does not specify provider/voltage/mix/geography; DC measurement requires actual charging/loss bridge."
+process_map:
+  - id: rehab
+    name: "Actual vocational support"
+    inclusion: "required"
+    inclusion_condition: "Actual selectedF route; joint goods only with declared model_route"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+  - id: workshop
+    name: "Conditional practical work and goods"
+    inclusion: "conditional"
+    inclusion_condition: "Actual selectedF route; joint goods only with declared model_route"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+  - id: support
+    name: "Actual support and premises"
+    inclusion: "conditional"
+    inclusion_condition: "Actual selectedF route; joint goods only with declared model_route"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+  - id: delivery
+    name: "Defined support delivery"
+    inclusion: "required"
+    inclusion_condition: "Actual selectedF route; joint goods only with declared model_route"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+  - id: waste
+    name: "Actual material fates"
+    inclusion: "conditional"
+    inclusion_condition: "Actual selectedF route; joint goods only with declared model_route"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+process_inventory:
+  - id: rehab
+    label: "Actual vocational support"
+    inputs:
+      product:
+        - row_id: paper
+          role: "Uncoated printing paper"
+          name: "Uncoated printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual assessment, accessible instructions, practice or job-linkage records, not assumed paper per trainee."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: toner
+          role: "Black printing toner"
+          name: "Black printing toner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual specified finished black-toner formulation only if printing occurs; no generic cartridge composition assumed."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_toner
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: laptop
+          role: "Laptop-computer service"
+          name: "Laptop-computer service"
+          flow_type: "product"
+          property_unit: "Device-time / device*h"
+          description: "Only the actual asset used for specified assessment/support/practical work; no fixed device per person or model."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laptop
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: printer
+          role: "Document-printer service"
+          name: "Document-printer service"
+          flow_type: "product"
+          property_unit: "Device-time / device*h"
+          description: "Only the actual asset used for specified assessment/support/practical work; no fixed device per person or model."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_printer
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: workshop
+    label: "Conditional practical work and goods"
+    inputs:
+      product:
+        - row_id: fabric
+          role: "Woven cotton fabric"
+          name: "Woven cotton fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual sewing/work-simulation material example only; neither a required activity nor the entire category. Every actual other material/task is separate."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fabric
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: thread
+          role: "Cotton sewing thread"
+          name: "Cotton sewing thread"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual thread within that specific practical task; synthetic thread/dyes/coatings or other materials have separate identities."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_thread
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: machine
+          role: "Sewing-machine service"
+          name: "Sewing-machine service"
+          flow_type: "product"
+          property_unit: "Device-time / device*h"
+          description: "Only the actual asset used for specified assessment/support/practical work; no fixed device per person or model."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_machine
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: workbench
+          role: "Adjustable-workbench service"
+          name: "Adjustable-workbench service"
+          flow_type: "product"
+          property_unit: "Device-time / device*h"
+          description: "Only the actual asset used for specified assessment/support/practical work; no fixed device per person or model."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workbench
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: bag
+          role: "Cotton tote bag"
+          name: "Cotton tote bag"
+          flow_type: "product"
+          property_unit: "Number of products / Item(s)"
+          description: "Only actual separately functional goods from the conditional joint practical-work process. Joint multi-output route only; allocated service-only route keeps goods in a separate linked production ledger/model, without a second positive-output credit."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_bag
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Actual support and premises"
+    inputs:
+      product:
+        - row_id: service_power
+          role: "Electricity, alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual assessment/work-task/ICT/premises loads only; supplier-covered device/digital/production energy not duplicated."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_service_power
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: heat
+          role: "Purchased district heat"
+          name: "Purchased district heat"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Actual purchased heat for relevant premises only; not inferred from electricity or a default class-hour rate."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_heat
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: water
+          role: "Potable tap water"
+          name: "Potable tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual task/hygiene/attributed cleaning water, with other facility users and process use separated."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: soap
+          role: "Liquid hand soap"
+          name: "Liquid hand soap"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual hygiene product formulation consumed, not a fixed use per encounter."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_soap
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: building
+          role: "Vocational-rehabilitation premises service"
+          name: "Vocational-rehabilitation premises service"
+          flow_type: "product"
+          property_unit: "Area-time / m2*year"
+          description: "Actual attributable assessment rooms, accessible/workshop space and support capacity, not whole factory/school/clinic/home by co-location."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_building
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: delivery
+    label: "Defined support delivery"
+    inputs:
+      product:
+        - row_id: travel
+          role: "Vocational-rehabilitation practitioner road-transport service"
+          name: "Vocational-rehabilitation practitioner road-transport service"
+          flow_type: "product"
+          property_unit: "Vehicle-distance / vehicle*km"
+          description: "Actual practitioner workplace/home/site visits, failed dispatches and assigned return/empty legs; recipient travel is a separate actual row if in scope."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: video
+          role: "Video support transmission service"
+          name: "Video support transmission service"
+          flow_type: "product"
+          property_unit: "Session-time / session*min"
+          description: "Actual qualified remote support transmission only, not an assumed completed vocational-rehab encounter from connecting video."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_video
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_service
+          role: "Disability vocational-rehabilitation support encounter"
+          name: "Disability vocational-rehabilitation support encounter"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One actually fulfilled specifiedF support encounter, with finite task/extent/duration/need/quality/channel; raw output N_F, normalized N_F/N_F=1 Item(s). Employment success is not the endpoint."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reference_service
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: waste
+    label: "Actual material fates"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: fabric_waste
+          role: "Waste woven cotton fabric offcut"
+          name: "Waste woven cotton fabric offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the actual specified material stream and treatment; every actual other material/contamination route separately identified."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fabric_waste
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: thread_waste
+          role: "Waste cotton sewing-thread cutting"
+          name: "Waste cotton sewing-thread cutting"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the actual specified material stream and treatment; every actual other material/contamination route separately identified."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_thread_waste
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: paper_waste
+          role: "Waste uncoated paper"
+          name: "Waste uncoated paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the actual specified material stream and treatment; every actual other material/contamination route separately identified."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper_waste
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: toner_waste
+          role: "Waste black printing toner"
+          name: "Waste black printing toner"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the actual specified material stream and treatment; every actual other material/contamination route separately identified."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_toner_waste
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: cardboard
+          role: "Waste corrugated cardboard"
+          name: "Waste corrugated cardboard"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the actual specified material stream and treatment; every actual other material/contamination route separately identified."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cardboard
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: wastewater
+          role: "Vocational-rehabilitation washing wastewater"
+          name: "Vocational-rehabilitation washing wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual attributable hygiene/task drain; collected toner/chemical waste and retained liquid excluded from sewer balance."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wastewater
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_function_physical
+    applies_to: "all inventory rows"
+    rule: "Subdivide direct task/material/device/support functions first. One residual all-beneficiary physical partition covers actual rehabF, goods, other services/users and assigned standby/failure, with matched driver and period; shares sum 1. Keep physical stock/output/mass ledgers before burden allocation. Neither equal participant share nor sales allocation is automatic. Already attributed native quantities and already allocated supplier vectors get no second share."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: alloc_route_overlap
+    applies_to: "all inventory rows"
+    rule: "Choose one export: joint-source process with actual separate service/goods outputs and total burdens pending its explicit allocation, OR service-only allocated inventory linked to separate goods production. Do not include a second positive goods-output/avoided-product credit in service-allocated export. Complete supplier stages versus split foreground, native asset service versus expanded life, external travel/digital versus same own stages exclusive. Economic fallback only after documented physical-driver failure and sensitivity. No employment/earnings/benefit/avoided-healthcare credit or equal-quality assumption from reduced assistance."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_service_power
+      process_id: "support"
+      flow_role: "service_power"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "actual AC start/end kWh; reset/import/export; device/workshop/support submeter; all-user and goods/service load pools; preparation/failed/standby; actual charging losses; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_power; actual AC boundary and own-device architecture"
+      unit: "MJ"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_heat
+      process_id: "support"
+      flow_role: "heat"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "thermal meter MJ/GJ; actual zone/period; room/workshop/other users; area/load/time share; standby and supplier stages; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_heat; purchased heat versus onsite fuel stages exclusive"
+      unit: "MJ"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_water
+      process_id: "support"
+      flow_role: "water"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "meter/collected volume; actual density/conditions; tasks and shared pool; retained/nonsewer/drain/storage outlets; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_water; no full building water assigned by attendance alone"
+      unit: "kg"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_soap
+      process_id: "support"
+      flow_role: "soap"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "lot/formulation; opening/closing unused stock; receipt/return/transfer; actual volume/density/use/discard; package stages; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_stock; finished solution and container/active ingredient separate"
+      unit: "kg"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_paper
+      process_id: "rehab"
+      flow_role: "paper"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "sheets/size/grammage/dry mass; unused stock and returns; task/recipient/group; prints/copies/offcuts; supplier stages; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_stock; confidential copies and actual formats reconciled"
+      unit: "kg"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_toner
+      process_id: "rehab"
+      flow_role: "toner"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "actual toner formulation/lot; opening/closing unused mass; receipts/returns/transfers; refill/cartridge residual; used/discarded mass; cartridge/printing-module stages; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_stock; finished toner versus cartridge casing or full outsourced printing exclusive for covered stages"
+      unit: "kg"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_fabric
+      process_id: "workshop"
+      flow_role: "fabric"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "cotton specification/finish; lot; U0/U1 opening/closing unused store excluding in-process; external receipts X_in, external unused returns X_ret and external transfers X_out; gross store-to-workshop issues G; internal reusable return R to the same unused store; actual unused-store discard/evidenced loss S not already in G; W0/W1 opening/closing in-process; dry kg or area*areal mass; task/group; goods versus rehab drivers; retained product/scrap; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap; event W versus complete linked batch W_B, material/task/goods IDs; batch opening/closing WIP/finished stock and closure evidence; historical issues/processing/native supplier q and R/B_R versions/stages; prior attribution/charged-burden references; all functional beneficiaries and once-only drivers; actual F output cohort K and unique endpoint IDs/N_F_K; open batch gaps/responsibility"
+      collection_method: "calc_stock/calc_workshop; reconcile G/R/Q_net and disjoint unused-store/in-process boundaries; actual product and service functions distinct; preserve existing G/R/Q_net and U/W physical ledgers, match burdens by complete linked closed batch in calc_workshop, not single-window Q_net/current N_F or automatic deduction of all WIP"
+      unit: "kg"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_thread
+      process_id: "workshop"
+      flow_role: "thread"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "actual composition/lot; U0/U1 opening/closing unused store excluding in-process; external receipts X_in, external unused returns X_ret and external transfers X_out; gross store-to-workshop issues G; internal reusable return R to the same unused store; actual unused-store discard/evidenced loss S not already in G; W0/W1 opening/closing in-process; dry mass or measured length*linear density; incorporated/thread-cut/reusable remainder; goods/service task responsibility; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap; event W versus complete linked batch W_B, material/task/goods IDs; batch opening/closing WIP/finished stock and closure evidence; historical issues/processing/native supplier q and R/B_R versions/stages; prior attribution/charged-burden references; all functional beneficiaries and once-only drivers; actual F output cohort K and unique endpoint IDs/N_F_K; open batch gaps/responsibility"
+      collection_method: "calc_stock/calc_workshop; reconcile G/R/Q_net and disjoint unused-store/in-process boundaries; no arbitrary thread per encounter; preserve existing G/R/Q_net and U/W physical ledgers, match burdens by complete linked closed batch in calc_workshop, not single-window Q_net/current N_F or automatic deduction of all WIP"
+      unit: "kg"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_laptop
+      process_id: "rehab"
+      flow_role: "laptop"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "asset ID/type/capacity; owner/custodian; new/used/borrowed/opening in-use; issue/return/transfer; direct-F versus all-user/goods-service active or assigned-availability hours; own laptop supply/charging/battery architecture; measured AC input or actual DC-to-AC charging/loss bridge; supplier endpoint coverage; evidenced absence versus unknown; matching H_life; past shares/maintenance/retirement; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_device; actual own asset history and physical stage overlap"
+      unit: "device*h"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_printer
+      process_id: "rehab"
+      flow_role: "printer"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "asset ID/type/capacity; owner/custodian; new/used/borrowed/opening in-use; issue/return/transfer; direct-F versus all-user/goods-service active or assigned-availability hours; own printer supply/standby/consumable architecture; measured own AC input; actual battery only if present; supplier print-stage coverage; evidenced absence versus unknown; matching H_life; past shares/maintenance/retirement; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_device; actual own asset history and physical stage overlap"
+      unit: "device*h"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_machine
+      process_id: "workshop"
+      flow_role: "machine"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "asset ID/type/capacity; owner/custodian; new/used/borrowed/opening in-use; issue/return/transfer; direct-F versus all-user/goods-service active or assigned-availability hours; own sewing-machine manual/mechanical/electric drive architecture; actual power/charging/battery only where present, measured AC or evidenced DC bridge; no battery imposed on manual drive; evidenced absence versus unknown; matching H_life; past shares/maintenance/retirement; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_device; actual own asset history and physical stage overlap"
+      unit: "device*h"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_workbench
+      process_id: "workshop"
+      flow_role: "workbench"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "asset ID/type/capacity; owner/custodian; new/used/borrowed/opening in-use; issue/return/transfer; direct-F versus all-user/goods-service active or assigned-availability hours; own workbench adjustment/load/drive architecture; actual manual/hydraulic/electric components, own power/charging/battery only if present with measured AC bridge; evidenced absence versus unknown; matching H_life; past shares/maintenance/retirement; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_device; actual own asset history and physical stage overlap"
+      unit: "device*h"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_building
+      process_id: "support"
+      flow_role: "building"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "actual areas; W overlap years; all users/activities/goods; direct-F area-time or shared load/space-time; readiness/vacancy; construction/fitout/maintenance/end vectors; L_year and past allocations; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_building; native service OR expanded lifetime vector, not both"
+      unit: "m2*year"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_travel
+      process_id: "delivery"
+      flow_role: "travel"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "actual mode/route/leg/stop; km; all-client stop/load/space responsibility; failed/return legs; supplier R vehicle*km and covered fuel/vehicle/driver stages; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_transport; own operations versus complete purchased stages exclusive"
+      unit: "vehicle*km"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_video
+      process_id: "delivery"
+      flow_role: "video"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "actual connection/session keys; connected minutes/convention; participants/endpoints; retries/setup/idle; accessibility channel; supplier R/unit/endpoint/network/storage stages; device and AC overlap; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_digital; native transmission convention and stage boundaries, not minutes/messages as service success"
+      unit: "session*min"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_bag
+      process_id: "workshop"
+      flow_role: "bag"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "actual accepted bag specification/quality/count/dry unit mass; defects/rework; produced versus opening/closing finished stock/sales/transfer; task/batch and all inputs; actual goods and rehab functions/driver shares; model route; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap; event W versus complete linked batch W_B, material/task/goods IDs; batch opening/closing WIP/finished stock and closure evidence; historical issues/processing/native supplier q and R/B_R versions/stages; prior attribution/charged-burden references; all functional beneficiaries and once-only drivers; actual F output cohort K and unique endpoint IDs/N_F_K; open batch gaps/responsibility"
+      collection_method: "calc_goods/calc_workshop; physical output counts not multiplied by burden allocation share; no avoided-production credit; link all cross-period production/finished goods exits or disposal and closed batch W_B; actual accepted production counts not recomputed from sales/burden shares; link earlier fulfilled rehab endpoints and later goods separately"
+      unit: "Item(s)"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_fabric_waste
+      process_id: "waste"
+      flow_role: "fabric_waste"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "dry offcut kg; finish/composition; reused remainder versus actual waste; tare/moisture; goods/rehab origin; treatment; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_waste; actual waste not a generic selector or automatic recycling credit"
+      unit: "kg"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_thread_waste
+      process_id: "waste"
+      flow_role: "thread_waste"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "actual dry thread-cut kg; composition/finish; reused remainder; tare; treatment/source batch; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_waste; actual waste not a generic selector or automatic recycling credit"
+      unit: "kg"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_paper_waste
+      process_id: "waste"
+      flow_role: "paper_waste"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "actual dry paper kg; moisture/tare; coating/ink; confidential disposal; collection/treatment stage; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_waste; actual waste not a generic selector or automatic recycling credit"
+      unit: "kg"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_toner_waste
+      process_id: "waste"
+      flow_role: "toner_waste"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "actual separately collected residual/spilled black-toner formulation kg; cartridge-retained amount; contamination/tare; treatment; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_waste; actual waste not a generic selector or automatic recycling credit"
+      unit: "kg"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_cardboard
+      process_id: "waste"
+      flow_role: "cardboard"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "dry-basis net cardboard mass; moisture/tare; actual packaging composition/contamination; supplier collection scope and fate; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_waste; actual waste not a generic selector or automatic recycling credit"
+      unit: "kg"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_wastewater
+      process_id: "waste"
+      flow_role: "wastewater"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "actual measured drain or matched liquid balance; volume/density; liquid composition; nonsewer/retained/storage/evaporation; actual treatment; quantity_state/model_route; F/W/N_F; direct F versus full-beneficiary physical driver d/H; actual supplier R/U/function/material/quality/capacity/covered stages; prior attribution/normalization; overlap"
+      collection_method: "calc_liquid; no automatic elementary pollutant emission from product use"
+      unit: "kg"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_reference_service
+      process_id: "delivery"
+      flow_role: "reference_service"
+      record_type: "Native task/asset/material records and explicit bridge"
+      raw_fields: "recipient/encounter key; eligibility and actual social-assistance predominance; F need/function/stage; agreed task/extent/quality/duration/channel; actual qualified delivery and recipient endpoint; individual/group/asynchronous; completed/partial/failed/preparation; follow-up bounds; W/N_F"
+      collection_method: "cp_service; actual delivery evidence, not attendance/job offer/message or standard class hour"
+      unit: "Item(s)"
+      frequency: "Each actual task/lot/event/interval, reconcileW"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "SelectedF and all relevant users/functions including goods"
+      aggregation_rule: "Raw outputN_F; normalizedN_F/N_F=1 Item(s)"
+      quality_evidence: "Actual identity/function/unit/stock/life/fate, delivery quality and native R/stage evidence; unresolved residuals"
+    - protocol_id: cp_service
+      process_id: "delivery"
+      flow_role: "qualified_F_endpoint"
+      record_type: "Finite actual support encounter and responsibility ledger"
+      raw_fields: "recipient/encounter/provider keys; disability-related eligibility/need; purpose/social-assistance predominance and neighbor review; stage/tasks/extent/quality/qualification/active duration; planned versus actual start/end; individual/group/asynchronous and channel; actual fulfilled/partial/failed/preparation; recipient-specific task/review/report endpoint; workplace/placement follow-up limits and handoffs; staff/task/asset/material resource links; actual group participants; W; actual unique endpoint IDs for output cohort K, output window versus linked resource batch W_B map; each batch closure/open status; dedup same encounter across batches and preserve failure/preparation responsibility"
+      collection_method: "Verify actual finiteF tasks delivered and recorded endpoint, not employment result; deduplicate recipient encounters/copies/provider records; preserve incomplete/failure and preparation resources, bounded follow-up and true all-user workload"
+      unit: "Item(s)"
+      frequency: "Each actual endpoint and all failed/preparation work"
+      temporal_coverage: "W and linked responsibility history"
+      site_scope: "One homogeneous function/need/task-quality/duration/channelF"
+      aggregation_rule: "N_F=count actually fulfilled defined F endpoints>0, not class hours or job success"
+      quality_evidence: "Predominance/eligibility; recipient-specific delivered quality; staff qualification; accessibility/privacy; failed/cancelled and open/follow-up responsibilities; no outcome selection"
+  calculation_rules:
+    - id: calc_count
+      applies_to: "reference_service"
+      rule: "For one predeclared F and W, N_F=count unique recipient-encounter endpoints with actual agreed function/task extent, quality and duration fulfilled. Count actual delivered support, not employment, attendance alone, booking, message or staff-minute. Assessment, practical task support, adaptation and job-linkage encounters have separateF profiles. Individual/group/remote/asynchronous completion must be evidenced against thatF; a whole course is not a default encounter. Partial/failed contacts are separately recorded and their resources assigned to actual responsibleF or explicit failure/capacity account; do not relabel them completed. N_F>0 required; raw outputN_F thenN_F/N_F=1 Item(s)."
+      inputs:
+        - cp_service
+        - cp_reference_service
+      output: "N_F Item(s)"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_share
+      applies_to: "all inventory rows"
+      rule: "Declare raw pool_unallocated, cohort_attributed orper_F and model_route. For disjoint pools q_attr=q_directF+s_F*q_shared, s_F=d_F/H_all, H_all>0,0<=d_F<=H_all. One full-beneficiary physical partition includes all actual rehab cohorts, education/clinical/other users, goods-production and standby/failed responsibility as relevant; shares sum 1. Use actual task/load/area-time/material/route drivers, not assumed equal disability/attendance intensity. AlreadyF-attributed quantities receive no second shared or goods fraction. In joint-source route leave joint service/goods pools unallocated between functions until the one declared functional split; do not export it also as already allocated service."
+      inputs:
+        - "each native protocol"
+        - cp_service
+      output: "q_attr"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_power
+      applies_to: "service_power"
+      rule: "E_MJ=(end_kWh-start_kWh)*3.6 with actual reset/import/export and AC boundary; direct loads and disjoint residual pools assigned once including preparation/failed/standby and goods responsibility. Own device DC/battery data requires measured AC input or actual charging/loss bridge, not assumed 100% efficiency. Supplier-contained device/digital/print/production energy removed once."
+      inputs:
+        - cp_service_power
+      output: "E_attr MJ"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_heat
+      applies_to: "heat"
+      rule: "Use measured thermalMJ; actualGJ*1000=MJ. Match zones/period and all-beneficiary load/area-time responsibility including idle capacity; actual native R and covered heat-network stages. Onsite fuel and purchased complete heat stage are exclusive."
+      inputs:
+        - cp_heat
+      output: "heat_attr MJ"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_water
+      applies_to: "water"
+      rule: "Use measured mass or m_kg=V_m3*rho_kg_per_m3 with actual positive density/conditions. Retain task/source and storage/retained/nonsewer/drain balance, direct F versus full-beneficiary pool and actual goods/other-user scope; one attribution."
+      inputs:
+        - cp_water
+      output: "water_attr kg"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_stock
+      applies_to: "soap, paper, toner, fabric, thread"
+      rule: "For each exact product/formulation/lot, Q_net=U0+X_in-U1-X_ret-X_out is net unused-store withdrawal, not gross workshop issue or final product incorporation. U0/U1 are opening/closing unused stock excluding in-process; X_ret/X_out are external unused returns/transfers only. Internal reusable return R enters the unused-store balance and is reflected in U1 or subsequent gross reissue G; it must not be deducted again as external X_ret/X_out. Internal issue is not an external receipt. For fabric/thread reconcile U0+X_in+R=U1+G+X_ret+X_out+S, hence Q_net=G-R+S, where G is gross store-to-workshop issue and S is actual unused-store discard/evidenced loss outside G. Keep W0/W1 in-process stock outside U0/U1 and in calc_workshop only. For fabric/thread, Q_net is only physical net unused-store withdrawal; environmental attribution requires the complete linked closed batch/function/cohort match in calc_workshop, not automatic division by current-window N_F. G and R remain bridge records, not additional exchanges. Unused purchases are not withdrawals. Paper/item mass=count*measured dry unit mass; fabric mass=actual area*measured positive areal mass; thread mass=actual length*measured positive linear density, with matching units. Solutionm=V*rho at actual conditions, not active mass or cartridge casing mass. Finished product versus constituents and complete printing/module stages exclusive. Reusable stock/returned remnants are not waste."
+      inputs:
+        - "each exact stock protocol"
+      output: "native net unused-store withdrawals"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_workshop
+      applies_to: "fabric, thread, machine, workbench, bag, fabric_waste, thread_waste"
+      rule: "For each actual task/batch and material on a matching dry-mass/composition basis, W0+G=P_mat+D_proc+R+W1+L_proc. W0/W1 are opening/closing in-process, G is gross issue from the unused store, P_mat is that material incorporated in accepted goods, D_proc is actual process reject/scrap, R is reusable material physically returned to the same unused store, and L_proc is evidenced process loss; these terms are disjoint. Reusable material retained in the workshop remains W1, not also R or U1. Thus G-R=P_mat+D_proc+L_proc+W1-W0 and Q_net=G-R+S; do not use already-net Q_net as gross input while counting R again as an output. Unused-store S stays outside the workshop balance. Preserve the full physical ledgers before functional burden allocation. Rehab assistance/task support and separately useful/sold goods are distinct functions. First subdivide direct material/device/support burdens; partition only residual joint burdens once using evidenced all-beneficiary physical task/material/load/time relations. Preserve independent physical quantities while splitting burden vectors. Economic fallback requires documented inability of physical drivers, actual prices/period and sensitivity, never a default split or sale-income offset. For cross-period stock-dependent workshop resources choose a complete linked closed-batch route: define resource window W_B and actual functional/output cohorts K per batch, retaining event windows W and existing physical ledgers. W_B covers first material use, all processing/support/rework/failure and declared functional endpoints; selected-boundary batch opening/closing WIP and finished stock must close to zero, with actual completion/exits/disposal and functional resources fully linked. If opening WIP/finished goods exist, reconstruct/extend W_B to their actual earlier material/processing and all functional history; never default opening burden zero, incomplete history remains open/unresolved. Unused U0/U1 keep existing ledgers and actual supplier lot history, not unused procurement charges; physical G/R/S and W0/W1 equations unchanged. Gather every actual period native input/processing vector within W_B with period-specific supplier R/unit/source version/stages and past allocation references, never rebook previously charged items; single-window Q_net is recorded, not divided by current N_F. First subdivide direct functions under existing rules, then allocate complete batch residual joint burden once over all actual rehab cohorts, goods and other beneficiaries using evidenced physical relations. Resources already used to fulfil earlier rehab tasks belong once to their actual K; WIP does not automatically defer all such resources to goods, and never mechanically subtract all WIP change. Only actual K-attributed B_F_K after complete batch matching enters calc_normalize; goods burdens and physical counts separate. Resource window W_B differs from output cohort window; never divide whole batch burden by one period N_F or only later goods-completion encounters. Every linked batch must be complete; open/zero-completion batches retain physical/processing and pending burden/residual records, not zero or complete intensity, and must not disappear through successful/closed-batch-only selection."
+      inputs:
+        - cp_fabric
+        - cp_thread
+        - cp_machine
+        - cp_workbench
+        - cp_bag
+        - "exact wastes"
+      output: "physical batch and separate functional burdens"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_goods
+      applies_to: "bag"
+      rule: "N_bag counts actual accepted independently functional bags, not sales alone; opening_finished+accepted_produced=closing_finished+sold/transferred+discarded, disjoint terms. Joint multi-output source route records actualN_F andN_bag physical outputs with total joint burdens and an explicit one-time allocation rule; bag count is not multiplied by burden share. Service-allocated route exports only service-attributed burden and reference output; goods are in a separate linked production ledger/model, not an additional positive coproduct credit in that allocated service. Do not combine both routes or infer avoided conventional goods. N_F=0 does not create a service intensity even if goods exist. For stock-dependent workshop use calc_workshop complete linked closed batch; opening/closing finished stock, accepted production, exits/disposal and actual functional history close over W_B, not manufacture recharged by single-period sales/stock change. Link goods and burdens to unique batch/production records, not new production burden on later sale/transfer; N_bag remains actual accepted production count, never burden-share multiplied. Existing joint-source versus service-allocated-only routes remain exclusive."
+      inputs:
+        - cp_bag
+        - cp_service
+        - "actual batch and sales ledger"
+      output: "N_bag and chosen model_route"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_device
+      applies_to: "laptop, printer, machine, workbench"
+      rule: "Per actual asset retain opening new/used/in-use/borrowed stock, custodian/transfer/return, all-user productive/rehab/other functions, actual capacity and SAME lifetime driver. Choose active device-hours or assigned availability-hours including assigned standby/outage, use identical numerator/lifetimeH_life>0. Q_device is already F-attributed native device*h, no second shared fraction. Native supplier serviceR device*h OR expanded B_attr=B_life*Q_device/H_life exclusive; no further life division. Covered manufacture/repair/power/battery/end stages not duplicated. Incoming used/loaned asset not zero or new manufacture; transfer not retirement/avoided purchase. All-user/all-period cumulative whole-life shares<=1, full-life closure at 1; life changes/early retirement/overrun require remaining-share re-estimation with prior history retained, not reset/clipped excess. Collect only each own actual drive/supply/charging/battery architecture; manual/hydraulic absence needs evidence, unknown remains gap."
+      inputs:
+        - cp_laptop
+        - cp_printer
+        - cp_machine
+        - cp_workbench
+      output: "Q_device device*h OR B_attr"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_building
+      applies_to: "building"
+      rule: "Q_area=A_directF*y_W+sum A_shared*y_W*s_F is already attributed native m2*year for matched actual W/year convention and all-beneficiary functions/readiness. No second share. Native supplier R m2*year OR expanded B_attr=B_life*Q_area/(A_all*L_year),A_all, L_year>0, exclusive; service quantity and expanded vector not both exchanged or divided by life again. Preserve all-user/all-period cumulative whole-life shares<=1 and closure at 1, historic allocation, revised remaining-life/early-retirement/unused-capacity responsibility. Actual adaptation construction/fitout is in lifetime vector or separately evidenced assets/materials, not both."
+      inputs:
+        - cp_building
+      output: "Q_area m2*year OR B_attr"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_transport
+      applies_to: "travel"
+      rule: "q_vehiclekm=sum actual legkm*one actual F responsibility share over all client stops/load/space, including attributable failed visits/empty/return legs. AlreadyF-attributed legs no second share; passengerkm/tonnekm needs actual load and matched supplier reference, never substitution by label. Complete purchased service and same-leg own fuel/vehicle/driver/emission stages exclusive; own route separately measures exact fuel, unit conversion/density/energy, vehicle-life and actual emissions with evidence."
+      inputs:
+        - cp_travel
+      output: "q_attr vehicle*km"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_digital
+      applies_to: "video"
+      rule: "q_sessionmin=sum actual connected duration under actual supplier session/endpoint convention, including recorded retries/idle only if native reference covers them. Group connection versus participant-minutes/bytes/compute/storage cannot be mixed without measured conversion and matching function. SupplierR>0, quality/accessibility and actual covered endpoint/network/data-retention stages recorded; exclude duplicate own-device/power stages. Transmission time is resource quantity, notN_F or proof of fulfilled tasks."
+      inputs:
+        - cp_video
+      output: "q_attr session*min"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_waste
+      applies_to: "fabric_waste, thread_waste, paper_waste, toner_waste, cardboard"
+      rule: "Actual exact material/formulation netkg=gross-tare with moisture/composition/contamination and real treatment route. Reusable remnants/unused returns are not waste. Reconcile toner separately collected powder versus retained-in-cartridge residue; cartridge casing/retained mixture is a separate actual stream, not a second copy of loose toner. Partition source-specific waste responsibility once; supplier-covered disposal not repeated, no automatic recycling/substitution credit."
+      inputs:
+        - "each exact waste protocol"
+      output: "specific waste kg"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_liquid
+      applies_to: "water, soap, wastewater"
+      rule: "Prefer measured drain or matched balance: drain=incoming actual liquid-storage increase-retained/evaporated/collected/exported nonsewer outputs, disjoint actual terms with positive density/unit bridges. Collected toner/chemical waste not sent again to sewer. No default product-to-air/water emission; each actual elementary constituent needs quantity/fate/compartment evidence. Negative/unexplained residual is gap, not clipped 0."
+      inputs:
+        - cp_water
+        - cp_soap
+        - cp_wastewater
+      output: "drain kg"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_supplier
+      applies_to: "all inventory rows"
+      rule: "Require actual supplier native reference R>0 finite, unitU, exact function/material/formulation/quality/capacity and covered lifecycle stages, matched dimensionally and semantically. Cohort route: produce actual native q, attribute once, B_cohort=(q_attr/R)*B_R then divide byN_F once. Alreadyper_F route: B_F=(q_F/R)*B_R, retain prior attribution/normalization evidence and do not divide again. Do not assumeR=1, combine complete module with split same stages or double-count joint-source versus allocated-service routes. Stock-dependent workshop first completes W_B under calc_workshop; build batch vectors from actual period-specific matched q_attr_t/R_t*B_R_t, not single-window Q_net or all cross-period quantity with a latest supplier factor/current N_F. After one functional allocation, B_F_K is normalized only by matching N_F_K once; proven per_F results not rescaled/renormalized and closed batch results not added to already charged events. Missing supplier history/batch links remain unresolved."
+      inputs:
+        - "each supplier/native protocol"
+        - cp_service
+      output: "matched supplier inventory"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_normalize
+      applies_to: "all inventory rows"
+      rule: "Final cohort quantities/vectors divided by same positiveN_F once after actual native production/one physical allocation/supplier scaling; alreadyper_F bypasses division. Raw outputN_F normalizedN_F/N_F=1 Item(s). Failed/preparation/unused-capacity work remains in actual responsible cohort or explicit account, not converted to delivered encounters; N_F=0 gives no encounter intensity, not 0 footprint. Joint-source physical goods rateN_bag/N_F is disclosed without burden-share multiplication; allocated-service export does not add that goods output/credit. For stock-dependent resources only after complete linked W_B and one functional attribution, use B_F_K/N_F_K for the matching actual F output cohort K. N_F_K counts unique actual qualifying fulfilled endpoints in K, including homogeneous F already fulfilled in earlier W; one encounter across multiple batches/resource records counts once, never sum batch N_F duplicates. Different F keep separate cohorts. If required batches remain open or history incomplete, the affected cohort result remains incomplete/gap with actual burdens retained, not complete or zero intensity; N_F_K=0 also never removes preparation/failure/open resources."
+      inputs:
+        - cp_service
+        - "each native protocol"
+      output: "amount per defined F encounter"
+      source_ids:
+        - ghg-product-2011
+  data_quality_requirements:
+    - id: dq_function
+      applies_to: "reference_service"
+      requirement: "Actual social-assistance predominance, disability-related need/eligibility, selected function/stage/task extent, qualified role, required/delivered quality/access/communication and measured duration. Distinct stages/needs/channels not interchangeable. Do not classify all disability training or occupational therapy here. No universal employment readiness, age or class length."
+      evidence: "unsd-cpc3-2025; ilo-workplace-disability-2002"
+    - id: dq_trace
+      applies_to: "all inventory rows"
+      requirement: "Representative workload/task/need and season; sample size, actual group/digital convention, native stock/asset/power/supplier R and goods/functional allocation evidence. Retain preparation/failed/open/follow-up scope, uncertainty, missing identity/fates and life/capacity scenarios. Protect participant privacy. Employment outcomes may be separately measured but neither select the denominator nor give default credit."
+      evidence: "ghg-product-2011"
+validation_rules:
+  - rule_id: validate_applicability
+    applies_to: "reference_service"
+    rule: "Require actual disability vocational-rehabilitation with predominant social assistance; review education 92,93412,931/93193,851,932/933 and workshop goods by actual function. Document mixed-function decision andF need/tasks/quality/duration/role/channel."
+    source_ids:
+      - unsd-cpc3-2025
+  - rule_id: validate_pipeline
+    applies_to: "all inventory rows"
+    rule: "Positive actualN_F and delivered endpoints; incomplete/preparation not completed. Raw/attributed/per F and one full-beneficiary physical partition, actual positive matched supplier R, one normalization and exclusive joint/service-allocated routes. Stock/physical goods/waste and whole-life shares reconcile; no copied device provenance or duplicate source/module/asset/stages. Negative/unexplained or missing applicable evidence remains unresolved, not clipped 0 or absence. For stock-dependent workshop require complete linked closed batch W_B, opening/closing WIP/finished stock closure, actual past supply/processing and prior attribution history; physical closure alone is not burden/function linkage. Actual earlier rehab fulfilment resources assigned once, not all WIP mechanically subtracted or single-window net withdrawal/N_F. Complete batch all-beneficiary one functional allocation, matching cohort K unique N_F_K and open batch responsibility must reconcile."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_identity_outcome
+    applies_to: "all inventory rows"
+    rule: "Verify every atomic flow/type/official localized name/property-unit chain before UUID-bound handoff. Candidate reference unresolved explicitly; count support not product identity. Machine pass does not approve methodology, employment efficacy/equivalence or goods substitution. No successful-employment, benefit-saving or reduced-support denominator/credit."
+    source_ids:
+      - ghg-product-2011
+published_dataset_profile:
+  dataset_role: "Attributional disability vocational-rehabilitation support encounter inventory for one homogeneous F"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Actual matched social-assistance vocational function/need/task extent/quality/duration/channel after applicability, model-route and identity review"
+  excluded_use: "Universal training/diagnosis footprint; fixed class hour/group/programme; successful-job substitution; academic/clinical/placement equivalence; allocated-service plus goods credit"
+  required_metadata: "AllF qualifiers; predominance/neighbor rationale; W/N_F and delivered/failed/preparation/follow-up records; group/remote convention; model_route/goods physical and burden ledgers; native R/stages, stock/assets/power/travel/digital/fates"
+  required_quality_disclosure: "Actual need/qualification/access/quality/duration; sampling/case mix; failed/open/follow-up responsibilities; unknown identities/measurements/fates; whole-life/physical-driver/supplier/scenario uncertainty"
+  update_trigger: "Function/predominance/eligibility, actual task/extent/quality/duration/channel, group/endpoint/follow-up, goods/model_route, supplier/native R/stages, materials/assets/power or waste changes"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), original PDF pages 511 (93411/93412), 510 (parent 934/residential), 508 (93193), 445–446 (851), 498/505 (education). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Whole category requires predominant social assistance and excludes education-predominant function; actual neighboring function distinctions"
+  - id: "ilo-workplace-disability-2002"
+    type: "official_guidance"
+    reference: "ILO Managing disability in the workplace: ILO code of practice (2002), original PDF 12–15 objective/definitions and 40–47 job retention/assessment/rehabilitation/adjustments/confidentiality, PDFium text. https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_emp/documents/publication/wcms_103324.pdf"
+    used_for: "Broader workplace individual-needs, collaboration, actual assessment/adjustment context, notCPC definition or universal need for equipment adjustment. No legal requirement, course/group/employment/resource factor adopted"
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "GeneralGHG service unit/boundary/physical coproduct allocation only; encounter, task, inventory/lifetime/nativeR and model-route equations are PCR-authored LCA operations"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:bf61c39fcbd44a04507bf42820e10becd2e1e940d59469e0bab5e030990aa286"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7609"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7609
+          line: 59
+          column: 1
+        end:
+          offset: 11204
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Recorded disability-related eligibility/need and actual social-assistance-predominant vocational function, selected finiteF and responsible provider |\n| starting_condition_role | Defines service entry, not permission to omit actual assessment/preparation/upstream or existing assets |\n| product_classification_scope | CPC 3.0 93411 |\n| recursive_input_rule | Exact actual function/material/native unit/quality/capacity and stage matching at every supplier, retain upstream inventory and remove same-stage own/module overlaps |\n| upstream_dataset_requirement | Actual task material, device/premises, utility, accessible digital, travel and treatment module with finite positive native R and lifecycle/covered-stage evidence |\n| disclosure | Predominance and neighbors; actual needs/tasks/quality/duration/channel; failed/preparation/follow-up responsibility; recipient/group endpoint; full-user/goods split/model_route; stock/life history; native R/stages; identities/fates/uncertainty |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| sb_function | delivery | Include actual eligibility/need assessment, planning and preparation, delivered vocational support/practice/adaptation and necessary hygiene, documentation, provider travel, remote support, actual assets and material fates, plus explicitly bounded work/placement follow-up. These are actual task candidates, not a mandatory sequence. Distinct academic/training, clinical treatment, pure employment agency, accommodation and goods functions stay separate; shared site/staff does not settle category. | `unsd-cpc3-2025`; `ilo-workplace-disability-2002` |\n| sb_failed_followup | all inventory rows | Preparation, accessible-format conversion, incomplete/failed visits/connections, standby and cancelled delivery retain actual resources with documented responsibleF or explicit capacity/failure account. They do not create delivered encounters. Define follow-up contacts/workplace liaison and stop/transfer limits, open work across W and recipient/provider keys; do not add all future employment/employer production or omit unsuccessful work. N_F=0 yields no encounter intensity, never zero burden. | `ghg-product-2011` |\n| sb_products_assets | all inventory rows | Actual useful workshop goods and sales have independent functionality, full physical production/stock/waste ledger and one explicit functional allocation. Service-allocated and joint multi-output source routes are exclusive, no sale revenue or avoided-product shortcut. Personal/employer/family-owned or loaned aids, adaptation assets and tools are traced across actual users and lifetime; permanence at a workplace does not mean a new asset charged wholly to one encounter. | `ghg-product-2011` |\n| sb_atomic_gaps | all inventory rows | Cards are minimum conditional physical examples, not required sewing, computer training, care recipe or exhaustive resource list. Add each actual other task material/product, assistive/adaptation asset, package, food/formulation, purchased clinical/education/employment module, utility/fuel/refrigerant, waste and elementary substance separately with exact scope. Only evidenced physical absence permits not_applicable; missing applicable identity, quantity, supplier R, life, quality or fate is a gap, never 0. Actual cooling/combustion/other digital service requires its own native balance/conversion and overlap evidence, no invented emission/resource/lifetime factor. | `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 8
+              column: 1
+            end:
+              offset: 287
+              line: 8
+              column: 67
+          text: "# Vocational rehabilitation services for persons with disabilities"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7609
+              line: 59
+              column: 1
+            end:
+              offset: 7630
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27577"
+      family: "allocation"
+      span:
+        start:
+          offset: 27577
+          line: 474
+          column: 1
+        end:
+          offset: 28945
+          line: 481
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_function_physical | all inventory rows | Subdivide direct task/material/device/support functions first. One residual all-beneficiary physical partition covers actual rehabF, goods, other services/users and assigned standby/failure, with matched driver and period; shares sum 1. Keep physical stock/output/mass ledgers before burden allocation. Neither equal participant share nor sales allocation is automatic. Already attributed native quantities and already allocated supplier vectors get no second share. | `ghg-product-2011` |\n| alloc_route_overlap | all inventory rows | Choose one export: joint-source process with actual separate service/goods outputs and total burdens pending its explicit allocation, OR service-only allocated inventory linked to separate goods production. Do not include a second positive goods-output/avoided-product credit in service-allocated export. Complete supplier stages versus split foreground, native asset service versus expanded life, external travel/digital versus same own stages exclusive. Economic fallback only after documented physical-driver failure and sensitivity. No employment/earnings/benefit/avoided-healthcare credit or equal-quality assumption from reduced assistance. | `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 8
+              column: 1
+            end:
+              offset: 287
+              line: 8
+              column: 67
+          text: "# Vocational rehabilitation services for persons with disabilities"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27577
+              line: 474
+              column: 1
+            end:
+              offset: 27617
+              line: 474
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_70166"
+      family: "validation"
+      span:
+        start:
+          offset: 70166
+          line: 542
+          column: 1
+        end:
+          offset: 72054
+          line: 550
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_applicability | reference_service | Require actual disability vocational-rehabilitation with predominant social assistance; review education 92,93412,931/93193,851,932/933 and workshop goods by actual function. Document mixed-function decision andF need/tasks/quality/duration/role/channel. | `unsd-cpc3-2025` |\n| validate_pipeline | all inventory rows | Positive actualN_F and delivered endpoints; incomplete/preparation not completed. Raw/attributed/per F and one full-beneficiary physical partition, actual positive matched supplier R, one normalization and exclusive joint/service-allocated routes. Stock/physical goods/waste and whole-life shares reconcile; no copied device provenance or duplicate source/module/asset/stages. Negative/unexplained or missing applicable evidence remains unresolved, not clipped 0 or absence. For stock-dependent workshop require complete linked closed batch W_B, opening/closing WIP/finished stock closure, actual past supply/processing and prior attribution history; physical closure alone is not burden/function linkage. Actual earlier rehab fulfilment resources assigned once, not all WIP mechanically subtracted or single-window net withdrawal/N_F. Complete batch all-beneficiary one functional allocation, matching cohort K unique N_F_K and open batch responsibility must reconcile. | `ghg-product-2011` |\n| validate_identity_outcome | all inventory rows | Verify every atomic flow/type/official localized name/property-unit chain before UUID-bound handoff. Candidate reference unresolved explicitly; count support not product identity. Machine pass does not approve methodology, employment efficacy/equivalence or goods substitution. No successful-employment, benefit-saving or reduced-support denominator/credit. | `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 8
+              column: 1
+            end:
+              offset: 287
+              line: 8
+              column: 67
+          text: "# Vocational rehabilitation services for persons with disabilities"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 70166
+              line: 542
+              column: 1
+            end:
+              offset: 70188
+              line: 542
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_function"
+      identity_kind: "explicit"
+      unit_id: "normative_7609"
+      source_span:
+        start:
+          offset: 8781
+          line: 74
+          column: 1
+        end:
+          offset: 9360
+          line: 74
+          column: 580
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_failed_followup"
+      identity_kind: "explicit"
+      unit_id: "normative_7609"
+      source_span:
+        start:
+          offset: 9361
+          line: 75
+          column: 1
+        end:
+          offset: 9925
+          line: 75
+          column: 565
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_products_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_7609"
+      source_span:
+        start:
+          offset: 9926
+          line: 76
+          column: 1
+        end:
+          offset: 10467
+          line: 76
+          column: 542
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_atomic_gaps"
+      identity_kind: "explicit"
+      unit_id: "normative_7609"
+      source_span:
+        start:
+          offset: 10468
+          line: 77
+          column: 1
+        end:
+          offset: 11202
+          line: 77
+          column: 735
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_function_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_27577"
+      source_span:
+        start:
+          offset: 27690
+          line: 478
+          column: 1
+        end:
+          offset: 28228
+          line: 478
+          column: 539
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_route_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_27577"
+      source_span:
+        start:
+          offset: 28229
+          line: 479
+          column: 1
+        end:
+          offset: 28943
+          line: 479
+          column: 715
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_applicability"
+      identity_kind: "explicit"
+      unit_id: "normative_70166"
+      source_span:
+        start:
+          offset: 70261
+          line: 546
+          column: 1
+        end:
+          offset: 70583
+          line: 546
+          column: 323
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_pipeline"
+      identity_kind: "explicit"
+      unit_id: "normative_70166"
+      source_span:
+        start:
+          offset: 70584
+          line: 547
+          column: 1
+        end:
+          offset: 71620
+          line: 547
+          column: 1037
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_identity_outcome"
+      identity_kind: "explicit"
+      unit_id: "normative_70166"
+      source_span:
+        start:
+          offset: 71621
+          line: 548
+          column: 1
+        end:
+          offset: 72052
+          line: 548
+          column: 432
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7609"
+      source_span:
+        start:
+          offset: 7609
+          line: 59
+          column: 1
+        end:
+          offset: 7630
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7609"
+      source_span:
+        start:
+          offset: 7658
+          line: 63
+          column: 1
+        end:
+          offset: 8708
+          line: 70
+          column: 262
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27577"
+      source_span:
+        start:
+          offset: 27577
+          line: 474
+          column: 1
+        end:
+          offset: 27617
+          line: 474
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_70166"
+      source_span:
+        start:
+          offset: 70166
+          line: 542
+          column: 1
+        end:
+          offset: 70188
+          line: 542
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:bf61c39fcbd44a04507bf42820e10becd2e1e940d59469e0bab5e030990aa286"
+  generated_content_sha256: "sha256:7327cde964aab271c42605cfc7b49c094fa3fd62333802bc3116b0f36d98f28d"

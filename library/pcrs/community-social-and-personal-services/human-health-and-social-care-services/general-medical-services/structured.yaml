@@ -1,10 +1,2036 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "93121"
-  title: "General medical services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.human-health-and-social-care-services.general-medical-services"
+  classification_refs: "CPC 3.0 five levels: 9 Community, social and personal services → 93 Human health and social care services → 931 Human health services → 9312 Medical and dental services → 93121 General medical services. Semantic exact scope; accepted mapping is separate governance."
+  covered_products: "Whole general medical function across preventive check-up, assessment/diagnosis, treatment and general follow-up, physical and mental conditions, all stated settings/channels."
+  excluded_products: "Hospital inpatients; independently delivered specialist/dental/non-doctor outputs; laboratory/imaging outputs as independent final products. A referral is not itself proof that referred care occurred."
+  representative_product: "One documented delivered general medical service event with declared clinical function, case/context and channel; no particular clinic or condition is representative of the entire category."
+  production_route: "Request and clinical triage → general medical assessment/prevention/diagnosis/treatment → actual sampling/testing or medicine supply if included → documented advice, results handling/referral and event closure; physical, digital and travel support as used."
+  market_state: "Delivered medical service; not cure, a disease-free year, an appointment booking, an app message or a prescription alone."
+functional_unit:
+  what: "Provide the declared general medical preventive/diagnostic/treatment function, including the event's specified records, results and handover responsibilities."
+  how_much: "1 delivered service-event Item(s). Q is the finite positive number of unique delivered events in one comparable function/channel/case-mix stratum."
+  how_well: "Declare doctor role, intended clinical function, presenting need/complexity, actual supplied care/outcome, channel, setting and physical/digital adjunct scope. Equal counts or minutes do not prove clinical equivalence."
+  how_long_or_cycle: "One traceable event from accepted clinical work through documented closure, including defined linked administrative/results/referral and asynchronous work. Retention and waste/asset tails have explicit assigned scope."
+  reference_flow_link: "service_output"
+system_boundary:
+  rules:
+    - rule_id: system_boundary_rule_1
+      applies_to: "foreground_system_boundary"
+      rule: "A face-to-face contact can still use digital records and laboratory logistics; a remote contact can require clinician workspace, both endpoints, networking/hosting, connected devices, medicine delivery, sampling or subsequent referral. A home/firm/school visit uses actual provider travel and portable resources. No channel establishes zero physical or digital input (un-cpc-2025; who-telemedicine-2022)."
+      source_ids: []
+    - rule_id: system_boundary_rule_2
+      applies_to: "foreground_system_boundary"
+      rule: "Core care includes actual provider-supplied/administered medicines, sampling/tests and required results/referral coordination within the declared commissioned function. A prescription or referral alone creates no assumed medicine consumption or completed specialist care. Patient-filled prescriptions and downstream specialist/inpatient treatment outside that responsibility are separately bounded extension scenarios; they are neither silently included nor assigned zero actual burdens if the chosen package includes them. Purchased complete laboratory/hosting/transport services and their own component inventories are alternative representations for the same supplied contribution."
+      source_ids: []
+    - rule_id: system_boundary_rule_3
+      applies_to: "foreground_system_boundary"
+      rule: "Required clinician travel and supplied diagnostic-sample logistics belong to the service. Declare responsibility for necessary patient/companion trips and necessary patient endpoints; report their actual attributable quantities when within the chosen service-access boundary and separately disclose an extension when outside the core provider boundary. Do not replace actual trips with assumed avoided journeys, or assume an existing phone, shared room or household connection has no service-attributable manufacture, use or readiness. Unrelated residence/commuting and background household activity are outside only when the boundary and share rationale are explicit."
+      source_ids: []
+    - rule_id: b_category
+      applies_to: "whole category"
+      rule: "Preserve general physical/mental medical function and all channels; separate actual inpatient/specialized outputs by function."
+      source_ids:
+        - un-cpc-2025
+    - rule_id: b_primary
+      applies_to: "care delivery"
+      rule: "Comprehensiveness, continuity and coordination are service-context qualities; primary health care as a whole is broader than this doctor-delivered product category."
+      source_ids:
+        - who-primary-care-2026
+        - un-cpc-2025
+    - rule_id: b_digital
+      applies_to: "digital and hybrid contribution"
+      rule: "Map actual clinical workflow, scope, channels, hardware, records, sampling and referral links; telemedicine is integrated service delivery, not a zero-resource alternative."
+      source_ids:
+        - who-telemedicine-2022
+    - rule_id: b_lifecycle
+      applies_to: "all processes"
+      rule: "Use complete disjoint supply and capital boundaries, actual stock consumption and downstream treatment; missing/proxy data remains disclosed."
+      source_ids:
+        - ghg-product-2011
+        - who-waste-2024
+boundary_abstraction:
+  declared_starting_condition: "Defined request and patient baseline, provider responsibility, event/task linkage and opening material/asset stocks; prior illness is context, not a manufactured input."
+  starting_condition_role: "Entry to the supplied general medical function; no assumed cure or substitution for another channel."
+  product_classification_scope: "Complete CPC 93121 general medicine across stated settings and channels, physical and mental health."
+  recursive_input_rule: "A purchased same-category professional contribution has one disjoint task and native supplier reference; do not add a complete supplier event and duplicated own activities or count two final outputs for one delivered function."
+  upstream_dataset_requirement: "Cradle-to-delivery actual medicines/consumables, utilities, communications and transport; responsibility-assigned clinical/ICT/vehicle/building manufacture, maintenance and end-of-life; record retention and actual waste treatment, with overlap controls."
+  disclosure: "Function/channel/case mix, adjunct delivery, supplier and medicine boundaries, endpoints/travel, capital lifetime, idle/failed resources, future stocks, retention and uncertainties; missing is not zero."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "General medical service event"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "clinical function and event grouping rule"
+    - "doctor professional role"
+    - "condition/need"
+    - "complexity and risk"
+    - "clinic/outpatient/home/firm/school setting"
+    - "face-to-face/home-visit/telephone/video/asynchronous channel"
+    - "delivered/failed/cancelled status and actual outcome"
+    - "event timestamps"
+    - "included medicine/test/referral responsibilities"
+    - "supplier native references"
+    - "clinician/patient endpoint and travel responsibility"
+    - "physical/digital capital and retention tails"
+    - "geography/year and cohort"
+reference_flows:
+  []
+measurement_rules:
+  - id: event_count
+    applies_to: "service_output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use cp_event; unique delivered events in the same declared stratum, Q > 0 and finite. Minutes, messages, patients, prescriptions and tests are not automatically service events."
+  - id: native_units
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Native exchange dimension"
+      uuid: ""
+    required_unit: "native unit"
+    rule: "Collect full attributable event and support-period quantities, preserve native dimensions and divide by Q once. Supplier reference R and allocation-driver totals must be finite positive; bridge other dimensions with actual evidence."
+  - id: stocks_and_life
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Consumption and lifetime fractions"
+      uuid: ""
+    required_unit: "native unit"
+    rule: "Use consumed external batches rather than all purchases; preserve unused closing stock and internal recovery. Capital uses an evidenced positive same-driver lifetime denominator and cumulative disjoint fractions; no default reuse, device life or travel/ICT factor."
+process_map:
+  - id: p_clinical
+    name: "General medical function and actual adjuncts"
+    inclusion: "required"
+    inclusion_condition: "Each supplied event; individual clinical products/tests only if actually supplied"
+    role: "Disjoint contribution to delivered event"
+    quantitative_reference: "1 Item(s)"
+  - id: p_digital
+    name: "Clinical communication, records and endpoints"
+    inclusion: "conditional"
+    inclusion_condition: "Actual communication/records/hosting or endpoint use in any channel"
+    role: "Disjoint contribution to delivered event"
+    quantitative_reference: "1 Item(s)"
+  - id: p_support
+    name: "Clinical premises and support"
+    inclusion: "conditional"
+    inclusion_condition: "Actual facilities, utilities, hygiene, cold chain and capital responsibility"
+    role: "Disjoint contribution to delivered event"
+    quantitative_reference: "1 Item(s)"
+  - id: p_mobility
+    name: "Service travel and logistics"
+    inclusion: "conditional"
+    inclusion_condition: "Actual own or purchased visits, access and specimen logistics; conditional own combustion"
+    role: "Disjoint contribution to delivered event"
+    quantitative_reference: "1 Item(s)"
+  - id: p_waste
+    name: "Segregated downstream waste handling"
+    inclusion: "conditional"
+    inclusion_condition: "Actual service-owned waste and wastewater"
+    role: "Disjoint contribution to delivered event"
+    quantitative_reference: "1 Item(s)"
+process_inventory:
+  - id: p_clinical
+    label: "General medical function and actual adjuncts"
+    inputs:
+      product:
+        - row_id: paracetamol
+          role: "Paracetamol tablets"
+          name: "Paracetamol tablets"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual supplied/administered product only; record strength, formulation and product mass; a prescription alone is not proof of dispensing."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; Actual supplied/administered product only; record strength, formulation and product mass; a prescription alone is not proof of dispensing."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: amoxicillin
+          role: "Amoxicillin capsules"
+          name: "Amoxicillin capsules"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual supplied/administered product only; record formulation, strength, batch and discarded stock separately."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; Actual supplied/administered product only; record formulation, strength, batch and discarded stock separately."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: influenza_vaccine
+          role: "Inactivated influenza vaccine suspension"
+          name: "Inactivated influenza vaccine suspension"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only for actual preventive vaccination in the supplied service; record formulation, net filled volume, density, cold-chain scope and wastage; no default vaccine or schedule."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; Only for actual preventive vaccination in the supplied service; record formulation, net filled volume, density, cold-chain scope and wastage; no default vaccine or schedule."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: saline
+          role: "Sodium chloride irrigation solution, 0.9%"
+          name: "Sodium chloride irrigation solution, 0.9%"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When used for actual general medical treatment; separate formulation mass, dilution if any and container."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When used for actual general medical treatment; separate formulation mass, dilution if any and container."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: oxygen
+          role: "Medical oxygen"
+          name: "Medical oxygen"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When actual rescue/support use occurs before handover; record species mass or volume with pressure/temperature/density evidence; do not infer routine use."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When actual rescue/support use occurs before handover; record species mass or volume with pressure/temperature/density evidence; do not infer routine use."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: ethanol
+          role: "Ethanol hand-disinfectant solution, 70% by volume"
+          name: "Ethanol hand-disinfectant solution, 70% by volume"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only when this exact formulation is used; record actual formulation concentration, density and consumption; other disinfectants are separate exchanges."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; Only when this exact formulation is used; record actual formulation concentration, density and consumption; other disinfectants are separate exchanges."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: glove
+          role: "Single-use nitrile examination glove"
+          name: "Single-use nitrile examination glove"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When used; count individual gloves and convert using measured/supplier net mass per glove, not per pair."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When used; count individual gloves and convert using measured/supplier net mass per glove, not per pair."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: gauze
+          role: "Sterile cotton gauze swab"
+          name: "Sterile cotton gauze swab"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When used; record dry supplied swab mass apart from packaging and eventual contaminated wet waste."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When used; record dry supplied swab mass apart from packaging and eventual contaminated wet waste."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: syringe
+          role: "Single-use polypropylene syringe without needle"
+          name: "Single-use polypropylene syringe without needle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When used; record body mass separately from steel needle."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When used; record body mass separately from steel needle."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: needle
+          role: "Stainless-steel hypodermic needle"
+          name: "Stainless-steel hypodermic needle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When used; record each supplied needle mass separately."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When used; record each supplied needle mass separately."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: blood_tube
+          role: "PET blood-collection tube with EDTA additive"
+          name: "PET blood-collection tube with EDTA additive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When sampling is supplied within this event; record this complete tube product mass and supplier scope, not all laboratory consumables as one flow."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When sampling is supplied within this event; record this complete tube product mass and supplier scope, not all laboratory consumables as one flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: urine_strip
+          role: "Single-use urine reagent test strip"
+          name: "Single-use urine reagent test strip"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When point-of-care testing actually occurs; record one specific strip formulation and count-to-mass bridge."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When point-of-care testing actually occurs; record one specific strip formulation and count-to-mass bridge."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: sample_bag
+          role: "Single-use polyethylene specimen transport bag"
+          name: "Single-use polyethylene specimen transport bag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When collected samples are transported; reconcile packaging already included by laboratory/transport suppliers."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When collected samples are transported; reconcile packaging already included by laboratory/transport suppliers."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: cbc_service
+          role: "Complete blood count laboratory analysis service"
+          name: "Complete blood count laboratory analysis service"
+          flow_type: "product"
+          property_unit: "Number of analyses / Item(s)"
+          description: "When this named external test is within the supplied event scope; preserve one supplier test reference and its collection/transport/reagent/capital boundary; an independent laboratory output remains distinct."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When this named external test is within the supplied event scope; preserve one supplier test reference and its collection/transport/reagent/capital boundary; an independent laboratory output remains distinct."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: paper
+          role: "Uncoated medical-record paper"
+          name: "Uncoated medical-record paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When actually printed; measured sheets and grammage/net mass; digital delivery does not imply paper use or zero paper automatically."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When actually printed; measured sheets and grammage/net mass; digital delivery does not imply paper use or zero paper automatically."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: subcontract
+          role: "Subcontracted general medical consultation service"
+          name: "Subcontracted general medical consultation service"
+          flow_type: "product"
+          property_unit: "Number of service items / Item(s)"
+          description: "When provider-to-provider general medical contribution is purchased within event responsibility; specify task and native supplier reference without counting another complete output."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When provider-to-provider general medical contribution is purchased within event responsibility; specify task and native supplier reference without counting another complete output."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clinical
+              source_ids:
+                - ghg-product-2011
+                - who-telemedicine-2022
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: service_output
+          role: "General medical service event"
+          name: "General medical service event"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One delivered event in the stated function/channel/case-mix stratum; clinical outcome is disclosed."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_event
+              source_ids:
+                - un-cpc-2025
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_digital
+    label: "Clinical communication, records and endpoints"
+    inputs:
+      product:
+        - row_id: endpoint_electricity
+          role: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
+          description: "Only for actual verified low-voltage endpoint power; meter clinician and necessary patient endpoint use with declared responsibility; exclude supplier-contained/clinic-meter overlap."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; Only for actual verified low-voltage endpoint power; meter clinician and necessary patient endpoint use with declared responsibility; exclude supplier-contained/clinic-meter overlap."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - ghg-product-2011
+                - who-telemedicine-2022
+            ranges: []
+        - row_id: network_data
+          role: "IP data transmission service"
+          name: "IP data transmission service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "When event traffic occurs; record actual bytes and supplier GB convention, network boundary and reference; no universal energy-per-GB assumption. Report decimal GB in inventory and keep supplier-native quantities separate under calc_digital."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When event traffic occurs; record actual bytes and supplier GB convention, network boundary and reference; no universal energy-per-GB assumption."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - ghg-product-2011
+                - who-telemedicine-2022
+            ranges: []
+        - row_id: voice_call
+          role: "Voice telecommunication service"
+          name: "Voice telecommunication service"
+          flow_type: "product"
+          property_unit: "Call duration / min"
+          description: "When a telephone/audio service is supplied; record actual connected seconds and supplier scope; exclude the same audio stream if already in another connectivity service."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When a telephone/audio service is supplied; record actual connected seconds and supplier scope; exclude the same audio stream if already in another connectivity service."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - ghg-product-2011
+                - who-telemedicine-2022
+            ranges: []
+        - row_id: cloud_compute
+          role: "Virtual-server computing service"
+          name: "Virtual-server computing service"
+          flow_type: "product"
+          property_unit: "Compute service / vCPU h"
+          description: "When platform computation is used; record actual attributed vCPU-seconds and matched supplier native reference; complete hosting includes its declared energy/capital once."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When platform computation is used; record actual attributed vCPU-seconds and matched supplier native reference; complete hosting includes its declared energy/capital once."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - ghg-product-2011
+                - who-telemedicine-2022
+            ranges: []
+        - row_id: cloud_storage
+          role: "Digital medical-record storage service"
+          name: "Digital medical-record storage service"
+          flow_type: "product"
+          property_unit: "Storage service / GB month"
+          description: "When record retention is service-attributable; record stored bytes and duration, redundancy and supplier month convention; include declared retention tail. Report decimal GB in inventory and keep supplier-native quantities separate under calc_digital."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When record retention is service-attributable; record stored bytes and duration, redundancy and supplier month convention; include declared retention tail."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - ghg-product-2011
+                - who-telemedicine-2022
+            ranges: []
+        - row_id: desktop
+          role: "Desktop computer"
+          name: "Desktop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "When an own clinician endpoint is used; allocate manufacture, maintenance and end-of-life by evidenced lifetime use; exclude complete hosting/endpoint services already containing it."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When an own clinician endpoint is used; allocate manufacture, maintenance and end-of-life by evidenced lifetime use; exclude complete hosting/endpoint services already containing it."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - ghg-product-2011
+                - who-telemedicine-2022
+            ranges: []
+        - row_id: smartphone
+          role: "Smartphone"
+          name: "Smartphone"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "When an actual clinician or necessary patient endpoint uses this device; record ownership, lifetime utilization and service-attributable share, not an entire new phone per call."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When an actual clinician or necessary patient endpoint uses this device; record ownership, lifetime utilization and service-attributable share, not an entire new phone per call."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - ghg-product-2011
+                - who-telemedicine-2022
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: p_support
+    label: "Clinical premises and support"
+    inputs:
+      product:
+        - row_id: clinic_electricity
+          role: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
+          description: "Actual verified low-voltage clinic/support demand only; include attributable readiness and cold-chain power; remove endpoint and supplier-contained overlap."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; Actual verified low-voltage clinic/support demand only; include attributable readiness and cold-chain power; remove endpoint and supplier-contained overlap."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: water
+          role: "Potable mains water"
+          name: "Potable mains water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "When actual clinical, hygiene or cleaning water is supplied; reconcile metered allocation and supplier-contained water."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When actual clinical, hygiene or cleaning water is supplied; reconcile metered allocation and supplier-contained water."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: heat
+          role: "Purchased district heat"
+          name: "Purchased district heat"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "When actual purchased heat is supplied; use native delivered heat and matched supplier boundary; not also own boiler fuel for the same heat."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When actual purchased heat is supplied; use native delivered heat and matched supplier boundary; not also own boiler fuel for the same heat."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: natural_gas
+          role: "Natural gas for clinic heating"
+          name: "Natural gas for clinic heating"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "When own heating burns this fuel; record meter and matching net-calorific/moisture basis; combustion emissions separate."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When own heating burns this fuel; record meter and matching net-calorific/moisture basis; combustion emissions separate."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: couch_sheet
+          role: "Reusable cotton examination-couch sheet"
+          name: "Reusable cotton examination-couch sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When used; allocate new-sheet equivalent mass by verified lifetime use; own washing is separate."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When used; allocate new-sheet equivalent mass by verified lifetime use; own washing is separate."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: detergent
+          role: "Sodium dodecylbenzene sulfonate detergent"
+          name: "Sodium dodecylbenzene sulfonate detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only when this detergent is actually used for own cleaning/laundry; record formulation and consumption."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; Only when this detergent is actually used for own cleaning/laundry; record formulation and consumption."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: couch
+          role: "Reusable clinical examination couch"
+          name: "Reusable clinical examination couch"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "When used; allocate a fractional asset by documented complete lifetime utilization/readiness and keep a cumulative ledger."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When used; allocate a fractional asset by documented complete lifetime utilization/readiness and keep a cumulative ledger."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: bp_monitor
+          role: "Reusable manual blood-pressure monitor"
+          name: "Reusable manual blood-pressure monitor"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "When used for examination; allocate manufacture, maintenance and end-of-life by documented lifetime use."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When used for examination; allocate manufacture, maintenance and end-of-life by documented lifetime use."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: fridge
+          role: "Medical vaccine refrigerator"
+          name: "Medical vaccine refrigerator"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "When an actual preventive vaccination supply chain uses it; allocate complete asset lifetime and actual cold-chain use; electricity and refrigerant overlap checked."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When an actual preventive vaccination supply chain uses it; allocate complete asset lifetime and actual cold-chain use; electricity and refrigerant overlap checked."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: building
+          role: "General medical practice accommodation service"
+          name: "General medical practice accommodation service"
+          flow_type: "product"
+          property_unit: "Area-time / m2 year"
+          description: "When a clinic, shared outpatient room, school/firm room or provider home-office space is used; assign actual service area-time with whole-life supplier boundary; no universal room or building."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When a clinic, shared outpatient room, school/firm room or provider home-office space is used; assign actual service area-time with whole-life supplier boundary; no universal room or building."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: r134a_input
+          role: "Refrigerant R134a"
+          name: "Refrigerant R134a"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only when the actual clinic/medical cooling system uses R134a; use external-origin batch consumption, not all period purchases; internal recovery is not new supply."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; Only when the actual clinic/medical cooling system uses R134a; use external-origin batch consumption, not all period purchases; internal recovery is not new supply."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_gas
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: cardboard
+          role: "Corrugated cardboard packaging"
+          name: "Corrugated cardboard packaging"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When actual procurement is unpacked; record net material and remove upstream packaging overlap."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When actual procurement is unpacked; record net material and remove upstream packaging overlap."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: clinic_combustion_co2
+          role: "Carbon dioxide, fossil, to air"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual own clinic-heating fossil combustion only; use matching measured carbon/NCV or an evidenced applicable factor, not a default per-visit factor."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; Actual own clinic-heating fossil combustion only; use matching measured carbon/NCV or an evidenced applicable factor, not a default per-visit factor."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: r134a_air
+          role: "R134a to air"
+          name: "R134a to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only corroborated atmospheric release from the complete stored-plus-installed charge balance; negative or unexplained residual requires review, not zero or top-up default."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; Only corroborated atmospheric release from the complete stored-plus-installed charge balance; negative or unexplained residual requires review, not zero or top-up default."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_gas
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+  - id: p_mobility
+    label: "Service travel and logistics"
+    inputs:
+      product:
+        - row_id: petrol
+          role: "Petrol for provider home-visit car"
+          name: "Petrol for provider home-visit car"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When provider-controlled actual travel uses this fuel; measure consumed stock, not all receipts; do not also count a full purchased passenger-transport inventory."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When provider-controlled actual travel uses this fuel; measure consumed stock, not all receipts; do not also count a full purchased passenger-transport inventory."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: diesel
+          role: "Diesel fuel for provider vehicle"
+          name: "Diesel fuel for provider vehicle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When an actual provider or required specimen route uses diesel; allocate consumed fuel by actual route and disjoint beneficiaries."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When an actual provider or required specimen route uses diesel; allocate consumed fuel by actual route and disjoint beneficiaries."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: patient_transport
+          role: "Passenger transport by car"
+          name: "Passenger transport by car"
+          flow_type: "product"
+          property_unit: "Passenger transport / passenger km"
+          description: "When clinician or required participant travel is purchased as a complete transport service; record actual legs/occupancy and supplier responsibility; no own fuel/capital duplication."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When clinician or required participant travel is purchased as a complete transport service; record actual legs/occupancy and supplier responsibility; no own fuel/capital duplication."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: specimen_transport
+          role: "Road freight transport for diagnostic specimens"
+          name: "Road freight transport for diagnostic specimens"
+          flow_type: "product"
+          property_unit: "Freight transport / t km"
+          description: "When necessary collected specimens are shipped under this event responsibility; actual payload/legs and packaging basis; exclude lab-contained logistics."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When necessary collected specimens are shipped under this event responsibility; actual payload/legs and packaging basis; exclude lab-contained logistics."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: vehicle
+          role: "Passenger car for provider visits"
+          name: "Passenger car for provider visits"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "When an own vehicle actually supports home/firm/school visits; allocate complete manufacture/maintenance/end-of-life by evidenced lifetime driver; purchased complete travel is an alternative boundary."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When an own vehicle actually supports home/firm/school visits; allocate complete manufacture/maintenance/end-of-life by evidenced lifetime driver; purchased complete travel is an alternative boundary."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: travel_combustion_co2
+          role: "Carbon dioxide, fossil, to air"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual provider-vehicle fossil combustion only; use matching measured carbon/NCV or an evidenced applicable factor, not a default per-visit factor."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; Actual provider-vehicle fossil combustion only; use matching measured carbon/NCV or an evidenced applicable factor, not a default per-visit factor."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+  - id: p_waste
+    label: "Segregated downstream waste handling"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: infectious_gauze
+          role: "Blood-contaminated cotton gauze waste"
+          name: "Blood-contaminated cotton gauze waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When generated; weigh this segregated infectious material separately and preserve actual treatment route."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When generated; weigh this segregated infectious material separately and preserve actual treatment route."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+                - who-waste-2024
+            ranges: []
+        - row_id: sharps
+          role: "Used stainless-steel hypodermic needle waste"
+          name: "Used stainless-steel hypodermic needle waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When generated; segregated sharps mass excluding separately recorded container tare."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When generated; segregated sharps mass excluding separately recorded container tare."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+                - who-waste-2024
+            ranges: []
+        - row_id: tube_waste
+          role: "Used blood-contaminated PET collection tube waste"
+          name: "Used blood-contaminated PET collection tube waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When locally discarded; distinguish material/container and retained sample; exclude laboratory supplier treatment already included."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; When locally discarded; distinguish material/container and retained sample; exclude laboratory supplier treatment already included."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+                - who-waste-2024
+            ranges: []
+        - row_id: amoxicillin_waste
+          role: "Unused amoxicillin pharmaceutical waste"
+          name: "Unused amoxicillin pharmaceutical waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual discarded formulation only; distinguish active ingredient and container and do not add its manufacture again."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; Actual discarded formulation only; distinguish active ingredient and container and do not add its manufacture again."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+                - who-waste-2024
+            ranges: []
+        - row_id: cardboard_waste
+          role: "Discarded corrugated cardboard"
+          name: "Discarded corrugated cardboard"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual separate recycling/disposal route; no automatic avoided-product credit."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; Actual separate recycling/disposal route; no automatic avoided-product credit."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+                - who-waste-2024
+            ranges: []
+        - row_id: wastewater
+          role: "Medical-practice wastewater to treatment"
+          name: "Medical-practice wastewater to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Actual wastewater crossing to treatment with quality and volume records; treated direct discharges need separate elementary pollutant rows."
+          amount:
+            expression: "Actual disjoint native quantity for full declared events/support period / Q; Actual wastewater crossing to treatment with quality and volume records; treated direct discharges need separate elementary pollutant rows."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-2011
+                - who-waste-2024
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_rule_1
+    applies_to: "foreground_burden_allocation"
+    rule: "Directly assign event-specific supplied products, tests, digital transactions and actual visit legs. Subdivide clinical rooms, endpoints and support meters where possible. A complete shared pool B is one native exchange quantity in one stated unit; A_j = B × w_j / W with finite nonnegative w_j and finite W = sum(w_j) > 0. All beneficiary shares, including other services, failed/cancelled work, standby and losses, reconcile to the complete pool. Validate a physical relation for each driver: measured load/time for power, actual network traffic or validated platform workload for communications, room area-time for premises, measured use for consumables and actual disjoint legs/load for travel. A visit count or provider revenue is not automatically a physical driver (ghg-product-2011)."
+    source_ids: []
+  - rule_id: allocation_rule_2
+    applies_to: "foreground_burden_allocation"
+    rule: "Capital and reusable items use the same-unit evidenced lifetime driver and cumulative fractions, not one new device or vehicle per contact. Shared physician/patient endpoints and hybrid service components are assigned once. Readiness, rework and actual failed attempts retain a responsible beneficiary. Economic allocation is a disclosed sensitivity only when a defensible physical relation cannot be established. Do not award avoided travel/clinical-service credits without a separately evidenced equivalent counterfactual."
+    source_ids: []
+  - rule_id: a_pool
+    applies_to: "all shared pools"
+    rule: "Prefer direct assignment/subdivision, then demonstrated physical drivers with positive complete denominators and all-recipient conservation."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_channels
+    applies_to: "hybrid contributions"
+    rule: "A clinical function and its digital/physical adjuncts form one declared output; do not double count supplier scopes or presume cross-channel clinical equivalence."
+    source_ids:
+      - un-cpc-2025
+      - who-telemedicine-2022
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_event
+      process_id: "p_clinical"
+      flow_role: "delivered function and stratum"
+      record_type: "clinical event ledger"
+      raw_fields: "pseudonymous event/task IDs; doctor role; intended function; need/complexity; setting/channel; start/closure; supplied care/outcome; retries/cancellations; task/result/referral joins; cohort"
+      collection_method: "Reconcile appointment, medical record, call/message, dispensing, testing and handover logs against predefined event grouping; count delivered functions once"
+      unit: "Item(s)"
+      frequency: "each event"
+      temporal_coverage: "full connected event and assigned tails"
+      site_scope: "all declared sites/channels and comparable strata"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "deduplication; grouping; function/channel mix; outcome and failed-work ledger"
+    - protocol_id: cp_clinical
+      process_id: "p_clinical"
+      flow_role: "individual clinical input"
+      record_type: "material and clinical records"
+      raw_fields: "event; product/lot/formulation/strength; opening/closing unused batch stock; receipts/transfers/returns; administered/dispensed/discarded quantities; counts; net mass or gross/tare; actual volume; density/temperature; concentration mass/volume basis; supplier native R and scope; fulfilled test/medicine proof  oxygen volume unit, T_K, absolute P_abs, phase, moisture, composition and same-condition density evidence;"
+      collection_method: "Reconcile dispensing/stock and actual event records; derive formulation kg from measured net mass or evidenced count/volume bridge; independent suppliers retain actual native test references"
+      unit: "native unit"
+      frequency: "each supply/test and stock period"
+      temporal_coverage: "full event and matched consumption period"
+      site_scope: "actual clinical/material/test responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "batch closure; no purchase/dispensing inference from prescription; no test-scope overlap"
+    - protocol_id: cp_digital
+      process_id: "p_digital"
+      flow_role: "connectivity, compute, storage and endpoints"
+      record_type: "session/meter/supplier/asset records"
+      raw_fields: "event/session IDs; provider/patient endpoint; connected seconds; actual bytes; GB convention; vCPU-seconds; stored bytes×time; retention/redun­dancy; supplier month seconds/R/native scope; measured AC supply W/seconds or Wh and measurement point; DC/battery readings tagged separately; matched recharge, charging losses and charge-stock changes if used; device ID, lifetime driver, readiness, stock/retirement and cumulative share. Original byte log, decimal GB and separate supplier-native units, byte factors and time basis."
+      collection_method: "Join actual clinical workflow to network/hosting logs and endpoint measurements; reconcile native supplier boundaries and disjoint own assets/power; protect patient identifiers"
+      unit: "native unit"
+      frequency: "each session; meter interval; retention period"
+      temporal_coverage: "full event plus actual assigned retention/readiness"
+      site_scope: "declared provider/patient endpoints, networks and hosting"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "no universal network intensity; duplicate audio/data/hosting checks; finite native R and lifetime"
+    - protocol_id: cp_support
+      process_id: "p_support"
+      flow_role: "utilities, reusable items and premises"
+      record_type: "meter, supplier and lifetime ledger"
+      raw_fields: "zone area/m2; start/end seconds and supplier-year convention; kWh/heat/fuel native units; stock consumption; sheet ID/dry kg/cohort and lifetime cycles; couch/BP/fridge ID and same-unit use/readiness/lifetime; manufacture/maintenance/end-of-life scope; cumulative/remaining shares; supplier R and full-life service denominator; fuel carbon/NCV or applicable factor/capture evidence; fuel grade and period, meter location, stock changes, burner or engine input, pre-combustion losses by species and destination, supporting readings and conversions"
+      collection_method: "Submeter and reconcile responsibility; derive each dimensioned row and native supplier scaling; preserve whole-life conservation and unused stock"
+      unit: "native unit"
+      frequency: "meter/stock period and each asset event"
+      temporal_coverage: "actual event/support period and lifecycle tails"
+      site_scope: "all actual premises/support recipients"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "positive lifetime/R; pool closure; annual and lifetime reconciliation; no supplier utility overlap"
+    - protocol_id: cp_transport
+      process_id: "p_mobility"
+      flow_role: "visit/access/specimen transport and combustion"
+      record_type: "trip, fuel, supplier and vehicle records"
+      raw_fields: "event/route/leg IDs; actual km; purpose and passengers; payload kg; shared recipients; fuel opening/receipts/closing/unused returns/transfers; volume/density; vehicle ID/lifetime same-unit driver/readiness; purchased-service native R/scope; fossil carbon/NCV/oxidation or applicable factor and capture proof; fuel grade and period, meter location, stock changes, burner or engine input, pre-combustion losses by species and destination, supporting readings and conversions"
+      collection_method: "Reconcile actual legs/odometer, consumption and recipient allocation; purchased complete transport excludes own fuel/vehicle burdens for the same leg; preserve physical and supplier dimensions"
+      unit: "kg; km; passenger km; t km; Item(s)"
+      frequency: "each route and stock/asset period"
+      temporal_coverage: "actual supplied event/logistics and assigned vehicle life"
+      site_scope: "provider-controlled and declared access/logistics responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "no assumed avoided trips; shared-leg closure; native R; fuel and capital not double counted"
+    - protocol_id: cp_gas
+      process_id: "p_support"
+      flow_role: "specific cooling refrigerant"
+      record_type: "batch and storage/installed-system balance"
+      raw_fields: "species/system/period; S_open/S_close storage kg incl recovered gas; C_open/C_close installed charge kg; P_new free-gas purchases; T_in other inflows/equipment charge; disjoint O_return/O_export/O_other; verified D_inside destruction; internal top-up/recovery; external batch ID/B_ext_open/B_ext_close unused stock/U_return/U_transfer_out; current withdrawals/losses; beneficiaries; initial-charge supplier overlap"
+      collection_method: "Close storage plus installed charge and separate unused external-origin batch consumption; internal recovery is not new purchase; negative/unexplained residual needs review, never zero-clamping"
+      unit: "kg"
+      frequency: "each refill/recovery/installation and period"
+      temporal_coverage: "same system/period and actual service beneficiaries"
+      site_scope: "actual R134a systems only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "complete disjoint boundary terms; no top-up leakage default; unused stock retained"
+    - protocol_id: cp_waste
+      process_id: "p_waste"
+      flow_role: "each segregated stream"
+      record_type: "weighing and treatment records"
+      raw_fields: "event/zone; material/hazard; gross/tare/net kg or m3; sample retention; transfer/date/destination; actual treatment native R; supplier overlap; wastewater quality"
+      collection_method: "Weigh segregated streams, reconcile actual consignments/treatment receipts and supplier-contained disposal; separate direct discharges by pollutant"
+      unit: "kg; m3"
+      frequency: "each collection/discharge"
+      temporal_coverage: "same events including actual waste tail"
+      site_scope: "all actual waste routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "hazard/route proof; no generic waste percentages; no treatment duplication"
+  calculation_rules:
+    - id: calc_normalize
+      applies_to: "all inventory rows"
+      rule: "A = direct complete-event quantity + disjoint allocated support in the same native dimension; I = A / Q; Q is finite positive. Divide once; fixed service_output remains 1 Item(s). Keep failed/readiness resources in the assigned pool."
+      inputs:
+        - A
+        - Q
+        - cp_event
+      output: "native quantity per reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_pool
+      applies_to: "all shared contributions"
+      rule: "A_j = B × w_j / W; W = sum(w_j) > 0 and finite; B is one complete native exchange in one stated unit, all w_j finite nonnegative, sum(A_j) = B. Include every beneficiary and validate physical relation."
+      inputs:
+        - B
+        - w_j
+        - W
+        - cp_support
+        - cp_digital
+        - cp_transport
+      output: "disjoint native quantity"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_formulation
+      applies_to: "paracetamol; amoxicillin; influenza_vaccine; saline; ethanol; glove; gauze; syringe; needle; blood_tube; urine_strip; sample_bag; paper"
+      rule: "For a liquid, m_form_kg = V_L × rho_kg_per_L, or V_L = n × v_container_L. For a dry counted product, m_form_kg = n × m_unit_kg; alternatively weigh gross minus tare. Use actual formulation/lot density, fill volume or unit mass with explicit unit conversion and supplier evidence; n and V_L are finite nonnegative and density/unit mass are finite positive. If converting active ingredient, m_active_kg = c × m_form_kg with documented mass fraction 0 <= c <= 1; the inverse m_form_kg = m_active_kg / c requires c > 0 and the same formulation. Volume concentration requires its stated dimensional bridge, not an assumed mass fraction. Exclude container/packaging mass. At the same provider stock boundary, m_consumed = stock_open + receipts_including_transfers_in - stock_close - returns_and_transfers_out; external receipt/dispatch categories are disjoint. It includes administered and discarded formulation: reconcile these components and do not add waste again. Reconstruct from administered plus discarded records only as an alternative complete route, not an added input. All stock/transfer terms use the same formulation kg. Divide the resulting attributable kg by Q once."
+      inputs:
+        - cp_clinical
+        - n
+        - V_L
+        - rho_kg_per_L
+        - v_container_L
+        - m_unit_kg
+        - c
+      output: "formulation/product kg per reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_energy
+      applies_to: "clinic_electricity; endpoint_electricity"
+      rule: "E_MJ = E_kWh × 3.6 for the verified electricity identity. E_kWh is a finite nonnegative metered native quantity; retain meter period and supply scope. Allocate energy in MJ using one complete physical-driver pool, then divide by Q once. This is a unit conversion, not a supply emission factor."
+      inputs:
+        - cp_support
+        - cp_digital
+        - E_kWh
+      output: "MJ per reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_gas_volume
+      applies_to: "oxygen"
+      rule: "m_species_kg = V_m3 × rho_kg_per_m3(T_K, P_abs, composition), with gas density established for the same actual or declared reference temperature, absolute pressure, phase, moisture and composition. If density is for a mixture, multiply mixture mass by its evidenced species mass fraction. Record volume-unit conversion, density source and meter reference conditions; T_K, P_abs and density are finite positive, volume and fractions finite nonnegative, and fractions reconcile to the whole mixture. Do not apply a standard-volume density to uncorrected actual volume or liquid-formulation density to a gas volume. Assign and divide kg by Q once."
+      inputs:
+        - cp_clinical
+        - volume
+        - temperature
+        - "absolute pressure"
+        - composition
+        - density
+      output: "species kg per reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_linen
+      applies_to: "couch_sheet"
+      rule: "For each identified sheet, f_linen = n_cohort_uses / n_lifetime_uses; attributable new-sheet equivalent mass a_linen_kg = dry_sheet_mass_kg × f_linen. Use the same use/cycle definition in both counts, evidenced lifetime and a cumulative asset ledger. n_lifetime_uses and dry_sheet_mass_kg are finite positive; cohort uses are finite nonnegative. Sum across sheets, apply supplier scaling in the same kg dimension, then divide by Q once. Manufacture and any supplier-contained repair/end-of-life follow this fraction; own washing stays separate. Early retirement, replacement and unused/wasted stock require reconciled lifetime/stock allocation, not an invented reuse count or zero denominator."
+      inputs:
+        - cp_support
+        - "sheet ID"
+        - dry_sheet_mass_kg
+        - n_cohort_uses
+        - n_lifetime_uses
+      output: "kg of new-sheet equivalent per reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_assets
+      applies_to: "couch; bp_monitor; fridge; desktop; smartphone; vehicle"
+      rule: "For each physical asset a, f_a = u_a_cohort / u_a_lifetime; a_asset_items = f_a × 1 Item(s). Both u terms use the same documented physical driver and unit, such as validated occupied/use plus attributable readiness hours for a couch, monitor, cold-chain or digital asset, or a single documented lifetime time/distance driver for a vehicle. u_a_lifetime is finite positive and u_a_cohort finite nonnegative. For each asset, scale its matched supplier inventory vector by a_asset_items / R_items. Pool item quantities only for assets with identical supplier inventory, reference and covered stages. Sum the scaled inventory vectors, then divide the cohort total by Q once. Manufacture, maintenance and end-of-life already in that supplier inventory are not added again. Preserve asset identity, in-service/retirement dates, actual uses, beneficiary shares, lifetime basis and remaining allocation ledger."
+      inputs:
+        - cp_support
+        - cp_digital
+        - cp_transport
+        - "asset ID"
+        - u_a_cohort
+        - u_a_lifetime
+        - "supplier R"
+      output: "fractional asset Item(s) per reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_building
+      applies_to: "building"
+      rule: "A_service_m2year = sum(area_m2 × elapsed_seconds / seconds_per_supplier_year) for disjoint declared clinical/support zones and periods including attributable readiness. Area and elapsed duration are finite nonnegative; seconds_per_supplier_year is a finite positive supplier-declared time convention. Supplier reference R_m2year must be finite positive in the same area-time dimension and cover declared building manufacture, maintenance and end-of-life amortized over an evidenced whole-life service denominator. Scaling = A_service_m2year / R_m2year; then normalize the service quantity by Q once. Do not charge the full building manufacture in every year. A supplier referenced to one building, one year or another dimension requires a separately evidenced area/lifetime bridge before use. Record and remove supplier-contained utilities already metered elsewhere."
+      inputs:
+        - cp_support
+        - "zone area"
+        - timestamps
+        - seconds_per_supplier_year
+        - R_m2year
+        - "whole-life area-time denominator"
+      output: "m2 year per reference flow; dimensionless supplier scaling"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_supplier
+      applies_to: "all inventory rows"
+      rule: "For each supplier dataset, multiplier = attributable_native_quantity / R_native, where numerator and reference R_native have identical declared dimensions and scope. R_native must be finite positive; native quantity finite nonnegative. Multiply the supplier inventory vector by this dimensionless multiplier and normalize by Q only once. For common pools, B is one complete measured native exchange quantity with its stated unit, never a sum of kg, MJ, item and area-time; weights partition that one B. A full-lifecycle dataset and separate manufacture/maintenance/end-of-life components are mutually exclusive for the same burden."
+      inputs:
+        - cp_clinical
+        - cp_support
+        - cp_digital
+        - cp_transport
+        - cp_waste
+        - "native quantities"
+        - R_native
+      output: "dimensionless multiplier; native exchange per reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_combustion
+      applies_to: "clinic_combustion_co2; travel_combustion_co2"
+      rule: "For clinic heating and each self-operated transport route, reconcile each fuel and period separately before allocation. On a common mass basis, consumed_kg = burned_kg + noncombustion_loss_kg. Keep the full net consumption in fuel supply burdens. Use measured burner or engine input without a second deduction, or derive burned_kg by subtracting verified disjoint pre-combustion losses from net consumption. Reconcile transfers and reusable returns in stock first. Track leaks, spills and venting once by actual species and destination, separating recovery, treatment and release. Require finite nonnegative terms. Flag missing evidence or imbalance for review without assuming zero losses or inferring combustion from an unexplained residual. For both carbon and factor routes set m_fuel_kg = burned_kg and use only the corresponding burned energy for E_fuel_MJ. Use one evidenced route per fuel. Carbon route: for a fuel measured as energy, m_fuel_kg = E_fuel_MJ / NCV_MJ_per_kg on the matching net-calorific and moisture basis; for measured burned mass use it directly. m_CO2_kg = m_fuel_kg × c_fossil_C_kg_per_kg × oxidation_fraction × (molar_mass_CO2 / molar_mass_C). Alternatively use a verified applicable EF_kgCO2_per_MJ × E_fuel_MJ or EF_kgCO2_per_kg × m_fuel_kg with matching native basis. Do not add alternative routes. Fuel amounts/factors are finite nonnegative; NCV and molar masses finite positive; fossil-carbon and oxidation fractions lie between zero and one. Retain composition/factor provenance, technology, geography/year, capture boundary and uncertainty; no default carbon fraction or factor is supplied. For the carbon route, formed CO2 minus verified captured/exported or retained CO2 gives atmospheric release; a net-release factor already including capture must not be reduced again. Capture destinations and any negative or unexplained balance require reconciliation. Keep biogenic CO2 separate and avoid upstream supplier combustion duplication. Allocate the actual own-combustion kg pool and divide by Q once."
+      inputs:
+        - cp_support
+        - cp_transport
+        - "net consumption"
+        - "pre-combustion losses and destinations"
+        - "burned mass or corresponding energy"
+        - NCV
+        - "fossil carbon"
+        - oxidation
+        - "molar masses or applicable factor"
+      output: "fossil CO2 kg per reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_r134a
+      applies_to: "r134a_input; r134a_air"
+      rule: "Use a single closed boundary and period for storage S and installed charge C, all in kg. E_R134a = S_open + C_open + P_new + T_in - S_close - C_close - O_return - O_export - O_other - D_inside. P_new is externally procured free refrigerant; T_in is other external inflow including charge arriving in equipment. External outputs O_return, O_export and O_other are mutually exclusive dispatch categories; recovery/export is counted once. D_inside is verified destruction/transformation inside this boundary only; externally destroyed exported gas remains one external output, not a second D_inside deduction. Top-up from storage into equipment and recovery from equipment to retained storage are internal transfers: neither is P_new nor an external output. New installation charge remains in C_close; recovered gas retained on site remains in S_close. Record installation, replacement and decommissioning with the same terms. All masses are finite nonnegative; missing terms, a negative residual or any unexplained residual require review, never clamp to zero or infer leakage from top-ups alone. Only a reconciled, corroborated atmospheric release is assigned once to declared beneficiaries and divided by Q. For the separate r134a_input upstream quantity, use an external-origin batch consumption bridge: B_ext_used_kg = B_ext_open_kg + P_new_kg - B_ext_close_kg - U_return_kg - U_transfer_out_kg. B_ext_open/B_ext_close are unused externally supplied batch stock available for future withdrawal, separately identified from internally recovered refrigerant. U_return and U_transfer_out are disjoint unused returns/external transfers, not amounts already subtracted in B_ext_close. Internal recovery and recharging create no new purchase and never enter P_new. Reconcile batch IDs and stock movements with the physical S+C ledger, but do not substitute this consumption bridge for that release balance. Assign only the resulting current-period externally supplied consumption, including its attributable losses, to beneficiaries of the same system and period, then divide by Q once; purchased stock still on hand belongs to future consumption, not the current delivered-event cohort. Missing, negative or unexplained batch residuals require review. If an initial-charge manufacture burden is already in an equipment/building supplier inventory, exclude that overlapping upstream burden from this input while retaining the complete physical batch and S+C quantity ledger; any separately modelled initial-charge manufacture follows the evidenced capital-life allocation once."
+      inputs:
+        - cp_gas
+        - S_open
+        - C_open
+        - P_new
+        - T_in
+        - S_close
+        - C_close
+        - "disjoint external outputs"
+        - D_inside
+        - "asset and maintenance ledger  B_ext_open_kg"
+        - P_new_kg
+        - B_ext_close_kg
+        - U_return_kg
+        - U_transfer_out_kg
+      output: "separate externally supplied consumed kg and verified atmospheric-release kg per reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_digital
+      applies_to: "endpoint_electricity; network_data; voice_call; cloud_compute; cloud_storage"
+      rule: "Endpoint E_MJ = measured_AC_supply_W × active_or_assigned_ready_seconds / 1000000, or measured_AC_supply_Wh / 1000 × 3.6; do not add both routes. This formula applies at the verified AC supply point. Device/battery DC energy is not the same exchange: require actual attributable AC recharge measurement or a separately evidenced charging-loss/stock-change bridge; an unknown bridge remains a gap, not zero or assumed loss-free charging. Voice minutes = connected_seconds / 60. Data GB = actual_bytes / 1000000000. Compute vCPU h = sum(vCPU × seconds) / 3600. Storage GB month = sum_interval[(stored_bytes_interval / 1000000000) × interval_seconds / seconds_in_applicable_supplier_month]. Split intervals at storage-volume changes and supplier billing-month boundaries. Use a fixed denominator only when the supplier defines a fixed month, including declared retention and redundancy once. All quantities are finite nonnegative; GB/month conventions and supplier R are finite positive and explicit. Match native supplier boundary before scaling, allocate only actual attributable use, then divide by Q once; no assumed W per endpoint or kWh per GB. Inventory uses decimal GB (1 GB = 1000000000 bytes). For each supplier, reconstruct the same segments from original bytes using its evidenced positive bytes per native unit (1 GiB = 1073741824 bytes) and matching time basis. Divide only native demand by the matching finite positive native reference R. Never label GiB as GB or sum both representations."
+      inputs:
+        - cp_digital
+        - "measured power/time"
+        - bytes
+        - "vCPU/time"
+        - "storage/time"
+        - "native R"
+      output: "native digital service or MJ per reference flow"
+      source_ids:
+        - ghg-product-2011
+        - who-telemedicine-2022
+    - id: calc_transport
+      applies_to: "petrol; diesel; patient_transport; specimen_transport; vehicle"
+      rule: "Fuel consumed_kg = opening_external_batch_kg + receipts_kg - closing_unused_batch_kg - disjoint unused_returns_or_transfers_kg; volume converts with same-product finite positive density. Passenger km = sum(actual_leg_km × actual attributed passengers); t km = sum(actual_leg_km × attributed payload_kg / 1000). Allocate shared legs once across all recipients using an evidenced physical driver, not assumed equal stops. Own vehicle fraction uses same-unit cohort/lifetime driver under the asset rule; a complete purchased service instead uses actual native quantity / finite positive supplier R and excludes own fuel/capital for that same leg. Record zero only for evidenced absence, never assumed travel avoidance. Normalize by Q once. Use net fuel consumption for supply only. Reconcile actual combustion separately under calc_combustion."
+      inputs:
+        - cp_transport
+        - "route/leg km"
+        - passengers
+        - payload
+        - "fuel stocks"
+        - density
+        - lifetime
+        - "supplier R"
+      output: "kg, passenger km, t km or fractional asset per reference flow"
+      source_ids:
+        - ghg-product-2011
+  data_quality_requirements:
+    - id: dq_scope
+      applies_to: "whole category"
+      requirement: "Verify actual doctor-delivered general function; retain mental/physical needs and all channels; distinguish broader PHC and specialist/inpatient output."
+      evidence: "un-cpc-2025; who-primary-care-2026; cp_event"
+    - id: dq_event
+      applies_to: "reference and cohort"
+      requirement: "Unique event grouping, delivered function, actual outcome and channel/complexity strata; cancelled/failed overhead retained; no message/minute equivalence."
+      evidence: "cp_event"
+    - id: dq_actual
+      applies_to: "all inventory rows"
+      requirement: "Occurrence or documented absence, dimensioned raw fields and consumption; add actual unlisted atomic exchanges. Missing does not establish zero."
+      evidence: "cp_clinical; cp_digital; cp_support; cp_transport; cp_gas; cp_waste"
+    - id: dq_supplier
+      applies_to: "suppliers and assets"
+      requirement: "Native R and complete boundary/lifetime evidence, disjoint capital/use/retention and clinical/transport/hosting scope; negative or unexplained stock residuals reviewed."
+      evidence: "ghg-product-2011; cp_support; cp_gas"
+    - id: dq_context
+      applies_to: "public dataset"
+      requirement: "Geography/year, clinical and channel mix, proxy differences, uncertainty and missing identities disclosed; pseudonymous linkage only, no patient identifiers; no clinical safety approval inferred."
+      evidence: "cp_event; who-telemedicine-2022"
+validation_rules:
+  - rule_id: validation_rule_1
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject normalization when Q or any applicable supplier R, density, lifetime or total driver is missing/nonfinite/nonpositive. Verify one unique service_output, complete event grouping, required qualifiers and EN/ZH denominator agreement. Check every card is one atomic exchange; retain unresolved identities explicitly. Reconcile batch consumption, all beneficiaries, whole-life capital history, actual digital native dimensions, travel legs and complete stored/installed refrigerant balance. Unused procurement belongs to future consumption; internal recovery is not new supply. Clinical products, tests and referred care require actual fulfilment/scope evidence rather than inference from a prescription or referral."
+    source_ids: []
+  - rule_id: validation_rule_2
+    applies_to: "foreground_dataset_conformance"
+    rule: "Keep prevention/check-up, assessment/diagnosis, general treatment and follow-up functions, physical/mental needs, complexity and face-to-face/home/telephone/video/asynchronous channels visible. A case-mix-weighted composition may describe the declared population only with its weights and component inventories; it does not establish equal clinical function or replace stratified reporting. No mechanical pass is clinical, scientific or methodology approval. Sources: un-cpc-2025; ghg-product-2011; who-primary-care-2026; who-telemedicine-2022; who-waste-2024."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "General medical service LCA within matched clinical function, channel, case mix and responsibility boundary."
+  allowed_use: "Native quantities and declared component/stratum inventories with compatible supplier and event definitions."
+  excluded_use: "Clinical prescribing; ranking channels/providers from unadjusted averages; assuming avoided journeys, equal outcomes or no physical/digital burden."
+  required_metadata: "All qualifiers, Q, grouping and strata; actual supplied medicine/test/referral scope; native supplier R; endpoints/travel/capital/stock/retention; geography/year."
+  required_quality_disclosure: "Unverified identities, missing/proxy quantities, data uncertainty, failed/idle burdens, clinical/channel composition and incomplete supplier scope."
+  update_trigger: "Changed function/channel mix, clinical delivery, digital/travel/supplier boundary, capital lifetime, stock/retention, waste route or verified source."
+data_sources:
+  - id: "un-cpc-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, PDF pp. 506–508, especially 507; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Whole classification function and settings/adjacent boundaries; not clinical quantities or LCA factors."
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), chapters 6–9, printed pp. 28–29, 36, 42, 62–63; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General function, lifecycle, data and physical allocation principles. Specific inventory candidates, stock/dimension/lifetime equations are declared foreground protocols, not empirical hospital/general-practice defaults."
+  - id: "who-primary-care-2026"
+    type: "official_guidance"
+    reference: "WHO, Primary care: Integrated primary care for UHC, core functions and relation to PHC, official web original snapshot 9 December 2026; https://www.who.int/teams/integrated-health-services/clinical-services-and-systems/primary-care"
+    used_for: "Service context of comprehensiveness, continuity and coordination only; primary care/PHC is broader than CPC 93121 and does not establish a candidate drug/test identity or dose."
+  - id: "who-telemedicine-2022"
+    type: "official_guidance"
+    reference: "WHO, Consolidated telemedicine implementation guide (2022), ISBN 9789240059184, printed pp. 2–4, 7, 11–12, 19 (PDF 10–12, 15, 19–20, 27); https://www.who.int/publications/i/item/9789240059184"
+    used_for: "Actual channels, integration, scope/workflow, equipment, sampling and referral links; not ICT intensity, remote/onsite equivalence or avoided-travel evidence."
+  - id: "who-waste-2024"
+    type: "official_guidance"
+    reference: "WHO, Health-care waste, 24 October 2024, Types of waste and Environmental and climate impact; https://www.who.int/news-room/fact-sheets/detail/health-care-waste"
+    used_for: "Hazard segregation and actual treatment context; global proportions and bed-day averages are not used as primary-care defaults."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:13f020f4c8fa2c7ec6cc19c15233bab514b95001e265caad10b906beb84c6a01"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6634"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6634
+          line: 59
+          column: 1
+        end:
+          offset: 10654
+          line: 85
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Defined request and patient baseline, provider responsibility, event/task linkage and opening material/asset stocks; prior illness is context, not a manufactured input. |\n| starting_condition_role | Entry to the supplied general medical function; no assumed cure or substitution for another channel. |\n| product_classification_scope | Complete CPC 93121 general medicine across stated settings and channels, physical and mental health. |\n| recursive_input_rule | A purchased same-category professional contribution has one disjoint task and native supplier reference; do not add a complete supplier event and duplicated own activities or count two final outputs for one delivered function. |\n| upstream_dataset_requirement | Cradle-to-delivery actual medicines/consumables, utilities, communications and transport; responsibility-assigned clinical/ICT/vehicle/building manufacture, maintenance and end-of-life; record retention and actual waste treatment, with overlap controls. |\n| disclosure | Function/channel/case mix, adjunct delivery, supplier and medicine boundaries, endpoints/travel, capital lifetime, idle/failed resources, future stocks, retention and uncertainties; missing is not zero. |\n\nA face-to-face contact can still use digital records and laboratory logistics; a remote contact can require clinician workspace, both endpoints, networking/hosting, connected devices, medicine delivery, sampling or subsequent referral. A home/firm/school visit uses actual provider travel and portable resources. No channel establishes zero physical or digital input (`un-cpc-2025`; `who-telemedicine-2022`).\n\nCore care includes actual provider-supplied/administered medicines, sampling/tests and required results/referral coordination within the declared commissioned function. A prescription or referral alone creates no assumed medicine consumption or completed specialist care. Patient-filled prescriptions and downstream specialist/inpatient treatment outside that responsibility are separately bounded extension scenarios; they are neither silently included nor assigned zero actual burdens if the chosen package includes them. Purchased complete laboratory/hosting/transport services and their own component inventories are alternative representations for the same supplied contribution.\n\nRequired clinician travel and supplied diagnostic-sample logistics belong to the service. Declare responsibility for necessary patient/companion trips and necessary patient endpoints; report their actual attributable quantities when within the chosen service-access boundary and separately disclose an extension when outside the core provider boundary. Do not replace actual trips with assumed avoided journeys, or assume an existing phone, shared room or household connection has no service-attributable manufacture, use or readiness. Unrelated residence/commuting and background household activity are outside only when the boundary and share rationale are explicit.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_category | whole category | Preserve general physical/mental medical function and all channels; separate actual inpatient/specialized outputs by function. | un-cpc-2025 |\n| b_primary | care delivery | Comprehensiveness, continuity and coordination are service-context qualities; primary health care as a whole is broader than this doctor-delivered product category. | who-primary-care-2026; un-cpc-2025 |\n| b_digital | digital and hybrid contribution | Map actual clinical workflow, scope, channels, hardware, records, sampling and referral links; telemedicine is integrated service delivery, not a zero-resource alternative. | who-telemedicine-2022 |\n| b_lifecycle | all processes | Use complete disjoint supply and capital boundaries, actual stock consumption and downstream treatment; missing/proxy data remains disclosed. | ghg-product-2011; who-waste-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 250
+              line: 10
+              column: 1
+            end:
+              offset: 276
+              line: 10
+              column: 27
+          text: "# General medical services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6634
+              line: 59
+              column: 1
+            end:
+              offset: 6655
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_55220"
+      family: "allocation"
+      span:
+        start:
+          offset: 55220
+          line: 967
+          column: 1
+        end:
+          offset: 57105
+          line: 978
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\nDirectly assign event-specific supplied products, tests, digital transactions and actual visit legs. Subdivide clinical rooms, endpoints and support meters where possible. A complete shared pool B is one native exchange quantity in one stated unit; A_j = B × w_j / W with finite nonnegative w_j and finite W = sum(w_j) > 0. All beneficiary shares, including other services, failed/cancelled work, standby and losses, reconcile to the complete pool. Validate a physical relation for each driver: measured load/time for power, actual network traffic or validated platform workload for communications, room area-time for premises, measured use for consumables and actual disjoint legs/load for travel. A visit count or provider revenue is not automatically a physical driver (`ghg-product-2011`).\n\nCapital and reusable items use the same-unit evidenced lifetime driver and cumulative fractions, not one new device or vehicle per contact. Shared physician/patient endpoints and hybrid service components are assigned once. Readiness, rework and actual failed attempts retain a responsible beneficiary. Economic allocation is a disclosed sensitivity only when a defensible physical relation cannot be established. Do not award avoided travel/clinical-service credits without a separately evidenced equivalent counterfactual.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_pool | all shared pools | Prefer direct assignment/subdivision, then demonstrated physical drivers with positive complete denominators and all-recipient conservation. | ghg-product-2011 |\n| a_channels | hybrid contributions | A clinical function and its digital/physical adjuncts form one declared output; do not double count supplier scopes or presume cross-channel clinical equivalence. | un-cpc-2025; who-telemedicine-2022; ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 250
+              line: 10
+              column: 1
+            end:
+              offset: 276
+              line: 10
+              column: 27
+          text: "# General medical services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 55220
+              line: 967
+              column: 1
+            end:
+              offset: 55260
+              line: 967
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_81685"
+      family: "validation"
+      span:
+        start:
+          offset: 81685
+          line: 1022
+          column: 1
+        end:
+          offset: 83001
+          line: 1028
+          column: 1
+      markdown: "## 9. Validation Rules\n\nReject normalization when Q or any applicable supplier R, density, lifetime or total driver is missing/nonfinite/nonpositive. Verify one unique service_output, complete event grouping, required qualifiers and EN/ZH denominator agreement. Check every card is one atomic exchange; retain unresolved identities explicitly. Reconcile batch consumption, all beneficiaries, whole-life capital history, actual digital native dimensions, travel legs and complete stored/installed refrigerant balance. Unused procurement belongs to future consumption; internal recovery is not new supply. Clinical products, tests and referred care require actual fulfilment/scope evidence rather than inference from a prescription or referral.\n\nKeep prevention/check-up, assessment/diagnosis, general treatment and follow-up functions, physical/mental needs, complexity and face-to-face/home/telephone/video/asynchronous channels visible. A case-mix-weighted composition may describe the declared population only with its weights and component inventories; it does not establish equal clinical function or replace stratified reporting. No mechanical pass is clinical, scientific or methodology approval. Sources: `un-cpc-2025`; `ghg-product-2011`; `who-primary-care-2026`; `who-telemedicine-2022`; `who-waste-2024`.\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 250
+              line: 10
+              column: 1
+            end:
+              offset: 276
+              line: 10
+              column: 27
+          text: "# General medical services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 81685
+              line: 1022
+              column: 1
+            end:
+              offset: 81707
+              line: 1022
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "system_boundary_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 7949
+          line: 72
+          column: 1
+        end:
+          offset: 8357
+          line: 72
+          column: 409
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "system_boundary_rule_2"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 8359
+          line: 74
+          column: 1
+        end:
+          offset: 9043
+          line: 74
+          column: 685
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "system_boundary_rule_3"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 9045
+          line: 76
+          column: 1
+        end:
+          offset: 9713
+          line: 76
+          column: 669
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_category"
+      identity_kind: "explicit"
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 9786
+          line: 80
+          column: 1
+        end:
+          offset: 9960
+          line: 80
+          column: 175
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_primary"
+      identity_kind: "explicit"
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 9961
+          line: 81
+          column: 1
+        end:
+          offset: 10194
+          line: 81
+          column: 234
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "b_digital"
+      identity_kind: "explicit"
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 10195
+          line: 82
+          column: 1
+        end:
+          offset: 10441
+          line: 82
+          column: 247
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "b_lifecycle"
+      identity_kind: "explicit"
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 10442
+          line: 83
+          column: 1
+        end:
+          offset: 10652
+          line: 83
+          column: 211
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_55220"
+      source_span:
+        start:
+          offset: 55262
+          line: 969
+          column: 1
+        end:
+          offset: 56055
+          line: 969
+          column: 794
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_rule_2"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_55220"
+      source_span:
+        start:
+          offset: 56057
+          line: 971
+          column: 1
+        end:
+          offset: 56581
+          line: 971
+          column: 525
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_55220"
+      source_span:
+        start:
+          offset: 56654
+          line: 975
+          column: 1
+        end:
+          offset: 56845
+          line: 975
+          column: 192
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_channels"
+      identity_kind: "explicit"
+      unit_id: "normative_55220"
+      source_span:
+        start:
+          offset: 56846
+          line: 976
+          column: 1
+        end:
+          offset: 57103
+          line: 976
+          column: 258
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_81685"
+      source_span:
+        start:
+          offset: 81709
+          line: 1024
+          column: 1
+        end:
+          offset: 82427
+          line: 1024
+          column: 719
+    - pointer: "/validation_rules/1"
+      rule_id: "validation_rule_2"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_81685"
+      source_span:
+        start:
+          offset: 82429
+          line: 1026
+          column: 1
+        end:
+          offset: 82999
+          line: 1026
+          column: 571
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 6634
+          line: 59
+          column: 1
+        end:
+          offset: 6655
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 6683
+          line: 63
+          column: 1
+        end:
+          offset: 7947
+          line: 70
+          column: 220
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 7949
+          line: 72
+          column: 1
+        end:
+          offset: 8357
+          line: 72
+          column: 409
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 8359
+          line: 74
+          column: 1
+        end:
+          offset: 9043
+          line: 74
+          column: 685
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 9045
+          line: 76
+          column: 1
+        end:
+          offset: 9713
+          line: 76
+          column: 669
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 9786
+          line: 80
+          column: 1
+        end:
+          offset: 9960
+          line: 80
+          column: 175
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 9961
+          line: 81
+          column: 1
+        end:
+          offset: 10194
+          line: 81
+          column: 234
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 10195
+          line: 82
+          column: 1
+        end:
+          offset: 10441
+          line: 82
+          column: 247
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_6634"
+      source_span:
+        start:
+          offset: 10442
+          line: 83
+          column: 1
+        end:
+          offset: 10652
+          line: 83
+          column: 211
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_55220"
+      source_span:
+        start:
+          offset: 55220
+          line: 967
+          column: 1
+        end:
+          offset: 55260
+          line: 967
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_55220"
+      source_span:
+        start:
+          offset: 55262
+          line: 969
+          column: 1
+        end:
+          offset: 56055
+          line: 969
+          column: 794
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_55220"
+      source_span:
+        start:
+          offset: 56057
+          line: 971
+          column: 1
+        end:
+          offset: 56581
+          line: 971
+          column: 525
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_55220"
+      source_span:
+        start:
+          offset: 56654
+          line: 975
+          column: 1
+        end:
+          offset: 56845
+          line: 975
+          column: 192
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_55220"
+      source_span:
+        start:
+          offset: 56846
+          line: 976
+          column: 1
+        end:
+          offset: 57103
+          line: 976
+          column: 258
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_81685"
+      source_span:
+        start:
+          offset: 81685
+          line: 1022
+          column: 1
+        end:
+          offset: 81707
+          line: 1022
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:13f020f4c8fa2c7ec6cc19c15233bab514b95001e265caad10b906beb84c6a01"
+  generated_content_sha256: "sha256:153732ec5cf5acb5a5095ffdacf037985c81ec58c7f6a0ff5ef24fff14993587"

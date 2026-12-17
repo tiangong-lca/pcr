@@ -1,10 +1,1788 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "93304"
-  title: "Other social services with accommodation for adults"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.human-health-and-social-care-services.other-social-services-with-accommodation-for-adults"
+  classification_refs: "CPC 3.0 93304; exact"
+  covered_products: "Full adult round-the-clock residential social assistance including the original single-mother-home example, and other social rehabilitation retaining its with-accommodation context"
+  excluded_products: "Specific 93303 institutions, combined medical/hospital or elderly/disability care, pure/social housing alone, independent non-residential/education/employment/child-protection functions and duplicate components"
+  representative_product: "One elapsed hour of defined adult social service with accommodation, fixed eligibility/need/function/phase/extent/quality and responsibility"
+  production_route: "Verify actual function/eligibility → assessment/referral/admission → actual accommodation/social-support or rehabilitation stages → documented interval/transition/destinations"
+  market_state: "Actually delivered defined adult residential social function, not a generic bed, household, task, placement or success count"
+functional_unit:
+  what: "Deliver the declared adult social-assistance or social-rehabilitation function with its accommodation responsibility"
+  how_much: "One actual elapsed hour for one eligible adult in one matched need/function/phase/extent/quality stratum"
+  how_well: "Actual adult/family needs, agreed support/participation/availability/task scope, accommodation/quality and provider responsibility"
+  how_long_or_cycle: "Actual eligible start/end/phase changes, partial intervals/leave/transfer/reservation and transition responsibility; no standard admission/day/course"
+  reference_flow_link: "adult_hour"
+system_boundary:
+  rules:
+    - rule_id: boundary_function
+      applies_to: "foreground_system_boundary"
+      rule: "Retain both official bullets and the accommodation ancestor. Determine actual adult social-assistance/rehabilitation scope and review specific medical/disability/addiction/protection/education/non-residential/temporary-shelter neighbors; no supported-housing-label equivalence."
+      source_ids:
+        - un-cpc-2025
+    - rule_id: boundary_stages
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual assessment/referral/admission preparation, residential social support/rehabilitation, activities, interruptions/failed intake/rework, turnover and transition by responsibility. Positive output requires actual declared function/quality, not every attempted contact, retained bed or promised outcome."
+      source_ids:
+        - uk-supported-housing-2020
+        - ghg-product-2011
+    - rule_id: boundary_family
+      applies_to: "foreground_system_boundary"
+      rule: "Record adult clients, accompanying children/dependants and other household members separately. Necessary shared/child-related support may form part of the declared adult function, but independent child-care/education/medical outputs need separate scope and removal of overlapping resources. No automatic extra adult output for companions or family members."
+      source_ids:
+        - hud-service-functions-2013
+        - ghg-product-2011
+    - rule_id: boundary_resources
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual accommodation, personal/household support, food, laundry, cleaning, aids/activity resources and any actual clinical supplies by exact scope. Other specific medicines/feeding products/child supplies/devices/fuels/heat/transport/digital/emissions must be added individually when present; no universal household or maternity kit."
+      source_ids:
+        - uk-supported-housing-2020
+        - cdc-environment
+        - cdc-reprocessing
+    - rule_id: boundary_modules
+      applies_to: "foreground_system_boundary"
+      rule: "Complete purchased meals/laundry/transport/digital/support and owned expanded resources are exclusive for the same coverage; reusable assets, ownership/loans/new transfer and current physical stocks/retirements differ from allocated lifetime stages."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: boundary_destinations
+      applies_to: "foreground_system_boundary"
+      rule: "Actual food/paper/material/contamination and waste recipients are traced. Residential waste is not automatically clinical/infectious; sewer/waste transfer is not onsite release, and no avoided-care/family-separation/recovery credit is assumed."
+      source_ids:
+        - who-healthcare-waste-2024
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Eligible adult's defined social-accommodation function/need/phase/quality and actual provider/family responsibility; resident/family/pre-existing device not newly manufactured per interval"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Full 93304 adult social assistance and other social rehabilitation in its with-accommodation context; actual specific-neighbor descriptions retained"
+  recursive_input_rule: "Precisely scoped purchased support/child/clinical/education components replace covered resources once, not another complete residential/medical episode"
+  upstream_dataset_requirement: "Actual support/activity materials, food/laundry/utilities, reusable devices/linen/premises, actual cooling/transport/digital and waste treatment"
+  disclosure: "Adult eligibility/function/need/quality/phase, family and child interfaces, actual interval/capacity/failed-referral/transition responsibilities, supplier R/stages and lifetime/residuals"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Defined adult social service with accommodation"
+    uuid: ""
+  flow_property_ref:
+    uuid: "8f403f24-ce42-5081-a667-f8af0b830254"
+  unit_group_ref:
+    uuid: "6a7100d5-6bfe-5fc4-90ca-ff048fe9cf4e"
+  reference_unit: "h"
+  required_qualifiers:
+    - "actual adult eligibility/jurisdiction/period"
+    - "official function and 933/934/935/medical/housing/child/education interfaces"
+    - "adult/family needs"
+    - "social-assistance/rehabilitation goals/tasks/phase/extent/availability/quality"
+    - "accommodation/provider and family/child responsibility"
+    - "actual elapsed timestamps/partial/absence/transfer/reserved/failed-admission/transition"
+    - "eligible adult versus accompanying/dependent/other beneficiaries"
+    - "group/household resource ledgers"
+    - "travel/digital native quantities"
+    - "device ownership/architecture"
+    - "supplier R/stages"
+    - "whole-life allocation/remaining/capacity responsibility"
+reference_flows:
+  []
+measurement_rules:
+  - id: adult_time
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Time / Duration (h)"
+      uuid: "8f403f24-ce42-5081-a667-f8af0b830254"
+    required_unit: "h"
+    rule: "cp_adult verifies eligible actual delivered intervals H >0; raw output H h normalizes to 1 h without dividing literal 1 again."
+  - id: native_separation
+    applies_to: "adult_hour"
+    required_property_ref:
+      name: "Actual service duration"
+      uuid: ""
+    required_unit: "h"
+    rule: "Adult-client, accompanying-child, household, staff, task, event and bed clocks/counts differ. Sleep/declared availability can deliver actual residential function; reserved capacity/failed intake or an isolated outside task is not automatic whole output."
+  - id: native_units
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Actual dimension"
+      uuid: ""
+    required_unit: "declared row unit"
+    rule: "Match item mass/density/concentration and dry net versus wet mass; kWh-toMJ uses 3.6 once at actual AC boundary. Own device DC/battery/charging, vehicle/passenger-km, GB/clock/retention and supplier R need actual support, not adult-hour defaults."
+process_map:
+  - id: care
+    name: "Defined adult social service with accommodation"
+    inclusion: "required"
+    inclusion_condition: "Actual full function and each row condition"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: food
+    name: "Actual resident/family food preparation"
+    inclusion: "conditional"
+    inclusion_condition: "Actual diet/ingredient/feeding function"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: laundry
+    name: "Actual supplied cotton-linen laundering"
+    inclusion: "conditional"
+    inclusion_condition: "Actual complete external route, owned route replaces scope"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: assets
+    name: "Actual reusable accommodation/support assets"
+    inclusion: "conditional"
+    inclusion_condition: "Actual ownership, own architecture and life scope"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: cooling
+    name: "Actual substance-specific cooling circuit"
+    inclusion: "conditional"
+    inclusion_condition: "Actual HFC-134a only; other substances separately added"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: routes
+    name: "Actual resident/family support travel and digital work"
+    inclusion: "conditional"
+    inclusion_condition: "Actual purposes, beneficiaries, responsibility and stage scope"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: waste
+    name: "Actual specific waste handoff"
+    inclusion: "conditional"
+    inclusion_condition: "Actual material/contamination and recipient"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: care
+    label: "Defined adult social service with accommodation"
+    inputs:
+      product:
+        - row_id: electricity
+          role: "Electricity, alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value / MJ"
+          description: "Actual point-use AC for accommodation/support, food/cleaning/laundry if owned, resident/staff computing and attributable standby. Record each device own AC/DC/charging boundary where applicable and remove supplier-covered power; no voltage/provider/mix inferred."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids: []
+            ranges: []
+        - row_id: water
+          role: "Tap water for adult residential social care"
+          name: "Tap water for adult residential social care"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Actual water of this supplied quality for meals, personal hygiene, cleaning and owned utilities; additional water qualities require their own actual exchanges. Gross recirculation is not new supply."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: handrub
+          role: "Ethanol hand-disinfectant solution"
+          name: "Ethanol hand-disinfectant solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual hand-hygiene formulation and concentration; not a universal resident dose or a substitute for every surface/device cleaning agent."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: surface_disinfectant
+          role: "Sodium hypochlorite surface-disinfectant solution"
+          name: "Sodium hypochlorite surface-disinfectant solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only the actual compatible formulation used on the declared surface; record concentration, diluted versus purchased product basis and actual destination. Not every device or residence must use this substance."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: activity_paper
+          role: "Printed paper support-planning worksheet"
+          name: "Printed paper support-planning worksheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual paper/print for declared assessment, social-participation, practical/life-skill or coordination work; record copies, retention and reuse. It is not a complete education/job-training service or an assumed sheet each hour."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: glove
+          role: "Nitrile examination glove"
+          name: "Nitrile examination glove"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual nitrile glove design/size/contamination route; pairs, individual gloves and boxes are not silently interchangeable. Other PPE needs actual additions."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: adult_hour
+          role: "Defined adult social service with accommodation"
+          name: "Defined adult social service with accommodation"
+          flow_type: "product"
+          property_unit: "Time / Duration (h) / h"
+          description: "One actual elapsed hour of the declared adult residential social-assistance or accommodation-linked social-rehabilitation function for one eligible adult with matched need, phase, extent, quality and responsibility. Raw cohort output H h, normalized output 1 h. Companions, children, staff and household/bed/task counts are separate."
+          amount:
+            expression: "1 h"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_adult
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: food
+    label: "Actual resident/family food preparation"
+    inputs:
+      product:
+        - row_id: rice
+          role: "Milled rice"
+          name: "Milled rice"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual dry milled-rice ingredient for an evidenced resident menu; raw/cooked masses and cooking water differ. Other diets/ingredients/enteral feeds need their own actual rows."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food
+              source_ids: []
+            ranges: []
+        - row_id: carrot
+          role: "Fresh carrot"
+          name: "Fresh carrot"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual received fresh carrot ingredient; edible portion, preparation residues and food shared with staff/visitors are reconciled, not assumed universal menu."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food
+              source_ids: []
+            ranges: []
+        - row_id: oil
+          role: "Sunflower oil"
+          name: "Sunflower oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual specific oil only, with stock use and packaging scope. Do not substitute it for all fats/food or add ingredients already covered by a complete purchased meal."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: laundry
+    label: "Actual supplied cotton-linen laundering"
+    inputs:
+      product:
+        - row_id: laundry_service
+          role: "Cotton bed-linen laundering service"
+          name: "Cotton bed-linen laundering service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only a complete purchased laundering service for the declared cotton-bed-linen function, hygiene quality and dry-soiled inlet reference. Match actual R/stages/transport; do not add covered wash/dry utilities, chemicals or machines again. Actual onsite operation replaces this service with its specific resources."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laundry
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: assets
+    label: "Actual reusable accommodation/support assets"
+    inputs:
+      product:
+        - row_id: sheet
+          role: "Reusable cotton bedsheet"
+          name: "Reusable cotton bedsheet"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Actual cotton sheet configuration/use cycles, dry mass, repairs/loss/retirement and whole-life driver; laundry return is reuse, not new manufacture. Actual supplier R and exclusive native-service versus expanded-lifetime stages required."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+        - row_id: bed
+          role: "Residential accommodation bed"
+          name: "Residential accommodation bed"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Actual resident/household bed design, ownership and use scope. Match actual manual/electric architecture, life drivers, supplier R and covered stages; no new bed for each adult hour or battery assumed for a manual bed."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+        - row_id: computer
+          role: "Laptop computer"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only actual device/configuration for resident support planning, access/coordination, skill or participation work within the declared function. Record its own architecture, measured power/actual battery/charging if present, ownership/loan/new transfer, repair and lifetime. Not a universal digital-rehabilitation device."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+        - row_id: premises
+          role: "Adult social-service accommodation premises"
+          name: "Adult social-service accommodation premises"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Actual resident/family living space, communal/support areas and adaptations, with whole-life area-time ledger covering adult clients, accompanying children/other beneficiaries, occupied/reserved/vacant capacity and responsibility."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: cooling
+    label: "Actual substance-specific cooling circuit"
+    inputs:
+      product:
+        - row_id: hfc134a
+          role: "HFC-134a refrigerant"
+          name: "HFC-134a refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only if the real circuit uses HFC-134a. Keep the complete external-batch and stored/installed physical ledgers. Under circuit_native, uncovered initial-fill manufacture is a component of the matching asset whole-life allocation; remove stages already covered by the asset package. Actual operational replenishment/loss and physical releases use their actual period responsibilities, not lifetime-weighted physical emissions. Internal recovery/recharge is not newly manufactured supply and unused purchases remain future consumption."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_circuit
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: hfc134a_air
+          role: "HFC-134a to air"
+          name: "HFC-134a to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only reviewed actual physical HFC-134a release; unused stock, onsite recovered stock and installed charge reconciled with disjoint equipment/external transfers and actual inside destruction. Topups are not emissions."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_circuit
+              source_ids: []
+            ranges: []
+  - id: routes
+    label: "Actual resident/family support travel and digital work"
+    inputs:
+      product:
+        - row_id: car_transport
+          role: "Passenger car transport service"
+          name: "Passenger car transport service"
+          flow_type: "product"
+          property_unit: "Transport / vehicle-km"
+          description: "Only actual scoped car legs for resident/family support, accompanied activities, referral or transition within study responsibility. Retain all purposes, occupants, return/empty/detour/failed legs and private portions. Car is not a bus/rail/ambulance proxy or automatic household travel footprint."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids: []
+            ranges: []
+        - row_id: network
+          role: "IP care-data transmission service"
+          name: "IP care-data transmission service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Actual family/support/coordination data at one canonical boundary and provider byte convention/directions/retries; duplicate endpoint observations are not added."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids: []
+            ranges: []
+        - row_id: video_processing
+          role: "Videoconference media processing service"
+          name: "Videoconference media processing service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Actual hosted meeting wall-clock service with matching capacity, quality, stage coverage and R for delivered remote family/support work. Participant hours, adult-service duration and CPU time are not equivalent; complete modules replace covered network/endpoints/storage."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: waste
+    label: "Actual specific waste handoff"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: paper_waste
+          role: "Discarded paper support-planning worksheet"
+          name: "Discarded paper support-planning worksheet"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual discarded paper excluding retained/reused resident records; composition/printing/contamination and recipient evidenced. No automatic disposal of each printed copy during the service interval."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: used_glove
+          role: "Used nitrile examination glove"
+          name: "Used nitrile examination glove"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual nitrile material/contamination and recipient; other PPE streams separate and no glove mass guessed from care hours."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: rice_waste
+          role: "Discarded cooked rice"
+          name: "Discarded cooked rice"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual discarded rice with water state and recipient; not all food waste or a fraction of purchased dry rice."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: carrot_residue
+          role: "Carrot preparation residues"
+          name: "Carrot preparation residues"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual preparation residues and contamination/recipient, separate from retained edible carrot and other food fractions."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: wastewater
+          role: "Adult residential social-care wastewater for treatment"
+          name: "Adult residential social-care wastewater for treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Actual sanitary/cleaning/owned-kitchen or owned-laundry wastewater with composition/contamination and recipient. Segregated liquids and supplier-covered washing are not added again; sewer handoff is not onsite elementary release."
+          amount:
+            expression: "Produce native raw cohort totals from matched adult-interval originals; attribute only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive H."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_direct
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign adult/task-direct resources first. Only unassigned accommodation/common-area/family or group-event/kitchen/laundry/support pools use supported causal load/space-time/support drivers, covering all adults, accompanying children/dependants, staff/visitors, other strata and idle/reserved/failed/transition/residual responsibility. Direct quantities do not receive an adult-hour share again."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_household
+    applies_to: "foreground_burden_allocation"
+    rule: "Count each physical household room/meal/linen/trip total once and attribute shared quantities with actual all-beneficiary/function/necessity evidence. Accompanying children create no automatic adult output; multiple adults each have H only with their own eligible function/delivery, while shared totals remain conserved. Remove covered independent child/education components and retain private purposes in denominators/residuals."
+    source_ids:
+      - ghg-product-2011
+      - hud-service-functions-2013
+  - rule_id: allocation_capacity
+    applies_to: "foreground_burden_allocation"
+    rule: "Reservation/vacancy/failed acceptance/referral follow-on is not automatic output, but consumed resources retain actual service/facility responsibility or explicit residual accounts, never disappearing or zeroed. H includes only eligible delivered declared residential social function/quality; changed phases or standalone external support have separate scope, not output invented from beds/billing/promised success."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_lifetime
+    applies_to: "foreground_burden_allocation"
+    rule: "Conserve whole-life all-user/period/idle/reserved/early-retirement responsibility, history/revisions and remaining shares, closing to 1. Manufacture/repair/disposal environmental shares use consistent life drivers; current purchases/in-use stocks/physical retirements are separate ledgers. Complete/split stages and already-allocated native service/expanded physical life are exclusive."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_adult
+      process_id: "care"
+      flow_role: "adult_hour"
+      record_type: "Adult eligibility/function/interval and acceptance-transition ledger"
+      raw_fields: "anonymous actual adult client/eligibility source/jurisdiction/period; two official branches/neighbor review; need/social function/phase/goals/tasks/availability/quality/responsibility; actual elapsed start/end/partial/leave/transfer/reservation; rejected/failed-referral/follow-on resources/responsibility; H/strata; household roles"
+      collection_method: "Verify each adult eligible delivered function, not H from household headcount/beds/tasks/billed days. Record first-bullet round-the-clock and actual second-bullet rehabilitation scopes distinctly; identify standalone outside/93590 temporary-shelter interfaces, retain failed resources without false output."
+      unit: "h; actual task/event units"
+      frequency: "each adult interval/event/batch/leg/meter/retirement record"
+      temporal_coverage: "complete matched adult-time cohort and attributed support period"
+      site_scope: "actual adult/family/facility/supplier responsibility scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original eligibility/function/quality/measurement/composition/recipient evidence, complete denominators/conservation"
+    - protocol_id: cp_family
+      process_id: "care"
+      flow_role: "shared support drivers"
+      record_type: "Adult-accompanying-child-household all-beneficiary ledger"
+      raw_fields: "each client/companion/dependant/staff/visitor role/eligibility; adultH/actual child presence/support time/household events/rooms/meals/linen/trips; necessity/purpose/provider responsibility; direct/shared and independent child/education/clinical scope; other/private purposes/residuals"
+      collection_method: "Count physical shared totals once with all beneficiaries/actual functional responsibility. Separate necessary adult-service subfunctions from independent child outputs and remove overlap; companions/all relatives are not automatic extra adult outputs or equal headcount shares. Use only applicable fields for care. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual distinct person-time/area-time/meal/leg native units"
+      frequency: "each adult interval/event/batch/leg/meter/retirement record"
+      temporal_coverage: "complete matched adult-time cohort and attributed support period"
+      site_scope: "actual adult/family/facility/supplier responsibility scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original eligibility/function/quality/measurement/composition/recipient evidence, complete denominators/conservation"
+    - protocol_id: cp_family_routes
+      process_id: "routes"
+      flow_role: "shared support drivers"
+      record_type: "Adult-accompanying-child-household all-beneficiary ledger"
+      raw_fields: "each client/companion/dependant/staff/visitor role/eligibility; adultH/actual child presence/support time/household events/rooms/meals/linen/trips; necessity/purpose/provider responsibility; direct/shared and independent child/education/clinical scope; other/private purposes/residuals"
+      collection_method: "Count physical shared totals once with all beneficiaries/actual functional responsibility. Separate necessary adult-service subfunctions from independent child outputs and remove overlap; companions/all relatives are not automatic extra adult outputs or equal headcount shares. Use only applicable fields for routes. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual distinct person-time/area-time/meal/leg native units"
+      frequency: "each adult interval/event/batch/leg/meter/retirement record"
+      temporal_coverage: "complete matched adult-time cohort and attributed support period"
+      site_scope: "actual adult/family/facility/supplier responsibility scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original eligibility/function/quality/measurement/composition/recipient evidence, complete denominators/conservation"
+    - protocol_id: cp_utility
+      process_id: "care"
+      flow_role: "electricity"
+      record_type: "Own-device/site AC supply ledger"
+      raw_fields: "raw point-use AC kWh; rooms/cooking/cleaning/owned washing/computer/support/standby; each actual manual/electric architecture/battery/charging if present; measured DC/loss bridge; all-beneficiary/load drivers; supplier R/coverage"
+      collection_method: "Measure each device own boundary without another asset battery/charging assumptions; unsupported DC-toAC remains a gap. Remove direct/module-covered power from shared pools; actual other heat/fuels need distinct substance/stage rows."
+      unit: "kWh; actual supported DC/AC units"
+      frequency: "each adult interval/event/batch/leg/meter/retirement record"
+      temporal_coverage: "complete matched adult-time cohort and attributed support period"
+      site_scope: "actual adult/family/facility/supplier responsibility scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original eligibility/function/quality/measurement/composition/recipient evidence, complete denominators/conservation"
+    - protocol_id: cp_material
+      process_id: "care"
+      flow_role: "water; handrub; surface_disinfectant; activity_paper; glove"
+      record_type: "Specific stock/formulation/support-material ledger"
+      raw_fields: "specific product/formulation/concentration/composition/design; opening/receipts/closing unused/disjoint external returns or issues/returns; mass/volume/count/item mass/positive density; adult/child/other use/issued/retained/reused/loss/waste; packaging/print; R/coverage"
+      collection_method: "Reconcile consumption, not purchases; internal returns already in closing stock not deducted again. Actual compatible hygiene/cleaning/reprocessing batches/all beneficiaries evidenced. Extra child/clinical/feeding supplies added specifically, no default household kit."
+      unit: "kg; m3; Item(s)"
+      frequency: "each adult interval/event/batch/leg/meter/retirement record"
+      temporal_coverage: "complete matched adult-time cohort and attributed support period"
+      site_scope: "actual adult/family/facility/supplier responsibility scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original eligibility/function/quality/measurement/composition/recipient evidence, complete denominators/conservation"
+    - protocol_id: cp_food
+      process_id: "food"
+      flow_role: "rice; carrot; oil"
+      record_type: "Actual adult/family food-destination ledger"
+      raw_fields: "actual adult/child/staff/visitor diet/texture/feeding quality; recipe/raw-dry/cooked-wet state; unused stock/procurement/issues/returns; intake/preparation residues/discard; cooking water/evaporation/oil residue; own/complete supply/R/coverage"
+      collection_method: "Reconcile each ingredient/all beneficiaries, not ingredient kg inferred from households/adultH/calories. Infant/child/special feeds need exact actual additions; complete meals replace covered ingredients/cooking/transport/packaging."
+      unit: "kg; m3; actual servings/recipe"
+      frequency: "each adult interval/event/batch/leg/meter/retirement record"
+      temporal_coverage: "complete matched adult-time cohort and attributed support period"
+      site_scope: "actual adult/family/facility/supplier responsibility scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original eligibility/function/quality/measurement/composition/recipient evidence, complete denominators/conservation"
+    - protocol_id: cp_laundry
+      process_id: "laundry"
+      flow_role: "laundry_service"
+      record_type: "Actual household linen-laundry batch ledger"
+      raw_fields: "actual cotton linen/hygiene scope; dry net soiled inlet kg; moisture/wet-dry/tare bridge; actual adult/child/staff/etc linen quantities; rewash/failures/internal returns; supplied/own; R/stages/transport/leased manufacture coverage"
+      collection_method: "Match actual supplier dry net soiled-linen reference/quality, not adultH/new purchases/wet weighing. Complete supply/owned resources exclusive; leased-linen lifecycle removes duplicate sheet and internal return is not new manufacture."
+      unit: "dry net soiled kg; Item(s); cycles"
+      frequency: "each adult interval/event/batch/leg/meter/retirement record"
+      temporal_coverage: "complete matched adult-time cohort and attributed support period"
+      site_scope: "actual adult/family/facility/supplier responsibility scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original eligibility/function/quality/measurement/composition/recipient evidence, complete denominators/conservation"
+    - protocol_id: cp_circuit
+      process_id: "cooling"
+      flow_role: "hfc134a; hfc134a_air"
+      record_type: "Substance-specific unused-batch and U/K/C ledger"
+      raw_fields: "external-origin unused lineage/opening/receipts/closing/disjoint returns; first equipment use/handling loss/unused disposal; unusedU/onsite recoveredK/installedC; initial fill/internal recovery/recharge; charged-device in/out/external bulk in/out/actual inside destruction; residual; R/initial-charge coverage separate initial-fill supply/manufacturing component by asset and stage, including actual commissioning scope and any separately evidenced commissioning loss; asset-package overlap/uncovered supply-stage mass; matched asset whole-life driver L, all users/periods, booked/remaining fractions, dated revisions; operational replenishment/handling/disposal by actual period;"
+      collection_method: "Independently reconcile first-use sourced consumption and full stored-installed release; internal recovery/recharge not new supply, equipment charge/external transfer/destruction disjoint, no emissions from topups. Local stockK differs from durationH. For each substance, book uncovered initial-fill manufacturing demand by the same asset lifetime ledger under circuit_native/lifetime_close, not entirely at first use. Preserve the complete physical first-use and U/K/C ledger without lifetime weighting; operating supply and actual emissions keep period attribution. Only service_normalization divides the resulting raw manufacturing/operating quantities by actual positive adult-service duration H once."
+      unit: "kg"
+      frequency: "each adult interval/event/batch/leg/meter/retirement record"
+      temporal_coverage: "complete matched adult-time cohort and attributed support period"
+      site_scope: "actual adult/family/facility/supplier responsibility scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original eligibility/function/quality/measurement/composition/recipient evidence, complete denominators/conservation"
+    - protocol_id: cp_travel
+      process_id: "routes"
+      flow_role: "car_transport"
+      record_type: "Actual adult/family trip-leg/purpose ledger"
+      raw_fields: "each role/purpose/actual places/distance/vehicle/occupants; outward/return/empty/detour/failure/handover; direct/shared/private/other purposes; complete purchase/own; actual R/unit/configuration/stages"
+      collection_method: "Reconcile all legs/purposes/same-leg occupancy, no whole household trip per adult or adultH-to-passengerkm conversion. Other actual modes need exact flows; complete purchase and own fuel/vehicle/species emissions are exclusive."
+      unit: "vehicle-km; actual occupancy/other native quantities"
+      frequency: "each adult interval/event/batch/leg/meter/retirement record"
+      temporal_coverage: "complete matched adult-time cohort and attributed support period"
+      site_scope: "actual adult/family/facility/supplier responsibility scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original eligibility/function/quality/measurement/composition/recipient evidence, complete denominators/conservation"
+    - protocol_id: cp_digital
+      process_id: "routes"
+      flow_role: "network; video_processing"
+      record_type: "Actual coordination/support digital-stage ledger"
+      raw_fields: "actual adult/family function/necessity/quality; event wall-clock/capacity/participants; canonical boundary bytes/directions/retries/GB; endpoint/network/processing/storage coverage; actual retention/deletion/provider month convention; R/stages"
+      collection_method: "Actual clocks/bytes, never CPU/GB inferred from adultH/participant time; duplicate endpoint packet observations not summed. Add actual separate storage/stages individually, removing hardware/power/network/storage already in complete modules."
+      unit: "GB; actual hosted meeting h; other stage-native quantities"
+      frequency: "each adult interval/event/batch/leg/meter/retirement record"
+      temporal_coverage: "complete matched adult-time cohort and attributed support period"
+      site_scope: "actual adult/family/facility/supplier responsibility scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original eligibility/function/quality/measurement/composition/recipient evidence, complete denominators/conservation"
+    - protocol_id: cp_waste
+      process_id: "waste"
+      flow_role: "paper_waste; used_glove; rice_waste; carrot_residue; wastewater"
+      record_type: "Specific waste/recipient and physical-retirement ledger"
+      raw_fields: "tare-corrected dry net/wet mass/volume; paper retained/reused; material/body-fluid/chemical contamination; food/residual/wastewater destinations; external transport/waste treatment; R/coverage; actual current asset-retirement tickets linked to life-stage responsibility"
+      collection_method: "Reconcile each actual stream, no automatic infectious residential waste or segregated liquids also as wastewater; transfer is not onsite release. Physical current asset retirement differs from adult_hour lifetime disposal shares; close/remove overlap using asset_retirement_native."
+      unit: "kg; m3; actual retired Item(s)"
+      frequency: "each adult interval/event/batch/leg/meter/retirement record"
+      temporal_coverage: "complete matched adult-time cohort and attributed support period"
+      site_scope: "actual adult/family/facility/supplier responsibility scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original eligibility/function/quality/measurement/composition/recipient evidence, complete denominators/conservation"
+    - protocol_id: cp_supplier
+      process_id: "care"
+      flow_role: "supplier-backed exchanges in care"
+      record_type: "Actual supplier reference and scope companion record"
+      raw_fields: "actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage"
+      collection_method: "Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for care. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual native supplier unit"
+      frequency: "each actual supplier version/scope binding"
+      temporal_coverage: "actual supplier coverage period and life stages"
+      site_scope: "supplier and selected service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original supplier reference/stage/quality/configuration evidence, scaling and replacement record"
+    - protocol_id: cp_supplier_food
+      process_id: "food"
+      flow_role: "supplier-backed exchanges in food"
+      record_type: "Actual supplier reference and scope companion record"
+      raw_fields: "actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage"
+      collection_method: "Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for food. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual native supplier unit"
+      frequency: "each actual supplier version/scope binding"
+      temporal_coverage: "actual supplier coverage period and life stages"
+      site_scope: "supplier and selected service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original supplier reference/stage/quality/configuration evidence, scaling and replacement record"
+    - protocol_id: cp_supplier_laundry
+      process_id: "laundry"
+      flow_role: "supplier-backed exchanges in laundry"
+      record_type: "Actual supplier reference and scope companion record"
+      raw_fields: "actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage"
+      collection_method: "Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for laundry. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual native supplier unit"
+      frequency: "each actual supplier version/scope binding"
+      temporal_coverage: "actual supplier coverage period and life stages"
+      site_scope: "supplier and selected service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original supplier reference/stage/quality/configuration evidence, scaling and replacement record"
+    - protocol_id: cp_supplier_assets
+      process_id: "assets"
+      flow_role: "supplier-backed exchanges in assets"
+      record_type: "Actual supplier reference and scope companion record"
+      raw_fields: "actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage"
+      collection_method: "Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for assets. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual native supplier unit"
+      frequency: "each actual supplier version/scope binding"
+      temporal_coverage: "actual supplier coverage period and life stages"
+      site_scope: "supplier and selected service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original supplier reference/stage/quality/configuration evidence, scaling and replacement record"
+    - protocol_id: cp_supplier_cooling
+      process_id: "cooling"
+      flow_role: "supplier-backed exchanges in cooling"
+      record_type: "Actual supplier reference and scope companion record"
+      raw_fields: "actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage"
+      collection_method: "Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for cooling. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual native supplier unit"
+      frequency: "each actual supplier version/scope binding"
+      temporal_coverage: "actual supplier coverage period and life stages"
+      site_scope: "supplier and selected service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original supplier reference/stage/quality/configuration evidence, scaling and replacement record"
+    - protocol_id: cp_supplier_routes
+      process_id: "routes"
+      flow_role: "supplier-backed exchanges in routes"
+      record_type: "Actual supplier reference and scope companion record"
+      raw_fields: "actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage"
+      collection_method: "Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for routes. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual native supplier unit"
+      frequency: "each actual supplier version/scope binding"
+      temporal_coverage: "actual supplier coverage period and life stages"
+      site_scope: "supplier and selected service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original supplier reference/stage/quality/configuration evidence, scaling and replacement record"
+    - protocol_id: cp_supplier_waste
+      process_id: "waste"
+      flow_role: "supplier-backed exchanges in waste"
+      record_type: "Actual supplier reference and scope companion record"
+      raw_fields: "actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage"
+      collection_method: "Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for waste. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual native supplier unit"
+      frequency: "each actual supplier version/scope binding"
+      temporal_coverage: "actual supplier coverage period and life stages"
+      site_scope: "supplier and selected service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original supplier reference/stage/quality/configuration evidence, scaling and replacement record"
+    - protocol_id: cp_asset_care
+      process_id: "care"
+      flow_role: "asset use and shared lifetime drivers in care"
+      record_type: "Persistent whole-life asset ledger"
+      raw_fields: "actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all matched resident-interval and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation  actual whole-asset life-disposal native quantity Q_EOL/unit/mass bridge, R_EOL/stages; current physical retirement quantities/tickets linked to life responsibility; initial HFC-134a fill component linked to its exact asset/configuration and supply-stage coverage; actual initial-fill supply mass and same asset whole-life drivers/history/booked and remaining fractions; operational replenishment separate;"
+      collection_method: "Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for care. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each service unit, batch, transfer or meter interval"
+      temporal_coverage: "complete matched service cohort and attributed support period"
+      site_scope: "actual institutions/devices and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence"
+    - protocol_id: cp_asset_food
+      process_id: "food"
+      flow_role: "asset use and shared lifetime drivers in food"
+      record_type: "Persistent whole-life asset ledger"
+      raw_fields: "actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all matched resident-interval and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation  actual whole-asset life-disposal native quantity Q_EOL/unit/mass bridge, R_EOL/stages; current physical retirement quantities/tickets linked to life responsibility; initial HFC-134a fill component linked to its exact asset/configuration and supply-stage coverage; actual initial-fill supply mass and same asset whole-life drivers/history/booked and remaining fractions; operational replenishment separate;"
+      collection_method: "Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for food. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each service unit, batch, transfer or meter interval"
+      temporal_coverage: "complete matched service cohort and attributed support period"
+      site_scope: "actual institutions/devices and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence"
+    - protocol_id: cp_asset_laundry
+      process_id: "laundry"
+      flow_role: "asset use and shared lifetime drivers in laundry"
+      record_type: "Persistent whole-life asset ledger"
+      raw_fields: "actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all matched resident-interval and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation  actual whole-asset life-disposal native quantity Q_EOL/unit/mass bridge, R_EOL/stages; current physical retirement quantities/tickets linked to life responsibility; initial HFC-134a fill component linked to its exact asset/configuration and supply-stage coverage; actual initial-fill supply mass and same asset whole-life drivers/history/booked and remaining fractions; operational replenishment separate;"
+      collection_method: "Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for laundry. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each service unit, batch, transfer or meter interval"
+      temporal_coverage: "complete matched service cohort and attributed support period"
+      site_scope: "actual institutions/devices and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence"
+    - protocol_id: cp_asset
+      process_id: "assets"
+      flow_role: "sheet; bed; computer; premises"
+      record_type: "Persistent whole-life asset ledger"
+      raw_fields: "actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all matched resident-interval and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation  actual whole-asset life-disposal native quantity Q_EOL/unit/mass bridge, R_EOL/stages; current physical retirement quantities/tickets linked to life responsibility; initial HFC-134a fill component linked to its exact asset/configuration and supply-stage coverage; actual initial-fill supply mass and same asset whole-life drivers/history/booked and remaining fractions; operational replenishment separate;"
+      collection_method: "Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for assets. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each service unit, batch, transfer or meter interval"
+      temporal_coverage: "complete matched service cohort and attributed support period"
+      site_scope: "actual institutions/devices and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence"
+    - protocol_id: cp_asset_cooling
+      process_id: "cooling"
+      flow_role: "asset use and shared lifetime drivers in cooling"
+      record_type: "Persistent whole-life asset ledger"
+      raw_fields: "actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all matched resident-interval and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation  actual whole-asset life-disposal native quantity Q_EOL/unit/mass bridge, R_EOL/stages; current physical retirement quantities/tickets linked to life responsibility; initial HFC-134a fill component linked to its exact asset/configuration and supply-stage coverage; actual initial-fill supply mass and same asset whole-life drivers/history/booked and remaining fractions; operational replenishment separate;"
+      collection_method: "Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for cooling. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each service unit, batch, transfer or meter interval"
+      temporal_coverage: "complete matched service cohort and attributed support period"
+      site_scope: "actual institutions/devices and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence"
+    - protocol_id: cp_asset_routes
+      process_id: "routes"
+      flow_role: "asset use and shared lifetime drivers in routes"
+      record_type: "Persistent whole-life asset ledger"
+      raw_fields: "actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all matched resident-interval and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation  actual whole-asset life-disposal native quantity Q_EOL/unit/mass bridge, R_EOL/stages; current physical retirement quantities/tickets linked to life responsibility; initial HFC-134a fill component linked to its exact asset/configuration and supply-stage coverage; actual initial-fill supply mass and same asset whole-life drivers/history/booked and remaining fractions; operational replenishment separate;"
+      collection_method: "Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for routes. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each service unit, batch, transfer or meter interval"
+      temporal_coverage: "complete matched service cohort and attributed support period"
+      site_scope: "actual institutions/devices and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence"
+    - protocol_id: cp_asset_waste
+      process_id: "waste"
+      flow_role: "asset use and shared lifetime drivers in waste"
+      record_type: "Persistent whole-life asset ledger"
+      raw_fields: "actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all matched resident-interval and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation  actual whole-asset life-disposal native quantity Q_EOL/unit/mass bridge, R_EOL/stages; current physical retirement quantities/tickets linked to life responsibility; initial HFC-134a fill component linked to its exact asset/configuration and supply-stage coverage; actual initial-fill supply mass and same asset whole-life drivers/history/booked and remaining fractions; operational replenishment separate;"
+      collection_method: "Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for waste. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each service unit, batch, transfer or meter interval"
+      temporal_coverage: "complete matched service cohort and attributed support period"
+      site_scope: "actual institutions/devices and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence"
+  calculation_rules:
+    - id: adult_native
+      applies_to: "adult_hour"
+      rule: "H = sum of actual elapsed delivered adult intervals in one matched eligibility/social-function/need/phase/extent/quality stratum. Record each start/end/stratum change/leave/hospital transfer/reservation/handover responsibility, avoiding overlapping whole outputs. Accompanying children/relatives without the same eligible function do not enter adultH; multiple adults need individual delivery evidence while physical shared totals remain once. Sleep/applicable accompanied activities count only during actual declared residential social-function delivery; retained beds/rejected intake/standalone outside tasks do not automatically produce wholeH. Require positiveH, verify first-bullet round-the-clock and actual second-bullet rehabilitation scopes separately."
+      inputs:
+        - cp_adult
+        - cp_family
+        - cp_family_routes
+        - "actual interval/delivery evidence"
+      output: "raw adult-service H h"
+      source_ids: []
+    - id: service_normalization
+      applies_to: "all inventory rows"
+      rule: "Non-reference normalized exchange=A/H, finite nonnegative A and actual same-stratum service durationH >0; raw reference outputH h normalizes to 1 h, never dividing literal 1 again. This is sole/H, with no extra adult/accompanying-child/household/bed/staff/task-hour/day divisor."
+      inputs:
+        - cp_adult
+        - A
+        - H
+      output: "exchange per reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: native_pool
+      applies_to: "all inventory rows except adult_hour"
+      rule: "A=raw direct cohort quantity+unassigned poolP × matched driver D/all-beneficiary driver T. Remove direct assignments fromP first; finite nonnegative terms, T >0 and 0 <=D <=T. T covers all adult strata/accompanying children/other relatives/staff/visitors/private/idle/reserved/failed/transition responsibility; shares plus residuals conserve totals. Without a pool setP=0,A=direct without evaluatingD/T. No whole household/event per person or equal load assumed from equal adulth; no normalization here."
+      inputs:
+        - cp_adult
+        - cp_family
+        - cp_family_routes
+        - "applicable native protocols"
+        - P
+        - D
+        - T
+      output: "attributed raw cohort A"
+      source_ids:
+        - ghg-product-2011
+    - id: supplier_native
+      applies_to: "all inventory rows"
+      rule: "Whenever importing a supplier inventory vector V_R, record its actual finite positive reference amount R, unit/property, reference flow/function, native extent, quality/state, technology/configuration, geography/period/version and covered life stages. Match these to raw cohort native demand q_native, finite and nonnegative; q_native is the attributed raw native amount A from native_pool; after a documented compatible unit conversion, raw cohort inventory = (q_native / R) × V_R. No assumption R=1 and no fee/function substitution is allowed. This is upstream vector scaling, not division by adult social-service duration H; service_normalization alone divides the resulting raw cohort inventory by H. Choose either a complete-lifecycle supplier inventory for its declared scope or disjoint stage inventories whose combined coverage is documented; omit duplicate explicit stages/flows. Choose either native_service representation with its true supplier service flow/quantity and already allocated lifetime coverage, or expanded_lifetime physical-asset representation from asset_native. These are exclusive for the same scope: do not divide a per-use service inventory by lifetime again, or apply a service reference to a physical asset card. A native service replacement needs its own exact service exchange and removes covered asset/resources. Unknown R, unit/function/quality or stage coverage is an unresolved supplier input."
+      inputs:
+        - cp_supplier
+        - cp_supplier_food
+        - cp_supplier_laundry
+        - cp_supplier_assets
+        - cp_supplier_cooling
+        - cp_supplier_routes
+        - cp_supplier_waste
+        - "applicable native protocols"
+        - q_native
+        - R
+        - V_R
+      output: "raw cohort supplier inventory vector"
+      source_ids: []
+    - id: asset_native
+      applies_to: "sheet; bed; computer; premises"
+      rule: "Only for expanded_lifetime representation, raw cohort physical asset quantity q_asset = actual asset quantity Q_asset × sum of actual matched cohort lifetime-use drivers / supported whole-life driver L. Q_asset is the actual asset quantity and is distinct from supplier reference R. Require finite nonnegative quantities, L >0, matching configuration/driver units and cross-beneficiary fractions <=1. Use occupied area-time for buildings and supported operating-use/cycle drivers for devices, with idle/reserved responsibility and uncertain future use recorded. Pass q_asset first to native_pool as a direct native quantity without an overlapping asset pool; after attribution, supplier_native scales a matching physical-asset supplier vector by resulting A / R, never by asset quantity alone unless documented R=1. Choose complete lifecycle or non-overlapping stage coverage; never combine with an already lifetime-allocated native service for the same scope. This rule produces only unnormalized physical q_asset, not an already scaled supplier vector. After attribution and supplier-vector scaling, service_normalization divides each respective raw quantity by H once."
+      inputs:
+        - cp_asset_care
+        - cp_asset_food
+        - cp_asset_laundry
+        - cp_asset
+        - cp_asset_cooling
+        - cp_asset_routes
+        - cp_asset_waste
+        - cp_supplier
+        - cp_supplier_food
+        - cp_supplier_laundry
+        - cp_supplier_assets
+        - cp_supplier_cooling
+        - cp_supplier_routes
+        - cp_supplier_waste
+        - Q_asset
+        - "all cohort drivers"
+        - L
+        - R
+        - V_R
+      output: "raw cohort physical-asset quantity and matched scaled inventory"
+      source_ids: []
+    - id: lifetime_close
+      applies_to: "sheet; bed; computer; premises; hfc134a"
+      rule: "For each asset and inventory-scope ledger, reconcile sum of all booked beneficiary fractions plus explicit remaining fraction =1 at each revision. Include all users, periods, idle/reserved-capacity responsibility and early-retirement/unfulfilled-use responsibility; a fraction is not erased because no completed service received it. Preserve original denominators, assumptions, dated revisions, previously booked fractions and linked adjustments; never silently overwrite history or restart the asset. At actual lifetime closure, remaining fraction must be zero only after a documented consistent assignment to actual responsible beneficiaries/residual accounts, with no overlap and a closed total of 1. Until then retain the explicit remaining fraction and do not claim complete lifetime allocation. Revised life estimates must reconcile prior booking and future/residual responsibility rather than rescale history invisibly. For HFC-134a this ledger applies only to the associated capital initial-fill manufacturing component under circuit_native; operating supply and physical releases retain their actual documented route/period responsibility."
+      inputs:
+        - cp_asset_care
+        - cp_asset_food
+        - cp_asset_laundry
+        - cp_asset
+        - cp_asset_cooling
+        - cp_asset_routes
+        - cp_asset_waste
+        - "original/revised lifetime ledgers"
+        - "all beneficiaries"
+        - "residual accounts"
+      output: "auditable lifetime closure or explicit remaining share"
+      source_ids: []
+    - id: circuit_native
+      applies_to: "hfc134a"
+      rule: "For each actual HFC-134a circuit and external-origin unused batch, physical first-use supply consumed = opening still-unused batch mass + external batch receipts - closing still-unused mass - disjoint unused external returns/exports. Reconcile to actual first equipment use, handling loss and unused disposal; unused purchases and internal stock transfers are not new consumption. Onsite recovered gas/internal recharge is not fresh external manufacture; external reclaimed material uses its actual source/treatment inventory. Keep that complete physical ledger and circuit_physical unchanged by manufacturing allocation. Separately identify actual initial-fill supply/manufacturing mass M_init for each matching asset and declared supply-stage/commissioning scope, including commissioning loss only where actually evidenced as part of that scope; keep operating replenishment/handling/disposal quantities disjoint. For each initial-fill stage already covered by the matching asset/lifecycle supplier package, omit the overlapping separate manufacturing inventory while retaining all physical charge. For an uncovered initial-fill stage, raw cohort manufacturing-equivalent demand q_init = actual M_init × f_asset, where f_asset = sum of actual matched-cohort lifetime drivers / the same asset supported whole-life driver L. Require L >0,matching asset/configuration and driver units, finite nonnegative quantities and all-user/all-period historical fractions plus explicit remaining fraction conserved under lifetime_close. Book initial-fill manufacture once across those beneficiaries/periods, including idle/reserved/early-retirement responsibility; never assign the whole initial fill only to first-period services or apply another shared/lifetime fraction. Operational replenishment and actual handling/disposal supply follow real-period all-beneficiary responsibility. The supply-row upstream equivalent is disjoint life-allocated q_init plus attributed operational demand; keep both components and physical first-use totals separately labelled. Pass already-attributed component totals to native_pool as direct amounts with no overlapping pool, scale each actual supplier/stage inventory once by compatible q_native/R, with actual finite R >0 and matched native unit/function/stages; only service_normalization divides respective raw quantities/vectors by actual positive adult-service duration H once. Missing initial-fill mass/asset life/coverage evidence remains unresolved; no default fill, lifetime or R. Physical stock, installed charge, recovery and actual releases are never multiplied by f_asset."
+      inputs:
+        - cp_circuit
+        - cp_asset_care
+        - cp_asset_food
+        - cp_asset_laundry
+        - cp_asset
+        - cp_asset_cooling
+        - cp_asset_routes
+        - cp_asset_waste
+        - cp_supplier
+        - cp_supplier_food
+        - cp_supplier_laundry
+        - cp_supplier_assets
+        - cp_supplier_cooling
+        - cp_supplier_routes
+        - cp_supplier_waste
+        - lifetime_close
+        - M_init
+        - "associated capital all-user/all-period and matched adult-interval drivers"
+        - L
+        - "actual operating supply/handling route"
+        - "physical first-use lineage"
+      output: "raw adult-time-cohort life-allocated initial-fill manufacture and actual-route operating supply equivalents, separate physical mass ledger"
+      source_ids: []
+    - id: circuit_physical
+      applies_to: "hfc134a; hfc134a_air"
+      rule: "For each substance and physical boundary, total retained mass T = unused stock U + onsite recovered stock K + installed charge C. All mass terms must be finite nonnegative and match boundary/substance/period. Independently reconcile release = T_open + external bulk inflow + charged-equipment inflow - T_close - disjoint external outflows - actual inside-boundary destruction. Charged-equipment initial fill entering the boundary is counted once, never also as the same bulk inflow. External outflows have mutually exclusive records for unused return/export, bulk recovery/waste transfer and charged-equipment export/removal; destruction after external transfer belongs to the recipient and is not subtracted again as onsite destruction. Retain equipment initial charge, fresh and internally recovered additions, internal recovery/removal, direct external removal and device-in/device-out charge separately. Installed-charge sub-balance is C_close = C_open + device-in charge + fresh additions + recovered recharge - internal recovery - direct external bulk removal - device-out charge - installed release - actual installed destruction, using disjoint channels. Internal recovery/recharge transfers between U/K/C cancel in the total balance and are not external supply or release. HFC-134a uses actual applicable records, no assumed destruction/default loss. A negative or unexplained residual requires investigation/review and remains unresolved; never clamp to zero, call it absence or infer release from replenishment. Attribute reviewed physical releases to matching users/period; their raw cohort totals receive one final normalization."
+      inputs:
+        - cp_circuit
+        - U
+        - K
+        - C
+        - "disjoint boundary inflow/outflow/destruction records"
+        - "cohort drivers"
+      output: "reviewed raw cohort physical species release, or unresolved residual"
+      source_ids: []
+    - id: stock_formulation
+      applies_to: "water; handrub; surface_disinfectant; activity_paper; glove; rice; carrot; oil"
+      rule: "For each specific product raw cohort consumption = opening attributable stock + external receipts - closing usable stock - usable external returns/transfers out. Internal returns already in closing stock are not subtracted again. Alternatively use reconciled issues - usable returns to the same stock; never add both methods. Reconcile consumption to resident clinical/support or food use, opened-unused loss, waste and other evidenced destinations. Volume × positive matching density gives mass. Active ingredient/solute mass = formulation mass × supported mass fraction, or volume × mass-per-volume concentration with compatible units; fractions within 0–1. Do not duplicate full-formulation packaging with explicit bag/packaging rows."
+      inputs:
+        - cp_material
+        - cp_food
+        - "stock/issue/destination records"
+      output: "raw cohort product consumption and separate ingredient quantity"
+      source_ids: []
+    - id: food_native
+      applies_to: "rice; carrot; oil; rice_waste; carrot_residue"
+      rule: "For each actual ingredient derive raw cohort consumption by stock or issues/returns, separating dry/raw/cooked-wet state, actual recipe, absorbed/evaporated water/oil residues and destinations. Reconcile sourced ingredients, resident/staff/visitor intake, unused/preparation residues, closing stock/returns; cooked rice mass is not dry rice. Attribute only unassigned kitchen/loss pools with actual diet/feeding quality and all beneficiaries. Complete supplied meals need their own exact function/native serving or mass/quality, actual R and scope, replacing covered ingredients/cooking/utilities/packaging/transport; no universal rice-menu proxy."
+      inputs:
+        - cp_food
+        - cp_material
+        - cp_waste
+        - cp_supplier
+        - cp_supplier_food
+        - cp_supplier_laundry
+        - cp_supplier_assets
+        - cp_supplier_cooling
+        - cp_supplier_routes
+        - cp_supplier_waste
+      output: "raw cohort specific food/destination quantities"
+      source_ids: []
+    - id: laundry_native
+      applies_to: "laundry_service; sheet"
+      rule: "Raw cohort laundering quantity is actual attributed dry-soiled cotton-linen inlet kg, matching supplier R/hygiene quality/stages; wet weighing requires measured tare/moisture/dry-wet bridge. Do not infer it from resident hours or newly purchased sheets. Shared washing allocates only unassigned batches, including all users, rewash/failures and residuals; internal wash returns do not manufacture new linen. Complete purchased washing removes covered energy/water/chemicals/machines/transport; owned operation needs specific atomic resources/waste and machine lifetime. If the laundry module includes leased-linen lifecycle, remove overlapping sheet manufacture. Actual sheet lifetime quantities differ from current physical laundering kg."
+      inputs:
+        - cp_laundry
+        - cp_asset_care
+        - cp_asset_food
+        - cp_asset_laundry
+        - cp_asset
+        - cp_asset_cooling
+        - cp_asset_routes
+        - cp_asset_waste
+        - cp_supplier
+        - cp_supplier_food
+        - cp_supplier_laundry
+        - cp_supplier_assets
+        - cp_supplier_cooling
+        - cp_supplier_routes
+        - cp_supplier_waste
+        - "actual load/batch/dry mass"
+      output: "raw cohort laundry quantity/exclusive stages"
+      source_ids:
+        - cdc-environment
+    - id: travel_native
+      applies_to: "car_transport"
+      rule: "Raw cohort transport = directly assigned actual vehicle-km plus unassigned shared-leg vehicle-km × supported cohort driver / all-purpose beneficiary driver, with positive denominator and conserved shares/residuals. Count outward/return/empty/detour/failure once. Preserve adult/dependent/family/staff/private purposes; no full tour per adult or adulth-to-passenger-km conversion. Passenger-km requires actual same-leg occupancy/compatible flow. Complete purchase and own-operation specific fuel/vehicle lifetime/species releases are exclusive; other modes need exact actual flows/references, not a car proxy."
+      inputs:
+        - cp_travel
+        - cp_family
+        - cp_family_routes
+        - cp_supplier
+        - cp_supplier_food
+        - cp_supplier_laundry
+        - cp_supplier_assets
+        - cp_supplier_cooling
+        - cp_supplier_routes
+        - cp_supplier_waste
+        - "actual legs/purposes"
+      output: "raw cohort transport"
+      source_ids: []
+    - id: digital_native
+      applies_to: "network; video_processing"
+      rule: "Network uses one canonical byte boundary and supplierGB/directions/retries; duplicate packet observations are not added. Hosted processing uses actual event wall-clock/capacity/quality/coverage, never CPU inferred from adulth/headcount/participant time. Core/GPU references need their own actual flow/quantity. Actual separate storage/etc is added individually; byte-time retention integrates actual retention/deletion and supplier month conventions, without default retention/30-day months. Remove network/hardware/power/storage already in complete modules, attribute only unassigned pools, scale by actual R and normalize byH once."
+      inputs:
+        - cp_digital
+        - cp_family
+        - cp_family_routes
+        - cp_supplier
+        - cp_supplier_food
+        - cp_supplier_laundry
+        - cp_supplier_assets
+        - cp_supplier_cooling
+        - cp_supplier_routes
+        - cp_supplier_waste
+        - "actual usage clocks/bytes"
+      output: "raw cohort stage-native quantities/vectors"
+      source_ids: []
+    - id: reprocessing_native
+      applies_to: "water; handrub; surface_disinfectant; electricity; wastewater"
+      rule: "Rooms/surfaces/aids/actual medical devices use their own compatible cleaning/disinfection/reprocessing process, batch load and specific resources/waste. Shared batches cover all beneficiaries/rework/failures/residuals and only unassigned pools; no full batch per adult or dose/cycle/temperature inferred from adulth. Complete supply covering the stage removes overlap."
+      inputs:
+        - cp_material
+        - cp_utility
+        - cp_asset_care
+        - cp_asset_food
+        - cp_asset_laundry
+        - cp_asset
+        - cp_asset_cooling
+        - cp_asset_routes
+        - cp_asset_waste
+        - cp_waste
+      output: "raw cohort actual cleaning resources"
+      source_ids:
+        - cdc-reprocessing
+        - cdc-environment
+    - id: waste_native
+      applies_to: "paper_waste; used_glove; rice_waste; carrot_residue; wastewater"
+      rule: "Reconcile raw dry net/wet material mass, paper issues/retention/reuse, glove body-fluid contamination, food cooking-water/residues and wastewater destinations/recipient tickets. Segregated liquids are not mixed wastewater again; actual infectious classification needs evidence. Treatment matchesR/stages, external-treatment emissions are not onsite releases, and recovery gives no automatic credit. Physical asset retirement differs from lifetime manufacturing equivalents, removing covered lifecycle stages."
+      inputs:
+        - cp_waste
+        - cp_material
+        - cp_food
+        - cp_asset_care
+        - cp_asset_food
+        - cp_asset_laundry
+        - cp_asset
+        - cp_asset_cooling
+        - cp_asset_routes
+        - cp_asset_waste
+        - "actual recipients"
+      output: "raw cohort specific waste"
+      source_ids:
+        - who-healthcare-waste-2024
+    - id: asset_retirement_native
+      applies_to: "sheet; bed; computer; premises"
+      rule: "For expanded_lifetime with disjoint disposal stages, use the same raw cohort life fractionf as manufacture: matched cohort life drivers/L, and disposal native demand q_EOL=evidenced whole-asset disposal native quantity Q_EOL × f, finite nonnegative with matching units/configuration. Treat q_EOL as an already-attributed raw direct quantity in native_pool with no overlapping disposal pool. After actual mass/count bridging, supplier_native scales once by actual positiveR_EOL (the disposal-stage supplier R), then normalize byH once. Q_EOL can have different units fromQ_asset; never assume items=kg. Complete-lifecycle or native per-use service covering disposal removes the separate stage. Actual current retired items/mass/destination/timing remain a physical stock ledger; their own actual-native retirement process may be linked once to the life ledger. Never add an entire current retirement/H again to already life-allocated disposal. Conserve unused/remaining/early-retirement responsibility and historic disposal bookings; no current retirement does not imply zero lifetime disposal."
+      inputs:
+        - cp_asset_care
+        - cp_asset_food
+        - cp_asset_laundry
+        - cp_asset
+        - cp_asset_cooling
+        - cp_asset_routes
+        - cp_asset_waste
+        - cp_waste
+        - cp_supplier
+        - cp_supplier_food
+        - cp_supplier_laundry
+        - cp_supplier_assets
+        - cp_supplier_cooling
+        - cp_supplier_routes
+        - cp_supplier_waste
+        - Q_asset
+        - Q_EOL
+        - f
+        - L
+        - R_EOL
+      output: "life-share disposal inventory and separate physical-retirement ledger"
+      source_ids: []
+  data_quality_requirements:
+    - id: quality_function
+      applies_to: "adult_hour"
+      requirement: "Verify both official functions/accommodation context, actual eligibility/need/quality/phase/provider responsibility/H; beds/social-housing labels cannot erase specific 93590 temporary-shelter/93303/medical/education neighbors."
+      evidence: "cp_adult; un-cpc-2025"
+    - id: quality_household
+      applies_to: "all inventory rows"
+      requirement: "Verify adult-client/accompanying-child/dependant/other-beneficiary roles/necessity; mother-infant/household totals once, remove independent child/etc coverage; preserve failed acceptance/handover/private/residual responsibility."
+      evidence: "cp_family; cp_family_routes; actual records"
+    - id: quality_native
+      applies_to: "all inventory rows"
+      requirement: "Preserve raw→only-unassigned attribution→actualq/R→soleH; verify own device architecture, stock/dry-net bridges, life history/remaining/closure/same-fraction disposal versus separate physical retirements, cooling dual ledgers and recipients; no invented missing quantities."
+      evidence: "cp_supplier; cp_supplier_food; cp_supplier_laundry; cp_supplier_assets; cp_supplier_cooling; cp_supplier_routes; cp_supplier_waste; cp_asset_care; cp_asset_food; cp_asset_laundry; cp_asset; cp_asset_cooling; cp_asset_routes; cp_asset_waste; applicable native protocols"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Preserve original title/ID and full adult residential social assistance/other accommodation-linked social rehabilitation, not mothers/women/homemaking only; review actual eligibility/principal function/specific neighbors with no global age/regimen/stay/success default."
+    source_ids:
+      - un-cpc-2025
+  - rule_id: validate_reference
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require unique adult_hour output 1 h/all qualifiers/positive matchedH; accompanying children/relatives/staff/beds/tasks/billing days are not automatic output and multiple adults need distinct functional evidence while shared totals remain once. Define leave/reserved/failed/handover responsibility, no placement/separation/avoided-care credit."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_conservation
+    applies_to: "foreground_dataset_conformance"
+    rule: "Do not share direct amounts again; conserve all-beneficiary/residual totals, match actual positive R/unit/function/quality/capacity/stages; complete/split and native-service/lifetime expansion exclusive with soleH normalization. Manufacture/disposal use same life share, physical retirement separate, history/remaining closes to 1. Verify uncovered HFC-134a initial-fill manufacture uses the same associated capital all-user/all-period driver, booked/remaining shares and lifetime closure once; remove package-covered supply stages and require actual finite positive native R/unit/function/stage match. Keep physical external-batch/U/K/C masses and actual releases unweighted; later replenishment/handling/maintenance supply follows its own evidenced route/period. Apply supplier q_native/R once and normalize solely by actual adult-service duration H, not an item count. Missing fill/lifetime/coverage/R blocks numerical linkage rather than adopting defaults."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_routes
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require native own-device AC/DC architecture, actual food/laundry dry-wet/supply scope, purchased/owned replacement, cooling sourced/physical ledgers, actual legs/digital clocks/bytes/retention and waste recipients, not generic household/resource factors."
+    source_ids:
+      - "actual native records"
+  - rule_id: validate_gaps
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify each actual condition/identity/property-unit/composition-contamination/scope-recipient and all actual additions; blank UUIDs/applicable unmeasured quantities remain gaps, no scientific approval/complete actual inventory/publication. UK/HUD context is not a universal bundle/current global law/classification proof."
+    source_ids:
+      - uk-supported-housing-2020
+      - hud-service-functions-2013
+      - who-healthcare-waste-2024
+published_dataset_profile:
+  dataset_role: "Foreground inventory for fixed adult eligibility/social function/accommodation responsibility/need/phase/quality"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Actually matched adult accommodation-linked social function/quality/time service or exact component, removing parent coverage"
+  excluded_use: "Mother/women-only category boundary, homemaking/social-housing/temporary-bed/hospital/education/child universal proxy, arbitrary household headcount equivalence, placement/family-separation/avoided-care benefit or duplicate lifecycle stages"
+  required_metadata: "All qualifiers, adult eligibility/actual branch-function/need/phase/quality/intervals, family-child interfaces/all beneficiaries, failed-handover responsibility, supplier R/stages/own devices/life-disposal ledgers"
+  required_quality_disclosure: "Measured/missing/unresolved classification, UUID/property-unit, shared/private/residual, lifetime history/physical stocks/retirements, recipients/uncertainty"
+  update_trigger: "Material change in eligibility/social function/accommodation responsibility, adult-family need/phase/quality, arrival-leave/failed-handover, devices/food-laundry/travel-digital/recipients or life responsibility"
+data_sources:
+  - id: "un-cpc-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), pp. 354–356, 506–512;93304 and specific 93303/93210/93221/23/934/935/631/632 neighbors. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Both full functions/accommodation ancestors/specific neighbors including 93590 temporary-shelter example; no global age/duration/success/resource parameters"
+  - id: "uk-supported-housing-2020"
+    type: "official_guidance"
+    reference: "UK MHCLG/DWP Supported housing: national statement of expectations (20 October 2020), Introduction/What is supported housing/Referrals. https://www.gov.uk/government/publications/supported-housing-national-statement-of-expectations/supported-housing-national-statement-of-expectations"
+    used_for: "Actual needs/accommodation-plus-support/responsibility-referral context; original focuses on accommodation/not statutory, not all 93304/current law/clinical-resource intensity"
+  - id: "hud-service-functions-2013"
+    type: "official_guidance"
+    reference: "US HUD SNAPS-Shots Assigning Essential Services to the Appropriate Program Component (2 July 2013), complete actual PDFpp. 1–2. https://www.hud.gov/sites/dfiles/CPD/documents/SNAPS-Shots_Assigning_Essential_Services_Appropriate_Program_Component.pdf"
+    used_for: "Historical examples of site-linked case/family-child/skill/transport functions; no ESG eligibility/age/current regulation/universal package/CPC mapping adopted"
+  - id: "ghg-product-2011"
+    type: "official_guidance"
+    reference: "GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), printedpp. 28, 31, 36, 62–63. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Service/shared-attribution context, GHG only; adult-time/nativeR/family/stock/life-disposal/cooling/travel-digital etc equations authored, not all-impact factors"
+  - id: "cdc-reprocessing"
+    type: "official_guidance"
+    reference: "CDC Recommendations for Disinfection and Sterilization in Healthcare Facilities (7 December 2023), sections 2/3. https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/summary-recommendations.html"
+    used_for: "Actual compatible device hygiene context, no universal agent/concentration/cycle or all-residential-is-medical assumption"
+  - id: "cdc-environment"
+    type: "official_guidance"
+    reference: "CDC Environmental Infection Control, PartII Recommendations, G Laundry and BeddingII–VII. https://www.cdc.gov/infection-control/hcp/environmental-control/recommendations.html"
+    used_for: "Actual linen handling/laundering/storage/maintenance context, no US law/universal temperature-duration/disposable-reuse preference"
+  - id: "who-healthcare-waste-2024"
+    type: "official_guidance"
+    reference: "WHO Health-care waste (24 October 2024), Types of waste. https://www.who.int/news-room/fact-sheets/detail/health-care-waste"
+    used_for: "Actual material/contamination/recipient distinctions, no hospital fractions/all-residence infectious waste/default releases"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:443005cb39e1eaaea28913c9cf989c932117fde96d5c5d393d5eaec4614185c9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_9727"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 9727
+          line: 71
+          column: 1
+        end:
+          offset: 13043
+          line: 93
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Eligible adult's defined social-accommodation function/need/phase/quality and actual provider/family responsibility; resident/family/pre-existing device not newly manufactured per interval |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Full 93304 adult social assistance and other social rehabilitation in its with-accommodation context; actual specific-neighbor descriptions retained |\n| recursive_input_rule | Precisely scoped purchased support/child/clinical/education components replace covered resources once, not another complete residential/medical episode |\n| upstream_dataset_requirement | Actual support/activity materials, food/laundry/utilities, reusable devices/linen/premises, actual cooling/transport/digital and waste treatment |\n| disclosure | Adult eligibility/function/need/quality/phase, family and child interfaces, actual interval/capacity/failed-referral/transition responsibilities, supplier R/stages and lifetime/residuals |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| boundary_function | Retain both official bullets and the accommodation ancestor. Determine actual adult social-assistance/rehabilitation scope and review specific medical/disability/addiction/protection/education/non-residential/temporary-shelter neighbors; no supported-housing-label equivalence. | un-cpc-2025 |\n| boundary_stages | Include actual assessment/referral/admission preparation, residential social support/rehabilitation, activities, interruptions/failed intake/rework, turnover and transition by responsibility. Positive output requires actual declared function/quality, not every attempted contact, retained bed or promised outcome. | uk-supported-housing-2020; ghg-product-2011 |\n| boundary_family | Record adult clients, accompanying children/dependants and other household members separately. Necessary shared/child-related support may form part of the declared adult function, but independent child-care/education/medical outputs need separate scope and removal of overlapping resources. No automatic extra adult output for companions or family members. | hud-service-functions-2013; ghg-product-2011 |\n| boundary_resources | Include actual accommodation, personal/household support, food, laundry, cleaning, aids/activity resources and any actual clinical supplies by exact scope. Other specific medicines/feeding products/child supplies/devices/fuels/heat/transport/digital/emissions must be added individually when present; no universal household or maternity kit. | uk-supported-housing-2020; cdc-environment; cdc-reprocessing |\n| boundary_modules | Complete purchased meals/laundry/transport/digital/support and owned expanded resources are exclusive for the same coverage; reusable assets, ownership/loans/new transfer and current physical stocks/retirements differ from allocated lifetime stages. | ghg-product-2011 |\n| boundary_destinations | Actual food/paper/material/contamination and waste recipients are traced. Residential waste is not automatically clinical/infectious; sewer/waste transfer is not onsite release, and no avoided-care/family-separation/recovery credit is assumed. | who-healthcare-waste-2024; ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 9
+              column: 1
+            end:
+              offset: 300
+              line: 9
+              column: 54
+          text: "# Other social services with accommodation for adults"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 9727
+              line: 71
+              column: 1
+            end:
+              offset: 9748
+              line: 71
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37354"
+      family: "allocation"
+      span:
+        start:
+          offset: 37354
+          line: 509
+          column: 1
+        end:
+          offset: 39284
+          line: 518
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_direct | Assign adult/task-direct resources first. Only unassigned accommodation/common-area/family or group-event/kitchen/laundry/support pools use supported causal load/space-time/support drivers, covering all adults, accompanying children/dependants, staff/visitors, other strata and idle/reserved/failed/transition/residual responsibility. Direct quantities do not receive an adult-hour share again. | ghg-product-2011 |\n| allocation_household | Count each physical household room/meal/linen/trip total once and attribute shared quantities with actual all-beneficiary/function/necessity evidence. Accompanying children create no automatic adult output; multiple adults each have H only with their own eligible function/delivery, while shared totals remain conserved. Remove covered independent child/education components and retain private purposes in denominators/residuals. | ghg-product-2011; hud-service-functions-2013 |\n| allocation_capacity | Reservation/vacancy/failed acceptance/referral follow-on is not automatic output, but consumed resources retain actual service/facility responsibility or explicit residual accounts, never disappearing or zeroed. H includes only eligible delivered declared residential social function/quality; changed phases or standalone external support have separate scope, not output invented from beds/billing/promised success. | ghg-product-2011 |\n| allocation_lifetime | Conserve whole-life all-user/period/idle/reserved/early-retirement responsibility, history/revisions and remaining shares, closing to 1. Manufacture/repair/disposal environmental shares use consistent life drivers; current purchases/in-use stocks/physical retirements are separate ledgers. Complete/split stages and already-allocated native service/expanded physical life are exclusive. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 9
+              column: 1
+            end:
+              offset: 300
+              line: 9
+              column: 54
+          text: "# Other social services with accommodation for adults"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37354
+              line: 509
+              column: 1
+            end:
+              offset: 37394
+              line: 509
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_92921"
+      family: "validation"
+      span:
+        start:
+          offset: 92921
+          line: 581
+          column: 1
+        end:
+          offset: 95426
+          line: 591
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_scope | Preserve original title/ID and full adult residential social assistance/other accommodation-linked social rehabilitation, not mothers/women/homemaking only; review actual eligibility/principal function/specific neighbors with no global age/regimen/stay/success default. | un-cpc-2025 |\n| validate_reference | Require unique adult_hour output 1 h/all qualifiers/positive matchedH; accompanying children/relatives/staff/beds/tasks/billing days are not automatic output and multiple adults need distinct functional evidence while shared totals remain once. Define leave/reserved/failed/handover responsibility, no placement/separation/avoided-care credit. | ghg-product-2011 |\n| validate_conservation | Do not share direct amounts again; conserve all-beneficiary/residual totals, match actual positive R/unit/function/quality/capacity/stages; complete/split and native-service/lifetime expansion exclusive with soleH normalization. Manufacture/disposal use same life share, physical retirement separate, history/remaining closes to 1. Verify uncovered HFC-134a initial-fill manufacture uses the same associated capital all-user/all-period driver, booked/remaining shares and lifetime closure once; remove package-covered supply stages and require actual finite positive native R/unit/function/stage match. Keep physical external-batch/U/K/C masses and actual releases unweighted; later replenishment/handling/maintenance supply follows its own evidenced route/period. Apply supplier q_native/R once and normalize solely by actual adult-service duration H, not an item count. Missing fill/lifetime/coverage/R blocks numerical linkage rather than adopting defaults. | ghg-product-2011 |\n| validate_routes | Require native own-device AC/DC architecture, actual food/laundry dry-wet/supply scope, purchased/owned replacement, cooling sourced/physical ledgers, actual legs/digital clocks/bytes/retention and waste recipients, not generic household/resource factors. | actual native records |\n| validate_gaps | Verify each actual condition/identity/property-unit/composition-contamination/scope-recipient and all actual additions; blank UUIDs/applicable unmeasured quantities remain gaps, no scientific approval/complete actual inventory/publication. UK/HUD context is not a universal bundle/current global law/classification proof. | uk-supported-housing-2020; hud-service-functions-2013; who-healthcare-waste-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 9
+              column: 1
+            end:
+              offset: 300
+              line: 9
+              column: 54
+          text: "# Other social services with accommodation for adults"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 92921
+              line: 581
+              column: 1
+            end:
+              offset: 92943
+              line: 581
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_function"
+      identity_kind: "explicit"
+      unit_id: "normative_9727"
+      source_span:
+        start:
+          offset: 10878
+          line: 86
+          column: 1
+        end:
+          offset: 11193
+          line: 86
+          column: 316
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_stages"
+      identity_kind: "explicit"
+      unit_id: "normative_9727"
+      source_span:
+        start:
+          offset: 11194
+          line: 87
+          column: 1
+        end:
+          offset: 11575
+          line: 87
+          column: 382
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_family"
+      identity_kind: "explicit"
+      unit_id: "normative_9727"
+      source_span:
+        start:
+          offset: 11576
+          line: 88
+          column: 1
+        end:
+          offset: 12001
+          line: 88
+          column: 426
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_9727"
+      source_span:
+        start:
+          offset: 12002
+          line: 89
+          column: 1
+        end:
+          offset: 12431
+          line: 89
+          column: 430
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_modules"
+      identity_kind: "explicit"
+      unit_id: "normative_9727"
+      source_span:
+        start:
+          offset: 12432
+          line: 90
+          column: 1
+        end:
+          offset: 12723
+          line: 90
+          column: 292
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "boundary_destinations"
+      identity_kind: "explicit"
+      unit_id: "normative_9727"
+      source_span:
+        start:
+          offset: 12724
+          line: 91
+          column: 1
+        end:
+          offset: 13041
+          line: 91
+          column: 318
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_37354"
+      source_span:
+        start:
+          offset: 37448
+          line: 513
+          column: 1
+        end:
+          offset: 37885
+          line: 513
+          column: 438
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_household"
+      identity_kind: "explicit"
+      unit_id: "normative_37354"
+      source_span:
+        start:
+          offset: 37886
+          line: 514
+          column: 1
+        end:
+          offset: 38389
+          line: 514
+          column: 504
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_capacity"
+      identity_kind: "explicit"
+      unit_id: "normative_37354"
+      source_span:
+        start:
+          offset: 38390
+          line: 515
+          column: 1
+        end:
+          offset: 38850
+          line: 515
+          column: 461
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_lifetime"
+      identity_kind: "explicit"
+      unit_id: "normative_37354"
+      source_span:
+        start:
+          offset: 38851
+          line: 516
+          column: 1
+        end:
+          offset: 39282
+          line: 516
+          column: 432
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_92921"
+      source_span:
+        start:
+          offset: 92997
+          line: 585
+          column: 1
+        end:
+          offset: 93301
+          line: 585
+          column: 305
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_92921"
+      source_span:
+        start:
+          offset: 93302
+          line: 586
+          column: 1
+        end:
+          offset: 93689
+          line: 586
+          column: 388
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_92921"
+      source_span:
+        start:
+          offset: 93690
+          line: 587
+          column: 1
+        end:
+          offset: 94697
+          line: 587
+          column: 1008
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_92921"
+      source_span:
+        start:
+          offset: 94698
+          line: 588
+          column: 1
+        end:
+          offset: 94999
+          line: 588
+          column: 302
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_gaps"
+      identity_kind: "explicit"
+      unit_id: "normative_92921"
+      source_span:
+        start:
+          offset: 95000
+          line: 589
+          column: 1
+        end:
+          offset: 95424
+          line: 589
+          column: 425
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_9727"
+      source_span:
+        start:
+          offset: 9727
+          line: 71
+          column: 1
+        end:
+          offset: 9748
+          line: 71
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_9727"
+      source_span:
+        start:
+          offset: 9776
+          line: 75
+          column: 1
+        end:
+          offset: 10824
+          line: 82
+          column: 204
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37354"
+      source_span:
+        start:
+          offset: 37354
+          line: 509
+          column: 1
+        end:
+          offset: 37394
+          line: 509
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_92921"
+      source_span:
+        start:
+          offset: 92921
+          line: 581
+          column: 1
+        end:
+          offset: 92943
+          line: 581
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:443005cb39e1eaaea28913c9cf989c932117fde96d5c5d393d5eaec4614185c9"
+  generated_content_sha256: "sha256:162533d5adcfab2dcd688d9baa138d7c1cab1698917e1f4aea4dbeb3b7f4ecad"

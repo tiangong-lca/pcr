@@ -1,10 +1,1378 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "93193"
-  title: "Physiotherapeutic services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.human-health-and-social-care-services.physiotherapeutic-services"
+  classification_refs: "CPC 3.0 93193; exact"
+  covered_products: "Full section 1 qualified non-doctor physiotherapy/OT functions across actual settings/delivery routes"
+  excluded_products: "Independent medical-doctor care/nursing/other classified therapy, social/vocational assistance or pure fitness/education as such, device sale alone and duplicate integrated admission burdens"
+  representative_product: "One completed user case with fixed function/need/task/quality, actual duration and single-session/bounded-course scope"
+  production_route: "Assessment/defined goals → actual physiotherapy/OT tasks/support → documented deliverable/evaluation endpoint; actual individual/group/home/remote/assistive routes"
+  market_state: "Delivered defined health-function service, not an arbitrary exercise/minute/attendance count"
+functional_unit:
+  what: "Deliver qualified non-doctor physiotherapy/OT tasks for a defined functional/capability need"
+  how_much: "One completed user case with fixed function/task extent and single-session or bounded-course scope"
+  how_well: "Declare actual professional scope, quality/deliverable, user support and functional evaluation; no assumed equivalent success across needs/routes"
+  how_long_or_cycle: "Actual start/end, contact and included practice durations, every stage/visit and evaluation endpoint; unobserved independent practice remains explicit"
+  reference_flow_link: "therapy_case"
+system_boundary:
+  rules:
+    - rule_id: boundary_function
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual assessment, task/activity practice, manual/device/environment adaptation, aid fitting/training, evaluation and preparation/documentation support within the declared function. Select by professional scope; do not import entire doctor/nursing/social-assistance services as physiotherapy."
+      source_ids:
+        - un-cpc-2025
+        - who-rehabilitation
+    - rule_id: boundary_stages
+      applies_to: "foreground_system_boundary"
+      rule: "Single-session/bounded-course scope covers all declared stages, actual contact and included independent-home resources. Failed/consumed-cancelled work, standby and fallback paths retain responsibility or residuals, never erased into a false completion rate."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: boundary_modes
+      applies_to: "foreground_system_boundary"
+      rule: "Actual individual/group, home/community and phone/video paths retain site/user/quality/suitability. Digital delivery can require in-person follow-up or failed-call repeats; it does not automatically eliminate all travel/premises/devices. Compare actual routes with matched function/scope."
+      source_ids:
+        - nhs-physiotherapy
+        - worldphysio-digital
+    - rule_id: boundary_resources
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual materials, relevant device/premises lifetime, preparation/cleaning/disinfection and reuse. New user-provided aids are distinct from pre-existing/loan training aids; no new purchase per session or automatic zero burden for existing assets. Collect actual compatible cleaning/disinfection records."
+      source_ids:
+        - ghg-product-2011
+        - cdc-reprocessing
+    - rule_id: boundary_routes
+      applies_to: "foreground_system_boundary"
+      rule: "Complete purchased transport/digital modules are exclusive with own-operation/expanded resources for the same scope. Record actual outward/return/shared-purpose legs and endpoint/network/processing/storage stages. Waste uses specific material/contamination/recipient; transfer is not onsite elementary release."
+      source_ids:
+        - ghg-product-2011
+        - who-healthcare-waste-2024
+boundary_abstraction:
+  declared_starting_condition: "Physiotherapy/OT case starts with declared practitioner and user functional need/tasks; patient/pre-existing environment is not newly manufactured per session"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Full 93193 physiotherapy/OT function by actual profession/task, not all WHO rehabilitation or an entire admission"
+  recursive_input_rule: "Same-function subcontract components enter once with actual scope/reference, replacing covered resources; no recursive extra complete course/admission"
+  upstream_dataset_requirement: "Actual equipment/materials/aids, premises/device lifecycle, utilities/cleaning, actual travel/digital and waste-treatment supply"
+  disclosure: "User goal/need/task, all stages/durations/support, group-individual linkage, route interfaces, aid ownership, shared allocation, actual supplier stages/gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed defined physiotherapeutic service case"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "discipline/qualification"
+    - "functional goal/health or capability need"
+    - "user/support stratum"
+    - "exact task extent"
+    - "actual quality/deliverable/evaluation"
+    - "service_mode/durations/all stages/visits"
+    - "individual/group user-event linkage"
+    - "clinic/home/community/remote/hybrid route/suitability"
+    - "endpoint support/device/technical quality"
+    - "travel/shared purposes"
+    - "aid ownership"
+    - "geography/period"
+    - "supplier R/stages"
+    - "lifetime allocation/gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: case_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "cp_case verifies completed matched function/need/task/quality/mode cases N >0; raw output N normalizes to 1 without dividing literal 1 again."
+  - id: native_separation
+    applies_to: "therapy_case"
+    required_property_ref:
+      name: "Native extent"
+      uuid: ""
+    required_unit: "declared native unit"
+    rule: "Separate therapist minutes, user contact minutes, group-event duration, clinical completed cases, visits and task extent; attendance/exercises are not completed cases."
+  - id: native_units
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Actual dimension"
+      uuid: ""
+    required_unit: "declared row unit"
+    rule: "Count/volume/formulation conversion needs matching item mass, positive density/concentration and basis. Separate AC from DC/charging measurements; kWh-toMJ uses 3.6 once. Vehicle-km is not passenger-km. Digital clock/byte/retention-month conventions match actual R; therapy duration does not infer CPU or data traffic."
+process_map:
+  - id: therapy
+    name: "Defined physiotherapy or occupational-therapy case"
+    inclusion: "required"
+    inclusion_condition: "Actual task and row conditions; all routes are not presumed present"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: assets
+    name: "Actual shared and endpoint assets"
+    inclusion: "conditional"
+    inclusion_condition: "Actual task and row conditions; all routes are not presumed present"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: routes
+    name: "Actual travel and digital delivery"
+    inclusion: "conditional"
+    inclusion_condition: "Actual task and row conditions; all routes are not presumed present"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: waste
+    name: "Actual specific waste handoff"
+    inclusion: "conditional"
+    inclusion_condition: "Actual task and row conditions; all routes are not presumed present"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: therapy
+    label: "Defined physiotherapy or occupational-therapy case"
+    inputs:
+      product:
+        - row_id: electricity
+          role: "Electricity, alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Energy / kWh"
+          description: "Actual clinic, home-session or digital-endpoint AC supply only; meter equipment/lighting/cleaning/charging and attributed standby by site. Battery/DC energy is not assumed equal to outlet AC and supplier-covered power is not added twice."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids: []
+            ranges: []
+        - row_id: water
+          role: "Tap water for therapy-site cleaning"
+          name: "Tap water for therapy-site cleaning"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Only actual attributable hygiene/cleaning water; retain site, activity and wastewater destination rather than a universal quantity per appointment."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: ethanol
+          role: "Ethanol surface disinfectant solution"
+          name: "Ethanol surface disinfectant solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only this actual device/surface-compatible formulation and concentration; separate solution, active ethanol and wipe consumption. No default concentration or clinical protocol is prescribed."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: task_paper
+          role: "Printed paper therapy task sheet"
+          name: "Printed paper therapy task sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual task/adaptation or self-management sheets; record paper mass, printing coverage and reused versus issued copies. Printed exercises are not automatically a completed therapy case."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: splint_sheet
+          role: "Polycaprolactone thermoplastic orthotic sheet"
+          name: "Polycaprolactone thermoplastic orthotic sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only when the actual OT/physiotherapy task includes this material for a fitted aid; record grade, issued/fitted/offcut mass and processing energy. It is not a universal therapy material."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: walking_frame
+          role: "Aluminium walking frame"
+          name: "Aluminium walking frame"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only a product actually supplied/transferred as part of the declared fitting/training case; record actual design and supplier stages. A borrowed/training-stock or pre-existing user device is not another new frame: model its relevant supported use share separately."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: adaptive_spoon
+          role: "Stainless-steel adaptive spoon"
+          name: "Stainless-steel adaptive spoon"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only an aid actually provided for the specified activity-of-daily-living goal; record configuration, fit, supplied quantity and ownership. Reused demonstration tools need actual asset/use allocation rather than repeated purchase."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: wipe
+          role: "Polypropylene cleaning wipe"
+          name: "Polypropylene cleaning wipe"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only the actual disposable wipe; weigh consumed material separately from disinfectant solution and actual waste. Reusable cloths require their own life/laundering scope."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: therapy_case
+          role: "Completed defined physiotherapeutic service case"
+          name: "Completed defined physiotherapeutic service case"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One completed qualified-practitioner physiotherapy/OT case for one defined service user/function/need/task/quality and single-session or bounded-course scope; group attendance alone is not this output."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_case
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: assets
+    label: "Actual shared and endpoint assets"
+    inputs:
+      product:
+        - row_id: plinth
+          role: "Therapy treatment plinth"
+          name: "Therapy treatment plinth"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only the actual configuration used; retain full-life manufacturing/repair/retirement allocation, use/idle responsibility and separate real cleaning, without a default lifetime."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+        - row_id: ergometer
+          role: "Rehabilitation exercise ergometer"
+          name: "Rehabilitation exercise ergometer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only where the actual functional task uses this device; retain configuration, measured operating time/load and lifetime driver. It does not define the whole physiotherapy/OT category."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+        - row_id: mat
+          role: "Reusable polyurethane therapy mat"
+          name: "Reusable polyurethane therapy mat"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only for the actual mat material/design; distinguish lifetime manufacturing equivalents, in-use stock and actual physical retirement, with its compatible cleaning route."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+        - row_id: premises
+          role: "Therapy service premises"
+          name: "Therapy service premises"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Only actual attributable premises use with supported occupied area-time and full-life closure; home/remote service does not automatically receive a whole clinic footprint or free household space."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+        - row_id: tablet
+          role: "Tablet computer"
+          name: "Tablet computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only actual clinician or service-user endpoints within scope; retain owner/configuration, actual use and lifetime allocation separately. Existing equipment is not zero burden or a new purchase for each call."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: routes
+    label: "Actual travel and digital delivery"
+    inputs:
+      product:
+        - row_id: car_transport
+          role: "Passenger car transport service"
+          name: "Passenger car transport service"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Only an actual complete purchased transport leg, such as a home-visit journey, matching the provider native reference/occupancy/stages. Own-operation fuel, vehicle and emissions for that same leg are an exclusive alternative requiring their own specific records/exchanges, not extra to this service."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids: []
+            ranges: []
+        - row_id: network
+          role: "IP data transmission service"
+          name: "IP data transmission service"
+          flow_type: "product"
+          property_unit: "Data / GB"
+          description: "Only actual in-scope traffic with declared byte convention, both-direction/retry accounting and network stages. A participant-minute or nominal bitrate is not a measured GB and covered hosted-network traffic is not counted twice."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids: []
+            ranges: []
+        - row_id: video_processing
+          role: "Videoconference media processing service"
+          name: "Videoconference media processing service"
+          flow_type: "product"
+          property_unit: "Hosted meeting time / h"
+          description: "Only actual hosted meeting processing at specified concurrent capacity/quality and supplier wall-clock reference. CPU/core time is a different native quantity and cannot be inferred from therapy duration; unknown matching support stays a gap."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids: []
+            ranges: []
+        - row_id: storage
+          role: "Cloud data storage service"
+          name: "Cloud data storage service"
+          flow_type: "product"
+          property_unit: "Data-time / GB-month"
+          description: "Only records actually retained within declared service responsibility; preserve stored-byte/time trajectory, provider byte/month definition and retention endpoint. No generic thirty-day month or automatic forever/zero storage."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: waste
+    label: "Actual specific waste handoff"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_paper
+          role: "Discarded paper therapy task sheet"
+          name: "Discarded paper therapy task sheet"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual discarded paper with privacy/contamination and recipient/recycling/disposal specified; issued material retained by users is not immediate clinic waste."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: used_wipe
+          role: "Used polypropylene cleaning wipe"
+          name: "Used polypropylene cleaning wipe"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record actual contaminated wipe mass and retained liquid separately from dry polymer/composition where required; trace the actual recipient, not an assumed medical-waste intensity."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: splint_offcut
+          role: "Polycaprolactone orthotic-sheet offcut"
+          name: "Polycaprolactone orthotic-sheet offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual discarded offcuts from the specified aid fabrication; distinguish reusable returned stock, fitted product and actual disposal/recycling."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: wastewater
+          role: "Therapy-site cleaning wastewater for treatment"
+          name: "Therapy-site cleaning wastewater for treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Only actual attributable discharge, with cleaning-chemical composition and destination; a treatment transfer is not an elementary environmental release and segregated liquids are not counted twice."
+          amount:
+            expression: "Produce the raw native cohort total from matched-case originals; allocate only unassigned pools. Scale supplier inventory by actual q/R, then normalize once by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_group
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign direct supplies/contact to user-events first. Allocate unassigned shared room/device/therapist-support/group/fallback pools with supported actual drivers, preserving all participants and other strata. Attendance is not completion; never copy the complete group burden to each person. Equal division needs actual equal-load evidence, not automatic headcount."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_route
+    applies_to: "foreground_burden_allocation"
+    rule: "Home/user trips retain actual leg routes, outward/return/shared purposes and failed-visit responsibility; all beneficiaries plus residuals conserve totals, with no full tour added per case. Digital shared meetings/network/processing/retention similarly avoid stage duplication; clinical headcount does not multiply host processing time without evidence."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_lifetime
+    applies_to: "foreground_burden_allocation"
+    rule: "Manufacturing equivalents differ from purchases/opening in-use stock/current physical retirement. Persistent ledgers cover all users/periods, idle/reserved/early-retirement responsibility and uncertain future life, retaining revisions/remaining shares and closure to 1. Native already-per-use lifecycle service and expanded assets are exclusive."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocation_scope
+    applies_to: "foreground_burden_allocation"
+    rule: "Clinical components, loan aids, new user-supplied products, complete modules and expanded stages replace actual coverage without duplicate manufacture/energy/network/transport/treatment; recovery gives no automatic credit."
+    source_ids:
+      - ghg-product-2011
+      - who-healthcare-waste-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_case
+      process_id: "therapy"
+      flow_role: "therapy_case"
+      record_type: "User-function case/event ledger"
+      raw_fields: "anonymous user; discipline/qualification; health/function need/goal/task extent; session/course mode; baseline/endpoint/quality/deliverable; all stages/durations and practice observation; group attendance versus individual completion linkage; route suitability/support; failed/cancelled/fallback; complete N"
+      collection_method: "Verify actual completed professional delivery rather than booking/exercise/attendance; preserve group events, individual goals/completion, incomplete courses and other strata separately."
+      unit: "Item(s); min; h; native task units"
+      frequency: "each case/stage, group event, leg or digital interval"
+      temporal_coverage: "complete matched cohort and declared support/retention period"
+      site_scope: "actual provider/user sites and supplier scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original professional/measurement/route/digital logs, complete denominators, scope/conservation evidence"
+    - protocol_id: cp_utility
+      process_id: "therapy"
+      flow_role: "electricity"
+      record_type: "Site/device meter ledger"
+      raw_fields: "raw AC kWh; site/geography/voltage/mix; devices/cleaning/charging; DC records or measured charging relationship; load/standby; cohort/all-user drivers; supplier R/function/quality/stages/version"
+      collection_method: "Measure actual outlet supply boundaries and keep home/user endpoints distinct from clinic; direct/supplier-covered power is not allocated again."
+      unit: "kWh"
+      frequency: "each case/stage, group event, leg or digital interval"
+      temporal_coverage: "complete matched cohort and declared support/retention period"
+      site_scope: "actual provider/user sites and supplier scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original professional/measurement/route/digital logs, complete denominators, scope/conservation evidence"
+    - protocol_id: cp_material
+      process_id: "therapy"
+      flow_role: "water; ethanol; task_paper; splint_sheet; walking_frame; adaptive_spoon; wipe"
+      record_type: "Specific material/aid ledger"
+      raw_fields: "specific product/composition/concentration; mass/volume/count/item mass/density; external receipts/opening/closing unused stock/returns/transfers or issues/internal returns; fitting/issued/loan ownership; packaging/loss; supplier R/unit/function/quality/stages/version"
+      collection_method: "Purchases are not use; internal returns in closing stock are not subtracted again. Separate new product provision from pre-existing/loan use and cleaning formulation/ingredient/wipe."
+      unit: "kg; m3; Item(s)"
+      frequency: "each case/stage, group event, leg or digital interval"
+      temporal_coverage: "complete matched cohort and declared support/retention period"
+      site_scope: "actual provider/user sites and supplier scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original professional/measurement/route/digital logs, complete denominators, scope/conservation evidence"
+    - protocol_id: cp_travel
+      process_id: "routes"
+      flow_role: "car_transport"
+      record_type: "Actual travel-leg ledger"
+      raw_fields: "leg start/end/distance; vehicle service/occupancy/capacity; outward/return/empty/detour; visit/user/purpose; shared non-therapy purposes and failed/cancelled work; direct/shared legs; complete-purchased versus own-stage choice; actual supplier R/unit/function/quality/coverage"
+      collection_method: "Reconcile actual routes/all beneficiary purposes including empty returns/failures. Complete purchased legs and own resources are exclusive; no unsupported vehicle/passenger-km conversion."
+      unit: "vehicle-km; actual occupancy/native alternatives separately"
+      frequency: "each case/stage, group event, leg or digital interval"
+      temporal_coverage: "complete matched cohort and declared support/retention period"
+      site_scope: "actual provider/user sites and supplier scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original professional/measurement/route/digital logs, complete denominators, scope/conservation evidence"
+    - protocol_id: cp_digital
+      process_id: "routes"
+      flow_role: "network; video_processing; storage"
+      record_type: "Digital-stage native usage ledger"
+      raw_fields: "user/meeting event time/concurrency/quality; completed/failed/retry/in-person fallback; supplier processing clock wall/core; canonical traffic boundary bytes/directions/retries and GB/GiB convention; stored-byte/time trajectory/month definition/retention/deletion; endpoint/network/processing/storage coverage; actual R/unit/capacity/stages/version"
+      collection_method: "Use actual native logs; therapy minutes do not infer CPU/bitrate traffic. Do not add the same packet observed at multiple endpoints; remove covered stages. Unknown supplier reference/retention remains a gap."
+      unit: "GB; hosted meeting h; GB-month; actual other clocks separate"
+      frequency: "each case/stage, group event, leg or digital interval"
+      temporal_coverage: "complete matched cohort and declared support/retention period"
+      site_scope: "actual provider/user sites and supplier scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original professional/measurement/route/digital logs, complete denominators, scope/conservation evidence"
+    - protocol_id: cp_waste
+      process_id: "waste"
+      flow_role: "waste_paper; used_wipe; splint_offcut; wastewater"
+      record_type: "Specific waste/recipient ledger"
+      raw_fields: "actual composition/contamination; raw mass/volume/tare; reuse return versus disposal; user-retained paper; wipe liquid/dry polymer; fitted/offcut sheet; recipient/transport/treatment; supplier treatment R/unit/stages"
+      collection_method: "Measure each segregated stream and recipient tickets; unused stock is not waste and treatment transfer is not onsite release. Reconcile actual asset retirement separately against lifetime-stage coverage."
+      unit: "kg; m3"
+      frequency: "each case/stage, group event, leg or digital interval"
+      temporal_coverage: "complete matched cohort and declared support/retention period"
+      site_scope: "actual provider/user sites and supplier scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original professional/measurement/route/digital logs, complete denominators, scope/conservation evidence"
+    - protocol_id: cp_supplier
+      process_id: "therapy"
+      flow_role: "supplier-backed exchanges in therapy"
+      record_type: "Actual supplier reference and scope companion record"
+      raw_fields: "actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage"
+      collection_method: "Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for therapy. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual native supplier unit"
+      frequency: "each actual supplier version/scope binding"
+      temporal_coverage: "actual supplier coverage period and life stages"
+      site_scope: "supplier and selected service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original supplier reference/stage/quality/configuration evidence, scaling and replacement record"
+    - protocol_id: cp_supplier_assets
+      process_id: "assets"
+      flow_role: "supplier-backed exchanges in assets"
+      record_type: "Actual supplier reference and scope companion record"
+      raw_fields: "actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage"
+      collection_method: "Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for assets. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual native supplier unit"
+      frequency: "each actual supplier version/scope binding"
+      temporal_coverage: "actual supplier coverage period and life stages"
+      site_scope: "supplier and selected service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original supplier reference/stage/quality/configuration evidence, scaling and replacement record"
+    - protocol_id: cp_supplier_routes
+      process_id: "routes"
+      flow_role: "supplier-backed exchanges in routes"
+      record_type: "Actual supplier reference and scope companion record"
+      raw_fields: "actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage"
+      collection_method: "Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for routes. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual native supplier unit"
+      frequency: "each actual supplier version/scope binding"
+      temporal_coverage: "actual supplier coverage period and life stages"
+      site_scope: "supplier and selected service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original supplier reference/stage/quality/configuration evidence, scaling and replacement record"
+    - protocol_id: cp_supplier_waste
+      process_id: "waste"
+      flow_role: "supplier-backed exchanges in waste"
+      record_type: "Actual supplier reference and scope companion record"
+      raw_fields: "actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage"
+      collection_method: "Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for waste. Link shared records by source ID and count each quantity once across processes."
+      unit: "actual native supplier unit"
+      frequency: "each actual supplier version/scope binding"
+      temporal_coverage: "actual supplier coverage period and life stages"
+      site_scope: "supplier and selected service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original supplier reference/stage/quality/configuration evidence, scaling and replacement record"
+    - protocol_id: cp_asset_therapy
+      process_id: "therapy"
+      flow_role: "asset use and shared lifetime drivers in therapy"
+      record_type: "Persistent whole-life asset ledger"
+      raw_fields: "actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all N unit and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation"
+      collection_method: "Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for therapy. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each service unit, batch, transfer or meter interval"
+      temporal_coverage: "complete matched service cohort and attributed support period"
+      site_scope: "actual institutions/devices and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence"
+    - protocol_id: cp_asset
+      process_id: "assets"
+      flow_role: "plinth; ergometer; mat; premises; tablet"
+      record_type: "Persistent whole-life asset ledger"
+      raw_fields: "actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all N unit and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation"
+      collection_method: "Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for assets. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each service unit, batch, transfer or meter interval"
+      temporal_coverage: "complete matched service cohort and attributed support period"
+      site_scope: "actual institutions/devices and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence"
+    - protocol_id: cp_asset_routes
+      process_id: "routes"
+      flow_role: "asset use and shared lifetime drivers in routes"
+      record_type: "Persistent whole-life asset ledger"
+      raw_fields: "actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all N unit and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation"
+      collection_method: "Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for routes. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each service unit, batch, transfer or meter interval"
+      temporal_coverage: "complete matched service cohort and attributed support period"
+      site_scope: "actual institutions/devices and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence"
+    - protocol_id: cp_asset_waste
+      process_id: "waste"
+      flow_role: "asset use and shared lifetime drivers in waste"
+      record_type: "Persistent whole-life asset ledger"
+      raw_fields: "actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all N unit and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation"
+      collection_method: "Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for waste. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each service unit, batch, transfer or meter interval"
+      temporal_coverage: "complete matched service cohort and attributed support period"
+      site_scope: "actual institutions/devices and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence"
+  calculation_rules:
+    - id: service_normalization
+      applies_to: "all inventory rows"
+      rule: "For every non-reference row normalized exchange = A / N with finite A >=0 and positive actual completed-unit count N in one fixed mode/function/native-extent stratum. Raw service output is N Item(s), normalized output 1 Item(s); never divide literal 1 again. This is the sole division by N."
+      inputs:
+        - cp_case
+        - A
+        - N
+      output: "exchange per reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: native_pool
+      applies_to: "all inventory rows except therapy_case"
+      rule: "A = raw direct cohort total + pool P × cohort driver D / all-user driver T when a shared pool is allocated. D sums matched workload over all N units, T covers all users plus assigned idle/QC/failed/cancelled work in the same place/period. Remove direct assignments from P first; require finite nonnegative terms, T >0 and 0 <= D <= T. If no overlapping pool exists, set P=0 and A=direct total without evaluating D/T. Allocations plus residuals conserve each pool; no normalization here."
+      inputs:
+        - cp_case
+        - "each native protocol"
+        - P
+        - D
+        - T
+      output: "attributed raw cohort total A"
+      source_ids:
+        - ghg-product-2011
+    - id: supplier_native
+      applies_to: "all inventory rows"
+      rule: "Whenever importing a supplier inventory vector V_R, record its actual finite positive reference amount R, unit/property, reference flow/function, native extent, quality/state, technology/configuration, geography/period/version and covered life stages. Match these to raw cohort native demand q_native, finite and nonnegative; q_native is the attributed raw native amount A from native_pool; after a documented compatible unit conversion, raw cohort inventory = (q_native / R) × V_R. No assumption R=1 and no fee/function substitution is allowed. This is upstream vector scaling, not division by service count N; service_normalization alone divides the resulting raw cohort inventory by N. Choose either a complete-lifecycle supplier inventory for its declared scope or disjoint stage inventories whose combined coverage is documented; omit duplicate explicit stages/flows. Choose either native_service representation with its true supplier service flow/quantity and already allocated lifetime coverage, or expanded_lifetime physical-asset representation from asset_native. These are exclusive for the same scope: do not divide a per-use service inventory by lifetime again, or apply a service reference to a physical asset card. A native service replacement needs its own exact service exchange and removes covered asset/resources. Unknown R, unit/function/quality or stage coverage is an unresolved supplier input."
+      inputs:
+        - cp_supplier
+        - cp_supplier_assets
+        - cp_supplier_routes
+        - cp_supplier_waste
+        - "applicable native protocols"
+        - q_native
+        - R
+        - V_R
+      output: "raw cohort supplier inventory vector"
+      source_ids: []
+    - id: stock_formulation
+      applies_to: "water; ethanol; task_paper; splint_sheet; walking_frame; adaptive_spoon; wipe"
+      rule: "For each specific product raw cohort consumption = opening attributable stock + external receipts - closing usable stock - usable external returns/transfers out. Internal returns already in closing stock are not subtracted again. Alternatively use reconciled issues - usable returns to the same stock; never add both methods. Reconcile consumption to administered/analytical use, opened-unused loss, waste and other evidenced destinations. Volume × positive matching density gives mass. Active ingredient/solute mass = formulation mass × supported mass fraction, or volume × mass-per-volume concentration with compatible units; fractions within 0–1. Do not duplicate full-formulation packaging with explicit bag/packaging rows."
+      inputs:
+        - cp_material
+        - "stock/issue/destination records"
+      output: "raw cohort product consumption and separate ingredient quantity"
+      source_ids: []
+    - id: asset_native
+      applies_to: "plinth; ergometer; mat; premises; tablet"
+      rule: "Only for expanded_lifetime representation, raw cohort physical asset quantity q_asset = actual asset quantity Q_asset × sum of matched lifetime-use drivers over all N units / supported whole-life driver L. Q_asset is the actual asset quantity and is distinct from supplier reference R. Require finite nonnegative quantities, L >0, matching configuration/driver units and cross-beneficiary fractions <=1. Use occupied area-time for buildings and supported operating-use/cycle drivers for devices, with idle/reserved responsibility and uncertain future use recorded. Pass q_asset first to native_pool as a direct native quantity without an overlapping asset pool; after attribution, supplier_native scales a matching physical-asset supplier vector by resulting A / R, never by asset quantity alone unless documented R=1. Choose complete lifecycle or non-overlapping stage coverage; never combine with an already lifetime-allocated native service for the same scope. This rule produces only unnormalized physical q_asset, not an already scaled supplier vector. After attribution and supplier-vector scaling, service_normalization divides each respective raw quantity by N once."
+      inputs:
+        - cp_asset_therapy
+        - cp_asset
+        - cp_asset_routes
+        - cp_asset_waste
+        - cp_supplier
+        - cp_supplier_assets
+        - cp_supplier_routes
+        - cp_supplier_waste
+        - Q_asset
+        - "all cohort drivers"
+        - L
+        - R
+        - V_R
+      output: "raw cohort physical-asset quantity and matched scaled inventory"
+      source_ids: []
+    - id: lifetime_close
+      applies_to: "plinth; ergometer; mat; premises; tablet"
+      rule: "For each asset and inventory-scope ledger, reconcile sum of all booked beneficiary fractions plus explicit remaining fraction =1 at each revision. Include all users, periods, idle/reserved-capacity responsibility and early-retirement/unfulfilled-use responsibility; a fraction is not erased because no completed service received it. Preserve original denominators, assumptions, dated revisions, previously booked fractions and linked adjustments; never silently overwrite history or restart the asset. At actual lifetime closure, remaining fraction must be zero only after a documented consistent assignment to actual responsible beneficiaries/residual accounts, with no overlap and a closed total of 1. Until then retain the explicit remaining fraction and do not claim complete lifetime allocation. Revised life estimates must reconcile prior booking and future/residual responsibility rather than rescale history invisibly."
+      inputs:
+        - cp_asset_therapy
+        - cp_asset
+        - cp_asset_routes
+        - cp_asset_waste
+        - "original/revised lifetime ledgers"
+        - "all beneficiaries"
+        - "residual accounts"
+      output: "auditable lifetime closure or explicit remaining share"
+      source_ids: []
+    - id: group_native
+      applies_to: "all inventory rows"
+      rule: "Retain each group event actual total load and all user-function strata. Direct materials/contact stay with users; share only unassigned pools using supported load-time/area-use/actual-support drivers with all shares plus residuals conserved, then sum raw quantities for completed matched user cases. Do not copy the whole event to each person, count attendance as completion or mix unlike goal/quality strata in N. Incomplete/failed/idle/fallback work retains explicit responsibility."
+      inputs:
+        - cp_case
+        - "applicable native protocols"
+        - "group/all-user drivers"
+      output: "attributed raw cohort quantities or explicit residual"
+      source_ids:
+        - ghg-product-2011
+    - id: travel_native
+      applies_to: "car_transport"
+      rule: "From actual leg distances and all visit/other-purpose ledgers, raw cohort transport = directly assigned vehicle-km + unassigned shared-tour vehicle-km × supported cohort driver / all-beneficiary driver, with positive denominator and conserved fractions/residuals. Count outward/empty-return/detour/failure once; assigned legs are not shared again. Scale complete purchased service with matching vehicle-km R. Own operation replaces it with actual fuel-specific consumption, vehicle lifetime and species releases/exchanges/methods, not an added purchased module. The car service is a conditional example; every other actual mode needs its own exact exchange/reference, with no car proxy for a bus, rail, cycle or walking route. Passenger-km needs actual occupancy/same-leg functional evidence, never assumed one-person-car or clinical-case count as passenger distance."
+      inputs:
+        - cp_travel
+        - "actual leg/purpose/occupancy records"
+        - cp_supplier
+        - cp_supplier_assets
+        - cp_supplier_routes
+        - cp_supplier_waste
+      output: "raw cohort matched native transport quantity"
+      source_ids: []
+    - id: digital_native
+      applies_to: "network; video_processing; storage"
+      rule: "Network quantity uses actual byte logs at one canonical boundary and the declared GB convention; directions/retries follow supplier scope and duplicate packet observations at several endpoints are not added. Hosted processing uses matching actual event wall-clock, concurrent capacity/quality/stages, not CPU inferred from therapy minutes/headcount. A core-time or participant-minute supplier reference requires its matching service and actually measured quantity, not unsupported conversion. Storage is the integral of actual retained bytes over time, converted with provider byte/month conventions and explicit retention/deletion/future unobserved responsibility; no default thirty-day month or zero retention. Scale each stage by actual positive R; remove network/processing/storage/endpoint stages already in a complete hosted module. Allocate only unassigned shares and normalize once."
+      inputs:
+        - cp_digital
+        - "actual usage/clock/byte-time records"
+        - cp_supplier
+        - cp_supplier_assets
+        - cp_supplier_routes
+        - cp_supplier_waste
+      output: "raw cohort stage-specific native digital quantities/matched vectors"
+      source_ids: []
+    - id: conversion_native
+      applies_to: "water; ethanol; task_paper; splint_sheet; walking_frame; adaptive_spoon; wipe"
+      rule: "Volume × matching positive density gives raw mass; count × supported matching-configuration item mass; ingredient mass equals actual formulation mass × supported mass fraction or volume × matching mass-per-volume concentration, with consistent units and fractions 0–1. Provided aids use actual transferred quantities and matched R, not clinical sessions as new supply. Loan/pre-existing aids use actual lifetime/use representation rather than another whole new product."
+      inputs:
+        - cp_material
+        - "measurement/composition/ownership"
+        - cp_supplier
+        - cp_supplier_assets
+        - cp_supplier_routes
+        - cp_supplier_waste
+      output: "raw cohort compatible native material quantities"
+      source_ids: []
+    - id: waste_native
+      applies_to: "waste_paper; used_wipe; splint_offcut; wastewater"
+      rule: "Reconcile actual tare-corrected raw mass/volume with issues, usable returns, user retention, fitted/offcut material and actual waste recipients. Keep dry material/residual liquid/contamination distinct; segregated liquid is not also mixed wastewater and treatment-module emissions are not duplicate onsite releases. Recovery gives no automatic avoided-production credit."
+      inputs:
+        - cp_waste
+        - cp_material
+        - "recipient/treatment evidence"
+      output: "raw cohort specific waste quantities"
+      source_ids:
+        - who-healthcare-waste-2024
+  data_quality_requirements:
+    - id: quality_function
+      applies_to: "therapy_case"
+      requirement: "Verify actual qualification, user functional need/goal/task/duration/quality/endpoint and individual/group-event/denominator linkage. Disclose unobserved practice/incomplete courses; clinical counts do not imply success."
+      evidence: "cp_case; un-cpc-2025"
+    - id: quality_route
+      applies_to: "all inventory rows"
+      requirement: "Retain actual site/group/home/remote records and suitability/support. No full leg/meeting copied per person; match actual supplier unit/capacity/clock/bytes/retention/stages and retain unknowns."
+      evidence: "cp_travel; cp_digital; worldphysio-digital"
+    - id: quality_life
+      applies_to: "all inventory rows"
+      requirement: "Preserve native→attribution→q/R→single normalization, actual device/reuse cleaning, lifetime revisions/remaining shares and separate physical retirement. Trace geography/period/coverage with no default intensity or free existing device."
+      evidence: "cp_supplier; cp_supplier_assets; cp_supplier_routes; cp_supplier_waste; cp_asset_therapy; cp_asset; cp_asset_routes; cp_asset_waste; actual records"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify actual qualified non-doctor physiotherapy/ergotherapy/OT function and section 1 boundaries with doctor care, nursing, other therapy, social/vocational assistance and pure fitness/education; broad WHO rehabilitation does not establish CPC coverage."
+    source_ids:
+      - un-cpc-2025
+  - rule_id: validate_reference
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require all qualifiers, one unique therapy_case output of 1 Item(s), N >0 and matching goal/need/function/task/quality/mode. Exercises/minutes/attendance/bookings are not equivalent cases; incomplete courses cannot count as complete."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_conservation
+    applies_to: "foreground_dataset_conformance"
+    rule: "No shared fraction on direct/already assigned totals, no full group/leg/meeting per person and allocations plus residuals conserve totals. Match positive R/unit/function/capacity/quality/stages; complete/split and native-service/expanded-lifetime representations are exclusive. Divide by N once with preserved lifetime revisions/closure."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_routes
+    applies_to: "foreground_dataset_conformance"
+    rule: "Complete purchased transport excludes own same-leg resources; AC/DC need support, canonical network boundaries/processing clocks/retention units are not guessed from therapy duration. New aid supply is not inflated by repeated sessions; pre-existing/loan use is not zero burden."
+    source_ids:
+      - "actual route and supplier records"
+  - rule_id: validate_gaps
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify actual conditions, identity/property/unit, supplier stages and cleaning/waste destinations per atomic row. Unverified identity/applicable unmeasured resources remain gaps, preventing scientific-approval, actual-inventory-completeness or publication claims."
+    source_ids:
+      - who-healthcare-waste-2024
+published_dataset_profile:
+  dataset_role: "Foreground physiotherapy/OT case inventory for fixed qualified-practitioner/user-function/need/task/quality scope"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Defined service/component only where function/need/task/quality/mode/route scope matches, with covered burdens removed from parent"
+  excluded_use: "Universal rehabilitation proxy, exercise/minute/attendance equivalence, incomplete-course completion, unsupported remote savings/clinical equivalence or duplicate supply stages"
+  required_metadata: "All qualifiers, actual qualification/goals/evaluation, user/group linkage, stages/durations, travel/digital native measurement, supplier R/stages and device ownership/lifetime"
+  required_quality_disclosure: "Measured/unobserved scope, strata, UUID/property/unit status, route/digital quality, shared allocation, lifetime remaining/revisions, support coverage, actual waste/uncertainty"
+  update_trigger: "Material changes in functional need/task/quality/mode/route, stages, device supply, travel/digital service or treatment responsibility"
+data_sources:
+  - id: "un-cpc-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), pp. 505–512 and 532;93193, 93119, 93199, 93411/93412, 92912, 97230. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Full physiotherapy/OT/provider scope and adjacent boundaries; reference strata/equations are authored methods"
+  - id: "who-rehabilitation"
+    type: "official_guidance"
+    reference: "WHO Rehabilitation (22 April 2024), Overview and settings/workforce. https://www.who.int/news-room/fact-sheets/detail/rehabilitation (retrieved 2026-12-09)"
+    used_for: "Individual functional goals, task/environment/aids/settings context; not all WHO rehabilitation mapped to 93193"
+  - id: "nhs-physiotherapy"
+    type: "official_guidance"
+    reference: "NHS Physiotherapy (reviewed 3 April 2025), How to get physiotherapy; What happens during physiotherapy. https://www.nhs.uk/tests-and-treatments/physiotherapy/ (retrieved 2026-12-09)"
+    used_for: "Home/group/phone/video and assessment context, no UK payment/eligibility transfer, clinical parameters or universal route equivalence"
+  - id: "worldphysio-digital"
+    type: "official_guidance"
+    reference: "World Physiotherapy/INPTRA Digital Physical Therapy Practice Task Force Report (cover 15 May 2019; official served file 2021), printed pp. 4–7, 13, 19. https://world.physio/sites/default/files/2021-06/digital-practice-report-2021-FINAL.pdf"
+    used_for: "Digital task suitability/user support/professional scope/quality context; not current global regulation, automatic OT equivalence or network-energy factors"
+  - id: "ghg-product-2011"
+    type: "official_guidance"
+    reference: "GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), printed pp. 28, 31, 36, 62–63. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Service/shared-attribution principles, GHG only; device/digital/travel equations and capital closure are authored methods, not all-impact/intensity factors"
+  - id: "cdc-reprocessing"
+    type: "official_guidance"
+    reference: "CDC Recommendations for Disinfection and Sterilization in Healthcare Facilities (7 December 2023), cleaning and noncritical device/surface context. https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/summary-recommendations.html"
+    used_for: "Actual device-compatible cleaning/disinfection records, no default formulation/concentration/per-session amount"
+  - id: "who-healthcare-waste-2024"
+    type: "official_guidance"
+    reference: "WHO Health-care waste (24 October 2024), Types of waste and Environmental and climate impact. https://www.who.int/news-room/fact-sheets/detail/health-care-waste"
+    used_for: "Actual contamination/recipient/treatment context, no institutional average waste fraction"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:75aafeeb2fba88ffed9c58c453c2921a43724ca5cd5a9ce704ec8d546f63322e"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8352"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8352
+          line: 72
+          column: 1
+        end:
+          offset: 11153
+          line: 93
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Physiotherapy/OT case starts with declared practitioner and user functional need/tasks; patient/pre-existing environment is not newly manufactured per session |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Full 93193 physiotherapy/OT function by actual profession/task, not all WHO rehabilitation or an entire admission |\n| recursive_input_rule | Same-function subcontract components enter once with actual scope/reference, replacing covered resources; no recursive extra complete course/admission |\n| upstream_dataset_requirement | Actual equipment/materials/aids, premises/device lifecycle, utilities/cleaning, actual travel/digital and waste-treatment supply |\n| disclosure | User goal/need/task, all stages/durations/support, group-individual linkage, route interfaces, aid ownership, shared allocation, actual supplier stages/gaps |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| boundary_function | Include actual assessment, task/activity practice, manual/device/environment adaptation, aid fitting/training, evaluation and preparation/documentation support within the declared function. Select by professional scope; do not import entire doctor/nursing/social-assistance services as physiotherapy. | un-cpc-2025; who-rehabilitation |\n| boundary_stages | Single-session/bounded-course scope covers all declared stages, actual contact and included independent-home resources. Failed/consumed-cancelled work, standby and fallback paths retain responsibility or residuals, never erased into a false completion rate. | ghg-product-2011 |\n| boundary_modes | Actual individual/group, home/community and phone/video paths retain site/user/quality/suitability. Digital delivery can require in-person follow-up or failed-call repeats; it does not automatically eliminate all travel/premises/devices. Compare actual routes with matched function/scope. | nhs-physiotherapy; worldphysio-digital |\n| boundary_resources | Include actual materials, relevant device/premises lifetime, preparation/cleaning/disinfection and reuse. New user-provided aids are distinct from pre-existing/loan training aids; no new purchase per session or automatic zero burden for existing assets. Collect actual compatible cleaning/disinfection records. | ghg-product-2011; cdc-reprocessing |\n| boundary_routes | Complete purchased transport/digital modules are exclusive with own-operation/expanded resources for the same scope. Record actual outward/return/shared-purpose legs and endpoint/network/processing/storage stages. Waste uses specific material/contamination/recipient; transfer is not onsite elementary release. | ghg-product-2011; who-healthcare-waste-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 9
+              column: 1
+            end:
+              offset: 250
+              line: 9
+              column: 29
+          text: "# Physiotherapeutic services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8352
+              line: 72
+              column: 1
+            end:
+              offset: 8373
+              line: 72
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31418"
+      family: "allocation"
+      span:
+        start:
+          offset: 31418
+          line: 442
+          column: 1
+        end:
+          offset: 32999
+          line: 451
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_group | Assign direct supplies/contact to user-events first. Allocate unassigned shared room/device/therapist-support/group/fallback pools with supported actual drivers, preserving all participants and other strata. Attendance is not completion; never copy the complete group burden to each person. Equal division needs actual equal-load evidence, not automatic headcount. | ghg-product-2011 |\n| allocation_route | Home/user trips retain actual leg routes, outward/return/shared purposes and failed-visit responsibility; all beneficiaries plus residuals conserve totals, with no full tour added per case. Digital shared meetings/network/processing/retention similarly avoid stage duplication; clinical headcount does not multiply host processing time without evidence. | ghg-product-2011 |\n| allocation_lifetime | Manufacturing equivalents differ from purchases/opening in-use stock/current physical retirement. Persistent ledgers cover all users/periods, idle/reserved/early-retirement responsibility and uncertain future life, retaining revisions/remaining shares and closure to 1. Native already-per-use lifecycle service and expanded assets are exclusive. | ghg-product-2011 |\n| allocation_scope | Clinical components, loan aids, new user-supplied products, complete modules and expanded stages replace actual coverage without duplicate manufacture/energy/network/transport/treatment; recovery gives no automatic credit. | ghg-product-2011; who-healthcare-waste-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 9
+              column: 1
+            end:
+              offset: 250
+              line: 9
+              column: 29
+          text: "# Physiotherapeutic services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31418
+              line: 442
+              column: 1
+            end:
+              offset: 31458
+              line: 442
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_60406"
+      family: "validation"
+      span:
+        start:
+          offset: 60406
+          line: 498
+          column: 1
+        end:
+          offset: 62085
+          line: 508
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_scope | Verify actual qualified non-doctor physiotherapy/ergotherapy/OT function and section 1 boundaries with doctor care, nursing, other therapy, social/vocational assistance and pure fitness/education; broad WHO rehabilitation does not establish CPC coverage. | un-cpc-2025 |\n| validate_reference | Require all qualifiers, one unique therapy_case output of 1 Item(s), N >0 and matching goal/need/function/task/quality/mode. Exercises/minutes/attendance/bookings are not equivalent cases; incomplete courses cannot count as complete. | ghg-product-2011 |\n| validate_conservation | No shared fraction on direct/already assigned totals, no full group/leg/meeting per person and allocations plus residuals conserve totals. Match positive R/unit/function/capacity/quality/stages; complete/split and native-service/expanded-lifetime representations are exclusive. Divide by N once with preserved lifetime revisions/closure. | ghg-product-2011 |\n| validate_routes | Complete purchased transport excludes own same-leg resources; AC/DC need support, canonical network boundaries/processing clocks/retention units are not guessed from therapy duration. New aid supply is not inflated by repeated sessions; pre-existing/loan use is not zero burden. | actual route and supplier records |\n| validate_gaps | Verify actual conditions, identity/property/unit, supplier stages and cleaning/waste destinations per atomic row. Unverified identity/applicable unmeasured resources remain gaps, preventing scientific-approval, actual-inventory-completeness or publication claims. | who-healthcare-waste-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 9
+              column: 1
+            end:
+              offset: 250
+              line: 9
+              column: 29
+          text: "# Physiotherapeutic services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 60406
+              line: 498
+              column: 1
+            end:
+              offset: 60428
+              line: 498
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_function"
+      identity_kind: "explicit"
+      unit_id: "normative_8352"
+      source_span:
+        start:
+          offset: 9391
+          line: 87
+          column: 1
+        end:
+          offset: 9749
+          line: 87
+          column: 359
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_stages"
+      identity_kind: "explicit"
+      unit_id: "normative_8352"
+      source_span:
+        start:
+          offset: 9750
+          line: 88
+          column: 1
+        end:
+          offset: 10048
+          line: 88
+          column: 299
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_modes"
+      identity_kind: "explicit"
+      unit_id: "normative_8352"
+      source_span:
+        start:
+          offset: 10049
+          line: 89
+          column: 1
+        end:
+          offset: 10399
+          line: 89
+          column: 351
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_8352"
+      source_span:
+        start:
+          offset: 10400
+          line: 90
+          column: 1
+        end:
+          offset: 10772
+          line: 90
+          column: 373
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_8352"
+      source_span:
+        start:
+          offset: 10773
+          line: 91
+          column: 1
+        end:
+          offset: 11151
+          line: 91
+          column: 379
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_group"
+      identity_kind: "explicit"
+      unit_id: "normative_31418"
+      source_span:
+        start:
+          offset: 31512
+          line: 446
+          column: 1
+        end:
+          offset: 31918
+          line: 446
+          column: 407
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_route"
+      identity_kind: "explicit"
+      unit_id: "normative_31418"
+      source_span:
+        start:
+          offset: 31919
+          line: 447
+          column: 1
+        end:
+          offset: 32314
+          line: 447
+          column: 396
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_lifetime"
+      identity_kind: "explicit"
+      unit_id: "normative_31418"
+      source_span:
+        start:
+          offset: 32315
+          line: 448
+          column: 1
+        end:
+          offset: 32705
+          line: 448
+          column: 391
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_31418"
+      source_span:
+        start:
+          offset: 32706
+          line: 449
+          column: 1
+        end:
+          offset: 32997
+          line: 449
+          column: 292
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_60406"
+      source_span:
+        start:
+          offset: 60482
+          line: 502
+          column: 1
+        end:
+          offset: 60771
+          line: 502
+          column: 290
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_60406"
+      source_span:
+        start:
+          offset: 60772
+          line: 503
+          column: 1
+        end:
+          offset: 61049
+          line: 503
+          column: 278
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_60406"
+      source_span:
+        start:
+          offset: 61050
+          line: 504
+          column: 1
+        end:
+          offset: 61434
+          line: 504
+          column: 385
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_60406"
+      source_span:
+        start:
+          offset: 61435
+          line: 505
+          column: 1
+        end:
+          offset: 61771
+          line: 505
+          column: 337
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_gaps"
+      identity_kind: "explicit"
+      unit_id: "normative_60406"
+      source_span:
+        start:
+          offset: 61772
+          line: 506
+          column: 1
+        end:
+          offset: 62083
+          line: 506
+          column: 312
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8352"
+      source_span:
+        start:
+          offset: 8352
+          line: 72
+          column: 1
+        end:
+          offset: 8373
+          line: 72
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8352"
+      source_span:
+        start:
+          offset: 8401
+          line: 76
+          column: 1
+        end:
+          offset: 9337
+          line: 83
+          column: 174
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31418"
+      source_span:
+        start:
+          offset: 31418
+          line: 442
+          column: 1
+        end:
+          offset: 31458
+          line: 442
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_60406"
+      source_span:
+        start:
+          offset: 60406
+          line: 498
+          column: 1
+        end:
+          offset: 60428
+          line: 498
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:75aafeeb2fba88ffed9c58c453c2921a43724ca5cd5a9ce704ec8d546f63322e"
+  generated_content_sha256: "sha256:94c161f45ef4dbf256de83ffdb4b11817d677c79dc67e83613984e22e59565d4"

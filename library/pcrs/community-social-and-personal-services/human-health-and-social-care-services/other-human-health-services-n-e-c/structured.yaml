@@ -1,10 +1,1365 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "93199"
-  title: "Other human health services n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.human-health-and-social-care-services.other-human-health-services-n-e-c"
+  classification_refs: "CPC 3.0: 9 Community, social and personal services > 93 Human health and social care services > 931 Human health services > 9319 Other human health services > 93199 Other human health services n.e.c."
+  covered_products: "Actual qualified non-doctor residual paramedical F profiles, including all UN examples"
+  excluded_products: "Specific 9311/93121–23/93191–97 functions; social care; education/fitness; goods-only sale"
+  representative_product: "One defined actual function/need/modality service session OR bounded course F"
+  production_route: "Qualified assessment/applicability > actual selected tasks/communication > recorded delivery endpoint and actual follow-up"
+  market_state: "Provided qualified service, not verified cure or a substitute for another therapy"
+functional_unit:
+  what: "Exactly selected F: actual modality/function, bodily/communication/nutritional or other functional need, task and delivery scope"
+  how_much: "1 Item(s), one actually completed specified F session or explicitly bounded course; different modalities/functions/needs are not interchangeable"
+  how_well: "Qualified non-doctor responsibility; recipient/functional baseline and need/severity; required versus delivered task quality/extent, safety constraints and declared clinical evidence limits"
+  how_long_or_cycle: "Actual session length or complete defined course start/end, planned/delivered sessions/tasks and follow-up; W/cross-provider boundaries explicit"
+  reference_flow_link: "reference_service"
+system_boundary:
+  rules:
+    - rule_id: sb_scope
+      applies_to: "delivery"
+      rule: "All five UN examples remain category input: acupuncture, aroma therapy, speech therapy, homeopathy, nutrition therapy. Actual datasets must define the specific function and needs rather than a generic wellness/treatment average. Physician diagnosis, nursing, physiotherapy and other specific categories are separate even when provider tasks overlap; ordinary education/sport, self-administered commodity use and retail are not qualified F output."
+      source_ids:
+        - unsd-cpc3-2025
+    - rule_id: sb_actual_resources
+      applies_to: "all inventory rows"
+      rule: "Include actual assessment/preparation, delivered task/contact, required hygiene, equipment/premises lifecycle, documentation/follow-up, travel/digital support, laundry and waste responsibility. Cards are a minimal conditional resource set, not a modality-specific prescription or an exhaustive roster. Add each actual other formulation, carrier, food, textile life provision, device, energy/fuel/refrigerant, packaging, waste and elementary substance separately; no generic remedy/medical-supply/waste selector. Customer-supplied inputs are not zero because not bought by the practitioner."
+      source_ids:
+        - ghg-product-2011
+        - who-waste-2024
+    - rule_id: sb_absence
+      applies_to: "all inventory rows"
+      rule: "Only evidenced physical absence permits not_applicable. Applicable missing measurements/identity, uncertain oil/material fates or unknown service quality remain gaps, never zero. If actual cooling/fuel/onsite production is included, instantiate exact substances and native stock/charge/carbon/energy/fate bridges, separating internal recovery/transfer and complete supplier-covered stages; topups or product use do not prove air release."
+      source_ids:
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Documented actual human functional need and qualified non-doctor responsibility, residual-category review and selected F"
+  starting_condition_role: "Service entry, not proof of therapeutic value or reason to omit upstream resources"
+  product_classification_scope: "CPC 3.0 93199"
+  recursive_input_rule: "Bound purchased health/digital/transport/laundry/asset modules by exact F or material/function/native unit/quality and stages; retain upstream inventory, stop at verified module and remove overlaps"
+  upstream_dataset_requirement: "Matched actual formulations/materials, utility, device/premises, travel/digital/laundry and waste sources with positive native R and covered stages"
+  disclosure: "Residual applicability; modality and evidence limits; session/course/channel/tasks; supplier stage and shared capacity; actual materials/fates; failures/standby; stock/asset history; identity gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Qualified residual paramedical human-health service unit"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "F modality/function and residual-category justification"
+    - "recipient bodily/functional need/baseline"
+    - "qualification/provider role"
+    - "tasks/intensity/actual quality/duration"
+    - "session/course/termination scope"
+    - "channel/location"
+    - "completed/partial/failed"
+    - "safety/evidence limits"
+    - "W/N_F"
+    - "materials/supplier R/stages"
+    - assets
+    - "travel/digital/waste and uncertainty"
+reference_flows:
+  []
+measurement_rules:
+  - id: service_count
+    applies_to: "reference_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "N_F>0 counts deduplicated actually fulfilled task/assessment/communication endpoints of the same F, not efficacy, cure or medical avoidance. Record actual duration, task extent, recipient needs and provider qualification; unqualified or unresolved functional applicability cannot be silently accepted."
+  - id: session_course
+    applies_to: "reference_service"
+    required_property_ref:
+      name: "Defined function count and actual duration"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Session and bounded-course profiles are separate, with explicit clinical/administrative completion or termination and actual planned/delivered tasks. A course is not an assumed number of sessions; full-course inventory requires complete linked stages/resources across windows. Team members, repeated messages, follow-up copies and administrative booking do not duplicate complete output."
+  - id: energy_unit
+    applies_to: "service_power"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Measured AC kWh*3.6=MJ once; generic flow does not specify supplier, voltage, geography or energy mix."
+process_map:
+  - id: support
+    name: "Service support"
+    inclusion: "conditional"
+    inclusion_condition: "Actual route for selected F"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+  - id: tasks
+    name: "Actual paramedical tasks"
+    inclusion: "conditional"
+    inclusion_condition: "Actual route for selected F"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+  - id: digital
+    name: "Actual remote contact"
+    inclusion: "conditional"
+    inclusion_condition: "Actual route for selected F"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+  - id: delivery
+    name: "Qualified residual health service"
+    inclusion: "required"
+    inclusion_condition: "Actual route for selected F"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+  - id: waste
+    name: "Actual material fates"
+    inclusion: "conditional"
+    inclusion_condition: "Actual route for selected F"
+    role: "foreground"
+    quantitative_reference: "1 Item(s)"
+process_inventory:
+  - id: support
+    label: "Service support"
+    inputs:
+      product:
+        - row_id: service_power
+          role: "Electricity, alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual premises, task equipment, ventilation and digital/charging loads; shared/supplier-covered loads are excluded once."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_service_power
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: water
+          role: "Potable tap water"
+          name: "Potable tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual task/handwashing/attributed cleaning water only, not total dwelling/facility water by default."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: laundry
+          role: "Cotton towel laundering service"
+          name: "Cotton towel laundering service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual dry cotton-towel wash cycles only; towel provision/lifetime is an additional separately evidenced material service if in scope, not covered automatically by laundering."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laundry
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: building
+          role: "Paramedical service premises service"
+          name: "Paramedical service premises service"
+          flow_type: "product"
+          property_unit: "Area-time / m2*year"
+          description: "Actual attributable clinic/home/service room, not whole accommodation or educational/sport facility burden by co-location alone."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_building
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: tasks
+    label: "Actual paramedical tasks"
+    inputs:
+      product:
+        - row_id: handrub
+          role: "Ethanol-based hand-rub solution"
+          name: "Ethanol-based hand-rub solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual formulation only; exact concentration/composition is recorded, not a general treatment recipe."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_handrub
+              source_ids:
+                - who-waste-2024
+            ranges: []
+        - row_id: acupuncture_needle
+          role: "Stainless-steel acupuncture needle"
+          name: "Stainless-steel acupuncture needle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual solid acupuncture needle route only; not a hypodermic syringe needle or a fixed needles-per-session rule."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_acupuncture_needle
+              source_ids:
+                - nccih-acupuncture
+            ranges: []
+        - row_id: swab
+          role: "Cotton gauze swab"
+          name: "Cotton gauze swab"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual contact/cleaning swab only; other materials, carrier solution or packaging separately represented."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_swab
+              source_ids:
+                - who-waste-2024
+            ranges: []
+        - row_id: glove
+          role: "Nitrile examination glove"
+          name: "Nitrile examination glove"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual protective use; no assumed gloves per modality/session."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_glove
+              source_ids:
+                - who-waste-2024
+            ranges: []
+        - row_id: lavender_oil
+          role: "Lavandula angustifolia essential oil"
+          name: "Lavandula angustifolia essential oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional physical aromatherapy-resource example only if actually used; no recommended species, indication or dose. Each actual other oil/carrier/formulated product gets its own row."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_lavender_oil
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: paper
+          role: "Uncoated printing paper"
+          name: "Uncoated printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual functional-assessment/practice or nutrition-advice material within the selected health service; not general education output."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: tablet
+          role: "Tablet-computer service"
+          name: "Tablet-computer service"
+          flow_type: "product"
+          property_unit: "Device-time / device*h"
+          description: "Only the actual assessment/communication/body-support asset used; other device types are separate."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tablet
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: scale
+          role: "Adult weighing-scale service"
+          name: "Adult weighing-scale service"
+          flow_type: "product"
+          property_unit: "Device-time / device*h"
+          description: "Only the actual assessment/communication/body-support asset used; other device types are separate."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_scale
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: couch
+          role: "Adjustable treatment-couch service"
+          name: "Adjustable treatment-couch service"
+          flow_type: "product"
+          property_unit: "Device-time / device*h"
+          description: "Only the actual assessment/communication/body-support asset used; other device types are separate."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_couch
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: digital
+    label: "Actual remote contact"
+    inputs:
+      product:
+        - row_id: video
+          role: "Video consultation transmission service"
+          name: "Video consultation transmission service"
+          flow_type: "product"
+          property_unit: "Session-time / session*min"
+          description: "Only actual qualified remote assessment/advice/therapy communication; a video minute is a native resource, not proof that a physical intervention occurred remotely."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_video
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: delivery
+    label: "Qualified residual health service"
+    inputs:
+      product:
+        - row_id: travel
+          role: "Health-practitioner road transport service"
+          name: "Health-practitioner road transport service"
+          flow_type: "product"
+          property_unit: "Vehicle-distance / vehicle*km"
+          description: "Actual service-related practitioner travel, failed visits and assigned return/empty legs; patient travel is separate if within declared F boundary."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_service
+          role: "Qualified residual paramedical human-health service unit"
+          name: "Qualified residual paramedical human-health service unit"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One explicitly selected residual-category F function/need/task/quality/duration profile; raw output N_F, normalized N_F/N_F=1 Item(s), not clinical success."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reference_service
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: waste
+    label: "Actual material fates"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: needle_waste
+          role: "Used stainless-steel acupuncture needle"
+          name: "Used stainless-steel acupuncture needle"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual retired sharps only; handle/guide/container materials and residual liquids have separate identities."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_needle_waste
+              source_ids:
+                - who-waste-2024
+            ranges: []
+        - row_id: swab_waste
+          role: "Infectious waste cotton gauze swab"
+          name: "Infectious waste cotton gauze swab"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only actual infectious classification; noninfectious or chemically contaminated swabs are separate actual streams."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_swab_waste
+              source_ids:
+                - who-waste-2024
+            ranges: []
+        - row_id: oil_waste
+          role: "Waste Lavandula angustifolia essential oil"
+          name: "Waste Lavandula angustifolia essential oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only separately collected actual oil residue; oil retained in wipes, mixed with carrier or emitted constituents needs its own measured composition/fate, not another copy of this neat-oil waste."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_oil_waste
+              source_ids:
+                - who-waste-2024
+            ranges: []
+        - row_id: paper_waste
+          role: "Waste uncoated paper"
+          name: "Waste uncoated paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual material-specific scrap/end-of-use paper; confidential disposal and coatings/other polymers disclosed separately."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper_waste
+              source_ids:
+                - who-waste-2024
+            ranges: []
+        - row_id: wastewater
+          role: "Paramedical-task washing wastewater"
+          name: "Paramedical-task washing wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual attributable washing stream; collected oil/chemical waste and retained-in-solids liquid are not silently sewer discharge."
+          amount:
+            expression: "Attributed raw native amount divided by N_F once, per reference flow; already per_F quantity is not divided again"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wastewater
+              source_ids:
+                - who-waste-2024
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_physical
+    applies_to: "all inventory rows"
+    rule: "Subdivide/direct-measure first; only unallocated residual pools receive documented causal shares once. Shared premises, practitioner time, group sessions and devices require actual function/load/capacity responsibility, not assumed equal therapeutic value. Staff person-time is a driver record, not automatically a completed recipient-service count or an elementary emission."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: alloc_overlap
+    applies_to: "all inventory rows"
+    rule: "Same-stage supplier bundles versus split resources are exclusive. Allocate each actual joint/group task and capacity once; duplicate participants, providers or report/communication copies do not create a second whole session. Economic fallback requires justified failure of physical drivers and sensitivity. No credit for claimed cure, symptom change, avoided medical treatment, reduced visits or substituted therapy without independent matched evidence and an explicitly reviewed study model; this PCR supplies no such default."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_service_power
+      process_id: "support"
+      flow_role: "service_power"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "AC meter kWh; device versus support/standby; direct-F/pool; d/H; charging boundary; actual supply; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Meter and activity logs; calc_power; battery/DC needs actual AC charging bridge"
+      unit: "MJ"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_water
+      process_id: "support"
+      flow_role: "water"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "meter/collected volume; rho at actual conditions; task; direct-F or all-user pool; nonsewer/retained liquid; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Measure mass or volume*density; calc_water"
+      unit: "kg"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_handrub
+      process_id: "tasks"
+      flow_role: "handrub"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "formulation/lot; opening/closing unused stock; receipts/returns/transfers; actual use/discard volume; rho; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_stock; finished solution mass distinct from active ethanol and packaging"
+      unit: "kg"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_acupuncture_needle
+      process_id: "tasks"
+      flow_role: "acupuncture_needle"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "actual sterile needle specification; steel-only unit mass; new used count; unused returns; supplier handle/guide/package stages; disposal trace; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Count and measured steel mass; calc_stock; actual labelled single-use status retained, no assumed reuse savings"
+      unit: "kg"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_swab
+      process_id: "tasks"
+      flow_role: "swab"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "used count; dry cotton unit mass; stock/returns; wetting solution; contamination/fate; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_stock; dry material versus actual liquid and supplier sterilization scope explicit"
+      unit: "kg"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_glove
+      process_id: "tasks"
+      flow_role: "glove"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "used/returned count; dry nitrile mass; stock; contamination; actual task; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_stock with measured unit mass and actual task linkage"
+      unit: "kg"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_lavender_oil
+      process_id: "tasks"
+      flow_role: "lavender_oil"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "species/plant part/extraction/product composition; lot stock; actual consumed volume/rho; applied/recovered/discarded/retained mass; use route; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_stock/calc_oil_fate; not a generic essential-oil mixture selector and not automatic whole-oil air emission"
+      unit: "kg"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_paper
+      process_id: "tasks"
+      flow_role: "paper"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "paper grams/size/sheets; used versus unused stock; recipients/copies; scrap; actual print ink/toner scope; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Stock/weight; calc_stock; ink/toner and each laminate/component added separately when present"
+      unit: "kg"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_tablet
+      process_id: "tasks"
+      flow_role: "tablet"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "asset; actual direct-F time or all-user active/assigned idle pool; H_life; capacity; maintenance/retirement; opening in-use; history; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Actual use and lifetime ledger; calc_device; count qualified health-service use, not a new asset per visit"
+      unit: "device*h"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_scale
+      process_id: "tasks"
+      flow_role: "scale"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "asset; actual direct-F time or all-user active/assigned idle pool; H_life; capacity; maintenance/retirement; opening in-use; history; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Actual use and lifetime ledger; calc_device; count qualified health-service use, not a new asset per visit"
+      unit: "device*h"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_couch
+      process_id: "tasks"
+      flow_role: "couch"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "asset; actual direct-F time or all-user active/assigned idle pool; H_life; capacity; maintenance/retirement; opening in-use; history; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Actual use and lifetime ledger; calc_device; count qualified health-service use, not a new asset per visit"
+      unit: "device*h"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_laundry
+      process_id: "support"
+      flow_role: "laundry"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "dry towel mass per actual cycle; supplier stage/unit/R; reused towel ID/life; detergent/water/energy overlaps; load allocation; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_laundry; bundled laundering versus onsite water/chemical/energy expansion exclusive"
+      unit: "kg"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_building
+      process_id: "support"
+      flow_role: "building"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "A_all; life L; W overlap y; direct-F area-time or full-user pool; d/H; idle/reserved; construction/fit-out/maintenance/retirement/history; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_building; native service or expanded lifetime inventory, not both"
+      unit: "m2*year"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_travel
+      process_id: "delivery"
+      flow_role: "travel"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "route/leg/stop IDs; actual mode; km; multiple clients/tasks; failed stop; causal responsibility d/H; own versus purchased stages; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Actual route/dispatch log; calc_transport; no assumed one car trip per session"
+      unit: "vehicle*km"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_video
+      process_id: "digital"
+      flow_role: "video"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "actual session/thread key; connected minutes; participants/endpoints; retries/setup/idle; supplier reference scope; other ICT stages; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_digital; actual provider unit/quality and endpoint coverage matched; other channels/data resources separately added"
+      unit: "session*min"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_needle_waste
+      process_id: "waste"
+      flow_role: "needle_waste"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "used count; actual steel net mass; container tare; contamination; treatment manifest; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Segregated count/weighing; calc_waste; no reuse or disposal credit inferred"
+      unit: "kg"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_swab_waste
+      process_id: "waste"
+      flow_role: "swab_waste"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "net cotton/retained-liquid mass; gross/tare; contamination; treatment route; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_waste; dry/wet mass and liquid attribution explicit, no generic medical waste row"
+      unit: "kg"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_oil_waste
+      process_id: "waste"
+      flow_role: "oil_waste"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "residue lot/composition; net mass; stock/transfer/return; retained-in-material amount; treatment; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_oil_fate/calc_waste; do not equate all applied oil to waste or emission"
+      unit: "kg"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_paper_waste
+      process_id: "waste"
+      flow_role: "paper_waste"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "dry paper kg; moisture; ink/coating; container tare; recycling/disposal receipt; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Weigh actual paper and fate; calc_waste; no automatic avoided-production credit"
+      unit: "kg"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_wastewater
+      process_id: "waste"
+      flow_role: "wastewater"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "task/cleaning water; measured drain; liquid densities/composition; retained/nonsewer outlets; storage delta; treatment; quantity_state; direct-F/full-user pool and d/H; actual supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "calc_liquid; any elementary pollutant requires separate substance/fate/compartment evidence"
+      unit: "kg"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_reference_service
+      process_id: "delivery"
+      flow_role: "reference_service"
+      record_type: "Measured native records and explicit bridge"
+      raw_fields: "service/course key; modality/function; need/body or functional domain; qualification; actual tasks/quality/duration/channel; completed/partial/failed; course bounds; W"
+      collection_method: "cp_service verified delivery endpoint and neighbor exclusion; no health-label, message or symptom-improvement shortcut"
+      unit: "Item(s)"
+      frequency: "Each event/lot/meter interval; reconcile W"
+      temporal_coverage: "W=[t0,t1)"
+      site_scope: "Declared actual F and provider/system stages"
+      aggregation_rule: "Raw output N_F Item(s); normalized N_F/N_F=1 Item(s)"
+      quality_evidence: "Identity/unit/stock/life trace; stage overlap; actual quality and uncertain residual"
+    - protocol_id: cp_service
+      process_id: "delivery"
+      flow_role: "qualified_F_endpoint"
+      record_type: "Functional service/course ledger"
+      raw_fields: "F modality/function/need and neighbor-exclusion rationale; accountable non-doctor qualification; recipient baseline; tasks/intensity/quality/duration; actual channel; session/course/termination/partial/failed/referral; actual resource keys; W"
+      collection_method: "Verify actual delivered tasks/assessment/communication against service records; deduplicate participants/messages/copies; trace all linked bounded-course resources across providers/windows"
+      unit: "Item(s)"
+      frequency: "Each actual endpoint; course history"
+      temporal_coverage: "W and complete defined course where selected"
+      site_scope: "One homogeneous residual-qualified F"
+      aggregation_rule: "N_F=count completed actual defined F units, not improvement or claimed avoided care"
+      quality_evidence: "Qualified responsibility; actual need/function/duration; applicability review; safety/evidence limits; incomplete and adverse-event records"
+  calculation_rules:
+    - id: native_state
+      applies_to: "all inventory rows"
+      rule: "Declare pool_unallocated, cohort_attributed or per_F. For disjoint raw native pools X_attr=X_direct_F+(d/H)*X_shared_all, H>0, 0<=d<=H and all-user shares sum to 1. Direct or already attributed equipment/area/travel/native outputs have shared residual 0 and receive no second share. per_F quantities retain proof of prior attribution/normalization and bypass further N_F division. Use actual causal physical task/load/time/space drivers including failed work and assigned idle/standby; count share alone does not establish equal intensity across modalities or needs."
+      inputs:
+        - "all native protocols"
+        - cp_service
+      output: "X_attr"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_power
+      applies_to: "service_power"
+      rule: "E=(meter_end_kWh-meter_start_kWh)*3.6 MJ/kWh, with resets/import/export and actual AC boundary reconciled; direct-F or disjoint shared pool assigned once. Battery/DC measurements require actual charging/loss bridge, not 100% efficiency. Deduct supplier-covered/submetered device/linen/digital energy once."
+      inputs:
+        - cp_service_power
+      output: "E_attr MJ"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_water
+      applies_to: "water"
+      rule: "m=V_m3*rho_kg_per_m3 with documented finite positive density at matched conditions or direct mass. Derive direct-F task water or measured full-user pool and assign once, retaining storage/nonsewer use. Do not infer service-related water from household totals without causal driver."
+      inputs:
+        - cp_water
+      output: "m_attr kg"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_stock
+      applies_to: "handrub, acupuncture_needle, swab, glove, lavender_oil, paper"
+      rule: "Per actual product/formulation/lot, Q_cons=opening_unused+external_receipts-closing_unused-unused_returns-external_transfers. Reconcile used+attributable discarded+evidenced loss, not purchases remaining unused. Count/length converts by measured positive unit-material mass; solution/oil m_kg=V_mL/1000*rho_kg_per_L with rho>0 and actual composition. Active ingredient or homeopathic potency notation is not finished formulation mass or evidence of zero inventory. If actual homeopathic preparation/carrier, aromatic blend, food/nutrition portion, supplement or other product is supplied/used as part of F, identify every exact actual formulation and supplier stages, and add concrete atomic rows rather than a generic remedy/diet/essential-oil selector. Commodity sale alone remains outside the service output. Separate product, packaging, active constituent, carrier and actual waste scope; supplier-covered stages are not added twice."
+      inputs:
+        - "each actual stock/formulation protocol"
+      output: "native consumed kg"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_oil_fate
+      applies_to: "lavender_oil, oil_waste"
+      rule: "For the actually supplied botanical product, oil consumed from the unused-stock ledger=separately collected waste+oil retained in material/recipient at the declared endpoint+change of in-process stock+independently evidenced constituent release/destruction+documented process-boundary transfers not already deducted from the unused-stock ledger. These are mutually exclusive terminal mass terms at one declared boundary/time, not an applied-dose term added again to its later fates; actual composition is retained. Unknown release/fate is a gap, not all oil-to-air, zero release or a default VOC factor. A blended carrier/wipe/waste stream needs its actual formulation/composition and matched treatment, not duplicate neat-oil waste. Any elementary emission is a separately identified constituent and receiving compartment with measured or evidenced quantity. No amount or concentration here recommends clinical use."
+      inputs:
+        - cp_lavender_oil
+        - cp_oil_waste
+        - "actual composition/fate evidence"
+      output: "actual product/constituent mass balance"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_device
+      applies_to: "tablet, scale, couch"
+      rule: "All-user Q_device=(h_active_all+h_idle_all)*(d/H), H>0, or direct-F Q_device=h_active_F+h_idle_F without another share; mixed pools are disjoint. Result is cohort_attributed device*h, including opening in-use asset responsibility. With evidenced H_life>0 and matched driver/idle convention, expanded B_attr=B_life*Q_device/H_life is an alternative to native service q/R, never both or another life division. Across all users/periods cumulative sum(Q_device/H_life)<=1 with closure at 1 including assigned idle/early retirement. Unknown life requires an explicit evidence/uncertainty scenario pending review, no default life. Preserve original shares/revision history and reassess remaining shares on changes."
+      inputs:
+        - cp_tablet
+        - cp_scale
+        - cp_couch
+      output: "Q_device device*h OR B_attr"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_building
+      applies_to: "building"
+      rule: "All-user pool Q_area=A_all*y_W*(d/H), H>0; direct-F Q_area=sum A_F*y_F without another share. With full-asset A_all>0 and actual/evidenced life L>0 choose native Q_area service or B_attr=B_life*Q_area/(A_all*L), not both or another life division. All-user/all-period cumulative shares<=1 with closure at 1, reserved/idle/early-retirement responsibility and historical revisions retained. Unknown lifetime remains a declared pending-review scenario; no fixed area/life per therapy."
+      inputs:
+        - cp_building
+      output: "Q_area m2*year OR B_attr"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_laundry
+      applies_to: "laundry"
+      rule: "q_laundry=sum actual dry towel kg submitted per wash cycle, with actual shared-load responsibility, supplier R/dry-mass/covered stages matched. Textile manufacture/replacement/retirement is not laundering: if included, use a separate exact textile product/lifetime-equivalent ledger including opening in-use towels and actual/evidenced total life uses, cumulative shares<=1 with closure at 1, unknown-life scenarios and preserved revisions; physical new purchases and current physical disposal are not added again after lifecycle allocation. Complete textile/laundry bundles versus split life/wash stages are exclusive. No assumed towel or wash count per session."
+      inputs:
+        - cp_laundry
+      output: "q_attr dry textile kg"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_transport
+      applies_to: "travel"
+      rule: "q_vehicle_attr=sum_leg km_leg*a_legF, using actual causal route/stop responsibility a_legF=d_legF/H_leg, H_leg>0 and shares across beneficiaries sum to 1. Keep multi-client routes, actual mode, failed access and assigned return/deadhead; multiple tasks/participants at a stop do not duplicate the full trip. Result is already F attributed. Whole purchased transport q/R or own vehicle/fuel/power/capital/emission expansion are exclusive per leg/stage. Any own combustion needs actual fuel/composition/carbon bridge and separate substance emissions; do not infer avoided travel by assuming remote and physical interventions are equivalent."
+      inputs:
+        - cp_travel
+      output: "q_attr vehicle*km"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_digital
+      applies_to: "video"
+      rule: "q_session=sum actual supplier-compatible connected session minutes with mapped participants/endpoints; retries/setup/failed-contact/readiness resources are retained to supplier coverage or separately evidenced native stages. One session is not one unit per participant or stream. Actual device, network, compute, storage and retention native units/R must be matched; additional channels are separate actual exchanges, no assumed bytes/replication or message-to-service conversion. Result state is explicit; any already per_F quantity bypasses another N_F division."
+      inputs:
+        - cp_video
+        - cp_tablet
+      output: "q_attr session*min"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_waste
+      applies_to: "needle_waste, swab_waste, oil_waste, paper_waste"
+      rule: "Waste_i=actual gross_i-container_tare_i-nonselected_components_i or verified count*unit mass; contamination/moisture/composition and treatment match. Retained oil/solution in wipes is attributed once between solid and liquid streams. Physical current disposal and lifecycle-attributed reusable-product retirement have distinct ledgers/views; complete lifecycle treatment and split disposal are not both added. Each actual sharp, metal/polymer, clinical/chemical/ordinary waste, container and packaging component has its own atomic identity; no collection flow or automatic recycling credit."
+      inputs:
+        - "each exact waste protocol"
+      output: "specific waste kg"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_liquid
+      applies_to: "wastewater"
+      rule: "Measured washing-drain mass or sum actual input liquid masses minus retained-in-material, collected separate oil/chemical waste, transfer, storage change and evidenced loss. Convert each volume by its own state/composition density; do not assume mixed-liquid volume additivity or water density for oils. Unknown/negative residual remains unresolved; substance-specific elementary release needs actual quantity/fate/compartment and its own row. Treatment supplier stages are not repeated as foreground emissions."
+      inputs:
+        - cp_water
+        - cp_handrub
+        - cp_wastewater
+        - cp_lavender_oil
+        - cp_oil_waste
+      output: "drain kg"
+      source_ids:
+        - ghg-product-2011
+    - id: supplier_scale
+      applies_to: "all inventory rows"
+      rule: "Record finite positive native supplier R, unit U, actual function/formulation, quality/capacity and covered stages. q must match dimension and service/material meaning; cross-dimension conversion requires actual evidence, otherwise pending. Raw cohort route B_cohort=B_R*(X_attr/R), B_perF=B_cohort/N_F once. Already per_F route B_perF=B_R*(x_perF/R) with no further N_F division. Same-stage routes are exclusive; R is not assumed 1, and device count/hour, kg, trip/km or therapy unit are not interchangeable. Native-service vector and alternative expanded lifecycle B_attr are not additive. Exclude covered-stage overlaps before scaling."
+      inputs:
+        - "each actual supplier protocol"
+        - quantity_state
+        - N_F
+      output: "B_perF"
+      source_ids:
+        - ghg-product-2011
+    - id: normalize_service
+      applies_to: "all inventory rows"
+      rule: "For one homogeneous qualified residual-category F, N_F>0 counts actual completed defined delivery endpoints, not improvement/safety/success. For a bounded course, completion/termination and actual prescribed/planned versus delivered tasks/sessions and follow-up are declared; complete-course burden traces all linked resources across windows/providers and is not a fixed session multiplier or annual-resources/discharge ratio. Session and course remain separate F results. Raw reference output=N_F Item(s), normalized=N_F/N_F=1 Item(s), never literal 1/N_F. Nonreference raw cohort X_attr/N_F once; already per_F remains unchanged. Failed/partial/cancelled work, readiness and actual adverse-event/escalation resources retain their responsibility but do not fabricate completed F units."
+      inputs:
+        - cp_service
+        - "all native protocols"
+      output: "native quantities per one defined F"
+      source_ids:
+        - ghg-product-2011
+  data_quality_requirements:
+    - id: dq_function
+      applies_to: "reference_service"
+      requirement: "Retain modality/functional need, recipient baseline, actual task/quality/duration and professional responsibility; unlike therapies or channels do not become comparable because both are counted as 1. Clinical safety/effectiveness/equivalence require separate evidence; statistical inclusion, low materials or dilution is not endorsement."
+      evidence: "unsd-cpc3-2025; nccih-acupuncture; nccih-homeopathy"
+    - id: dq_trace
+      applies_to: "all inventory rows"
+      requirement: "Representative observation by actual workload/season/case mix; disclose sample size, unknown identity/fates, life/driver scenarios, failures/adverse-event and follow-up scope, estimates and uncertainty. No fixed session length, course size, needle/oil/remedy amount or environmental factor inferred from a label. Protect recipient privacy."
+      evidence: "ghg-product-2011"
+validation_rules:
+  - rule_id: validate_applicability
+    applies_to: "reference_service"
+    rule: "Require qualified non-doctor responsibility, actual human paramedical function, no more specific category and explicit F need/task/quality/duration/channel. Health/wellness branding, physician activity, retail or ordinary teaching/fitness is not automatic residual-class output."
+    source_ids:
+      - unsd-cpc3-2025
+  - rule_id: validate_pipeline
+    applies_to: "all inventory rows"
+    rule: "Require positive N_F and actual task completion, raw versus attributed versus per_F state, one physical share, actual dimension-matched positive supplier R, one normalization and nonduplicated supplier/asset/stock/waste stages. Session/course count conversion requires actual history, not a generic multiplier. Unexplained/negative material balances or unknown applicable routes remain blockers, not clipped or not_applicable."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_identity
+    applies_to: "all inventory rows"
+    rule: "Before UUID-bound handoff verify each atomic flow, type, official localized name and property/unit chain against actual direct records. Reference product remains unresolved under the candidate contract; quantity properties do not substitute for identity. Machine pass does not establish identity completeness, scientific/clinical approval or safe/effective treatment."
+    source_ids:
+      - ghg-product-2011
+published_dataset_profile:
+  dataset_role: "Attributional homogeneous residual paramedical service inventory"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Matched actual F resource modelling after applicability/study/identity review"
+  excluded_use: "Clinical endorsement/prescribing; arbitrary wellness catalog; therapeutic interchangeability; avoided-medical-care credit; universal modality footprint"
+  required_metadata: "All qualifiers; F/N_F/W; residual justification; actual session/course/channel/tasks; qualification/evidence limits; stock/assets/fates; supplier R/native state/stages"
+  required_quality_disclosure: "Safety/effectiveness separate from inventory; missing applicable identities/data/stages; incomplete/adverse/follow-up responsibilities; scenarios/uncertainty and comparability limits"
+  update_trigger: "Actual function/qualification/task/need/modality/course/channel, formulation/device/supplier, asset life, travel or fate changes"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), PDF 509 (93199) and 506–510 neighbors. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Full residual category, all five source examples, qualified non-doctor note and adjacent distinctions"
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General service unit/boundary/allocation only; native equations and capital/digital/travel/fate choices are authored extensions"
+  - id: "who-waste-2024"
+    type: "official_guidance"
+    reference: "WHO Health-care waste (24 October 2024), Types of waste/Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste"
+    used_for: "Actual sharps/chemical/other waste segregation and treatment; no universal healthcare quantity range adopted"
+  - id: "nccih-acupuncture"
+    type: "official_guidance"
+    reference: "NCCIH Acupuncture: Effectiveness and Safety, What is acupuncture?/Is acupuncture safe? https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety"
+    used_for: "Actual needle/electrical-stimulation method examples and source-specific safety/evidence boundaries, not a universal dose/needle count or comparative efficacy factor"
+  - id: "nccih-homeopathy"
+    type: "official_guidance"
+    reference: "NCCIH Homeopathy, What is homeopathy?/effectiveness and safety sections. https://www.nccih.nih.gov/health/homeopathy"
+    used_for: "Different physical formulation/carrier possibilities, evidence/safety limitations and prohibition on inferring zero material or efficacy from dilution; no recipe or regulatory claim adopted"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c6c10227ac6f57b64d468ee8e31c9626358cfcdd50ba2d4719732b4eb7303de3"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6651"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6651
+          line: 59
+          column: 1
+        end:
+          offset: 9409
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented actual human functional need and qualified non-doctor responsibility, residual-category review and selected F |\n| starting_condition_role | Service entry, not proof of therapeutic value or reason to omit upstream resources |\n| product_classification_scope | CPC 3.0 93199 |\n| recursive_input_rule | Bound purchased health/digital/transport/laundry/asset modules by exact F or material/function/native unit/quality and stages; retain upstream inventory, stop at verified module and remove overlaps |\n| upstream_dataset_requirement | Matched actual formulations/materials, utility, device/premises, travel/digital/laundry and waste sources with positive native R and covered stages |\n| disclosure | Residual applicability; modality and evidence limits; session/course/channel/tasks; supplier stage and shared capacity; actual materials/fates; failures/standby; stock/asset history; identity gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| sb_scope | delivery | All five UN examples remain category input: acupuncture, aroma therapy, speech therapy, homeopathy, nutrition therapy. Actual datasets must define the specific function and needs rather than a generic wellness/treatment average. Physician diagnosis, nursing, physiotherapy and other specific categories are separate even when provider tasks overlap; ordinary education/sport, self-administered commodity use and retail are not qualified F output. | `unsd-cpc3-2025` |\n| sb_actual_resources | all inventory rows | Include actual assessment/preparation, delivered task/contact, required hygiene, equipment/premises lifecycle, documentation/follow-up, travel/digital support, laundry and waste responsibility. Cards are a minimal conditional resource set, not a modality-specific prescription or an exhaustive roster. Add each actual other formulation, carrier, food, textile life provision, device, energy/fuel/refrigerant, packaging, waste and elementary substance separately; no generic remedy/medical-supply/waste selector. Customer-supplied inputs are not zero because not bought by the practitioner. | `ghg-product-2011`; `who-waste-2024` |\n| sb_absence | all inventory rows | Only evidenced physical absence permits not_applicable. Applicable missing measurements/identity, uncertain oil/material fates or unknown service quality remain gaps, never zero. If actual cooling/fuel/onsite production is included, instantiate exact substances and native stock/charge/carbon/energy/fate bridges, separating internal recovery/transfer and complete supplier-covered stages; topups or product use do not prove air release. | `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 190
+              line: 8
+              column: 1
+            end:
+              offset: 226
+              line: 8
+              column: 37
+          text: "# Other human health services n.e.c."
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6651
+              line: 59
+              column: 1
+            end:
+              offset: 6672
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24284"
+      family: "allocation"
+      span:
+        start:
+          offset: 24284
+          line: 439
+          column: 1
+        end:
+          offset: 25428
+          line: 446
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_physical | all inventory rows | Subdivide/direct-measure first; only unallocated residual pools receive documented causal shares once. Shared premises, practitioner time, group sessions and devices require actual function/load/capacity responsibility, not assumed equal therapeutic value. Staff person-time is a driver record, not automatically a completed recipient-service count or an elementary emission. | `ghg-product-2011` |\n| alloc_overlap | all inventory rows | Same-stage supplier bundles versus split resources are exclusive. Allocate each actual joint/group task and capacity once; duplicate participants, providers or report/communication copies do not create a second whole session. Economic fallback requires justified failure of physical drivers and sensitivity. No credit for claimed cure, symptom change, avoided medical treatment, reduced visits or substituted therapy without independent matched evidence and an explicitly reviewed study model; this PCR supplies no such default. | `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 190
+              line: 8
+              column: 1
+            end:
+              offset: 226
+              line: 8
+              column: 37
+          text: "# Other human health services n.e.c."
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24284
+              line: 439
+              column: 1
+            end:
+              offset: 24324
+              line: 439
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_52308"
+      family: "validation"
+      span:
+        start:
+          offset: 52308
+          line: 503
+          column: 1
+        end:
+          offset: 53678
+          line: 511
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_applicability | reference_service | Require qualified non-doctor responsibility, actual human paramedical function, no more specific category and explicit F need/task/quality/duration/channel. Health/wellness branding, physician activity, retail or ordinary teaching/fitness is not automatic residual-class output. | `unsd-cpc3-2025` |\n| validate_pipeline | all inventory rows | Require positive N_F and actual task completion, raw versus attributed versus per_F state, one physical share, actual dimension-matched positive supplier R, one normalization and nonduplicated supplier/asset/stock/waste stages. Session/course count conversion requires actual history, not a generic multiplier. Unexplained/negative material balances or unknown applicable routes remain blockers, not clipped or not_applicable. | `ghg-product-2011` |\n| validate_identity | all inventory rows | Before UUID-bound handoff verify each atomic flow, type, official localized name and property/unit chain against actual direct records. Reference product remains unresolved under the candidate contract; quantity properties do not substitute for identity. Machine pass does not establish identity completeness, scientific/clinical approval or safe/effective treatment. | `ghg-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 190
+              line: 8
+              column: 1
+            end:
+              offset: 226
+              line: 8
+              column: 37
+          text: "# Other human health services n.e.c."
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 52308
+              line: 503
+              column: 1
+            end:
+              offset: 52330
+              line: 503
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_6651"
+      source_span:
+        start:
+          offset: 7743
+          line: 74
+          column: 1
+        end:
+          offset: 8234
+          line: 74
+          column: 492
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_actual_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6651"
+      source_span:
+        start:
+          offset: 8235
+          line: 75
+          column: 1
+        end:
+          offset: 8910
+          line: 75
+          column: 676
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_absence"
+      identity_kind: "explicit"
+      unit_id: "normative_6651"
+      source_span:
+        start:
+          offset: 8911
+          line: 76
+          column: 1
+        end:
+          offset: 9407
+          line: 76
+          column: 497
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_24284"
+      source_span:
+        start:
+          offset: 24397
+          line: 443
+          column: 1
+        end:
+          offset: 24835
+          line: 443
+          column: 439
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_24284"
+      source_span:
+        start:
+          offset: 24836
+          line: 444
+          column: 1
+        end:
+          offset: 25426
+          line: 444
+          column: 591
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_applicability"
+      identity_kind: "explicit"
+      unit_id: "normative_52308"
+      source_span:
+        start:
+          offset: 52403
+          line: 507
+          column: 1
+        end:
+          offset: 52749
+          line: 507
+          column: 347
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_pipeline"
+      identity_kind: "explicit"
+      unit_id: "normative_52308"
+      source_span:
+        start:
+          offset: 52750
+          line: 508
+          column: 1
+        end:
+          offset: 53242
+          line: 508
+          column: 493
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_52308"
+      source_span:
+        start:
+          offset: 53243
+          line: 509
+          column: 1
+        end:
+          offset: 53676
+          line: 509
+          column: 434
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6651"
+      source_span:
+        start:
+          offset: 6651
+          line: 59
+          column: 1
+        end:
+          offset: 6672
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6651"
+      source_span:
+        start:
+          offset: 6700
+          line: 63
+          column: 1
+        end:
+          offset: 7670
+          line: 70
+          column: 214
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24284"
+      source_span:
+        start:
+          offset: 24284
+          line: 439
+          column: 1
+        end:
+          offset: 24324
+          line: 439
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_52308"
+      source_span:
+        start:
+          offset: 52308
+          line: 503
+          column: 1
+        end:
+          offset: 52330
+          line: 503
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c6c10227ac6f57b64d468ee8e31c9626358cfcdd50ba2d4719732b4eb7303de3"
+  generated_content_sha256: "sha256:874b259c0e053c6c8e198d4908b9a499cfd70c1c22abba613085c9a62a9cd942"

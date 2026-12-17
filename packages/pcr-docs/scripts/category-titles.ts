@@ -1,5 +1,7 @@
 /** Presentation labels only; canonical PCR identities and source text remain unchanged. */
 const zh: Readonly<Record<string,string>> = {
+  "services-of-membership-organizations": "会员组织服务",
+  "human-health-and-social-care-services": "卫生和社会照护服务",
   "electricity-gas-and-water-distribution-on-own-account": "电力、燃气和水的自营分配服务",
   "postal-and-courier-services": "邮政和快递服务",
   "supporting-transport-services": "运输支持服务",
@@ -91,6 +93,9 @@ const zh: Readonly<Record<string,string>> = {
   "yarn-and-thread-woven-and-tufted-textile-fabrics": "纱线、机织和簇绒织物",
 };
 const en: Readonly<Record<string,string>> = {
+  "services-of-membership-organizations": "Services of membership organizations",
+  "human-health-and-social-care-services": "Human health and social care services",
+  "community-social-and-personal-services": "Community, social and personal services",
   "professional-technical-and-business-services-except-research-developmen-146375cf":
     "Professional, technical and business services (except research, development, legal and accounting services)",
 };

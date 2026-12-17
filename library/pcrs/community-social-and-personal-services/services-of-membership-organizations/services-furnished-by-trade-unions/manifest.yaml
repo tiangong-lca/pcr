@@ -2,10 +2,10 @@ schema_version: 1
 id: pcr.community-social-and-personal-services.services-of-membership-organizations.services-furnished-by-trade-unions
 title:
   en-US: "Services furnished by trade unions"
-  zh-CN: null
-status: scaffold
+  zh-CN: "工会提供的服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "community-social-and-personal-services"
 modules:
@@ -28,10 +28,47 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "95200"
     title: "Services furnished by trade unions"
     mapping_type: exact
+updated_at_utc: "2026-12-14T06:55:09Z"
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "No semantically matching public trade-union membership service was found; count/time/monetary or unrelated labour identity cannot replace the product."
+  unresolved_flow_identities:
+    - union_service_output
+    - cloud_hosting
+    - rail_travel
+    - air_travel
+    - purchased_heat
+    - natural_gas
+    - mixed_refuse
+    - boiler_co2
+    - boiler_ch4
+    - boiler_n2o
+    - r134a_leak
+    - r134a_supply
+    - sewage
+  unresolved_identity_references:
+    - "Trade-union membership-year reference product: no semantically matching public service found; product UUID remains blank. Monetary, manual-labour and unrelated service candidates rejected. Count property and item unitgroup independently direct-read; their presence does not establish product identity."
+    - "cloud_hosting; rail_travel; air_travel; purchased_heat; natural_gas; mixed_refuse; boiler_co2; boiler_ch4; boiler_n2o; r134a_leak; r134a_supply; sewage: UUIDs remain unresolved; each specific exchange requires direct identity verification before dataset use."
+  review_required:
+    - "Independent scientific methodology approval and formal translation approval remain pending."
+    - "Foreground entitlement, member/nonmember attribution, asset scope, conditional routes and pollutant factors are dataset-specific evidence requirements, not collected values supplied by this PCR."
+  identity_evidence_conflicts:
+    - row_id: sewage
+      observed_candidate_uuid: 41eb8873-6852-40fe-8b5d-b792fe4d4754
+      status: unresolved
+      reason: "Candidate is measured treatment-plant inlet, not the site's sewer connection. No evidenced stage/volume bridge was verified; selected UUID removed. Its general comment says secondary mass was removed but flowProperties still has mass meanValue 1000; that secondary support is contradictory and explicitly unverified. No default density or one-to-one site/plant conversion is authorized."
+      preserved_direct_response_sha256: "71c423929f9492866ceba3cce35d66ba586e3b86b6e319a1eceb447c0421aabc"
+      preserved_response_receipt_sha256: "eba4ec38364c121d4e74ddcfe8227dd3473d0eb60de730edebe620984f667783"

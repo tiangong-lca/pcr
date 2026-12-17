@@ -1,10 +1,1343 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "95910"
-  title: "Religious services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.services-of-membership-organizations.religious-services"
+  classification_refs: "CPC 3.0 95910; exact"
+  covered_products: "Religious worship; religious training/study; specialized religious rites; religious-house retreats; missionary services across actual traditions/providers"
+  excluded_products: "Independently supplied nonreligious education/accommodation/health/social/cultural/sports products; tangible merchandise alone; whole contacted-person activities; uncontracted body disposal or cemetery service"
+  representative_product: "One completed religious-service episode in one fixed function, individual/family/group boundary, scale, duration, quality and support stratum"
+  production_route: "Define function/programme and recipients → prepare/administer and provide premises/digital/support → deliver actual worship/study/rite/retreat/mission → clean, maintain records and complete assigned follow-up/material treatment"
+  market_state: "Actually completed declared service, whether free, donation-supported or paid; not booking, subscription, faith outcome or money transferred"
+functional_unit:
+  what: "Deliver the declared religious function and its specified support to one defined individual, household or group recipient unit"
+  how_much: "One completed specified service episode, with actual participants/roles, duration and programme content fixed by the stratum"
+  how_well: "Delivered function/programme, actual accessibility and conditions, safeguarding/quality arrangements and acceptance/completion evidence for that tradition and setting; no assertion of spiritual efficacy"
+  how_long_or_cycle: "Recorded programme/rite/session start and end plus assigned preparation, follow-up and delivery/disposal tails; full retreat duration and residential support declared where integral"
+  reference_flow_link: "religious_episode"
+system_boundary:
+  rules:
+    - rule_id: boundary_function
+      applies_to: "foreground_system_boundary"
+      rule: "Preserve explicit religious study and religious-house retreats; identify actual programme versus independently supplied ordinary schooling, lodging, health/social/cultural services. Include the complete declared rite and its own preparation/records/follow-up, not just its public minutes."
+      source_ids:
+        - un-cpc95910-3
+        - un-cpc95-3
+        - coe-wedding-2026
+        - amaravati-retreat
+    - rule_id: boundary_resources
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual premises operation, setup/cleaning, administrative and digital work, clergy/volunteer/participant travel attributable to delivery, actual ritual consumables and waste. For integral retreats include actual residential support, food, laundering and utilities; free donated inputs and volunteer operation do not imply zero physical burden."
+      source_ids:
+        - coe-wedding-2026
+        - amaravati-retreat
+        - coe-energy
+        - ghg-product-2011
+    - rule_id: boundary_conditional
+      applies_to: "foreground_system_boundary"
+      rule: "No universal religious-material kit or menu. Screen actual candle/incense/oil/flowers/textile/paper/food/chemical use, heating fuel, transport and gas/refrigerant routes, and add each actual product and emission species separately with its protocol. The specific examples below are conditional, not sufficient for unlike actual functions."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: boundary_overlap
+      applies_to: "foreground_system_boundary"
+      rule: "Complete purchased venue/retreat support/meal/laundry/digital/transport datasets exclude their covered native utilities, ingredients and assets for the same stages. Declare all gaps, actual unit/property bridge and positive native R before substitution. Integral residential retreat resources stay within the declared religious bundle; a room-only supplier input does not reclassify that bundle. Selected tap water is factory production; actual factory-to-site distribution, stocks/losses, source mix and all-user responsibility require a separate measured quantity and stage bridge. Add only uncovered actual delivery stages, avoid overlap with utility/asset/complete supplier stages, and retain unknown bridges as study gaps rather than assuming factory and meter volumes equal."
+      source_ids:
+        - ghg-product-2011
+        - amaravati-retreat
+    - rule_id: boundary_lifetime
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable buildings, ritual/digital equipment and textiles manufacture, maintenance and end-of-life over their full lifetime and all beneficiaries, including nonreligious uses and idle responsibility. Leased/borrowed/donated assets need supported burden allocation; early retirement retains remaining responsibility. Do not assume old premises are burden-free or newly manufacture a whole asset each episode."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: boundary_destinations
+      applies_to: "foreground_system_boundary"
+      rule: "Follow actual residues/wastewater/food/wax/paper through delivery, use and treatment; actual contaminant/species/recipient determines the exchange. Site sewer transfer differs from plant influent; disclose collection losses/dilution/infiltration and other loads where bridging them. A transfer to waste treatment is not an onsite elementary release, and carbon recovery is not an automatic credit."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: boundary_failure
+      applies_to: "foreground_system_boundary"
+      rule: "Include cancellation/failed preparation, standby and consumed idle support under documented class responsibility without inventing completed output. If N = 0, report actual resource inventory and no per-episode result. Disclose justified exclusions with significance/uncertainty assessment; no universal cutoff or spiritual/missionary outcome credit."
+      source_ids:
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Actual service request/plan and recipient unit with specified religious function, programme and episode boundaries; existing participants and buildings are not newly produced per ceremony"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Full 95910 religious worship, training/study, specialized rites, religious-house retreats and missionary services; independent products have explicit interfaces"
+  recursive_input_rule: "A supplied religious module enters once with a finite declared function/stage boundary; remove its covered native resources and never count an included component as a second whole episode"
+  upstream_dataset_requirement: "Actual utilities, consumables, food, linen care, transport/digital supply, full relevant building/equipment lifecycle, combustion/cooling species and waste handling through actual destinations"
+  disclosure: "Tradition/function and programme, recipient grouping/scale/duration/completion, support/site/geography/cycle, supplier R/stages, stock/carryover and all-user assets, direct releases, omitted/uncertain routes"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Specified completed religious-service episode"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "religious function/tradition and programme or rite"
+    - "individual/family/group recipient unit"
+    - "actual participants and officiant/support roles without duplicate whole episodes"
+    - "actual duration and episode completion"
+    - "quality/accessibility"
+    - "integral residential/food/linen/travel/digital scope"
+    - "sites/period/geography"
+    - "completed N and cancellations/partial delivery"
+    - "supplied stages and positive native R"
+    - "stock/donation/carryover duties"
+    - "full asset lifetime/all beneficiaries"
+    - "wastes/emissions and uncertainties"
+reference_flows:
+  []
+measurement_rules:
+  - id: completed_episode
+    applies_to: "reference output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "cp_service records actual N completed specified episodes with no recipient/role double counting; class-attributed cycle inventory divided by N yields per reference flow, and the normalized completed output is 1 Item(s)."
+  - id: scale_duration
+    applies_to: "functional equivalence"
+    required_property_ref:
+      name: "Actual count and duration"
+      uuid: ""
+    required_unit: "persons; h; days separately"
+    rule: "Retain actual role-specific participants, duration, residential nights and scope; an hour, person, room-night or ritual component is not automatically a complete episode. No universal attendance or duration factor."
+  - id: native_bridge
+    applies_to: "actual inputs"
+    required_property_ref:
+      name: "Compatible actual supplier property"
+      uuid: ""
+    required_unit: "each native unit"
+    rule: "Declare positive supplier R, native unit, configuration/function and lifecycle stages. Convert assigned actual input to that same basis, then apply input/R. Normalize by N exactly once, either before supplier expansion or after cycle expansion; not both."
+  - id: measurement_basis
+    applies_to: "material/utility/waste exchanges"
+    required_property_ref:
+      name: "Actual measured dimension"
+      uuid: ""
+    required_unit: "declared row unit"
+    rule: "Convert electricity kWh to MJ once by 3.6; preserve actual dry/wet food/linen/stock conditions. Do not equate site sanitary m3 to treatment-plant-inlet m3 or apply an unverified generic density."
+process_map:
+  - id: service
+    name: "Religious-service planning and delivery"
+    inclusion: "required"
+    inclusion_condition: "All actual function-specific episodes"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: ritual
+    name: "Specific candle use"
+    inclusion: "conditional"
+    inclusion_condition: "Actual paraffin-candle route only"
+    role: "foreground_support"
+    quantitative_reference: "per reference flow"
+  - id: retreat
+    name: "Actual religious-retreat support"
+    inclusion: "conditional"
+    inclusion_condition: "Actual integral food and linen routes"
+    role: "foreground_support"
+    quantitative_reference: "per reference flow"
+  - id: delivery
+    name: "Travel and digital delivery"
+    inclusion: "conditional"
+    inclusion_condition: "Actual rail or configured computing routes"
+    role: "foreground_support"
+    quantitative_reference: "per reference flow"
+  - id: assets
+    name: "Building and durable equipment lifecycle"
+    inclusion: "conditional"
+    inclusion_condition: "Attributable stages not already supplied"
+    role: "foreground_support"
+    quantitative_reference: "per reference flow"
+  - id: cooling
+    name: "Substance-specific refrigeration"
+    inclusion: "conditional"
+    inclusion_condition: "Actual HFC-134a circuit only"
+    role: "foreground_support"
+    quantitative_reference: "per reference flow"
+  - id: waste
+    name: "Actual waste and sewer handoff"
+    inclusion: "conditional"
+    inclusion_condition: "Actual specific stream and recipient"
+    role: "foreground_support"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: service
+    label: "Religious-service planning and delivery"
+    inputs:
+      product:
+        - row_id: electricity
+          role: "Low-voltage electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value / MJ"
+          description: "For actual Chinese <1kV grid-average AC only; match actual geography/mix/voltage or select a different identity. Include attributed lighting, sound, computing, cooking and standby once."
+          amount:
+            expression: "Allocated measured kWh times 3.6 divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids: []
+            ranges: []
+        - row_id: heat
+          role: "Purchased delivered heat"
+          name: "District heating, delivered hot-water heat"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Actual purchased heat only; own fuel/combustion and heat-pump electricity require their actual specific routes instead of double counting purchased heat."
+          amount:
+            expression: "Assigned measured delivered MJ divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids: []
+            ranges: []
+        - row_id: tap_water
+          role: "Actual supplied tap water"
+          name: "Tap water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "3a8411b6-e476-4f98-9d77-0d492661a07f"
+          property_unit: "Volume / m3"
+          description: "The retained selected identity is Production mix, in factory with a mass reference, not a delivered-to-premises flow. Its verified secondary property is 0.001m3 per kg of that factory output only; it proves neither equal factory/site quantities nor distribution coverage. Reconcile actual per-source factory injections, distribution storage/carryover, losses and deliveries to every user before assigning factory-equivalent quantity to this service class. Add actual uncovered pumping, treatment, infrastructure, transport and distribution-loss support once; remove only proved supplier-bundled stages. Unknown source, delivery scope or quantity/stage bridge is a study gap, not assumed equal volume or a default loss factor. This bridge sets no universal water/sewer density or ritual/baptism water requirement."
+          amount:
+            expression: "Source- and stock-traced factory-equivalent m3 assigned to this class, including its evidenced distribution-loss responsibility, divided by N; site meter/landlord delivery volume alone does not establish this factory quantity"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids: []
+            ranges: []
+        - row_id: paper
+          role: "Uncoated programme paper"
+          name: "paper, woodfree, uncoated"
+          flow_type: "product"
+          flow_ref:
+            uuid: "58075527-56bb-4c6a-a78a-7d1a3f1db2da"
+          property_unit: "Mass / kg"
+          description: "Matching raw paper for religious teaching/programmes/records. Purchased printed books/documents are separate supplier products. All donations/unused returns and genuine unused departures follow cp_stock; distributed documents and rejects remain consumed paper."
+          amount:
+            expression: "Assigned raw-paper kg with WIP/finished carryover reconciled, divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stock
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: religious_episode
+          role: "Completed specified religious episode"
+          name: "Specified completed religious-service episode"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Actual N is the independently counted completed class output. One group episode is counted once. Literal 1 is the normalized N/N result, not an externally prescribed performance rate or observed raw total."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_service
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: ritual
+    label: "Specific candle use"
+    inputs:
+      product:
+        - row_id: paraffin_candle
+          role: "Specific paraffin-wax candle supply"
+          name: "Paraffin-wax candle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual matching paraffin candles; record composition/wick and unused stock versus material burned/residue. Beeswax, incense, oil and holders are different actual exchanges and never implied by this example."
+          amount:
+            expression: "Assigned consumed candle kg from stock and burn/residue reconciliation divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_combustion
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: candle_residue
+          role: "Waste paraffin candle residue"
+          name: "Waste paraffin candle residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual unreused residue transferred to the documented recipient; distinguish unused returns, internal remelting/reuse and waste. No displaced-candle credit by assumption."
+          amount:
+            expression: "Assigned weighed residue kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_combustion
+              source_ids: []
+            ranges: []
+      elementary:
+        - row_id: fossil_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Carbon dioxide, fossil"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual paraffin-route release only. Integrate species-specific measurements or use a verified test factor for actual fuel/material/burn conditions, separating fossil/biogenic carbon, retained carbon and other species. No universal candle factor or assumed complete oxidation."
+          amount:
+            expression: "Assigned measured or actual-test-supported fossil CO2 kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_combustion
+              source_ids: []
+            ranges: []
+        - row_id: pm25
+          role: "Fine particulate matter to air"
+          name: "Particulate matter, diameter less than 2.5 micrometres"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual mass emitted, not indoor concentration multiplied by an assumed room volume; declare airflow/time integration or matching actual burn-test method and no overlap with other particulate fractions. Other actual gas/species emissions need their own rows."
+          amount:
+            expression: "Assigned integrated emitted PM2.5 kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_combustion
+              source_ids: []
+            ranges: []
+  - id: retreat
+    label: "Actual religious-retreat support"
+    inputs:
+      product:
+        - row_id: rice
+          role: "Specific dry milled rice"
+          name: "Rice, milled, dry"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only when actually used in the integral retreat food route. Not a universal diet or complete meal: every other ingredient is separate. Record donated food as physical supply; ready meals replace covered ingredients/cooking exactly once."
+          amount:
+            expression: "Assigned actual consumed dry-rice kg with unused stock and carryover balance divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food
+              source_ids: []
+            ranges: []
+        - row_id: linen_laundry
+          role: "Purchased cotton-linen laundering"
+          name: "Cotton bed-linen laundering service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual matching outsourced wash service per dry linen kg; confirm whether manufacture/transport/detergent/energy/wastewater are included. Own washing requires actual detergent, energy and water rows instead of a duplicate purchased service."
+          amount:
+            expression: "Assigned dry linen kg washed divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laundry
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: rice_waste
+          role: "Specific cooked-rice food residue"
+          name: "Waste cooked rice"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual prepared/plate rice residue at its measured moisture condition and recipient; do not equate wet cooked waste to dry input or replace all mixed food waste with this stream. Body-consumed food and wastewater remain distinct destinations."
+          amount:
+            expression: "Assigned weighed wet cooked-rice waste kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_food
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+  - id: delivery
+    label: "Travel and digital delivery"
+    inputs:
+      product:
+        - row_id: rail_travel
+          role: "Actual rail passenger travel"
+          name: "Rail passenger transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Actual clergy/volunteer/participant rail travel attributable to the episode with actual legs/returns and train/geographic scope; distinguish ordinary unrelated trips. Other modes need separate rows."
+          amount:
+            expression: "Assigned actual passenger-km divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_delivery
+              source_ids: []
+            ranges: []
+        - row_id: virtual_compute
+          role: "Configured virtual CPU supply"
+          name: "Virtual CPU computation service"
+          flow_type: "product"
+          property_unit: "Computing time / vCPU-hour"
+          description: "Actual configured vCPU-hour supply for online worship/study/mission or administration; declare memory, region, utilization and lifecycle stages. Streaming/network/storage and recipient-device use need separate specific routes where not covered. Measure computing quantity, not instance clock time alone: segment actual instance use at each vCPU-count/configuration change, and distinguish instance-hours from already metered vCPU-hour. Match CPU architecture/performance class, allocated vCPU count, memory, region, utilization basis and supplier stages; equal vCPU-hour is not automatic functional equivalence across configurations."
+          amount:
+            expression: "Assigned actual computing vCPU-hour after telemetry reconciliation and one required unit conversion, divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_delivery
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: assets
+    label: "Building and durable equipment lifecycle"
+    inputs:
+      product:
+        - row_id: building
+          role: "Actual building structure lifecycle"
+          name: "Religious-use building structure"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Actual building structure and compatible area definition, not a temple/church sale price. Allocate full lifecycle to actual periods/all users including nonreligious/idle uses. Rental/venue supply is exclusive with its covered native stages. Historic fabric maintenance and early retirement need actual responsibilities."
+          amount:
+            expression: "Actual area times reporting-period lifetime fraction times class-use share divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids: []
+            ranges: []
+        - row_id: laptop
+          role: "Actual laptop lifecycle"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only actual matching equipment not embedded in supplier scope. Full manufacture/maintenance/end-of-life allocation includes all users/periods/idle residual, leased/borrowed/donated assets and early retirement. Bridge separate disposal R to the same asset share. Operating electricity remains separately metered once."
+          amount:
+            expression: "Sum actual asset count times reporting-period lifetime fraction times class-use share divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: cooling
+    label: "Substance-specific refrigeration"
+    inputs:
+      product:
+        - row_id: hfc134a_supply
+          role: "HFC-134a refrigerant supply"
+          name: "1,1,1,2-Tetrafluoroethane refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only actual HFC-134a circuits. Track unused external-origin batches by provenance and original burden id separately from recovered material. S_new = U0 + I_u - U1 - X_u: U0/U1 are opening/closing unused external-origin stocks with unassigned upstream burden, I_u is all qualifying external unused receipts including purchases, donations and unused returns, and X_u is mutually exclusive external unused returns/exports leaving that burden responsibility. Cylinder withdrawal alone does not establish new supply: onsite recovery/storage/recharge never enters I_u or creates new manufacture. Carry original burden ids on returns/transfers and do not reassign an already assigned burden. Initial charge already embedded in an equipment/asset supplier is excluded; separately evidenced uncovered initial charge is assigned once and not also entered as unused receipt. Do not equate any supply with air release. Separate charged equipment from bulk receipts. Use refrigerant_ledgers for the lifetime share of initial manufacture. Do not add physical kg to manufacturing equivalents."
+          amount:
+            expression: "Attributed physical bulk supply consumed in the period (kg) / N once, from cp_cooling."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: hfc134a_air
+          role: "HFC-134a release to air"
+          name: "1,1,1,2-Tetrafluoroethane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual species-specific equipment/service/end-of-life release follows the complete physical ledger E_air = T0 + I_ext - T1 - O_ext - D_on. T0/T1 include all installed, unused-cylinder and retained recovered stocks; each external physical inflow I_ext and verified non-air departure O_ext is counted once in disjoint categories. D_on is verified onsite destruction only; gas sent offsite for destruction is O_ext, never also D_on. Retained onsite recovery remains stock and recharge is internal, not an export or emission. Investigate missing/negative/unclosed balances and uncertainty; do not clip or substitute supply for release."
+          amount:
+            expression: "Assigned E_air from the reconciled complete physical HFC-134a stock ledger, in kg, divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids: []
+            ranges: []
+  - id: waste
+    label: "Actual waste and sewer handoff"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: sanitary_wastewater
+          role: "Sanitary wastewater handoff"
+          name: "Sanitary wastewater to sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Actual site sewer transfer by measured volume or documented local balance, with actual concentration/site recipients; no automatic equivalence to all supplied water or a treatment-plant inflow. Reject inconsistent density/secondary mass metadata rather than silently converting."
+          amount:
+            expression: "Assigned actual site sanitary discharge m3 divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: paper_waste
+          role: "Actual waste paper"
+          name: "Waste uncoated office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual spent programme/record paper and its recipient; distinguish document distribution still requiring downstream responsibility from actual disposal. Printing rejects retain consumed raw paper and treatment, with no automatic recycling credit."
+          amount:
+            expression: "Assigned weighed actual waste-paper kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_subdivide
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign dedicated episode resources directly and subdivide independently supplied products first. Preserve religious training and integral retreat support within their declared functions. Do not use fees, donations or free attendance to remove physical input burden."
+    source_ids:
+      - un-cpc95910-3
+      - ghg-product-2011
+  - rule_id: allocate_causal
+    applies_to: "foreground_burden_allocation"
+    rule: "Shared rooms/building utilities use actual meters or justified area-time/occupancy/conditioning drivers; preparation/administration uses actual task records; transport uses actual journey purpose and participants; digital provision uses actual utilization. Attendance alone does not linearly scale fixed setup, heating or an entire ceremony."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocate_closure
+    applies_to: "foreground_burden_allocation"
+    rule: "For every shared resource retain all religious/nonreligious products, user classes, periods and idle/residual shares; shares are nonnegative and sum to one. Assign failed/cancelled preparation and standby responsibility without adding completed episodes. Report N = 0 without division."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: allocate_fallback
+    applies_to: "foreground_burden_allocation"
+    rule: "When physical relationships cannot be supported, disclose a justified alternative including economic allocation with sensitivity. Funds, grants and donations remain financial transfers, never physical religious output. No credits for spiritual or missionary outcomes, social effects or presumed recovery displacement."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_service
+      process_id: "service"
+      flow_role: "religious_episode"
+      record_type: "episode/class and delivery register"
+      raw_fields: "unique episode id; religious function/tradition; individual/family/group boundary; programme/components; actual participants/roles; actual start/end; support/quality; completion; cancellations/partial stages; class N"
+      collection_method: "Define homogeneous episode scope before counting and reconcile actual delivered records to schedule/officiant/programme evidence; count each complete collective episode once, not per person/role; separate unlike scopes and retain failed/partial activity resources"
+      unit: "Item(s); persons and h separately"
+      frequency: "each episode; annual closure"
+      temporal_coverage: "complete consecutive reporting cycle and assigned preparation/follow-up tails"
+      site_scope: "all actual sites, homes, religious houses, outreach and digital channels"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "delivered service/programme and completion evidence; de-duplication and cancellation reconciliation; privacy-protected aggregate"
+    - protocol_id: cp_utilities
+      process_id: "service"
+      flow_role: "electricity; heat; tap_water"
+      record_type: "supply/meter and allocation ledger"
+      raw_fields: "supply/site/configuration; dates; kWh; delivered MJ; supplied m3; native R/property/stages; class/cycle driver; water factory/source G_s, all deliveries D_j including other users/exports, distribution S0/S1 and original stock burden, actual loss L on compatible measured basis, source/user attribution and delivery-stage coverage"
+      collection_method: "Reconcile all sites including rented/donated premises and preparatory/idle use; subtract only genuinely supplier-covered stages; retain each actual carrier separately; allocate measured cycle totals before N normalization. For factory-scope tap water, reconcile every actual external source once and all deliveries/storage/losses using water_delivery; internal movements cancel and source/stock provenance is retained. Site or landlord meter D is not factory G. Attribute the selected source and actual losses among all users/classes plus residual/carryover responsibility without duplicating closing stock or recharging opening original burden. Map assigned factory-equivalent volume through the identity-specific secondary property and actual positive native R; add actual uncovered delivery pumping/treatment/infrastructure/transport stages once, subtract only proved supplier-covered stages, and retain unknown source/quantity/loss/stage bridges as gaps, not defaults"
+      unit: "kWh; MJ; m3 separately on declared compatible water reference conditions"
+      frequency: "meter/bill period and water stock/movement reconciliation"
+      temporal_coverage: "same full cycle as N with water original-burden carryover"
+      site_scope: "worship/study/rite/retreat/outreach and attributable remote sites and measured factory-to-site distribution boundary, including all sources/users"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meters/bills, coverage/calibration, allocation and source-scope evidence; factory/source and distribution balance, stock burden ids, all-user closure, actual loss evidence, native R/property and supplied/uncovered stage matrix"
+    - protocol_id: cp_stock
+      process_id: "service"
+      flow_role: "paper"
+      record_type: "unused raw-stock and print-burden ledger"
+      raw_fields: "grade; unused U0/U1; all external purchased/donated/unused-return receipts E; exclusive external unused departure X ids; internal movements; raw-paper-equivalent WIP/finished B0/B1; original burden id; distributed documents/reject/loss; class/cycle; tails"
+      collection_method: "Consolidate internal movements and apply raw_stock; count all external raw-paper receipts. Deduct only genuine unused raw stock leaving responsibility once; never deduct distributed documents/rejects as unused transfers. Reconcile original WIP/finished burdens and delivery/disposal across cycles; purchased finished books/documents cannot also enter raw paper E"
+      unit: "kg"
+      frequency: "each movement/print run and annual closure"
+      temporal_coverage: "same cycle with opening/closing carryover"
+      site_scope: "all own/uncovered outsourced printing within responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "donation/receipt/unused-return records, unique movement/burden ids, stock and WIP/finished balance"
+    - protocol_id: cp_combustion
+      process_id: "ritual"
+      flow_role: "paraffin_candle; candle_residue; fossil_co2; pm25"
+      record_type: "candle stock/use and species ledger"
+      raw_fields: "actual product/composition/wick; purchased/donated/unused-return stocks; genuine unused departures; burned/retained/reused/waste masses; actual species measurements/test-factor scope; airflow/time; destination and class"
+      collection_method: "Reconcile unused candle supply and issued candle burdens including donations; distinguish unused returns, burning, retained residues and internal reuse. Measure integrated species releases or use independently verified actual-material/burn-condition test factors with uncertainty; no concentration-to-mass shortcut or assumed complete oxidation. Add all other actual species separately and prevent PM-fraction overlap"
+      unit: "kg for each material/species separately"
+      frequency: "each batch/use or representative validated test and annual closure"
+      temporal_coverage: "same cycle as N with tail and carryover records"
+      site_scope: "actual ritual burn location/ventilation and recipients"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "product specification, weighings/burn logs, validated species method and actual factor applicability, material/carbon balance and recipient records"
+    - protocol_id: cp_food
+      process_id: "retreat"
+      flow_role: "rice; rice_waste"
+      record_type: "actual ingredient and destination ledger"
+      raw_fields: "actual recipe/ingredient state; purchases/donations/unused returns; unused stock and departures; WIP/prepared carryover; dry input and cooking water; eaten/plate/preparation residue; recipient; original burden and class"
+      collection_method: "Apply unused-stock/carryover principles separately to each actual ingredient; measure dry input versus wet cooked residue with actual recipe/moisture, not assumed yield. Retain food eaten, residues and sewer destinations separately; complete purchased meal scope replaces only its covered ingredients/cooking. Preserve carryover/tail burden once"
+      unit: "kg at each stated state"
+      frequency: "each batch/meal and cycle close"
+      temporal_coverage: "actual retreat programme and support tails"
+      site_scope: "all own/donated/uncovered contracted meals for the class"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "donation/receipt and kitchen records, recipe/state and measured weights, carryover and destination reconciliation"
+    - protocol_id: cp_laundry
+      process_id: "retreat"
+      flow_role: "linen_laundry"
+      record_type: "laundry/supplier ledger"
+      raw_fields: "actual cotton-linen specification; dry kg; wash cycles; supplier/native R; transport/chemical/energy/water/wastewater/textile stages"
+      collection_method: "Reconcile actual dry linen kg sent/received to occupancy and supplier stages. Keep complete purchased laundering exclusive with its covered own-operation resources; allocate actual textile manufacture/lifetime separately if not covered"
+      unit: "kg dry linen"
+      frequency: "each batch"
+      temporal_coverage: "same cycle as N and turnover cleaning"
+      site_scope: "actual religious-house retreat support and supply chain"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "weigh tickets, specification, supplier R/stage map, lifecycle/overlap evidence"
+    - protocol_id: cp_delivery
+      process_id: "delivery"
+      flow_role: "rail_travel; virtual_compute"
+      record_type: "route and telemetry ledger"
+      raw_fields: "actual rail person/leg/return/distance/train and purpose; actual vCPU configuration/memory/h/region/utilization; supplier R/stages; class; compute instance/segment ids, actual allocated vCPU counts, elapsed seconds, resize/configuration history, raw metric unit and native supplier R basis"
+      collection_method: "Sum actual attributable rail pkm by purpose; other travel modes separately. Reconcile configured computing telemetry/invoices and actual online delivery scope, including uncovered network/storage/recipient-device use. Free/volunteer travel or donated computing is not zero activity; for computing only, use cloud_computing_time to reconcile actual instance intervals or already metered vCPU-hour once, with matched configuration and positive native R; never multiply metered vCPU-hour by vCPU count again"
+      unit: "pkm; vCPU-hour separately"
+      frequency: "each trip; monthly telemetry"
+      temporal_coverage: "same full cycle and assigned tails"
+      site_scope: "actual clergy/volunteer/participant journeys and online service delivery"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "ticket/route/purpose logs, telemetry, supplier specification/native R and overlap matrix"
+    - protocol_id: cp_assets
+      process_id: "assets"
+      flow_role: "building; laptop"
+      record_type: "full-lifetime all-user asset ledger"
+      raw_fields: "actual model/building/area definition; count/area; construction/commissioning/retirement; actual/expected life; all beneficiary/time shares including nonreligious and idle; lease/borrow/donation; maintenance/disposal native R/stages"
+      collection_method: "Reconcile complete manufacture/maintenance/end-of-life across full life and all users; assign period fraction then class-use share once. Obtain supported supplier shares for leased/borrowed/donated assets; retain early retirement/residual responsibility and identical asset share when bridging separate disposal R. Exclude only stages already covered by actual supplied venue/digital services"
+      unit: "m2; Item(s) separately"
+      frequency: "annual and material asset/retirement changes"
+      temporal_coverage: "same cycle with entire life and all-user responsibility"
+      site_scope: "actual buildings and equipment serving the defined classes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset/floor-plan/supplier records, life basis, all-user shares closure and retirement/disposal evidence"
+    - protocol_id: cp_cooling
+      process_id: "cooling"
+      flow_role: "hfc134a_supply; hfc134a_air"
+      record_type: "source-burden and complete physical-stock dual ledger"
+      raw_fields: "actual HFC-134a; source batch/original burden id and assigned status; unused external-origin U0/I_u/U1/X_u including purchases/donations/unused returns; separate recovered stock/reuse; all installed/unused/recovered T0/T1; disjoint I_ext/O_ext; verified D_on; uncovered versus embedded initial charge; class and recipient. Initial fill by asset and original batch, uncovered manufacture stages, use by cohort, lifetime use and prior shares."
+      collection_method: "Source ledger S_new = U0 + I_u - U1 - X_u uses only unused external-origin batches with unassigned upstream burden; external unused departures are disjoint, internal recovery/recharge is not I_u, and returned or transferred original burdens cannot be charged twice. Record separately any evidenced uncovered initial equipment charge once, never also as unused receipt or embedded asset manufacture. Physical ledger E_air = T0 + I_ext - T1 - O_ext - D_on covers every installed, unused and retained recovered kg. I_ext includes disjoint unused receipts, external recovered-gas receipts and charge on imported equipment; O_ext includes disjoint unused returns/exports, recovered-gas transfers/treatment, charge on exported equipment and any other verified non-air departure. Boundary-crossing ids make categories mutually exclusive. D_on counts verified onsite destruction only, with offsite destruction shipments in O_ext instead. Onsite recovered storage remains T, and internal cylinder/circuit transfers cancel physically without creating a source burden. Investigate missing origin/stock/flow, negative or unclosed balances and uncertainty; do not clip, infer zero or equate withdrawals/purchases with new supply or emissions. Keep physical fills separate from the lifetime manufacturing shares in refrigerant_ledgers."
+      unit: "kg for unused/recovered/installed stock, source burden, each crossing, destruction and release separately"
+      frequency: "each source receipt/service/transfer and annual closure"
+      temporal_coverage: "same cycle and actual retirement tails, carrying source/burden ids across periods"
+      site_scope: "actual HFC-134a circuits and all unused/recovered storage within the declared responsibility boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "batch/donation/unused-return source provenance and original burden ids, all-stock weights, crossing and destruction/recipient records, dual closure and initial-charge supplier-stage evidence"
+    - protocol_id: cp_waste
+      process_id: "waste"
+      flow_role: "sanitary_wastewater; paper_waste"
+      record_type: "stream and recipient ledger"
+      raw_fields: "site/stream; actual m3 or kg; moisture/contaminants; recipients/stages; sewer collection losses/dilution/infiltration/other loads if linking plant R; class/tails"
+      collection_method: "Measure actual site sanitary volume or evidence local balance; never presume all supplied water becomes sewer flow. Match site boundary to actual treatment supplier R with measured compatible conversion or disclose missing bridge; no unverified density. Weigh actual paper discarded, distinguish document distribution and later disposal, and retain treatment exactly once"
+      unit: "m3; kg separately"
+      frequency: "collection/meter period and cycle closure"
+      temporal_coverage: "same cycle plus assigned material tails"
+      site_scope: "actual site-to-recipient handoff and treatment chain"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "transfer tickets/local balance, recipient/plant boundary bridge, measurement and uncertainty evidence"
+  calculation_rules:
+    - id: episode_count
+      applies_to: "religious_episode"
+      rule: "N = observed completed nonoverlapping episodes within one fixed function/recipient/scale/duration/quality stratum; a complete collective event counts once. N > 0; normalized output N/N = 1 Item(s). N = 0 has no per-episode result"
+      inputs:
+        - cp_service
+      output: "Item(s) per reference flow"
+      source_ids: []
+    - id: normalize_class
+      applies_to: "inventory rows"
+      rule: "Assign each actual cycle exchange quantity to class responsibility including its cancelled/idle share, then divide by N exactly once. Preserve native exchange dimension and positive supplier R bridge; no assumed linear participant scaling"
+      inputs:
+        - N
+        - "relevant protocol"
+        - "actual class share and quantity"
+      output: "native unit per reference flow"
+      source_ids: []
+    - id: raw_stock
+      applies_to: "paper"
+      rule: "All terms kg: C_use = U0 + E - U1 - X for unused raw stock U0/U1, every external raw-paper receipt E including donations/unused returns, and mutually exclusive genuine external unused departures X; internal movements cancel. Distributed documents/rejects/losses remain consumed, never X. Class-cycle assignment uses C_use + B0 - B1 for original-burden raw-paper-equivalent WIP/finished carryover; exclude distributed/rejected/already assigned burdens from B. Retain original burden id and assigned delivery/disposal tails once; allocate to class and divide by N"
+      inputs:
+        - cp_stock
+        - N
+      output: "kg per reference flow"
+      source_ids: []
+    - id: water_delivery
+      applies_to: "tap_water"
+      rule: "On one compatible measured volume basis, sum_s G_s + S0 = sum_j D_j + L + S1: each actual external source G_s enters once, D_j covers every user and other-network export once, S0/S1 are actual distribution stocks, and L is evidenced actual loss, not an imposed fraction. Internal transfers cancel; trace the selected factory source and original stock burdens to actual delivered classes, loss responsibility and residual/carryover across all users. Closing stock remains reserved for later responsibility; opening stock retains its original burden without recreated production. Assigned selected-source factory-equivalent volume g_class is not automatically the selected site D or total G. For this verified identity only, assigned kg = g_class / (0.001 m3/kg); a matching mass-reference supplier with positive R_kg uses assigned kg/R_kg, or a verified compatible volume-reference supplier uses g_class/R_m3. Divide by N once, never again after already normalized input. Add actual uncovered delivery stages once and exclude only proved bundled stages; missing source/stock/loss/user/stage or reference-compatibility evidence remains a study gap, no assumed G=D or default loss"
+      inputs:
+        - cp_utilities
+        - N
+      output: "factory-equivalent m3 per reference flow and matched supplier multiplier"
+      source_ids: []
+    - id: cloud_computing_time
+      applies_to: "virtual_compute"
+      rule: "For each actual nonoverlapping instance/configuration segment i, c_i is its allocated vCPU count and t_i its measured elapsed seconds: computing Q = sum_i(c_i × t_i / 3600) vCPU-hour. Sum concurrent instances once per actual segment. If telemetry already reports vCPU-hour, use that quantity directly, not another multiplication by c_i; if it reports instance-hours, multiply each segment by its actual c_i once. Keep the metric/availability/utilization basis and configuration matched, with no generic utilization or performance conversion. Attribute Q to the class and divide by N once. Supplier expansion requires positive native R on the same vCPU-hour/configuration/stage basis or an evidenced compatible bridge; unknown bridges remain gaps, and already normalized input is not normalized again"
+      inputs:
+        - cp_delivery
+        - N
+      output: "computing vCPU-hour per reference flow"
+      source_ids: []
+    - id: electricity_units
+      applies_to: "electricity"
+      rule: "Convert actual kWh to MJ by 3.6 once before class/N assignment; supplier expansion must not repeat the conversion"
+      inputs:
+        - cp_utilities
+        - N
+      output: "MJ per reference flow"
+      source_ids: []
+    - id: asset_lifetime
+      applies_to: "building; laptop"
+      rule: "Actual count/area × actual reporting-period service-time fraction of full lifetime × class-use share, then divide by N; reconcile all periods/all beneficiaries/idle residual to one whole asset, early retirement and matching manufacture/disposal native R. Actual observed life replaces outdated assumptions"
+      inputs:
+        - cp_assets
+        - N
+      output: "Item(s) or m2 per reference flow"
+      source_ids: []
+    - id: refrigerant_ledgers
+      applies_to: "hfc134a_supply; hfc134a_air"
+      rule: "All terms kg. S_new = U0 + I_u - U1 - X_u for unused external-origin, unassigned-burden batches; include purchased/donated/unused-return receipts and disjoint external unused returns/exports, preserving original burden ids. Recovered onsite gas/storage/recharge is neither I_u nor new supply. Record initial fill in the physical ledger once, distinguishing bulk withdrawals and charge arriving in equipment. E_air = T0 + I_ext - T1 - O_ext - D_on, with T including all installed/unused/recovered stocks, disjoint actual external inputs/non-air outputs, and verified onsite destruction only. Offsite destruction shipment belongs only to O_ext; onsite retained recovery remains T. Internal movements never become external crossings or emissions. Resolve missing provenance/stock/flows and ledger uncertainty rather than clip residuals; attribute supply burden and actual air release separately and divide each by N once. For manufacture only, separate initial fill from operating supply before attribution. Remove initial-fill kg from any bulk total used for operating manufacturing demand. For each asset, including those installed earlier, M_init_eq = uncovered initial kg × u / L. Use only manufacture not embedded in asset supply. Use the same driver for cohort use u (already including its share) and finite positive lifetime use L across all beneficiaries including assigned idle capacity. Keep 0 ≤ u ≤ L and cumulative shares ≤ 1, closing to 1 at retirement with prior shares preserved. Allocate actual operating replacements and handling losses separately. Scale each uncovered manufacturing stage by its own matching supplier reference using M_init_eq or attributed operating kg, normalized by N once. Never charge the full initial manufacture at installation or add the physical kg again. Keep physical stock, installation, transport, release and treatment on their own event boundaries. Missing history or lifetime evidence requires review."
+      inputs:
+        - cp_cooling
+        - N
+        - "initial fill and asset use history"
+      output: "kg for each exchange per reference flow"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_function
+      applies_to: "output and scope"
+      requirement: "Verify actual religious function, programme and recipient grouping for each stratum; never infer eligibility or complete service from donation, membership, staff time, booking or online view count"
+      evidence: "cp_service and delivery records"
+    - id: dq_coverage
+      applies_to: "all activities"
+      requirement: "Reconcile all sites/channels and actual food/ritual/utility/asset/travel/cooling/waste routes; absent with evidence differs from applicable missing data"
+      evidence: "complete activity screen and protocol coverage"
+    - id: dq_identity
+      applies_to: "supplier and direct release"
+      requirement: "Confirm actual function/configuration/property/unit/geography/stages and native R; generic count/time support does not verify religious-service identity; inconsistent secondary-property ratios require rejection/review"
+      evidence: "original supplier and identity metadata"
+    - id: dq_balance
+      applies_to: "materials and capital"
+      requirement: "Include donations/unused returns, internal transfers, consumption/rejects/carryover, all-user lifetime and actual recipient duties without disappearing resources or double credit"
+      evidence: "stock/asset/recipient ledgers"
+    - id: dq_uncertainty
+      applies_to: "important exchanges"
+      requirement: "Report measured uncertainty, missing periods, actual test-factor applicability and allocation sensitivity; no universal candle, retreat diet, faith, density or energy-intensity range is supplied"
+      evidence: "measurement/test methods and sensitivity worksheet"
+    - id: dq_reproduce
+      applies_to: "normalization"
+      requirement: "Retain raw quantities, N, all class/residual shares and supplier bridges for independent recalculation; protect personal religious/recipient data in public datasets"
+      evidence: "aggregated audit workbook and protocol evidence"
+validation_rules:
+  - rule_id: validate_category
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify religious worship/training/study/rite/retreat/mission function with actual interfaces. Do not erase explicit religious training or retreats using ordinary-education/accommodation exclusions; independently supplied other functions remain separate."
+    source_ids:
+      - un-cpc95910-3
+      - un-cpc95-3
+  - rule_id: validate_output
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require homogeneous episode definition, individual/family/group boundary, actual size/roles/duration/quality, unique completed N and cancellation/partial-delivery ledger. One complete collective episode is one output; N = 0 cannot be normalized."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_atomic
+    applies_to: "foreground_dataset_conformance"
+    rule: "Each actual exchange is one specific material/service/waste/emission with compatible unit, measured/calculated evidence and protocol. Actual composition/species and destination require matching identities, not a generic religious-supplies row."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_conservation
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile positive supplier R and only one normalization, own/bought stages, stock/donation/carryover/tails, lifetime all-user shares and cooling dual ledgers. Site wastewater and plant inlet require an actual compatible bridge; unresolved material gaps prevent study-completeness claims."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: validate_claims
+    applies_to: "foreground_dataset_conformance"
+    rule: "Disclose missing identities/data and significance/uncertainty; no claim of spiritual efficacy, doctrinal equivalence, religious superiority, legal compliance or avoided emissions from this physical inventory. Compare only matched declared functions under justified study conditions."
+    source_ids:
+      - ghg-product-2011
+published_dataset_profile:
+  dataset_role: "Attributional specified religious-service episode dataset, homogeneous function/recipient/scale/duration/quality stratum"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Matched actual worship, religious study/training, specialized rites, religious-house retreats and missionary service modelling with explicit support and lifecycle boundary"
+  excluded_use: "Automatic substitution between unlike faith/functions/rituals; per-member/hour/money proxy; independently supplied nonreligious services; whole participants' lives; spiritual/policy outcome or avoided-emissions assertions"
+  required_metadata: "Function/tradition/programme; individual/family/group boundary; actual roles/size/duration/quality; completed N/cancellations/partial delivery; geography/sites/channels/cycle; support/residential scope; supplier R/stages; stock/donation/tails; all-user assets; direct species/recipients; UUID status"
+  required_quality_disclosure: "Actual data coverage, missing identities/routes, historic versus new identity observation, factor applicability, uncertainty, supplier/lifetime/wastewater boundaries, allocations and residuals; no unqualified cross-stratum comparability"
+  update_trigger: "Changed function/programme/recipient scale/duration/quality, support/route, premises/utility/digital/travel supplier, materials/composition, retirement/lifetime, actual species emission or improved foreground evidence"
+data_sources:
+  - id: "un-cpc95910-3"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 subclass 95910, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95910"
+    used_for: "Explicit religious worship/training/study/rites/retreat/mission scope, not physical intensity or performance"
+  - id: "un-cpc95-3"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 division 95, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95"
+    used_for: "Independent-function exclusions with explicit subclass exceptions preserved"
+  - id: "coe-wedding-2026"
+    type: "official_guidance"
+    reference: "Church of England, Wedding administration, updated 29 October 2026, https://www.churchofengland.org/resources/parishes/life-events-resources/wedding-administration"
+    used_for: "Conditional example of preparation, administration, premises/lighting and optional support; no universal law, fee, eligibility, rite or resource rate"
+  - id: "amaravati-retreat"
+    type: "official_guidance"
+    reference: "Amaravati Buddhist Monastery, Retreat Centre Frequently Asked Questions, https://amaravati.org/retreat-centre/frequently-asked-questions/"
+    used_for: "Actual religious-retreat/support/donation context; not universal lodging/diet/age/schedule or service-intensity rules"
+  - id: "coe-energy"
+    type: "official_guidance"
+    reference: "Church of England, The Energy Footprint Tool, updated 30 October 2026, https://www.churchofengland.org/resources/parishes/environment-net-zero-carbon/energy-footprint-tool"
+    used_for: "Actual annual utility bill/meter/building data collection example; its institutional reporting exclusions or tariff accounting are not LCA exclusions or zero-emission factors"
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), chapters 6–9, https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General functional-unit, attributable-boundary, data and allocation principles. Episode/stock/native-R/lifetime/dual-ledger specifications are this PCR's operational rules, not published religious industry measurements"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:924fb391a905849a2593927a6814102403d3a85e75dad7ec4d4409411df78033"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8477"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8477
+          line: 65
+          column: 1
+        end:
+          offset: 13096
+          line: 88
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual service request/plan and recipient unit with specified religious function, programme and episode boundaries; existing participants and buildings are not newly produced per ceremony |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Full 95910 religious worship, training/study, specialized rites, religious-house retreats and missionary services; independent products have explicit interfaces |\n| recursive_input_rule | A supplied religious module enters once with a finite declared function/stage boundary; remove its covered native resources and never count an included component as a second whole episode |\n| upstream_dataset_requirement | Actual utilities, consumables, food, linen care, transport/digital supply, full relevant building/equipment lifecycle, combustion/cooling species and waste handling through actual destinations |\n| disclosure | Tradition/function and programme, recipient grouping/scale/duration/completion, support/site/geography/cycle, supplier R/stages, stock/carryover and all-user assets, direct releases, omitted/uncertain routes |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| boundary_function | Preserve explicit religious study and religious-house retreats; identify actual programme versus independently supplied ordinary schooling, lodging, health/social/cultural services. Include the complete declared rite and its own preparation/records/follow-up, not just its public minutes. | un-cpc95910-3; un-cpc95-3; coe-wedding-2026; amaravati-retreat |\n| boundary_resources | Include actual premises operation, setup/cleaning, administrative and digital work, clergy/volunteer/participant travel attributable to delivery, actual ritual consumables and waste. For integral retreats include actual residential support, food, laundering and utilities; free donated inputs and volunteer operation do not imply zero physical burden. | coe-wedding-2026; amaravati-retreat; coe-energy; ghg-product-2011 |\n| boundary_conditional | No universal religious-material kit or menu. Screen actual candle/incense/oil/flowers/textile/paper/food/chemical use, heating fuel, transport and gas/refrigerant routes, and add each actual product and emission species separately with its protocol. The specific examples below are conditional, not sufficient for unlike actual functions. | ghg-product-2011 |\n| boundary_overlap | Complete purchased venue/retreat support/meal/laundry/digital/transport datasets exclude their covered native utilities, ingredients and assets for the same stages. Declare all gaps, actual unit/property bridge and positive native R before substitution. Integral residential retreat resources stay within the declared religious bundle; a room-only supplier input does not reclassify that bundle. Selected tap water is factory production; actual factory-to-site distribution, stocks/losses, source mix and all-user responsibility require a separate measured quantity and stage bridge. Add only uncovered actual delivery stages, avoid overlap with utility/asset/complete supplier stages, and retain unknown bridges as study gaps rather than assuming factory and meter volumes equal. | ghg-product-2011; amaravati-retreat |\n| boundary_lifetime | Include attributable buildings, ritual/digital equipment and textiles manufacture, maintenance and end-of-life over their full lifetime and all beneficiaries, including nonreligious uses and idle responsibility. Leased/borrowed/donated assets need supported burden allocation; early retirement retains remaining responsibility. Do not assume old premises are burden-free or newly manufacture a whole asset each episode. | ghg-product-2011 |\n| boundary_destinations | Follow actual residues/wastewater/food/wax/paper through delivery, use and treatment; actual contaminant/species/recipient determines the exchange. Site sewer transfer differs from plant influent; disclose collection losses/dilution/infiltration and other loads where bridging them. A transfer to waste treatment is not an onsite elementary release, and carbon recovery is not an automatic credit. | ghg-product-2011 |\n| boundary_failure | Include cancellation/failed preparation, standby and consumed idle support under documented class responsibility without inventing completed output. If N = 0, report actual resource inventory and no per-episode result. Disclose justified exclusions with significance/uncertainty assessment; no universal cutoff or spiritual/missionary outcome credit. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 213
+              line: 9
+              column: 1
+            end:
+              offset: 233
+              line: 9
+              column: 21
+          text: "# Religious services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8477
+              line: 65
+              column: 1
+            end:
+              offset: 8498
+              line: 65
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33781"
+      family: "allocation"
+      span:
+        start:
+          offset: 33781
+          line: 510
+          column: 1
+        end:
+          offset: 35273
+          line: 519
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocate_subdivide | Assign dedicated episode resources directly and subdivide independently supplied products first. Preserve religious training and integral retreat support within their declared functions. Do not use fees, donations or free attendance to remove physical input burden. | un-cpc95910-3; ghg-product-2011 |\n| allocate_causal | Shared rooms/building utilities use actual meters or justified area-time/occupancy/conditioning drivers; preparation/administration uses actual task records; transport uses actual journey purpose and participants; digital provision uses actual utilization. Attendance alone does not linearly scale fixed setup, heating or an entire ceremony. | ghg-product-2011 |\n| allocate_closure | For every shared resource retain all religious/nonreligious products, user classes, periods and idle/residual shares; shares are nonnegative and sum to one. Assign failed/cancelled preparation and standby responsibility without adding completed episodes. Report N = 0 without division. | ghg-product-2011 |\n| allocate_fallback | When physical relationships cannot be supported, disclose a justified alternative including economic allocation with sensitivity. Funds, grants and donations remain financial transfers, never physical religious output. No credits for spiritual or missionary outcomes, social effects or presumed recovery displacement. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 213
+              line: 9
+              column: 1
+            end:
+              offset: 233
+              line: 9
+              column: 21
+          text: "# Religious services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33781
+              line: 510
+              column: 1
+            end:
+              offset: 33821
+              line: 510
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_55931"
+      family: "validation"
+      span:
+        start:
+          offset: 55931
+          line: 560
+          column: 1
+        end:
+          offset: 57546
+          line: 570
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_category | Verify religious worship/training/study/rite/retreat/mission function with actual interfaces. Do not erase explicit religious training or retreats using ordinary-education/accommodation exclusions; independently supplied other functions remain separate. | un-cpc95910-3; un-cpc95-3 |\n| validate_output | Require homogeneous episode definition, individual/family/group boundary, actual size/roles/duration/quality, unique completed N and cancellation/partial-delivery ledger. One complete collective episode is one output; N = 0 cannot be normalized. | ghg-product-2011 |\n| validate_atomic | Each actual exchange is one specific material/service/waste/emission with compatible unit, measured/calculated evidence and protocol. Actual composition/species and destination require matching identities, not a generic religious-supplies row. | ghg-product-2011 |\n| validate_conservation | Reconcile positive supplier R and only one normalization, own/bought stages, stock/donation/carryover/tails, lifetime all-user shares and cooling dual ledgers. Site wastewater and plant inlet require an actual compatible bridge; unresolved material gaps prevent study-completeness claims. | ghg-product-2011 |\n| validate_claims | Disclose missing identities/data and significance/uncertainty; no claim of spiritual efficacy, doctrinal equivalence, religious superiority, legal compliance or avoided emissions from this physical inventory. Compare only matched declared functions under justified study conditions. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 213
+              line: 9
+              column: 1
+            end:
+              offset: 233
+              line: 9
+              column: 21
+          text: "# Religious services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 55931
+              line: 560
+              column: 1
+            end:
+              offset: 55953
+              line: 560
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_function"
+      identity_kind: "explicit"
+      unit_id: "normative_8477"
+      source_span:
+        start:
+          offset: 9744
+          line: 80
+          column: 1
+        end:
+          offset: 10121
+          line: 80
+          column: 378
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_8477"
+      source_span:
+        start:
+          offset: 10122
+          line: 81
+          column: 1
+        end:
+          offset: 10566
+          line: 81
+          column: 445
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_conditional"
+      identity_kind: "explicit"
+      unit_id: "normative_8477"
+      source_span:
+        start:
+          offset: 10567
+          line: 82
+          column: 1
+        end:
+          offset: 10951
+          line: 82
+          column: 385
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_8477"
+      source_span:
+        start:
+          offset: 10952
+          line: 83
+          column: 1
+        end:
+          offset: 11793
+          line: 83
+          column: 842
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_lifetime"
+      identity_kind: "explicit"
+      unit_id: "normative_8477"
+      source_span:
+        start:
+          offset: 11794
+          line: 84
+          column: 1
+        end:
+          offset: 12256
+          line: 84
+          column: 463
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "boundary_destinations"
+      identity_kind: "explicit"
+      unit_id: "normative_8477"
+      source_span:
+        start:
+          offset: 12257
+          line: 85
+          column: 1
+        end:
+          offset: 12701
+          line: 85
+          column: 445
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "boundary_failure"
+      identity_kind: "explicit"
+      unit_id: "normative_8477"
+      source_span:
+        start:
+          offset: 12702
+          line: 86
+          column: 1
+        end:
+          offset: 13094
+          line: 86
+          column: 393
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_33781"
+      source_span:
+        start:
+          offset: 33875
+          line: 514
+          column: 1
+        end:
+          offset: 34199
+          line: 514
+          column: 325
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_causal"
+      identity_kind: "explicit"
+      unit_id: "normative_33781"
+      source_span:
+        start:
+          offset: 34200
+          line: 515
+          column: 1
+        end:
+          offset: 34582
+          line: 515
+          column: 383
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_33781"
+      source_span:
+        start:
+          offset: 34583
+          line: 516
+          column: 1
+        end:
+          offset: 34910
+          line: 516
+          column: 328
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_fallback"
+      identity_kind: "explicit"
+      unit_id: "normative_33781"
+      source_span:
+        start:
+          offset: 34911
+          line: 517
+          column: 1
+        end:
+          offset: 35271
+          line: 517
+          column: 361
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_category"
+      identity_kind: "explicit"
+      unit_id: "normative_55931"
+      source_span:
+        start:
+          offset: 56007
+          line: 564
+          column: 1
+        end:
+          offset: 56312
+          line: 564
+          column: 306
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_55931"
+      source_span:
+        start:
+          offset: 56313
+          line: 565
+          column: 1
+        end:
+          offset: 56599
+          line: 565
+          column: 287
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_atomic"
+      identity_kind: "explicit"
+      unit_id: "normative_55931"
+      source_span:
+        start:
+          offset: 56600
+          line: 566
+          column: 1
+        end:
+          offset: 56884
+          line: 566
+          column: 285
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_55931"
+      source_span:
+        start:
+          offset: 56885
+          line: 567
+          column: 1
+        end:
+          offset: 57220
+          line: 567
+          column: 336
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_55931"
+      source_span:
+        start:
+          offset: 57221
+          line: 568
+          column: 1
+        end:
+          offset: 57544
+          line: 568
+          column: 324
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8477"
+      source_span:
+        start:
+          offset: 8477
+          line: 65
+          column: 1
+        end:
+          offset: 8498
+          line: 65
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8477"
+      source_span:
+        start:
+          offset: 8526
+          line: 69
+          column: 1
+        end:
+          offset: 9690
+          line: 76
+          column: 225
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33781"
+      source_span:
+        start:
+          offset: 33781
+          line: 510
+          column: 1
+        end:
+          offset: 33821
+          line: 510
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_55931"
+      source_span:
+        start:
+          offset: 55931
+          line: 560
+          column: 1
+        end:
+          offset: 55953
+          line: 560
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:924fb391a905849a2593927a6814102403d3a85e75dad7ec4d4409411df78033"
+  generated_content_sha256: "sha256:a09337e74d170295d8d7ab49405092a102fb75566fc7aa685539b4eab4688584"
