@@ -28,7 +28,7 @@ export class SiteBrowserError extends Error {
   readonly code:string;
   constructor(code:string,message:string,options?:ErrorOptions){super(message,options);this.name='SiteBrowserError';this.code=code;}
 }
-const QUALIFIED_PLAYWRIGHT_VERSION = '1.65.1';
+const QUALIFIED_PLAYWRIGHT_VERSION = '1.66.0';
 export const SITE_BROWSER_ENGINES = ['chromium','firefox','webkit'] as const;
 export interface SiteBrowserOptions {root:string;report:string;engines?:readonly SiteBrowserEngine[];rawBlobStore?:QualificationBlobStore;sourceRoot?:string;targetPcrPaths?:readonly string[]}
 export interface ExportFile {path:string;bytes:number;sha256:string}

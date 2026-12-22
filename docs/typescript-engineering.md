@@ -22,8 +22,8 @@ checkPaths:
   - scripts/engineering/**
   - .github/workflows/**
 lastReviewedAt: 2026-12-22
-lastReviewedCommit: 929c57517df6ce4bee1165a7dccdb8e2f23b0fa7
-lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. PCR #237 reviewed explicit inert-evidence registration, exact-source mode/reference guards and full-decision diagnostics; retained complete source/product gates. Exploratory performance evidence does not qualify a source or publication. Scientific/publication status and root integration remain separate. PCR #238: reviewed aged site-tool/type maintenance and bounded failed-search diagnostics; primary failures, exact source/seal identities, original acceptance deadlines, complete required qualification, raw originals and methodology/publication authority remain unchanged. The CPC 99000 catalog and identity assertions and 92200 CLI and agent scenarios change coverage expectations only. Existing test lanes and compiler gates remain in force."
+lastReviewedCommit: 59cc1f8a1aacd83912401116dad1be82cb447146
+lastReviewedNote: "PCR #261: reviewed Playwright 1.66.0 and @types/node 24.19.5 qualification-tools upgrade (QUALIFIED_PLAYWRIGHT_VERSION updated in scripts/engineering/site-browser.ts); governance and v0.4.18 release contracts remain unchanged."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
@@ -500,7 +500,7 @@ JavaScript filenames. Browsers receive emitted JavaScript, never TypeScript sour
 
 The `browser` suite is an explicit part of `all`/`root`, using the existing Node
 test runner and pinned Playwright library rather than a second test-runner contract.
-Qualification currently uses exact Playwright 1.65.1; the root dependency, runtime
+Qualification currently uses exact Playwright 1.66.0; the root dependency, runtime
 preflight and receipt version remain coordinated, with fresh engine evidence when
 they change. The published 1.65.1 descriptor selects Chromium and headless shell
 revision 1255 (159.0.8154.6), Firefox 1572 (159.0), and WebKit 2388 (27.2).
