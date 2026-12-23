@@ -24,7 +24,7 @@ export class SearchLayoutPool implements SearchPackRunner {
   private closed = false;
   private fatal: Error | undefined;
 
-  constructor(workers: 1 | 2 | 3 | 4, createChild: typeof fork = fork) {
+  constructor(workers: 1 | 2 | 3 | 4 | 12, createChild: typeof fork = fork) {
     const workerFile = new URL(
       import.meta.url.endsWith(".js") ? "./search-layout-worker.js" : "./search-layout-worker.ts",
       import.meta.url,

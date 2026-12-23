@@ -116,16 +116,21 @@ test("parseGenerateWorkers accepts 1 through 4 and rejects invalid values", () =
   }
 });
 
-test("parallel 2-worker and 4-worker generation produces byte-for-byte identical outputs to serial generation", () => {
+test("hosted and isolated generation preserve the serial export", () => {
   const { temporary, root } = buildMultiPcrFixture();
   try {
     const out1 = path.join(temporary, "out-1");
     const out2 = path.join(temporary, "out-2");
     const out4 = path.join(temporary, "out-4");
+    const out24 = path.join(temporary, "out-isolated");
     const run = (output: string, workers: string) =>
       spawnSync(process.execPath, [generateScript, "--source-root", root, "--output-root", output], {
         encoding: "utf8",
-        env: { ...process.env, PCR_DOCS_GENERATE_WORKERS: workers },
+        env: { ...process.env, PCR_DOCS_GENERATE_WORKERS: workers, ...(workers === "24" ? {
+          PCR_WEB_PROFILE: "isolated-main", GITHUB_REPOSITORY: "tiangong-lca/pcr",
+          GITHUB_WORKFLOW_REF: "tiangong-lca/pcr/.github/workflows/validate.yml@refs/heads/main",
+          GITHUB_EVENT_NAME: "push", GITHUB_REF: "refs/heads/main",
+        } : {}) },
         maxBuffer: 8 * 1024 * 1024,
       });
     const r1 = run(out1, "1");
@@ -137,8 +142,10 @@ test("parallel 2-worker and 4-worker generation produces byte-for-byte identical
     assert.equal(r4.status, 0, r4.stderr);
     assert.match(r4.stdout, /"event":"pcr-document-generation"/u);
 
+    const isolated = run(out24, "24");
+    assert.equal(isolated.status, 0, isolated.stderr);
     const files1 = collectFiles(out1);
-    for (const outDir of [out2, out4]) {
+    for (const outDir of [out2, out4, out24]) {
       const filesN = collectFiles(outDir);
       assert.deepEqual([...files1.keys()], [...filesN.keys()]);
       for (const [rel, bytes1] of files1) {
