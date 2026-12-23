@@ -212,7 +212,7 @@ source and compares the rendered blocks, tables, links, rules and ordering.
 The default two-worker PCR generator groups at most 128 records into each
 owned synchronous source-read session; other parallel pool sizes retain 64.
 The same complete pre/post source checks, per-worker heaps, canonical result
-order and 6 GB build gate remain mandatory. Batch sizing does not authorize
+order and the applicable process-tree memory gate remain mandatory. Batch sizing does not authorize
 cached qualification or partial source/history evidence.
 
 Generated metadata lives in `.generated/site.json`; page HTML and complete
@@ -476,9 +476,22 @@ in the transported tree. Final audit files bind that tree and the complete build
 and SEO evidence to the product artifact. The old 18-minute full-build
 cap incorrectly applied the provider deadline to this offline work. EdgeOne runs
 only the sealed-product importer, whose separate 15-minute download/materialization
-deadline, cleanup and atomic handoff remain enforced. The export uses two static workers
+deadline, cleanup and atomic handoff remain enforced. The standard export uses two static workers
 with at most one static page render in flight per worker. Its 4 GB Node heap
 ceiling per process and 6 GB process-tree memory guard remain unchanged; a heap ceiling is not proof of total resident memory.
+
+An opt-in isolated build is available for direct pushes to main only. The plan
+selects the `tg-pcr-main` pool when `CI_ISOLATED_MAIN=true` and the repository,
+workflow and ref all match. Both the producer and hosted documentation sealer
+apply a 32 GB process-tree RSS budget to this build. They select it from the
+trusted run context, never from the incoming archive. Each Node heap remains
+bounded. Pull requests and reusable publication runs keep the standard 6 GB
+budget. The isolated profile uses 24 generation workers, 24 verification
+workers, 8 Next workers and up to 4 concurrent static pages per worker.
+Twelve workers process ordered catalog and inspector batches. Search uses
+12 workers on the same logical shard boundaries, with per-language packing
+and independent verification. The original serial packer handles mixed
+inspector transports. No prior validation evidence is reused.
 
 The hosted web build sets `PCR_DOCS_GENERATE_WORKERS=2` (supported values `1` through `4`) for
 independent PCR entry rendering (maintaining >1 GB RSS headroom under the 6 GB guard) and uses a
