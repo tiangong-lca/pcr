@@ -39,7 +39,7 @@ function jsonFile(filename: string): unknown { const value: unknown = JSON.parse
 function json(text: string): Record<string, unknown> { const value: unknown = JSON.parse(text); return record(value, 'consumer JSON'); }
 function array(value: unknown, label: string): unknown[] { if (!Array.isArray(value)) throw new Error(`Missing ${label}.`); return value; }
 function inside(root: string, filename: string): boolean { const relative = path.relative(root, filename); return relative === '' || (!relative.startsWith(`..${path.sep}`) && relative !== '..' && !path.isAbsolute(relative)); }
-async function hash(filename: string): Promise<string> { const digest = createHash('sha256'); for await (const bytes of createReadStream(filename)) digest.update(bytes); return digest.digest('hex'); }
+async function hash(filename: string): Promise<string> { const digest = createHash('sha256'); for await (const bytes of createReadStream(filename, { highWaterMark: 1024 * 1024 })) digest.update(bytes); return digest.digest('hex'); }
 function regular(filename: string): string { const stat = lstatSync(filename); if (!stat.isFile() || stat.isSymbolicLink()) throw new Error(`Expected a regular file: ${filename}`); return realpathSync(filename); }
 function sameIdentity(left: ProductIdentity, right: ProductIdentity): boolean { return (['schema', 'version', 'tag', 'sourceCommit', 'sourceFingerprint'] as const).every(key => left[key] === right[key]); }
 
