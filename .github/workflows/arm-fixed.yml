@@ -1,0 +1,23 @@
+name: Fixed Ubuntu ARM guest qualification
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  qualify:
+    if: >-
+      github.repository_id == '1277836444' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/ci/ubuntu-arm-accept-b3ee014e' &&
+      github.actor_id == '31125281' &&
+      github.triggering_actor == 'linancn' &&
+      github.workflow_ref == 'tiangong-lca/pcr/.github/workflows/arm-accept.yml@refs/heads/ci/ubuntu-arm-accept-b3ee014e'
+    runs-on:
+      group: tg-pcr-ubuntu-arm-accept
+      labels: pcr-guest-b3ee014e
+    timeout-minutes: 16
+    steps:
+      - name: Verify fixed offline distribution and sealed artifact b3ee014e
+        shell: bash
+        run: /opt/tg-pcr/arm-job
