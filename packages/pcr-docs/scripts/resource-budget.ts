@@ -137,6 +137,13 @@ export function measureProcessTree({
 }
 /** The consumer is hosted. Decide from the trusted workflow and plan, never from the incoming build log. */
 export function isolatedMainBuild(env: NodeJS.ProcessEnv = process.env): boolean {
+  // This isolated trial is bound to its trusted caller and never lands on main.
+  if (env.PCR_WEB_PROFILE === "isolated-acceptance") {
+    return env.GITHUB_REPOSITORY === "tiangong-lca/pcr" &&
+      env.GITHUB_EVENT_NAME === "push" && env.GITHUB_REF === "refs/heads/ci/linux-accept-82b331f0" &&
+      env.GITHUB_ACTOR_ID === "31125281" && env.GITHUB_TRIGGERING_ACTOR === "linancn" &&
+      env.GITHUB_WORKFLOW_REF === "tiangong-lca/pcr/.github/workflows/linux-accept.yml@refs/heads/ci/linux-accept-82b331f0";
+  }
   return env.PCR_WEB_PROFILE === "isolated-main" &&
     env.GITHUB_REPOSITORY === "tiangong-lca/pcr" &&
     env.GITHUB_WORKFLOW_REF === "tiangong-lca/pcr/.github/workflows/validate.yml@refs/heads/main" &&
