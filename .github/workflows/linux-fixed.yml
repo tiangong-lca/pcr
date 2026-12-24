@@ -76,10 +76,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            packages/pcr-docs/package-lock.json
+          package-manager-cache: false
       - name: Install the pinned validation toolchain
         run: |
           npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
@@ -160,10 +157,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            packages/pcr-docs/package-lock.json
+          package-manager-cache: false
       - name: Install pinned shard dependencies
         run: |
           npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
@@ -197,6 +191,16 @@ jobs:
           fi
       - name: Preserve exact shard execution receipt
         if: always()
+        id: receipt
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pcr-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pcr-receipts/${{ matrix.shard }}.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retry uploading exact shard execution receipt
+        if: always() && steps.receipt.outcome == 'failure'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pcr-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -205,6 +209,16 @@ jobs:
           retention-days: 14
       - name: Preserve isolated raw coverage inputs
         if: always() && matrix.shard != 'corpus' && needs.plan.outputs.mode == 'full'
+        id: raw
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pcr-coverage-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pcr-coverage/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retry uploading isolated raw coverage inputs
+        if: always() && steps.raw.outcome == 'failure'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pcr-coverage-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -270,10 +284,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            packages/pcr-docs/package-lock.json
+          package-manager-cache: false
       - name: Select the pinned product packaging toolchain
         run: npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
       - name: Install locked dependencies
@@ -336,6 +347,7 @@ jobs:
     timeout-minutes: 120
     outputs:
       product_artifact_id: ${{ steps.product-upload.outputs.artifact-id }}
+      product_digest: ${{ steps.product-upload.outputs.artifact-digest }}
       coverage_artifact_id: ${{ needs.web-build.outputs.coverage_artifact_id }}
     steps:
       - name: Check out the same complete source history
@@ -345,7 +357,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          package-manager-cache: false
       - name: Select the pinned product packaging toolchain
         run: npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
       - name: Install locked product tools
@@ -431,7 +443,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          package-manager-cache: false
+          cache: ${{ matrix.os != 'ubuntu-latest' && 'npm' || '' }}
       - name: Select the pinned offline package manager
         run: npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
       - name: Install locked build dependencies
@@ -472,12 +485,36 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          package-manager-cache: false
+          cache: ${{ matrix.os != 'ubuntu-latest' && 'npm' || '' }}
       - name: Select pinned package manager
         run: npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
       - name: Install qualification tools
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify the read-only sealed product mirror
+        id: mirror
+        if: matrix.os == 'ubuntu-latest'
+        env:
+          PRODUCT_ID: ${{ needs.documentation.outputs.product_artifact_id }}
+          PRODUCT_DIGEST: ${{ needs.documentation.outputs.product_digest }}
+        run: |
+          set -euo pipefail
+          meta=/verified/product.json
+          for _ in {1..112}; do
+            if test -f "$meta"; then break; fi
+            sleep 5
+          done
+          if ! test -f "$meta"; then exit 0; fi
+          digest=$(jq -er '.sha256' "$meta")
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          [[ "${PRODUCT_DIGEST#sha256:}" == "$digest" ]]
+          jq -e '(.pin == env.GITHUB_SHA) and (.id|tostring == env.PRODUCT_ID) and (.attempt|tostring == env.GITHUB_RUN_ATTEMPT) and (.run|tostring == env.GITHUB_RUN_ID)' "$meta"
+          printf '%s  %s\n' "$digest" "/verified/$digest.zip" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/pcr-sealed-product"
+          unzip -qq "/verified/$digest.zip" -d "$RUNNER_TEMP/pcr-sealed-product"
+          echo "hit=yes" >> "$GITHUB_OUTPUT"
       - name: Download the one sealed candidate
+        if: steps.mirror.outputs.hit != 'yes'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.documentation.outputs.product_artifact_id }}
@@ -509,14 +546,36 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          package-manager-cache: false
       - name: Install pinned qualification tools
         run: |
           npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
           npm ci --ignore-scripts --no-audit --no-fund
           test -d /ms-playwright
           echo "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright" >> "$GITHUB_ENV"
+      - name: Verify the read-only sealed product mirror
+        id: mirror
+        env:
+          PRODUCT_ID: ${{ needs.documentation.outputs.product_artifact_id }}
+          PRODUCT_DIGEST: ${{ needs.documentation.outputs.product_digest }}
+        run: |
+          set -euo pipefail
+          meta=/verified/product.json
+          for _ in {1..112}; do
+            if test -f "$meta"; then break; fi
+            sleep 5
+          done
+          if ! test -f "$meta"; then exit 0; fi
+          digest=$(jq -er '.sha256' "$meta")
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          [[ "${PRODUCT_DIGEST#sha256:}" == "$digest" ]]
+          jq -e '(.pin == env.GITHUB_SHA) and (.id|tostring == env.PRODUCT_ID) and (.attempt|tostring == env.GITHUB_RUN_ATTEMPT) and (.run|tostring == env.GITHUB_RUN_ID)' "$meta"
+          printf '%s  %s\n' "$digest" "/verified/$digest.zip" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/pcr-sealed-product"
+          unzip -qq "/verified/$digest.zip" -d "$RUNNER_TEMP/pcr-sealed-product"
+          echo "hit=yes" >> "$GITHUB_OUTPUT"
       - name: Download the same sealed candidate
+        if: steps.mirror.outputs.hit != 'yes'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.documentation.outputs.product_artifact_id }}
@@ -555,7 +614,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ steps.provider.outputs.node }}
-          cache: npm
+          package-manager-cache: false
       - name: Select the pinned test dependency installer
         run: npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
       - name: Install locked importer test dependencies
@@ -570,7 +629,7 @@ jobs:
   source-coverage:
     needs: [plan, test-shards, documentation]
     if: needs.plan.outputs.mode == 'full'
-    runs-on: tg-pcr-accept-test
+    runs-on: tg-pcr-accept-build
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -579,7 +638,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          package-manager-cache: false
       - name: Install pinned measurement dependencies
         run: |
           npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
