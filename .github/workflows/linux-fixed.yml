@@ -30,7 +30,7 @@ env:
 jobs:
   plan:
     if: >-
-      github.repository_id == '1277836444' && github.event_name == 'push' && github.ref == 'refs/heads/ci/linux-accept-82b331f0' && github.actor_id == '31125281' && github.triggering_actor == 'linancn' && github.workflow_ref == 'tiangong-lca/pcr/.github/workflows/linux-accept.yml@refs/heads/ci/linux-accept-82b331f0'
+      github.repository_id == '1277836444' && github.event_name == 'push' && github.ref == 'refs/heads/ci/direct-accept-82b331f0' && github.actor_id == '31125281' && github.triggering_actor == 'linancn' && github.workflow_ref == 'tiangong-lca/pcr/.github/workflows/linux-accept.yml@refs/heads/ci/direct-accept-82b331f0'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -244,7 +244,7 @@ jobs:
     # Instrumented full export runs here; EdgeOne only imports the sealed archive.
     timeout-minutes: 120
     outputs:
-      web_artifact_id: ${{ steps.web-upload.outputs.artifact-id }}
+      web_artifact_id: ${{ steps.web-upload.outputs.artifact-id || steps.web-retry.outputs.artifact-id }}
       coverage_artifact_id: ${{ steps.documentation-coverage.outputs.artifact-id }}
     steps:
       - name: Check out complete source history
@@ -328,9 +328,21 @@ jobs:
         run: node builder/scripts/product-web-build-artifact.ts create "$RUNNER_TEMP/pcr-plan" packages/pcr-docs/out "$RUNNER_TEMP/pcr-web-build.log" "$RUNNER_TEMP/pcr-web-build"
       - name: Preserve the immutable full web build
         id: web-upload
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pcr-web-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pcr-web-build/
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retry the unchanged web handoff after a transfer failure
+        id: web-retry
+        if: steps.web-upload.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pcr-web-retry-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/pcr-web-build/
           include-hidden-files: true
           compression-level: 0
@@ -428,9 +440,6 @@ jobs:
             arch: arm64
           - os: windows-latest
             arch: x64
-          # Use the explicit ARM64 image after repeated runner-allocation failures on macos-latest.
-          - os: macos-15
-            arch: arm64
     runs-on: ${{ matrix.os == 'ubuntu-latest' && 'tg-pcr-accept-test' || matrix.os }}
     timeout-minutes: 45
     steps:
@@ -471,8 +480,6 @@ jobs:
             arch: arm64
           - os: windows-latest
             arch: x64
-          - os: macos-15
-            arch: arm64
     runs-on: ${{ matrix.os == 'ubuntu-latest' && 'tg-pcr-accept-test' || matrix.os }}
     timeout-minutes: 30
     steps:
@@ -583,6 +590,29 @@ jobs:
           merge-multiple: true
       - name: Qualify browsers against extracted sealed bytes
         run: npm run qualify:web -- --bundle "${{ runner.temp }}/pcr-sealed-product" --expected-source "${{ github.sha }}" --report "${{ runner.temp }}/pcr-sealed-web" --engine "${{ matrix.engine }}" --source-root "$GITHUB_WORKSPACE"
+      - name: Require the directly verified macOS ARM64 result
+        if: matrix.engine == 'chromium'
+        timeout-minutes: 15
+        env:
+          PRODUCT_ID: ${{ needs.documentation.outputs.product_artifact_id }}
+          PRODUCT_DIGEST: ${{ needs.documentation.outputs.product_digest }}
+        run: |
+          set -euo pipefail
+          receipt=/verified/mac.json
+          for _ in {1..160}; do
+            test ! -e /verified/mac.failed || exit 1
+            test ! -f "$receipt" || break
+            sleep 5
+          done
+          test -s "$receipt"
+          jq -e '
+            .pin == env.GITHUB_SHA and (.run|tostring) == env.GITHUB_RUN_ID and
+            (.attempt|tostring) == env.GITHUB_RUN_ATTEMPT and (.id|tostring) == env.PRODUCT_ID and
+            .sha256 == (env.PRODUCT_DIGEST|sub("^sha256:";"")) and
+            .mac == true and .portable == 15 and .sealed == 18 and .network == 0 and
+            (.steps|keys) == ["cache","extract","install","portable","runtime","sealed","types","unpack"]
+          ' "$receipt"
+          cp "$receipt" "$RUNNER_TEMP/pcr-sealed-web/macos-receipt.json"
       - name: Preserve extracted web and browser evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -650,16 +680,56 @@ jobs:
           path: ${{ runner.temp }}/pcr-plan
           merge-multiple: true
       - name: Download every receipt without flattening shard directories
+        id: get-receipts
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: pcr-shard-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pcr-receipts
+      - name: Isolate the partial receipts transfer
+        if: steps.get-receipts.outcome == 'failure'
+        run: |
+          if test -e "$RUNNER_TEMP/pcr-receipts"; then mv "$RUNNER_TEMP/pcr-receipts" "$RUNNER_TEMP/pcr-receipts-incomplete"; fi
+          sleep 5
+      - name: Retry downloading the receipts evidence
+        if: steps.get-receipts.outcome == 'failure'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: pcr-shard-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/pcr-receipts
       - name: Download isolated current-invocation raw measurements
+        id: get-raw
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: pcr-coverage-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pcr-measurements
+      - name: Isolate the partial raw transfer
+        if: steps.get-raw.outcome == 'failure'
+        run: |
+          if test -e "$RUNNER_TEMP/pcr-measurements"; then mv "$RUNNER_TEMP/pcr-measurements" "$RUNNER_TEMP/pcr-measurements-incomplete"; fi
+          sleep 5
+      - name: Retry downloading the raw evidence
+        if: steps.get-raw.outcome == 'failure'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: pcr-coverage-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/pcr-measurements
       - name: Download exact full-build measurement
+        id: get-full
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.documentation.outputs.coverage_artifact_id }}
+          path: ${{ runner.temp }}/pcr-documentation-coverage
+          merge-multiple: true
+      - name: Isolate the partial full transfer
+        if: steps.get-full.outcome == 'failure'
+        run: |
+          if test -e "$RUNNER_TEMP/pcr-documentation-coverage"; then mv "$RUNNER_TEMP/pcr-documentation-coverage" "$RUNNER_TEMP/pcr-documentation-coverage-incomplete"; fi
+          sleep 5
+      - name: Retry downloading the full evidence
+        if: steps.get-full.outcome == 'failure'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.documentation.outputs.coverage_artifact_id }}
