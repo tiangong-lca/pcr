@@ -6,4 +6,25 @@ permissions:
   contents: read
 jobs:
   qualification:
+    if: github.actor_id == '31125281' && github.triggering_actor == 'linancn'
     uses: tiangong-lca/pcr/.github/workflows/linux-fixed.yml@febec98ebf2475809be4c5a768adbfaed2dfd2cc
+  hosted:
+    if: github.actor_id == '31125281' && github.triggering_actor != 'linancn' && github.run_attempt > 1
+    uses: tiangong-lca/pcr/.github/workflows/validate.yml@82b331f04a63a776f74eb317a20e89bb51daaff5
+  verify-route:
+    if: always()
+    runs-on: ubuntu-latest
+    needs: [qualification, hosted]
+    timeout-minutes: 3
+    steps:
+      - name: Require exactly one complete successful route
+        env:
+          LOCAL: ${{ needs.qualification.result }}
+          HOSTED: ${{ needs.hosted.result }}
+          OPERATOR: ${{ github.triggering_actor }}
+        run: |
+          if [ "$OPERATOR" = linancn ]; then
+            test "$LOCAL/$HOSTED" = success/skipped
+          else
+            test "$LOCAL/$HOSTED" = skipped/success
+          fi
