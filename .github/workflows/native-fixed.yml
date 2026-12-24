@@ -1,0 +1,56 @@
+name: Fixed offline verification on isolated workers
+on:
+  workflow_call:
+permissions: {}
+jobs:
+  windows:
+    if: >-
+      github.repository_id == '1277836444' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/ci/joint-win-b69db954' &&
+      github.actor_id == '31125281' &&
+      (github.triggering_actor == 'linancn' || github.triggering_actor == 'tg-ci-140-6ec260[bot]') &&
+      github.workflow_ref == 'tiangong-lca/pcr/.github/workflows/native-win.yml@refs/heads/ci/joint-win-b69db954'
+    runs-on:
+      group: tg-pcr-windows-accept
+      labels: tg-windows-b69db954
+    timeout-minutes: 18
+    steps:
+      - name: Check PCR b69db954 portable and sealed distributions
+        shell: pwsh
+        run: |
+          if ((Get-FileHash 'D:\lane.ps1').Hash -ne 'a0923cd577171c76bfe3e69fbe5f65147c2647b28dd4b5f38c92c27783d4ad45') { throw 'worker integrity' }
+          & D:\lane.ps1
+  macos:
+    if: >-
+      github.repository_id == '1277836444' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/ci/joint-mac-b69db954' &&
+      github.actor_id == '31125281' &&
+      (github.triggering_actor == 'linancn' || github.triggering_actor == 'tg-ci-140-6ec260[bot]') &&
+      github.workflow_ref == 'tiangong-lca/pcr/.github/workflows/native-mac.yml@refs/heads/ci/joint-mac-b69db954'
+    runs-on:
+      group: tg-pcr-macos-pilot
+      labels: tg-macos-b69db954
+    timeout-minutes: 18
+    steps:
+      - name: Check PCR b69db954 portable and sealed distributions
+        shell: bash
+        run: /opt/tg-pcr/native-job macos
+  arm:
+    needs: macos
+    if: >-
+      github.repository_id == '1277836444' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/ci/joint-mac-b69db954' &&
+      github.actor_id == '31125281' &&
+      (github.triggering_actor == 'linancn' || github.triggering_actor == 'tg-ci-140-6ec260[bot]') &&
+      github.workflow_ref == 'tiangong-lca/pcr/.github/workflows/native-mac.yml@refs/heads/ci/joint-mac-b69db954'
+    runs-on:
+      group: tg-pcr-ubuntu-arm-accept
+      labels: tg-arm-b69db954
+    timeout-minutes: 18
+    steps:
+      - name: Check PCR b69db954 portable and sealed distributions
+        shell: bash
+        run: /opt/tg-pcr/native-job arm
