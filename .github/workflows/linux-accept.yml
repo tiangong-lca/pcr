@@ -1,16 +1,16 @@
 name: Isolated PCR qualification
 on:
   push:
-    branches: [ci/linux-accept-82b331f0]
+    branches: [ci/direct-accept-82b331f0]
 permissions:
   contents: read
 jobs:
   qualification:
     if: github.actor_id == '31125281' && github.triggering_actor == 'linancn'
-    uses: tiangong-lca/pcr/.github/workflows/linux-fixed.yml@febec98ebf2475809be4c5a768adbfaed2dfd2cc
+    uses: tiangong-lca/pcr/.github/workflows/linux-fixed.yml@18d8bfe03bcfb856c5f2c1985cf62d39df6701e5
   hosted:
     if: github.actor_id == '31125281' && github.triggering_actor != 'linancn' && github.run_attempt > 1
-    uses: tiangong-lca/pcr/.github/workflows/validate.yml@82b331f04a63a776f74eb317a20e89bb51daaff5
+    uses: tiangong-lca/pcr/.github/workflows/linux-recovery.yml@18d8bfe03bcfb856c5f2c1985cf62d39df6701e5
   verify-route:
     if: always()
     runs-on: ubuntu-latest
@@ -27,4 +27,6 @@ jobs:
             test "$LOCAL/$HOSTED" = success/skipped
           else
             test "$LOCAL/$HOSTED" = skipped/success
+            echo "::error::Hosted recovery excludes macOS. Direct verification is still required."
+            exit 1
           fi
