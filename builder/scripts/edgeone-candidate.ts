@@ -68,7 +68,7 @@ export async function buildCandidate(root: string, expected: string | undefined,
     const { gitEnvironment } = copySourceTree({ from: root, to: work });
     const env = scratchEnvironment({
       PATH: process.env.PATH, HOME: scratch.scratchRoot, CI: "true",
-      PCR_DOCS_GENERATE_WORKERS: "3", PCR_SOURCE_VERIFY_WORKERS: "4",
+      PCR_DOCS_GENERATE_WORKERS: "3", PCR_SOURCE_VERIFY_WORKERS: "2",
       PCR_GOOGLE_SITE_VERIFICATION: process.env.PCR_GOOGLE_SITE_VERIFICATION,
       PCR_BAIDU_SITE_VERIFICATION: process.env.PCR_BAIDU_SITE_VERIFICATION,
       npm_config_offline: "true", npm_config_update_notifier: "false",
