@@ -173,7 +173,7 @@ export async function materializeWebBuildArtifact(options:Options & {input:strin
     await verifiedInput(options);renameSync(stage,output);return checked.manifest;
   }finally{if(fd!==null)closeSync(fd);rmSync(stage,{recursive:true,force:true});}
 }
-function assertSuccessfulSeo(filename:string) {
+export function assertSuccessfulSeo(filename:string) {
   regular(filename);const seo=record(JSON.parse(readFileSync(filename,'utf8')) as unknown,'SEO report'),counts=record(seo.counts,'SEO counts');
   if(seo.schema!==1||seo.origin!=='https://pcr.tiangong.earth'||seo.mode!=='artifact'||seo.complete!==true||(counts.error??0)!==0||!Array.isArray(seo.findings)||seo.findings.some(v=>record(v,'SEO finding').severity==='error'))throw new Error('SEO report does not establish successful complete verification.');
 }
