@@ -1,14 +1,14 @@
 /** Build one complete candidate. No registry, tag, pointer or deployment writes. */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { readProductIdentity, readProductVersion } from "./product-identity.ts";
 import { validateProductManifest, verifyProductArtifacts, verifyProductWebTree } from "./product-release.ts";
 import { runProductSeo } from "./product-seo.ts";
 import { assertSuccessfulSeo } from "./product-web-build-artifact.ts";
-import { copySourceTree, filesystemFacts, scratchEnvironment, selectScratchWorkspace } from "../../packages/pcr-docs/scripts/build-storage.ts";
+import { filesystemFacts, scratchEnvironment } from "../../packages/pcr-docs/scripts/build-storage.ts";
 
 const hash = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
 
@@ -56,27 +56,27 @@ export async function buildCandidate(root: string, expected: string | undefined,
       execFileSync("npm", ["--version"], { encoding: "utf8" }).trim() !== version.npm)
     throw new Error("Use the locked EdgeOne Linux toolchain.");
   if (existsSync(output) || existsSync(output + ".partial")) throw new Error("Candidate output exists.");
-  const scratch = selectScratchWorkspace({
-    repoRoot: root, constraint: filesystemFacts(root), requiredBytes: 18 * 1024 ** 3,
-  });
-  const work = path.join(scratch.scratchRoot, "repo");
+  const work = root;
+  const parent = path.dirname(root);
+  if (!/^\/((var\/)?tmp)\/pcr-rehearsal-[a-zA-Z0-9]{6}\/src$/.test(work) ||
+      filesystemFacts("/dev/shm").availableBytes < 5100000000) throw Error("Expected private source and space for export.");
+  const scratch = mkdtempSync("/dev/shm/pcr-export-");
   const started = performance.now();
   function checkpoint(stage: string) {
     console.log(JSON.stringify({ event: "edgeone-candidate", stage, seconds: Math.round((performance.now() - started) / 1000) }));
   }
   try {
-    const { gitEnvironment } = copySourceTree({ from: root, to: work });
+    const web = path.join(scratch, "out");
     const env = scratchEnvironment({
-      PATH: process.env.PATH, HOME: scratch.scratchRoot, CI: "true",
+      PATH: process.env.PATH, HOME: parent, TMPDIR: parent, CI: "true", PCR_PROBE_EXPORT: web,
       PCR_DOCS_GENERATE_WORKERS: "3", PCR_SOURCE_VERIFY_WORKERS: "2",
       PCR_GOOGLE_SITE_VERIFICATION: process.env.PCR_GOOGLE_SITE_VERIFICATION,
       PCR_BAIDU_SITE_VERIFICATION: process.env.PCR_BAIDU_SITE_VERIFICATION,
       npm_config_offline: "true", npm_config_update_notifier: "false",
-    }, gitEnvironment);
+    });
     const npm = (...args: string[]) => execFileSync("npm", args, { cwd: work, env, stdio: "inherit" });
-    const web = path.join(work, "packages/pcr-docs/out");
     const stage = output + ".partial";
-    const seo = path.join(scratch.scratchRoot, "seo.json");
+    const seo = path.join(scratch, "seo.json");
     const checker = path.join(work, "scripts/vendor/workspace-seo/check.py");
     checkpoint("source");
     npm("run", "docs:build");
@@ -101,7 +101,7 @@ export async function buildCandidate(root: string, expected: string | undefined,
     console.log(JSON.stringify({ event: "edgeone-receipt", sourceCommit: identity.sourceCommit, receiptSha256 }));
     checkpoint("verified");
   } finally {
-    rmSync(scratch.scratchRoot, { recursive: true, force: true, maxRetries: 3 });
+    rmSync(scratch, { recursive: true, force: true, maxRetries: 3 });
   }
 }
 

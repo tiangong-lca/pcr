@@ -246,7 +246,7 @@ function main(): void {
   const args = process.argv.slice(2);
   let action: string, out: string, commit: string;
   if (args.length === 0) {
-    action = 'prepare'; out = path.resolve('out');
+    action = 'prepare'; out = process.env.PCR_PROBE_EXPORT ?? path.resolve('out');
     commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: process.cwd(), encoding: 'utf8', timeout: 120_000 }).trim();
   } else {
     requireThat(args.length === 3 && ['prepare', 'verify'].includes(args[0]!), 'Usage: static-route-aliases.ts [prepare|verify <out> <source-commit>]');

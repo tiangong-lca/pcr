@@ -4,6 +4,7 @@ import { relocationRequested, runRelocatedBuild, buildNodeOptions } from "./buil
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import {withNavigationCompilationBinding} from './navigation-compilation.ts';
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const repoRoot = path.resolve(app, "../..");
@@ -36,7 +37,32 @@ async function runPipeline({ cwd, env }: {cwd:string;env:NodeJS.ProcessEnv}) {
         console.log(JSON.stringify({ event: "build-stage", ...stage }));
       },
     });
-    if(args[0]==='node_modules/next/dist/bin/next')await withNavigationCompilationBinding(cwd,run);else await run();
+    if (args[0] !== 'node_modules/next/dist/bin/next') await run();
+    else if (!env.PCR_PROBE_EXPORT) await withNavigationCompilationBinding(cwd,run);
+    else {
+      // Only this disposable checkout can release its Next cache. Verification
+      // needs the full source inventory, rendering needs only generated pages.
+      if (!/^\/(var\/)?tmp\/pcr-rehearsal-[a-zA-Z0-9]{6}\/src\/packages\/pcr-docs$/.test(cwd)
+          || fs.realpathSync(cwd) !== cwd || fs.existsSync(path.join(cwd,'.next'))) throw Error('Expected fresh probe directory.');
+      const generated = path.join(cwd,'.generated');
+      const archive = path.join(generated,'inventory.tar.gz');
+      const tar = (...args: string[]) => execFileSync('tar',args,{cwd:generated,env});
+      tar('-czf',archive,'inventory');
+      tar('-dzf',archive);
+      fs.rmSync(path.join(generated,'inventory'),{recursive:true});
+      const volume = path.join(generated,'.pcr-volume');
+      fs.symlinkSync(path.dirname(env.PCR_PROBE_EXPORT),volume,'dir');
+      try { await withNavigationCompilationBinding(cwd,run); }
+      finally { fs.unlinkSync(volume); }
+      fs.rmSync(path.join(cwd,'.next'),{recursive:true,force:true});
+      tar('-xzf',archive);
+      tar('-dzf',archive);
+      fs.unlinkSync(archive);
+    }
+    if (env.PCR_PROBE_EXPORT) console.log(JSON.stringify({ event: "probe-space", free: [cwd,"/dev/shm"].map(d=>{
+      const s=fs.statfsSync(d);return s.bavail*s.bsize;
+    }) }));
+
   }
 }
 let relocation: ReturnType<typeof relocationRequested> | undefined;

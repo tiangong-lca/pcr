@@ -25,7 +25,7 @@ import { productTreeSha256 } from "../../../builder/scripts/product-release.ts";
 import { gettingStartedGuides, gettingStartedGuide } from "../lib/getting-started.ts";
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."),
   root = path.resolve(app, "../.."),
-  out = path.join(app, "out");
+  out = process.env.PCR_PROBE_EXPORT ?? path.join(app, "out");
 const sourceVerifyWorkers = parseSourceVerifyWorkers(process.env.PCR_SOURCE_VERIFY_WORKERS);
 const productIdentity=fs.existsSync(path.join(root,'product-release.json'))?readProductIdentity(root,{requireClean:false}):undefined;
 const rawBlob=productIdentity!==undefined&&requiresRawManifest(productIdentity.version);
