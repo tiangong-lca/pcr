@@ -1,0 +1,767 @@
+name: Verify isolated Linux acceptance
+
+on:
+  workflow_call:
+    inputs:
+      product_tag:
+        description: Reserved for compatibility. This workflow only tests the current source.
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pcr-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CI_EVENT_NAME: ${{ github.event_name }}
+  CI_WORKFLOW_INPUTS: ${{ toJSON(inputs) }}
+  CI_FORCE_FULL: ${{ contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+  CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+  CI_HEAD_SHA: ${{ github.sha }}
+
+jobs:
+  plan:
+    if: >-
+      inputs.product_tag == '' && github.repository_id == '1277836444' && github.event_name == 'push' && github.ref == 'refs/heads/ci/edge-check-bf8c9b4d' && github.actor_id == '31125281' && github.triggering_actor == 'linancn' && github.workflow_ref == 'tiangong-lca/pcr/.github/workflows/linux-accept.yml@refs/heads/ci/edge-check-bf8c9b4d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      # Both producer and sealer must agree on the producer's budget.
+      web_runner: tg-pcr-accept-build
+      plan_artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          package-manager-cache: false
+          node-version-file: .nvmrc
+      - name: Classify the complete exact-source diff and freeze test membership
+        id: plan
+        run: |
+          mkdir -p "$RUNNER_TEMP/pcr-plan"
+          node scripts/engineering/ci-plan.ts plan "$RUNNER_TEMP/pcr-plan/ci.json"
+          mode=$(jq -r '.mode' "$RUNNER_TEMP/pcr-plan/ci.json")
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          if [ "$mode" = full ] || [ "$mode" = pr-code ]; then
+            node scripts/engineering/qualification-plan.ts plan "$RUNNER_TEMP/pcr-plan/qualification.json"
+          fi
+      - name: Preserve the exact qualification plan
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pcr-qualification-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pcr-plan/
+          if-no-files-found: error
+          retention-days: 14
+
+  contracts:
+    needs: plan
+    runs-on: tg-pcr-accept-test
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Install the pinned validation toolchain
+        run: |
+          npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          npm ci
+          npm --prefix packages/pcr-docs ci
+      - name: Download the current qualification plan
+        id: plan-transfer
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
+          path: ${{ runner.temp }}/pcr-plan
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Isolate a partial plan download
+        if: steps.plan-transfer.outcome == 'failure'
+        run: |
+          if test -e "$RUNNER_TEMP/pcr-plan"; then mv "$RUNNER_TEMP/pcr-plan" "$RUNNER_TEMP/pcr-plan-partial"; fi
+          sleep 3
+      - name: Retry the original plan by ID with digest verification
+        if: steps.plan-transfer.outcome == 'failure'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
+          path: ${{ runner.temp }}/pcr-plan
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Initialize contract evidence
+        run: |
+          mkdir -p "$RUNNER_TEMP/pcr-content-contracts"
+          printf 'Validation has not started.\n' > "$RUNNER_TEMP/pcr-content-contracts/validation.log"
+      - name: Verify source and strict types
+        run: |
+          node scripts/engineering/ci-plan.ts verify "$RUNNER_TEMP/pcr-plan/ci.json"
+          npm run runtime:check
+          npm run migration:check
+          npm run typecheck:all
+      - name: Validate complete library contracts
+        if: needs.plan.outputs.mode != 'docs-only'
+        run: |
+          evidence="$RUNNER_TEMP/pcr-content-contracts"
+          mkdir -p "$evidence"
+          if [ -e .reports/pcr-lint.json ] || [ -L .reports/pcr-lint.json ]; then
+            printf 'Refusing a pre-existing lint report; validation did not run.\n' > "$evidence/validation.log"
+            cat "$evidence/validation.log"
+            exit 1
+          fi
+          set +e
+          npm run lint > "$evidence/validation.log" 2>&1
+          validation_status=$?
+          set -e
+          cat "$evidence/validation.log"
+          if [ -f .reports/pcr-lint.json ] && [ ! -L .reports/pcr-lint.json ]; then
+            cp .reports/pcr-lint.json "$evidence/pcr-lint.json"
+          else
+            printf 'Whole-library lint report was not produced; inspect the validation error above.\n' >> "$evidence/validation.log"
+            if [ "$validation_status" -eq 0 ]; then validation_status=1; fi
+          fi
+          exit "$validation_status"
+      - name: Verify changed canonical records
+        if: needs.plan.outputs.mode != 'docs-only'
+        run: node scripts/engineering/ci-content.ts "$RUNNER_TEMP/pcr-plan/ci.json" "$RUNNER_TEMP/pcr-content-contracts/selected-content.json"
+      - name: Incrementally generate and verify changed PCR web content
+        if: needs.plan.outputs.mode == 'pr-data'
+        run: node packages/pcr-docs/scripts/verify-changed-pcrs.ts "$RUNNER_TEMP/pcr-plan/ci.json" "$RUNNER_TEMP/pcr-content-contracts/incremental-web.json"
+      - name: Verify emitted TypeScript engineering tests
+        if: needs.plan.outputs.mode == 'full' || needs.plan.outputs.mode == 'pr-code'
+        run: npm run test:engineering:compiled
+      - name: Record docs-only contract evidence
+        if: needs.plan.outputs.mode == 'docs-only'
+        run: |
+          printf 'Docs-only PR lane: runtime, migration, and strict typechecks passed.\n' > "$RUNNER_TEMP/pcr-content-contracts/validation.log"
+      - name: Preserve content qualification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pcr-content-contracts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pcr-content-contracts/
+          if-no-files-found: error
+          retention-days: 14
+
+  test-shards:
+    needs: plan
+    if: needs.plan.outputs.mode == 'full' || needs.plan.outputs.mode == 'pr-code'
+    runs-on: tg-pcr-accept-test
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [harness, core, builder, consumer, docs, engineering, corpus, general]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Install pinned shard dependencies
+        run: |
+          npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          npm ci
+          npm --prefix packages/pcr-docs ci
+      - name: Bind the actual pinned npm entry for direct shard children
+        run: |
+          npm_cli="$(readlink -f "$(command -v npm)")"
+          test "$(node "$npm_cli" --version)" = "$(jq -r '.npm' product-release.json)"
+          printf 'npm_execpath=%s\n' "$npm_cli" >> "$GITHUB_ENV"
+      - name: Verify preinstalled pinned test utilities
+        run: |
+          command -v pdftotext
+          test -d /ms-playwright
+          echo "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright" >> "$GITHUB_ENV"
+      - name: Download the current qualification plan
+        id: plan-transfer
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
+          path: ${{ runner.temp }}/pcr-plan
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Isolate a partial plan download
+        if: steps.plan-transfer.outcome == 'failure'
+        run: |
+          if test -e "$RUNNER_TEMP/pcr-plan"; then mv "$RUNNER_TEMP/pcr-plan" "$RUNNER_TEMP/pcr-plan-partial"; fi
+          sleep 3
+      - name: Retry the original plan by ID with digest verification
+        if: steps.plan-transfer.outcome == 'failure'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
+          path: ${{ runner.temp }}/pcr-plan
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Execute exactly the frozen shard
+        env:
+          SHARD: ${{ matrix.shard }}
+          CI_PLAN_MODE: ${{ needs.plan.outputs.mode }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pcr-receipts"
+          if [ "$SHARD" = corpus ] || [ "$CI_PLAN_MODE" != full ]; then
+            node scripts/engineering/qualification-plan.ts run "$RUNNER_TEMP/pcr-plan/qualification.json" "$SHARD" "$RUNNER_TEMP/pcr-receipts/$SHARD.json"
+          else
+            node scripts/engineering/coverage.ts collect "$RUNNER_TEMP/pcr-coverage" --qualification-plan "$RUNNER_TEMP/pcr-plan/qualification.json" --selection "$SHARD" -- node scripts/engineering/qualification-plan.ts run "$RUNNER_TEMP/pcr-plan/qualification.json" "$SHARD" "$RUNNER_TEMP/pcr-receipts/$SHARD.json"
+          fi
+      - name: Preserve exact shard execution receipt
+        if: always()
+        id: receipt
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pcr-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pcr-receipts/${{ matrix.shard }}.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retry uploading exact shard execution receipt
+        if: always() && steps.receipt.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pcr-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pcr-receipts/${{ matrix.shard }}.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Seal this shard's measurements and receipt locally
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          echo '763972e382d0e293e3be158f8b710644f31e21666f0a3c1bb25eab1b1357e35b  /coverage_cache.py' | sha256sum -c -
+          python3 -I /coverage_cache.py "$SHARD"
+      - name: Preserve browser diagnostics
+        if: always() && matrix.shard == 'consumer'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pcr-browser-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .reports/browser/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+
+  web-build:
+    needs: plan
+    if: needs.plan.outputs.mode == 'full' || needs.plan.outputs.mode == 'data'
+    runs-on: tg-pcr-accept-build
+    env:
+      PCR_WEB_PROFILE: ${{ needs.plan.outputs.web_runner == 'tg-pcr-accept-build' && 'isolated-acceptance' || 'standard' }}
+    # Instrumented full export runs here; EdgeOne only imports the sealed archive.
+    timeout-minutes: 120
+    outputs:
+      web_key: ${{ steps.web-upload.outputs.cache-key }}
+      web_digest: ${{ steps.web-upload.outputs.digest }}
+    steps:
+      - name: Check out complete source history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # The workspace source repository is private, so this job consumes the generated snapshot
+      # instead of fetching a private action or holding a token. Check it before installing or
+      # building: a snapshot that no longer matches its manifest must fail in seconds, not minutes.
+      - name: Check the vendored shared SEO checker against its manifest
+        run: |
+          python3 - <<'PYVERIFY'
+          import hashlib, json, re, sys
+          from pathlib import Path
+
+          folder = Path('scripts/vendor/workspace-seo')
+          manifest = json.loads((folder / 'manifest.json').read_text())
+          expected = {
+              'schema': 1,
+              'generated': True,
+              'source_repository': 'tiangong-lca/workspace',
+              'source_path': 'scripts/seo/check.py',
+          }
+          problems = [f'{key}={manifest.get(key)!r} but expected {value!r}' for key, value in expected.items() if manifest.get(key) != value]
+          if not re.fullmatch(r'[0-9a-f]{40}', str(manifest.get('source_commit', ''))):
+              problems.append(f"source_commit={manifest.get('source_commit')!r} is not a full lowercase commit")
+          digest = hashlib.sha256((folder / 'check.py').read_bytes()).hexdigest()
+          if manifest.get('sha256') != digest:
+              problems.append(f"check.py sha256={digest} but the manifest records {manifest.get('sha256')!r}")
+          if problems:
+              sys.exit('Vendored SEO checker snapshot does not match its manifest: ' + '; '.join(problems))
+          print(f"local snapshot bytes match the manifest for {manifest['source_repository']}@{manifest['source_commit']} ({digest})")
+          print('manifest identity is a local integrity statement only; origin provenance is attested by the workspace export against the private source commit')
+          PYVERIFY
+      - name: Set up production documentation runtime
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Select the pinned product packaging toolchain
+        run: npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+      - name: Install locked dependencies
+        run: npm ci && npm --prefix packages/pcr-docs ci
+      - name: Download the current qualification plan
+        id: plan-transfer
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
+          path: ${{ runner.temp }}/pcr-plan
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Isolate a partial plan download
+        if: steps.plan-transfer.outcome == 'failure'
+        run: |
+          if test -e "$RUNNER_TEMP/pcr-plan"; then mv "$RUNNER_TEMP/pcr-plan" "$RUNNER_TEMP/pcr-plan-partial"; fi
+          sleep 3
+      - name: Retry the original plan by ID with digest verification
+        if: steps.plan-transfer.outcome == 'failure'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
+          path: ${{ runner.temp }}/pcr-plan
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Identify the clean artifact candidate
+        id: candidate
+        run: node builder/scripts/product-release.ts identity
+      - name: Build and verify the full static library
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+          PCR_DOCS_GENERATE_WORKERS: ${{ needs.plan.outputs.web_runner == 'tg-pcr-accept-build' && '24' || '2' }}
+          PCR_SOURCE_VERIFY_WORKERS: ${{ needs.plan.outputs.web_runner == 'tg-pcr-accept-build' && '24' || '4' }}
+          PCR_BUILD_RELOCATE: '1'
+          PCR_EDGEONE_PREBUILT_ASSETS: '1'
+          # Public ownership markers already served by the production site.
+          PCR_GOOGLE_SITE_VERIFICATION: 4W5GYY5tOwicaRGTZr7AdfJ4VB8KB87r2ex-rZxP-fM
+          PCR_BAIDU_SITE_VERIFICATION: codeva-IJKQ9SxWkZ
+        run: |
+          set -euo pipefail
+          node scripts/engineering/ci-plan.ts verify "$RUNNER_TEMP/pcr-plan/ci.json"
+          if [ "${{ needs.plan.outputs.mode }}" = full ]; then
+            node scripts/engineering/coverage.ts collect "$RUNNER_TEMP/pcr-documentation-coverage" --qualification-plan "$RUNNER_TEMP/pcr-plan/qualification.json" --selection documentation -- npm --prefix packages/pcr-docs run build 2>&1 | tee "$RUNNER_TEMP/pcr-web-build.log"
+          else
+            npm --prefix packages/pcr-docs run build 2>&1 | tee "$RUNNER_TEMP/pcr-web-build.log"
+          fi
+      - name: Seal local documentation measurements
+        if: needs.plan.outputs.mode == 'full'
+        run: |
+          echo '763972e382d0e293e3be158f8b710644f31e21666f0a3c1bb25eab1b1357e35b  /coverage_cache.py' | sha256sum -c -
+          python3 -I /coverage_cache.py documentation
+      - name: Freeze the complete verified web handoff
+        run: node builder/scripts/product-web-build-artifact.ts create "$RUNNER_TEMP/pcr-plan" packages/pcr-docs/out "$RUNNER_TEMP/pcr-web-build.log" "$RUNNER_TEMP/pcr-web-build"
+      - name: Freeze the test site for local read-only transfer
+        id: web-upload
+        run: |
+          echo '35960671d51cc162723a74b7f099c5a3f4d87bc3990b0f5b0d319023206d9a8f  /handoff.py' | sha256sum -c -
+          python3 -I /handoff.py web "$RUNNER_TEMP/pcr-web-build"
+
+  documentation:
+    needs: [plan, web-build]
+    if: needs.plan.outputs.mode == 'full' || needs.plan.outputs.mode == 'data'
+    runs-on: tg-pcr-accept-build
+    env:
+      PCR_WEB_PROFILE: ${{ needs.plan.outputs.web_runner == 'tg-pcr-accept-build' && 'isolated-acceptance' || 'standard' }}
+    # Local coverage is independent. Only the verified cloud product enters the native tests.
+    timeout-minutes: 120
+    outputs:
+      product_key: ${{ steps.product-upload.outputs.cache-key }}
+      product_digest: ${{ steps.product-upload.outputs.digest }}
+    steps:
+      - name: Check out the same complete source history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Select the pinned product packaging toolchain
+        run: npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+      - name: Install locked product tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Download the current qualification plan
+        id: plan-transfer
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
+          path: ${{ runner.temp }}/pcr-plan
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Isolate a partial plan download
+        if: steps.plan-transfer.outcome == 'failure'
+        run: |
+          if test -e "$RUNNER_TEMP/pcr-plan"; then mv "$RUNNER_TEMP/pcr-plan" "$RUNNER_TEMP/pcr-plan-partial"; fi
+          sleep 3
+      - name: Retry the original plan by ID with digest verification
+        if: steps.plan-transfer.outcome == 'failure'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
+          path: ${{ runner.temp }}/pcr-plan
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Verify and extract the read-only web cache
+        env:
+          CACHE_ID: ${{ needs.web-build.outputs.web_key }}
+          CACHE_DIGEST: ${{ needs.web-build.outputs.web_digest }}
+        run: |
+          set -euo pipefail
+          meta=/verified/web.json
+          for _ in {1..60}; do
+            if test -f "$meta"; then break; fi
+            sleep 1
+          done
+          [[ "$CACHE_DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          jq -e '(.pin == env.GITHUB_SHA) and (.id|tostring == env.CACHE_ID) and (.attempt|tostring == env.GITHUB_RUN_ATTEMPT) and (.run|tostring == env.GITHUB_RUN_ID) and .sha256 == env.CACHE_DIGEST' "$meta"
+          printf '%s  %s\n' "$CACHE_DIGEST" "/verified/$CACHE_DIGEST.zip" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/pcr-web-build"
+          unzip -qq "/verified/$CACHE_DIGEST.zip" -d "$RUNNER_TEMP/pcr-web-build"
+      - name: Identify the clean artifact candidate
+        id: candidate
+        run: node builder/scripts/product-release.ts identity
+      - name: Verify and materialize the same-source web build
+        run: node builder/scripts/product-web-build-artifact.ts materialize "$RUNNER_TEMP/pcr-plan" "$RUNNER_TEMP/pcr-web-build" "$RUNNER_TEMP/pcr-materialized-web"
+      - name: Verify shared SEO invariants on the materialized build
+        run: node builder/scripts/product-web-build-artifact.ts accept "$RUNNER_TEMP/pcr-plan" "$RUNNER_TEMP/pcr-web-build" "$RUNNER_TEMP/pcr-materialized-web" "$RUNNER_TEMP/pcr-seo-report.json" "$RUNNER_TEMP/pcr-web-acceptance.json"
+      - name: Preserve SEO verification report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pcr-seo-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pcr-seo-report.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Verify the separate EdgeOne product against the trusted receipt
+        run: |
+          for attempt in {1..240}; do
+            if test -f /cloud/verified/receipt; then break; fi
+            sleep 5
+          done
+          test "$(cat /cloud/verified/source)" = "$GITHUB_SHA"
+          export PCR_CANDIDATE_SHA="$GITHUB_SHA"
+          export PCR_RECEIPT_SHA256="$(cat /cloud/verified/receipt)"
+          mkdir -p dist
+          test ! -e dist/edgeone-product
+          cp -R /cloud/verified/product dist/edgeone-product
+          node builder/scripts/edgeone-candidate.ts verify
+          sha256sum dist/edgeone-product/{candidate.json,release.json}
+      - name: Freeze sealed test inputs for local verification
+        id: product-upload
+        run: |
+          echo '35960671d51cc162723a74b7f099c5a3f4d87bc3990b0f5b0d319023206d9a8f  /handoff.py' | sha256sum -c -
+          python3 -I /handoff.py product dist/edgeone-product
+
+  offline-distribution:
+    needs: plan
+    if: needs.plan.outputs.mode == 'full'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            arch: x64
+          - os: ubuntu-24.04-arm
+            arch: arm64
+          - os: windows-latest
+            arch: x64
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && 'tg-pcr-accept-test' || matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - name: Configure exact-byte Windows checkout and long paths
+        if: runner.os == 'Windows'
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+          cache: ${{ matrix.os != 'ubuntu-latest' && 'npm' || '' }}
+      - name: Select the pinned offline package manager
+        run: npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+      - name: Install locked build dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify pinned runtime and runner architecture
+        env:
+          PCR_EXPECTED_ARCH: ${{ matrix.arch }}
+        run: npm run runtime:release
+      - name: Typecheck portable Node and Viewer projects
+        run: npm run typecheck:node
+      - name: Verify compact real offline distribution and reproducibility
+        run: npm run test:offline:portable
+
+
+  sealed-distribution:
+    needs: documentation
+    runs-on: tg-pcr-accept-test
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+          cache: ''
+      - name: Select pinned package manager
+        run: npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+      - name: Install qualification tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify and extract the read-only product cache
+        env:
+          CACHE_ID: ${{ needs.documentation.outputs.product_key }}
+          CACHE_DIGEST: ${{ needs.documentation.outputs.product_digest }}
+        run: |
+          set -euo pipefail
+          meta=/verified/product.json
+          for _ in {1..60}; do
+            if test -f "$meta"; then break; fi
+            sleep 1
+          done
+          [[ "$CACHE_DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          jq -e '(.pin == env.GITHUB_SHA) and (.id|tostring == env.CACHE_ID) and (.attempt|tostring == env.GITHUB_RUN_ATTEMPT) and (.run|tostring == env.GITHUB_RUN_ID) and .sha256 == env.CACHE_DIGEST' "$meta"
+          printf '%s  %s\n' "$CACHE_DIGEST" "/verified/$CACHE_DIGEST.zip" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/pcr-sealed-product"
+          unzip -qq "/verified/$CACHE_DIGEST.zip" -d "$RUNNER_TEMP/pcr-sealed-product"
+      - name: Qualify real offline installation of the sealed packages
+        env:
+          PCR_EXPECTED_ARCH: x64
+        run: npm run qualify:sealed -- --bundle "${{ runner.temp }}/pcr-sealed-product" --expected-source "${{ github.sha }}" --report "${{ runner.temp }}/pcr-sealed-consumer"
+      - name: Preserve installed artifact evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pcr-sealed-ubuntu-latest-x64-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pcr-sealed-consumer/
+          if-no-files-found: warn
+          retention-days: 14
+
+  sealed-web:
+    needs: documentation
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    runs-on: tg-pcr-accept-test
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Install pinned qualification tools
+        run: |
+          npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
+          test -d /ms-playwright
+          echo "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright" >> "$GITHUB_ENV"
+      - name: Verify and extract the read-only product cache
+        env:
+          CACHE_ID: ${{ needs.documentation.outputs.product_key }}
+          CACHE_DIGEST: ${{ needs.documentation.outputs.product_digest }}
+        run: |
+          set -euo pipefail
+          meta=/verified/product.json
+          for _ in {1..60}; do
+            if test -f "$meta"; then break; fi
+            sleep 1
+          done
+          [[ "$CACHE_DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          jq -e '(.pin == env.GITHUB_SHA) and (.id|tostring == env.CACHE_ID) and (.attempt|tostring == env.GITHUB_RUN_ATTEMPT) and (.run|tostring == env.GITHUB_RUN_ID) and .sha256 == env.CACHE_DIGEST' "$meta"
+          printf '%s  %s\n' "$CACHE_DIGEST" "/verified/$CACHE_DIGEST.zip" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/pcr-sealed-product"
+          unzip -qq "/verified/$CACHE_DIGEST.zip" -d "$RUNNER_TEMP/pcr-sealed-product"
+      - name: Qualify browsers against extracted sealed bytes
+        run: npm run qualify:web -- --bundle "${{ runner.temp }}/pcr-sealed-product" --expected-source "${{ github.sha }}" --report "${{ runner.temp }}/pcr-sealed-web" --engine "${{ matrix.engine }}" --source-root "$GITHUB_WORKSPACE"
+      - name: Require the directly verified macOS ARM64 result
+        if: matrix.engine == 'chromium'
+        timeout-minutes: 15
+        env:
+          PRODUCT_ID: ${{ needs.documentation.outputs.product_key }}
+          PRODUCT_DIGEST: ${{ needs.documentation.outputs.product_digest }}
+        run: |
+          set -euo pipefail
+          receipt=/verified/mac.json
+          for _ in {1..160}; do
+            test ! -e /verified/mac.failed || exit 1
+            test ! -f "$receipt" || break
+            sleep 5
+          done
+          test -s "$receipt"
+          jq -e '
+            .pin == env.GITHUB_SHA and (.run|tostring) == env.GITHUB_RUN_ID and
+            (.attempt|tostring) == env.GITHUB_RUN_ATTEMPT and (.id|tostring) == env.PRODUCT_ID and
+            .sha256 == (env.PRODUCT_DIGEST|sub("^sha256:";"")) and
+            .mac == true and .portable == 15 and .sealed == 18 and .network == 0 and
+            (.steps|keys) == ["cache","extract","install","portable","runtime","sealed","types","unpack"]
+          ' "$receipt"
+          cp "$receipt" "$RUNNER_TEMP/pcr-sealed-web/macos-receipt.json"
+      - name: Require Windows and Linux ARM64 verification on the identical local test bundle
+        if: matrix.engine == 'chromium'
+        timeout-minutes: 15
+        env:
+          PRODUCT_ID: ${{ needs.documentation.outputs.product_key }}
+          PRODUCT_DIGEST: ${{ needs.documentation.outputs.product_digest }}
+        run: |
+          set -euo pipefail
+          for platform in windows guest; do
+            receipt="/verified/$platform.json"
+            for _ in {1..150}; do
+              test ! -e "/verified/$platform.failed" || exit 1
+              test ! -f "$receipt" || break
+              sleep 5
+            done
+            jq -e --arg platform "$platform" '
+              .pin == env.GITHUB_SHA and (.run|tostring) == env.GITHUB_RUN_ID and
+              (.attempt|tostring) == env.GITHUB_RUN_ATTEMPT and (.id|tostring) == env.PRODUCT_ID and
+              .sha256 == env.PRODUCT_DIGEST and .verified == $platform
+            ' "$receipt"
+            cp "$receipt" "$RUNNER_TEMP/pcr-sealed-web/$platform-receipt.json"
+          done
+      - name: Preserve extracted web and browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pcr-sealed-web-${{ matrix.engine }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pcr-sealed-web/
+          if-no-files-found: warn
+          retention-days: 14
+
+
+  provider-importer:
+    needs: plan
+    if: needs.plan.outputs.mode == 'full'
+    runs-on: tg-pcr-accept-test
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Read the provider import runtime separately from the build pin
+        id: provider
+        run: echo "node=$(jq -r '.nodeVersion' edgeone.json)" >> "$GITHUB_OUTPUT"
+      - name: Set up the real artifact construction runtime
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          package-manager-cache: false
+          node-version-file: .nvmrc
+      - name: Preserve the artifact producer executable across the runtime switch
+        id: producer
+        run: echo "node-exec=$(command -v node)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ steps.provider.outputs.node }}
+          package-manager-cache: false
+      - name: Select the pinned test dependency installer
+        run: npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+      - name: Install locked importer test dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Qualify sealed import on the actual provider Node runtime
+        env:
+          PCR_TEST_PRODUCER_NODE_EXEC: ${{ steps.producer.outputs.node-exec }}
+        run: |
+          test "$(node --version)" = "v$(jq -r '.nodeVersion' edgeone.json)"
+          node --test builder/scripts/product-web-materialize.test.ts packages/pcr-docs/scripts/hosting-contract.test.ts
+
+  source-coverage:
+    needs: [plan, test-shards, documentation]
+    if: needs.plan.outputs.mode == 'full'
+    runs-on: tg-pcr-accept-build
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Install pinned measurement dependencies
+        run: |
+          npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm --prefix packages/pcr-docs ci --ignore-scripts --no-audit --no-fund
+      - name: Download the current qualification plan
+        id: plan-transfer
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
+          path: ${{ runner.temp }}/pcr-plan
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Isolate a partial plan download
+        if: steps.plan-transfer.outcome == 'failure'
+        run: |
+          if test -e "$RUNNER_TEMP/pcr-plan"; then mv "$RUNNER_TEMP/pcr-plan" "$RUNNER_TEMP/pcr-plan-partial"; fi
+          sleep 3
+      - name: Retry the original plan by ID with digest verification
+        if: steps.plan-transfer.outcome == 'failure'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
+          path: ${{ runner.temp }}/pcr-plan
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Verify and restore all original local measurements
+        run: |
+          echo '763972e382d0e293e3be158f8b710644f31e21666f0a3c1bb25eab1b1357e35b  /coverage_cache.py' | sha256sum -c -
+          python3 -I /coverage_cache.py restore
+      - name: Enforce complete shard membership and source-accounted coverage
+        run: node scripts/engineering/coverage-ci.ts "$RUNNER_TEMP/pcr-plan/qualification.json" "$RUNNER_TEMP/pcr-receipts" "$RUNNER_TEMP/pcr-measurements" "$RUNNER_TEMP/pcr-documentation-coverage" "$RUNNER_TEMP/pcr-coverage-report"
+      - name: Preserve coverage and rejection evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pcr-source-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pcr-coverage-report/
+          if-no-files-found: error
+          retention-days: 30
+
+  validate:
+    if: always()
+    needs: [plan, contracts, test-shards, web-build, documentation, offline-distribution, provider-importer, sealed-distribution, sealed-web, source-coverage]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          package-manager-cache: false
+          node-version-file: .nvmrc
+      - name: Download the current qualification plan
+        id: plan-transfer
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
+          path: ${{ runner.temp }}/pcr-plan
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Isolate a partial plan download
+        if: steps.plan-transfer.outcome == 'failure'
+        run: |
+          if test -e "$RUNNER_TEMP/pcr-plan"; then mv "$RUNNER_TEMP/pcr-plan" "$RUNNER_TEMP/pcr-plan-partial"; fi
+          sleep 3
+      - name: Retry the original plan by ID with digest verification
+        if: steps.plan-transfer.outcome == 'failure'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
+          path: ${{ runner.temp }}/pcr-plan
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Enforce the selected lane without hiding missing or failed jobs
+        env:
+          CI_JOB_RESULTS: ${{ toJSON(needs) }}
+        run: node scripts/engineering/ci-gate.ts "$RUNNER_TEMP/pcr-plan/ci.json"

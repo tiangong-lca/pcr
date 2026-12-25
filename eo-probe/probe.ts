@@ -1,4 +1,5 @@
-/** Standalone, one-shot source build. Publish only a fixed success page. */
+/** Standalone, one-shot source build with an encrypted test handoff. */
+import { exportCandidate } from "./export.ts";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, statfsSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -45,6 +46,7 @@ try {
   run("node", "builder/scripts/edgeone-candidate.ts", "build");
   if (git("rev-parse", "HEAD") !== sha) throw Error("Source changed.");
   mkdirSync("status");
+  exportCandidate(path.join(src, "dist/edgeone-product"), "status", sha);
   writeFileSync("status/index.html", "<!doctype html><title>Build check</title>Verified", { flag: "wx" });
   console.log(JSON.stringify({ event: "probe-complete", sha, ms: Date.now() - start }));
 } finally {
