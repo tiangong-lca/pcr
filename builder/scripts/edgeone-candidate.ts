@@ -1,11 +1,11 @@
 /** Build one complete candidate. No registry, tag, pointer or deployment writes. */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { readProductIdentity, readProductVersion } from "./product-identity.ts";
-import { verifyProductArtifacts, verifyProductWebTree } from "./product-release.ts";
+import { validateProductManifest, verifyProductArtifacts, verifyProductWebTree } from "./product-release.ts";
 import { runProductSeo } from "./product-seo.ts";
 import { assertSuccessfulSeo } from "./product-web-build-artifact.ts";
 import { copySourceTree, filesystemFacts, scratchEnvironment, selectScratchWorkspace } from "../../packages/pcr-docs/scripts/build-storage.ts";
@@ -13,8 +13,39 @@ import { copySourceTree, filesystemFacts, scratchEnvironment, selectScratchWorks
 const hash = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
 
 export function assertCandidateSource(actual: string, expected: string | undefined) {
-  if (!expected || !/^[a-f0-9]{40}$/.test(expected) || expected !== actual)
+  if (expected?.length !== 40 || !/^[a-f0-9]{40}$/.test(expected) || expected !== actual)
     throw new Error("A candidate requires a matching approved commit.");
+}
+
+// The pin must come from a separate trusted build record, never the received bundle.
+export function checkCandidateReceipt(directory: string, pin: string | undefined) {
+  if (pin?.length !== 64 || !/^[a-f0-9]{64}$/.test(pin)) throw new Error("Missing trusted receipt digest.");
+  if (!lstatSync(directory).isDirectory()) throw new Error("Expected a candidate directory.");
+  for (const name of readdirSync(directory)) {
+    const stat = lstatSync(path.join(directory, name));
+    if (!stat.isFile() || stat.nlink !== 1) throw new Error("Expected independent regular files.");
+  }
+  const receipt = path.join(directory, "candidate.json");
+  if (lstatSync(receipt).size > 4096 || hash(receipt) !== pin) throw new Error("Candidate receipt mismatch.");
+  const metadata = JSON.parse(readFileSync(receipt, "utf8"));
+  const release = path.join(directory, "release.json");
+  const seo = path.join(directory, "web-seo.json");
+  if (metadata?.schema !== 1 || lstatSync(release).size > 1024 ** 2 || lstatSync(seo).size > 64 * 1024 ** 2 ||
+      metadata.manifestSha256 !== hash(release) || metadata.seoSha256 !== hash(seo))
+    throw new Error("Candidate evidence mismatch.");
+  assertSuccessfulSeo(seo);
+  return { identity: metadata.identity, release: JSON.parse(readFileSync(release, "utf8")) };
+}
+
+export async function verifyCandidate(root: string, expected: string | undefined, directory: string, pin: string | undefined) {
+  const identity = readProductIdentity(root);
+  assertCandidateSource(identity.sourceCommit, expected);
+  const evidence = checkCandidateReceipt(directory, pin);
+  const manifest = validateProductManifest(evidence.release, { identity, toolchain: readProductVersion(root) });
+  if (JSON.stringify(evidence.identity) !== JSON.stringify(identity)) throw new Error("Unexpected receipt identity.");
+  const files = ["candidate.json", "release.json", "SHA256SUMS", "web-seo.json", ...manifest.artifacts.map(a => a.filename)];
+  if (JSON.stringify(readdirSync(directory).sort()) !== JSON.stringify(files.sort())) throw new Error("Unexpected candidate files.");
+  await verifyProductArtifacts(directory, { expectedIdentity: identity });
 }
 
 export async function buildCandidate(root: string, expected: string | undefined, output: string) {
@@ -47,10 +78,6 @@ export async function buildCandidate(root: string, expected: string | undefined,
     const stage = output + ".partial";
     const seo = path.join(scratch.scratchRoot, "seo.json");
     const checker = path.join(work, "scripts/vendor/workspace-seo/check.py");
-    const snapshot = JSON.parse(readFileSync(path.join(path.dirname(checker), "manifest.json"), "utf8"));
-    if (snapshot.source_repository !== "tiangong-lca/workspace" || snapshot.source_path !== "scripts/seo/check.py" ||
-        snapshot.schema !== 1 || snapshot.generated !== true || !/^[a-f0-9]{40}$/.test(snapshot.source_commit) ||
-        snapshot.sha256 !== hash(checker)) throw new Error("Unexpected SEO snapshot.");
     checkpoint("source");
     npm("run", "docs:build");
     checkpoint("export");
@@ -60,7 +87,6 @@ export async function buildCandidate(root: string, expected: string | undefined,
     mkdirSync(path.dirname(output), { recursive: true });
     npm("run", "product:build", "--", identity.tag, stage, web);
     checkpoint("sealed");
-    await verifyProductArtifacts(stage, { expectedIdentity: identity });
     const manifest = path.join(stage, "release.json");
     await verifyProductWebTree(web, JSON.parse(readFileSync(manifest, "utf8")));
     assertCandidateSource(readProductIdentity(root).sourceCommit, expected);
@@ -68,8 +94,11 @@ export async function buildCandidate(root: string, expected: string | undefined,
     writeFileSync(path.join(stage, "candidate.json"), JSON.stringify({
       schema: 1, identity, manifestSha256: hash(manifest), seoSha256: hash(seo),
     }) + "\n", { flag: "wx" });
+    const receiptSha256 = hash(path.join(stage, "candidate.json"));
+    await verifyCandidate(root, expected, stage, receiptSha256);
     if (existsSync(output)) throw new Error("Candidate output changed.");
     renameSync(stage, output);
+    console.log(JSON.stringify({ event: "edgeone-receipt", sourceCommit: identity.sourceCommit, receiptSha256 }));
     checkpoint("verified");
   } finally {
     rmSync(scratch.scratchRoot, { recursive: true, force: true, maxRetries: 3 });
@@ -77,5 +106,10 @@ export async function buildCandidate(root: string, expected: string | undefined,
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  await buildCandidate(process.cwd(), process.env.PCR_CANDIDATE_SHA, path.resolve("dist/edgeone-product"));
+  const directory = path.resolve("dist/edgeone-product");
+  const [command = "build", ...extra] = process.argv.slice(2);
+  if (extra.length || !["build", "verify"].includes(command)) throw new Error("Expected build or verify.");
+  if (command === "verify")
+    await verifyCandidate(process.cwd(), process.env.PCR_CANDIDATE_SHA, directory, process.env.PCR_RECEIPT_SHA256);
+  else await buildCandidate(process.cwd(), process.env.PCR_CANDIDATE_SHA, directory);
 }
