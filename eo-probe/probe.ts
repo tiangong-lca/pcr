@@ -28,6 +28,13 @@ try {
   execFileSync("git", ["clone", "-q", "--shared", "--no-checkout", repo, src], { env });
   const run = (cmd: string, ...args: string[]) => execFileSync(cmd, args, { cwd: src, env, stdio: "inherit" });
   run("git", "checkout", "-q", "--detach", sha);
+  const revision = (arg: string) => execFileSync("git", ["rev-parse", arg], { cwd: src, env, encoding: "utf8" }).trim();
+  if (revision("--is-shallow-repository") === "true") {
+    run("git", "remote", "set-url", "origin", "https://github.com/tiangong-lca/pcr.git");
+    run("git", "fetch", "--quiet", "--unshallow", "--no-tags", "--filter=blob:none", "origin", sha);
+  }
+  if (revision("--is-shallow-repository") !== "false" || revision("HEAD") !== sha) throw Error("Expected complete pinned history.");
+  console.log(JSON.stringify({ event: "probe-history", ms: Date.now() - start }));
   const install = (prefix: string) => run("npm", "ci", "--prefix", prefix, "--ignore-scripts", "--include=dev", "--no-audit", "--no-fund");
   install(path.join(repo,"builder/edgeone"));
   env.PATH = path.join(repo, "builder/edgeone/node_modules/.bin") + ":" + env.PATH;
